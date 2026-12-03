@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract /* synthetic */ class hmd {
     public static final String[] a = {"audio/mpeg-L1", "audio/mpeg-L2", "audio/mpeg"};
@@ -9,7 +9,7 @@ public abstract /* synthetic */ class hmd {
     public static final int[] d = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000, 176000, 192000, 224000, 256000};
     public static final int[] e = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000, 384000};
     public static final int[] f = {32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000};
-    public static final int[] g = {8000, od1.AUDIO_CONTENT_SAMPLING_RATE, 24000, 32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000};
+    public static final int[] g = {8000, pd1.AUDIO_CONTENT_SAMPLING_RATE, 24000, 32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000};
 
     public static int a(int i) {
         int i2;
@@ -27,16 +27,16 @@ public abstract /* synthetic */ class hmd {
         }
         int i7 = (i >>> 9) & 1;
         if (i3 == 3) {
-            return my6.y(i2 == 3 ? c[i4 - 1] : d[i4 - 1], 12, i6, i7) << 2;
+            return x07.y(i2 == 3 ? c[i4 - 1] : d[i4 - 1], 12, i6, i7) << 2;
         }
         int i8 = i2 == 3 ? i3 == 2 ? e[i4 - 1] : f[i4 - 1] : g[i4 - 1];
-        int i9 = ds7.Z1;
+        int i9 = es7.Z1;
         if (i2 == 3) {
-            return my6.y(i8, ds7.Z1, i6, i7);
+            return x07.y(i8, es7.Z1, i6, i7);
         }
         if (i3 == 1) {
             i9 = 72;
         }
-        return my6.y(i9, i8, i6, i7);
+        return x07.y(i9, i8, i6, i7);
     }
 }

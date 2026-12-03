@@ -1,41 +1,93 @@
 // default package
 
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qf7 implements pic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yg7 b;
+public final /* synthetic */ class qf7 implements RequestDelegate {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ qf7(yg7 yg7Var, byte b) {
-        this.a = b;
-        this.b = yg7Var;
+    public /* synthetic */ qf7(ah7 ah7Var, TLRPC.User user, long j, qic qicVar, int i) {
+        this.d = ah7Var;
+        this.e = user;
+        this.b = j;
+        this.f = qicVar;
+        this.c = i;
     }
 
-    @Override // pic
-    public final void a(Object obj) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        yg7 yg7Var = this.b;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
         switch (b) {
             case 0:
-                TLRPC.messages_AvailableEffects messages_availableeffects = (TLRPC.messages_AvailableEffects) obj;
-                if (yg7Var.X4 != messages_availableeffects) {
-                    yg7Var.X4 = messages_availableeffects;
-                    if (messages_availableeffects != null) {
-                        dm.g(yg7Var.currentAccount).f(yg7Var.X4.documents);
+                ah7 ah7Var = (ah7) obj3;
+                TLRPC.User user = (TLRPC.User) obj2;
+                qic qicVar = (qic) obj;
+                ConcurrentHashMap concurrentHashMap = ah7Var.l1;
+                if (tL_error != null) {
+                    pl.e3(new ib7(ah7Var, user, (byte) 1));
+                    break;
+                } else {
+                    TLRPC.TL_users_userFull tL_users_userFull = (TLRPC.TL_users_userFull) tLObject;
+                    TLRPC.UserFull userFull = tL_users_userFull.full_user;
+                    int size = tL_users_userFull.users.size();
+                    int i = 0;
+                    while (true) {
+                        if (i < size) {
+                            TLRPC.User user2 = tL_users_userFull.users.get(i);
+                            if (user2 != null) {
+                                long j = user2.id;
+                                if (j == user.id && user2.bot && !user2.min) {
+                                    Integer num = (Integer) concurrentHashMap.get(Long.valueOf(j));
+                                    if (num == null || user2.bot_info_version > num.intValue()) {
+                                        concurrentHashMap.put(Long.valueOf(user2.id), Integer.valueOf(user2.bot_info_version));
+                                    }
+                                }
+                            }
+                            i++;
+                        }
                     }
-                    yg7Var.getNotificationCenter().k(ds7.v3, new Object[0]);
+                    ah7Var.k4(tL_users_userFull.users, false);
+                    ah7Var.d4(tL_users_userFull.chats, false);
+                    TLRPC.UserFull userFull2 = tL_users_userFull.full_user;
+                    userFull2.user = ah7Var.X1(Long.valueOf(userFull2.id));
+                    ah7Var.getMessagesStorage().m2(userFull, false);
+                    ah7Var.O1().p0(this.b, userFull.stories);
+                    rg2 e = rg2.e(ah7Var.currentAccount);
+                    TLRPC.UserFull userFull3 = tL_users_userFull.full_user;
+                    e.p(userFull3.id, userFull3.wallpaper);
+                    if (qicVar != null) {
+                        qicVar.a(userFull);
+                    }
+                    pl.e3(new ft6(ah7Var, userFull, user, this.c, (byte) 1));
+                    break;
                 }
-                yg7Var.W4 = false;
-                break;
-            case 1:
-                ol.d3(new lr6(yg7Var, (TLRPC.TL_help_appConfig) obj, (byte) 29));
                 break;
             default:
-                ol.d3(new qc7(yg7Var, (TL_account.TL_webBrowserSettings) obj, (byte) 0));
+                ey8 ey8Var = (ey8) obj3;
+                ey8Var.getClass();
+                pl.e3(new pe(ey8Var, tLObject, (pj7) obj2, this.b, this.c, (ArrayList) obj));
                 break;
         }
+    }
+
+    public /* synthetic */ qf7(ey8 ey8Var, pj7 pj7Var, long j, int i, ArrayList arrayList) {
+        this.d = ey8Var;
+        this.e = pj7Var;
+        this.b = j;
+        this.c = i;
+        this.f = arrayList;
     }
 }

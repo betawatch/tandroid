@@ -1,40 +1,37 @@
 // default package
 
-import android.content.Context;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class cg5 extends mt4 {
-    public final /* synthetic */ lg5 r;
+public final /* synthetic */ class cg5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ng5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cg5(lg5 lg5Var, Context context, int i) {
-        super(context, i);
-        this.r = lg5Var;
+    public /* synthetic */ cg5(ng5 ng5Var, byte b) {
+        this.a = b;
+        this.b = ng5Var;
     }
 
-    @Override // mt4
-    public final void a(tg5 tg5Var) {
-        super.a(tg5Var);
-        this.r.v0();
-    }
-
-    @Override // mt4
-    public final void b() {
-        super.b();
-        this.r.v0();
-    }
-
-    @Override // mt4
-    public final void c(tg5 tg5Var) {
-        lg5 lg5Var = this.r;
-        if (tg5Var == lg5Var.Y) {
-            lg5Var.Y = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ng5 ng5Var = this.b;
+        switch (b) {
+            case 0:
+                ng5Var.finishFragment();
+                break;
+            case 1:
+                ng5Var.k0();
+                ng5Var.g0();
+                break;
+            case 2:
+                ng5Var.getClass();
+                ng5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                break;
+            default:
+                ng5Var.n.postOnAnimation(new cg5(ng5Var, (byte) 1));
+                break;
         }
-        if (tg5Var == lg5Var.Z) {
-            lg5Var.Z = null;
-        }
-        super.c(tg5Var);
-        lg5Var.v0();
     }
 }

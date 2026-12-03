@@ -2,7 +2,7 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class wwe {
     public static void a(ByteBuffer byteBuffer, double d) {
@@ -10,7 +10,7 @@ public abstract class wwe {
         byteBuffer.put((byte) (((-16777216) & i) >> 24));
         byteBuffer.put((byte) ((16711680 & i) >> 16));
         byteBuffer.put((byte) ((65280 & i) >> 8));
-        byteBuffer.put((byte) (i & ds7.d4));
+        byteBuffer.put((byte) (i & es7.d4));
     }
 
     public static void b(ByteBuffer byteBuffer, double d) {
@@ -18,7 +18,7 @@ public abstract class wwe {
         byteBuffer.put((byte) (((-16777216) & i) >> 24));
         byteBuffer.put((byte) ((16711680 & i) >> 16));
         byteBuffer.put((byte) ((65280 & i) >> 8));
-        byteBuffer.put((byte) (i & ds7.d4));
+        byteBuffer.put((byte) (i & es7.d4));
     }
 
     public static void c(ByteBuffer byteBuffer, double d) {
@@ -29,15 +29,15 @@ public abstract class wwe {
 
     public static void d(int i, ByteBuffer byteBuffer) {
         f((65535 & i) >> 8, byteBuffer);
-        byteBuffer.put((byte) (i & ds7.d4));
+        byteBuffer.put((byte) (i & es7.d4));
     }
 
     public static void e(int i, ByteBuffer byteBuffer) {
         d((16777215 & i) >> 8, byteBuffer);
-        byteBuffer.put((byte) (i & ds7.d4));
+        byteBuffer.put((byte) (i & es7.d4));
     }
 
     public static void f(int i, ByteBuffer byteBuffer) {
-        byteBuffer.put((byte) (i & ds7.d4));
+        byteBuffer.put((byte) (i & es7.d4));
     }
 }

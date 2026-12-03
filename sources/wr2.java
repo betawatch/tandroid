@@ -1,36 +1,53 @@
 // default package
 
-import java.util.UUID;
+import j$.util.DesugarCollections;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wr2 implements ju4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class wr2 {
+    public final String a;
+    public final Set b;
+    public final Set c;
+    public final byte d;
+    public final boolean e;
+    public final ks2 f;
+    public final Set g;
 
-    public /* synthetic */ wr2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: Multi-variable type inference failed */
+    public wr2(String str, Set set, Set set2, int i, int i2, ks2 ks2Var, Set set3) {
+        this.a = str;
+        this.b = DesugarCollections.unmodifiableSet(set);
+        this.c = DesugarCollections.unmodifiableSet(set2);
+        this.d = i;
+        this.e = i2;
+        this.f = ks2Var;
+        this.g = DesugarCollections.unmodifiableSet(set3);
     }
 
-    @Override // ju4
-    public final Object invoke() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((fs2) obj).reportFullyDrawn();
-                return null;
-            case 1:
-                ((em4) obj).a.await();
-                return ffc.a;
-            default:
-                ((vic) obj).getClass();
-                UUID randomUUID = UUID.randomUUID();
-                randomUUID.getClass();
-                String uuid = randomUUID.toString();
-                uuid.getClass();
-                return uuid;
+    public static vr2 a(t59 t59Var) {
+        return new vr2(t59Var, new t59[0]);
+    }
+
+    public static vr2 b(Class cls) {
+        return new vr2(cls, new Class[0]);
+    }
+
+    public static wr2 c(Object obj, Class cls, Class... clsArr) {
+        HashSet hashSet = new HashSet();
+        HashSet hashSet2 = new HashSet();
+        HashSet hashSet3 = new HashSet();
+        hashSet.add(t59.a(cls));
+        for (Class cls2 : clsArr) {
+            w2f.a(cls2, "Null interface");
+            hashSet.add(t59.a(cls2));
         }
+        return new wr2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new ur2(obj, (byte) 0), hashSet3);
+    }
+
+    public final String toString() {
+        return "Component<" + Arrays.toString(this.b.toArray()) + ">{" + ((int) this.d) + ", type=" + (this.e ? 1 : 0) + ", deps=" + Arrays.toString(this.c.toArray()) + "}";
     }
 }

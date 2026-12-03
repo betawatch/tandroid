@@ -1,148 +1,57 @@
 // default package
 
 import android.text.Editable;
-import android.text.TextUtils;
 import android.text.TextWatcher;
-import j$.util.Objects;
-import java.util.regex.Pattern;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class b58 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public String c;
-    public final /* synthetic */ Object d;
+    public boolean a;
+    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ b68 d;
 
-    public b58(io2 io2Var) {
-        this.a = (byte) 3;
-        this.d = io2Var;
-        this.b = Pattern.compile("^[0-9a-fA-F]*$");
+    public b58(b68 b68Var, EditTextBoldCursor editTextBoldCursor, String str) {
+        this.d = b68Var;
+        this.b = editTextBoldCursor;
+        this.c = str;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00b7  */
     @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void afterTextChanged(Editable editable) {
-        long parseLong;
-        int i;
-        byte b = this.a;
+        if (this.a) {
+            return;
+        }
         boolean z = true;
-        Object obj = this.b;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                ((a68) obj2).P0((EditTextBoldCursor) obj, this.c, editable, false);
+        this.a = true;
+        int i = 0;
+        while (true) {
+            if (i >= editable.length()) {
+                z = false;
                 break;
-            case 1:
-                a68 a68Var = (a68) obj2;
-                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                int i2 = 0;
-                while (true) {
-                    if (i2 < editable.length()) {
-                        char charAt = editable.charAt(i2);
-                        if ((charAt >= '0' && charAt <= '9') || ((charAt >= 'a' && charAt <= 'z') || ((charAt >= 'A' && charAt <= 'Z') || charAt == ' ' || charAt == '\'' || charAt == ',' || charAt == '.' || charAt == '&' || charAt == '-' || charAt == '/'))) {
-                            i2++;
-                        }
-                    } else {
-                        z = false;
-                    }
-                }
-                if (z && !a68Var.v0) {
-                    editTextBoldCursor.setErrorText(of6.M0(2131747163, null));
-                    break;
-                } else {
-                    a68Var.u0[intValue] = z;
-                    a68Var.P0(editTextBoldCursor, this.c, editable, false);
-                    break;
-                }
+            }
+            char charAt = editable.charAt(i);
+            if ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && !((charAt >= '0' && charAt <= '9') || charAt == '-' || charAt == ' '))) {
                 break;
-            case 2:
-                ((a68) obj2).P0((EditTextBoldCursor) obj, this.c, editable, false);
-                break;
-            default:
-                io2 io2Var = (io2) obj2;
-                jo2 jo2Var = io2Var.f;
-                EditTextBoldCursor editTextBoldCursor2 = io2Var.d;
-                if (!io2Var.e && this.c != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(this.c.toString(), editable.toString())) {
-                    String obj3 = editable.toString();
-                    if (obj3.length() > 8) {
-                        editTextBoldCursor2.setText(obj3.substring(2, 8).toUpperCase());
-                        editTextBoldCursor2.setSelection(8);
-                        break;
-                    } else if (((Pattern) obj).matcher(editable).find()) {
-                        int length = obj3.length();
-                        if (length != 3) {
-                            if (length == 6) {
-                                i = ((int) Long.parseLong(obj3, 16)) - 16777216;
-                            } else if (length != 8) {
-                                i = jo2Var.l1;
-                            } else {
-                                parseLong = Long.parseLong(obj3, 16);
-                            }
-                            if (i == jo2Var.l1) {
-                                jo2Var.z0(i, 5);
-                                break;
-                            }
-                        } else {
-                            parseLong = Long.parseLong("FF" + obj3.charAt(0) + obj3.charAt(0) + obj3.charAt(1) + obj3.charAt(1) + obj3.charAt(2) + obj3.charAt(2), 16);
-                        }
-                        i = (int) parseLong;
-                        if (i == jo2Var.l1) {
-                        }
-                    }
-                }
-                break;
+            } else {
+                i++;
+            }
+        }
+        this.a = false;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        if (z) {
+            editTextBoldCursor.setErrorText(qf6.M0(2131747163, null));
+        } else {
+            this.d.P0(editTextBoldCursor, this.c, editable, false);
         }
     }
 
     @Override // android.text.TextWatcher
     public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-                break;
-            default:
-                this.c = charSequence.toString();
-                break;
-        }
     }
 
     @Override // android.text.TextWatcher
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public /* synthetic */ b58(a68 a68Var, EditTextBoldCursor editTextBoldCursor, String str, byte b) {
-        this.a = b;
-        this.d = a68Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void g(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

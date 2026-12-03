@@ -7,7 +7,7 @@ import android.util.Log;
 import java.io.UnsupportedEncodingException;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class dye extends lad implements IInterface {
     public final int b;
@@ -22,7 +22,7 @@ public abstract class dye extends lad implements IInterface {
         try {
             return str.getBytes("ISO-8859-1");
         } catch (UnsupportedEncodingException e) {
-            a37.c(e);
+            c37.c(e);
             return null;
         }
     }
@@ -32,9 +32,9 @@ public abstract class dye extends lad implements IInterface {
     @Override // lad
     public final boolean d(int i, Parcel parcel, Parcel parcel2) {
         if (i == 1) {
-            yv7 yv7Var = new yv7(T());
+            zv7 zv7Var = new zv7(T());
             parcel2.writeNoException();
-            vrd.b(parcel2, yv7Var);
+            vrd.b(parcel2, zv7Var);
             return true;
         }
         if (i != 2) {
@@ -50,7 +50,7 @@ public abstract class dye extends lad implements IInterface {
             try {
                 dye dyeVar = (dye) obj;
                 if (dyeVar.b == this.b) {
-                    return Arrays.equals(T(), (byte[]) yv7.U(new yv7(dyeVar.T())));
+                    return Arrays.equals(T(), (byte[]) zv7.U(new zv7(dyeVar.T())));
                 }
             } catch (RemoteException e) {
                 Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);

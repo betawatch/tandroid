@@ -1,57 +1,90 @@
 // default package
 
 import android.os.Bundle;
-import android.os.IBinder;
-import java.util.Arrays;
+import android.os.SharedMemory;
+import android.system.OsConstants;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class i41 {
-    public static final int b = m61.a;
-    public final d41 a;
+    public final SharedMemory a;
 
-    public i41(byte[] bArr) {
-        fs5 p = is5.p();
-        int length = bArr.length;
-        int i = b;
-        int g = gic.g(length, i);
-        for (int i2 = 0; i2 < g; i2++) {
-            Bundle bundle = new Bundle();
-            int i3 = i2 * i;
-            bundle.putByteArray("bytes", Arrays.copyOfRange(bArr, i3, Math.min(i3 + i, bArr.length)));
-            p.c(bundle);
-        }
-        this.a = new d41(p.f());
+    public i41(SharedMemory sharedMemory) {
+        this.a = sharedMemory;
     }
 
-    public static byte[] a(Bundle bundle) {
-        IBinder binder = bundle.getBinder(j41.g);
-        if (binder != null) {
-            try {
-                is5 a = d41.a(binder);
-                if (a.isEmpty()) {
-                    return gic.b;
-                }
-                byte[] byteArray = ((Bundle) xwe.b(a)).getByteArray("bytes");
-                if (byteArray != null) {
-                    int size = a.size() - 1;
-                    int i = b;
-                    int i2 = size * i;
-                    byte[] bArr = new byte[byteArray.length + i2];
-                    System.arraycopy(byteArray, 0, bArr, i2, byteArray.length);
-                    for (int i3 = 0; i3 < size; i3++) {
-                        byte[] byteArray2 = ((Bundle) a.get(i3)).getByteArray("bytes");
-                        if (byteArray2 != null && byteArray2.length == i) {
-                            System.arraycopy(byteArray2, 0, bArr, i3 * i, i);
-                        }
-                    }
-                    return bArr;
-                }
-            } catch (RuntimeException e) {
-                amd.g("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
-                return null;
-            }
+    public static i41 a(byte[] bArr) {
+        SharedMemory sharedMemory;
+        try {
+            sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
+        } catch (Exception e) {
+            e = e;
+            sharedMemory = null;
         }
-        return null;
+        try {
+            ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
+            mapReadWrite.put(bArr);
+            SharedMemory.unmap(mapReadWrite);
+            sharedMemory.setProtect(OsConstants.PROT_READ);
+            return new i41(sharedMemory);
+        } catch (Exception e2) {
+            e = e2;
+            amd.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
+            if (sharedMemory != null) {
+                sharedMemory.close();
+            }
+            return null;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x003c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static byte[] b(Bundle bundle) {
+        ByteBuffer byteBuffer;
+        Throwable th;
+        SharedMemory sharedMemory = (SharedMemory) bundle.getParcelable(k41.f);
+        if (sharedMemory == null) {
+            return null;
+        }
+        try {
+            byteBuffer = sharedMemory.mapReadOnly();
+            try {
+                try {
+                    byte[] bArr = new byte[sharedMemory.getSize()];
+                    byteBuffer.get(bArr);
+                    SharedMemory.unmap(byteBuffer);
+                    sharedMemory.close();
+                    return bArr;
+                } catch (Exception e) {
+                    e = e;
+                    amd.g("BundleableByteArray", "Failed to read byte array from shared memory", e);
+                    if (byteBuffer != null) {
+                        SharedMemory.unmap(byteBuffer);
+                    }
+                    sharedMemory.close();
+                    return null;
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                if (byteBuffer != null) {
+                    SharedMemory.unmap(byteBuffer);
+                }
+                sharedMemory.close();
+                throw th;
+            }
+        } catch (Exception e2) {
+            e = e2;
+            byteBuffer = null;
+        } catch (Throwable th3) {
+            byteBuffer = null;
+            th = th3;
+            if (byteBuffer != null) {
+            }
+            sharedMemory.close();
+            throw th;
+        }
     }
 }

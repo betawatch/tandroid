@@ -2,264 +2,60 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.ui.SessionsActivity;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class r1a extends lc9 {
-    public final /* synthetic */ byte f3;
-    public final /* synthetic */ Object g3;
+public final class r1a extends TextView {
+    private final Path a;
+    public final RectF b;
+    public final Paint c;
+    public final /* synthetic */ a2a d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ r1a(byte b, Context context, Object obj) {
-        super(context, null);
-        this.f3 = b;
-        this.g3 = obj;
-    }
-
-    @Override // lc9
-    public final boolean L0(View view, float f, float f2) {
-        switch (this.f3) {
-            case 4:
-                return true;
-            case 7:
-                if (!((uoc) this.g3).n) {
-                    return true;
-                }
-                int M = ol.M(6.0f);
-                RectF rectF = ((soc) view).c;
-                float f3 = M;
-                return rectF.left - f3 >= f || rectF.right + f3 <= f;
-            default:
-                return super.L0(view, f, f2);
-        }
-    }
-
-    @Override // lc9
-    public final boolean W0() {
-        switch (this.f3) {
-            case 6:
-                return getAdapter() != null && ((xhc) this.g3).x1 && getAdapter().b() <= 2;
-            default:
-                return super.W0();
-        }
-    }
-
-    @Override // lc9
-    public final Integer a1(int i) {
-        int i2;
-        switch (this.f3) {
-            case 0:
-                return 0;
-            case 1:
-            default:
-                return super.a1(i);
-            case 2:
-                i2 = ((SessionsActivity) this.g3).terminateAllSessionsRow;
-                rtb rtbVar = this.o2;
-                return i == i2 ? Integer.valueOf(wtb.p1(0.1f, wtb.v0(wtb.p7, rtbVar))) : Integer.valueOf(wtb.v0(wtb.i6, rtbVar));
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        switch (this.f3) {
-            case 7:
-                super.addView(view, i, layoutParams);
-                if (!((uoc) this.g3).W) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                    view.setAlpha(1.0f);
-                    break;
-                } else {
-                    view.setScaleX(0.3f);
-                    view.setScaleY(0.3f);
-                    view.setAlpha(0.0f);
-                    break;
-                }
-            default:
-                super.addView(view, i, layoutParams);
-                break;
-        }
-    }
-
-    @Override // lc9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.f3) {
-            case 1:
-                yk3 yk3Var = (yk3) this.g3;
-                u86 u86Var = yk3Var.f0;
-                yd3 yd3Var = yk3Var.d0;
-                r2a r2aVar = yk3Var.e0;
-                if (r2aVar != null && yd3Var != null && u86Var != null && r2aVar.n0) {
-                    canvas.save();
-                    invalidate();
-                    int b = r2aVar.b() - 1;
-                    int i = 0;
-                    while (true) {
-                        if (i < getChildCount()) {
-                            View childAt = getChildAt(i);
-                            if (RecyclerView.S(childAt) == b) {
-                                canvas.clipRect(0.0f, 0.0f, getWidth(), childAt.getTranslationY() + childAt.getBottom());
-                            } else {
-                                i++;
-                            }
-                        }
-                    }
-                }
-                super.dispatchDraw(canvas);
-                if (r2aVar != null && yd3Var != null && u86Var != null && r2aVar.n0) {
-                    canvas.restore();
-                }
-                if (r2aVar != null && r2aVar.p0 != null) {
-                    canvas.save();
-                    canvas.translate(r2aVar.p0.getLeft(), r2aVar.p0.getTranslationY() + r2aVar.p0.getTop());
-                    r2aVar.p0.draw(canvas);
-                    canvas.restore();
-                    break;
-                }
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // lc9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 0:
-                LinearLayout linearLayout = ((z1a) this.g3).f;
-                if (linearLayout == null || linearLayout.getAlpha() <= 0.5f) {
-                    break;
-                }
-                break;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.f3) {
-            case 5:
-                mab mabVar = (mab) this.g3;
-                qp qpVar = mabVar.b2;
-                if (!(view instanceof q8b) || !mabVar.H1) {
-                    break;
-                } else {
-                    int b = mabVar.i1.U(view).b();
-                    canvas.save();
-                    ArrayList arrayList = (ArrayList) qpVar.d;
-                    canvas.rotate(arrayList.isEmpty() ? 0.0f : ((Float) arrayList.get(b - ((b / 6) * 6))).floatValue(), (view.getMeasuredWidth() / 2.0f) + view.getLeft(), (view.getMeasuredHeight() / 2.0f) + view.getTop());
-                    ArrayList arrayList2 = (ArrayList) qpVar.e;
-                    float floatValue = arrayList2.isEmpty() ? 0.0f : ((Float) arrayList2.get(b - ((b / 6) * 6))).floatValue();
-                    ArrayList arrayList3 = (ArrayList) qpVar.f;
-                    canvas.translate(floatValue, arrayList3.isEmpty() ? 0.0f : ((Float) arrayList3.get(b - ((b / 6) * 6))).floatValue());
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    invalidate();
-                    break;
-                }
-                break;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        byte b = this.f3;
-        rtb rtbVar = this.o2;
-        Object obj = this.g3;
-        switch (b) {
-            case 3:
-                return super.onInterceptTouchEvent(motionEvent) || oy2.e().h(motionEvent, ((spa) obj).h1, null, rtbVar);
-            case 4:
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-            case 5:
-                mab mabVar = (mab) obj;
-                if (mabVar.H1) {
-                    return super.onInterceptTouchEvent(motionEvent);
-                }
-                return super.onInterceptTouchEvent(motionEvent) || oy2.e().h(motionEvent, mabVar.i1, mabVar.c2, rtbVar);
-        }
-    }
-
-    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.f3) {
-            case 4:
-                ((xwa) this.g3).y0();
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        byte b = this.f3;
-        Object obj = this.g3;
-        switch (b) {
-            case 3:
-                if (!((spa) obj).m1) {
-                    super.requestLayout();
-                    break;
-                }
-                break;
-            case 4:
-            default:
-                super.requestLayout();
-                break;
-            case 5:
-                if (!((mab) obj).W1) {
-                    super.requestLayout();
-                    break;
-                }
-                break;
-        }
+    public r1a(a2a a2aVar, Context context) {
+        super(context);
+        this.d = a2aVar;
+        this.a = new Path();
+        this.b = new RectF();
+        this.c = new Paint();
     }
 
     @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.f3) {
-            case 7:
-                super.setAlpha(f);
-                ((uoc) this.g3).invalidate();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        int p1 = wtb.p1(0.15f, wtb.v0(wtb.o6, this.d.c));
+        Paint paint = this.c;
+        paint.setColor(p1);
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, width, height);
+        Path path = this.a;
+        Paint paint2 = ha9.S;
+        ha9.h(rectF, pl.P, path);
+        canvas.drawPath(this.a, paint);
+        super.dispatchDraw(canvas);
     }
 
-    @Override // lc9, android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.f3) {
-            case 6:
-                super.setTranslationY(f);
-                getLocationInWindow(new int[2]);
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int width = getWidth();
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            a2a a2aVar = this.d;
+            if (i5 >= a2aVar.getChildCount()) {
+                setPivotX((width + i6) / 2.0f);
+                return;
+            } else {
+                width = Math.min(width, a2aVar.getChildAt(i5).getLeft());
+                i6 = Math.max(i6, a2aVar.getChildAt(i5).getRight());
+                i5++;
+            }
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ r1a(KeyEvent.Callback callback, Context context, rtb rtbVar, byte b) {
-        super(context, rtbVar);
-        this.f3 = b;
-        this.g3 = callback;
     }
 }

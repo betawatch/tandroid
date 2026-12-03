@@ -1,21 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class yr8 {
-    public final sp4 a;
-    public final long b;
+public final /* synthetic */ class yr8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ds8 b;
 
-    public yr8(as8 as8Var, sp4 sp4Var) {
-        long length;
-        this.a = sp4Var;
-        long length2 = ((as8Var.b.length() + as8Var.a.length()) << 1) + 128;
-        f66 f66Var = (f66) sp4Var.b;
-        if (f66Var == null) {
-            length = 1024;
-        } else {
-            length = (((int[]) f66Var.c) == null ? 0L : ((int[]) f66Var.c).length << 2) + (((int[]) f66Var.b).length << 2) + 64;
+    public /* synthetic */ yr8(ds8 ds8Var, byte b) {
+        this.a = b;
+        this.b = ds8Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ds8 ds8Var = this.b;
+        switch (b) {
+            case 0:
+                ul2 ul2Var = ds8Var.h;
+                if (ul2Var != null) {
+                    ul2Var.close();
+                    break;
+                }
+                break;
+            default:
+                ds8Var.a();
+                break;
         }
-        this.b = length2 + length;
     }
 }

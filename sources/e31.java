@@ -1,71 +1,66 @@
 // default package
 
-import org.telegram.messenger.support.SparseLongArray;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class e31 extends a31 implements zr7 {
-    public final b31 d;
-    public SparseLongArray e;
-    public final e f;
-    public final int h;
-    public t31 n;
+public final class e31 implements r99 {
+    public final /* synthetic */ f31 a;
 
-    public e31(int i, e eVar) {
-        super(eVar.getContext(), eVar.getResourceProvider());
-        this.f = eVar;
-        this.h = i;
-        this.b.setLayoutParams(sye.i(-2.0f, -2.0f, 8388659, 56.0f, 6.0f, 8.0f, 0.0f));
-        this.a.setLayoutParams(sye.h(56.0f, 48.0f, 8388659));
-        b31 b31Var = new b31(this, eVar, getContext(), eVar.getCurrentAccount(), eVar.getResourceProvider());
-        this.d = b31Var;
-        b31Var.setPadding(ol.M(4.0f), ol.M(24.0f), ol.M(4.0f), ol.M(0.0f));
-        this.d.setDelegate(new d31(this));
-        this.d.setTop(true);
-        this.d.setClipChildren(false);
-        this.d.setClipToPadding(false);
-        this.d.setVisibility(0);
-        this.d.setBubbleOffset(-ol.M(80.0f));
-        this.d.setHint(of6.M0(2131745590, null));
-        addView(this.d, sye.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
-        this.d.m(null, null, true);
+    public e31(f31 f31Var) {
+        this.a = f31Var;
     }
 
-    @Override // zr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ds7.l3) {
-            this.e = (SparseLongArray) objArr[0];
+    @Override // r99
+    public final void k(View view, ga9 ga9Var, boolean z, boolean z2) {
+        f31 f31Var = this.a;
+        e eVar = f31Var.f;
+        if (f31Var.e == null) {
+            return;
         }
-    }
-
-    @Override // x21
-    public int getMeasuredBackgroundHeight() {
-        return ol.M(30.0f) + this.b.getMeasuredHeight();
-    }
-
-    public final void j() {
-        if (this.d.getReactionsWindow() != null) {
-            this.d.b();
-            if (this.d.getReactionsWindow().a != null) {
-                this.d.getReactionsWindow().a.animate().alpha(0.0f).setDuration(180L).start();
-            }
+        boolean z3 = (eVar instanceof cw1) && ((cw1) eVar).a() == ygc.h(eVar.getCurrentAccount()).e();
+        int i = 0;
+        for (int i2 = 0; i2 < f31Var.e.size(); i2++) {
+            int keyAt = f31Var.e.keyAt(i2);
+            TLRPC.Message message = new TLRPC.Message();
+            message.dialog_id = eVar.getUserConfig().e();
+            message.id = keyAt;
+            u87 u87Var = new u87(eVar.getCurrentAccount(), message, false, false);
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(ga9Var);
+            eVar.getSendMessagesHelper().r0(u87Var, arrayList, ga9Var, false, false, f31Var.f, null);
+            i = message.id;
         }
+        f31Var.j();
+        u31.e();
+        pl.f3(new d31(this, ga9Var, !z3, eVar.getCurrentAccount(), i), 300L);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ds7.f(xgc.t0).b(this, ds7.l3);
+    @Override // r99
+    public final boolean l() {
+        return true;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ds7.f(xgc.t0).n(this, ds7.l3);
+    @Override // r99
+    public final boolean m() {
+        return false;
     }
 
-    public void setBulletin(t31 t31Var) {
-        this.n = t31Var;
+    @Override // r99
+    public final boolean u() {
+        return false;
+    }
+
+    @Override // r99
+    public final void r() {
+    }
+
+    @Override // r99
+    public final void p(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

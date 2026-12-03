@@ -1,17 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class p40 extends Exception {
-    public final cr4 a;
+import j$.util.Objects;
 
-    public p40(Exception exc, cr4 cr4Var) {
-        super(exc);
-        this.a = cr4Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class p40 {
+    public final er4 a;
+    public final gs5 b;
+    public final wxb c;
+    public final t37 d;
+
+    public p40(hea heaVar) {
+        this.a = (er4) heaVar.a;
+        this.b = (gs5) heaVar.b;
+        this.c = (wxb) heaVar.c;
+        this.d = (t37) heaVar.d;
     }
 
-    public p40(String str, cr4 cr4Var) {
-        super(str);
-        this.a = cr4Var;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof p40)) {
+            return false;
+        }
+        p40 p40Var = (p40) obj;
+        return this.a.equals(p40Var.a) && Objects.equals(this.b, p40Var.b) && this.c.equals(p40Var.c) && Objects.equals(this.d, p40Var.d);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 961;
+        gs5 gs5Var = this.b;
+        int hashCode2 = (this.c.hashCode() + ((hashCode + (gs5Var == null ? 0 : gs5Var.hashCode())) * 31)) * 31;
+        t37 t37Var = this.d;
+        return hashCode2 + (t37Var != null ? t37Var.hashCode() : 0);
     }
 }

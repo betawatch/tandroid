@@ -1,44 +1,35 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class f90 extends b13 {
-    public final List a;
+public final class f90 extends a13 {
+    public final String a;
     public final String b;
 
-    public f90(String str, List list) {
-        this.a = list;
-        this.b = str;
+    public f90(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof b13)) {
+        if (!(obj instanceof a13)) {
             return false;
         }
-        f90 f90Var = (f90) ((b13) obj);
-        if (!this.a.equals(f90Var.a)) {
-            return false;
-        }
-        String str = f90Var.b;
-        String str2 = this.b;
-        return str2 == null ? str == null : str2.equals(str);
+        f90 f90Var = (f90) ((a13) obj);
+        return this.a.equals(f90Var.a) && this.b.equals(f90Var.b);
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        return hashCode ^ (str == null ? 0 : str.hashCode());
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("FilesPayload{files=");
+        StringBuilder sb = new StringBuilder("CustomAttribute{key=");
         sb.append(this.a);
-        sb.append(", orgId=");
-        return z00.k(sb, this.b, "}");
+        sb.append(", value=");
+        return a10.k(sb, this.b, "}");
     }
 }

@@ -1,50 +1,44 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class qbc extends lc9 {
-    public final /* synthetic */ xbc f3;
-    public final /* synthetic */ acc g3;
+public final class qbc extends n1a {
+    public final /* synthetic */ bcc f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qbc(acc accVar, Context context, xbc xbcVar) {
-        super(context, null);
-        this.g3 = accVar;
-        this.f3 = xbcVar;
+    public qbc(bcc bccVar, Context context, stb stbVar) {
+        super(context, 14.0f, stbVar);
+        this.f = bccVar;
     }
 
-    @Override // lc9
-    public final boolean I0(float f) {
-        return f >= ((float) (ol.M(58.0f) + this.g3.F));
-    }
-
-    @Override // lc9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        this.g3.G = true;
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return super.onInterceptTouchEvent(motionEvent) || this.f3.d(this, motionEvent);
-    }
-
-    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.g3.M != null) {
-            return false;
+    @Override // n1a
+    public final void a(String str) {
+        uab uabVar = this.f.w;
+        tab tabVar = uabVar.T;
+        int i = uabVar.c;
+        if (uabVar.O != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(uabVar.O, true);
+            uabVar.O = 0;
         }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.g3.I) {
-            return;
+        if (uabVar.P != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(uabVar.P, true);
+            uabVar.P = 0;
         }
-        super.requestLayout();
+        if (TextUtils.isEmpty(str)) {
+            uabVar.S = null;
+            uabVar.G.clear();
+            uabVar.J.clear();
+            uabVar.F.clear();
+            uabVar.e.b(false);
+            uabVar.f();
+        } else {
+            uabVar.S = str.toLowerCase();
+        }
+        pl.r(tabVar);
+        pl.f3(tabVar, 300L);
     }
 }

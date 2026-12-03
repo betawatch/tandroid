@@ -2,76 +2,36 @@
 
 import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class in2 extends kn4 {
-    public static int W;
-    public final /* synthetic */ byte V;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class in2 extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ in2(Context context, rtb rtbVar, byte b) {
-        super(context, rtbVar);
-        this.V = b;
+    static {
+        bec.h(new in2());
     }
 
-    @Override // kn4
-    public final int getColumnsCount() {
-        switch (this.V) {
-            case 1:
-            case 3:
-                return 3;
-            case 2:
-            default:
-                return super.getColumnsCount();
-        }
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        view.requestLayout();
     }
 
-    @Override // kn4
-    public final int getViewType() {
-        switch (this.V) {
-            case 3:
-                return 2;
-            default:
-                return super.getViewType();
-        }
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        jn2 jn2Var = new jn2(context, stbVar, (byte) 0);
+        jn2Var.setIsSingleCell(true);
+        jn2Var.setViewType(35);
+        return jn2Var;
     }
 
-    @Override // kn4, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.V) {
-            case 0:
-                int i3 = 0;
-                if (getParent() instanceof ViewGroup) {
-                    ViewGroup viewGroup = (ViewGroup) getParent();
-                    int i4 = 0;
-                    while (i3 < viewGroup.getChildCount()) {
-                        View childAt = viewGroup.getChildAt(i3);
-                        if ((childAt instanceof ryc) && childAt.getMeasuredHeight() > 0) {
-                            i4 = Math.max(i4, childAt.getMeasuredHeight());
-                        }
-                        i3++;
-                    }
-                    i3 = i4;
-                }
-                if (i3 <= 0) {
-                    i3 = W;
-                }
-                if (i3 > 0) {
-                    setMeasuredDimension(View.MeasureSpec.getSize(i), i3);
-                    break;
-                } else {
-                    super.onMeasure(i, i2);
-                    break;
-                }
-            case 1:
-            default:
-                super.onMeasure(i, i2);
-                break;
-            case 2:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), ol.M(104.0f));
-                break;
-        }
+    @Override // bec
+    public final boolean e(cec cecVar, cec cecVar2) {
+        return cecVar.d == cecVar2.d;
+    }
+
+    @Override // bec
+    public final boolean f() {
+        return false;
     }
 }

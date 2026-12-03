@@ -11,7 +11,7 @@ import android.text.StaticLayout;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class vwb {
     public final Paint a;
@@ -28,7 +28,7 @@ public final class vwb {
         this.b = new Paint(1);
         this.c = new Paint(1);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(ol.M(2.0f));
+        paint.setStrokeWidth(pl.M(2.0f));
     }
 
     public final void a(Canvas canvas, float f) {
@@ -43,23 +43,23 @@ public final class vwb {
         wwb wwbVar = this.f;
         ImageReceiver imageReceiver = wwbVar.Q;
         float f8 = wwbVar.e;
-        r77 r77Var = wwbVar.T;
-        r77 r77Var2 = wwbVar.S;
+        t77 t77Var = wwbVar.T;
+        t77 t77Var2 = wwbVar.S;
         float f9 = wwbVar.d;
         float f10 = wwbVar.c;
         byte b2 = wwbVar.L;
         RectF rectF = wwbVar.w;
         if (wwbVar.a0 || wwbVar.E != null) {
-            dg2 dg2Var = wwbVar.H;
+            eg2 eg2Var = wwbVar.H;
             f2 = 255.0f;
-            int v0 = wwbVar.H.a.l() ? wtb.v0(wtb.Fi, wwbVar.y) : ((g14) dg2Var.a.f.get(dg2Var.c)).j;
+            int v0 = wwbVar.H.a.l() ? wtb.v0(wtb.Fi, wwbVar.y) : ((h14) eg2Var.a.f.get(eg2Var.c)).j;
             Paint paint = this.a;
             paint.setColor(v0);
             paint.setAlpha((int) (wwbVar.N * f * 255.0f));
             f3 = 4.0f;
             f4 = 0.5f;
-            float A = ig4.A(1.0f, wwbVar.N, ol.M(4.0f), paint.getStrokeWidth() * 0.5f);
-            rectF.set(A, A, wwbVar.getWidth() - A, wwbVar.getHeight() - A);
+            float z = en4.z(1.0f, wwbVar.N, pl.M(4.0f), paint.getStrokeWidth() * 0.5f);
+            rectF.set(z, z, wwbVar.getWidth() - z, wwbVar.getHeight() - z);
             float f11 = wwbVar.a;
             canvas.drawRoundRect(rectF, f11, f11, paint);
         } else {
@@ -73,16 +73,16 @@ public final class vwb {
         Paint paint3 = this.c;
         paint3.setAlpha(i);
         rectF.set(f10, f10, wwbVar.getWidth() - f10, wwbVar.getHeight() - f10);
-        h14 h14Var = wwbVar.H.a;
-        if (h14Var != null) {
-            if (!h14Var.l()) {
+        i14 i14Var = wwbVar.H.a;
+        if (i14Var != null) {
+            if (!i14Var.l()) {
                 if (b2 != 4) {
                     if (b2 == 2) {
                         wwbVar.H.getClass();
                         return;
                     }
-                    float M = ol.M(8.0f) + f10;
-                    float M2 = ol.M(b2 == 3 ? 5.0f : 22.0f) + f10;
+                    float M = pl.M(8.0f) + f10;
+                    float M2 = pl.M(b2 == 3 ? 5.0f : 22.0f) + f10;
                     if (b2 == 0 || b2 == 3) {
                         f5 = f8;
                         rectF.set(M2, M, ((b2 == 3 ? 1.2f : 1.0f) * f5) + M2, M + f9);
@@ -101,13 +101,13 @@ public final class vwb {
                     } else {
                         f7 = 2.0f;
                         f6 = f9;
-                        r77Var2.setBounds((int) rectF.left, ((int) rectF.top) - ol.M(2.0f), ol.M(f3) + ((int) rectF.right), ol.M(2.0f) + ((int) rectF.bottom));
-                        r77Var2.Q = (int) (rectF.height() * f4);
-                        r77Var2.c(canvas, paint2);
+                        t77Var2.setBounds((int) rectF.left, ((int) rectF.top) - pl.M(2.0f), pl.M(f3) + ((int) rectF.right), pl.M(2.0f) + ((int) rectF.bottom));
+                        t77Var2.Q = (int) (rectF.height() * f4);
+                        t77Var2.c(canvas, paint2);
                     }
                     if (b2 == 0 || b2 == 3) {
-                        float M3 = f10 + ol.M(5.0f);
-                        float M4 = f6 + ol.M(f3) + M;
+                        float M3 = f10 + pl.M(5.0f);
+                        float M4 = f6 + pl.M(f3) + M;
                         b = 3;
                         rectF.set(M3, M4, (f5 * (b2 == 3 ? 0.8f : 1.0f)) + M3, M4 + f6);
                     } else {
@@ -115,9 +115,9 @@ public final class vwb {
                         b = 3;
                     }
                     if (b2 != 0 && b2 != b) {
-                        r77Var.setBounds(((int) rectF.left) - ol.M(f3), ((int) rectF.top) - ol.M(f7), (int) rectF.right, ol.M(f7) + ((int) rectF.bottom));
-                        r77Var.Q = (int) (rectF.height() * f4);
-                        r77Var.c(canvas, paint3);
+                        t77Var.setBounds(((int) rectF.left) - pl.M(f3), ((int) rectF.top) - pl.M(f7), (int) rectF.right, pl.M(f7) + ((int) rectF.bottom));
+                        t77Var.Q = (int) (rectF.height() * f4);
+                        t77Var.c(canvas, paint3);
                         return;
                     }
                     canvas.drawRoundRect(rectF, rectF.height() * f4, rectF.height() * f4, paint3);
@@ -125,7 +125,7 @@ public final class vwb {
                         float centerY = rectF.centerY();
                         float height = (rectF.height() / f7) + rectF.left;
                         float height2 = rectF.right - (rectF.height() / f7);
-                        rectF.set(height - ol.M(8.0f), centerY - ol.M(8.0f), height + ol.M(8.0f), ol.M(8.0f) + centerY);
+                        rectF.set(height - pl.M(8.0f), centerY - pl.M(8.0f), height + pl.M(8.0f), pl.M(8.0f) + centerY);
                         imageReceiver.k0(rectF);
                         imageReceiver.h(canvas, null);
                         Drawable drawable = this.e;
@@ -135,7 +135,7 @@ public final class vwb {
                         }
                         int i2 = (int) height2;
                         int i3 = (int) centerY;
-                        drawable.setBounds(i2 - ol.M(8.0f), i3 - ol.M(8.0f), ol.M(8.0f) + i2, ol.M(8.0f) + i3);
+                        drawable.setBounds(i2 - pl.M(8.0f), i3 - pl.M(8.0f), pl.M(8.0f) + i2, pl.M(8.0f) + i3);
                         this.e.draw(canvas);
                         return;
                     }
@@ -150,14 +150,14 @@ public final class vwb {
             canvas.drawRoundRect(rectF, f12, f12, wwbVar.s);
             canvas.save();
             noThemeStaticLayout = wwbVar.getNoThemeStaticLayout();
-            canvas.translate((wwbVar.getWidth() - noThemeStaticLayout.getWidth()) * f4, ol.M(18.0f));
+            canvas.translate((wwbVar.getWidth() - noThemeStaticLayout.getWidth()) * f4, pl.M(18.0f));
             noThemeStaticLayout.draw(canvas);
             canvas.restore();
         }
     }
 
     public final void b(Canvas canvas, float f) {
-        h14 h14Var;
+        i14 i14Var;
         Path path;
         int[] iArr;
         int i;
@@ -165,8 +165,8 @@ public final class vwb {
         float f2 = wwbVar.b;
         Paint paint = wwbVar.r;
         if (this.d == null) {
-            dg2 dg2Var = wwbVar.H;
-            if (dg2Var == null || (h14Var = dg2Var.a) == null || !h14Var.l() || wwbVar.O == null) {
+            eg2 eg2Var = wwbVar.H;
+            if (eg2Var == null || (i14Var = eg2Var.a) == null || !i14Var.l() || wwbVar.O == null) {
                 canvas.drawRoundRect(wwbVar.w, f2, f2, wwbVar.s);
                 return;
             }
@@ -194,11 +194,11 @@ public final class vwb {
         this.d.setAlpha((int) (255.0f * f));
         this.d.draw(canvas);
         Drawable drawable2 = this.d;
-        if ((drawable2 instanceof ColorDrawable) || ((drawable2 instanceof ml7) && (i = (iArr = ((ml7) drawable2).a)[0]) == iArr[1] && i == iArr[2] && i == iArr[3])) {
+        if ((drawable2 instanceof ColorDrawable) || ((drawable2 instanceof nl7) && (i = (iArr = ((nl7) drawable2).a)[0]) == iArr[1] && i == iArr[2] && i == iArr[3])) {
             int alpha = paint.getAlpha();
             paint.setAlpha((int) (alpha * f));
             float f3 = wwbVar.c;
-            RectF rectF = ol.P;
+            RectF rectF = pl.P;
             rectF.set(f3, f3, wwbVar.getWidth() - f3, wwbVar.getHeight() - f3);
             canvas.drawRoundRect(rectF, f2, f2, paint);
             paint.setAlpha(alpha);

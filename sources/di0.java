@@ -2,25 +2,21 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import j$.util.Objects;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class di0 extends c4 {
-    public static final Parcelable.Creator<di0> CREATOR = new jcd((byte) 21);
+    public static final Parcelable.Creator<di0> CREATOR = new jcd((byte) 20);
     public final boolean a;
-    public final byte[] b;
-    public final String c;
+    public final String b;
 
-    public di0(boolean z, byte[] bArr, String str) {
+    public di0(String str, boolean z) {
         if (z) {
-            u2f.h(bArr);
             u2f.h(str);
         }
         this.a = z;
-        this.b = bArr;
-        this.c = str;
+        this.b = str;
     }
 
     public final boolean equals(Object obj) {
@@ -31,11 +27,11 @@ public final class di0 extends c4 {
             return false;
         }
         di0 di0Var = (di0) obj;
-        return this.a == di0Var.a && Arrays.equals(this.b, di0Var.b) && Objects.equals(this.c, di0Var.c);
+        return this.a == di0Var.a && p1f.a(this.b, di0Var.b);
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(this.b) + (Objects.hash(Boolean.valueOf(this.a), this.c) * 31);
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
     }
 
     @Override // android.os.Parcelable
@@ -43,8 +39,7 @@ public final class di0 extends c4 {
         int r = v4f.r(parcel, 20293);
         v4f.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
-        v4f.c(parcel, 2, this.b);
-        v4f.l(parcel, 3, this.c);
+        v4f.l(parcel, 2, this.b);
         v4f.s(parcel, r);
     }
 }

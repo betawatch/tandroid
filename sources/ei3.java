@@ -1,56 +1,43 @@
 // default package
 
-import android.os.Bundle;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ei3 implements Runnable {
+public final /* synthetic */ class ei3 implements qic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gk3 b;
+    public final /* synthetic */ int b;
 
-    public /* synthetic */ ei3(gk3 gk3Var, byte b) {
+    public /* synthetic */ ei3(int i, byte b) {
         this.a = b;
-        this.b = gk3Var;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        int i2;
+    @Override // qic
+    public final void a(Object obj) {
+        ArrayList<TLRPC.EmojiGroup> arrayList;
         byte b = this.a;
-        gk3 gk3Var = this.b;
+        int i = this.b;
         switch (b) {
             case 0:
-                rl3 rl3Var = gk3Var.P0;
-                if (!rl3Var.M || !rl3Var.v3().H()) {
-                    rl3Var.R4(true, true);
-                    break;
-                } else {
-                    rl3Var.F0.h();
-                    break;
-                }
-                break;
-            case 1:
-                gk3Var.P0.F0.j(0L);
-                break;
-            case 2:
-                Bundle bundle = new Bundle();
-                rl3 rl3Var2 = gk3Var.P0;
-                i = ((e) rl3Var2).currentAccount;
-                bundle.putLong("dialog_id", xgc.h(i).e());
-                bundle.putInt(TeXSymbolParser.TYPE_ATTR, 1);
-                bundle.putInt("start_from", 9);
-                rl3Var2.presentFragment(new cq6(bundle, null));
+                ni3 ni3Var = (ni3) ((View) obj);
+                ni3Var.invalidate();
+                ni3Var.E.setTextColor(i);
                 break;
             default:
-                Bundle bundle2 = new Bundle();
-                rl3 rl3Var3 = gk3Var.P0;
-                i2 = ((e) rl3Var3).currentAccount;
-                bundle2.putLong("dialog_id", xgc.h(i2).e());
-                bundle2.putInt(TeXSymbolParser.TYPE_ATTR, 1);
-                rl3Var3.presentFragment(new cq6(bundle2, null));
+                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
+                if (tL_messages_emojiGroups != null && (arrayList = tL_messages_emojiGroups.groups) != null) {
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        TLRPC.EmojiGroup emojiGroup = arrayList.get(i2);
+                        i2++;
+                        em.g(i).b(emojiGroup.icon_emoji_id, null);
+                    }
+                    break;
+                }
                 break;
         }
     }

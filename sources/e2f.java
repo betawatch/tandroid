@@ -7,7 +7,7 @@ import android.os.Build;
 import android.os.Process;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class e2f {
     public static int a(Context context, String str, int i, int i2, String str2) {
@@ -29,7 +29,7 @@ public abstract class e2f {
                     AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService(AppOpsManager.class);
                     noteProxyOpNoThrow = appOpsManager == null ? 1 : appOpsManager.checkOpNoThrow(permissionToOp, Binder.getCallingUid(), str2);
                     if (noteProxyOpNoThrow == 0) {
-                        noteProxyOpNoThrow = appOpsManager != null ? appOpsManager.checkOpNoThrow(permissionToOp, i2, ds.i(context)) : 1;
+                        noteProxyOpNoThrow = appOpsManager != null ? appOpsManager.checkOpNoThrow(permissionToOp, i2, es.i(context)) : 1;
                     }
                 } else {
                     noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);

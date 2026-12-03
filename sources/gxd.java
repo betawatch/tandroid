@@ -9,9 +9,9 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 import java.io.IOException;
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gxd implements r9, bf9, sje, hgd {
+public final /* synthetic */ class gxd implements r9, cf9, sje, hgd {
     public Object a;
 
     public /* synthetic */ gxd(Object obj) {
@@ -26,9 +26,9 @@ public final /* synthetic */ class gxd implements r9, bf9, sje, hgd {
         throw new IOException("data item not completed, stackSize: " + arrayDeque.size() + " scope: " + c());
     }
 
-    @Override // bf9
+    @Override // cf9
     public final void accept(Object obj, Object obj2) {
-        n74 n74Var = (n74) this.a;
+        o74 o74Var = (o74) this.a;
         zxe zxeVar = new zxe((TaskCompletionSource) obj2, (byte) 0);
         x9e x9eVar = (x9e) ((hbf) obj).k();
         Parcel obtain = Parcel.obtain();
@@ -36,7 +36,7 @@ public final /* synthetic */ class gxd implements r9, bf9, sje, hgd {
         int i = hsd.a;
         obtain.writeStrongBinder(zxeVar);
         obtain.writeInt(1);
-        n74Var.writeToParcel(obtain, 0);
+        o74Var.writeToParcel(obtain, 0);
         x9eVar.a(obtain, 2);
     }
 
@@ -50,7 +50,7 @@ public final /* synthetic */ class gxd implements r9, bf9, sje, hgd {
                     c = -2;
                 }
             }
-            StringBuilder o = np8.o(j, "expected non-string scope or scope ", " but found ");
+            StringBuilder o = op8.o(j, "expected non-string scope or scope ", " but found ");
             o.append(c);
             throw new IOException(o.toString());
         }
@@ -124,7 +124,7 @@ public final /* synthetic */ class gxd implements r9, bf9, sje, hgd {
                 return sjeVar.zzb(cls);
             }
         }
-        qkc.e("No factory is available for message type: ".concat(cls.getName()));
+        rkc.e("No factory is available for message type: ".concat(cls.getName()));
         return null;
     }
 

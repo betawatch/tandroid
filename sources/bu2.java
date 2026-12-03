@@ -1,9 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.function.LongSupplier;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class bu2 extends am6 {
-    public final String toString() {
-        return this.a + "=" + f();
+public final class bu2 extends rt2 {
+    public long d;
+    public long e;
+    public long f;
+
+    public final cu2 u(fu2 fu2Var) {
+        long j = this.d;
+        r(j >= this.e && j <= this.f, Long.valueOf(j));
+        final long j2 = this.d;
+        cu2 cu2Var = new cu2(s(), new LongSupplier() { // from class: au2
+            @Override // java.util.function.LongSupplier
+            public final long getAsLong() {
+                return j2;
+            }
+        }, this.e, this.f, this.a);
+        q(fu2Var, cu2Var);
+        return cu2Var;
+    }
+
+    public final void v() {
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
     }
 }

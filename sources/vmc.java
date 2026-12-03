@@ -1,17 +1,34 @@
 // default package
 
-import android.view.View;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public interface vmc {
-    int A();
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class vmc implements NativeLifecycleLock.NativePointerRunnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoTrack b;
+    public final /* synthetic */ VideoSink c;
 
-    int K();
+    public /* synthetic */ vmc(VideoTrack videoTrack, VideoSink videoSink, byte b) {
+        this.a = b;
+        this.b = videoTrack;
+        this.c = videoSink;
+    }
 
-    View R(int i);
-
-    int T(View view);
-
-    int r(View view);
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        byte b = this.a;
+        VideoSink videoSink = this.c;
+        VideoTrack videoTrack = this.b;
+        switch (b) {
+            case 0:
+                videoTrack.lambda$removeSink$1(videoSink, j);
+                break;
+            default:
+                videoTrack.lambda$addSink$0(videoSink, j);
+                break;
+        }
+    }
 }

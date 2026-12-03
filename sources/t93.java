@@ -1,84 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.io.File;
+import java.util.LinkedHashSet;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class t93 extends tlb implements zu4 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ Object c;
+public final class t93 extends y26 implements lu4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ oa3 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ t93(Object obj, wy2 wy2Var, byte b) {
-        super(2, wy2Var);
-        this.a = b;
-        this.c = obj;
+    public /* synthetic */ t93(oa3 oa3Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = oa3Var;
     }
 
-    @Override // ng0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        switch (b) {
+    @Override // lu4
+    public final Object invoke() {
+        switch (this.b) {
             case 0:
-                return new t93((na3) obj2, wy2Var, (byte) 0);
+                return ((yf4) this.c.j.getValue()).c;
             default:
-                return new t93((wy5) obj2, wy2Var, (byte) 1);
-        }
-    }
-
-    @Override // zu4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        ffc ffcVar = ffc.a;
-        switch (b) {
-            case 0:
-                return ((t93) create((fp4) obj, (wy2) obj2)).invokeSuspend(ffcVar);
-            default:
-                return ((t93) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffcVar);
-        }
-    }
-
-    @Override // ng0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        sz2 sz2Var = sz2.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (!z) {
-                    j4f.b(obj);
-                    this.b = true;
-                    if (((na3) obj2).e(this) == sz2Var) {
-                        return sz2Var;
+                vf4 vf4Var = this.c.a;
+                File canonicalFile = ((File) vf4Var.c.invoke()).getCanonicalFile();
+                synchronized (vf4.e) {
+                    String absolutePath = canonicalFile.getAbsolutePath();
+                    LinkedHashSet linkedHashSet = vf4.d;
+                    if (linkedHashSet.contains(absolutePath)) {
+                        throw new IllegalStateException(("There are multiple DataStores active for the same file: " + absolutePath + ". You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).").toString());
                     }
-                } else {
-                    if (!z) {
-                        jnb.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    j4f.b(obj);
+                    absolutePath.getClass();
+                    linkedHashSet.add(absolutePath);
                 }
-                return ffc.a;
-            default:
-                boolean z2 = this.b;
-                if (!z2) {
-                    j4f.b(obj);
-                    ep4 data = ((wy5) obj2).c.a.getData();
-                    this.b = true;
-                    obj = qte.b(data, this);
-                    if (obj == sz2Var) {
-                        return sz2Var;
-                    }
-                } else {
-                    if (!z2) {
-                        jnb.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    j4f.b(obj);
-                }
-                sn7 sn7Var = (sn7) obj;
-                return sn7Var != null ? sn7Var.a() : b54.a;
+                return new yf4(canonicalFile, vf4Var.a, (jv5) vf4Var.b.invoke(canonicalFile), new uf4(canonicalFile, (byte) 0));
         }
     }
 }

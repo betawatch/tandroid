@@ -1,12 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class n84 implements vu4 {
-    public final /* synthetic */ int a;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class n84 implements ac6, m37 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    @Override // vu4
-    public final Object apply(Object obj) {
-        return Integer.valueOf(this.a);
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ n84(int i, il8 il8Var, il8 il8Var2) {
+        this.a = i;
+        this.b = il8Var;
+        this.c = il8Var2;
+    }
+
+    @Override // m37
+    public final void a(u07 u07Var, int i) {
+        ((q37) this.b).S(u07Var, i, this.a, (n37) this.c);
+    }
+
+    @Override // ac6
+    public final void invoke(Object obj) {
+        il8 il8Var = (il8) this.b;
+        il8 il8Var2 = (il8) this.c;
+        hl8 hl8Var = (hl8) obj;
+        byte b = this.a;
+        hl8Var.e(b);
+        hl8Var.A(b, il8Var, il8Var2);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ n84(q37 q37Var, int i, n37 n37Var) {
+        this.b = q37Var;
+        this.a = i;
+        this.c = n37Var;
     }
 }

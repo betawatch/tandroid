@@ -1,98 +1,114 @@
 // default package
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.CornerPathEffect;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.text.StaticLayout;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class uz9 extends Drawable {
-    public int a = ds7.d4;
-    public final /* synthetic */ ca6 b;
-    public final /* synthetic */ int[] c;
-    public final /* synthetic */ ld2 d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ Bitmap f;
-    public final /* synthetic */ RectF g;
-    public final /* synthetic */ Paint h;
-    public final /* synthetic */ Paint i;
-    public final /* synthetic */ StaticLayout j;
+    public final /* synthetic */ byte a;
+    public int b;
+    public final /* synthetic */ Paint c;
+    public final Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public uz9(ca6 ca6Var, int[] iArr, ld2 ld2Var, int[] iArr2, Bitmap bitmap, RectF rectF, Paint paint, Paint paint2, StaticLayout staticLayout) {
-        this.b = ca6Var;
-        this.c = iArr;
-        this.d = ld2Var;
-        this.e = iArr2;
-        this.f = bitmap;
-        this.g = rectF;
-        this.h = paint;
-        this.i = paint2;
-        this.j = staticLayout;
+    public uz9(View view, View view2, int i, Paint paint) {
+        this.a = (byte) 1;
+        this.e = view;
+        this.f = view2;
+        this.b = i;
+        this.c = paint;
+        this.d = new RectF();
     }
 
     @Override // android.graphics.drawable.Drawable
     public final void draw(Canvas canvas) {
-        if (this.a <= 0) {
-            return;
+        byte b = this.a;
+        Paint paint = this.c;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                ea6 ea6Var = (ea6) obj3;
+                if (this.b > 0) {
+                    RectF rectF = pl.P;
+                    rectF.set(getBounds());
+                    float f = rectF.left;
+                    CornerPathEffect cornerPathEffect = ea6.w;
+                    rectF.left = f - (pl.M(5.0f) / 2.0f);
+                    canvas.save();
+                    canvas.saveLayerAlpha(rectF, this.b, 31);
+                    int[] iArr = (int[]) obj2;
+                    canvas.translate(iArr[0], iArr[1]);
+                    canvas.drawPath(ea6Var, paint);
+                    canvas.clipPath(ea6Var);
+                    ((StaticLayout) obj).draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
+            default:
+                Rect bounds = getBounds();
+                RectF rectF2 = (RectF) obj3;
+                rectF2.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
+                wtb.s((View) obj2, (View) obj, null);
+                float f2 = this.b;
+                if (paint == null) {
+                    paint = wtb.T0("paintChatActionBackground");
+                }
+                canvas.drawRoundRect(rectF2, f2, f2, paint);
+                if (wtb.b1()) {
+                    canvas.drawRoundRect(rectF2, f2, f2, wtb.T0("paintChatActionBackgroundDarken"));
+                    break;
+                }
+                break;
         }
-        RectF rectF = ol.P;
-        rectF.set(getBounds());
-        float f = rectF.left;
-        CornerPathEffect cornerPathEffect = ca6.w;
-        rectF.left = f - (ol.M(5.0f) / 2.0f);
-        canvas.save();
-        canvas.saveLayerAlpha(rectF, this.a, 31);
-        int[] iArr = this.c;
-        canvas.translate(iArr[0], iArr[1]);
-        ca6 ca6Var = this.b;
-        ld2 ld2Var = this.d;
-        if (ld2Var == null || !ld2Var.L0()) {
-            canvas.drawPath(ca6Var, this.i);
-        } else {
-            r77 r77Var = ld2Var.O6;
-            if (r77Var == null || r77Var.c == null) {
-                canvas.translate(-iArr[0], -iArr[1]);
-                int[] iArr2 = this.e;
-                canvas.translate(iArr2[0], ld2Var.getPaddingTop() + iArr2[1]);
-                ld2Var.M0(canvas, true, false);
-                canvas.translate(-iArr2[0], (-iArr2[1]) - ld2Var.getPaddingTop());
-                canvas.translate(iArr[0], iArr[1]);
-            } else {
-                canvas.save();
-                ld2Var.setBackgroundTopY(true);
-                canvas.translate(0.0f, -ld2Var.O6.r);
-                canvas.drawPaint(ld2Var.O6.c);
-                canvas.restore();
-            }
-            Bitmap bitmap = this.f;
-            if (bitmap != null) {
-                canvas.save();
-                RectF rectF2 = this.g;
-                canvas.drawBitmap(bitmap, rectF2.left, rectF2.top, this.h);
-                canvas.restore();
-            }
-        }
-        canvas.clipPath(ca6Var);
-        this.j.draw(canvas);
-        canvas.restore();
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getOpacity() {
+        byte b = this.a;
         return -2;
     }
 
     @Override // android.graphics.drawable.Drawable
     public final void setAlpha(int i) {
-        this.a = i;
+        switch (this.a) {
+            case 0:
+                this.b = i;
+                break;
+        }
     }
 
     @Override // android.graphics.drawable.Drawable
     public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    public uz9(ea6 ea6Var, int[] iArr, Paint paint, StaticLayout staticLayout) {
+        this.a = (byte) 0;
+        this.d = ea6Var;
+        this.e = iArr;
+        this.c = paint;
+        this.f = staticLayout;
+        this.b = es7.d4;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
     }
 }

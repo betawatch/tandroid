@@ -1,30 +1,30 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-final class zzfu extends tlb implements zu4 {
+final class zzfu extends ulb implements bv4 {
     int zza;
     final /* synthetic */ zzgb zzb;
     final /* synthetic */ long zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfu(zzgb zzgbVar, long j, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzfu(zzgb zzgbVar, long j, xy2 xy2Var) {
+        super(2, xy2Var);
         this.zzb = zzgbVar;
         this.zzc = j;
     }
 
-    @Override // ng0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        zzfu zzfuVar = new zzfu(this.zzb, this.zzc, wy2Var);
+    @Override // og0
+    public final xy2 create(Object obj, xy2 xy2Var) {
+        zzfu zzfuVar = new zzfu(this.zzb, this.zzc, xy2Var);
         zzfuVar.zzd = obj;
         return zzfuVar;
     }
 
-    @Override // zu4
+    @Override // bv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfu) create((zzhk) obj, (wy2) obj2)).invokeSuspend(ffc.a);
+        return ((zzfu) create((zzhk) obj, (xy2) obj2)).invokeSuspend(gfc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:18:0x004f, code lost:
@@ -43,7 +43,7 @@ final class zzfu extends tlb implements zu4 {
     
         if (r14 != r4) goto L12;
      */
-    @Override // ng0
+    @Override // og0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -53,7 +53,7 @@ final class zzfu extends tlb implements zu4 {
         zzdt zzdtVar;
         zzhk zzhkVar;
         int i = this.zza;
-        sz2 sz2Var = sz2.a;
+        tz2 tz2Var = tz2.a;
         try {
             if (i == 0) {
                 j4f.b(obj);
@@ -91,10 +91,10 @@ final class zzfu extends tlb implements zu4 {
             zzgb zzgbVar3 = this.zzb;
             zzdv zze = zzgbVar3.zze();
             zzdrVar = zzdv.zzd;
-            if (!ov5.a(zze, zzdrVar)) {
+            if (!qv5.a(zze, zzdrVar)) {
                 zzdv zze2 = zzgbVar3.zze();
                 zzdtVar = zzdv.zzc;
-                if (!ov5.a(zze2, zzdtVar)) {
+                if (!qv5.a(zze2, zzdtVar)) {
                     throw zzcgVar2;
                 }
             }

@@ -9,24 +9,24 @@ import android.text.method.PasswordTransformationMethod;
 import android.view.ActionMode;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class x6f {
-    public static so8 a(er erVar) {
+    public static to8 a(fr frVar) {
         int i = Build.VERSION.SDK_INT;
         if (i >= 28) {
-            return new so8(so.r(erVar));
+            return new to8(to.r(frVar));
         }
-        TextPaint textPaint = new TextPaint(erVar.getPaint());
+        TextPaint textPaint = new TextPaint(frVar.getPaint());
         TextDirectionHeuristic textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_LTR;
-        int breakStrategy = erVar.getBreakStrategy();
-        int hyphenationFrequency = erVar.getHyphenationFrequency();
-        if (erVar.getTransformationMethod() instanceof PasswordTransformationMethod) {
+        int breakStrategy = frVar.getBreakStrategy();
+        int hyphenationFrequency = frVar.getHyphenationFrequency();
+        if (frVar.getTransformationMethod() instanceof PasswordTransformationMethod) {
             textDirectionHeuristic = TextDirectionHeuristics.LTR;
         } else {
-            if (i < 28 || (erVar.getInputType() & 15) != 3) {
-                boolean z = erVar.getLayoutDirection() == 1;
-                switch (erVar.getTextDirection()) {
+            if (i < 28 || (frVar.getInputType() & 15) != 3) {
+                boolean z = frVar.getLayoutDirection() == 1;
+                switch (frVar.getTextDirection()) {
                     case 2:
                         textDirectionHeuristic = TextDirectionHeuristics.ANYRTL_LTR;
                         break;
@@ -52,20 +52,20 @@ public abstract class x6f {
                         break;
                 }
             } else {
-                byte directionality = Character.getDirectionality(so.h(ii0.i(erVar.getTextLocale()))[0].codePointAt(0));
+                byte directionality = Character.getDirectionality(to.h(ji0.i(frVar.getTextLocale()))[0].codePointAt(0));
                 textDirectionHeuristic = (directionality == 1 || directionality == 2) ? TextDirectionHeuristics.RTL : TextDirectionHeuristics.LTR;
             }
         }
-        return new so8(textPaint, textDirectionHeuristic, breakStrategy, hyphenationFrequency);
+        return new to8(textPaint, textDirectionHeuristic, breakStrategy, hyphenationFrequency);
     }
 
     public static void b(TextView textView, int i) {
         if (i < 0) {
-            yf8.d();
+            zf8.d();
             return;
         }
         if (Build.VERSION.SDK_INT >= 28) {
-            so.y(textView, i);
+            to.y(textView, i);
             return;
         }
         Paint.FontMetricsInt fontMetricsInt = textView.getPaint().getFontMetricsInt();
@@ -77,7 +77,7 @@ public abstract class x6f {
 
     public static void c(TextView textView, int i) {
         if (i < 0) {
-            yf8.d();
+            zf8.d();
             return;
         }
         Paint.FontMetricsInt fontMetricsInt = textView.getPaint().getFontMetricsInt();
@@ -88,11 +88,11 @@ public abstract class x6f {
     }
 
     public static ActionMode.Callback d(ActionMode.Callback callback) {
-        return (!(callback instanceof rsb) || Build.VERSION.SDK_INT < 26) ? callback : ((rsb) callback).a;
+        return (!(callback instanceof ssb) || Build.VERSION.SDK_INT < 26) ? callback : ((ssb) callback).a;
     }
 
     public static ActionMode.Callback e(ActionMode.Callback callback, TextView textView) {
         int i = Build.VERSION.SDK_INT;
-        return (i < 26 || i > 27 || (callback instanceof rsb) || callback == null) ? callback : new rsb(callback, textView);
+        return (i < 26 || i > 27 || (callback instanceof ssb) || callback == null) ? callback : new ssb(callback, textView);
     }
 }

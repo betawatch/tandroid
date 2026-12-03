@@ -2,10 +2,10 @@ package com.google.android.recaptcha;
 
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class RecaptchaErrorCode {
-    private static final /* synthetic */ k64 $ENTRIES;
+    private static final /* synthetic */ l64 $ENTRIES;
     private static final /* synthetic */ RecaptchaErrorCode[] $VALUES;
     private final int errorCode;
     private final String errorMessage;
@@ -27,7 +27,7 @@ public final class RecaptchaErrorCode {
         RecaptchaErrorCode[] $values = $values();
         $VALUES = $values;
         $values.getClass();
-        $ENTRIES = new l64($values);
+        $ENTRIES = new m64($values);
     }
 
     private RecaptchaErrorCode(String str, int i, int i2, String str2) {
@@ -35,7 +35,7 @@ public final class RecaptchaErrorCode {
         this.errorMessage = str2;
     }
 
-    public static k64 getEntries() {
+    public static l64 getEntries() {
         return $ENTRIES;
     }
 

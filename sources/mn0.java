@@ -1,46 +1,36 @@
 // default package
 
-import java.util.Calendar;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mn0 implements av7 {
+public final /* synthetic */ class mn0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Calendar c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ SpannableStringBuilder b;
 
-    public /* synthetic */ mn0(long j, Calendar calendar, int i, byte b) {
+    public /* synthetic */ mn0(SpannableStringBuilder spannableStringBuilder, byte b) {
         this.a = b;
-        this.b = j;
-        this.c = calendar;
-        this.d = i;
+        this.b = spannableStringBuilder;
     }
 
-    @Override // av7
-    public final String c(int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        int i2 = this.d;
-        Calendar calendar = this.c;
-        long j = this.b;
+        SpannableStringBuilder spannableStringBuilder = this.b;
         switch (b) {
             case 0:
-                if (i == 0) {
-                    return of6.M0(2131748274, "MessageScheduleToday");
+                c41 Y = c41.Y();
+                if (Y != null) {
+                    Y.Q(R.raw.forward, 30, spannableStringBuilder).j();
+                    break;
                 }
-                long j2 = (i * 86400000) + j;
-                calendar.setTimeInMillis(j2);
-                return calendar.get(1) == i2 ? of6.D0().v0().format(j2) : of6.D0().x0().format(j2);
+                break;
             default:
-                if (i == 0) {
-                    return of6.M0(2131748274, null);
-                }
-                long j3 = (i * 86400000) + j;
-                calendar.setTimeInMillis(j3);
-                if (calendar.get(1) != i2) {
-                    return of6.D0().x0().format(j3);
-                }
-                return of6.D0().z0().format(j3) + " " + of6.D0().v0().format(j3);
+                u31 I = tx7.h().I(R.raw.contact_check, qf6.M0(2131749519, null), spannableStringBuilder);
+                I.u = true;
+                I.j();
+                break;
         }
     }
 }

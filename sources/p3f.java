@@ -3,7 +3,7 @@
 import java.nio.ByteBuffer;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class p3f {
     public static byte[] a(UUID uuid, UUID[] uuidArr, byte[] bArr) {
@@ -33,52 +33,52 @@ public abstract class p3f {
         return allocate.array();
     }
 
-    public static c39 b(byte[] bArr) {
+    public static d39 b(byte[] bArr) {
         UUID[] uuidArr;
-        c38 c38Var = new c38(bArr);
-        if (c38Var.c < 32) {
+        d38 d38Var = new d38(bArr);
+        if (d38Var.c < 32) {
             return null;
         }
-        c38Var.N(0);
-        int a = c38Var.a();
-        int m = c38Var.m();
+        d38Var.N(0);
+        int a = d38Var.a();
+        int m = d38Var.m();
         if (m != a) {
             amd.f("PsshAtomUtil", "Advertised atom size (" + m + ") does not match buffer size: " + a);
             return null;
         }
-        int m2 = c38Var.m();
+        int m2 = d38Var.m();
         if (m2 != 1886614376) {
-            z00.p(m2, "Atom type is not pssh: ", "PsshAtomUtil");
+            a10.p(m2, "Atom type is not pssh: ", "PsshAtomUtil");
             return null;
         }
-        int e = xz0.e(c38Var.m());
+        int e = yz0.e(d38Var.m());
         if (e > 1) {
-            z00.p(e, "Unsupported pssh version: ", "PsshAtomUtil");
+            a10.p(e, "Unsupported pssh version: ", "PsshAtomUtil");
             return null;
         }
-        UUID uuid = new UUID(c38Var.u(), c38Var.u());
+        UUID uuid = new UUID(d38Var.u(), d38Var.u());
         if (e == 1) {
-            int E = c38Var.E();
+            int E = d38Var.E();
             uuidArr = new UUID[E];
             for (int i = 0; i < E; i++) {
-                uuidArr[i] = new UUID(c38Var.u(), c38Var.u());
+                uuidArr[i] = new UUID(d38Var.u(), d38Var.u());
             }
         } else {
             uuidArr = null;
         }
-        int E2 = c38Var.E();
-        int a2 = c38Var.a();
+        int E2 = d38Var.E();
+        int a2 = d38Var.a();
         if (E2 == a2) {
             byte[] bArr2 = new byte[E2];
-            c38Var.k(0, E2, bArr2);
-            return new c39(uuid, e, bArr2, uuidArr);
+            d38Var.k(0, E2, bArr2);
+            return new d39(uuid, e, bArr2, uuidArr);
         }
         amd.f("PsshAtomUtil", "Atom data size (" + E2 + ") does not match the bytes left: " + a2);
         return null;
     }
 
     public static byte[] c(UUID uuid, byte[] bArr) {
-        c39 b = b(bArr);
+        d39 b = b(bArr);
         if (b == null) {
             return null;
         }

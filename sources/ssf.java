@@ -8,22 +8,22 @@ import android.os.Looper;
 import android.os.RemoteException;
 import com.google.android.gms.cast.CastDevice;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ssf extends m35 {
-    public static final ii6 I = new ii6("CastClientImplCxless", null);
+public final class ssf extends o35 {
+    public static final ki6 I = new ki6("CastClientImplCxless", null);
     public final CastDevice F;
     public final Bundle G;
     public final String H;
 
-    public ssf(Context context, Looper looper, yf4 yf4Var, CastDevice castDevice, Bundle bundle, String str, t35 t35Var, u35 u35Var) {
-        super(10, yf4Var, t35Var, u35Var, context, looper);
+    public ssf(Context context, Looper looper, ag4 ag4Var, CastDevice castDevice, Bundle bundle, String str, v35 v35Var, w35 w35Var) {
+        super(10, ag4Var, v35Var, w35Var, context, looper);
         this.F = castDevice;
         this.G = bundle;
         this.H = str;
     }
 
-    @Override // fh0
+    @Override // gh0
     public final /* synthetic */ IInterface b(IBinder iBinder) {
         if (iBinder == null) {
             return null;
@@ -32,7 +32,7 @@ public final class ssf extends m35 {
         return queryLocalInterface instanceof hid ? (hid) queryLocalInterface : new hid(iBinder);
     }
 
-    @Override // fh0
+    @Override // gh0
     public final void c() {
         try {
             try {
@@ -45,12 +45,12 @@ public final class ssf extends m35 {
         }
     }
 
-    @Override // fh0
-    public final ab4[] f() {
+    @Override // gh0
+    public final bb4[] f() {
         return vpd.e;
     }
 
-    @Override // fh0
+    @Override // gh0
     public final Bundle h() {
         Bundle bundle = new Bundle();
         I.b("getRemoteService()", new Object[0]);
@@ -66,22 +66,22 @@ public final class ssf extends m35 {
         return bundle;
     }
 
-    @Override // fh0
+    @Override // gh0
     public final int i() {
         return 19390000;
     }
 
-    @Override // fh0
+    @Override // gh0
     public final String l() {
         return "com.google.android.gms.cast.internal.ICastDeviceController";
     }
 
-    @Override // fh0
+    @Override // gh0
     public final String n() {
         return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
     }
 
-    @Override // fh0
+    @Override // gh0
     public final boolean x() {
         return true;
     }

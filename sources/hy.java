@@ -1,123 +1,179 @@
 // default package
 
 import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Handler;
+import android.os.Build;
+import android.os.Bundle;
 import android.os.HandlerThread;
 import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class hy extends MediaCodec.Callback {
+public final class hy implements lq6 {
+    public static final ArrayDeque h = new ArrayDeque();
+    public static final Object n = new Object();
+    public final MediaCodec a;
     public final HandlerThread b;
-    public Handler c;
-    public MediaFormat h;
-    public MediaFormat i;
-    public MediaCodec.CodecException j;
-    public MediaCodec.CryptoException k;
-    public long l;
-    public boolean m;
-    public IllegalStateException n;
-    public zo3 o;
-    public final Object a = new Object();
-    public final bo d = new bo((byte) 1);
-    public final bo e = new bo((byte) 1);
-    public final ArrayDeque f = new ArrayDeque();
-    public final ArrayDeque g = new ArrayDeque();
+    public d1 c;
+    public final AtomicReference d;
+    public final kt2 e;
+    public boolean f;
 
-    public hy(HandlerThread handlerThread) {
+    public hy(MediaCodec mediaCodec, HandlerThread handlerThread) {
+        kt2 kt2Var = new kt2();
+        this.a = mediaCodec;
         this.b = handlerThread;
+        this.e = kt2Var;
+        this.d = new AtomicReference();
     }
 
-    public final void a() {
-        ArrayDeque arrayDeque = this.g;
-        if (!arrayDeque.isEmpty()) {
-            this.i = (MediaFormat) arrayDeque.getLast();
+    public static gy d() {
+        ArrayDeque arrayDeque = h;
+        synchronized (arrayDeque) {
+            if (arrayDeque.isEmpty()) {
+                return new gy();
+            }
+            return (gy) arrayDeque.removeFirst();
         }
-        bo boVar = this.d;
-        boVar.d = boVar.c;
-        bo boVar2 = this.e;
-        boVar2.d = boVar2.c;
-        this.f.clear();
-        arrayDeque.clear();
     }
 
-    public final void b() {
-        IllegalStateException illegalStateException = this.n;
-        if (illegalStateException != null) {
-            this.n = null;
-            throw illegalStateException;
+    public static void e(gy gyVar) {
+        ArrayDeque arrayDeque = h;
+        synchronized (arrayDeque) {
+            arrayDeque.add(gyVar);
         }
-        MediaCodec.CodecException codecException = this.j;
-        if (codecException != null) {
-            this.j = null;
-            throw codecException;
+    }
+
+    @Override // lq6
+    public final void a(int i, g63 g63Var, long j, int i2) {
+        c();
+        gy d = d();
+        d.a = i;
+        d.b = 0;
+        d.d = j;
+        d.e = i2;
+        MediaCodec.CryptoInfo cryptoInfo = d.c;
+        cryptoInfo.numSubSamples = g63Var.f;
+        int[] iArr = g63Var.d;
+        int[] iArr2 = cryptoInfo.numBytesOfClearData;
+        if (iArr != null) {
+            if (iArr2 == null || iArr2.length < iArr.length) {
+                iArr2 = Arrays.copyOf(iArr, iArr.length);
+            } else {
+                System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
+            }
         }
-        MediaCodec.CryptoException cryptoException = this.k;
-        if (cryptoException == null) {
+        cryptoInfo.numBytesOfClearData = iArr2;
+        int[] iArr3 = g63Var.e;
+        int[] iArr4 = cryptoInfo.numBytesOfEncryptedData;
+        if (iArr3 != null) {
+            if (iArr4 == null || iArr4.length < iArr3.length) {
+                iArr4 = Arrays.copyOf(iArr3, iArr3.length);
+            } else {
+                System.arraycopy(iArr3, 0, iArr4, 0, iArr3.length);
+            }
+        }
+        cryptoInfo.numBytesOfEncryptedData = iArr4;
+        byte[] bArr = g63Var.b;
+        byte[] bArr2 = cryptoInfo.key;
+        if (bArr != null) {
+            if (bArr2 == null || bArr2.length < bArr.length) {
+                bArr2 = Arrays.copyOf(bArr, bArr.length);
+            } else {
+                System.arraycopy(bArr, 0, bArr2, 0, bArr.length);
+            }
+        }
+        bArr2.getClass();
+        cryptoInfo.key = bArr2;
+        byte[] bArr3 = g63Var.a;
+        byte[] bArr4 = cryptoInfo.iv;
+        if (bArr3 != null) {
+            if (bArr4 == null || bArr4.length < bArr3.length) {
+                bArr4 = Arrays.copyOf(bArr3, bArr3.length);
+            } else {
+                System.arraycopy(bArr3, 0, bArr4, 0, bArr3.length);
+            }
+        }
+        bArr4.getClass();
+        cryptoInfo.iv = bArr4;
+        cryptoInfo.mode = g63Var.c;
+        if (Build.VERSION.SDK_INT >= 24) {
+            cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(g63Var.g, g63Var.h));
+        }
+        d1 d1Var = this.c;
+        String str = hic.a;
+        d1Var.obtainMessage(2, d).sendToTarget();
+    }
+
+    @Override // lq6
+    public final void b(int i, int i2, int i3, long j) {
+        c();
+        gy d = d();
+        d.a = i;
+        d.b = i2;
+        d.d = j;
+        d.e = i3;
+        d1 d1Var = this.c;
+        String str = hic.a;
+        d1Var.obtainMessage(1, d).sendToTarget();
+    }
+
+    @Override // lq6
+    public final void c() {
+        RuntimeException runtimeException = (RuntimeException) this.d.getAndSet(null);
+        if (runtimeException != null) {
+            throw runtimeException;
+        }
+    }
+
+    @Override // lq6
+    public final void flush() {
+        if (this.f) {
+            try {
+                d1 d1Var = this.c;
+                d1Var.getClass();
+                d1Var.removeCallbacksAndMessages(null);
+                kt2 kt2Var = this.e;
+                synchronized (kt2Var) {
+                    kt2Var.b = false;
+                }
+                d1 d1Var2 = this.c;
+                d1Var2.getClass();
+                d1Var2.obtainMessage(3).sendToTarget();
+                kt2Var.a();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                cqa.k(e);
+            }
+        }
+    }
+
+    @Override // lq6
+    public final void setParameters(Bundle bundle) {
+        c();
+        d1 d1Var = this.c;
+        String str = hic.a;
+        d1Var.obtainMessage(4, bundle).sendToTarget();
+    }
+
+    @Override // lq6
+    public final void shutdown() {
+        if (this.f) {
+            flush();
+            this.b.quit();
+        }
+        this.f = false;
+    }
+
+    @Override // lq6
+    public final void start() {
+        if (this.f) {
             return;
         }
-        this.k = null;
-        throw cryptoException;
-    }
-
-    public final void c(IllegalStateException illegalStateException) {
-        synchronized (this.a) {
-            this.n = illegalStateException;
-        }
-    }
-
-    @Override // android.media.MediaCodec.Callback
-    public final void onCryptoError(MediaCodec mediaCodec, MediaCodec.CryptoException cryptoException) {
-        synchronized (this.a) {
-            this.k = cryptoException;
-        }
-    }
-
-    @Override // android.media.MediaCodec.Callback
-    public final void onError(MediaCodec mediaCodec, MediaCodec.CodecException codecException) {
-        synchronized (this.a) {
-            this.j = codecException;
-        }
-    }
-
-    @Override // android.media.MediaCodec.Callback
-    public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
-        x84 x84Var;
-        synchronized (this.a) {
-            this.d.a(i);
-            zo3 zo3Var = this.o;
-            if (zo3Var != null && (x84Var = ((oq6) zo3Var.b).Y) != null) {
-                x84Var.a();
-            }
-        }
-    }
-
-    @Override // android.media.MediaCodec.Callback
-    public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
-        x84 x84Var;
-        synchronized (this.a) {
-            MediaFormat mediaFormat = this.i;
-            if (mediaFormat != null) {
-                this.e.a(-2);
-                this.g.add(mediaFormat);
-                this.i = null;
-            }
-            this.e.a(i);
-            this.f.add(bufferInfo);
-            zo3 zo3Var = this.o;
-            if (zo3Var != null && (x84Var = ((oq6) zo3Var.b).Y) != null) {
-                x84Var.a();
-            }
-        }
-    }
-
-    @Override // android.media.MediaCodec.Callback
-    public final void onOutputFormatChanged(MediaCodec mediaCodec, MediaFormat mediaFormat) {
-        synchronized (this.a) {
-            this.e.a(-2);
-            this.g.add(mediaFormat);
-            this.i = null;
-        }
+        HandlerThread handlerThread = this.b;
+        handlerThread.start();
+        this.c = new d1(this, handlerThread.getLooper(), (byte) 1);
+        this.f = true;
     }
 }

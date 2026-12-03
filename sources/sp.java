@@ -1,11 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class sp {
-    public final /* synthetic */ tp a;
+    public static final PorterDuff.Mode b = PorterDuff.Mode.SRC_IN;
+    public static sp c;
+    public gj9 a;
 
-    public sp(tp tpVar) {
-        this.a = tpVar;
+    public static synchronized sp a() {
+        sp spVar;
+        synchronized (sp.class) {
+            if (c == null) {
+                c();
+            }
+            spVar = c;
+        }
+        return spVar;
+    }
+
+    public static synchronized void c() {
+        synchronized (sp.class) {
+            if (c == null) {
+                sp spVar = new sp();
+                c = spVar;
+                spVar.a = gj9.d();
+                c.a.l(new rp((byte) 0));
+            }
+        }
+    }
+
+    public final synchronized Drawable b(Context context, int i) {
+        return this.a.g(context, i);
     }
 }

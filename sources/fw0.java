@@ -1,66 +1,41 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.webkit.JsPromptResult;
-import android.widget.TextView;
+import android.content.DialogInterface;
+import android.webkit.JsResult;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class fw0 implements TextView.OnEditorActionListener {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fw0 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ JsResult c;
 
-    public /* synthetic */ fw0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    public /* synthetic */ fw0(boolean[] zArr, JsResult jsResult, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+        this.b = zArr;
+        this.c = jsResult;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
-        Object obj4 = this.b;
+        JsResult jsResult = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                if (i != 6) {
-                    return false;
-                }
-                boolean[] zArr = (boolean[]) obj4;
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    ((JsPromptResult) obj3).confirm(((zv3) obj2).getText().toString());
-                    ((pd) obj).dismiss();
+                    jsResult.cancel();
+                    break;
                 }
-                return true;
+                break;
             default:
-                yy8 yy8Var = (yy8) obj4;
-                if (i != 6) {
-                    return false;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
+                    break;
                 }
-                String obj5 = yy8Var.getText().toString();
-                if (obj5.length() <= 0 || obj5.length() > 12) {
-                    ol.A3(yy8Var);
-                } else {
-                    ((pic) obj3).a(obj5);
-                    pd pdVar = ((pd[]) obj2)[0];
-                    if (pdVar != null) {
-                        pdVar.dismiss();
-                    }
-                    View view = (View) obj;
-                    if (view != null) {
-                        view.requestFocus();
-                    }
-                }
-                return true;
+                break;
         }
     }
 }

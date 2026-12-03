@@ -1,33 +1,10 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.BroadcastReceiver;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final class m47 {
-    public byte a = 0;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public String e;
-    public float f;
-    public TLRPC.Photo g;
-    public TLRPC.Document h;
-    public TLRPC.Document i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public boolean n;
-
-    public final boolean a() {
-        return this.a == 1;
-    }
-
-    public final boolean b() {
-        if (this.a == 2) {
-            return (this.b || this.c || this.d) ? this.h != null : this.g != null;
-        }
-        return false;
-    }
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public abstract class m47 extends BroadcastReceiver {
+    public static final /* synthetic */ int a = 0;
+    public static final /* synthetic */ int b = 0;
 }

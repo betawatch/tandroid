@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public enum k74 implements gv7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1);
+public final class k74 {
+    public final h74[] a;
+    public final long[] b;
+    public final String c;
+    public final String d;
 
-    public final boolean a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    k74(int i) {
-        this.a = i;
+    public k74(String str, String str2, long[] jArr, h74[] h74VarArr) {
+        this.c = str;
+        this.d = str2;
+        this.b = jArr;
+        this.a = h74VarArr;
     }
 
-    @Override // gv7
-    public final int a() {
-        return this.a ? 1 : 0;
+    public final String a() {
+        return this.c + "/" + this.d;
     }
 }

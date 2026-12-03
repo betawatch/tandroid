@@ -11,7 +11,7 @@ import java.util.ArrayDeque;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class aye implements Runnable {
     public final /* synthetic */ byte a;
@@ -38,7 +38,7 @@ public final /* synthetic */ class aye implements Runnable {
                 SparseArray sparseArray = tifVar.e;
                 int i = lmfVar.a;
                 sparseArray.put(i, lmfVar);
-                ((ScheduledExecutorService) tifVar.f.c).schedule(new ov4((Object) tifVar, (Object) lmfVar, (byte) 22), 30L, TimeUnit.SECONDS);
+                ((ScheduledExecutorService) tifVar.f.c).schedule(new qv4((Object) tifVar, (Object) lmfVar, (byte) 22), 30L, TimeUnit.SECONDS);
                 if (Log.isLoggable("MessengerIpcClient", 3)) {
                     Log.d("MessengerIpcClient", "Sending ".concat(String.valueOf(lmfVar)));
                 }
@@ -55,12 +55,12 @@ public final /* synthetic */ class aye implements Runnable {
                 bundle.putBundle("data", lmfVar.d);
                 obtain.setData(bundle);
                 try {
-                    pib pibVar = tifVar.c;
-                    Messenger messenger2 = (Messenger) pibVar.b;
+                    qib qibVar = tifVar.c;
+                    Messenger messenger2 = (Messenger) qibVar.b;
                     if (messenger2 != null) {
                         messenger2.send(obtain);
                     } else {
-                        ryd rydVar = (ryd) pibVar.c;
+                        ryd rydVar = (ryd) qibVar.c;
                         if (rydVar == null) {
                             throw new IllegalStateException("Both messengers are null");
                         }

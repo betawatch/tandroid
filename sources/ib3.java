@@ -1,23 +1,39 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ib3 extends yja {
-    public final /* synthetic */ jb3 Q2;
+public final /* synthetic */ class ib3 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ib3(jb3 jb3Var, Activity activity, String str) {
-        super(activity, null, str, false, null, false, null);
-        this.Q2 = jb3Var;
+    public /* synthetic */ ib3(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
-    @Override // yja
-    public final void G0(zl6 zl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            ol.e3(new yw2(this, zl6Var, i), 250L);
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        switch (this.a) {
+            case 0:
+                int i2 = 2 - i;
+                if (i2 != this.b) {
+                    mka.v(i2);
+                    break;
+                } else {
+                    mka.v(-1);
+                    break;
+                }
+            default:
+                int i3 = 2 - i;
+                if (i3 != this.b) {
+                    mka.v(i3);
+                    break;
+                } else {
+                    mka.v(-1);
+                    break;
+                }
         }
     }
 }

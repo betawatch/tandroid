@@ -8,9 +8,9 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class c3 extends rga {
+public final class c3 extends sga {
     public final /* synthetic */ byte b;
     public final /* synthetic */ AbstractMap c;
 
@@ -69,7 +69,7 @@ public final class c3 extends rga {
             case 0:
                 return (e3) abstractMap;
             default:
-                return (ro6) abstractMap;
+                return (to6) abstractMap;
         }
     }
 
@@ -86,11 +86,11 @@ public final class c3 extends rga {
             case 0:
                 return new d3((e3) abstractMap);
             default:
-                ro6 ro6Var = (ro6) abstractMap;
-                Iterator it = ro6Var.a.entrySet().iterator();
-                qo6 qo6Var = ro6Var.b;
-                qo6Var.getClass();
-                return new jy5(it, new oo6(qo6Var));
+                to6 to6Var = (to6) abstractMap;
+                Iterator it = to6Var.a.entrySet().iterator();
+                so6 so6Var = to6Var.b;
+                so6Var.getClass();
+                return new ly5(it, new qo6(so6Var));
         }
     }
 
@@ -111,9 +111,9 @@ public final class c3 extends rga {
                 }
                 Map.Entry entry = (Map.Entry) obj;
                 Objects.requireNonNull(entry);
-                gn7 gn7Var = (gn7) ((e3) this.c).e;
+                hn7 hn7Var = (hn7) ((e3) this.c).e;
                 Object key = entry.getKey();
-                Map map = gn7Var.e;
+                Map map = hn7Var.e;
                 map.getClass();
                 try {
                     obj2 = map.remove(key);
@@ -124,7 +124,7 @@ public final class c3 extends rga {
                 if (collection != null) {
                     int size = collection.size();
                     collection.clear();
-                    gn7Var.f -= size;
+                    hn7Var.f -= size;
                 }
                 return true;
             default:
@@ -132,7 +132,7 @@ public final class c3 extends rga {
         }
     }
 
-    @Override // rga, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // sga, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean removeAll(Collection collection) {
         try {
             collection.getClass();
@@ -147,7 +147,7 @@ public final class c3 extends rga {
         }
     }
 
-    @Override // rga, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // sga, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean retainAll(Collection collection) {
         try {
             collection.getClass();

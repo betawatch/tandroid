@@ -1,12 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final class yl2 {
-    public final String a;
-    public bs8 b;
+import android.text.SpannableStringBuilder;
 
-    public yl2(String str) {
-        this.a = str;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class yl2 extends xl2 {
+    public SpannableStringBuilder c;
+
+    @Override // xl2, android.text.SpannableString, android.text.Spanned
+    public final int getSpanEnd(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpanEnd(obj) : spannableStringBuilder.getSpanEnd(obj);
+    }
+
+    @Override // xl2, android.text.SpannableString, android.text.Spanned
+    public final int getSpanFlags(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpanFlags(obj) : spannableStringBuilder.getSpanFlags(obj);
+    }
+
+    @Override // xl2, android.text.SpannableString, android.text.Spanned
+    public final int getSpanStart(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpanStart(obj) : spannableStringBuilder.getSpanStart(obj);
+    }
+
+    @Override // xl2, android.text.SpannableString, android.text.Spanned
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        SpannableStringBuilder spannableStringBuilder;
+        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpans(i, i2, cls) : spannableStringBuilder.getSpans(i, i2, cls);
+    }
+
+    @Override // xl2, android.text.SpannableString, android.text.Spanned
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        SpannableStringBuilder spannableStringBuilder;
+        return (this.a || (spannableStringBuilder = this.c) == null) ? super.nextSpanTransition(i, i2, cls) : spannableStringBuilder.nextSpanTransition(i, i2, cls);
     }
 }

@@ -1,26 +1,23 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ColorDrawable;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class jfc extends ColorDrawable {
-    public final int a;
-    public final rtb b;
+public final class jfc extends View {
+    public int a;
 
-    public jfc(int i, rtb rtbVar) {
-        super(wtb.v0(i, rtbVar));
-        this.a = i;
-        this.b = rtbVar;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
     }
 
-    @Override // android.graphics.drawable.ColorDrawable, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int v0 = wtb.v0(this.a, this.b);
-        if (getColor() != v0) {
-            setColor(v0);
+    public void setHeight(int i) {
+        if (this.a == i) {
+            return;
         }
-        super.draw(canvas);
+        this.a = i;
+        requestLayout();
     }
 }

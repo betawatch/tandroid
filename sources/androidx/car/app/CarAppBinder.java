@@ -7,24 +7,24 @@ import android.os.Looper;
 import android.util.Log;
 import androidx.car.app.ICarApp;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 final class CarAppBinder extends ICarApp.Stub {
-    private iea mCurrentSession;
+    private jea mCurrentSession;
     private final SessionInfo mCurrentSessionInfo;
     private HandshakeInfo mHandshakeInfo;
-    private vl5 mHostValidator;
-    private md1 mService;
+    private xl5 mHostValidator;
+    private nd1 mService;
 
-    public CarAppBinder(md1 md1Var, SessionInfo sessionInfo) {
+    public CarAppBinder(nd1 nd1Var, SessionInfo sessionInfo) {
         this.mCurrentSessionInfo = sessionInfo;
     }
 
-    private w66 getCurrentLifecycle() {
+    private y66 getCurrentLifecycle() {
         return null;
     }
 
-    private vl5 getHostValidator() {
+    private xl5 getHostValidator() {
         Object obj = null;
         obj.getClass();
         return null;
@@ -70,7 +70,7 @@ final class CarAppBinder extends ICarApp.Stub {
         throw null;
     }
 
-    private void onConfigurationChangedInternal(iea ieaVar, Configuration configuration) {
+    private void onConfigurationChangedInternal(jea jeaVar, Configuration configuration) {
         Handler handler = dxb.a;
         if (Looper.getMainLooper() != Looper.myLooper()) {
             throw new IllegalStateException("Not running on main thread when it is required to");
@@ -81,7 +81,7 @@ final class CarAppBinder extends ICarApp.Stub {
         throw null;
     }
 
-    private void onNewIntentInternal(iea ieaVar, Intent intent) {
+    private void onNewIntentInternal(jea jeaVar, Intent intent) {
         Handler handler = dxb.a;
         if (Looper.getMainLooper() != Looper.myLooper()) {
             throw new IllegalStateException("Not running on main thread when it is required to");
@@ -99,7 +99,7 @@ final class CarAppBinder extends ICarApp.Stub {
         throw null;
     }
 
-    public iea getCurrentSession() {
+    public jea getCurrentSession() {
         return null;
     }
 
@@ -126,8 +126,8 @@ final class CarAppBinder extends ICarApp.Stub {
         if (Log.isLoggable("CarApp", 3)) {
             Log.d("CarApp", "onAppCreate intent: " + intent);
         }
-        androidx.car.app.utils.e.c(iOnDoneCallback, "onAppCreate", new mf9() { // from class: androidx.car.app.d
-            @Override // mf9
+        androidx.car.app.utils.e.c(iOnDoneCallback, "onAppCreate", new nf9() { // from class: androidx.car.app.d
+            @Override // nf9
             public final Object a() {
                 Object lambda$onAppCreate$0;
                 lambda$onAppCreate$0 = CarAppBinder.this.lambda$onAppCreate$0(iCarHost, configuration, intent);
@@ -165,7 +165,7 @@ final class CarAppBinder extends ICarApp.Stub {
     }
 
     @Override // androidx.car.app.ICarApp
-    public void onHandshakeCompleted(f41 f41Var, IOnDoneCallback iOnDoneCallback) {
+    public void onHandshakeCompleted(g41 g41Var, IOnDoneCallback iOnDoneCallback) {
         throw null;
     }
 
@@ -176,8 +176,8 @@ final class CarAppBinder extends ICarApp.Stub {
 
     public void setHandshakeInfo(HandshakeInfo handshakeInfo) {
         int hostCarAppApiLevel = handshakeInfo.getHostCarAppApiLevel();
-        if (hostCarAppApiLevel < 1 || hostCarAppApiLevel > ld1.b()) {
-            nf6.i(cn9.k(hostCarAppApiLevel, "Invalid Car App API level received: "));
+        if (hostCarAppApiLevel < 1 || hostCarAppApiLevel > md1.b()) {
+            pf6.i(ep9.j(hostCarAppApiLevel, "Invalid Car App API level received: "));
         } else {
             this.mHandshakeInfo = handshakeInfo;
         }

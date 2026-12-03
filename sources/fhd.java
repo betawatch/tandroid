@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class fhd extends c4 {
     public static final Parcelable.Creator<fhd> CREATOR = new dgd(12);
@@ -35,11 +35,11 @@ public final class fhd extends c4 {
     }
 
     public final String toString() {
-        StringBuilder p = wt2.p("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        p.append(this.d);
-        p.append(" system time ms: ");
-        p.append(this.c);
-        return p.toString();
+        StringBuilder o = zt2.o("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
+        o.append(this.d);
+        o.append(" system time ms: ");
+        o.append(this.c);
+        return o.toString();
     }
 
     @Override // android.os.Parcelable

@@ -23,7 +23,7 @@ public final class t0e extends LinkedHashMap {
             if (!(obj instanceof oie)) {
                 return obj.hashCode();
             }
-            g7d.b();
+            h7d.b();
             return 0;
         }
         byte[] bArr = (byte[]) obj;
@@ -43,7 +43,7 @@ public final class t0e extends LinkedHashMap {
         if (this.a) {
             return;
         }
-        g7d.b();
+        h7d.b();
     }
 
     @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map

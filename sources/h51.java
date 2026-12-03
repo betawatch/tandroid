@@ -1,40 +1,45 @@
 // default package
 
 import android.content.DialogInterface;
-import android.view.KeyEvent;
 import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h51 implements DialogInterface.OnShowListener {
+public final /* synthetic */ class h51 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ View b;
 
-    public /* synthetic */ h51(KeyEvent.Callback callback, Object obj, byte b) {
+    public /* synthetic */ h51(View view, byte b) {
         this.a = b;
-        this.b = callback;
-        this.c = obj;
+        this.b = view;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        Object obj = this.c;
-        KeyEvent.Callback callback = this.b;
+        View view = this.b;
         switch (b) {
             case 0:
-                View view = (View) callback;
-                i51 i51Var = (i51) obj;
+                m51.e = null;
                 if (view != null) {
-                    view.clearFocus();
+                    view.requestFocus();
+                    break;
                 }
-                i51Var.requestFocus();
-                ol.F3(i51Var);
+                break;
+            case 1:
+                ra4.i = null;
+                view.requestFocus();
+                break;
+            case 2:
+                h69.f = null;
+                if (view != null) {
+                    view.requestFocus();
+                    break;
+                }
                 break;
             default:
-                VoIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$91((ky0) callback, (Integer) obj, dialogInterface);
+                a2a.I = null;
+                view.requestFocus();
                 break;
         }
     }

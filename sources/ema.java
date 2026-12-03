@@ -1,43 +1,37 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ema extends ed9 {
-    public final /* synthetic */ ula a;
-    public final /* synthetic */ vla b;
-    public final /* synthetic */ toa c;
+public final class ema implements sg5 {
+    public final /* synthetic */ uoa a;
 
-    public ema(toa toaVar, ula ulaVar, vla vlaVar) {
-        this.c = toaVar;
-        this.a = ulaVar;
-        this.b = vlaVar;
+    public ema(uoa uoaVar) {
+        this.a = uoaVar;
     }
 
-    @Override // ed9
-    public final void a(RecyclerView recyclerView, int i) {
-        this.c.e1 = i != 0;
-    }
-
-    @Override // ed9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int i3;
-        int i4;
-        toa toaVar = this.c;
-        ioa[] ioaVarArr = toaVar.w1;
-        vla vlaVar = this.b;
-        ula ulaVar = this.a;
-        toaVar.z(ulaVar, (lc9) recyclerView, vlaVar);
-        if (i2 != 0 && ((i4 = toaVar.n0[0].F) == 0 || i4 == 5)) {
-            ioaVarArr[0].a.isEmpty();
+    @Override // sg5
+    public final void a(tg5 tg5Var, long j) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("chat_id", j);
+        bundle.putBoolean("just_created_chat", true);
+        tg5Var.presentFragment(new cw1(bundle), true);
+        ina inaVar = this.a.S;
+        e eVar = inaVar.r.y1;
+        if (inaVar.n != 0) {
+            eVar.getConnectionsManager().cancelRequest(inaVar.n, true);
+            inaVar.n = 0;
         }
-        if (i2 != 0 && ((i3 = ulaVar.F) == 0 || toa.j0(i3))) {
-            toa.m1(ulaVar, ioaVarArr, true);
-        }
-        ulaVar.h.P0(true);
-        if (ulaVar.G != null) {
-            ulaVar.invalidate();
+        inaVar.d.clear();
+        inaVar.e = false;
+        inaVar.h = false;
+        inaVar.E(0L);
+        TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(inaVar.F()));
+        if (X1 != null) {
+            eVar.getMessagesController().f3(X1, eVar.getClassGuid(), true, null);
         }
     }
 }

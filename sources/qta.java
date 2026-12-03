@@ -1,80 +1,84 @@
 // default package
 
-import java.io.IOException;
-import java.net.InetSocketAddress;
+import java.net.InetAddress;
 import java.net.Socket;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
+import java.net.UnknownHostException;
+import java.util.Arrays;
 import javax.net.SocketFactory;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class qta extends Thread {
-    public final gea a;
-    public final SocketFactory b;
-    public final InetSocketAddress c;
-    public final short d;
-    public final ld e;
-    public final ld f;
+public final class qta {
+    public final SocketFactory a;
+    public final ra b;
+    public final short c;
+    public int d = 1;
+    public short e = 250;
+    public boolean f;
+    public Socket g;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public qta(gea geaVar, SocketFactory socketFactory, InetSocketAddress inetSocketAddress, int i, ld ldVar, ld ldVar2) {
-        this.a = geaVar;
-        this.b = socketFactory;
-        this.c = inetSocketAddress;
-        this.d = i;
-        this.e = ldVar;
-        this.f = ldVar2;
+    public qta(SocketFactory socketFactory, ra raVar, int i, c3f c3fVar, SSLSocketFactory sSLSocketFactory) {
+        this.a = socketFactory;
+        this.b = raVar;
+        this.c = i;
     }
 
-    public final void a(Exception exc) {
-        synchronized (this.a) {
-            if (((CountDownLatch) this.f.c).getCount() == 0) {
-                return;
-            }
-            this.a.G(exc);
-            ((CountDownLatch) this.f.c).countDown();
-        }
-    }
-
-    public final void b(Socket socket) {
-        synchronized (this.a) {
-            if (((CountDownLatch) this.f.c).getCount() == 0) {
-                return;
-            }
-            this.a.I(this, socket);
-            ((CountDownLatch) this.f.c).countDown();
-        }
-    }
-
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        boolean z;
-        Socket socket = null;
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00aa  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a() {
+        InetAddress[] inetAddressArr;
+        String str = "";
+        int i = this.d;
+        short s = this.e;
+        SocketFactory socketFactory = this.a;
+        ra raVar = this.b;
+        sta staVar = new sta(socketFactory, raVar, this.c, i, s);
+        UnknownHostException unknownHostException = null;
         try {
-            ld ldVar = this.e;
-            if (ldVar != null) {
-                ((CountDownLatch) ldVar.c).await(ldVar.b, TimeUnit.MILLISECONDS);
-            }
-            gea geaVar = this.a;
-            synchronized (geaVar) {
-                z = ((Socket) geaVar.c) != null;
-            }
-            if (z) {
-                return;
-            }
-            Socket createSocket = this.b.createSocket();
-            int i = jx9.a;
-            createSocket.connect(this.c, this.d);
-            b(createSocket);
-        } catch (Exception e) {
-            a(e);
-            if (0 != 0) {
-                try {
-                    socket.close();
-                } catch (IOException unused) {
+            inetAddressArr = InetAddress.getAllByName(raVar.a);
+            try {
+                Arrays.sort(inetAddressArr, new ly6((byte) 9));
+            } catch (UnknownHostException e) {
+                e = e;
+                unknownHostException = e;
+                if (inetAddressArr != null) {
                 }
+                if (unknownHostException == null) {
+                }
+                throw new j5d(44, "Failed to resolve hostname " + raVar + ": " + unknownHostException.getMessage(), unknownHostException);
             }
+        } catch (UnknownHostException e2) {
+            e = e2;
+            inetAddressArr = null;
+        }
+        if (inetAddressArr != null || inetAddressArr.length <= 0) {
+            if (unknownHostException == null) {
+                unknownHostException = new UnknownHostException("No IP addresses found");
+            }
+            throw new j5d(44, "Failed to resolve hostname " + raVar + ": " + unknownHostException.getMessage(), unknownHostException);
+        }
+        try {
+            Socket a = staVar.a(inetAddressArr);
+            this.g = a;
+            if (a instanceof SSLSocket) {
+                SSLSocket sSLSocket = (SSLSocket) a;
+                String str2 = raVar.a;
+                if (!this.f || kw7.a.verify(str2, sSLSocket.getSession())) {
+                    return;
+                }
+                try {
+                    str = " (" + sSLSocket.getSession().getPeerPrincipal().toString() + ")";
+                } catch (Exception unused) {
+                }
+                throw new yl5(49, a10.j("The certificate of the peer", str, " does not match the expected hostname (", str2, ")"));
+            }
+        } catch (Exception e3) {
+            throw new j5d(44, "Failed to connect to '" + raVar + "': " + e3.getMessage(), e3);
         }
     }
 }

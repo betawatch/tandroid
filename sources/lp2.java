@@ -1,66 +1,38 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class lp2 extends ai8 {
-    public final /* synthetic */ np2 a;
+public final /* synthetic */ class lp2 implements oic, pic, lw7, gj7 {
+    public final /* synthetic */ op2 a;
 
-    public lp2(np2 np2Var) {
-        this.a = np2Var;
+    public /* synthetic */ lp2(op2 op2Var) {
+        this.a = op2Var;
     }
 
-    @Override // ai8, gi8
-    public final void F() {
-        this.a.x.getImageReceiver().v0(true, true);
+    @Override // pic
+    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.d0(cecVar, view));
     }
 
-    @Override // ai8, gi8
-    public final hi8 M(s87 s87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        TLRPC.FileLocation fileLocation2;
-        TLRPC.ChatPhoto chatPhoto;
-        if (fileLocation != null) {
-            np2 np2Var = this.a;
-            TLRPC.Chat M0 = np2Var.getMessagesController().M0(Long.valueOf(np2Var.c));
-            if (M0 == null || (chatPhoto = M0.photo) == null || (fileLocation2 = chatPhoto.photo_big) == null) {
-                fileLocation2 = null;
-            }
-            if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
-                int[] iArr = new int[2];
-                np2Var.x.getLocationInWindow(iArr);
-                hi8 hi8Var = new hi8();
-                hi8Var.b = iArr[0];
-                hi8Var.c = iArr[1];
-                af0 af0Var = np2Var.x;
-                hi8Var.d = af0Var;
-                ImageReceiver imageReceiver = af0Var.getImageReceiver();
-                hi8Var.a = imageReceiver;
-                hi8Var.f = -np2Var.c;
-                hi8Var.e = imageReceiver.p();
-                hi8Var.g = -1L;
-                hi8Var.h = np2Var.x.getImageReceiver().z();
-                hi8Var.k = 1.0f;
-                hi8Var.p = true;
-                return hi8Var;
-            }
-        }
-        return null;
+    @Override // oic
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.c0((cec) obj);
     }
 
-    @Override // ai8, gi8
-    public final void g(String str, String str2, boolean z) {
-        this.a.G.p(str, str2, z);
+    @Override // gj7
+    public final void i(boolean z) {
+        op2 op2Var = this.a;
+        op2Var.finishFragment();
+        op2Var.getNotificationCenter().k(es7.J2, Long.valueOf(-op2Var.c), null, op2Var.J, Boolean.valueOf(z));
     }
 
-    @Override // ai8, gi8
-    public final boolean s() {
-        return false;
-    }
-
-    @Override // ai8, gi8
-    public final int x() {
-        return 1;
+    @Override // lw7
+    public final d9d p0(View view, d9d d9dVar) {
+        gu5 f = d9dVar.a.f(519);
+        this.a.e.setPadding(0, f.b, 0, f.d);
+        return d9d.b;
     }
 }

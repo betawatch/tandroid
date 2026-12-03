@@ -7,7 +7,7 @@ import java.util.Collection;
 import java.util.RandomAccess;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class pde extends k3e implements RandomAccess, eee {
     public static final int[] d;
@@ -33,7 +33,7 @@ public final class pde extends k3e implements RandomAccess, eee {
         int intValue = ((Integer) obj).intValue();
         h();
         if (i < 0 || i > (i2 = this.c)) {
-            xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
+            yt3.g(a10.h(i, this.c, "Index:", ", Size:"));
             return;
         }
         int i3 = i + 1;
@@ -159,7 +159,7 @@ public final class pde extends k3e implements RandomAccess, eee {
 
     public final void k(int i) {
         if (i < 0 || i >= this.c) {
-            xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
+            yt3.g(a10.h(i, this.c, "Index:", ", Size:"));
         }
     }
 
@@ -181,7 +181,7 @@ public final class pde extends k3e implements RandomAccess, eee {
     public final void removeRange(int i, int i2) {
         h();
         if (i2 < i) {
-            xt3.g("toIndex < fromIndex");
+            yt3.g("toIndex < fromIndex");
             return;
         }
         int[] iArr = this.b;
@@ -211,7 +211,7 @@ public final class pde extends k3e implements RandomAccess, eee {
         if (i >= this.c) {
             return new pde(i == 0 ? d : Arrays.copyOf(this.b, i), this.c, true);
         }
-        yf8.d();
+        zf8.d();
         return null;
     }
 

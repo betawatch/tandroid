@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class v23 extends s23 {
+public final class v23 extends t23 {
     public v23(CharSequence charSequence) {
-        super(charSequence, "android.credentials.CreateCredentialException.TYPE_NO_CREATE_OPTIONS");
+        super(charSequence, "android.credentials.CreateCredentialException.TYPE_INTERRUPTED");
     }
 }

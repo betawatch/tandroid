@@ -1,33 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class h3c extends epc {
-    public boolean a = false;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ i3c c;
+public final class h3c extends x1 {
+    public static final Parcelable.Creator<h3c> CREATOR = new w1((byte) 3);
+    public int c;
+    public boolean d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public h3c(i3c i3cVar, int i) {
-        this.c = i3cVar;
-        this.b = i;
+    public h3c(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        this.c = parcel.readInt();
+        this.d = parcel.readInt() != 0;
     }
 
-    @Override // epc, dpc
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override // epc, dpc
-    public final void b() {
-        this.c.a.setVisibility(0);
-    }
-
-    @Override // dpc
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        this.c.a.setVisibility(this.b);
+    @Override // x1, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d ? 1 : 0);
     }
 }

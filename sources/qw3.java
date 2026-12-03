@@ -1,57 +1,62 @@
 // default package
 
-import android.content.DialogInterface;
-import android.content.SharedPreferences;
-import org.telegram.ui.NotificationsSettingsActivity;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.f0;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qw3 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+public final class qw3 extends FrameLayout {
+    public final EditTextBoldCursor a;
 
-    public /* synthetic */ qw3(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public qw3(Context context) {
+        super(context);
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.a = editTextBoldCursor;
+        uub.X(editTextBoldCursor, wtb.G6, null);
+        uub.D(editTextBoldCursor, wtb.H6, null);
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setEllipsize(TextUtils.TruncateAt.END);
+        editTextBoldCursor.setGravity((qf6.a0 ? 5 : 3) | 16);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setInputType(editTextBoldCursor.getInputType() | TLObject.FLAG_14);
+        addView(editTextBoldCursor, sye.d(-1, -1.0f, (qf6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        byte b = this.a;
-        int i2 = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                vw3 vw3Var = (vw3) ((aj2) obj).c;
-                if (i == 0) {
-                    vw3Var.e.remove(i2 - vw3Var.n);
-                    vw3Var.e0();
-                    uw3 uw3Var = vw3Var.f;
-                    if (uw3Var != null) {
-                        uw3Var.a();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                ((NotificationsSettingsActivity) obj).C0(i2, i);
-                break;
-            default:
-                ThemeActivity themeActivity = (ThemeActivity) obj;
-                themeActivity.getClass();
-                SharedPreferences.Editor edit = yg7.e1().edit();
-                edit.putInt("sortContactsBy", i);
-                edit.commit();
-                f0 f0Var = themeActivity.a;
-                if (f0Var != null) {
-                    f0Var.g(i2);
-                    break;
-                }
-                break;
-        }
+    public final void a(String str) {
+        EditTextBoldCursor editTextBoldCursor = this.a;
+        editTextBoldCursor.setText("");
+        editTextBoldCursor.setHint(str);
+        setWillNotDraw(true);
+    }
+
+    public String getText() {
+        return this.a.getText().toString();
+    }
+
+    public EditTextBoldCursor getTextView() {
+        return this.a;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(50.0f));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - pl.M(42.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
     }
 }

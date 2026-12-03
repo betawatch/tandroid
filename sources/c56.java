@@ -1,53 +1,66 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
+import android.net.Uri;
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c56 implements md {
-    public final /* synthetic */ byte a;
+public final /* synthetic */ class c56 implements jj7 {
+    public final /* synthetic */ LaunchActivity a;
     public final /* synthetic */ int b;
-    public final /* synthetic */ HashMap c;
+    public final /* synthetic */ sl3 c;
     public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
+    public final /* synthetic */ ArrayList e;
+    public final /* synthetic */ Uri f;
+    public final /* synthetic */ qd h;
 
-    public /* synthetic */ c56(int i, HashMap hashMap, boolean z, boolean z2, byte b) {
-        this.a = b;
+    public /* synthetic */ c56(LaunchActivity launchActivity, int i, sl3 sl3Var, boolean z, ArrayList arrayList, Uri uri, qd qdVar) {
+        this.a = launchActivity;
         this.b = i;
-        this.c = hashMap;
+        this.c = sl3Var;
         this.d = z;
-        this.e = z2;
+        this.e = arrayList;
+        this.f = uri;
+        this.h = qdVar;
     }
 
-    @Override // md
-    public final void n(pd pdVar, int i) {
-        switch (this.a) {
-            case 0:
-                int i2 = this.b;
-                HashMap hashMap = this.c;
-                boolean z = this.d;
-                boolean z2 = this.e;
-                String str = LaunchActivity.C1;
-                Utilities.e.c(new sw2(ix2.r(i2), hashMap, z, z2, false, (byte) 0));
-                break;
-            case 1:
-                int i3 = this.b;
-                HashMap hashMap2 = this.c;
-                boolean z3 = this.d;
-                boolean z4 = this.e;
-                String str2 = LaunchActivity.C1;
-                Utilities.e.c(new sw2(ix2.r(i3), hashMap2, z3, z4, true, (byte) 0));
-                break;
-            default:
-                int i4 = this.b;
-                HashMap hashMap3 = this.c;
-                boolean z5 = this.d;
-                boolean z6 = this.e;
-                String str3 = LaunchActivity.C1;
-                Utilities.e.c(new sw2(ix2.r(i4), hashMap3, z5, z6, true, (byte) 0));
-                break;
+    @Override // jj7
+    public final void run(long j) {
+        qd qdVar = this.h;
+        String str = LaunchActivity.C1;
+        LaunchActivity launchActivity = this.a;
+        if (j != 0) {
+            Bundle k = zt2.k("scrollToTopOnResume", true);
+            if (!pl.Q1()) {
+                es7.f(this.b).k(es7.s, new Object[0]);
+            }
+            if (vh3.D(j)) {
+                k.putLong("user_id", j);
+            } else {
+                k.putLong("chat_id", -j);
+            }
+            cw1 cw1Var = new cw1(k);
+            cw1Var.Q9 = true;
+            so5 N = launchActivity.N();
+            sl3 sl3Var = this.c;
+            ((ActionBarLayout) N).U(cw1Var, sl3Var != null || this.d, sl3Var == null);
+        } else {
+            ArrayList arrayList = this.e;
+            launchActivity.X = arrayList;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                launchActivity.X = arrayList;
+            }
+            arrayList.add(0, this.f);
+            launchActivity.j0(true);
+        }
+        try {
+            qdVar.dismiss();
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 }

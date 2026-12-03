@@ -7,7 +7,7 @@ import android.os.WorkSource;
 import android.util.Log;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class y9d {
     public static final Method a;
@@ -113,7 +113,7 @@ public abstract class y9d {
             if (context == null) {
                 return false;
             }
-            boolean z = ds.b(context, "android.permission.UPDATE_DEVICE_STATS") == 0;
+            boolean z = es.b(context, "android.permission.UPDATE_DEVICE_STATS") == 0;
             e = Boolean.valueOf(z);
             return z;
         }

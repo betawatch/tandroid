@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class jxe {
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -11,8 +11,8 @@ public abstract class jxe {
     	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:77)
     	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:82)
      */
-    public static final Class a(zj2 zj2Var) {
-        Class a = zj2Var.a();
+    public static final Class a(ak2 ak2Var) {
+        Class a = ak2Var.a();
         if (a.isPrimitive()) {
             String name = a.getName();
             switch (name.hashCode()) {

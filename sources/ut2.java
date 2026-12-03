@@ -1,15 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final class ut2 extends qt2 {
-    public float d;
+import android.content.SharedPreferences;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public final vt2 u(eu2 eu2Var) {
-        float f = this.d;
-        r(f >= -3.4028235E38f && f <= Float.MAX_VALUE, Float.valueOf(f));
-        vt2 vt2Var = new vt2(s(), this.a, this.d);
-        q(eu2Var, vt2Var);
-        return vt2Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public abstract class ut2 {
+    public final String a;
+    public String b;
+    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
+
+    public ut2(String str) {
+        this.a = str;
+    }
+
+    public final void a(Runnable runnable) {
+        this.c.addIfAbsent(runnable);
+    }
+
+    public abstract boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue);
+
+    public abstract boolean c(SharedPreferences.Editor editor);
+
+    public abstract void d(SharedPreferences sharedPreferences);
+
+    public final String e() {
+        String str = this.b;
+        return str != null ? str : this.a;
     }
 }

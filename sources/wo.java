@@ -1,203 +1,49 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.method.KeyListener;
-import android.text.method.NumberKeyListener;
-import android.util.AttributeSet;
-import android.view.ActionMode;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.AutoCompleteTextView;
+import j$.util.Objects;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public class wo extends AutoCompleteTextView implements xyb {
-    public static final int[] d = {R.attr.popupBackground};
-    public final ix4 a;
-    public final br b;
-    public final m17 c;
+public final class wo extends sp5 {
+    public final String b;
+    public final String c;
+    public final short d;
+    public final byte[] e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wo(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        vyb.a(context);
-        ywb.a(getContext(), this);
-        xs9 v = xs9.v(getContext(), attributeSet, d, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        if (((TypedArray) v.c).hasValue(0)) {
-            setDropDownBackgroundDrawable(v.o(0));
+    /* JADX WARN: Multi-variable type inference failed */
+    public wo(int i, String str, String str2, byte[] bArr) {
+        super("APIC");
+        this.b = str;
+        this.c = str2;
+        this.d = i;
+        this.e = bArr;
+    }
+
+    @Override // sp5, yj7
+    public final void b(jx6 jx6Var) {
+        jx6Var.a(this.d, this.e);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        v.y();
-        ix4 ix4Var = new ix4(this);
-        this.a = ix4Var;
-        ix4Var.h(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        br brVar = new br(this);
-        this.b = brVar;
-        brVar.f(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        brVar.b();
-        m17 m17Var = new m17(this, (byte) 4);
-        this.c = m17Var;
-        m17Var.G(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        KeyListener keyListener = getKeyListener();
-        if (keyListener instanceof NumberKeyListener) {
-            return;
+        if (obj == null || wo.class != obj.getClass()) {
+            return false;
         }
-        boolean isFocusable = super.isFocusable();
-        boolean isClickable = super.isClickable();
-        boolean isLongClickable = super.isLongClickable();
-        int inputType = super.getInputType();
-        KeyListener F = m17Var.F(keyListener);
-        if (F != keyListener) {
-            super.setKeyListener(F);
-            super.setRawInputType(inputType);
-            super.setFocusable(isFocusable);
-            super.setClickable(isClickable);
-            super.setLongClickable(isLongClickable);
-        }
+        wo woVar = (wo) obj;
+        return this.d == woVar.d && this.b.equals(woVar.b) && Objects.equals(this.c, woVar.c) && Arrays.equals(this.e, woVar.e);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        ix4 ix4Var = this.a;
-        if (ix4Var != null) {
-            ix4Var.b();
-        }
-        br brVar = this.b;
-        if (brVar != null) {
-            brVar.b();
-        }
+    public final int hashCode() {
+        int i = zt2.i((527 + this.d) * 31, 31, this.b);
+        String str = this.c;
+        return Arrays.hashCode(this.e) + ((i + (str != null ? str.hashCode() : 0)) * 31);
     }
 
-    @Override // android.widget.TextView
-    public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return x6f.d(super.getCustomSelectionActionModeCallback());
-    }
-
-    public ColorStateList getSupportBackgroundTintList() {
-        ix4 ix4Var = this.a;
-        if (ix4Var != null) {
-            return ix4Var.f();
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportBackgroundTintMode() {
-        ix4 ix4Var = this.a;
-        if (ix4Var != null) {
-            return ix4Var.g();
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportCompoundDrawablesTintList() {
-        return this.b.d();
-    }
-
-    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
-        return this.b.e();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public InputConnection onCreateInputConnection(EditorInfo editorInfo) {
-        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        uxd.a(editorInfo, onCreateInputConnection, this);
-        return this.c.H(onCreateInputConnection, editorInfo);
-    }
-
-    @Override // android.view.View
-    public void setBackgroundDrawable(Drawable drawable) {
-        super.setBackgroundDrawable(drawable);
-        ix4 ix4Var = this.a;
-        if (ix4Var != null) {
-            ix4Var.i();
-        }
-    }
-
-    @Override // android.view.View
-    public void setBackgroundResource(int i) {
-        super.setBackgroundResource(i);
-        ix4 ix4Var = this.a;
-        if (ix4Var != null) {
-            ix4Var.j(i);
-        }
-    }
-
-    @Override // android.widget.TextView
-    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
-        br brVar = this.b;
-        if (brVar != null) {
-            brVar.b();
-        }
-    }
-
-    @Override // android.widget.TextView
-    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
-        br brVar = this.b;
-        if (brVar != null) {
-            brVar.b();
-        }
-    }
-
-    @Override // android.widget.TextView
-    public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(x6f.e(callback, this));
-    }
-
-    @Override // android.widget.AutoCompleteTextView
-    public void setDropDownBackgroundResource(int i) {
-        setDropDownBackgroundDrawable(vxd.a(getContext(), i));
-    }
-
-    public void setEmojiCompatEnabled(boolean z) {
-        this.c.R(z);
-    }
-
-    @Override // android.widget.TextView
-    public void setKeyListener(KeyListener keyListener) {
-        super.setKeyListener(this.c.F(keyListener));
-    }
-
-    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        ix4 ix4Var = this.a;
-        if (ix4Var != null) {
-            ix4Var.p(colorStateList);
-        }
-    }
-
-    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        ix4 ix4Var = this.a;
-        if (ix4Var != null) {
-            ix4Var.q(mode);
-        }
-    }
-
-    @Override // xyb
-    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        br brVar = this.b;
-        brVar.l(colorStateList);
-        brVar.b();
-    }
-
-    @Override // xyb
-    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        br brVar = this.b;
-        brVar.m(mode);
-        brVar.b();
-    }
-
-    @Override // android.widget.TextView
-    public final void setTextAppearance(Context context, int i) {
-        super.setTextAppearance(context, i);
-        br brVar = this.b;
-        if (brVar != null) {
-            brVar.g(context, i);
-        }
+    @Override // sp5
+    public final String toString() {
+        return this.a + ": mimeType=" + this.b + ", description=" + this.c;
     }
 }

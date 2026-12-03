@@ -1,25 +1,19 @@
 // default package
 
 import android.media.MediaCodec;
-import android.os.Build;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class f63 {
-    public byte[] a;
-    public byte[] b;
-    public byte c;
-    public int[] d;
-    public int[] e;
-    public int f;
-    public int g;
-    public int h;
-    public final MediaCodec.CryptoInfo i;
-    public final e63 j;
+    public final MediaCodec.CryptoInfo a;
+    public final MediaCodec.CryptoInfo.Pattern b = a3.b();
 
-    public f63() {
-        MediaCodec.CryptoInfo cryptoInfo = new MediaCodec.CryptoInfo();
-        this.i = cryptoInfo;
-        this.j = Build.VERSION.SDK_INT >= 24 ? new e63(cryptoInfo) : null;
+    public f63(MediaCodec.CryptoInfo cryptoInfo) {
+        this.a = cryptoInfo;
+    }
+
+    public final void a(int i, int i2) {
+        this.b.set(i, i2);
+        this.a.setPattern(this.b);
     }
 }

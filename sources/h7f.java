@@ -4,25 +4,25 @@ import android.os.Build;
 import android.text.TextUtils;
 import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class h7f {
     public static void a(View view, CharSequence charSequence) {
         if (Build.VERSION.SDK_INT >= 26) {
-            k3c.a(view, charSequence);
+            l3c.a(view, charSequence);
             return;
         }
-        m3c m3cVar = m3c.w;
-        if (m3cVar != null && m3cVar.a == view) {
-            m3c.b(null);
+        n3c n3cVar = n3c.w;
+        if (n3cVar != null && n3cVar.a == view) {
+            n3c.b(null);
         }
         if (!TextUtils.isEmpty(charSequence)) {
-            new m3c(view, charSequence);
+            new n3c(view, charSequence);
             return;
         }
-        m3c m3cVar2 = m3c.x;
-        if (m3cVar2 != null && m3cVar2.a == view) {
-            m3cVar2.a();
+        n3c n3cVar2 = n3c.x;
+        if (n3cVar2 != null && n3cVar2.a == view) {
+            n3cVar2.a();
         }
         view.setOnLongClickListener(null);
         view.setLongClickable(false);

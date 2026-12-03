@@ -1,28 +1,143 @@
 // default package
 
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.widget.ImageView;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class yx1 extends View.AccessibilityDelegate {
-    public final /* synthetic */ byte a = 1;
+public final class yx1 extends ImageView {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    @Override // android.view.View.AccessibilityDelegate
-    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yx1(ChatActivityEnterView chatActivityEnterView, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = chatActivityEnterView;
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.a) {
             case 0:
-                super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName("android.widget.ImageButton");
-                accessibilityNodeInfo.setClickable(true);
-                accessibilityNodeInfo.setLongClickable(true);
+                if (getAlpha() < 0.5f || this.b.y1 > 0.0f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                if (chatActivityEnterView.y1 < 1.0f) {
+                    long uptimeMillis = SystemClock.uptimeMillis();
+                    long j = chatActivityEnterView.C7;
+                    if (uptimeMillis >= j) {
+                        if (chatActivityEnterView.y1 <= 0.0f) {
+                            super.draw(canvas);
+                            break;
+                        } else {
+                            int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - chatActivityEnterView.y1) * 255.0f));
+                            super.draw(canvas);
+                            canvas.restoreToCount(saveLayerAlpha);
+                            break;
+                        }
+                    } else {
+                        postInvalidateDelayed(Math.max(1L, j - SystemClock.uptimeMillis()));
+                        break;
+                    }
+                }
                 break;
             default:
-                super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                if (view.isEnabled()) {
-                    accessibilityNodeInfo.addAction(16);
+                super.draw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                post(new ix1(this.b, (byte) 25));
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 3:
+                if (getAlpha() <= 0.0f) {
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 1:
+                super.setAlpha(f);
+                fy1 fy1Var = chatActivityEnterView.y2;
+                if (fy1Var != null) {
+                    fy1Var.setTranslationX(fy1Var.a);
                     break;
                 }
+                break;
+            case 2:
+                super.setAlpha(f);
+                fy1 fy1Var2 = chatActivityEnterView.y2;
+                if (fy1Var2 != null) {
+                    fy1Var2.setTranslationX(fy1Var2.a);
+                    break;
+                }
+                break;
+            case 3:
+                super.setAlpha(f);
+                a aVar = chatActivityEnterView.a1;
+                if (aVar != null) {
+                    aVar.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.setAlpha(f);
+                break;
+        }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 3:
+                super.setVisibility(i);
+                a aVar = this.b.a1;
+                if (aVar != null) {
+                    aVar.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.setVisibility(i);
                 break;
         }
     }

@@ -1,46 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import android.widget.ImageView;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class h73 extends ImageView {
-    public final /* synthetic */ byte a = 0;
-    public Object b;
-    public final /* synthetic */ ViewGroup c;
+public final /* synthetic */ class h73 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k73 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h73(j73 j73Var, Context context, nz3 nz3Var) {
-        super(context);
-        this.c = j73Var;
-        this.b = nz3Var;
+    public /* synthetic */ h73(k73 k73Var, byte b) {
+        this.a = b;
+        this.b = k73Var;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        View view;
+        byte b = this.a;
+        k73 k73Var = this.b;
+        switch (b) {
             case 0:
-                j73 j73Var = (j73) this.c;
-                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (j73Var.n || j73Var.f)) {
-                    j73Var.n = false;
-                    j73Var.f = false;
-                    removeCallbacks(j73Var.r);
-                    removeCallbacks(j73Var.h);
+                if (k73Var.b == null && (view = k73Var.d) != null) {
+                    View findFocus = view.findFocus();
+                    if (findFocus instanceof EditText) {
+                        k73Var.b = (EditText) findFocus;
+                    }
                 }
-                super.onTouchEvent(motionEvent);
-                return ((GestureDetector) ((nz3) this.b).b).onTouchEvent(motionEvent);
+                EditText editText = k73Var.b;
+                if (editText != null) {
+                    if (editText.length() != 0 || k73Var.e) {
+                        try {
+                            k73Var.performHapticFeedback(3, 2);
+                            k73Var.playSoundEffect(0);
+                        } catch (Exception unused) {
+                        }
+                        k73Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
+                        k73Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
+                        if (k73Var.f) {
+                            k73Var.postDelayed(k73Var.h, 50L);
+                            break;
+                        }
+                    }
+                }
+                break;
             default:
-                return super.onTouchEvent(motionEvent);
+                k73Var.n = false;
+                k73Var.f = true;
+                k73Var.h.run();
+                break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h73(q99 q99Var, Context context) {
-        super(context);
-        this.c = q99Var;
     }
 }

@@ -14,14 +14,14 @@ import java.util.HashSet;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 @Deprecated
 /* loaded from: classes.dex */
-public class GoogleSignInOptions extends c4 implements jo, ReflectedParcelable {
+public class GoogleSignInOptions extends c4 implements ko, ReflectedParcelable {
     public static final Parcelable.Creator<GoogleSignInOptions> CREATOR;
     public static final Scope E;
     public static final Scope F;
-    public static final jy6 G;
+    public static final ly6 G;
     public static final GoogleSignInOptions w;
     public static final Scope x;
     public static final Scope y;
@@ -67,7 +67,7 @@ public class GoogleSignInOptions extends c4 implements jo, ReflectedParcelable {
         }
         new GoogleSignInOptions(3, new ArrayList(hashSet2), null, false, false, false, null, null, hashMap2, null);
         CREATOR = new jcd((byte) 8);
-        G = new jy6((byte) 14);
+        G = new ly6((byte) 14);
     }
 
     public GoogleSignInOptions(int i, ArrayList arrayList, Account account, boolean z, boolean z2, boolean z3, String str, String str2, HashMap hashMap, String str3) {
@@ -106,8 +106,8 @@ public class GoogleSignInOptions extends c4 implements jo, ReflectedParcelable {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                n45 n45Var = (n45) obj;
-                hashMap.put(Integer.valueOf(n45Var.b), n45Var);
+                p45 p45Var = (p45) obj;
+                hashMap.put(Integer.valueOf(p45Var.b), p45Var);
             }
         }
         return hashMap;

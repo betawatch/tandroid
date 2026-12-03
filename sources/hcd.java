@@ -4,7 +4,7 @@ import android.os.IInterface;
 import android.os.Parcel;
 import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class hcd extends lad implements IInterface {
     public final /* synthetic */ byte b;
@@ -22,13 +22,13 @@ public abstract class hcd extends lad implements IInterface {
         }
     }
 
-    public void T(Status status, zk7 zk7Var) {
+    public void T(Status status, al7 al7Var) {
         throw new UnsupportedOperationException();
     }
 
     public abstract void U(ked kedVar);
 
-    public void V(Status status, bl7 bl7Var) {
+    public void V(Status status, cl7 cl7Var) {
         throw new UnsupportedOperationException();
     }
 
@@ -38,23 +38,23 @@ public abstract class hcd extends lad implements IInterface {
             case 0:
                 if (i == 1) {
                     Status status = (Status) mdd.a(parcel, Status.CREATOR);
-                    zk7 zk7Var = (zk7) mdd.a(parcel, zk7.CREATOR);
+                    al7 al7Var = (al7) mdd.a(parcel, al7.CREATOR);
                     mdd.d(parcel);
-                    T(status, zk7Var);
+                    T(status, al7Var);
                     break;
                 } else if (i == 2) {
                     Status status2 = (Status) mdd.a(parcel, Status.CREATOR);
-                    bl7 bl7Var = (bl7) mdd.a(parcel, bl7.CREATOR);
+                    cl7 cl7Var = (cl7) mdd.a(parcel, cl7.CREATOR);
                     mdd.d(parcel);
-                    V(status2, bl7Var);
+                    V(status2, cl7Var);
                     break;
                 } else {
                     if (i == 3) {
                         mdd.d(parcel);
-                        g7d.b();
+                        h7d.b();
                     } else if (i == 4) {
                         mdd.d(parcel);
-                        g7d.b();
+                        h7d.b();
                     }
                     break;
                 }

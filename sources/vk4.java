@@ -1,76 +1,76 @@
 // default package
 
-import android.content.Context;
 import android.hardware.fingerprint.FingerprintManager;
-import android.os.Build;
-import android.os.CancellationSignal;
+import java.lang.ref.WeakReference;
 import java.security.Signature;
 import javax.crypto.Cipher;
 import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class vk4 {
-    public static void a(Object obj, Object obj2, CancellationSignal cancellationSignal, uk4 uk4Var) {
-        ((FingerprintManager) obj).authenticate((FingerprintManager.CryptoObject) obj2, cancellationSignal, 0, uk4Var, null);
+public final class vk4 extends FingerprintManager.AuthenticationCallback {
+    public final /* synthetic */ rfd a;
+
+    public vk4(rfd rfdVar) {
+        this.a = rfdVar;
     }
 
-    public static FingerprintManager.CryptoObject b(Object obj) {
-        return ((FingerprintManager.AuthenticationResult) obj).getCryptoObject();
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationError(int i, CharSequence charSequence) {
+        ((t50) this.a.a).c.a(i, charSequence);
     }
 
-    public static FingerprintManager c(Context context) {
-        int i = Build.VERSION.SDK_INT;
-        if (i == 23) {
-            return (FingerprintManager) context.getSystemService(FingerprintManager.class);
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationFailed() {
+        WeakReference weakReference = ((t50) this.a.a).c.a;
+        if (weakReference.get() == null || !((lk0) weakReference.get()).l) {
+            return;
         }
-        if (i <= 23 || !context.getPackageManager().hasSystemFeature("android.hardware.fingerprint")) {
-            return null;
+        lk0 lk0Var = (lk0) weakReference.get();
+        sn7 sn7Var = lk0Var.s;
+        if (sn7Var == null) {
+            sn7Var = new sn7();
+            lk0Var.s = sn7Var;
         }
-        return (FingerprintManager) context.getSystemService(FingerprintManager.class);
+        lk0.f(sn7Var, Boolean.TRUE);
     }
 
-    public static boolean d(Object obj) {
-        return ((FingerprintManager) obj).hasEnrolledFingerprints();
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
+        WeakReference weakReference = ((t50) this.a.a).c.a;
+        if (weakReference.get() != null) {
+            lk0 lk0Var = (lk0) weakReference.get();
+            sn7 sn7Var = lk0Var.r;
+            if (sn7Var == null) {
+                sn7Var = new sn7();
+                lk0Var.r = sn7Var;
+            }
+            lk0.f(sn7Var, charSequence);
+        }
     }
 
-    public static boolean e(Object obj) {
-        return ((FingerprintManager) obj).isHardwareDetected();
-    }
-
-    public static no3 f(Object obj) {
-        FingerprintManager.CryptoObject cryptoObject = (FingerprintManager.CryptoObject) obj;
-        if (cryptoObject == null) {
-            return null;
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
+        rfd rfdVar = this.a;
+        oo3 f = wk4.f(wk4.b(authenticationResult));
+        rfdVar.getClass();
+        gk0 gk0Var = null;
+        if (f != null) {
+            Cipher cipher = (Cipher) f.c;
+            if (cipher != null) {
+                gk0Var = new gk0(cipher);
+            } else {
+                Signature signature = (Signature) f.b;
+                if (signature != null) {
+                    gk0Var = new gk0(signature);
+                } else {
+                    Mac mac = (Mac) f.d;
+                    if (mac != null) {
+                        gk0Var = new gk0(mac);
+                    }
+                }
+            }
         }
-        if (cryptoObject.getCipher() != null) {
-            return new no3(cryptoObject.getCipher());
-        }
-        if (cryptoObject.getSignature() != null) {
-            return new no3(cryptoObject.getSignature());
-        }
-        if (cryptoObject.getMac() != null) {
-            return new no3(cryptoObject.getMac());
-        }
-        return null;
-    }
-
-    public static FingerprintManager.CryptoObject g(no3 no3Var) {
-        if (no3Var == null) {
-            return null;
-        }
-        Mac mac = (Mac) no3Var.d;
-        Signature signature = (Signature) no3Var.b;
-        Cipher cipher = (Cipher) no3Var.c;
-        if (cipher != null) {
-            return new FingerprintManager.CryptoObject(cipher);
-        }
-        if (signature != null) {
-            return new FingerprintManager.CryptoObject(signature);
-        }
-        if (mac != null) {
-            return new FingerprintManager.CryptoObject(mac);
-        }
-        return null;
+        ((t50) rfdVar.a).c.b(new fk0(gk0Var, 2));
     }
 }

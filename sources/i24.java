@@ -1,11 +1,39 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class i24 implements View.OnClickListener {
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+public final class i24 extends ImageView {
+    public final /* synthetic */ s44 a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i24(s44 s44Var, Context context) {
+        super(context);
+        this.a = s44Var;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        t34 t34Var;
+        int action = motionEvent.getAction();
+        s44 s44Var = this.a;
+        if (action == 0) {
+            s44Var.Q1 = true;
+            s44Var.R1 = false;
+            pl.f3(new fn3((Object) s44Var, es7.U5, (byte) 5), 350L);
+        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+            s44Var.Q1 = false;
+            if (!s44Var.R1 && (t34Var = s44Var.u1) != null && t34Var.l()) {
+                try {
+                    s44Var.y.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
+        }
+        super.onTouchEvent(motionEvent);
+        return true;
     }
 }

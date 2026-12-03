@@ -2,40 +2,51 @@
 
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class p11 extends t11 {
-    @Override // t11
+public final class p11 extends u11 {
+    @Override // u11
     public final float a() {
-        return 1.0f;
+        return 0.3f;
     }
 
-    @Override // t11
+    @Override // u11
+    public final int b() {
+        return -10742;
+    }
+
+    @Override // u11
     public final float c() {
-        return 1.0f;
+        return 0.5f;
     }
 
-    @Override // t11
+    @Override // u11
     public final int d() {
-        return R.raw.photo_eraser;
+        return R.raw.photo_marker;
     }
 
-    @Override // t11
+    @Override // u11
+    public final float e() {
+        return 0.45f;
+    }
+
+    @Override // u11
     public final float f() {
-        return 0.35f;
+        return 0.4f;
     }
 
-    @Override // t11
-    public final String h(int i) {
-        if (i == 0) {
-            return "blitWithMaskEraser";
-        }
-        if (i == 1) {
-            return "compositeWithMaskEraser";
-        }
-        if (i != 2) {
-            return null;
-        }
-        return "brush";
+    @Override // u11
+    public final float g() {
+        return 1.5f;
+    }
+
+    @Override // u11
+    public final float j() {
+        return 0.04f;
+    }
+
+    @Override // u11
+    public final int k() {
+        return R.drawable.paint_elliptical_brush;
     }
 }

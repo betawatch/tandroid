@@ -1,48 +1,26 @@
 // default package
 
-import android.view.View;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yf5 implements jt4, md, kw7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lg5 b;
+public final class yf5 extends k86 {
+    public final /* synthetic */ zf5 O2;
 
-    public /* synthetic */ yf5(lg5 lg5Var, byte b) {
-        this.a = b;
-        this.b = lg5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yf5(zf5 zf5Var, zf5 zf5Var2, Activity activity, int i, int i2, stb stbVar) {
+        super(i, i2, stbVar, activity, zf5Var2);
+        this.O2 = zf5Var;
     }
 
-    @Override // jt4
-    public final void a(int i) {
-        this.b.b.a(Math.min(i, r1.d0));
+    @Override // ly0, android.app.Dialog, android.content.DialogInterface, yg0
+    public final void dismiss() {
+        super.dismiss();
+        this.O2.C0 = false;
     }
 
-    @Override // md
-    public final void n(pd pdVar, int i) {
-        byte b = this.a;
-        lg5 lg5Var = this.b;
-        switch (b) {
-            case 1:
-                lg5Var.s0();
-                break;
-            default:
-                lg5Var.finishFragment();
-                break;
-        }
-    }
-
-    @Override // kw7
-    public final d9d p0(View view, d9d d9dVar) {
-        int i = ol.I0(d9dVar, false).d;
-        lg5 lg5Var = this.b;
-        lg5Var.n0 = i;
-        a91 a91Var = lg5Var.G;
-        if (a91Var != null) {
-            a91Var.setPadding(0, 0, 0, i);
-        }
-        lg5Var.l0();
-        lg5Var.j0();
-        return d9d.b;
+    @Override // ly0
+    public final void i0() {
+        this.O2.C0 = false;
     }
 }

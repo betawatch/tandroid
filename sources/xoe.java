@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class xoe {
     protected int zza;
@@ -28,7 +28,7 @@ public abstract class xoe {
                     for (int size3 = l2fVar.size() - 1; size3 >= size; size3--) {
                         l2fVar.remove(size3);
                     }
-                    g7d.j(sb2);
+                    h7d.j(sb2);
                     return;
                 }
                 if (obj instanceof zte) {
@@ -58,7 +58,7 @@ public abstract class xoe {
                 for (int size6 = list2.size() - 1; size6 >= size4; size6--) {
                     list2.remove(size6);
                 }
-                g7d.j(sb4);
+                h7d.j(sb4);
                 return;
             }
             list2.add(obj2);

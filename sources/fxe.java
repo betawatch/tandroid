@@ -10,7 +10,7 @@ jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'EF0' uses e
 	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
  */
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class fxe {
     public static final fxe b;
@@ -94,7 +94,7 @@ public final class fxe {
     /* JADX WARN: Multi-variable type inference failed */
     public fxe(String str, int i, int i2, int i3, w0f w0fVar) {
         this.a = i2;
-        int i4 = pxe.a[np8.F(i3)];
+        int i4 = pxe.a[op8.F(i3)];
         if (i4 == 1) {
             Class cls = w0fVar.a;
         } else if (i4 == 2) {

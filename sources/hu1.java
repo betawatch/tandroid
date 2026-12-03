@@ -2,21 +2,21 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class hu1 extends lp0 {
-    public final /* synthetic */ ku1 f;
+public final class hu1 extends cr0 {
+    public final /* synthetic */ lu1 M;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hu1(ku1 ku1Var, Context context, int i, rtb rtbVar) {
-        super(i, rtbVar, context);
-        this.f = ku1Var;
+    public hu1(lu1 lu1Var, Context context, int i, stb stbVar) {
+        super(i, stbVar, context);
+        this.M = lu1Var;
     }
 
-    @Override // lp0
+    @Override // cr0
     public final int getSideMenuWidth() {
-        bw1 bw1Var = this.f.R;
-        int i = bw1.Ed;
-        return bw1Var.n7();
+        cw1 cw1Var = this.M.R;
+        int i = cw1.Hd;
+        return cw1Var.n7();
     }
 }

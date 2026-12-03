@@ -1,20 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.app.Activity;
+import android.view.Menu;
+import org.telegram.ui.Components.ChatActivityEnterView;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class nz4 extends c02 {
-    @Override // c02
-    public final boolean b() {
-        return false;
+public final class nz4 extends ChatActivityEnterView {
+    public final /* synthetic */ rz4 Z7;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nz4(rz4 rz4Var, Activity activity, mz4 mz4Var) {
+        super(activity, mz4Var, null, false, null);
+        this.Z7 = rz4Var;
     }
 
-    @Override // c02
-    public final boolean d() {
-        return true;
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void E0(Menu menu) {
+        cw1.E6(menu, null, false, false, false, false);
     }
 
-    @Override // c02
-    public final boolean j() {
-        return true;
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void e1(float f) {
+        rz4 rz4Var = this.Z7;
+        rz4Var.l1.setInputBubbleHeight(f);
+        rz4Var.y0();
     }
 }

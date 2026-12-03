@@ -1,38 +1,41 @@
 // default package
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_stars;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class mz8 extends ky0 {
-    public long h1;
+public final class mz8 extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    public mz8(Context context, long j, TL_stars.SavedStarGift savedStarGift, rtb rtbVar, hic hicVar) {
-        super(1, rtbVar, context, false);
-        this.h1 = 0L;
-        F();
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        TextView b = t6f.b(context, 20.0f, wtb.G6, true, rtbVar);
-        b.setText(of6.M0(2131749819, null));
-        linearLayout.addView(b, sye.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
-        TextView b2 = t6f.b(context, 14.0f, wtb.y6, false, rtbVar);
-        b2.setText(of6.M0(2131749820, null));
-        linearLayout.addView(b2, sye.k(22.0f, 4.33f, 22.0f, 10.0f, -1, -2));
-        a61 a61Var = new a61(rtbVar, context, true);
-        s2b D = b3b.v(this.a, false).D(j, true);
-        lz8 lz8Var = new lz8(context, this.a, 0, false, new le7(this, D, (byte) 9), new ld8(this, a61Var, (byte) 16), null, rtbVar);
-        lz8Var.setSpanCount(3);
-        lz8Var.setOverScrollMode(2);
-        lz8Var.setScrollEnabled(false);
-        linearLayout.addView(lz8Var, sye.k(11.0f, 0.0f, 11.0f, 0.0f, -1, -2));
-        a61Var.i(of6.M0(2131749821, null), false, true);
-        linearLayout.addView(a61Var, sye.k(22.0f, 9.0f, 22.0f, 9.0f, -1, 48));
-        a61Var.setEnabled(false);
-        a61Var.setOnClickListener(new jg((Object) this, (Object) D, (Object) savedStarGift, (Object) hicVar, (byte) 15));
-        this.N = linearLayout;
+    static {
+        bec.h(new mz8());
+    }
+
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        oa6 oa6Var = (oa6) view;
+        oa6Var.setGravity(cecVar.A);
+        Object obj = cecVar.I;
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            Object obj2 = cecVar.H;
+            uub.X(oa6Var, intValue, obj2 instanceof stb ? (stb) obj2 : null);
+        } else {
+            tub tubVar = uub.a;
+            oa6Var.setTag(R.id.theme_bind, null);
+            oa6Var.setTextColor((int) cecVar.C);
+        }
+        oa6Var.setTextSize(1, cecVar.B);
+        oa6Var.setTypeface(cecVar.r ? pl.o() : null);
+        int i = cecVar.i;
+        oa6Var.setPadding(i, 0, i, cecVar.k);
+        oa6Var.setText(cecVar.m);
+    }
+
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new a31(context, null, (byte) 7);
     }
 }

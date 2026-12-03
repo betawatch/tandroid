@@ -1,19 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class t81 extends FrameLayout {
-    public final lc9 a;
+public final class t81 {
+    public final String a;
+    public final byte b;
+    public final h81 c;
 
-    public t81(lc9 lc9Var, Context context) {
-        super(context);
-        this.a = lc9Var;
-        setClipChildren(false);
-        setClipToPadding(false);
-        setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        addView(lc9Var, new FrameLayout.LayoutParams(-1, -1));
+    /* JADX WARN: Multi-variable type inference failed */
+    public t81(String str, int i, h81 h81Var) {
+        this.a = str;
+        this.b = i;
+        this.c = h81Var;
     }
 }

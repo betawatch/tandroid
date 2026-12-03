@@ -1,21 +1,69 @@
 // default package
 
-import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cp2 implements nic, mj7 {
-    public final /* synthetic */ gp2 a;
+public final /* synthetic */ class cp2 implements jic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hp2 b;
 
-    @Override // mj7
-    public final void a(String str) {
-        gp2 gp2Var = this.a;
-        gp2Var.getMessagesController().M0(Long.valueOf(-gp2Var.b));
-        gp2Var.showDialog(new zo2(gp2Var.getParentActivity(), null, gp2Var.b, new ty1(gp2Var, str, (byte) 9)));
+    public /* synthetic */ cp2(hp2 hp2Var, byte b) {
+        this.a = b;
+        this.b = hp2Var;
     }
 
-    @Override // nic
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.b0((bec) obj);
+    @Override // jic
+    public final void a(Object obj, Object obj2) {
+        String M0;
+        byte b = this.a;
+        hp2 hp2Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                arrayList.add(cec.l(0, hp2Var.h));
+                cec c = cec.c(1, R.drawable.msg_groups_create, qf6.M0(2131751896, null));
+                c.r = true;
+                arrayList.add(c);
+                arrayList.add(cec.F(2, pl.M(14.0f)));
+                ArrayList arrayList2 = hp2Var.n;
+                if (arrayList2 != null && !arrayList2.isEmpty()) {
+                    arrayList.add(cec.u(3, qf6.M0(2131751926, null)));
+                    ArrayList arrayList3 = hp2Var.n;
+                    int size = arrayList3.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj3 = arrayList3.get(i);
+                        i++;
+                        TLRPC.Chat chat = (TLRPC.Chat) obj3;
+                        TLRPC.ChatFull N0 = hp2Var.getMessagesController().N0(chat.id);
+                        cec x = cec.x(chat);
+                        long j = chat.id;
+                        x.d = (int) (j ^ (j >>> 32));
+                        if (N0 != null) {
+                            ArrayList<TL_communities.CommunityPeer> arrayList4 = N0.linked_peers;
+                            M0 = qf6.G(arrayList4 != null ? arrayList4.size() : 0, "Chats", new Object[0]);
+                        } else {
+                            M0 = qf6.M0(2131748522, null);
+                        }
+                        x.n = M0;
+                        arrayList.add(x);
+                    }
+                    break;
+                }
+                break;
+            default:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error == null) {
+                    xq2.d(0, hp2Var.b, hp2Var);
+                    break;
+                } else {
+                    c41.b0(hp2Var).g0(tL_error, false);
+                    break;
+                }
+        }
     }
 }

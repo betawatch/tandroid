@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class jre {
     public static final /* synthetic */ int a = 0;
@@ -29,7 +29,7 @@ public abstract class jre {
             i3 = i6 << 8;
         } else {
             if (i4 != 2) {
-                u95.g();
+                w95.h();
                 return 0;
             }
             int i7 = bArr[i];
@@ -81,7 +81,7 @@ public abstract class jre {
                         if (charAt2 >= 55296 && charAt2 <= 57343 && ((i4 = i6 + 1) == str.length() || !Character.isSurrogatePair(charAt2, str.charAt(i4)))) {
                             throw new ere(i6, length);
                         }
-                        g7d.m(charAt2, i7);
+                        h7d.m(charAt2, i7);
                         return 0;
                     }
                     int i8 = i6 + 1;
@@ -90,7 +90,7 @@ public abstract class jre {
                         if (Character.isSurrogatePair(charAt2, charAt3)) {
                             int i9 = i7 + 3;
                             int codePoint = Character.toCodePoint(charAt2, charAt3);
-                            bArr[i7] = (byte) ((codePoint >>> 18) | ds7.O3);
+                            bArr[i7] = (byte) ((codePoint >>> 18) | es7.O3);
                             bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
                             bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
                             i7 += 4;
@@ -151,7 +151,7 @@ public abstract class jre {
         if (i2 >= length) {
             return i2;
         }
-        g7d.i(i2 + 4294967296L);
+        h7d.i(i2 + 4294967296L);
         return 0;
     }
 
@@ -211,7 +211,7 @@ public abstract class jre {
                         if (i7 > -65) {
                             return false;
                         }
-                        if ((((i7 + ds7.w1) + (i4 << 28)) >> 30) != 0) {
+                        if ((((i7 + es7.w1) + (i4 << 28)) >> 30) != 0) {
                             return false;
                         }
                         int i8 = i + 3;

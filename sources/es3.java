@@ -1,32 +1,87 @@
 // default package
 
-import android.view.ViewGroup;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class es3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fs3 b;
+public final class es3 implements as7 {
+    public final int a;
+    public final File b;
+    public u87 c;
+    public final cs3 d;
+    public final ds3 e;
+    public final bs3 f;
 
-    public /* synthetic */ es3(fs3 fs3Var, byte b) {
-        this.a = b;
-        this.b = fs3Var;
+    public es3(int i, wdb wdbVar, File file, cs3 cs3Var, ds3 ds3Var, bs3 bs3Var) {
+        this.a = i;
+        this.b = file;
+        this.d = cs3Var;
+        this.e = ds3Var;
+        this.f = bs3Var;
+        if (this.c != null) {
+            return;
+        }
+        es7.f(i).a(this, es7.a2);
+        es7.f(i).a(this, es7.b2);
+        es7.f(i).a(this, es7.c2);
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.id = 1;
+        tL_message.attachPath = file.getAbsolutePath();
+        this.c = new u87(i, tL_message, null, false, false);
+        wdbVar.s(new xl3(this, (byte) 4));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fs3 fs3Var = this.b;
-        switch (b) {
-            case 0:
-                if (fs3Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) fs3Var.getParent()).removeView(fs3Var);
-                    break;
+    public final void a(boolean z) {
+        if (this.c == null) {
+            return;
+        }
+        int i = this.a;
+        es7.f(i).n(this, es7.a2);
+        es7.f(i).n(this, es7.b2);
+        es7.f(i).n(this, es7.c2);
+        if (z) {
+            MediaController.z().d(this.c);
+        }
+        this.c = null;
+    }
+
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == es7.a2) {
+            return;
+        }
+        if (i != es7.b2) {
+            if (i == es7.c2 && ((u87) objArr[0]) == this.c) {
+                a(false);
+                try {
+                    File file = this.b;
+                    if (file != null) {
+                        file.delete();
+                    }
+                } catch (Exception unused) {
                 }
-                break;
-            default:
-                fs3Var.a();
-                break;
+                this.f.run();
+                return;
+            }
+            return;
+        }
+        if (((u87) objArr[0]) == this.c) {
+            ((Long) objArr[2]).getClass();
+            long longValue = ((Long) objArr[3]).longValue();
+            Float f = (Float) objArr[4];
+            f.getClass();
+            this.e.a(f);
+            if (longValue > 0) {
+                this.d.run();
+                VideoEncodingService videoEncodingService = VideoEncodingService.e;
+                if (videoEncodingService != null) {
+                    videoEncodingService.stopSelf();
+                }
+                a(false);
+            }
         }
     }
 }

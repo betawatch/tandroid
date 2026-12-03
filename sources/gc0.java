@@ -1,39 +1,41 @@
 // default package
 
-import j$.util.Objects;
+import android.animation.ValueAnimator;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class gc0 {
-    public int a;
-    public boolean b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
+public final class gc0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ mc0 d;
 
-    public final gc0 a() {
-        gc0 gc0Var = new gc0();
-        gc0Var.c = this.c;
-        gc0Var.d = this.d;
-        gc0Var.e = this.e;
-        gc0Var.f = this.f;
-        gc0Var.b = this.b;
-        return gc0Var;
+    public gc0(mc0 mc0Var, float f, float f2, boolean z) {
+        this.d = mc0Var;
+        this.a = f;
+        this.b = f2;
+        this.c = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        a aVar;
+        a aVar2;
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        mc0 mc0Var = this.d;
+        mc0Var.O = floatValue;
+        float T1 = pl.T1(this.a, this.b, floatValue);
+        aVar = ((e) mc0Var).actionBar;
+        aVar.getTitleTextView().setAlpha(mc0Var.O);
+        if (mc0Var.G && !this.c) {
+            mc0Var.n0(false, 1.0f - mc0Var.O);
         }
-        if (!(obj instanceof gc0)) {
-            return false;
-        }
-        gc0 gc0Var = (gc0) obj;
-        return this.c == gc0Var.c && this.d == gc0Var.d && this.e == gc0Var.e && this.f == gc0Var.f;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f));
+        mc0Var.r.setTranslationY(T1);
+        mc0Var.y.setTranslationY(T1);
+        mc0Var.fragmentView.invalidate();
+        aVar2 = ((e) mc0Var).actionBar;
+        aVar2.invalidate();
     }
 }

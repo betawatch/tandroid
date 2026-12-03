@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.util.Log;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class fod extends c4 {
     public static final Parcelable.Creator<fod> CREATOR = new ukd((byte) 24);
@@ -20,22 +20,22 @@ public final class fod extends c4 {
         this.d = i3;
     }
 
-    public final void b(ph1 ph1Var) {
+    public final void b(qh1 qh1Var) {
         ypd ypdVar = this.a;
         int i = this.b;
         if (i == 1) {
-            ph1Var.a(ypdVar);
+            qh1Var.a(ypdVar);
             return;
         }
         if (i == 2) {
-            ph1Var.b(ypdVar);
+            qh1Var.b(ypdVar);
             return;
         }
         if (i == 3) {
-            ph1Var.c(ypdVar);
+            qh1Var.c(ypdVar);
         } else {
             if (i == 4) {
-                ph1Var.d(ypdVar);
+                qh1Var.d(ypdVar);
                 return;
             }
             Log.w("ChannelEventParcelable", "Unknown type: " + i);
@@ -48,7 +48,7 @@ public final class fod extends c4 {
         String num = i != 1 ? i != 2 ? i != 3 ? i != 4 ? Integer.toString(i) : "OUTPUT_CLOSED" : "INPUT_CLOSED" : "CHANNEL_CLOSED" : "CHANNEL_OPENED";
         int i2 = this.c;
         String num2 = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? Integer.toString(i2) : "CLOSE_REASON_LOCAL_CLOSE" : "CLOSE_REASON_REMOTE_CLOSE" : "CLOSE_REASON_DISCONNECTED" : "CLOSE_REASON_NORMAL";
-        StringBuilder l = ttb.l("ChannelEventParcelable[, channel=", valueOf, ", type=", num, ", closeReason=");
+        StringBuilder l = zzb.l("ChannelEventParcelable[, channel=", valueOf, ", type=", num, ", closeReason=");
         l.append(num2);
         l.append(", appErrorCode=");
         l.append(this.d);

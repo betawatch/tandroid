@@ -1,15 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class c47 {
-    public final ph0 a;
-    public final x37 b;
-    public final b47 c;
+import android.util.Pair;
 
-    public c47(ph0 ph0Var, x37 x37Var, b47 b47Var) {
-        this.a = ph0Var;
-        this.b = x37Var;
-        this.c = b47Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class c47 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d47 b;
+    public final /* synthetic */ Pair c;
+
+    public /* synthetic */ c47(d47 d47Var, Pair pair, byte b) {
+        this.a = b;
+        this.b = d47Var;
+        this.c = pair;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Pair pair = this.c;
+        d47 d47Var = this.b;
+        switch (b) {
+            case 0:
+                d47Var.b.i.I(((Integer) pair.first).intValue(), (t37) pair.second);
+                break;
+            default:
+                d47Var.b.i.y(((Integer) pair.first).intValue(), (t37) pair.second);
+                break;
+        }
     }
 }

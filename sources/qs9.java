@@ -1,25 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qs9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xc9 b;
+import android.os.Handler;
+import j$.util.Objects;
 
-    public /* synthetic */ qs9(xc9 xc9Var, byte b) {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qs9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ at9 b;
+    public final /* synthetic */ mu9 c;
+    public final /* synthetic */ long d;
+
+    public /* synthetic */ qs9(at9 at9Var, mu9 mu9Var, long j, byte b) {
         this.a = b;
-        this.b = xc9Var;
+        this.b = at9Var;
+        this.c = mu9Var;
+        this.d = j;
     }
 
-    public final void a(Exception exc) {
-        byte b = this.a;
-        xc9 xc9Var = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                ((su9) xc9Var.b).i.post(new iu9(xc9Var, exc, (byte) 0));
+                at9 at9Var = this.b;
+                at9Var.c.post(new qs9(at9Var, this.c, this.d, (byte) 1));
                 break;
             default:
-                ((su9) xc9Var.b).i.post(new iu9(xc9Var, exc, (byte) 1));
+                at9 at9Var2 = this.b;
+                mu9 mu9Var = this.c;
+                long j = this.d;
+                if (at9Var2.U && at9Var2.F == mu9Var) {
+                    at9Var2.j.b("camera switch first preview frame: path=DUAL_ACTIVE, totalElapsedMs=" + at9.x(j));
+                    tu9 tu9Var = (tu9) at9Var2.k.b;
+                    Handler handler = tu9Var.i;
+                    do4 do4Var = tu9Var.d;
+                    Objects.requireNonNull(do4Var);
+                    handler.post(new n99(do4Var, (byte) 22));
+                    break;
+                }
                 break;
         }
     }

@@ -1,32 +1,16 @@
 // default package
 
-import android.content.Context;
-import com.google.firebase.messaging.FirebaseMessaging;
-import com.google.firebase.messaging.FirebaseMessagingRegistrar;
-import java.util.concurrent.Executor;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ed3 implements js2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s59 b;
+public final class ed3 {
+    public static final ThreadLocal b = new ThreadLocal();
+    public final TextPaint a;
 
-    public /* synthetic */ ed3(s59 s59Var, byte b) {
-        this.a = b;
-        this.b = s59Var;
-    }
-
-    @Override // js2
-    public final Object X(rn2 rn2Var) {
-        FirebaseMessaging lambda$getComponents$0;
-        byte b = this.a;
-        s59 s59Var = this.b;
-        switch (b) {
-            case 0:
-                return new gd3((Context) rn2Var.b(Context.class), ((bl4) rn2Var.b(bl4.class)).d(), rn2Var.H(jj5.class), rn2Var.e(mf3.class), (Executor) rn2Var.j(s59Var));
-            default:
-                lambda$getComponents$0 = FirebaseMessagingRegistrar.lambda$getComponents$0(s59Var, rn2Var);
-                return lambda$getComponents$0;
-        }
+    public ed3() {
+        TextPaint textPaint = new TextPaint();
+        this.a = textPaint;
+        textPaint.setTextSize(10.0f);
     }
 }

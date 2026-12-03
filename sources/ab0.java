@@ -1,40 +1,46 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ab0 extends ei6 {
+public final class ab0 extends di6 {
     public final long a;
-    public final long b;
-    public final w80 c;
-    public final Integer d;
-    public final String e;
-    public final ArrayList f;
+    public final Integer b;
+    public final y80 c;
+    public final long d;
+    public final byte[] e;
+    public final String f;
+    public final long g;
+    public final db0 h;
+    public final ra0 i;
 
-    public ab0(long j, long j2, w80 w80Var, Integer num, String str, ArrayList arrayList) {
-        x39 x39Var = x39.a;
+    public ab0(long j, Integer num, y80 y80Var, long j2, byte[] bArr, String str, long j3, db0 db0Var, ra0 ra0Var) {
         this.a = j;
-        this.b = j2;
-        this.c = w80Var;
-        this.d = num;
-        this.e = str;
-        this.f = arrayList;
+        this.b = num;
+        this.c = y80Var;
+        this.d = j2;
+        this.e = bArr;
+        this.f = str;
+        this.g = j3;
+        this.h = db0Var;
+        this.i = ra0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof ei6)) {
+        if (!(obj instanceof di6)) {
             return false;
         }
-        ab0 ab0Var = (ab0) ((ei6) obj);
-        if (this.a != ab0Var.a || this.b != ab0Var.b || !this.c.equals(ab0Var.c)) {
+        di6 di6Var = (di6) obj;
+        ab0 ab0Var = (ab0) di6Var;
+        if (this.a != ab0Var.a) {
             return false;
         }
-        Integer num = ab0Var.d;
-        Integer num2 = this.d;
+        Integer num = ab0Var.b;
+        Integer num2 = this.b;
         if (num2 == null) {
             if (num != null) {
                 return false;
@@ -42,8 +48,23 @@ public final class ab0 extends ei6 {
         } else if (!num2.equals(num)) {
             return false;
         }
-        String str = ab0Var.e;
-        String str2 = this.e;
+        y80 y80Var = ab0Var.c;
+        y80 y80Var2 = this.c;
+        if (y80Var2 == null) {
+            if (y80Var != null) {
+                return false;
+            }
+        } else if (!y80Var2.equals(y80Var)) {
+            return false;
+        }
+        if (this.d != ab0Var.d) {
+            return false;
+        }
+        if (!Arrays.equals(this.e, (di6Var instanceof ab0 ? (ab0) di6Var : ab0Var).e)) {
+            return false;
+        }
+        String str = ab0Var.f;
+        String str2 = this.f;
         if (str2 == null) {
             if (str != null) {
                 return false;
@@ -51,24 +72,43 @@ public final class ab0 extends ei6 {
         } else if (!str2.equals(str)) {
             return false;
         }
-        if (!this.f.equals(ab0Var.f)) {
+        if (this.g != ab0Var.g) {
             return false;
         }
-        Object obj2 = x39.a;
-        return obj2.equals(obj2);
+        db0 db0Var = ab0Var.h;
+        db0 db0Var2 = this.h;
+        if (db0Var2 == null) {
+            if (db0Var != null) {
+                return false;
+            }
+        } else if (!db0Var2.equals(db0Var)) {
+            return false;
+        }
+        ra0 ra0Var = ab0Var.i;
+        ra0 ra0Var2 = this.i;
+        return ra0Var2 == null ? ra0Var == null : ra0Var2.equals(ra0Var);
     }
 
     public final int hashCode() {
         long j = this.a;
-        long j2 = this.b;
-        int hashCode = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
-        Integer num = this.d;
-        int hashCode2 = (hashCode ^ (num == null ? 0 : num.hashCode())) * 1000003;
-        String str = this.e;
-        return ((((hashCode2 ^ (str != null ? str.hashCode() : 0)) * 1000003) ^ this.f.hashCode()) * 1000003) ^ x39.a.hashCode();
+        int i = (((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003;
+        Integer num = this.b;
+        int hashCode = (i ^ (num == null ? 0 : num.hashCode())) * 1000003;
+        y80 y80Var = this.c;
+        int hashCode2 = (hashCode ^ (y80Var == null ? 0 : y80Var.hashCode())) * 1000003;
+        long j2 = this.d;
+        int hashCode3 = (((hashCode2 ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ Arrays.hashCode(this.e)) * 1000003;
+        String str = this.f;
+        int hashCode4 = (hashCode3 ^ (str == null ? 0 : str.hashCode())) * 1000003;
+        long j3 = this.g;
+        int i2 = (hashCode4 ^ ((int) ((j3 >>> 32) ^ j3))) * 1000003;
+        db0 db0Var = this.h;
+        int hashCode5 = (i2 ^ (db0Var == null ? 0 : db0Var.hashCode())) * 1000003;
+        ra0 ra0Var = this.i;
+        return hashCode5 ^ (ra0Var != null ? ra0Var.hashCode() : 0);
     }
 
     public final String toString() {
-        return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + x39.a + "}";
+        return "LogEvent{eventTimeMs=" + this.a + ", eventCode=" + this.b + ", complianceData=" + this.c + ", eventUptimeMs=" + this.d + ", sourceExtension=" + Arrays.toString(this.e) + ", sourceExtensionJsonProto3=" + this.f + ", timezoneOffsetSeconds=" + this.g + ", networkConnectionInfo=" + this.h + ", experimentIds=" + this.i + "}";
     }
 }

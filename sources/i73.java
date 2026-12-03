@@ -1,60 +1,46 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class i73 extends View implements otb {
-    public final TextPaint a;
-    public final TextPaint b;
-    public final String c;
-    public final String d;
-    public final Rect e;
+public final class i73 extends ImageView {
+    public final /* synthetic */ byte a = 0;
+    public Object b;
+    public final /* synthetic */ ViewGroup c;
 
-    public i73(Context context, String str, String str2) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i73(k73 k73Var, Context context, oz3 oz3Var) {
         super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.b = textPaint2;
-        this.e = new Rect();
-        this.c = str;
-        this.d = str2;
-        textPaint.setTextSize(ol.M(24.0f));
-        textPaint2.setTextSize(ol.M(14.0f));
-        textPaint.setColor(wtb.w0(null, wtb.G6, false));
-        textPaint2.setColor(wtb.w0(null, wtb.H6, false));
+        this.c = k73Var;
+        this.b = oz3Var;
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        TextPaint textPaint = this.b;
-        String str = this.d;
-        float measureText = textPaint.measureText(str);
-        TextPaint textPaint2 = this.a;
-        String str2 = this.c;
-        float measureText2 = textPaint2.measureText(str2);
-        int length = str2.length();
-        Rect rect = this.e;
-        textPaint2.getTextBounds(str2, 0, length, rect);
-        textPaint.getTextBounds(str, 0, str.length(), rect);
-        canvas.drawText(str2, (getWidth() * 0.25f) - (measureText2 / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint2);
-        canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                k73 k73Var = (k73) this.c;
+                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (k73Var.n || k73Var.f)) {
+                    k73Var.n = false;
+                    k73Var.f = false;
+                    removeCallbacks(k73Var.r);
+                    removeCallbacks(k73Var.h);
+                }
+                super.onTouchEvent(motionEvent);
+                return ((GestureDetector) ((oz3) this.b).b).onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
     }
 
-    @Override // otb
-    public final void updateColors() {
-        this.a.setColor(wtb.w0(null, wtb.G6, false));
-        this.b.setColor(wtb.w0(null, wtb.H6, false));
-        invalidate();
-    }
-
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i73(s99 s99Var, Context context) {
+        super(context);
+        this.c = s99Var;
     }
 }

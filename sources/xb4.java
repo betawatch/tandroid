@@ -1,33 +1,27 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xb4 implements kc4, hr5 {
-    public final /* synthetic */ gc4 a;
+public final /* synthetic */ class xb4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hc4 b;
 
-    public /* synthetic */ xb4(gc4 gc4Var) {
-        this.a = gc4Var;
+    public /* synthetic */ xb4(hc4 hc4Var, byte b) {
+        this.a = b;
+        this.b = hc4Var;
     }
 
-    @Override // hr5
-    public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if (!z || z2) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hc4 hc4Var = this.b;
+        switch (b) {
+            case 0:
+                hc4Var.v();
+                break;
+            default:
+                hc4Var.requestLayout();
+                break;
         }
-        gc4 gc4Var = this.a;
-        if (gc4Var.T >= 1.0f) {
-            gc4Var.post(new wb4(gc4Var, (byte) 1));
-        }
-    }
-
-    @Override // hr5
-    public final void w(ImageReceiver imageReceiver) {
-    }
-
-    @Override // hr5
-    public final void H(int i, Drawable drawable) {
     }
 }

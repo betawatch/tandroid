@@ -1,31 +1,64 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class jn8 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ by5 b;
+public final /* synthetic */ class jn8 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ pn8 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ TLRPC.PollAnswer d;
+    public final /* synthetic */ e e;
+    public final /* synthetic */ ArrayList f;
 
-    public /* synthetic */ jn8(by5 by5Var, byte b) {
-        this.a = b;
-        this.b = by5Var;
+    public /* synthetic */ jn8(pn8 pn8Var, boolean z, TLRPC.PollAnswer pollAnswer, e eVar, ArrayList arrayList) {
+        this.b = pn8Var;
+        this.c = z;
+        this.d = pollAnswer;
+        this.e = eVar;
+        this.f = arrayList;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        by5 by5Var = this.b;
+        ArrayList arrayList = this.f;
+        e eVar = this.e;
+        TLRPC.PollAnswer pollAnswer = this.d;
+        boolean z = this.c;
+        pn8 pn8Var = this.b;
         switch (b) {
             case 0:
-                t31.e();
-                by5Var.s();
+                if (z) {
+                    arrayList.remove(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(pn8Var.I, arrayList, null);
+                } else {
+                    eVar.getSendMessagesHelper().v0(pn8Var.I, null, null);
+                }
+                pn8Var.b(true);
                 break;
             default:
-                t31.e();
-                by5Var.s();
+                if (z) {
+                    arrayList.add(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(pn8Var.I, arrayList, null);
+                } else {
+                    ArrayList arrayList2 = new ArrayList(1);
+                    arrayList2.add(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(pn8Var.I, arrayList2, null);
+                }
+                pn8Var.b(true);
                 break;
         }
+    }
+
+    public /* synthetic */ jn8(pn8 pn8Var, boolean z, e eVar, ArrayList arrayList, TLRPC.PollAnswer pollAnswer) {
+        this.b = pn8Var;
+        this.c = z;
+        this.e = eVar;
+        this.f = arrayList;
+        this.d = pollAnswer;
     }
 }

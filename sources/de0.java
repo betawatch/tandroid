@@ -1,153 +1,577 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.view.animation.DecelerateInterpolator;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class de0 extends Drawable {
-    public final Paint a;
-    public boolean b;
-    public long c;
-    public float d;
-    public float e;
-    public int f;
-    public final boolean g;
-    public final DecelerateInterpolator h;
-    public int i;
-    public int j;
-    public float k;
-    public short l;
-
-    public de0(boolean z) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.h = new DecelerateInterpolator();
-        this.i = -1;
-        this.j = -9079435;
-        this.k = 300.0f;
-        paint.setStrokeWidth(ol.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(ol.M(2.0f));
-        paint2.setColor(-65536);
-        this.g = z;
-    }
-
-    public final void a(int i) {
-        this.i = i;
-        invalidateSelf();
-    }
-
-    public final void b(int i) {
-        this.j = i;
-        invalidateSelf();
-    }
-
-    public final void c(boolean z, float f) {
-        this.c = 0L;
-        float f2 = this.e;
-        if (f2 == 1.0f) {
-            this.b = true;
-        } else if (f2 == 0.0f) {
-            this.b = false;
+public abstract class de0 {
+    public static void a(cw1 cw1Var, int i, TLRPC.Chat chat, TLRPC.User user, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2, int i3) {
+        so5 parentLayout;
+        if ((chat == null && user == null) || (parentLayout = cw1Var.getParentLayout()) == null) {
+            return;
         }
-        this.c = 0L;
-        if (z) {
-            float f3 = this.k;
-            if (f2 < f) {
-                this.f = (int) (f2 * f3);
-            } else {
-                this.f = (int) ((1.0f - f2) * f3);
+        if (parentLayout.getPulledDialogs() == null) {
+            parentLayout.setPulledDialogs(new ArrayList());
+        }
+        for (ce0 ce0Var : parentLayout.getPulledDialogs()) {
+            if (tL_forumTopic != null) {
+                TLRPC.TL_forumTopic tL_forumTopic2 = ce0Var.e;
+                if (tL_forumTopic2 != null && tL_forumTopic2.id == tL_forumTopic.id) {
+                    return;
+                }
+            } else if (ce0Var.f == j) {
+                return;
             }
-            this.c = System.currentTimeMillis();
-            this.d = f;
-        } else {
-            this.e = f;
-            this.d = f;
         }
-        invalidateSelf();
+        ce0 ce0Var2 = new ce0();
+        ce0Var2.a = cw1.class;
+        ce0Var2.b = i;
+        ce0Var2.f = j;
+        ce0Var2.h = i3;
+        ce0Var2.g = i2;
+        ce0Var2.c = chat;
+        ce0Var2.d = user;
+        ce0Var2.e = tL_forumTopic;
+        parentLayout.getPulledDialogs().add(ce0Var2);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.e != this.d) {
-            if (this.c != 0) {
-                int currentTimeMillis = this.f + ((int) (System.currentTimeMillis() - this.c));
-                this.f = currentTimeMillis;
-                float f = currentTimeMillis;
-                float f2 = this.k;
-                if (f >= f2) {
-                    this.e = this.d;
-                } else {
-                    float f3 = this.e;
-                    float f4 = this.d;
-                    DecelerateInterpolator decelerateInterpolator = this.h;
-                    float f5 = f / f2;
-                    if (f3 < f4) {
-                        this.e = decelerateInterpolator.getInterpolation(f5) * this.d;
-                    } else {
-                        this.e = 1.0f - decelerateInterpolator.getInterpolation(f5);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0201  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x02e0  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0443  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x044a  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x0464  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0481 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x044d  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x0446  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x032f  */
+    /* JADX WARN: Removed duplicated region for block: B:98:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r0v12, types: [android.view.View, android.view.ViewGroup, android.widget.FrameLayout] */
+    /* JADX WARN: Type inference failed for: r1v11, types: [android.view.View, org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout] */
+    /* JADX WARN: Type inference failed for: r2v25, types: [android.view.View, bf0] */
+    /* JADX WARN: Type inference failed for: r8v14, types: [android.graphics.drawable.BitmapDrawable] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static m8 b(e eVar, View view, long j, long j2, stb stbVar) {
+        long j3;
+        int i;
+        ArrayList arrayList;
+        so5 so5Var;
+        boolean z;
+        int i2;
+        boolean z2;
+        TLRPC.Chat chat;
+        TLRPC.User user;
+        long a;
+        Class cls;
+        TLRPC.User user2;
+        int i3;
+        int i4;
+        List list;
+        so5 so5Var2;
+        so5 so5Var3;
+        long j4;
+        int i5;
+        int i6;
+        ArrayList arrayList2;
+        float f;
+        int M;
+        Class<cw1> cls2;
+        boolean z3;
+        Class<cw1> cls3;
+        TLRPC.TL_forumTopic tL_forumTopic;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        Drawable drawable;
+        String str;
+        ?? r8;
+        int i7;
+        so5 parentLayout = eVar.getParentLayout();
+        Activity parentActivity = eVar.getParentActivity();
+        View fragmentView = eVar.getFragmentView();
+        if (parentLayout == null || parentActivity == null || fragmentView == null) {
+            return null;
+        }
+        Class<cw1> cls4 = cw1.class;
+        boolean z7 = true;
+        if (j2 == 0 || oe2.o0(eVar.getCurrentAccount(), j)) {
+            j3 = 0;
+            i = 2;
+            arrayList = new ArrayList();
+            so5 parentLayout2 = eVar.getParentLayout();
+            if (parentLayout2 != null) {
+                List fragmentStack = parentLayout2.getFragmentStack();
+                List pulledDialogs = parentLayout2.getPulledDialogs();
+                if (fragmentStack != null) {
+                    int size = fragmentStack.size();
+                    int i8 = 0;
+                    while (i8 < size) {
+                        e eVar2 = (e) fragmentStack.get(i8);
+                        if (eVar2 instanceof cw1) {
+                            cw1 cw1Var = (cw1) eVar2;
+                            if (cw1Var.g4 != 0) {
+                                z2 = z7;
+                                list = fragmentStack;
+                                so5Var2 = parentLayout;
+                                i5 = size;
+                                i8++;
+                                fragmentStack = list;
+                                parentLayout = so5Var2;
+                                size = i5;
+                                z7 = z2;
+                            } else if (cw1Var.b8()) {
+                                list = fragmentStack;
+                                so5Var2 = parentLayout;
+                                z2 = z7;
+                                i5 = size;
+                                i8++;
+                                fragmentStack = list;
+                                parentLayout = so5Var2;
+                                size = i5;
+                                z7 = z2;
+                            } else {
+                                chat = cw1Var.e;
+                                user2 = cw1Var.i();
+                                a = cw1Var.a();
+                                z2 = z7;
+                                i3 = cw1Var.Ta;
+                                i4 = cw1Var.Ua;
+                                cls = cls4;
+                                list = fragmentStack;
+                                so5Var3 = parentLayout;
+                                j4 = a;
+                                if (j4 != j || (j == 0 && mhc.D(user2))) {
+                                    so5Var2 = so5Var3;
+                                    i5 = size;
+                                    i8++;
+                                    fragmentStack = list;
+                                    parentLayout = so5Var2;
+                                    size = i5;
+                                    z7 = z2;
+                                } else {
+                                    so5Var2 = so5Var3;
+                                    i5 = size;
+                                    while (true) {
+                                        if (i6 < arrayList.size()) {
+                                            i6 = ((ce0) arrayList.get(i6)).f != j4 ? i6 + 1 : 0;
+                                        } else {
+                                            ce0 ce0Var = new ce0();
+                                            ce0Var.a = cls;
+                                            ce0Var.b = i8;
+                                            ce0Var.c = chat;
+                                            ce0Var.d = user2;
+                                            ce0Var.f = j4;
+                                            ce0Var.g = i3;
+                                            ce0Var.h = i4;
+                                            if (chat != null || user2 != null) {
+                                                arrayList.add(ce0Var);
+                                            }
+                                        }
+                                    }
+                                    i8++;
+                                    fragmentStack = list;
+                                    parentLayout = so5Var2;
+                                    size = i5;
+                                    z7 = z2;
+                                }
+                            }
+                        } else {
+                            z2 = z7;
+                            if (eVar2 instanceof ProfileActivity) {
+                                ProfileActivity profileActivity = (ProfileActivity) eVar2;
+                                chat = profileActivity.F2;
+                                try {
+                                    user = profileActivity.w2.user;
+                                } catch (Exception unused) {
+                                    user = null;
+                                }
+                                a = profileActivity.a();
+                                cls = ProfileActivity.class;
+                                user2 = user;
+                                i3 = 0;
+                                i4 = 0;
+                                list = fragmentStack;
+                                so5Var3 = parentLayout;
+                                j4 = a;
+                                if (j4 != j) {
+                                }
+                                so5Var2 = so5Var3;
+                                i5 = size;
+                                i8++;
+                                fragmentStack = list;
+                                parentLayout = so5Var2;
+                                size = i5;
+                                z7 = z2;
+                            }
+                            list = fragmentStack;
+                            so5Var2 = parentLayout;
+                            i5 = size;
+                            i8++;
+                            fragmentStack = list;
+                            parentLayout = so5Var2;
+                            size = i5;
+                            z7 = z2;
+                        }
                     }
                 }
+                so5Var = parentLayout;
+                z = z7;
+                if (pulledDialogs != null) {
+                    for (int size2 = pulledDialogs.size() - 1; size2 >= 0; size2--) {
+                        ce0 ce0Var2 = (ce0) pulledDialogs.get(size2);
+                        if (ce0Var2.f != j) {
+                            while (true) {
+                                if (i2 >= arrayList.size()) {
+                                    arrayList.add(ce0Var2);
+                                    break;
+                                }
+                                i2 = ((ce0) arrayList.get(i2)).f != ce0Var2.f ? i2 + 1 : 0;
+                            }
+                        }
+                    }
+                }
+                Collections.sort(arrayList, new ta((byte) 5));
+                arrayList2 = arrayList;
+                if (arrayList2.size() > 0) {
+                    return null;
+                }
+                ?? actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert4, 0, stbVar, parentActivity);
+                Rect rect = new Rect();
+                eVar.getParentActivity().getResources().getDrawable(R.drawable.popup_fixed_alert4).mutate().getPadding(rect);
+                uub.h(wtb.G8, stbVar, actionBarPopupWindow$ActionBarPopupWindowLayout);
+                AtomicReference atomicReference = new AtomicReference();
+                int size3 = arrayList2.size();
+                boolean z8 = false;
+                int i9 = 0;
+                while (i9 < size3) {
+                    boolean z9 = i9 == 0 ? z : false;
+                    boolean z10 = i9 == size3 + (-1) ? z : false;
+                    ce0 ce0Var3 = (ce0) arrayList2.get(i9);
+                    TLRPC.Chat chat2 = ce0Var3.c;
+                    TLRPC.User user3 = ce0Var3.d;
+                    TLRPC.TL_forumTopic tL_forumTopic2 = ce0Var3.e;
+                    ArrayList arrayList3 = arrayList2;
+                    ?? frameLayout = new FrameLayout(parentActivity);
+                    int i10 = size3;
+                    frameLayout.setMinimumWidth(pl.M(200.0f));
+                    ?? bf0Var = new bf0(parentActivity);
+                    boolean z11 = z8;
+                    if (chat2 != null) {
+                        f = 16.0f;
+                        if (chat2.forum) {
+                            M = pl.M(8.0f);
+                            bf0Var.setRoundRadius(M);
+                            frameLayout.addView(bf0Var, sye.i(32.0f, 32.0f, 8388627, 8.0f, 0.0f, 0.0f, 0.0f));
+                            TextView textView = new TextView(parentActivity);
+                            AtomicReference atomicReference2 = atomicReference;
+                            boolean z12 = z;
+                            textView.setLines(z12 ? 1 : 0);
+                            int i11 = i9;
+                            textView.setTextSize(z12 ? 1 : 0, f);
+                            uub.X(textView, wtb.E8, stbVar);
+                            textView.setEllipsize(TextUtils.TruncateAt.END);
+                            frameLayout.addView(textView, sye.i(-1.0f, -2.0f, 8388627, 52.0f, 0.0f, 8.0f, 0.0f));
+                            pc0 pc0Var = new pc0((stb) null);
+                            pc0Var.p = 0.8f;
+                            if (tL_forumTopic2 != null) {
+                            }
+                            z3 = z9;
+                            cls3 = cls2;
+                            z5 = false;
+                            z6 = true;
+                            tL_forumTopic = tL_forumTopic2;
+                            z4 = true;
+                            frameLayout.setBackground(wtb.f0(wtb.v0(wtb.i6, stbVar), i, -1));
+                            so5 so5Var4 = so5Var;
+                            boolean z13 = z4;
+                            atomicReference = atomicReference2;
+                            frameLayout.setOnClickListener(new vh(atomicReference, ce0Var3, so5Var4, tL_forumTopic, eVar));
+                            actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, sye.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
+                            if (!z5) {
+                            }
+                            size3 = i10;
+                            i9 = i11 + 1;
+                            cls4 = cls3;
+                            z8 = z6;
+                            i = 2;
+                            arrayList2 = arrayList3;
+                            z = z13 ? 1 : 0;
+                            so5Var = so5Var4;
+                        }
+                    } else if (user3 == null) {
+                        f = 16.0f;
+                        bf0Var.setRoundRadius(0);
+                        frameLayout.addView(bf0Var, sye.i(32.0f, 32.0f, 8388627, 8.0f, 0.0f, 0.0f, 0.0f));
+                        TextView textView2 = new TextView(parentActivity);
+                        AtomicReference atomicReference22 = atomicReference;
+                        boolean z122 = z;
+                        textView2.setLines(z122 ? 1 : 0);
+                        int i112 = i9;
+                        textView2.setTextSize(z122 ? 1 : 0, f);
+                        uub.X(textView2, wtb.E8, stbVar);
+                        textView2.setEllipsize(TextUtils.TruncateAt.END);
+                        frameLayout.addView(textView2, sye.i(-1.0f, -2.0f, 8388627, 52.0f, 0.0f, 8.0f, 0.0f));
+                        pc0 pc0Var2 = new pc0((stb) null);
+                        pc0Var2.p = 0.8f;
+                        if (tL_forumTopic2 != null) {
+                            if (tL_forumTopic2.id == 1) {
+                                bf0Var.setImageDrawable(lr4.d(fragmentView.getContext(), 1.0f, wtb.v0(wtb.rd, stbVar), false));
+                                cls2 = cls4;
+                            } else if (tL_forumTopic2.icon_emoji_id != j3) {
+                                cls2 = cls4;
+                                bf0Var.setAnimatedEmojiDrawable(new em(10, eVar.getCurrentAccount(), tL_forumTopic2.icon_emoji_id));
+                            } else {
+                                cls2 = cls4;
+                                bf0Var.setImageDrawable(lr4.f(tL_forumTopic2));
+                            }
+                            textView2.setText(tL_forumTopic2.title);
+                        } else {
+                            cls2 = cls4;
+                            if (chat2 != null) {
+                                eVar.getCurrentAccount();
+                                pc0Var2.p(chat2);
+                                TLRPC.ChatPhoto chatPhoto = chat2.photo;
+                                if (chatPhoto != null && (r8 = chatPhoto.strippedBitmap) != 0) {
+                                    pc0Var2 = r8;
+                                }
+                                eVar.getCurrentAccount();
+                                bf0Var.n(er5.a(1, chat2), "50_50", pc0Var2, chat2);
+                                textView2.setText(chat2.title);
+                            } else {
+                                if (user3 != null) {
+                                    TLRPC.UserProfilePhoto userProfilePhoto = user3.photo;
+                                    if (userProfilePhoto == null || (drawable = userProfilePhoto.strippedBitmap) == null) {
+                                        drawable = pc0Var2;
+                                    }
+                                    z3 = z9;
+                                    cls3 = cls2;
+                                    if (ce0Var3.a == cls3 && mhc.D(user3)) {
+                                        str = qf6.M0(2131745614, null);
+                                        pc0Var2.f(1);
+                                        bf0Var.setImageDrawable(pc0Var2);
+                                    } else if (mhc.B(user3)) {
+                                        str = qf6.M0(2131745978, null);
+                                        pc0Var2.f(12);
+                                        bf0Var.setImageDrawable(pc0Var2);
+                                    } else {
+                                        if (mhc.z(user3)) {
+                                            str = qf6.M0(2131749074, null);
+                                            eVar.getCurrentAccount();
+                                            pc0Var2.q(user3);
+                                            tL_forumTopic = tL_forumTopic2;
+                                            z4 = true;
+                                            bf0Var.n(er5.l(eVar.getCurrentAccount(), 1, user3), "50_50", pc0Var2, user3);
+                                        } else {
+                                            tL_forumTopic = tL_forumTopic2;
+                                            z4 = true;
+                                            String r = mhc.r(user3);
+                                            eVar.getCurrentAccount();
+                                            pc0Var2.q(user3);
+                                            bf0Var.n(er5.l(eVar.getCurrentAccount(), 1, user3), "50_50", drawable, user3);
+                                            str = r;
+                                        }
+                                        textView2.setText(str);
+                                        z6 = z4;
+                                        z5 = false;
+                                    }
+                                    tL_forumTopic = tL_forumTopic2;
+                                    z4 = true;
+                                    textView2.setText(str);
+                                    z6 = z4;
+                                    z5 = false;
+                                } else {
+                                    z3 = z9;
+                                    cls3 = cls2;
+                                    tL_forumTopic = tL_forumTopic2;
+                                    z4 = true;
+                                    bf0Var.setImageDrawable(parentActivity.getDrawable(R.drawable.msg_viewchats).mutate());
+                                    bf0Var.u(pl.M(24.0f), pl.M(24.0f));
+                                    bf0Var.setColorFilter(new PorterDuffColorFilter(wtb.v0(wtb.F8, stbVar), PorterDuff.Mode.MULTIPLY));
+                                    textView2.setText(qf6.M0(2131754286, null));
+                                    z5 = true;
+                                    z6 = z11;
+                                }
+                                frameLayout.setBackground(wtb.f0(wtb.v0(wtb.i6, stbVar), i, -1));
+                                so5 so5Var42 = so5Var;
+                                boolean z132 = z4;
+                                atomicReference = atomicReference22;
+                                frameLayout.setOnClickListener(new vh(atomicReference, ce0Var3, so5Var42, tL_forumTopic, eVar));
+                                actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, sye.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
+                                if (!z5) {
+                                    FrameLayout frameLayout2 = new FrameLayout(parentActivity);
+                                    uub.h(wtb.H8, stbVar, frameLayout2);
+                                    frameLayout2.setTag(R.id.fit_width_tag, Integer.valueOf(z132 ? 1 : 0));
+                                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout2, sye.o(-1, 8));
+                                }
+                                size3 = i10;
+                                i9 = i112 + 1;
+                                cls4 = cls3;
+                                z8 = z6;
+                                i = 2;
+                                arrayList2 = arrayList3;
+                                z = z132 ? 1 : 0;
+                                so5Var = so5Var42;
+                            }
+                        }
+                        z3 = z9;
+                        cls3 = cls2;
+                        z5 = false;
+                        z6 = true;
+                        tL_forumTopic = tL_forumTopic2;
+                        z4 = true;
+                        frameLayout.setBackground(wtb.f0(wtb.v0(wtb.i6, stbVar), i, -1));
+                        so5 so5Var422 = so5Var;
+                        boolean z1322 = z4;
+                        atomicReference = atomicReference22;
+                        frameLayout.setOnClickListener(new vh(atomicReference, ce0Var3, so5Var422, tL_forumTopic, eVar));
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, sye.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
+                        if (!z5) {
+                        }
+                        size3 = i10;
+                        i9 = i112 + 1;
+                        cls4 = cls3;
+                        z8 = z6;
+                        i = 2;
+                        arrayList2 = arrayList3;
+                        z = z1322 ? 1 : 0;
+                        so5Var = so5Var422;
+                    } else {
+                        f = 16.0f;
+                    }
+                    M = pl.M(f);
+                    bf0Var.setRoundRadius(M);
+                    frameLayout.addView(bf0Var, sye.i(32.0f, 32.0f, 8388627, 8.0f, 0.0f, 0.0f, 0.0f));
+                    TextView textView22 = new TextView(parentActivity);
+                    AtomicReference atomicReference222 = atomicReference;
+                    boolean z1222 = z;
+                    textView22.setLines(z1222 ? 1 : 0);
+                    int i1122 = i9;
+                    textView22.setTextSize(z1222 ? 1 : 0, f);
+                    uub.X(textView22, wtb.E8, stbVar);
+                    textView22.setEllipsize(TextUtils.TruncateAt.END);
+                    frameLayout.addView(textView22, sye.i(-1.0f, -2.0f, 8388627, 52.0f, 0.0f, 8.0f, 0.0f));
+                    pc0 pc0Var22 = new pc0((stb) null);
+                    pc0Var22.p = 0.8f;
+                    if (tL_forumTopic2 != null) {
+                    }
+                    z3 = z9;
+                    cls3 = cls2;
+                    z5 = false;
+                    z6 = true;
+                    tL_forumTopic = tL_forumTopic2;
+                    z4 = true;
+                    frameLayout.setBackground(wtb.f0(wtb.v0(wtb.i6, stbVar), i, -1));
+                    so5 so5Var4222 = so5Var;
+                    boolean z13222 = z4;
+                    atomicReference = atomicReference222;
+                    frameLayout.setOnClickListener(new vh(atomicReference, ce0Var3, so5Var4222, tL_forumTopic, eVar));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, sye.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
+                    if (!z5) {
+                    }
+                    size3 = i10;
+                    i9 = i1122 + 1;
+                    cls4 = cls3;
+                    z8 = z6;
+                    i = 2;
+                    arrayList2 = arrayList3;
+                    z = z13222 ? 1 : 0;
+                    so5Var = so5Var4222;
+                }
+                boolean z14 = z;
+                if (!z8) {
+                    return null;
+                }
+                m8 m8Var = new m8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+                atomicReference.set(m8Var);
+                m8Var.e = z14;
+                m8Var.c = (short) 220;
+                m8Var.setOutsideTouchable(z14);
+                m8Var.setClippingEnabled(z14);
+                m8Var.setAnimationStyle(R.style.PopupContextAnimation);
+                m8Var.setFocusable(z14);
+                actionBarPopupWindow$ActionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(pl.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(1000.0f), TLObject.FLAG_31));
+                m8Var.setInputMethodMode(2);
+                m8Var.setSoftInputMode(0);
+                m8Var.getContentView().setFocusableInTouchMode(z14);
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(z14);
+                int M2 = pl.M(7.0f) - rect.left;
+                if (pl.Q1()) {
+                    int[] iArr = new int[2];
+                    fragmentView.getLocationInWindow(iArr);
+                    M2 += iArr[0];
+                }
+                m8Var.showAtLocation(fragmentView, 51, M2, (view.getBottom() - rect.top) - pl.M(1.0f));
+                return m8Var;
             }
-            this.c = System.currentTimeMillis();
-            invalidateSelf();
-        }
-        int f6 = lo2.f(this.e, this.i, this.j);
-        Paint paint = this.a;
-        paint.setColor(f6);
-        canvas.save();
-        canvas.translate(ol.M(24.0f) / 2.0f, ol.M(24.0f) / 2.0f);
-        short s = this.l;
-        if (s != 0) {
-            canvas.rotate(s);
-        }
-        float f7 = this.e;
-        canvas.translate(-ol.M(0.66f), 0.0f);
-        float f8 = this.e;
-        boolean z = this.b;
-        if (this.g) {
-            canvas.rotate((f8 * (z ? -180 : ds7.J2)) + 135.0f);
-            f7 = 1.0f;
         } else {
-            canvas.rotate(f8 * (z ? -225 : 135));
+            arrayList = new ArrayList();
+            so5 parentLayout3 = eVar.getParentLayout();
+            j3 = 0;
+            if (parentLayout3 == null) {
+                i = 2;
+            } else {
+                List pulledDialogs2 = parentLayout3.getPulledDialogs();
+                if (pulledDialogs2 != null) {
+                    i7 = -1;
+                    i = 2;
+                    for (int i12 = 0; i12 < pulledDialogs2.size(); i12++) {
+                        ce0 ce0Var4 = (ce0) pulledDialogs2.get(i12);
+                        if (ce0Var4.e != null && r5.id != j2) {
+                            int i13 = ce0Var4.b;
+                            if (i13 >= i7) {
+                                i7 = i13;
+                            }
+                            arrayList.add(ce0Var4);
+                        }
+                    }
+                } else {
+                    i = 2;
+                    i7 = -1;
+                }
+                if (parentLayout3.getFragmentStack().size() <= 1 || !(parentLayout3.getFragmentStack().get(parentLayout3.getFragmentStack().size() - 2) instanceof r5c)) {
+                    ce0 ce0Var5 = new ce0();
+                    arrayList.add(ce0Var5);
+                    ce0Var5.b = -1;
+                    ce0Var5.a = r5c.class;
+                    ce0Var5.c = ah7.s1(eVar.getCurrentAccount()).M0(Long.valueOf(-j));
+                } else {
+                    ce0 ce0Var6 = new ce0();
+                    arrayList.add(ce0Var6);
+                    ce0Var6.b = i7 + 1;
+                    ce0Var6.a = sl3.class;
+                    ce0 ce0Var7 = new ce0();
+                    arrayList.add(ce0Var7);
+                    ce0Var7.b = -1;
+                    ce0Var7.a = r5c.class;
+                    ce0Var7.c = ah7.s1(eVar.getCurrentAccount()).M0(Long.valueOf(-j));
+                }
+                Collections.sort(arrayList, new ta((byte) 6));
+            }
         }
-        float f9 = 1.0f - f7;
-        canvas.drawLine(ol.M(ol.S1(-6.75f, -8.0f, f7)), 0.0f, ol.M(8.0f) - ((paint.getStrokeWidth() / 2.0f) * f9), 0.0f, paint);
-        float M = ol.M(-0.25f);
-        float M2 = ol.M(ol.S1(7.0f, 8.0f, f7)) - ((paint.getStrokeWidth() / 4.0f) * f9);
-        float M3 = ol.M(ol.S1(-7.25f, 0.0f, f7));
-        canvas.drawLine(M3, -M, 0.0f, -M2, paint);
-        canvas.drawLine(M3, M, 0.0f, M2, paint);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return ol.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return ol.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+        so5Var = parentLayout;
+        z = true;
+        arrayList2 = arrayList;
+        if (arrayList2.size() > 0) {
+        }
     }
 }

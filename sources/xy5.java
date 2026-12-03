@@ -1,30 +1,40 @@
 // default package
 
-import java.nio.ByteBuffer;
-import org.webrtc.JniCommon;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class xy5 extends ulb implements bv4 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ fp8 b;
+    public final /* synthetic */ Long c;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class xy5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ByteBuffer b;
-
-    public /* synthetic */ xy5(ByteBuffer byteBuffer, byte b) {
-        this.a = b;
-        this.b = byteBuffer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xy5(fp8 fp8Var, Long l, xy2 xy2Var) {
+        super(2, xy2Var);
+        this.b = fp8Var;
+        this.c = l;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ByteBuffer byteBuffer = this.b;
-        switch (b) {
-            case 0:
-                JniCommon.nativeFreeByteBuffer(byteBuffer);
-                break;
-            default:
-                JniCommon.nativeFreeByteBuffer(byteBuffer);
-                break;
-        }
+    @Override // og0
+    public final xy2 create(Object obj, xy2 xy2Var) {
+        xy5 xy5Var = new xy5(this.b, this.c, xy2Var);
+        xy5Var.a = obj;
+        return xy5Var;
+    }
+
+    @Override // bv4
+    public final Object invoke(Object obj, Object obj2) {
+        xy5 xy5Var = (xy5) create((tn7) obj, (xy2) obj2);
+        gfc gfcVar = gfc.a;
+        xy5Var.invokeSuspend(gfcVar);
+        return gfcVar;
+    }
+
+    @Override // og0
+    public final Object invokeSuspend(Object obj) {
+        j4f.b(obj);
+        tn7 tn7Var = (tn7) this.a;
+        tn7Var.getClass();
+        tn7Var.d(this.b, this.c);
+        return gfc.a;
     }
 }

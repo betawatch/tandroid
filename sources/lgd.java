@@ -10,10 +10,10 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class lgd {
-    public static final ii6 a = new ii6("MetadataUtils", null);
+    public static final ki6 a = new ki6("MetadataUtils", null);
     public static final String[] b;
     public static final String c;
 
@@ -35,26 +35,26 @@ public abstract class lgd {
         String substring2;
         String str2;
         boolean isEmpty = TextUtils.isEmpty(str);
-        ii6 ii6Var = a;
+        ki6 ki6Var = a;
         if (isEmpty) {
-            ii6Var.b("Input string is empty or null", new Object[0]);
+            ki6Var.b("Input string is empty or null", new Object[0]);
             return null;
         }
         if (TextUtils.isEmpty(str)) {
-            ii6Var.b("Input string is empty or null", new Object[0]);
+            ki6Var.b("Input string is empty or null", new Object[0]);
         } else {
             try {
                 substring = str.substring(0, 8);
             } catch (IndexOutOfBoundsException e) {
-                Log.e(ii6Var.a, ii6Var.d("Error extracting the date", new Object[0]), e);
+                Log.e(ki6Var.a, ki6Var.d("Error extracting the date", new Object[0]), e);
             }
             if (!TextUtils.isEmpty(substring)) {
-                ii6Var.b("Invalid date format", new Object[0]);
+                ki6Var.b("Invalid date format", new Object[0]);
                 return null;
             }
             try {
                 if (TextUtils.isEmpty(str)) {
-                    ii6Var.b("string is empty or null", new Object[0]);
+                    ki6Var.b("string is empty or null", new Object[0]);
                 } else {
                     int indexOf = str.indexOf(84);
                     int i = indexOf + 1;
@@ -74,10 +74,10 @@ public abstract class lgd {
                                 }
                             }
                         } catch (IndexOutOfBoundsException e2) {
-                            Log.e(ii6Var.a, ii6Var.d("Error extracting the time substring: %s", new Object[0]), e2);
+                            Log.e(ki6Var.a, ki6Var.d("Error extracting the time substring: %s", new Object[0]), e2);
                         }
                         if (TextUtils.isEmpty(substring2)) {
-                            substring = ig4.p(substring, "T", substring2);
+                            substring = en4.p(substring, "T", substring2);
                             str2 = substring2.length() == 6 ? "yyyyMMdd'T'HHmmss" : c;
                         } else {
                             str2 = "yyyyMMdd";
@@ -86,12 +86,12 @@ public abstract class lgd {
                         calendar.setTime(new SimpleDateFormat(str2).parse(substring));
                         return calendar;
                     }
-                    ii6Var.b("T delimeter is not found", new Object[0]);
+                    ki6Var.b("T delimeter is not found", new Object[0]);
                 }
                 calendar.setTime(new SimpleDateFormat(str2).parse(substring));
                 return calendar;
             } catch (ParseException e3) {
-                Log.e(ii6Var.a, ii6Var.d("Error parsing string", new Object[0]), e3);
+                Log.e(ki6Var.a, ki6Var.d("Error parsing string", new Object[0]), e3);
                 return null;
             }
             substring2 = null;
@@ -112,13 +112,13 @@ public abstract class lgd {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            b4d b4dVar = (b4d) obj;
-            b4dVar.getClass();
+            c4d c4dVar = (c4d) obj;
+            c4dVar.getClass();
             JSONObject jSONObject = new JSONObject();
             try {
-                jSONObject.put("url", b4dVar.b.toString());
-                jSONObject.put("width", b4dVar.c);
-                jSONObject.put("height", b4dVar.d);
+                jSONObject.put("url", c4dVar.b.toString());
+                jSONObject.put("width", c4dVar.c);
+                jSONObject.put("height", c4dVar.d);
             } catch (JSONException unused) {
             }
             jSONArray.put(jSONObject);
@@ -131,7 +131,7 @@ public abstract class lgd {
             arrayList.clear();
             for (int i = 0; i < jSONArray.length(); i++) {
                 try {
-                    arrayList.add(new b4d(jSONArray.getJSONObject(i)));
+                    arrayList.add(new c4d(jSONArray.getJSONObject(i)));
                 } catch (IllegalArgumentException unused) {
                 }
             }

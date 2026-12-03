@@ -1,25 +1,12 @@
 // default package
 
-import android.app.Activity;
-import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class bi extends FrameLayout {
-    public final /* synthetic */ ii2[] a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bi(Activity activity, ii2[] ii2VarArr) {
-        super(activity);
-        this.a = ii2VarArr;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ii2[] ii2VarArr = this.a;
-        if (ii2VarArr[0] != null) {
-            setMeasuredDimension(getMeasuredWidth(), ii2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
-        }
+public final class bi extends TextView {
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(tx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

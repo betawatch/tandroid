@@ -1,39 +1,72 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ou7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pu7 b;
-    public final /* synthetic */ String c;
+public final class ou7 extends ka {
+    public int c;
+    public int d;
+    public String e;
+    public String f;
+    public tu7 g;
+    public int h;
+    public boolean i;
 
-    public /* synthetic */ ou7(pu7 pu7Var, String str, byte b) {
-        this.a = b;
-        this.b = pu7Var;
-        this.c = str;
+    public static ou7 b(int i, String str, boolean z) {
+        ou7 ou7Var = new ou7(1, true);
+        ou7Var.c = i;
+        ou7Var.e = str;
+        ou7Var.i = z;
+        return ou7Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                pu7 pu7Var = this.b;
-                String str = this.c;
-                pu7Var.getClass();
-                ol.d3(new ou7(pu7Var, str, r1));
-                break;
-            default:
-                pu7 pu7Var2 = this.b;
-                String str2 = this.c;
-                b1a b1aVar = pu7Var2.h;
-                int i = pu7Var2.n.s;
-                b1aVar.g(str2, true, (i == 1 || i == 3) ? (byte) 0 : (byte) 1, true, false, 0L, false, 0, 0);
-                Utilities.g.c(new th7(pu7Var2, str2, new ArrayList(pu7Var2.n.x), (byte) 17));
-                break;
+    public static ou7 c(int i, String str, String str2) {
+        ou7 ou7Var = new ou7(5, true);
+        ou7Var.c = i;
+        ou7Var.e = str;
+        ou7Var.f = str2;
+        return ou7Var;
+    }
+
+    public static ou7 d(int i, String str) {
+        ou7 ou7Var = new ou7(4, true);
+        ou7Var.c = i;
+        ou7Var.e = str;
+        return ou7Var;
+    }
+
+    @Override // ka
+    public final boolean a(ka kaVar) {
+        if (this == kaVar) {
+            return true;
         }
+        if (ou7.class != kaVar.getClass()) {
+            return false;
+        }
+        ou7 ou7Var = (ou7) kaVar;
+        return this.c == ou7Var.c && this.d == ou7Var.d && this.h == ou7Var.h && this.i == ou7Var.i && Objects.equals(this.e, ou7Var.e) && Objects.equals(this.f, ou7Var.f) && this.g == ou7Var.g;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || ou7.class != obj.getClass()) {
+            return false;
+        }
+        ou7 ou7Var = (ou7) obj;
+        if (this.c != ou7Var.c || this.h != ou7Var.h) {
+            return false;
+        }
+        if (this.a != 8) {
+            if (this.d != ou7Var.d || !Objects.equals(this.e, ou7Var.e)) {
+                return false;
+            }
+            if (this.a != 6 && !Objects.equals(this.f, ou7Var.f)) {
+                return false;
+            }
+        }
+        return this.g == ou7Var.g;
     }
 }

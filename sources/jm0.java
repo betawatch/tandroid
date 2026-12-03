@@ -1,59 +1,98 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
+import android.view.View;
+import android.view.ViewGroup;
+import java.lang.ref.WeakReference;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class jm0 implements km0, yb6, t17, kv2, NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public class jm0 {
+    public final x25 a;
+    public final x25 b;
+    public final x25 c;
+    public int d;
+    public int e;
+    public be9 f;
+    public be9 g;
+    public zoc h;
+    public ViewGroup i;
+    public f25 j;
+    public boolean k;
 
-    public /* synthetic */ jm0(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+    public jm0(x25 x25Var, x25 x25Var2, x25 x25Var3) {
+        this.a = x25Var;
+        this.b = x25Var2;
+        this.c = x25Var3;
     }
 
-    @Override // kv2
-    public final void accept(Object obj) {
-        switch (this.a) {
-            case 4:
-                ((tl8) obj).J(this.b, this.c);
-                break;
-            default:
-                ((tl8) obj).s0(this.b, this.c);
-                break;
+    public final hm0 a(View view) {
+        return c(view, null, false);
+    }
+
+    public final hm0 b(View view, zl0 zl0Var) {
+        return c(view, zl0Var, false);
+    }
+
+    public hm0 c(View view, zl0 zl0Var, boolean z) {
+        hm0 hm0Var;
+        x25 x25Var = this.c;
+        x25 x25Var2 = this.a;
+        x25 x25Var3 = this.b;
+        if (x25Var2 == x25Var3 && x25Var3 == x25Var) {
+            hm0Var = x25Var2 instanceof im0 ? ((im0) x25Var2).b() : new hm0(x25Var2, x25Var2, x25Var2);
+        } else {
+            hm0 hm0Var2 = new hm0(x25Var2, x25Var3, x25Var);
+            if (x25Var2 instanceof im0) {
+                ((im0) x25Var2).c(hm0Var2);
+            }
+            if (x25Var3 != x25Var2 && (x25Var3 instanceof im0)) {
+                ((im0) x25Var3).c(hm0Var2);
+            }
+            if (x25Var != x25Var2 && x25Var != x25Var3 && (x25Var instanceof im0)) {
+                ((im0) x25Var).c(hm0Var2);
+            }
+            hm0Var = hm0Var2;
+        }
+        if (this.k && !hm0Var.Y) {
+            hm0Var.Y = true;
+            hm0Var.b0 = true;
+        }
+        hm0Var.q(zl0Var);
+        int i = this.d;
+        int i2 = this.e;
+        hm0Var.L = i;
+        hm0Var.M = i2;
+        be9 be9Var = this.g;
+        if (be9Var != null && view != null) {
+            be9Var.add(view);
+        }
+        f25 f25Var = this.j;
+        if (f25Var != null && view != null) {
+            f25Var.c.add(new e25(view, hm0Var));
+        }
+        if (this.h != null && this.i != null && view != null) {
+            this.h.d(view, this.i, new o(hm0Var, new WeakReference(view), (byte) 17), z);
+        }
+        be9 be9Var2 = this.f;
+        if (be9Var2 != null) {
+            be9Var2.add(hm0Var);
+        }
+        return hm0Var;
+    }
+
+    public final void d() {
+        be9 be9Var = this.g;
+        if (be9Var != null) {
+            Iterator it = be9Var.iterator();
+            while (it.hasNext()) {
+                ((View) it.next()).invalidate();
+            }
         }
     }
 
-    @Override // t17
-    public final void b(s07 s07Var, int i) {
-        s07Var.c(i, this.b, this.c);
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$startAecDump$10;
-        lambda$startAecDump$10 = PeerConnectionFactory.lambda$startAecDump$10(this.b, this.c, j);
-        return lambda$startAecDump$10;
-    }
-
-    @Override // yb6
-    public final void invoke(Object obj) {
-        switch (this.a) {
-            case 1:
-                ((gl8) obj).M(this.b, this.c);
-                break;
-            default:
-                ((gl8) obj).M(this.b, this.c);
-                break;
-        }
-    }
-
-    @Override // km0
-    public final int l(rtb rtbVar, boolean z) {
-        return z ? this.b : this.c;
+    public final void e(zoc zocVar, ViewGroup viewGroup) {
+        this.h = zocVar;
+        this.i = viewGroup;
     }
 }

@@ -1,59 +1,38 @@
 // default package
 
-import java.io.InputStream;
-import java.util.HashMap;
-import java.util.Iterator;
-import org.json.JSONObject;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class gj0 {
-    public static void a(HashMap hashMap) {
-        if (hashMap.isEmpty()) {
-            try {
-                InputStream open = a.b.getAssets().open("currencies.json");
-                String str = gic.a;
-                JSONObject jSONObject = new JSONObject(new String(h61.b(open), ml1.a));
-                Iterator<String> keys = jSONObject.keys();
-                while (keys.hasNext()) {
-                    String next = keys.next();
-                    hashMap.put(next, Integer.valueOf(jSONObject.optJSONObject(next).optInt("exp")));
-                }
-                open.close();
-            } catch (Exception e) {
-                ue4.g(e, true);
-            }
+public final class gj0 extends TLObject {
+    public int a;
+    public long b;
+    public TLRPC.InputStorePaymentPurpose c;
+
+    public static gj0 a(int i, SerializedData serializedData) {
+        return (gj0) TLObject.TLdeserialize(gj0.class, i != 495638674 ? null : new gj0(), serializedData, i, true);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt32(z);
+        this.b = inputSerializedData.readInt64(z);
+        if ((this.a & 1) != 0) {
+            this.c = TLRPC.InputStorePaymentPurpose.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 
-    public static TLRPC.InputStorePaymentPurpose b(String str) {
-        ue4.b("BillingUtilities.getPurpose " + str);
-        SerializedData serializedData = new SerializedData(Utilities.v(str));
-        fj0 a = fj0.a(serializedData.readInt32(true), serializedData);
-        serializedData.cleanup();
-        if (a.c != null) {
-            ue4.b("BillingUtilities.getPurpose: got purpose from received obfuscated profile id");
-            return a.c;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(495638674);
+        outputSerializedData.writeInt32(this.a);
+        outputSerializedData.writeInt64(this.b);
+        if ((this.a & 1) != 0) {
+            this.c.serializeToStream(outputSerializedData);
         }
-        SerializedData serializedData2 = new SerializedData(8);
-        serializedData2.writeInt64(a.b);
-        String f = Utilities.f(serializedData2.toByteArray());
-        serializedData2.cleanup();
-        ue4.b("BillingUtilities.getPurpose: searching purpose under ".concat(f));
-        String string = a.b.getSharedPreferences("purchases", 0).getString(f, null);
-        if (string == null) {
-            ue4.b("BillingUtilities.getPurpose: purpose under " + f + " not found");
-            dl4.i(ig4.y("no purpose under ", f, " found :("));
-            return null;
-        }
-        ue4.b("BillingUtilities.getPurpose: got {" + string + "} under " + f);
-        SerializedData serializedData3 = new SerializedData(Utilities.v(string));
-        fj0 a2 = fj0.a(serializedData3.readInt32(true), serializedData3);
-        serializedData3.cleanup();
-        return a2.c;
     }
 }

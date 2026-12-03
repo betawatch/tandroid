@@ -1,39 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class sr3 implements e29 {
+    public static final Object c = new Object();
+    public volatile e29 a;
+    public volatile Object b;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class sr3 extends jh0 {
-    public xr3 d;
-
-    @Override // jh0
-    public final rc9 a() {
-        xr3 xr3Var = new xr3(xgc.t0, this.a);
-        this.d = xr3Var;
-        xr3Var.r = this;
-        return xr3Var;
+    public static e29 a(e29 e29Var) {
+        if (e29Var instanceof sr3) {
+            return e29Var;
+        }
+        sr3 sr3Var = new sr3();
+        sr3Var.b = c;
+        sr3Var.a = e29Var;
+        return sr3Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        xr3 xr3Var = this.d;
-        Context context = getContext();
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        ArrayList arrayList = xr3Var.f;
-        zr3 zr3Var = new zr3(context, xr3Var.c);
-        int i3 = 0;
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            zr3Var.a((yr3) arrayList.get(i4));
-            zr3Var.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_31));
-            ((yr3) arrayList.get(i4)).e = i3;
-            i3 += zr3Var.getMeasuredHeight();
+    @Override // e29
+    public final Object get() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 != obj3) {
+            return obj2;
         }
-        xr3Var.n = i3;
+        synchronized (this) {
+            obj = this.b;
+            if (obj == obj3) {
+                obj = this.a.get();
+                Object obj4 = this.b;
+                if (obj4 != obj3 && obj4 != obj) {
+                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                }
+                this.b = obj;
+                this.a = null;
+            }
+        }
+        return obj;
     }
 }

@@ -1,39 +1,33 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cj8 implements View.OnClickListener {
+public final /* synthetic */ class cj8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dj8 b;
-    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ ej8 b;
 
-    public /* synthetic */ cj8(dj8 dj8Var, Runnable runnable, byte b) {
+    public /* synthetic */ cj8(ej8 ej8Var, byte b) {
         this.a = b;
-        this.b = dj8Var;
-        this.c = runnable;
+        this.b = ej8Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        dj8 dj8Var = this.b;
+        ej8 ej8Var = this.b;
         switch (b) {
             case 0:
-                jra jraVar = dj8Var.d;
-                if (jraVar.I) {
-                    dj8Var.I = runnable;
-                    jraVar.a(true);
-                    break;
-                }
+                ej8Var.d.a(false);
                 break;
             default:
-                jra jraVar2 = dj8Var.d;
-                if (jraVar2.I) {
-                    dj8Var.I = runnable;
-                    jraVar2.a(true);
+                Runnable runnable = ej8Var.I;
+                ej8Var.I = null;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                Runnable runnable2 = ej8Var.J;
+                if (runnable2 != null) {
+                    runnable2.run();
                     break;
                 }
                 break;

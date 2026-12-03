@@ -1,33 +1,48 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vi6 implements RequestDelegate {
+public final class vi6 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ej6 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ tl6 b;
 
-    public /* synthetic */ vi6(ej6 ej6Var, String str, byte b) {
+    public /* synthetic */ vi6(tl6 tl6Var, byte b) {
         this.a = b;
-        this.b = ej6Var;
-        this.c = str;
+        this.b = tl6Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        String str = this.c;
-        ej6 ej6Var = this.b;
+        tl6 tl6Var = this.b;
         switch (b) {
             case 0:
-                ol.d3(new xi6(ej6Var, tL_error, str, tLObject));
+                if (tl6Var.d == animator) {
+                    tl6Var.d = null;
+                    break;
+                }
                 break;
             default:
-                ol.d3(new xi6(ej6Var, tL_error, tLObject, str));
+                tl6Var.c.setVisibility(8);
+                if (tl6Var.d == animator) {
+                    tl6Var.d = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.c.setVisibility(0);
+                break;
+            default:
+                super.onAnimationStart(animator);
                 break;
         }
     }

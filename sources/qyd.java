@@ -10,7 +10,7 @@ import android.util.Log;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class qyd extends Fragment {
     public static final /* synthetic */ int d = 0;
@@ -28,10 +28,10 @@ public final class qyd extends Fragment {
         activity.getFragmentManager().beginTransaction().remove(this).commit();
         int i2 = this.a;
         if (task == null) {
-            k80.b(activity, i2, 0, new Intent());
+            l80.b(activity, i2, 0, new Intent());
             return;
         }
-        int i3 = k80.b;
+        int i3 = l80.b;
         if (activity.isFinishing()) {
             if (Log.isLoggable("AutoResolveHelper", 3)) {
                 Log.d("AutoResolveHelper", "Ignoring task result for, Activity is finishing.");
@@ -40,9 +40,9 @@ public final class qyd extends Fragment {
             return;
         }
         Exception exception = task.getException();
-        if (exception instanceof bj9) {
+        if (exception instanceof cj9) {
             try {
-                ((bj9) exception).getStatus().c(activity, i2);
+                ((cj9) exception).getStatus().c(activity, i2);
                 return;
             } catch (IntentSender.SendIntentException e) {
                 if (Log.isLoggable("AutoResolveHelper", 6)) {
@@ -54,31 +54,31 @@ public final class qyd extends Fragment {
         }
         Intent intent = new Intent();
         if (task.isSuccessful()) {
-            t68 t68Var = (t68) task.getResult();
-            t68Var.getClass();
+            u68 u68Var = (u68) task.getResult();
+            u68Var.getClass();
             Parcel obtain = Parcel.obtain();
-            t68Var.writeToParcel(obtain, 0);
+            u68Var.writeToParcel(obtain, 0);
             byte[] marshall = obtain.marshall();
             obtain.recycle();
             intent.putExtra("com.google.android.gms.wallet.PaymentData", marshall);
             i = -1;
-        } else if (exception instanceof no) {
-            no noVar = (no) exception;
-            intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(noVar.getStatusCode(), noVar.getMessage(), null, null));
+        } else if (exception instanceof oo) {
+            oo ooVar = (oo) exception;
+            intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(ooVar.getStatusCode(), ooVar.getMessage(), null, null));
         } else {
             if (Log.isLoggable("AutoResolveHelper", 6)) {
                 Log.e("AutoResolveHelper", "Unexpected non API exception!", exception);
             }
             intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(8, "Unexpected non API exception when trying to deliver the task result to an activity!", null, null));
         }
-        k80.b(activity, i2, i, intent);
+        l80.b(activity, i2, i, intent);
     }
 
     @Override // android.app.Fragment
     public final void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         this.a = getArguments().getInt("requestCode");
-        if (k80.a != getArguments().getLong("initializationElapsedRealtime")) {
+        if (l80.a != getArguments().getLong("initializationElapsedRealtime")) {
             this.b = null;
         } else {
             this.b = (nsd) nsd.e.get(getArguments().getInt("resolveCallId"));

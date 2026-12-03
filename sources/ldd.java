@@ -6,22 +6,22 @@ import android.os.RemoteException;
 import android.view.View;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class ldd {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ n3c b;
+    public final /* synthetic */ o3c b;
 
-    public ldd(n3c n3cVar, byte b) {
+    public ldd(o3c o3cVar, byte b) {
         this.a = b;
         switch (b) {
             case 1:
-                Objects.requireNonNull(n3cVar);
-                this.b = n3cVar;
+                Objects.requireNonNull(o3cVar);
+                this.b = o3cVar;
                 break;
             default:
-                Objects.requireNonNull(n3cVar);
-                this.b = n3cVar;
+                Objects.requireNonNull(o3cVar);
+                this.b = o3cVar;
                 break;
         }
     }
@@ -37,12 +37,12 @@ public final class ldd {
 
     public final void b() {
         byte b = this.a;
-        n3c n3cVar = this.b;
+        o3c o3cVar = this.b;
         switch (b) {
             case 0:
-                xs9 xs9Var = (xs9) n3cVar.b;
-                eu euVar = (eu) xs9Var.b;
-                r7f r7fVar = (r7f) xs9Var.c;
+                ys9 ys9Var = (ys9) o3cVar.b;
+                fu fuVar = (fu) ys9Var.b;
+                r7f r7fVar = (r7f) ys9Var.c;
                 try {
                     Bundle bundle = new Bundle();
                     Parcel R = r7fVar.R();
@@ -50,25 +50,25 @@ public final class ldd {
                     r7fVar.V(R, 2);
                     xsd.b(bundle, null);
                     Parcel Q = r7fVar.Q(r7fVar.R(), 8);
-                    uo5 T = yv7.T(Q.readStrongBinder());
+                    wo5 T = zv7.T(Q.readStrongBinder());
                     Q.recycle();
-                    xs9Var.d = (View) yv7.U(T);
-                    euVar.removeAllViews();
-                    euVar.addView((View) xs9Var.d);
+                    ys9Var.d = (View) zv7.U(T);
+                    fuVar.removeAllViews();
+                    fuVar.addView((View) ys9Var.d);
                     break;
                 } catch (RemoteException e) {
-                    g7d.k(e);
+                    h7d.k(e);
                     return;
                 }
             default:
-                xs9 xs9Var2 = (xs9) n3cVar.b;
-                xs9Var2.getClass();
+                ys9 ys9Var2 = (ys9) o3cVar.b;
+                ys9Var2.getClass();
                 try {
-                    r7f r7fVar2 = (r7f) xs9Var2.c;
+                    r7f r7fVar2 = (r7f) ys9Var2.c;
                     r7fVar2.V(r7fVar2.R(), 3);
                     break;
                 } catch (RemoteException e2) {
-                    g7d.k(e2);
+                    h7d.k(e2);
                 }
         }
     }

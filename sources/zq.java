@@ -1,23 +1,16 @@
 // default package
 
+import android.os.LocaleList;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class zq {
-    public static int a(TextView textView) {
-        return textView.getAutoSizeStepGranularity();
+    public static LocaleList a(String str) {
+        return LocaleList.forLanguageTags(str);
     }
 
-    public static void b(TextView textView, int i, int i2, int i3, int i4) {
-        textView.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
-    }
-
-    public static void c(TextView textView, int[] iArr, int i) {
-        textView.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
-    }
-
-    public static boolean d(TextView textView, String str) {
-        return textView.setFontVariationSettings(str);
+    public static void b(TextView textView, LocaleList localeList) {
+        textView.setTextLocales(localeList);
     }
 }

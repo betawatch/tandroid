@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class jke {
-    public static hz2 a(hz2 hz2Var, iz2 iz2Var) {
-        iz2Var.getClass();
-        if (ov5.a(hz2Var.getKey(), iz2Var)) {
-            return hz2Var;
+    public static iz2 a(iz2 iz2Var, jz2 jz2Var) {
+        jz2Var.getClass();
+        if (qv5.a(iz2Var.getKey(), jz2Var)) {
+            return iz2Var;
         }
         return null;
     }
 
-    public static jz2 b(hz2 hz2Var, iz2 iz2Var) {
-        iz2Var.getClass();
-        return ov5.a(hz2Var.getKey(), iz2Var) ? x44.a : hz2Var;
+    public static kz2 b(iz2 iz2Var, jz2 jz2Var) {
+        jz2Var.getClass();
+        return qv5.a(iz2Var.getKey(), jz2Var) ? y44.a : iz2Var;
     }
 
-    public static jz2 c(hz2 hz2Var, jz2 jz2Var) {
-        jz2Var.getClass();
-        return jz2Var == x44.a ? hz2Var : (jz2) jz2Var.fold(hz2Var, new no2((byte) 1));
+    public static kz2 c(iz2 iz2Var, kz2 kz2Var) {
+        kz2Var.getClass();
+        return kz2Var == y44.a ? iz2Var : (kz2) kz2Var.fold(iz2Var, new oo2((byte) 1));
     }
 }

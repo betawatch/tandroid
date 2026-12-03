@@ -1,36 +1,73 @@
 // default package
 
-import android.net.Uri;
 import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ir6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pic b;
-    public final /* synthetic */ Uri c;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ qd c;
 
-    public /* synthetic */ ir6(pic picVar, Uri uri, byte b) {
+    public /* synthetic */ ir6(qd qdVar, boolean[] zArr, byte b) {
         this.a = b;
-        this.b = picVar;
-        this.c = uri;
+        this.c = qdVar;
+        this.b = zArr;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Uri uri = this.c;
-        pic picVar = this.b;
+        boolean[] zArr = this.b;
+        qd qdVar = this.c;
         switch (b) {
             case 0:
                 ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                picVar.a(uri);
+                if (!zArr[0]) {
+                    qdVar.show();
+                    break;
+                }
                 break;
-            default:
+            case 1:
                 ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                picVar.a(uri);
+                if (!zArr[0]) {
+                    qdVar.show();
+                    break;
+                }
                 break;
+            case 2:
+                ConcurrentHashMap concurrentHashMap3 = MediaController.W1;
+                try {
+                    if (qdVar.isShowing()) {
+                        qdVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    break;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            default:
+                ConcurrentHashMap concurrentHashMap4 = MediaController.W1;
+                try {
+                    if (qdVar.isShowing()) {
+                        qdVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    break;
+                } catch (Exception e2) {
+                    ve4.g(e2, true);
+                    return;
+                }
         }
+    }
+
+    public /* synthetic */ ir6(boolean[] zArr, qd qdVar, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = qdVar;
     }
 }

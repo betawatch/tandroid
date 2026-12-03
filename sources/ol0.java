@@ -1,57 +1,16 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class ol0 extends g74 {
+    public final Thread w;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ol0 implements View.OnClickListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ pl0 b;
-
-    public /* synthetic */ ol0(pl0 pl0Var) {
-        this.b = pl0Var;
+    public ol0(Thread thread) {
+        this.w = thread;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        pl0 pl0Var = this.b;
-        switch (b) {
-            case 0:
-                int i = pl0Var.w + 1;
-                pl0Var.w = i;
-                if (i >= 10) {
-                    pl0Var.setVisibility(8);
-                    lka.e1 = null;
-                    lka.x();
-                    break;
-                }
-                break;
-            default:
-                a.t();
-                boolean z = d21.a;
-                if (a.a.b(pl0Var.getContext())) {
-                    TLRPC.TL_help_appUpdate tL_help_appUpdate = pl0Var.n;
-                    if (!(tL_help_appUpdate.document instanceof TLRPC.TL_document)) {
-                        if (tL_help_appUpdate.url != null) {
-                            k11.u(pl0Var.getContext(), pl0Var.n.url);
-                            break;
-                        }
-                    } else if (!a.a.u((Activity) pl0Var.getContext(), pl0Var.n.document)) {
-                        pe4.H(pl0Var.s).Z(pl0Var.n.document, "update", 3, 1);
-                        pl0Var.a(true);
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ ol0(pl0 pl0Var, LaunchActivity launchActivity) {
-        this.b = pl0Var;
+    @Override // g74
+    public final Thread m() {
+        return this.w;
     }
 }

@@ -1,98 +1,54 @@
 // default package
 
-import java.math.RoundingMode;
-import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class s4a extends x4a {
+public abstract class s4a extends jt2 implements nr7 {
+    public static final /* synthetic */ AtomicIntegerFieldUpdater e = AtomicIntegerFieldUpdater.newUpdater(s4a.class, "cleanedAndPointers$volatile");
+    public static final /* synthetic */ long f = rx.a.objectFieldOffset(s4a.class.getDeclaredField("cleanedAndPointers$volatile"));
+    private volatile /* synthetic */ int cleanedAndPointers$volatile;
     public final long d;
-    public final long e;
-    public final ArrayList f;
-    public final long g;
-    public final long h;
-    public final long i;
 
-    public s4a(w79 w79Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, long j6, long j7) {
-        super(w79Var, j, j2);
-        this.d = j3;
-        this.e = j4;
-        this.f = arrayList;
-        this.i = j5;
-        this.g = j6;
-        this.h = j7;
+    public s4a(long j, s4a s4aVar, int i) {
+        super(s4aVar);
+        this.d = j;
+        this.cleanedAndPointers$volatile = i << 16;
     }
 
-    public final long c(long j, long j2) {
-        long e = e(j);
-        return e != -1 ? e : (int) (g((j2 - this.h) + this.i, j) - d(j, j2));
+    @Override // jt2
+    public final boolean d() {
+        return rx.a.getIntVolatile(this, f) == g() && c() != null;
     }
 
-    public final long d(long j, long j2) {
-        long e = e(j);
-        long j3 = this.d;
-        if (e == -1) {
-            long j4 = this.g;
-            if (j4 != -9223372036854775807L) {
-                return Math.max(j3, g((j2 - this.h) - j4, j));
-            }
+    public final boolean f() {
+        return e.addAndGet(this, -65536) == g() && c() != null;
+    }
+
+    public abstract int g();
+
+    public abstract void h(int i, kz2 kz2Var);
+
+    public final void i() {
+        if (e.incrementAndGet(this) == g()) {
+            e();
         }
-        return j3;
     }
 
-    public abstract long e(long j);
-
-    public final long f(long j, long j2) {
-        long j3 = this.b;
-        long j4 = this.d;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            return (((v4a) arrayList.get((int) (j - j4))).b * 1000000) / j3;
-        }
-        long e = e(j2);
-        return (e == -1 || j != (j4 + e) - 1) ? (this.e * 1000000) / j3 : j2 - h(j);
-    }
-
-    public final long g(long j, long j2) {
-        long e = e(j2);
-        long j3 = this.d;
-        if (e != 0) {
-            if (this.f != null) {
-                long j4 = (e + j3) - 1;
-                long j5 = j3;
-                while (j5 <= j4) {
-                    long j6 = ((j4 - j5) / 2) + j5;
-                    long h = h(j6);
-                    if (h < j) {
-                        j5 = j6 + 1;
-                    } else {
-                        if (h <= j) {
-                            return j6;
-                        }
-                        j4 = j6 - 1;
-                    }
-                }
-                return j5 == j3 ? j5 : j4;
+    public final boolean j() {
+        while (true) {
+            Unsafe unsafe = rx.a;
+            long j = f;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile == this.g() && this.c() != null) {
+                return false;
             }
-            long j7 = (j / ((this.e * 1000000) / this.b)) + j3;
-            if (j7 >= j3) {
-                return e == -1 ? j7 : Math.min(j7, (j3 + e) - 1);
+            s4a s4aVar = this;
+            if (unsafe.compareAndSwapInt(s4aVar, j, intVolatile, intVolatile + 65536)) {
+                return true;
             }
+            this = s4aVar;
         }
-        return j3;
-    }
-
-    public final long h(long j) {
-        ArrayList arrayList = this.f;
-        long j2 = j - this.d;
-        long j3 = arrayList != null ? ((v4a) arrayList.get((int) j2)).a - this.c : j2 * this.e;
-        String str = gic.a;
-        return gic.b0(j3, 1000000L, this.b, RoundingMode.DOWN);
-    }
-
-    public abstract w79 i(ch9 ch9Var, long j);
-
-    public boolean j() {
-        return this.f != null;
     }
 }

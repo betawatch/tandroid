@@ -11,9 +11,9 @@ import com.google.android.gms.vision.face.internal.client.FaceParcel;
 import com.google.android.gms.vision.face.internal.client.LandmarkParcel;
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class umd extends xz6 {
+public final class umd extends yz6 {
     public final /* synthetic */ byte r = 0;
     public final c4 s;
 
@@ -23,8 +23,8 @@ public final class umd extends xz6 {
         m();
     }
 
-    @Override // xz6
-    public final Object i(xu3 xu3Var, Context context) {
+    @Override // yz6
+    public final Object i(yu3 yu3Var, Context context) {
         IInterface i3fVar;
         rif rifVar;
         byte b = this.r;
@@ -32,8 +32,8 @@ public final class umd extends xz6 {
         Object obj = null;
         switch (b) {
             case 0:
-                if (xu3.a(context, "com.google.android.gms.vision.dynamite.face") > xu3.d(context, "com.google.android.gms.vision.dynamite", false)) {
-                    IBinder b2 = xu3Var.b("com.google.android.gms.vision.face.NativeFaceDetectorV2Creator");
+                if (yu3.a(context, "com.google.android.gms.vision.dynamite.face") > yu3.d(context, "com.google.android.gms.vision.dynamite", false)) {
+                    IBinder b2 = yu3Var.b("com.google.android.gms.vision.face.NativeFaceDetectorV2Creator");
                     int i = s7f.a;
                     if (b2 != null) {
                         IInterface queryLocalInterface = b2.queryLocalInterface("com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator");
@@ -41,7 +41,7 @@ public final class umd extends xz6 {
                     }
                     i3fVar = null;
                 } else {
-                    IBinder b3 = xu3Var.b("com.google.android.gms.vision.face.ChimeraNativeFaceDetectorCreator");
+                    IBinder b3 = yu3Var.b("com.google.android.gms.vision.face.ChimeraNativeFaceDetectorCreator");
                     int i2 = s7f.a;
                     if (b3 != null) {
                         IInterface queryLocalInterface2 = b3.queryLocalInterface("com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator");
@@ -50,13 +50,13 @@ public final class umd extends xz6 {
                     i3fVar = null;
                 }
                 if (i3fVar != null) {
-                    yv7 yv7Var = new yv7(context);
+                    zv7 zv7Var = new zv7(context);
                     aae aaeVar = (aae) c4Var;
                     u2f.h(aaeVar);
                     i3f i3fVar2 = (i3f) i3fVar;
                     Parcel a = i3fVar2.a();
                     int i3 = nyd.a;
-                    a.writeStrongBinder(yv7Var);
+                    a.writeStrongBinder(zv7Var);
                     nyd.a(a, aaeVar);
                     Parcel S = i3fVar2.S(a, 1);
                     IBinder readStrongBinder = S.readStrongBinder();
@@ -69,7 +69,7 @@ public final class umd extends xz6 {
                 }
                 break;
             default:
-                IBinder b4 = xu3Var.b("com.google.android.gms.vision.barcode.ChimeraNativeBarcodeDetectorCreator");
+                IBinder b4 = yu3Var.b("com.google.android.gms.vision.barcode.ChimeraNativeBarcodeDetectorCreator");
                 if (b4 == null) {
                     rifVar = null;
                 } else {
@@ -77,12 +77,12 @@ public final class umd extends xz6 {
                     rifVar = queryLocalInterface4 instanceof rif ? (rif) queryLocalInterface4 : new rif(b4, "com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetectorCreator", (byte) 11);
                 }
                 if (rifVar != null) {
-                    yv7 yv7Var2 = new yv7(context);
+                    zv7 zv7Var2 = new zv7(context);
                     g3f g3fVar = (g3f) c4Var;
                     u2f.h(g3fVar);
                     Parcel a2 = rifVar.a();
                     int i4 = nyd.a;
-                    a2.writeStrongBinder(yv7Var2);
+                    a2.writeStrongBinder(zv7Var2);
                     nyd.a(a2, g3fVar);
                     Parcel S2 = rifVar.S(a2, 1);
                     IBinder readStrongBinder2 = S2.readStrongBinder();
@@ -98,7 +98,7 @@ public final class umd extends xz6 {
         return obj;
     }
 
-    @Override // xz6
+    @Override // yz6
     public final void j() {
         switch (this.r) {
             case 0:
@@ -117,38 +117,38 @@ public final class umd extends xz6 {
         }
     }
 
-    public final ia4[] n(ByteBuffer byteBuffer, cof cofVar) {
-        x26[] x26VarArr;
+    public final ja4[] n(ByteBuffer byteBuffer, cof cofVar) {
+        z26[] z26VarArr;
         lpf[] lpfVarArr;
         if (!k()) {
-            return new ia4[0];
+            return new ja4[0];
         }
         try {
-            yv7 yv7Var = new yv7(byteBuffer);
+            zv7 zv7Var = new zv7(byteBuffer);
             bye byeVar = (bye) m();
             u2f.h(byeVar);
             Parcel a = byeVar.a();
             int i = nyd.a;
-            a.writeStrongBinder(yv7Var);
+            a.writeStrongBinder(zv7Var);
             nyd.a(a, cofVar);
             Parcel S = byeVar.S(a, 1);
             FaceParcel[] faceParcelArr = (FaceParcel[]) S.createTypedArray(FaceParcel.CREATOR);
             S.recycle();
-            ia4[] ia4VarArr = new ia4[faceParcelArr.length];
+            ja4[] ja4VarArr = new ja4[faceParcelArr.length];
             for (int i2 = 0; i2 < faceParcelArr.length; i2++) {
                 FaceParcel faceParcel = faceParcelArr[i2];
                 int i3 = faceParcel.b;
                 new PointF(faceParcel.c, faceParcel.d);
                 LandmarkParcel[] landmarkParcelArr = faceParcel.s;
                 if (landmarkParcelArr == null) {
-                    x26VarArr = new x26[0];
+                    z26VarArr = new z26[0];
                 } else {
-                    x26[] x26VarArr2 = new x26[landmarkParcelArr.length];
+                    z26[] z26VarArr2 = new z26[landmarkParcelArr.length];
                     for (int i4 = 0; i4 < landmarkParcelArr.length; i4++) {
                         LandmarkParcel landmarkParcel = landmarkParcelArr[i4];
-                        x26VarArr2[i4] = new x26(new PointF(landmarkParcel.b, landmarkParcel.c), landmarkParcel.d);
+                        z26VarArr2[i4] = new z26(new PointF(landmarkParcel.b, landmarkParcel.c), landmarkParcel.d);
                     }
-                    x26VarArr = x26VarArr2;
+                    z26VarArr = z26VarArr2;
                 }
                 egd[] egdVarArr = faceParcel.E;
                 if (egdVarArr == null) {
@@ -161,12 +161,12 @@ public final class umd extends xz6 {
                     }
                     lpfVarArr = lpfVarArr2;
                 }
-                ia4VarArr[i2] = new ia4(i3, x26VarArr, lpfVarArr);
+                ja4VarArr[i2] = new ja4(i3, z26VarArr, lpfVarArr);
             }
-            return ia4VarArr;
+            return ja4VarArr;
         } catch (RemoteException e) {
             Log.e("FaceNativeHandle", "Could not call native face detector", e);
-            return new ia4[0];
+            return new ja4[0];
         }
     }
 

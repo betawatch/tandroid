@@ -1,407 +1,48 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class sv1 extends n7 {
-    public float a;
-    public final /* synthetic */ bw1 b;
+public final /* synthetic */ class sv1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tv1 b;
 
-    public sv1(bw1 bw1Var) {
-        this.b = bw1Var;
+    public /* synthetic */ sv1(tv1 tv1Var, byte b) {
+        this.a = b;
+        this.b = tv1Var;
     }
 
-    @Override // n7
-    public final boolean a() {
-        return this.b.J3 == null;
-    }
-
-    @Override // n7
-    public final boolean b() {
-        bw1 bw1Var = this.b;
-        if (!bw1Var.Ad.f) {
-            if (bw1Var.J3 != null && bw1Var.E1 != null) {
-                View currentView = bw1Var.F1.getCurrentView();
-                bw1 bw1Var2 = currentView instanceof jw1 ? ((jw1) currentView).a : bw1Var;
-                if (!bw1Var2.yd.f) {
-                    bw1Var2.nc(true);
-                    return false;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        tv1 tv1Var = this.b;
+        switch (b) {
+            case 0:
+                tv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view = tv1Var.b.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                    break;
                 }
-                int currentPosition = bw1Var.E1.a.getCurrentPosition();
-                byte b = bw1Var.G1;
-                if (currentPosition != b) {
-                    bw1Var.E1.a.e(b, b);
-                    return false;
+                break;
+            case 1:
+                tv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view2 = tv1Var.b.fragmentView;
+                if (view2 != null) {
+                    view2.invalidate();
+                    break;
                 }
-            } else if (bw1Var.yd.f) {
-                bw1Var.nc(false);
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // n7
-    public final boolean d() {
-        return this.b.C3;
-    }
-
-    @Override // n7
-    public final void f() {
-        bw1 bw1Var = this.b;
-        bw1Var.c6();
-        if (bw1Var.D3 != null || bw1Var.E3 != null) {
-            ImageView imageView = bw1Var.i3;
-            if (imageView != null) {
-                imageView.callOnClick();
-                return;
-            }
-            return;
-        }
-        if (bw1Var.C3) {
-            bw1Var.X1.getAdapter().U(null, 0, null, false, true);
-            bw1Var.C3 = false;
-            bw1Var.k0.P("", true);
-        }
-        bw1Var.k0.setSearchFieldHint(of6.M0(bw1Var.i8() ? 2131745583 : 2131745551, null));
-        bw1Var.h3.setVisibility(0);
-        ImageView imageView2 = bw1Var.i3;
-        if (imageView2 != null) {
-            imageView2.setVisibility(0);
-        }
-        bw1Var.D3 = null;
-        bw1Var.E3 = null;
-    }
-
-    @Override // n7
-    public final void h() {
-        int i;
-        int i2;
-        s87 s87Var;
-        TLRPC.Chat chat;
-        bw1 bw1Var = this.b;
-        bw1Var.H3 = false;
-        bw1Var.dd();
-        bw1Var.qd();
-        ImageView imageView = bw1Var.h3;
-        if (imageView != null) {
-            imageView.setVisibility(0);
-        }
-        ImageView imageView2 = bw1Var.i3;
-        if (imageView2 != null) {
-            imageView2.setVisibility(0);
-        }
-        if (bw1Var.C3) {
-            bw1Var.X1.getAdapter().U(null, 0, null, false, true);
-            bw1Var.C3 = false;
-        }
-        bw1Var.X1.setReversed(false);
-        bw1Var.X1.getAdapter().l0 = false;
-        bw1Var.y5();
-        bw1Var.D3 = null;
-        bw1Var.E3 = null;
-        bw1Var.J3 = null;
-        bw1Var.k0.setSearchFieldHint(of6.M0(bw1Var.i8() ? 2131745583 : 2131745551, null));
-        bw1Var.k0.setSearchFieldCaption(null);
-        bw1Var.zd.a(false, true);
-        bw1Var.Ad.a(false, true);
-        if (bw1Var.a0.L0() && TextUtils.isEmpty(bw1Var.a0.getSlowModeTimer()) && (((chat = bw1Var.e) == null || ne2.q(chat)) && !bw1Var.f8())) {
-            r7 r7Var = bw1Var.j0;
-            if (r7Var != null) {
-                r7Var.setVisibility(8);
-            }
-            q6 q6Var = bw1Var.g0;
-            if (q6Var != null) {
-                q6Var.e(0);
-            }
-            os2 os2Var = bw1Var.f0;
-            if (os2Var != null) {
-                os2Var.b(true);
-            }
-            r7 r7Var2 = bw1Var.p0;
-            if (r7Var2 != null && bw1Var.ja) {
-                r7Var2.setVisibility(8);
-            }
-            q6 q6Var2 = bw1Var.q0;
-            if (q6Var2 != null && bw1Var.ka) {
-                q6Var2.e(8);
-            }
-            r7 r7Var3 = bw1Var.l0;
-            if (r7Var3 != null) {
-                r7Var3.setVisibility(8);
-            }
-            r7 r7Var4 = bw1Var.m0;
-            if (r7Var4 != null) {
-                r7Var4.setVisibility(8);
-            }
-        } else {
-            r7 r7Var5 = bw1Var.j0;
-            if (r7Var5 != null) {
-                r7Var5.setVisibility(0);
-            }
-            q6 q6Var3 = bw1Var.q0;
-            if (q6Var3 != null && bw1Var.ka) {
-                q6Var3.e(0);
-            }
-            r7 r7Var6 = bw1Var.l0;
-            if (r7Var6 != null) {
-                r7Var6.setVisibility(0);
-            }
-            r7 r7Var7 = bw1Var.p0;
-            if (r7Var7 != null && bw1Var.ja) {
-                r7Var7.setVisibility(0);
-            }
-            q6 q6Var4 = bw1Var.g0;
-            if (q6Var4 != null) {
-                q6Var4.e(8);
-            }
-            os2 os2Var2 = bw1Var.f0;
-            if (os2Var2 != null) {
-                os2Var2.b(false);
-            }
-        }
-        if (bw1Var.F1 != null) {
-            if (bw1Var.E1.a.getCurrentPosition() != 0) {
-                bw1Var.E1.a.e(0, 0);
-                bw1Var.H1 = true;
-            } else {
-                bw1Var.F1.h.clear();
-            }
-        }
-        int i3 = bw1Var.g4;
-        if (i3 == 3 || i3 == 8 || ((bw1Var.s4 == 0 && !lhc.B(bw1Var.f)) || ((s87Var = bw1Var.m4) != null && s87Var.M1() < 10))) {
-            bw1Var.k0.setVisibility(8);
-        }
-        bw1Var.r0 = false;
-        bw1Var.Dd();
-        gw6 mediaDataController = bw1Var.getMediaDataController();
-        mediaDataController.Z0.clear();
-        mediaDataController.a1.clear();
-        mediaDataController.b1.clear();
-        if (bw1Var.d4 == 3) {
-            i2 = ((e) bw1Var).currentAccount;
-            wi5.a(i2).b(3).a();
-        } else {
-            i = ((e) bw1Var).currentAccount;
-            wi5 a = wi5.a(i);
-            a.b.a();
-            a.c.a();
-        }
-        ch7 ch7Var = bw1Var.b4;
-        if (ch7Var != null) {
-            ch7Var.f();
-        }
-        bw1Var.db();
-        bw1Var.Pc(false);
-        bw1Var.gd(0, true);
-        bw1Var.Gd(false);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.a, 0.0f);
-        ofFloat.addUpdateListener(new rv1(this, (byte) 2));
-        ofFloat.setInterpolator(j63.h);
-        ofFloat.setDuration(320L);
-        ofFloat.start();
-        bw1Var.yd.a(false, true);
-        bw1Var.pd();
-        bw1Var.F3 = null;
-        bw1Var.qd();
-        bw1Var.dd();
-        zs1 zs1Var = bw1Var.D1;
-        if (zs1Var != null) {
-            zs1Var.d.N(new d62((byte) 2));
-            zs1Var.h = 0L;
-            bw1Var.D1.g(false);
-        }
-        ks1 ks1Var = bw1Var.E1;
-        if (ks1Var != null) {
-            ks1Var.b(false);
-        }
-        bw1Var.Jb(false);
-    }
-
-    @Override // n7
-    public final void i() {
-        ks1 ks1Var;
-        int i;
-        bw1 bw1Var = this.b;
-        bw1Var.H3 = true;
-        bw1Var.dd();
-        bw1Var.qd();
-        if (((bw1Var.s4 != 0 && bw1Var.g4 != 3) || lhc.B(bw1Var.f)) && !bw1Var.cd) {
-            bw1Var.Ba(null);
-        }
-        if (bw1Var.k5) {
-            bw1Var.saveKeyboardPositionBeforeTransition();
-            if (!bw1Var.ob) {
-                Activity parentActivity = bw1Var.getParentActivity();
-                i = ((e) bw1Var).classGuid;
-                ol.W2(parentActivity, i);
-            }
-            ol.e3(new ap1(this, (byte) 12), 500L);
-            ek5 ek5Var = bw1Var.v2;
-            if (ek5Var != null) {
-                ek5Var.f(true);
-            }
-            ek5 ek5Var2 = bw1Var.x2;
-            if (ek5Var2 != null) {
-                ek5Var2.f(true);
-            }
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.a, 1.0f);
-        ofFloat.addUpdateListener(new rv1(this, (byte) 1));
-        ofFloat.setInterpolator(j63.h);
-        ofFloat.setDuration(320L);
-        ofFloat.start();
-        zs1 zs1Var = bw1Var.D1;
-        if (zs1Var != null) {
-            zs1Var.g(!bw1Var.ob && zs1Var.a() && bw1Var.J3 == null);
-        }
-        if (bw1Var.J3 == null || (ks1Var = bw1Var.E1) == null) {
-            return;
-        }
-        int currentPosition = ks1Var.a.getCurrentPosition();
-        byte b = bw1Var.G1;
-        if (currentPosition != b) {
-            bw1Var.E1.a.e(b, b);
-        }
-    }
-
-    @Override // n7
-    public final void j(jk4 jk4Var) {
-        bw1 bw1Var = this.b;
-        zs1 zs1Var = bw1Var.D1;
-        if (zs1Var != null) {
-            zs1Var.d.N(new d62((byte) 2));
-            zs1Var.h = 0L;
-        }
-        bw1Var.F3 = null;
-        bw1Var.qd();
-        bw1Var.dd();
-        bw1Var.Jb(false);
-    }
-
-    @Override // n7
-    public final void k(EditTextBoldCursor editTextBoldCursor) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        rtb rtbVar;
-        bw1 bw1Var = this.b;
-        boolean z = false;
-        bw1Var.nd(0, 0, -1);
-        String obj = editTextBoldCursor != null ? editTextBoldCursor.getText().toString() : bw1Var.I3;
-        bw1Var.I3 = obj;
-        if (TextUtils.isEmpty(obj) || !(bw1Var.I3.startsWith("$") || bw1Var.I3.startsWith("#"))) {
-            bw1Var.J3 = null;
-            ks1 ks1Var = bw1Var.E1;
-            if (ks1Var != null) {
-                ks1Var.b(false);
-                bw1Var.pd();
-            }
-            ks1 ks1Var2 = bw1Var.E1;
-            if (ks1Var2 != null && ks1Var2.a.getCurrentPosition() != 0) {
-                bw1Var.E1.a.e(0, 0);
-            }
-        } else {
-            bw1Var.d6();
-            if (bw1Var.I3.contains("@")) {
-                String str = bw1Var.I3;
-                rtbVar = ((e) bw1Var).resourceProvider;
-                bw1Var.presentFragment(new ni5(str, rtbVar));
-                return;
-            }
-            if (bw1Var.J3 == null) {
-                bw1Var.J3 = bw1Var.I3;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.a, 1.0f);
-                ofFloat.addUpdateListener(new rv1(this, (byte) 0));
-                ofFloat.setInterpolator(j63.h);
-                ofFloat.setDuration(320L);
-                ofFloat.start();
-                zs1 zs1Var = bw1Var.D1;
-                if (zs1Var != null) {
-                    if (!bw1Var.ob && zs1Var.a() && bw1Var.J3 == null) {
-                        z = true;
-                    }
-                    zs1Var.g(z);
+                break;
+            default:
+                tv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view3 = tv1Var.b.fragmentView;
+                if (view3 != null) {
+                    view3.invalidate();
+                    break;
                 }
-            }
-            bw1Var.J3 = bw1Var.I3;
-            bw1Var.d5(true);
-            i2 = ((e) bw1Var).currentAccount;
-            wi5.a(i2).c(bw1Var.J3);
-            bw1Var.I1.f.O(true);
-            View currentView = bw1Var.F1.getCurrentView();
-            if (bw1Var.d4 == 3) {
-                i4 = ((e) bw1Var).currentAccount;
-                wi5.a(i4).b(3).a();
-            } else {
-                i3 = ((e) bw1Var).currentAccount;
-                wi5 a = wi5.a(i3);
-                a.b.a();
-                a.c.a();
-            }
-            if (currentView instanceof jw1) {
-                ((jw1) currentView).a.rd(bw1Var.J3);
-            }
-            bw1Var.pd();
-            bw1Var.s2.e(true, true);
-            bw1Var.nc(true);
-            z = true;
+                break;
         }
-        ks1 ks1Var3 = bw1Var.E1;
-        if (ks1Var3 != null) {
-            ks1Var3.b(z);
-        }
-        gw6 mediaDataController = bw1Var.getMediaDataController();
-        String str2 = bw1Var.I3;
-        long j = bw1Var.l6;
-        long j2 = bw1Var.d7;
-        i = ((e) bw1Var).classGuid;
-        mediaDataController.a2(str2, j, j2, i, 0, bw1Var.s4, false, bw1Var.D3, bw1Var.E3, true, bw1Var.F3);
-    }
-
-    @Override // n7
-    public final void l(EditTextBoldCursor editTextBoldCursor) {
-        bw1 bw1Var = this.b;
-        cn0 cn0Var = bw1Var.Ad;
-        if (bw1Var.J3 == null) {
-            bw1Var.nc(false);
-        }
-        bw1Var.c6();
-        if (bw1Var.C3) {
-            bw1Var.X1.getAdapter().U("@" + editTextBoldCursor.getText().toString(), 0, bw1Var.M6, true, true);
-        } else if (bw1Var.D3 == null && bw1Var.E3 == null && bw1Var.i3 != null && TextUtils.equals(editTextBoldCursor.getText(), of6.M0(2131745481, null))) {
-            bw1Var.i3.callOnClick();
-        }
-        if (bw1Var.J3 != null) {
-            boolean z = editTextBoldCursor.length() == 0;
-            if (z != cn0Var.f) {
-                if (z) {
-                    bw1Var.d6();
-                }
-                cn0Var.a(z, true);
-                is1 is1Var = bw1Var.F1;
-                if (is1Var != null) {
-                    is1Var.D(0);
-                }
-                if (z) {
-                    bw1Var.nc(true);
-                }
-                bw1Var.Pc(false);
-            }
-        }
-    }
-
-    @Override // n7
-    public final boolean m() {
-        return this.b.J3 == null;
     }
 }

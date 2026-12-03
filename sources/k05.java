@@ -1,69 +1,35 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k05 implements sa4, a25, zi0 {
-    public final /* synthetic */ g15 a;
+public final class k05 extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ k05(g15 g15Var) {
-        this.a = g15Var;
+    static {
+        bec.h(new k05());
     }
 
-    @Override // sa4
-    public final void D(int i, float f, float f2, ta4 ta4Var) {
-        ara araVar = this.a.q2;
-        if (araVar != null) {
-            araVar.setTitlesAlpha(f);
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        p8a p8aVar = (p8a) view;
+        p8aVar.setUser((TLRPC.User) cecVar.H);
+        CharSequence charSequence = cecVar.n;
+        if (charSequence != null) {
+            p8aVar.setSubtitle(charSequence);
+            p8aVar.setSubtitleColorKey(wtb.r5);
         }
+        p8aVar.setOptions(cecVar.E);
+        p8aVar.setDivider(z);
     }
 
-    @Override // zi0
-    public final void f(ej0 ej0Var, List list) {
-        int i;
-        g15 g15Var = this.a;
-        ArrayList arrayList = g15Var.c2;
-        Iterator it = list.iterator();
-        long j = 0;
-        while (true) {
-            i = 0;
-            if (!it.hasNext()) {
-                break;
-            }
-            fu8 fu8Var = (fu8) it.next();
-            int size = arrayList.size();
-            while (true) {
-                if (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    xz4 xz4Var = (xz4) obj;
-                    if (xz4Var.h() != null && xz4Var.h().equals(fu8Var.c)) {
-                        xz4Var.h = fu8Var;
-                        if (xz4Var.f() > j) {
-                            j = xz4Var.f();
-                        }
-                    }
-                }
-            }
-        }
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            ((xz4) obj2).g = j;
-        }
-        ol.d3(new ul4(g15Var, (byte) 18));
-    }
-
-    @Override // a25
-    public final int g() {
-        return wtb.v0(wtb.b6, this.a.H0);
-    }
-
-    @Override // sa4
-    public final void G(float f, int i) {
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        p8a p8aVar = new p8a(context, false, false, stbVar, false);
+        p8aVar.setCellBackgroundVisible(false);
+        return p8aVar;
     }
 }

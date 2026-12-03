@@ -1,44 +1,40 @@
 // default package
 
-import android.view.MenuItem;
-import java.lang.reflect.Method;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class mlb implements MenuItem.OnMenuItemClickListener {
-    public static final Class[] d = {MenuItem.class};
-    public final /* synthetic */ byte a = 0;
-    public Object b;
-    public Object c;
+public class mlb extends sh3 {
+    public AlertDialog B0;
+    public DialogInterface.OnCancelListener C0;
+    public AlertDialog D0;
 
-    public mlb(k67 k67Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
-        this.c = k67Var;
-        this.b = onMenuItemClickListener;
-    }
-
-    @Override // android.view.MenuItem.OnMenuItemClickListener
-    public final boolean onMenuItemClick(MenuItem menuItem) {
-        switch (this.a) {
-            case 0:
-                Object obj = this.b;
-                Method method = (Method) this.c;
-                boolean z = false;
-                try {
-                    if (method.getReturnType() == Boolean.TYPE) {
-                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
-                    } else {
-                        method.invoke(obj, menuItem);
-                        z = true;
-                    }
-                } catch (Exception e) {
-                    jnb.h(e);
-                }
-                return z;
-            default:
-                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((k67) this.c).f(menuItem));
+    @Override // sh3
+    public final Dialog P() {
+        AlertDialog alertDialog = this.B0;
+        if (alertDialog != null) {
+            return alertDialog;
         }
+        this.s0 = false;
+        AlertDialog alertDialog2 = this.D0;
+        if (alertDialog2 != null) {
+            return alertDialog2;
+        }
+        Context n = n();
+        u2f.h(n);
+        AlertDialog create = new AlertDialog.Builder(n).create();
+        this.D0 = create;
+        return create;
     }
 
-    public /* synthetic */ mlb() {
+    @Override // sh3, android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.C0;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
+        }
     }
 }

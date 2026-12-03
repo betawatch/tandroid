@@ -7,7 +7,7 @@ import java.net.InetAddress;
 import java.net.SocketTimeoutException;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class pod {
     public static final Object a = new Object();
@@ -38,7 +38,7 @@ public abstract class pod {
             int i2 = 0;
             while (i < length) {
                 byte[] bArr2 = new byte[48];
-                DatagramPacket datagramPacket = new DatagramPacket(bArr2, 48, allByName[i], ds7.G1);
+                DatagramPacket datagramPacket = new DatagramPacket(bArr2, 48, allByName[i], es7.G1);
                 bArr2[b3] = 27;
                 long currentTimeMillis = System.currentTimeMillis();
                 long elapsedRealtime = SystemClock.elapsedRealtime();
@@ -79,13 +79,13 @@ public abstract class pod {
                     long d3 = d(32, bArr3);
                     long d4 = d(40, bArr3);
                     if (b5 == 3) {
-                        xt3.e("SNTP: Unsynchronized server");
+                        yt3.e("SNTP: Unsynchronized server");
                     } else if (b6 != 4 && b6 != 5) {
-                        xt3.e(cn9.k(b6, "SNTP: Untrusted mode: "));
+                        yt3.e(ep9.j(b6, "SNTP: Untrusted mode: "));
                     } else if (i3 == 0 || i3 > 15) {
-                        xt3.e(cn9.k(i3, "SNTP: Untrusted stratum: "));
+                        yt3.e(ep9.j(i3, "SNTP: Untrusted stratum: "));
                     } else if (d4 == 0) {
-                        xt3.e("SNTP: Zero transmitTime");
+                        yt3.e("SNTP: Zero transmitTime");
                     }
                     long j6 = (j5 + (((d4 - j5) + (d3 - d2)) / 2)) - elapsedRealtime2;
                     datagramSocket.close();
@@ -119,16 +119,16 @@ public abstract class pod {
         int i4 = bArr[i + 2];
         int i5 = bArr[i + 3];
         if ((i2 & 128) == 128) {
-            i2 = (i2 & ds7.K1) + 128;
+            i2 = (i2 & es7.K1) + 128;
         }
         if ((i3 & 128) == 128) {
-            i3 = (i3 & ds7.K1) + 128;
+            i3 = (i3 & es7.K1) + 128;
         }
         if ((i4 & 128) == 128) {
-            i4 = (i4 & ds7.K1) + 128;
+            i4 = (i4 & es7.K1) + 128;
         }
         if ((i5 & 128) == 128) {
-            i5 = (i5 & ds7.K1) + 128;
+            i5 = (i5 & es7.K1) + 128;
         }
         return (i2 << 24) + (i3 << 16) + (i4 << 8) + i5;
     }

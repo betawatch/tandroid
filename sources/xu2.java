@@ -2,40 +2,43 @@
 
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class xu2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
+    public final /* synthetic */ ConnectionsManager b;
     public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
 
-    public /* synthetic */ xu2(boolean z, int i, int i2) {
-        this.a = (byte) 1;
-        this.b = z;
+    public /* synthetic */ xu2(ConnectionsManager connectionsManager, int i, byte b) {
+        this.a = b;
+        this.b = connectionsManager;
         this.c = i;
-        this.d = i2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        int i = this.c;
+        ConnectionsManager connectionsManager = this.b;
+        switch (b) {
             case 0:
-                ConnectionsManager.lambda$onPremiumFloodWait$24(this.c, this.b, this.d);
+                connectionsManager.lambda$failNotRunningRequest$1(i);
                 break;
             case 1:
-                ConnectionsManager.lambda$onPremiumFloodWait$23(this.b, this.c, this.d);
+                connectionsManager.lambda$cancelRequestsForGuid$11(i);
+                break;
+            case 2:
+                connectionsManager.cancelRequest(i, true);
+                break;
+            case 3:
+                connectionsManager.cancelRequest(i, true);
+                break;
+            case 4:
+                connectionsManager.cancelRequest(i, true);
                 break;
             default:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(this.c, this.b, this.d);
+                connectionsManager.cancelRequest(i, true);
                 break;
         }
-    }
-
-    public /* synthetic */ xu2(int i, boolean z, int i2, byte b) {
-        this.a = b;
-        this.c = i;
-        this.b = z;
-        this.d = i2;
     }
 }

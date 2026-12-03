@@ -1,22 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public abstract class nh0 extends dq6 {
-    public int[] E;
-    public final long w;
-    public final long x;
-    public aj2 y;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-    public nh0(g93 g93Var, m93 m93Var, cr4 cr4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
-        super(g93Var, m93Var, cr4Var, i, obj, j, j2, j5, null);
-        this.w = j3;
-        this.x = j4;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public abstract class nh0 extends la {
+    public final boolean d;
+    public final boolean e;
+    public final ArrayList f = new ArrayList();
+    public String h;
+    public mh0 n;
+    public lh0 r;
+    public int s;
+    public boolean w;
+
+    public nh0(boolean z, boolean z2) {
+        this.d = z;
+        this.e = z2;
     }
 
-    public final int d(int i) {
-        int[] iArr = this.E;
-        iArr.getClass();
-        return iArr[i];
+    public final void F() {
+        if (this.r != null) {
+            Utilities.g.a(this.r);
+            this.r = null;
+        }
+        this.s++;
+    }
+
+    public final void G(String str) {
+        F();
+        if (TextUtils.isEmpty(str)) {
+            this.f.clear();
+            this.w = false;
+            f();
+        } else {
+            this.w = true;
+            vq3 vq3Var = Utilities.g;
+            lh0 lh0Var = new lh0((yg6) this, str, (byte) 0);
+            this.r = lh0Var;
+            vq3Var.c(lh0Var, 400L);
+        }
     }
 }

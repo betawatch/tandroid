@@ -7,11 +7,11 @@ import java.util.List;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class twe {
     public static List a(int... iArr) {
-        return iArr.length == 0 ? Collections.EMPTY_LIST : new tv5(0, iArr.length, iArr);
+        return iArr.length == 0 ? Collections.EMPTY_LIST : new vv5(0, iArr.length, iArr);
     }
 
     public static int b(long j) {
@@ -29,9 +29,9 @@ public abstract class twe {
     }
 
     public static int[] e(Collection collection) {
-        if (collection instanceof tv5) {
-            tv5 tv5Var = (tv5) collection;
-            return Arrays.copyOfRange(tv5Var.a, tv5Var.b, tv5Var.c);
+        if (collection instanceof vv5) {
+            vv5 vv5Var = (vv5) collection;
+            return Arrays.copyOfRange(vv5Var.a, vv5Var.b, vv5Var.c);
         }
         Object[] array = collection.toArray();
         int length = array.length;
@@ -55,9 +55,9 @@ public abstract class twe {
                 int i2 = i + 1;
                 char charAt = str.charAt(i);
                 if (charAt < 128) {
-                    b = bm6.a[charAt];
+                    b = dm6.a[charAt];
                 } else {
-                    byte[] bArr = bm6.a;
+                    byte[] bArr = dm6.a;
                     b = -1;
                 }
                 if (b >= 0 && b < 10) {
@@ -67,9 +67,9 @@ public abstract class twe {
                             int i3 = i2 + 1;
                             char charAt2 = str.charAt(i2);
                             if (charAt2 < 128) {
-                                b2 = bm6.a[charAt2];
+                                b2 = dm6.a[charAt2];
                             } else {
-                                byte[] bArr2 = bm6.a;
+                                byte[] bArr2 = dm6.a;
                                 b2 = -1;
                             }
                             if (b2 < 0 || b2 >= 10 || j < -922337203685477580L) {

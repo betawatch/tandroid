@@ -1,36 +1,57 @@
 // default package
 
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class a3a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ g3a b;
-    public final /* synthetic */ TLRPC.EncryptedChat c;
+    public final /* synthetic */ h3a b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ a3a(g3a g3aVar, TLRPC.EncryptedChat encryptedChat, byte b) {
+    public /* synthetic */ a3a(h3a h3aVar, long j, byte b) {
         this.a = b;
-        this.b = g3aVar;
-        this.c = encryptedChat;
+        this.b = h3aVar;
+        this.c = j;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLRPC.EncryptedChat encryptedChat = this.c;
-        g3a g3aVar = this.b;
+        byte b2 = 2;
+        long j = this.c;
+        byte b3 = 1;
+        h3a h3aVar = this.b;
         switch (b) {
             case 0:
-                g3aVar.getNotificationCenter().k(36, encryptedChat);
-                g3aVar.w(encryptedChat, null);
+                bm6 bm6Var = h3aVar.getMessagesController().T;
+                long j2 = this.c;
+                TLRPC.Dialog dialog = (TLRPC.Dialog) bm6Var.f(j2);
+                if (dialog != null) {
+                    dialog.unread_count = 0;
+                    h3aVar.getMessagesController().U.l(dialog.id);
+                }
+                h3aVar.getMessagesStorage().a.b(new a3a(h3aVar, j2, b3));
+                pj7 messagesStorage = h3aVar.getMessagesStorage();
+                messagesStorage.a.b(new qh7(messagesStorage, 1, j2, (byte) 0));
+                h3aVar.getNotificationCenter().k(3, new Object[0]);
+                h3aVar.getNotificationCenter().k(42, Long.valueOf(j2), Boolean.FALSE, null);
                 break;
             case 1:
-                g3aVar.getNotificationCenter().k(36, encryptedChat);
-                g3aVar.w(encryptedChat, null);
+                pl.e3(new a3a(h3aVar, j, b2));
+                break;
+            case 2:
+                fu7 notificationsController = h3aVar.getNotificationsController();
+                long j3 = this.c;
+                notificationsController.L(null, j3, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, false);
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                longSparseIntArray.put(j3, 0);
+                h3aVar.getNotificationsController().J(longSparseIntArray);
                 break;
             default:
-                g3aVar.getNotificationCenter().k(36, encryptedChat);
+                h3aVar.getMessagesController().V(0, j, false);
                 break;
         }
     }

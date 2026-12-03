@@ -1,24 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class fx6 {
-    public final byte a;
-    public final int b;
-    public final cr4 c;
-    public final int d;
-    public final Object e;
-    public final long f;
-    public final long g;
+    public static final String a;
+    public static final String b;
+    public static final String c;
+    public static final String d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public fx6(int i, int i2, cr4 cr4Var, int i3, Object obj, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = cr4Var;
-        this.d = i3;
-        this.e = obj;
-        this.f = j;
-        this.g = j2;
+    static {
+        String str = hic.a;
+        a = "0";
+        b = "1";
+        c = "2";
+        d = "3";
+    }
+
+    public static fx6 a(Bundle bundle) {
+        Bundle o = hic.o(bundle.getBundle(a));
+        bundle.getBoolean(b, false);
+        bundle.getBoolean(c, false);
+        bundle.getBoolean(d, false);
+        if (o == null) {
+            o = Bundle.EMPTY;
+        }
+        fx6 fx6Var = new fx6();
+        new Bundle(o);
+        return fx6Var;
     }
 }

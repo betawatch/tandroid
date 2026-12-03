@@ -1,35 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public abstract class uj9 {
-    public final float a;
-    public final float b;
+public final class uj9 {
+    public static final uj9 a;
+    public static final uj9 b;
+    public static final uj9 c;
+    public static final uj9 d;
+    public static final uj9 e;
+    public static final uj9 f;
+    public static final /* synthetic */ uj9[] h;
 
-    public uj9(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+    /* JADX INFO: Fake field, exist only in values array */
+    uj9 EF0;
+
+    static {
+        uj9 uj9Var = new uj9("OTHER", 0);
+        uj9 uj9Var2 = new uj9("ORIENTATION", 1);
+        uj9 uj9Var3 = new uj9("BYTE_SEGMENTS", 2);
+        a = uj9Var3;
+        uj9 uj9Var4 = new uj9("ERROR_CORRECTION_LEVEL", 3);
+        b = uj9Var4;
+        uj9 uj9Var5 = new uj9("ERRORS_CORRECTED", 4);
+        c = uj9Var5;
+        uj9 uj9Var6 = new uj9("ERASURES_CORRECTED", 5);
+        uj9 uj9Var7 = new uj9("ISSUE_NUMBER", 6);
+        uj9 uj9Var8 = new uj9("SUGGESTED_PRICE", 7);
+        uj9 uj9Var9 = new uj9("POSSIBLE_COUNTRY", 8);
+        uj9 uj9Var10 = new uj9("UPC_EAN_EXTENSION", 9);
+        uj9 uj9Var11 = new uj9("PDF417_EXTRA_METADATA", 10);
+        uj9 uj9Var12 = new uj9("STRUCTURED_APPEND_SEQUENCE", 11);
+        d = uj9Var12;
+        uj9 uj9Var13 = new uj9("STRUCTURED_APPEND_PARITY", 12);
+        e = uj9Var13;
+        uj9 uj9Var14 = new uj9("SYMBOLOGY_IDENTIFIER", 13);
+        f = uj9Var14;
+        h = new uj9[]{uj9Var, uj9Var2, uj9Var3, uj9Var4, uj9Var5, uj9Var6, uj9Var7, uj9Var8, uj9Var9, uj9Var10, uj9Var11, uj9Var12, uj9Var13, uj9Var14};
     }
 
-    public static float a(uj9 uj9Var, uj9 uj9Var2) {
-        return xze.a(uj9Var.a, uj9Var.b, uj9Var2.a, uj9Var2.b);
+    public static uj9 valueOf(String str) {
+        return (uj9) Enum.valueOf(uj9.class, str);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof uj9) {
-            uj9 uj9Var = (uj9) obj;
-            if (this.a == uj9Var.a && this.b == uj9Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
-    }
-
-    public final String toString() {
-        return "(" + this.a + ',' + this.b + ')';
+    public static uj9[] values() {
+        return (uj9[]) h.clone();
     }
 }

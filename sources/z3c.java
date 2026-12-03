@@ -2,73 +2,95 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.text.TextUtils;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public abstract class z3c extends View {
-    public final a4c a;
-    public pic b;
-    public final rtb c;
-    public int d;
+public final class z3c extends FrameLayout implements ptb {
+    public final bf0 a;
+    public final TextView b;
+    public TLRPC.TL_forumTopic c;
+    public boolean d;
 
-    public z3c(int i, rtb rtbVar, Context context) {
+    public z3c(Context context) {
         super(context);
-        this.c = rtbVar;
-        a4c a4cVar = new a4c(i, this, rtbVar, false);
-        this.a = a4cVar;
-        a4cVar.s = new cyb(this, (byte) 2);
+        bf0 bf0Var = new bf0(context);
+        this.a = bf0Var;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        zt2.t(textView, wtb.G6, null, 1, 16.0f);
+        if (qf6.a0) {
+            addView(bf0Var, sye.d(30, 30.0f, 21, 12.0f, 0.0f, 12.0f, 0.0f));
+            addView(textView, sye.d(-1, -2.0f, 21, 12.0f, 0.0f, 56.0f, 0.0f));
+        } else {
+            addView(bf0Var, sye.d(30, 30.0f, 16, 12.0f, 0.0f, 12.0f, 0.0f));
+            addView(textView, sye.d(-1, -2.0f, 16, 56.0f, 0.0f, 12.0f, 0.0f));
+        }
     }
 
-    @Override // android.view.View
+    @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        rtb rtbVar = this.c;
-        if (rtbVar != null) {
-            rtbVar.c(0.0f, 0.0f, getMeasuredWidth(), this.d);
-        } else {
-            wtb.q(0.0f, 0.0f, getMeasuredWidth(), this.d);
+        if (this.d) {
+            int M = pl.M(56.0f);
+            if (qf6.a0) {
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - M, getMeasuredHeight() - 1, wtb.j0);
+            } else {
+                canvas.drawLine(M, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, wtb.j0);
+            }
         }
-        this.a.c(canvas, getWidth(), 0.0f, 0.0f, 0.75f, 1.0f, true);
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
+    public TLRPC.TL_forumTopic getTopic() {
+        return this.c;
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    @Override // android.view.View
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(33.0f), TLObject.FLAG_30));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(48.0f), TLObject.FLAG_30));
     }
 
-    @Override // android.view.View
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.d(motionEvent, false) || super.onTouchEvent(motionEvent);
+    public void setTopic(TLRPC.TL_forumTopic tL_forumTopic) {
+        this.c = tL_forumTopic;
+        boolean isEmpty = TextUtils.isEmpty(tL_forumTopic.searchQuery);
+        String str = tL_forumTopic.title;
+        TextView textView = this.b;
+        if (isEmpty) {
+            textView.setText(pl.C2(str));
+        } else {
+            textView.setText(pl.w1(pl.C2(str), tL_forumTopic.searchQuery, null));
+        }
+        bf0 bf0Var = this.a;
+        lr4.q(bf0Var, tL_forumTopic, false, false, null);
+        if (bf0Var == null || bf0Var.getImageReceiver() == null || !(bf0Var.getImageReceiver().t() instanceof kr4)) {
+            return;
+        }
+        ((kr4) bf0Var.getImageReceiver().t()).a(wtb.w0(null, wtb.c9, false));
     }
 
-    public void set(s87 s87Var) {
-        a4c a4cVar = this.a;
-        a4cVar.e(s87Var);
-        if (isAttachedToWindow()) {
-            a4cVar.a();
+    @Override // ptb
+    public final void updateColors() {
+        bf0 bf0Var = this.a;
+        if (bf0Var != null) {
+            try {
+                if (bf0Var.getImageReceiver() == null || !(bf0Var.getImageReceiver().t() instanceof kr4)) {
+                    return;
+                }
+                ((kr4) bf0Var.getImageReceiver().t()).a(wtb.w0(null, wtb.c9, false));
+                bf0Var.invalidate();
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
         }
     }
 
-    public void setBackgroundHeight(int i) {
-        this.d = i;
-    }
-
-    public void setOnTopicClickListener(pic picVar) {
-        this.b = picVar;
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

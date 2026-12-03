@@ -4,20 +4,20 @@ import android.net.Uri;
 import java.util.Collections;
 import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class une {
-    public static m93 a(eh9 eh9Var, String str, w79 w79Var, int i) {
+    public static n93 a(fh9 fh9Var, String str, x79 x79Var, int i) {
         Map map = Collections.EMPTY_MAP;
-        Uri d = z8f.d(str, w79Var.c);
-        long j = w79Var.a;
-        long j2 = w79Var.b;
-        String a = eh9Var.a();
+        Uri d = z8f.d(str, x79Var.c);
+        long j = x79Var.a;
+        long j2 = x79Var.b;
+        String a = fh9Var.a();
         if (a == null) {
-            a = z8f.d(((uh0) eh9Var.b.get(0)).a, w79Var.c).toString();
+            a = z8f.d(((vh0) fh9Var.b.get(0)).a, x79Var.c).toString();
         }
         String str2 = a;
         v2f.l(d, "The uri must be set.");
-        return new m93(d, 1, null, xe9.h, j, j2, str2, i);
+        return new n93(d, 1, null, ye9.h, j, j2, str2, i);
     }
 }

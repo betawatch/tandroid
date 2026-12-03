@@ -1,77 +1,172 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.List;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class l90 extends f13 {
+public final class l90 extends y13 {
     public final String a;
     public final String b;
     public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
+    public final long d;
+    public final Long e;
+    public final boolean f;
+    public final m90 g;
+    public final la0 h;
+    public final ka0 i;
+    public final p90 j;
+    public final List k;
+    public final int l;
 
-    public l90(String str, String str2, String str3, String str4, String str5, String str6) {
+    public l90(String str, String str2, String str3, long j, Long l, boolean z, m90 m90Var, la0 la0Var, ka0 ka0Var, p90 p90Var, List list, int i) {
         this.a = str;
         this.b = str2;
         this.c = str3;
-        this.d = str4;
-        this.e = str5;
-        this.f = str6;
+        this.d = j;
+        this.e = l;
+        this.f = z;
+        this.g = m90Var;
+        this.h = la0Var;
+        this.i = ka0Var;
+        this.j = p90Var;
+        this.k = list;
+        this.l = i;
+    }
+
+    public final k90 a() {
+        k90 k90Var = new k90();
+        k90Var.a = this.a;
+        k90Var.b = this.b;
+        k90Var.c = this.c;
+        k90Var.d = this.d;
+        k90Var.e = this.e;
+        k90Var.f = this.f;
+        k90Var.g = this.g;
+        k90Var.h = this.h;
+        k90Var.i = this.i;
+        k90Var.j = this.j;
+        k90Var.k = this.k;
+        k90Var.l = this.l;
+        k90Var.m = (byte) 7;
+        return k90Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof f13) {
-            l90 l90Var = (l90) ((f13) obj);
-            if (this.a.equals(l90Var.a) && this.b.equals(l90Var.b)) {
-                String str = l90Var.c;
-                String str2 = this.c;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    String str3 = l90Var.d;
-                    String str4 = this.d;
-                    if (str4 != null ? str4.equals(str3) : str3 == null) {
-                        String str5 = l90Var.e;
-                        String str6 = this.e;
-                        if (str6 != null ? str6.equals(str5) : str5 == null) {
-                            String str7 = l90Var.f;
-                            String str8 = this.f;
-                            if (str8 != null ? str8.equals(str7) : str7 == null) {
-                                return true;
-                            }
-                        }
-                    }
-                }
-            }
+        if (!(obj instanceof y13)) {
+            return false;
         }
-        return false;
+        l90 l90Var = (l90) ((y13) obj);
+        if (!this.a.equals(l90Var.a) || !this.b.equals(l90Var.b)) {
+            return false;
+        }
+        String str = l90Var.c;
+        String str2 = this.c;
+        if (str2 == null) {
+            if (str != null) {
+                return false;
+            }
+        } else if (!str2.equals(str)) {
+            return false;
+        }
+        if (this.d != l90Var.d) {
+            return false;
+        }
+        Long l = l90Var.e;
+        Long l2 = this.e;
+        if (l2 == null) {
+            if (l != null) {
+                return false;
+            }
+        } else if (!l2.equals(l)) {
+            return false;
+        }
+        if (this.f != l90Var.f || !this.g.equals(l90Var.g)) {
+            return false;
+        }
+        la0 la0Var = l90Var.h;
+        la0 la0Var2 = this.h;
+        if (la0Var2 == null) {
+            if (la0Var != null) {
+                return false;
+            }
+        } else if (!la0Var2.equals(la0Var)) {
+            return false;
+        }
+        ka0 ka0Var = l90Var.i;
+        ka0 ka0Var2 = this.i;
+        if (ka0Var2 == null) {
+            if (ka0Var != null) {
+                return false;
+            }
+        } else if (!ka0Var2.equals(ka0Var)) {
+            return false;
+        }
+        p90 p90Var = l90Var.j;
+        p90 p90Var2 = this.j;
+        if (p90Var2 == null) {
+            if (p90Var != null) {
+                return false;
+            }
+        } else if (!p90Var2.equals(p90Var)) {
+            return false;
+        }
+        List list = l90Var.k;
+        List list2 = this.k;
+        if (list2 == null) {
+            if (list != null) {
+                return false;
+            }
+        } else if (!list2.equals(list)) {
+            return false;
+        }
+        return this.l == l90Var.l;
     }
 
     public final int hashCode() {
         int hashCode = (((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
         String str = this.c;
-        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * (-721379959);
-        String str2 = this.d;
-        int hashCode3 = (hashCode2 ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
-        String str3 = this.e;
-        int hashCode4 = (hashCode3 ^ (str3 == null ? 0 : str3.hashCode())) * 1000003;
-        String str4 = this.f;
-        return hashCode4 ^ (str4 != null ? str4.hashCode() : 0);
+        int hashCode2 = str == null ? 0 : str.hashCode();
+        long j = this.d;
+        int i = (((hashCode ^ hashCode2) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        Long l = this.e;
+        int hashCode3 = (((((i ^ (l == null ? 0 : l.hashCode())) * 1000003) ^ (this.f ? 1231 : 1237)) * 1000003) ^ this.g.hashCode()) * 1000003;
+        la0 la0Var = this.h;
+        int hashCode4 = (hashCode3 ^ (la0Var == null ? 0 : la0Var.hashCode())) * 1000003;
+        ka0 ka0Var = this.i;
+        int hashCode5 = (hashCode4 ^ (ka0Var == null ? 0 : ka0Var.hashCode())) * 1000003;
+        p90 p90Var = this.j;
+        int hashCode6 = (hashCode5 ^ (p90Var == null ? 0 : p90Var.hashCode())) * 1000003;
+        List list = this.k;
+        return ((hashCode6 ^ (list != null ? list.hashCode() : 0)) * 1000003) ^ this.l;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Application{identifier=");
+        StringBuilder sb = new StringBuilder("Session{generator=");
         sb.append(this.a);
-        sb.append(", version=");
+        sb.append(", identifier=");
         sb.append(this.b);
-        sb.append(", displayVersion=");
+        sb.append(", appQualitySessionId=");
         sb.append(this.c);
-        sb.append(", organization=null, installationUuid=");
+        sb.append(", startedAt=");
         sb.append(this.d);
-        sb.append(", developmentPlatform=");
+        sb.append(", endedAt=");
         sb.append(this.e);
-        sb.append(", developmentPlatformVersion=");
-        return z00.k(sb, this.f, "}");
+        sb.append(", crashed=");
+        sb.append(this.f);
+        sb.append(", app=");
+        sb.append(this.g);
+        sb.append(", user=");
+        sb.append(this.h);
+        sb.append(", os=");
+        sb.append(this.i);
+        sb.append(", device=");
+        sb.append(this.j);
+        sb.append(", events=");
+        sb.append(this.k);
+        sb.append(", generatorType=");
+        return ep9.k(sb, this.l, "}");
     }
 }

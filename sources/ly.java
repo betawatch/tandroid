@@ -1,90 +1,91 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ly {
-    public final Drawable a;
-    public final int b;
-    public final Paint c = new Paint();
-    public final Paint d = new Paint(1);
-    public final RectF e = new RectF();
-    private final Path f = new Path();
-    public final float[] g = new float[8];
-    public float h = Float.NaN;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
+public final class ly extends View {
+    public final ImageReceiver a;
+    public final Drawable b;
+    public final Paint c;
+    public final Paint d;
 
-    public ly(int i, Drawable drawable) {
-        this.a = drawable;
-        this.b = i;
+    public ly(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new Paint(1);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.a = imageReceiver;
+        imageReceiver.setAlpha(0.0f);
+        imageReceiver.h1 = new m0(this, (byte) 21);
+        this.b = context.getDrawable(R.drawable.input_attach).mutate().getConstantState().newDrawable();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(pl.M(3.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    public final void a(Canvas canvas, xy xyVar) {
-        float M = ol.M(12.0f) * xyVar.v;
-        float M2 = ol.M(45.0f) + xyVar.e;
-        if (M < 1.0f) {
-            canvas.clipRect(xyVar.h, xyVar.u, xyVar.i, M2);
-            return;
-        }
-        float f = this.h;
-        float f2 = xyVar.u;
-        if (f != f2 || this.i != M || this.j != xyVar.h || this.k != xyVar.i || this.l != M2) {
-            this.h = f2;
-            this.i = M;
-            this.j = xyVar.h;
-            this.k = xyVar.i;
-            this.l = M2;
-            this.f.rewind();
-            float f3 = xyVar.h;
-            float f4 = xyVar.u;
-            float f5 = xyVar.i;
-            RectF rectF = this.e;
-            rectF.set(f3, f4, f5, M2);
-            float[] fArr = this.g;
-            fArr[3] = M;
-            fArr[2] = M;
-            fArr[1] = M;
-            fArr[0] = M;
-            this.f.addRoundRect(rectF, fArr, Path.Direction.CW);
-        }
-        canvas.clipPath(this.f);
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.I();
     }
 
-    public final void b(Canvas canvas, xy xyVar, int i, int i2) {
-        Drawable drawable = this.a;
-        drawable.setAlpha(ds7.d4);
-        int i3 = this.b;
-        drawable.setBounds(0, i2 - i3, i, cn9.w(45.0f, xyVar.e, i3));
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.K();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = pl.P;
+        rectF.set(0.0f, 0.0f, getWidth(), pl.M(10.0f) + getHeight());
+        canvas.drawRoundRect(rectF, pl.M(10.0f), pl.M(10.0f), this.d);
+        float M = pl.M(42.0f);
+        float M2 = pl.M(42.0f);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0((getWidth() / 2.0f) - pl.M(66.0f), (getHeight() / 2.0f) - (pl.M(42.0f) / 2.0f), M, M2);
+        imageReceiver.h(canvas, null);
+        Paint paint = this.c;
+        canvas.drawLine((getWidth() / 2.0f) - pl.M(8.0f), getHeight() / 2.0f, (getWidth() / 2.0f) + pl.M(8.0f), getHeight() / 2.0f, paint);
+        canvas.drawLine(getWidth() / 2.0f, (getHeight() / 2.0f) - pl.M(8.0f), getWidth() / 2.0f, pl.M(8.0f) + (getHeight() / 2.0f), paint);
+        int M3 = pl.M(24.0f) + (getWidth() / 2);
+        int height = (getHeight() / 2) - (pl.M(42.0f) / 2);
+        int M4 = pl.M(66.0f) + (getWidth() / 2);
+        int M5 = (pl.M(42.0f) / 2) + (getHeight() / 2);
+        Drawable drawable = this.b;
+        drawable.setBounds(M3, height, M4, M5);
         drawable.draw(canvas);
-        if (xyVar.v < 1.0f) {
-            int i4 = xyVar.w;
-            Paint paint = this.c;
-            paint.setColor(i4);
-            paint.setAlpha((int) ((1.0f - xyVar.v) * Color.alpha(xyVar.w)));
-            int M = ol.M(24.0f);
-            float f = i2;
-            float f2 = i2 + M;
-            canvas.drawRect(xyVar.h, f, r10 + M, f2, paint);
-            canvas.drawRect(r8 - M, f, xyVar.i, f2, paint);
+    }
+
+    public void setAttachBot(TLRPC.TL_attachMenuBot tL_attachMenuBot) {
+        TLRPC.TL_attachMenuBotIcon l0 = iw6.l0(tL_attachMenuBot);
+        if (l0 != null) {
+            this.a.d0(er5.b(l0.icon), "42_42", nr3.f(l0.icon, wtb.q5, 1.0f, null), "svg", tL_attachMenuBot, 0);
         }
     }
 
-    public final void c(Canvas canvas, xy xyVar, int i, int i2, float f, float f2, float f3, float f4) {
-        if (f3 <= f || f4 <= f2) {
-            return;
-        }
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        b(canvas, xyVar, i, i2);
-        canvas.restore();
+    @Override // android.view.View
+    public void setBackgroundColor(int i) {
+        this.d.setColor(i);
+    }
+
+    public void setColor(int i) {
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        this.b.setColorFilter(i, mode);
+        this.c.setColor(i);
+        this.a.p1 = new PorterDuffColorFilter(i, mode);
     }
 }

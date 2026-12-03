@@ -1,22 +1,34 @@
 // default package
 
-import android.view.View;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class qma implements View.OnLayoutChangeListener {
-    public final /* synthetic */ toa a;
+public final class qma implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pna b;
+    public final /* synthetic */ uoa c;
 
-    public qma(toa toaVar) {
-        this.a = toaVar;
+    public /* synthetic */ qma(uoa uoaVar, pna pnaVar, byte b) {
+        this.a = b;
+        this.c = uoaVar;
+        this.b = pnaVar;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        r7 r7Var = this.a.q0;
-        if (r7Var == null) {
-            return;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        pna pnaVar = this.b;
+        uoa uoaVar = this.c;
+        switch (b) {
+            case 0:
+                uoaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pnaVar.h.invalidate();
+                break;
+            default:
+                uoaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pnaVar.h.invalidate();
+                break;
         }
-        r7Var.setTranslationX(((View) r7Var.getParent()).getMeasuredWidth() - r7Var.getRight());
     }
 }

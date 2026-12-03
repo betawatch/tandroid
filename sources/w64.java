@@ -1,46 +1,51 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class w64 {
-    public static final Pattern a = Pattern.compile("[\\\\&]");
-    public static final Pattern b = Pattern.compile("\\\\[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]|&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
-    public static final Pattern c;
-    public static final khe d;
+public final class w64 implements lt3 {
+    public final kt3 a;
 
-    static {
-        Pattern.compile("(%[a-fA-F0-9]{0,2}|[^:/?#@!$&'()*+,;=a-zA-Z0-9\\-._~])");
-        c = Pattern.compile("[ \t\r\n]+");
-        d = new khe();
+    public w64(kt3 kt3Var) {
+        this.a = kt3Var;
     }
 
-    public static String a(String str) {
-        if (!a.matcher(str).find()) {
-            return str;
-        }
-        Matcher matcher = b.matcher(str);
-        if (!matcher.find()) {
-            return str;
-        }
-        StringBuilder sb = new StringBuilder(str.length() + 16);
-        int i = 0;
-        do {
-            sb.append((CharSequence) str, i, matcher.start());
-            String group = matcher.group();
-            d.getClass();
-            if (group.charAt(0) == '\\') {
-                sb.append((CharSequence) group, 1, group.length());
-            } else {
-                sb.append(xl5.a(group));
-            }
-            i = matcher.end();
-        } while (matcher.find());
-        if (i != str.length()) {
-            sb.append((CharSequence) str, i, str.length());
-        }
-        return sb.toString();
+    @Override // lt3
+    public final UUID a() {
+        return n61.b;
+    }
+
+    @Override // lt3
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // lt3
+    public final int e() {
+        return 1;
+    }
+
+    @Override // lt3
+    public final boolean f(String str) {
+        return false;
+    }
+
+    @Override // lt3
+    public final kt3 g() {
+        return this.a;
+    }
+
+    @Override // lt3
+    public final hu4 h() {
+        return null;
+    }
+
+    @Override // lt3
+    public final void c(ot3 ot3Var) {
+    }
+
+    @Override // lt3
+    public final void d(ot3 ot3Var) {
     }
 }

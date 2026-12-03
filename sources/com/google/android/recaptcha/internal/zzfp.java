@@ -6,18 +6,18 @@ import android.net.Network;
 import android.net.NetworkCapabilities;
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class zzfp {
     private final String zza;
-    private final d66 zzb;
-    private final d66 zzc;
-    private final d66 zzd;
-    private final d66 zze;
-    private final d66 zzf;
-    private final d66 zzg;
-    private final d66 zzh;
-    private final d66 zzi;
+    private final f66 zzb;
+    private final f66 zzc;
+    private final f66 zzd;
+    private final f66 zze;
+    private final f66 zzf;
+    private final f66 zzg;
+    private final f66 zzh;
+    private final f66 zzi;
 
     public zzfp(String str) {
         this.zza = str;
@@ -112,23 +112,23 @@ public final class zzfp {
         return (zzye) zzf.zzk();
     }
 
-    public final Object zzl(String str, long j, wy2 wy2Var) {
+    public final Object zzl(String str, long j, xy2 xy2Var) {
         return new zzhf(27, new zzet(this, str, j, null), null);
     }
 
-    public final Object zzm(zzye zzyeVar, long j, wy2 wy2Var) {
+    public final Object zzm(zzye zzyeVar, long j, xy2 xy2Var) {
         return new zzhf(28, new zzex(this, j, zzyeVar, null), null);
     }
 
-    public final Object zzn(zzxn zzxnVar, long j, wy2 wy2Var) {
+    public final Object zzn(zzxn zzxnVar, long j, xy2 xy2Var) {
         return new zzhg(new zzfd(j, this, zzxnVar, null));
     }
 
-    public final Object zzo(zzyg zzygVar, wy2 wy2Var) {
+    public final Object zzo(zzyg zzygVar, xy2 xy2Var) {
         return new zzhf(29, new zzfe(zzygVar, this, null), null);
     }
 
-    public final Object zzp(long j, wy2 wy2Var) {
+    public final Object zzp(long j, xy2 xy2Var) {
         return new zzhf(22, new zzfo(j, this, null), null);
     }
 }

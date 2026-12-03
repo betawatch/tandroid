@@ -3,10 +3,10 @@ package com.google.android.recaptcha.internal;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class zzq {
-    private final d66 zza;
+    private final f66 zza;
 
     public zzq() {
         int i = zzby.zza;
@@ -25,11 +25,11 @@ public final class zzq {
         return (zzzd) zzf.zzk();
     }
 
-    public final Object zzb(String str, long j, wy2 wy2Var) {
+    public final Object zzb(String str, long j, xy2 xy2Var) {
         return new zzhf(31, new zzl(this, str, j, null), null);
     }
 
-    public final Object zzc(long j, zzxn zzxnVar, wy2 wy2Var) {
+    public final Object zzc(long j, zzxn zzxnVar, xy2 xy2Var) {
         return new zzhf(30, new zzo(this, j, zzxnVar, null), null);
     }
 

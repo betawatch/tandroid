@@ -1,27 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cw0 implements pic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zv3 b;
+import android.webkit.GeolocationPermissions;
 
-    public /* synthetic */ cw0(zv3 zv3Var, byte b) {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class cw0 implements mv2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iw0 b;
+    public final /* synthetic */ GeolocationPermissions.Callback c;
+    public final /* synthetic */ String d;
+
+    public /* synthetic */ cw0(iw0 iw0Var, GeolocationPermissions.Callback callback, String str, byte b) {
         this.a = b;
-        this.b = zv3Var;
+        this.b = iw0Var;
+        this.c = callback;
+        this.d = str;
     }
 
-    @Override // pic
-    public final void a(Object obj) {
+    @Override // mv2
+    public final void accept(Object obj) {
         byte b = this.a;
-        zv3 zv3Var = this.b;
+        byte b2 = 1;
+        String str = this.d;
+        GeolocationPermissions.Callback callback = this.c;
+        iw0 iw0Var = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                ol.u1(zv3Var);
-                ol.e3((Runnable) obj, 80L);
+                if (iw0Var.a != null) {
+                    iw0Var.a = null;
+                    if (!bool.booleanValue()) {
+                        callback.invoke(str, false, false);
+                        break;
+                    } else {
+                        cw0 cw0Var = new cw0(iw0Var, callback, str, b2);
+                        boolean z = pw0.R0;
+                        iw0Var.e.R.R(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, cw0Var);
+                        break;
+                    }
+                }
                 break;
             default:
-                zv3Var.I(((Integer) obj).intValue());
+                callback.invoke(str, bool.booleanValue(), false);
+                if (bool.booleanValue()) {
+                    iw0Var.e.R.U = true;
+                    break;
+                }
                 break;
         }
     }

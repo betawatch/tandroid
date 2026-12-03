@@ -5,43 +5,43 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ead extends n5d {
+public final class ead extends o5d {
     public final LinkedList b;
-    public final sb8 c;
+    public final tb8 c;
     public boolean d;
-    public l5d e;
+    public m5d e;
     public boolean f;
 
-    public ead(h5d h5dVar) {
-        super("WritingThread", h5dVar, 2);
+    public ead(i5d i5dVar) {
+        super("WritingThread", i5dVar, 2);
         this.b = new LinkedList();
-        this.c = h5dVar.u;
+        this.c = i5dVar.u;
     }
 
-    @Override // n5d
+    @Override // o5d
     public final void a() {
         try {
             c();
         } catch (Throwable th) {
-            i5d i5dVar = new i5d(39, "An uncaught throwable was detected in the writing thread: " + th.getMessage(), th);
-            pk4 pk4Var = this.a.d;
-            pk4Var.f(i5dVar);
-            ArrayList arrayList = (ArrayList) pk4Var.u();
+            j5d j5dVar = new j5d(39, "An uncaught throwable was detected in the writing thread: " + th.getMessage(), th);
+            qk4 qk4Var = this.a.d;
+            qk4Var.f(j5dVar);
+            ArrayList arrayList = (ArrayList) qk4Var.u();
             int size = arrayList.size();
             int i = 0;
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                k75 k75Var = (k75) obj;
+                m75 m75Var = (m75) obj;
                 try {
                     try {
-                        k75Var.getClass();
+                        m75Var.getClass();
                     } catch (Throwable unused) {
                     }
                 } catch (Throwable unused2) {
-                    k75Var.getClass();
+                    m75Var.getClass();
                 }
             }
         }
@@ -58,39 +58,39 @@ public final class ead extends n5d {
             synchronized (this) {
             }
         } catch (IOException e) {
-            i5d i5dVar = new i5d(27, "Flushing frames to the server failed: " + e.getMessage(), e);
-            pk4 pk4Var = this.a.d;
-            pk4Var.f(i5dVar);
-            ArrayList arrayList = (ArrayList) pk4Var.u();
+            j5d j5dVar = new j5d(27, "Flushing frames to the server failed: " + e.getMessage(), e);
+            qk4 qk4Var = this.a.d;
+            qk4Var.f(j5dVar);
+            ArrayList arrayList = (ArrayList) qk4Var.u();
             int size = arrayList.size();
             int i = 0;
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                k75 k75Var = (k75) obj;
+                m75 m75Var = (m75) obj;
                 try {
                     try {
-                        k75Var.getClass();
+                        m75Var.getClass();
                     } catch (Throwable unused) {
-                        k75Var.getClass();
+                        m75Var.getClass();
                     }
                 } catch (Throwable unused2) {
                 }
             }
-            throw i5dVar;
+            throw j5dVar;
         }
     }
 
     public final void c() {
         boolean z;
-        h5d h5dVar = this.a;
-        synchronized (h5dVar.g) {
-            h5dVar.p = true;
-            z = h5dVar.o;
+        i5d i5dVar = this.a;
+        synchronized (i5dVar.g) {
+            i5dVar.p = true;
+            z = i5dVar.o;
         }
-        h5dVar.a();
+        i5dVar.a();
         if (z) {
-            h5dVar.f();
+            i5dVar.f();
         }
         while (true) {
             int i = i();
@@ -103,7 +103,7 @@ public final class ead extends n5d {
                 } else if (i != 2) {
                     try {
                         h(false);
-                    } catch (i5d unused2) {
+                    } catch (j5d unused2) {
                     }
                 } else {
                     continue;
@@ -112,51 +112,51 @@ public final class ead extends n5d {
             try {
                 h(true);
                 return;
-            } catch (i5d unused3) {
+            } catch (j5d unused3) {
                 return;
             }
         }
     }
 
     public final void d() {
-        h5d h5dVar = this.a;
-        l5d l5dVar = this.e;
-        synchronized (h5dVar.g) {
-            h5dVar.r = true;
-            h5dVar.t = l5dVar;
-            if (h5dVar.q) {
-                h5dVar.d();
+        i5d i5dVar = this.a;
+        m5d m5dVar = this.e;
+        synchronized (i5dVar.g) {
+            i5dVar.r = true;
+            i5dVar.t = m5dVar;
+            if (i5dVar.q) {
+                i5dVar.d();
             }
         }
     }
 
-    public final void e(l5d l5dVar) {
+    public final void e(m5d m5dVar) {
         synchronized (this) {
             if (this.f) {
                 return;
             }
             if (!this.d && this.e == null) {
-                int i = l5dVar.e;
+                int i = m5dVar.e;
                 if (!(8 <= i && i <= 15)) {
                     this.a.getClass();
                 }
             }
-            int i2 = l5dVar.e;
+            int i2 = m5dVar.e;
             if (i2 == 9 || i2 == 10) {
                 LinkedList linkedList = this.b;
                 Iterator it = linkedList.iterator();
                 int i3 = 0;
                 while (it.hasNext()) {
-                    int i4 = ((l5d) it.next()).e;
+                    int i4 = ((m5d) it.next()).e;
                     if (!(i4 == 9 || i4 == 10)) {
                         break;
                     } else {
                         i3++;
                     }
                 }
-                linkedList.add(i3, l5dVar);
+                linkedList.add(i3, m5dVar);
             } else {
-                this.b.addLast(l5dVar);
+                this.b.addLast(m5dVar);
             }
             notifyAll();
         }
@@ -169,21 +169,21 @@ public final class ead extends n5d {
         }
     }
 
-    public final void g(l5d l5dVar) {
+    public final void g(m5d m5dVar) {
         int i;
         byte[] bArr;
         byte[] bArr2;
-        sb8 sb8Var = this.c;
+        tb8 tb8Var = this.c;
         boolean z = true;
-        if (sb8Var != null && (((i = l5dVar.e) == 1 || i == 2) && l5dVar.a && !l5dVar.b && (bArr = l5dVar.g) != null && bArr.length != 0)) {
+        if (tb8Var != null && (((i = m5dVar.e) == 1 || i == 2) && m5dVar.a && !m5dVar.b && (bArr = m5dVar.g) != null && bArr.length != 0)) {
             try {
-                bArr2 = sb8Var.b(bArr);
-            } catch (i5d unused) {
+                bArr2 = tb8Var.b(bArr);
+            } catch (j5d unused) {
                 bArr2 = bArr;
             }
             if (bArr.length > bArr2.length) {
-                l5dVar.c(bArr2);
-                l5dVar.b = true;
+                m5dVar.c(bArr2);
+                m5dVar.b = true;
             }
         }
         ArrayList arrayList = (ArrayList) this.a.d.u();
@@ -193,12 +193,12 @@ public final class ead extends n5d {
         while (i3 < size) {
             Object obj = arrayList.get(i3);
             i3++;
-            k75 k75Var = (k75) obj;
+            m75 m75Var = (m75) obj;
             try {
                 try {
-                    k75Var.getClass();
+                    m75Var.getClass();
                 } catch (Throwable unused2) {
-                    k75Var.getClass();
+                    m75Var.getClass();
                 }
             } catch (Throwable unused3) {
             }
@@ -209,32 +209,32 @@ public final class ead extends n5d {
             while (i2 < size2) {
                 Object obj2 = arrayList2.get(i2);
                 i2++;
-                k75 k75Var2 = (k75) obj2;
+                m75 m75Var2 = (m75) obj2;
                 try {
                     try {
-                        k75Var2.getClass();
+                        m75Var2.getClass();
                     } catch (Throwable unused4) {
-                        k75Var2.getClass();
+                        m75Var2.getClass();
                     }
                 } catch (Throwable unused5) {
                 }
             }
             return;
         }
-        int i4 = l5dVar.e;
+        int i4 = m5dVar.e;
         if (i4 == 8) {
-            this.e = l5dVar;
+            this.e = m5dVar;
         }
         if (i4 == 8) {
-            v59 v59Var = this.a.b;
-            synchronized (v59Var) {
-                int i5 = v59Var.b;
+            w59 w59Var = this.a.b;
+            synchronized (w59Var) {
+                int i5 = w59Var.b;
                 if (i5 == 4 || i5 == 5) {
                     z = false;
                 } else {
-                    v59Var.b = 4;
-                    if (v59Var.c == 1) {
-                        v59Var.c = 3;
+                    w59Var.b = 4;
+                    if (w59Var.c == 1) {
+                        w59Var.c = 3;
                     }
                 }
             }
@@ -243,42 +243,42 @@ public final class ead extends n5d {
             }
         }
         try {
-            this.a.i.a(l5dVar);
+            this.a.i.a(m5dVar);
             ArrayList arrayList3 = (ArrayList) this.a.d.u();
             int size3 = arrayList3.size();
             while (i2 < size3) {
                 Object obj3 = arrayList3.get(i2);
                 i2++;
-                k75 k75Var3 = (k75) obj3;
+                m75 m75Var3 = (m75) obj3;
                 try {
                     try {
-                        k75Var3.getClass();
+                        m75Var3.getClass();
                     } catch (Throwable unused6) {
-                        k75Var3.getClass();
+                        m75Var3.getClass();
                     }
                 } catch (Throwable unused7) {
                 }
             }
         } catch (IOException e) {
-            i5d i5dVar = new i5d(26, "An I/O error occurred when a frame was tried to be sent: " + e.getMessage(), e);
-            pk4 pk4Var = this.a.d;
-            pk4Var.f(i5dVar);
-            ArrayList arrayList4 = (ArrayList) pk4Var.u();
+            j5d j5dVar = new j5d(26, "An I/O error occurred when a frame was tried to be sent: " + e.getMessage(), e);
+            qk4 qk4Var = this.a.d;
+            qk4Var.f(j5dVar);
+            ArrayList arrayList4 = (ArrayList) qk4Var.u();
             int size4 = arrayList4.size();
             while (i2 < size4) {
                 Object obj4 = arrayList4.get(i2);
                 i2++;
-                k75 k75Var4 = (k75) obj4;
+                m75 m75Var4 = (m75) obj4;
                 try {
                     try {
-                        k75Var4.getClass();
+                        m75Var4.getClass();
                     } catch (Throwable unused8) {
-                        k75Var4.getClass();
+                        m75Var4.getClass();
                     }
                 } catch (Throwable unused9) {
                 }
             }
-            throw i5dVar;
+            throw j5dVar;
         }
     }
 
@@ -328,9 +328,9 @@ public final class ead extends n5d {
         long currentTimeMillis = System.currentTimeMillis();
         while (true) {
             synchronized (this) {
-                l5d l5dVar = (l5d) this.b.poll();
+                m5d m5dVar = (m5d) this.b.poll();
                 notifyAll();
-                if (l5dVar == null) {
+                if (m5dVar == null) {
                     break;
                 }
             }

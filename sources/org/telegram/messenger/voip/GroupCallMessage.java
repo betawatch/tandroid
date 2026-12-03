@@ -3,7 +3,7 @@ package org.telegram.messenger.voip;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public class GroupCallMessage {
     private static final int FLAG_IS_OUT = 1;
@@ -17,7 +17,7 @@ public class GroupCallMessage {
     public final TLRPC.TL_textWithEntities message;
     public final long randomId;
     public final long reactionAnimatedEmojiId;
-    public final ea9 visibleReaction;
+    public final ga9 visibleReaction;
 
     /* JADX WARN: Removed duplicated region for block: B:10:0x0036  */
     /* JADX WARN: Removed duplicated region for block: B:14:0x0040  */
@@ -27,7 +27,7 @@ public class GroupCallMessage {
     public GroupCallMessage(int i, long j, long j2, TLRPC.TL_textWithEntities tL_textWithEntities) {
         long j3;
         TLRPC.TL_availableReaction tL_availableReaction;
-        ea9 c;
+        ga9 c;
         this.currentAccount = i;
         this.fromId = j;
         this.randomId = j2;
@@ -38,12 +38,12 @@ public class GroupCallMessage {
             if (messageEntity instanceof TLRPC.TL_messageEntityCustomEmoji) {
                 j3 = ((TLRPC.TL_messageEntityCustomEmoji) messageEntity).document_id;
                 if (j3 == 0) {
-                    c = new ea9();
+                    c = new ga9();
                     c.g = j3;
                     c.h = j3;
                 } else {
                     ArrayList<TLRPC.MessageEntity> arrayList2 = tL_textWithEntities.entities;
-                    c = ((arrayList2 == null || arrayList2.isEmpty()) && (tL_availableReaction = (TLRPC.TL_availableReaction) gw6.d0(i).r.get(tL_textWithEntities.text)) != null) ? ea9.c(tL_availableReaction) : null;
+                    c = ((arrayList2 == null || arrayList2.isEmpty()) && (tL_availableReaction = (TLRPC.TL_availableReaction) iw6.d0(i).r.get(tL_textWithEntities.text)) != null) ? ga9.c(tL_availableReaction) : null;
                 }
                 this.reactionAnimatedEmojiId = j3;
                 this.visibleReaction = c;

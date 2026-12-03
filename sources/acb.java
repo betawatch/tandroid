@@ -2,156 +2,93 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.util.TypedValue;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
 public final class acb extends View {
-    public final lb8 a;
-    public boolean b;
-    public final tm c;
-    public final ImageReceiver d;
-    public final ImageReceiver e;
-    public dm f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+    public final String a;
+    public final String b;
+    public final l79 c;
+    public final Paint d;
+    public final TextPaint e;
+    public final TextPaint f;
+    public final RectF h;
+    public float n;
+    public final Rect r;
 
-    public acb(Context context, lb8 lb8Var) {
+    public acb(Context context, int i, String str, String str2) {
         super(context);
-        this.c = new tm(this);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.d = imageReceiver;
-        this.e = new ImageReceiver(this);
-        this.h = true;
-        this.a = lb8Var;
-        imageReceiver.A1 = true;
-        imageReceiver.y = true;
+        this.r = new Rect();
+        this.a = str;
+        this.b = str2;
+        l79 l79Var = new l79(i, pl.M(36.0f), pl.M(36.0f), true, null);
+        this.c = l79Var;
+        l79Var.G(1);
+        l79Var.N(this);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setColor(383310040);
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(TypedValue.applyDimension(1, 16.0f, getResources().getDisplayMetrics()));
+        textPaint.setTypeface(pl.o());
+        TextPaint textPaint2 = new TextPaint(1);
+        this.f = textPaint2;
+        textPaint2.setColor(-1761607681);
+        textPaint2.setTextSize(TypedValue.applyDimension(1, 14.0f, getResources().getDisplayMetrics()));
+        this.h = new RectF();
     }
 
     @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.d.I();
-        this.e.I();
-        this.s = true;
-        dm dmVar = this.f;
-        if (dmVar != null) {
-            dmVar.b(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d.K();
-        this.e.K();
-        this.s = false;
-        dm dmVar = this.f;
-        if (dmVar != null) {
-            dmVar.o(this);
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00f7  */
-    /* JADX WARN: Removed duplicated region for block: B:34:? A[RETURN, SYNTHETIC] */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void onDraw(Canvas canvas) {
-        if (this.n) {
-            float e = this.c.e(false, this.b ? 1.0f : 0.0f);
-            lb8 lb8Var = this.a;
-            if (e < 1.0f) {
-                Drawable drawable = lb8Var.o;
-                Drawable drawable2 = lb8Var.o;
-                drawable.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
-                drawable2.setAlpha(ds7.d4);
-                drawable2.draw(canvas);
-            }
-            if (e > 0.0f) {
-                Drawable drawable3 = lb8Var.p;
-                Drawable drawable4 = lb8Var.p;
-                drawable3.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
-                drawable4.setAlpha((int) (e * 255.0f));
-                drawable4.draw(canvas);
-                return;
-            }
-            return;
+        super.onDraw(canvas);
+        int M = pl.M(40.0f);
+        int measuredHeight = getMeasuredHeight() / 2;
+        int M2 = (int) ((pl.M(8.0f) * this.n) + pl.M(36.0f));
+        int i = M2 / 2;
+        int i2 = M - i;
+        int i3 = measuredHeight - i;
+        l79 l79Var = this.c;
+        l79Var.setBounds(i2, i3, i2 + M2, M2 + i3);
+        l79Var.draw(canvas);
+        if (this.n > 0.0f) {
+            float O = (1.0f - this.n) * pl.O(4.0f);
+            float f = O * 2.0f;
+            float measuredWidth = getMeasuredWidth() - f;
+            float measuredHeight2 = getMeasuredHeight() - f;
+            RectF rectF = this.h;
+            rectF.set(O, O, measuredWidth, measuredHeight2);
+            int i4 = (int) (this.n * 30.0f);
+            Paint paint = this.d;
+            paint.setAlpha(i4);
+            canvas.drawRoundRect(rectF, pl.O(12.0f), pl.O(12.0f), paint);
+            canvas.save();
+            float f2 = this.n;
+            canvas.scale((f2 * 0.05f) + 1.0f, (f2 * 0.05f) + 1.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
         }
-        if (!this.h) {
-            return;
-        }
-        dm dmVar = this.f;
-        ImageReceiver imageReceiver = this.d;
-        ImageReceiver imageReceiver2 = dmVar != null ? dmVar.k : imageReceiver;
-        if (this.r) {
-            ImageReceiver imageReceiver3 = this.e;
-            if (imageReceiver3.n() != null) {
-                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
-                float f = measuredWidth / 2.0f;
-                float f2 = measuredWidth << 1;
-                imageReceiver3.i0(getPaddingLeft() - f, getPaddingTop() - f, f2, f2);
-                if (imageReceiver3.y() != null && imageReceiver3.y().w()) {
-                    this.r = false;
-                    imageReceiver.l1 = (byte) 0;
-                }
-                imageReceiver2 = imageReceiver3;
-                if (imageReceiver2 == null) {
-                    imageReceiver2.h(canvas, null);
-                    return;
-                }
-                return;
-            }
-        }
-        if (imageReceiver2 != null) {
-            imageReceiver2.i0(getPaddingLeft(), getPaddingTop(), (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom());
-        }
-        if (imageReceiver2 == null) {
+        canvas.drawText(this.a, pl.O(80.0f), (getMeasuredHeight() / 2.0f) - pl.O(4.0f), this.e);
+        canvas.drawText(this.b, pl.O(80.0f), pl.O(18.0f) + (getMeasuredHeight() / 2.0f), this.f);
+        if (this.n > 0.0f) {
+            canvas.restore();
         }
     }
 
-    public void setAllowDrawReaction(boolean z) {
-        if (this.h == z) {
-            return;
-        }
-        this.h = z;
-        invalidate();
-    }
-
-    public void setReaction(ea9 ea9Var) {
-        String str;
-        String str2;
-        this.n = ea9Var == null || ((str2 = ea9Var.f) != null && str2.equals("❤"));
-        if (ea9Var == null || (str = ea9Var.f) == null || !str.equals("❤")) {
-            this.b = false;
-        } else {
-            this.b = true;
-        }
-        dm dmVar = this.f;
-        if (dmVar != null) {
-            dmVar.o(this);
-        }
-        this.f = null;
-        if (ea9Var != null) {
-            if (ea9Var.g != 0) {
-                dm dmVar2 = new dm(3, xgc.t0, ea9Var.g);
-                this.f = dmVar2;
-                if (this.s) {
-                    dmVar2.b(this);
-                }
-            } else {
-                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) gw6.d0(xgc.t0).r.get(ea9Var.f);
-                if (tL_availableReaction != null) {
-                    this.d.d0(cr5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", mr3.f(tL_availableReaction.static_icon, wtb.a7, 1.0f, null), "webp", tL_availableReaction, 1);
-                }
-            }
-        }
-        invalidate();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int M = pl.M(40.0f);
+        int measuredHeight = getMeasuredHeight() / 2;
+        int M2 = pl.M(36.0f);
+        int i3 = M2 / 2;
+        int i4 = M - i3;
+        int i5 = measuredHeight - i3;
+        this.c.setBounds(i4, i5, i4 + M2, M2 + i5);
     }
 }

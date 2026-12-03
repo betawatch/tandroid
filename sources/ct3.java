@@ -1,87 +1,198 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.NinePatchDrawable;
-import org.telegram.messenger.ImageReceiver;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public abstract class ct3 {
-    public static final Rect a = new Rect();
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class ct3 {
+    public final int a;
+    public final ArrayList b = new ArrayList();
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public File g;
 
-    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3) {
-        float O = f - ol.O(36.0f);
-        float O2 = f2 - ol.O(36.0f);
-        float O3 = f3 / ol.O(72.0f);
-        d(drawable, ol.O(9.66f) + O, ol.O(4.66f) + O2, 53);
-        canvas.save();
-        canvas.scale(O3, O3, f, f2);
-        drawable.draw(canvas);
-        canvas.restore();
-    }
-
-    public static void b(Canvas canvas, Drawable drawable, float f) {
-        if (drawable == null || f == 0.0f) {
+    public ct3(int i) {
+        this.a = i;
+        if (this.e || this.f) {
             return;
         }
-        if (f == 1.0f) {
-            drawable.draw(canvas);
-            return;
-        }
-        canvas.save();
-        canvas.scale(f, f, drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
-        drawable.draw(canvas);
-        canvas.restore();
+        this.f = true;
+        ys3 ys3Var = new ys3(this, (byte) 0);
+        pj7 a0 = pj7.a0(i);
+        a0.a.b(new ie7((Object) a0, true, (Object) ys3Var, (byte) 17));
     }
 
-    public static void c(Rect rect, float f, float f2, int i, int i2, int i3) {
-        int i4 = i3 & 7;
-        int round = i4 != 3 ? i4 != 5 ? Math.round(f - (i / 2.0f)) : Math.round(f - i) : Math.round(f);
-        int i5 = i3 & ds7.w1;
-        int round2 = i5 != 48 ? i5 != 80 ? Math.round(f2 - (i2 / 2.0f)) : Math.round(f2 - i2) : Math.round(f2);
-        rect.set(round, round2, i + round, i2 + round2);
-    }
-
-    public static void d(Drawable drawable, float f, float f2, int i) {
-        if (drawable == null) {
-            return;
-        }
-        e(drawable, f, f2, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), i);
-    }
-
-    public static void e(Drawable drawable, float f, float f2, int i, int i2, int i3) {
-        if (drawable != null) {
-            Rect rect = a;
-            c(rect, f, f2, i, i2, i3);
-            drawable.setBounds(rect);
-        }
-    }
-
-    public static void f(ImageReceiver imageReceiver, float f, float f2, int i, int i2) {
-        if (imageReceiver != null) {
-            Rect rect = a;
-            c(rect, f, f2, i, i2, 17);
-            imageReceiver.j0(rect);
-        }
-    }
-
-    public static void g(Drawable drawable, int i, int i2, int i3, int i4) {
-        Rect rect = a;
-        if (drawable.getPadding(rect)) {
-            drawable.setBounds(i - rect.left, i2 - rect.top, i3 + rect.right, i4 + rect.bottom);
+    public final void a(bt3 bt3Var) {
+        String str;
+        StringBuilder sb;
+        long j;
+        int i = this.a;
+        pj7 a0 = pj7.a0(i);
+        StringBuilder sb2 = new StringBuilder("StoryDraft append ");
+        sb2.append(bt3Var.a);
+        sb2.append(" (edit=");
+        sb2.append(bt3Var.G);
+        if (bt3Var.G) {
+            StringBuilder sb3 = new StringBuilder(", storyId=");
+            sb3.append(bt3Var.H);
+            sb3.append(", ");
+            if (bt3Var.J != 0) {
+                sb = new StringBuilder("documentId=");
+                j = bt3Var.J;
+            } else {
+                sb = new StringBuilder("photoId=");
+                j = bt3Var.K;
+            }
+            sb.append(j);
+            sb3.append(sb.toString());
+            sb3.append(", expireDate=");
+            sb3.append(bt3Var.L);
+            str = sb3.toString();
         } else {
-            drawable.setBounds(i, i2, i3, i4);
+            str = "";
+        }
+        sb2.append(str);
+        sb2.append(", now=");
+        sb2.append(System.currentTimeMillis());
+        sb2.append(")");
+        ve4.b(sb2.toString());
+        a0.a.b(new at3(a0, bt3Var, (byte) 1));
+        es7.f(i).k(es7.B5, new Object[0]);
+    }
+
+    public final void b(wdb wdbVar) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(wdbVar);
+        c(arrayList);
+    }
+
+    public final void c(ArrayList arrayList) {
+        byte b;
+        String str;
+        StringBuilder sb;
+        long j;
+        if (arrayList != null) {
+            ArrayList arrayList2 = new ArrayList();
+            int i = 0;
+            while (true) {
+                b = 1;
+                if (i >= arrayList.size()) {
+                    break;
+                }
+                wdb wdbVar = (wdb) arrayList.get(i);
+                if (wdbVar != null) {
+                    StringBuilder sb2 = new StringBuilder("StoryDraft delete ");
+                    sb2.append(wdbVar.b);
+                    sb2.append(" (edit=");
+                    sb2.append(wdbVar.g);
+                    if (wdbVar.g) {
+                        StringBuilder sb3 = new StringBuilder(", storyId=");
+                        sb3.append(wdbVar.f);
+                        sb3.append(", ");
+                        if (wdbVar.H != 0) {
+                            sb = new StringBuilder("documentId=");
+                            j = wdbVar.H;
+                        } else {
+                            sb = new StringBuilder("photoId=");
+                            j = wdbVar.I;
+                        }
+                        sb.append(j);
+                        sb3.append(sb.toString());
+                        sb3.append(", expireDate=");
+                        sb3.append(wdbVar.J);
+                        str = sb3.toString();
+                    } else {
+                        str = "";
+                    }
+                    sb2.append(str);
+                    sb2.append(", now=");
+                    sb2.append(System.currentTimeMillis());
+                    sb2.append(")");
+                    ve4.b(sb2.toString());
+                    arrayList2.add(Long.valueOf(wdbVar.b));
+                    wdbVar.i(true);
+                }
+                i++;
+            }
+            if (arrayList2.isEmpty()) {
+                return;
+            }
+            this.b.removeAll(arrayList);
+            int i2 = this.a;
+            pj7 a0 = pj7.a0(i2);
+            a0.a.b(new p51(a0, arrayList2, b));
+            es7.f(i2).k(es7.B5, new Object[0]);
         }
     }
 
-    public static void h(NinePatchDrawable ninePatchDrawable, Rect rect) {
-        Rect rect2 = a;
-        if (ninePatchDrawable.getPadding(rect2)) {
-            ninePatchDrawable.setBounds(rect.left - rect2.left, rect.top - rect2.top, rect.right + rect2.right, rect.bottom + rect2.bottom);
-        } else {
-            ninePatchDrawable.setBounds(rect);
+    public final void d(wdb wdbVar) {
+        if (wdbVar == null) {
+            return;
         }
+        e(wdbVar);
+        ArrayList arrayList = this.b;
+        arrayList.remove(wdbVar);
+        byte b = 0;
+        if (!wdbVar.w) {
+            arrayList.add(0, wdbVar);
+        }
+        bt3 bt3Var = new bt3(wdbVar);
+        int i = this.a;
+        pj7 a0 = pj7.a0(i);
+        a0.a.b(new at3(a0, bt3Var, b));
+        es7.f(i).k(es7.B5, new Object[0]);
+    }
+
+    public final void e(wdb wdbVar) {
+        if (wdbVar == null) {
+            return;
+        }
+        if (wdbVar.b == 0) {
+            wdbVar.b = Utilities.b.nextLong();
+        }
+        wdbVar.d = System.currentTimeMillis();
+        wdbVar.c = true;
+        boolean z = wdbVar.M;
+        File file = wdbVar.L;
+        if (z) {
+            wdbVar.L = f(file);
+        } else if (file != null) {
+            File w = wdb.w(this.a, wdbVar.K ? "mp4" : "jpg");
+            try {
+                pl.E(wdbVar.L, w);
+                wdbVar.L = f(w);
+                wdbVar.M = true;
+            } catch (IOException e) {
+                ve4.g(e, true);
+            }
+        }
+        wdbVar.Z0 = f(wdbVar.Z0);
+        wdbVar.P0 = f(wdbVar.P0);
+        wdbVar.O0 = f(wdbVar.O0);
+    }
+
+    public final File f(File file) {
+        if (file == null) {
+            return null;
+        }
+        if (this.g == null) {
+            File file2 = new File(qe4.A(4), "drafts");
+            this.g = file2;
+            if (!file2.exists()) {
+                this.g.mkdir();
+            }
+        }
+        if (!file.getAbsolutePath().startsWith(this.g.getAbsolutePath())) {
+            File file3 = new File(this.g, file.getName());
+            if (file.renameTo(file3)) {
+                return file3;
+            }
+        }
+        return file;
     }
 }

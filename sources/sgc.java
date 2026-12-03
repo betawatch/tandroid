@@ -1,15 +1,38 @@
 // default package
 
-import android.graphics.Canvas;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class sgc extends cm {
-    @Override // cm, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, ol.M(1.0f));
-        super.draw(canvas);
-        canvas.restore();
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class sgc extends sp5 {
+    public final String b;
+    public final String c;
+
+    public sgc(String str, String str2, String str3) {
+        super(str);
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || sgc.class != obj.getClass()) {
+            return false;
+        }
+        sgc sgcVar = (sgc) obj;
+        return this.a.equals(sgcVar.a) && Objects.equals(this.b, sgcVar.b) && this.c.equals(sgcVar.c);
+    }
+
+    public final int hashCode() {
+        int i = zt2.i(527, 31, this.a);
+        String str = this.b;
+        return this.c.hashCode() + ((i + (str != null ? str.hashCode() : 0)) * 31);
+    }
+
+    @Override // sp5
+    public final String toString() {
+        return this.a + ": url=" + this.c;
     }
 }

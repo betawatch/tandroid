@@ -3,19 +3,45 @@
 import android.os.Bundle;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class r33 extends a33 {
-    public r33(String str, Bundle bundle) {
-        super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
-        if (str.length() != 0) {
-            try {
-                new JSONObject(str);
-                return;
-            } catch (Exception unused) {
+public final class r33 extends z23 {
+    public final String d;
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public r33(String str) {
+        super(r0, r7, r2);
+        str.getClass();
+        try {
+            JSONObject jSONObject = new JSONObject(str).getJSONObject("user");
+            String string = jSONObject.getString("name");
+            String string2 = jSONObject.isNull("displayName") ? null : jSONObject.getString("displayName");
+            string.getClass();
+            x23 x23Var = new x23(string, string2, (byte) 0);
+            Bundle bundle = new Bundle();
+            bundle.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
+            bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+            bundle.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
+            Bundle bundle2 = new Bundle();
+            bundle2.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_CREATE_PUBLIC_KEY_CREDENTIAL_REQUEST");
+            bundle2.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+            bundle2.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
+            this.d = str;
+            if (str.length() != 0) {
+                try {
+                    new JSONObject(str);
+                    return;
+                } catch (Exception unused) {
+                }
             }
+            pf6.i("requestJson must not be empty, and must be a valid JSON");
+            throw null;
+        } catch (Exception unused2) {
+            pf6.i("user.name must be defined in requestJson");
+            throw null;
         }
-        nf6.i("registrationResponseJson must not be empty, and must be a valid JSON");
-        throw null;
     }
 }

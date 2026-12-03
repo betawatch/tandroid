@@ -11,8 +11,8 @@ import java.security.MessageDigest;
 import java.util.concurrent.ExecutorService;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
 public final class a extends b {
     @Override // org.telegram.utils.twidget.b
     public final long b(Context context, String str, String str2, float f, float f2, int i, String str3, String str4, String str5, String str6, boolean z, WidgetSandboxBackend widgetSandboxBackend) {
@@ -21,21 +21,21 @@ public final class a extends b {
         int i2;
         AssetManager assetManager;
         if (!WidgetSandboxNative.available()) {
-            jnb.g("libtwidget is missing");
+            knb.g("libtwidget is missing");
             return 0L;
         }
         int i3 = 0;
         WidgetSandboxNative.conformance(false);
         WidgetSandboxNative.attackScan(false);
         WidgetSandboxNative.limits(null);
-        ExecutorService executorService = o7d.a;
-        synchronized (o7d.class) {
-            file = o7d.b;
+        ExecutorService executorService = p7d.a;
+        synchronized (p7d.class) {
+            file = p7d.b;
             if (file == null) {
                 AssetManager assets = context.getApplicationContext().getAssets();
                 InputStream open = assets.open("WidgetSandbox/manifest.txt");
                 try {
-                    String a = o7d.a(open);
+                    String a = p7d.a(open);
                     open.close();
                     byte[] digest = MessageDigest.getInstance("SHA-256").digest(a.getBytes(StandardCharsets.UTF_8));
                     StringBuilder sb = new StringBuilder();
@@ -128,7 +128,7 @@ public final class a extends b {
                         } finally {
                         }
                     }
-                    o7d.b = file2;
+                    p7d.b = file2;
                     file = file2;
                 } finally {
                 }

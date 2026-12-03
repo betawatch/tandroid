@@ -1,30 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class a18 implements Runnable {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class a18 implements su3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rgb b;
+    public final /* synthetic */ c28 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ a18(rgb rgbVar, byte b) {
+    public /* synthetic */ a18(c28 c28Var, boolean z, byte b) {
         this.a = b;
-        this.b = rgbVar;
+        this.b = c28Var;
+        this.c = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // su3
+    public final void a(nva nvaVar, boolean z, float f, float f2) {
         byte b = this.a;
-        rgb rgbVar = this.b;
+        boolean z2 = this.c;
+        c28 c28Var = this.b;
         switch (b) {
             case 0:
-                q18 q18Var = rgbVar.i2;
-                if (q18Var != null) {
-                    q18Var.D0();
-                    break;
+                m18 m18Var = c28Var.q1;
+                if (nvaVar == c28Var.w1) {
+                    c28Var.w1 = null;
+                    if (!z2) {
+                        m18Var.setVisibility(8);
+                        ac8.e(c28Var.z1).g();
+                        m18Var.getAdapter().f();
+                        break;
+                    }
                 }
                 break;
             default:
-                rgbVar.y2.q1.setVisibility(8);
+                w08 w08Var = c28Var.g1;
+                if (nvaVar == c28Var.p1) {
+                    c28Var.p1 = null;
+                    if (!z2) {
+                        w08Var.setVisibility(8);
+                    }
+                    w08Var.setMaskProvider(null);
+                    break;
+                }
                 break;
         }
     }

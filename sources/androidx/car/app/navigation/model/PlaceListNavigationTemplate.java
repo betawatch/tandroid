@@ -7,9 +7,9 @@ import androidx.car.app.model.Header;
 import androidx.car.app.model.ItemList;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class PlaceListNavigationTemplate implements hqb {
+public final class PlaceListNavigationTemplate implements iqb {
     private final ActionStrip mActionStrip;
     private final Header mHeader;
 
@@ -18,8 +18,8 @@ public final class PlaceListNavigationTemplate implements hqb {
     private final boolean mIsLoading;
     private final ItemList mItemList;
     private final ActionStrip mMapActionStrip;
-    private final xw7 mOnContentRefreshDelegate;
-    private final u28 mPanModeDelegate;
+    private final yw7 mOnContentRefreshDelegate;
+    private final v28 mPanModeDelegate;
 
     @Deprecated
     private final CarText mTitle;
@@ -75,11 +75,11 @@ public final class PlaceListNavigationTemplate implements hqb {
         return this.mMapActionStrip;
     }
 
-    public xw7 getOnContentRefreshDelegate() {
+    public yw7 getOnContentRefreshDelegate() {
         return this.mOnContentRefreshDelegate;
     }
 
-    public u28 getPanModeDelegate() {
+    public v28 getPanModeDelegate() {
         return this.mPanModeDelegate;
     }
 
@@ -100,7 +100,7 @@ public final class PlaceListNavigationTemplate implements hqb {
         return "PlaceListNavigationTemplate";
     }
 
-    public PlaceListNavigationTemplate(fk8 fk8Var) {
+    public PlaceListNavigationTemplate(gk8 gk8Var) {
         throw null;
     }
 }

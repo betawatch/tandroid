@@ -23,9 +23,9 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sa implements pic {
+public final /* synthetic */ class sa implements qic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
@@ -38,48 +38,48 @@ public final /* synthetic */ class sa implements pic {
 
     /* JADX WARN: Removed duplicated region for block: B:20:0x006b  */
     /* JADX WARN: Removed duplicated region for block: B:29:0x00b6 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    @Override // pic
+    @Override // qic
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void a(Object obj) {
-        toc tocVar;
-        pd pdVar;
+        uoc uocVar;
+        qd qdVar;
         int[] iArr;
-        pzc pzcVar;
+        qzc qzcVar;
         byte b = 3;
         switch (this.a) {
             case 0:
-                ol.d3(new ce7((fb) this.c, (String) obj, this.b, b));
+                pl.e3(new ie7((fb) this.c, (String) obj, this.b, b));
                 break;
             case 1:
-                oi1 oi1Var = (oi1) this.c;
+                pi1 pi1Var = (pi1) this.c;
                 boolean z = this.b;
                 View view = (View) obj;
-                ni1 ni1Var = (ni1) view;
-                oi1Var.b.getClass();
-                boolean z2 = RecyclerView.S(view) == oi1Var.e;
-                ni1Var.s = z2;
+                oi1 oi1Var = (oi1) view;
+                pi1Var.b.getClass();
+                boolean z2 = RecyclerView.S(view) == pi1Var.e;
+                oi1Var.s = z2;
                 if (!z) {
-                    ni1Var.w.f(z2, true);
+                    oi1Var.w.f(z2, true);
                 }
-                ni1Var.invalidate();
+                oi1Var.invalidate();
                 break;
             case 2:
-                bw1 bw1Var = (bw1) this.c;
+                cw1 cw1Var = (cw1) this.c;
                 boolean z3 = this.b;
                 View view2 = (View) obj;
-                if (view2 instanceof ld2) {
-                    ld2 ld2Var = (ld2) view2;
-                    if ((ld2Var.Z6 && ld2Var.b7) != z3 && bw1Var.d8()) {
-                        ld2Var.Z6 = z3;
-                        ld2Var.b7 = bw1Var.d8();
-                        ld2Var.I6 = true;
-                        ld2Var.forceLayout();
+                if (view2 instanceof md2) {
+                    md2 md2Var = (md2) view2;
+                    if ((md2Var.Z6 && md2Var.b7) != z3 && cw1Var.d8()) {
+                        md2Var.Z6 = z3;
+                        md2Var.b7 = cw1Var.d8();
+                        md2Var.I6 = true;
+                        md2Var.forceLayout();
                         break;
                     }
-                } else if (view2 instanceof em1) {
-                    ((em1) view2).f0 = z3;
+                } else if (view2 instanceof fm1) {
+                    ((fm1) view2).f0 = z3;
                     break;
                 }
                 break;
@@ -87,108 +87,108 @@ public final /* synthetic */ class sa implements pic {
                 View view3 = (View) this.c;
                 boolean z4 = this.b;
                 if (((Boolean) obj).booleanValue()) {
-                    ((tqb) view3).setChecked(!z4);
+                    ((uqb) view3).setChecked(!z4);
                     break;
                 }
                 break;
             case 4:
-                nb8 nb8Var = (nb8) this.c;
+                ob8 ob8Var = (ob8) this.c;
                 boolean z5 = this.b;
-                sa8 sa8Var = nb8Var.W0;
-                w73 w73Var = nb8Var.v0;
-                new b41(sa8Var, w73Var).o(z5 ? a41.h : a41.e, w73Var).j();
+                ta8 ta8Var = ob8Var.W0;
+                x73 x73Var = ob8Var.v0;
+                new c41(ta8Var, x73Var).o(z5 ? b41.h : b41.e, x73Var).j();
                 break;
             case 5:
-                lw8 lw8Var = (lw8) this.c;
+                mw8 mw8Var = (mw8) this.c;
                 boolean z6 = this.b;
-                ProfileActivity profileActivity = lw8Var.b;
+                ProfileActivity profileActivity = mw8Var.b;
                 if (profileActivity.getParentActivity() != null) {
-                    b41.b0(profileActivity).o(z6 ? a41.h : a41.e, null).j();
+                    c41.b0(profileActivity).o(z6 ? b41.h : b41.e, null).j();
                     break;
                 }
                 break;
             case 6:
-                nua nuaVar = (nua) this.c;
+                oua ouaVar = (oua) this.c;
                 Integer num = (Integer) obj;
                 if (this.b) {
-                    b41.b0(nuaVar).Q(R.raw.ic_delete, 36, of6.G(num.intValue(), "SpeechToTextTranscriptionsDeleted", new Object[0])).j();
+                    c41.b0(ouaVar).Q(R.raw.ic_delete, 36, qf6.G(num.intValue(), "SpeechToTextTranscriptionsDeleted", new Object[0])).j();
                     break;
                 }
                 break;
             case 7:
-                b3b b3bVar = (b3b) this.c;
+                c3b c3bVar = (c3b) this.c;
                 HashSet hashSet = (HashSet) obj;
                 if (this.b) {
-                    cda.B(b3bVar.a).g(new ArrayList(hashSet));
+                    dda.B(c3bVar.a).g(new ArrayList(hashSet));
                     break;
                 }
                 break;
             case 8:
-                uoc uocVar = (uoc) this.c;
+                voc vocVar = (voc) this.c;
                 boolean z7 = this.b;
                 View view4 = (View) obj;
-                uocVar.w.getClass();
+                vocVar.w.getClass();
                 int S = RecyclerView.S(view4);
-                if (view4 instanceof soc) {
-                    ((soc) view4).setReordering(z7 && (tocVar = uocVar.E) != null && tocVar.B(S));
+                if (view4 instanceof toc) {
+                    ((toc) view4).setReordering(z7 && (uocVar = vocVar.E) != null && uocVar.B(S));
                     break;
                 }
                 break;
             case 9:
-                pic picVar = (pic) this.c;
+                qic qicVar = (qic) this.c;
                 boolean z8 = this.b;
                 Location location = (Location) obj;
                 if (location == null) {
-                    picVar.a(null);
+                    qicVar.a(null);
                     break;
                 } else {
                     Activity activity = LaunchActivity.H1;
                     if (activity == null) {
-                        activity = ol.X(a.b);
+                        activity = pl.X(a.b);
                     }
                     if (activity == null || activity.isFinishing()) {
-                        picVar.a(null);
+                        qicVar.a(null);
                         break;
                     } else {
                         if (z8) {
-                            pdVar = new pd(3, new w73(), activity);
-                            pdVar.q(200L);
+                            qdVar = new qd(3, new x73(), activity);
+                            qdVar.q(200L);
                         } else {
-                            pdVar = null;
+                            qdVar = null;
                         }
                         double latitude = location.getLatitude();
                         double longitude = location.getLongitude();
                         byte b2 = 5;
-                        o62 o62Var = new o62(z8, pdVar, picVar, b2);
+                        p62 p62Var = new p62(z8, qdVar, qicVar, b2);
                         Date date = new Date();
                         Calendar calendar = Calendar.getInstance(DesugarTimeZone.getTimeZone("UTC"));
                         calendar.setTime(date);
                         String str = Math.round(latitude * 1000.0d) + ":" + Math.round(1000.0d * longitude) + "at" + (((calendar.getTimeInMillis() / 1000) / 60) / 60);
-                        if (j3d.b == null || !TextUtils.equals(j3d.a, str)) {
+                        if (k3d.b == null || !TextUtils.equals(k3d.a, str)) {
                             int[] iArr2 = new int[1];
-                            yg7 s1 = yg7.s1(xgc.t0);
-                            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(xgc.t0);
-                            String str2 = s1.l4.E2.f;
+                            ah7 s1 = ah7.s1(ygc.t0);
+                            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(ygc.t0);
+                            String str2 = s1.n4.E2.f;
                             TLObject c2 = s1.c2(str2);
                             TLRPC.User[] userArr = {c2 instanceof TLRPC.User ? (TLRPC.User) c2 : null};
-                            g3d g3dVar = new g3d(s1, userArr, latitude, longitude, iArr2, connectionsManager, o62Var, str);
+                            h3d h3dVar = new h3d(s1, userArr, latitude, longitude, iArr2, connectionsManager, p62Var, str);
                             if (userArr[0] == null) {
                                 TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
                                 tL_contacts_resolveUsername.username = str2;
-                                fo0 fo0Var = new fo0((Object) iArr2, (Object) s1, (Object) userArr, (Object) g3dVar, (Object) o62Var, (byte) 20);
+                                go0 go0Var = new go0((Object) iArr2, (Object) s1, (Object) userArr, (Object) h3dVar, (Object) p62Var, (byte) 20);
                                 iArr = iArr2;
-                                iArr[0] = connectionsManager.sendRequest(tL_contacts_resolveUsername, fo0Var);
+                                iArr[0] = connectionsManager.sendRequest(tL_contacts_resolveUsername, go0Var);
                             } else {
                                 iArr = iArr2;
-                                g3dVar.run();
+                                h3dVar.run();
                             }
-                            pzcVar = new pzc(iArr, connectionsManager, b2);
+                            qzcVar = new qzc(iArr, connectionsManager, b2);
                         } else {
-                            o62Var.a(j3d.b);
-                            pzcVar = null;
+                            p62Var.a(k3d.b);
+                            qzcVar = null;
                         }
-                        if (z8 && pzcVar != null) {
-                            pdVar.setOnCancelListener(new at0(pzcVar, (byte) 14));
+                        if (z8 && qzcVar != null) {
+                            qdVar.setOnCancelListener(new bt0(qzcVar, (byte) 14));
                             break;
                         }
                     }
@@ -219,19 +219,19 @@ public final /* synthetic */ class sa implements pic {
                                             int i = wtb.L5;
                                             alertDialog$Builder.l(R.raw.permission_request_location, 72, wtb.w0(null, i, false), null);
                                             alertDialog$Builder.m(i, null);
-                                            alertDialog$Builder.a.U = of6.M0(2131749293, null);
-                                            alertDialog$Builder.j(of6.M0(2131751117, null), new xg(context, b));
-                                            alertDialog$Builder.g(of6.M0(2131752562, null), null);
+                                            alertDialog$Builder.a.U = qf6.M0(2131749293, null);
+                                            alertDialog$Builder.j(qf6.M0(2131751117, null), new yg(context, b));
+                                            alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                                             alertDialog$Builder.o();
                                         } catch (Exception e) {
-                                            ue4.g(e, true);
+                                            ve4.g(e, true);
                                         }
                                     }
                                 } else {
                                     try {
-                                        final pic[] picVarArr = {saVar};
+                                        final qic[] qicVarArr = {saVar};
                                         final LocationListener[] locationListenerArr = {null};
-                                        LocationListener locationListener = new LocationListener() { // from class: h3d
+                                        LocationListener locationListener = new LocationListener() { // from class: i3d
                                             @Override // android.location.LocationListener
                                             public final void onLocationChanged(Location location3) {
                                                 LocationListener[] locationListenerArr2 = locationListenerArr;
@@ -240,11 +240,11 @@ public final /* synthetic */ class sa implements pic {
                                                     locationManager.removeUpdates(locationListener2);
                                                     locationListenerArr2[0] = null;
                                                 }
-                                                pic[] picVarArr2 = picVarArr;
-                                                pic picVar2 = picVarArr2[0];
-                                                if (picVar2 != null) {
-                                                    picVar2.a(location3);
-                                                    picVarArr2[0] = null;
+                                                qic[] qicVarArr2 = qicVarArr;
+                                                qic qicVar2 = qicVarArr2[0];
+                                                if (qicVar2 != null) {
+                                                    qicVar2.a(location3);
+                                                    qicVarArr2[0] = null;
                                                 }
                                             }
                                         };
@@ -252,7 +252,7 @@ public final /* synthetic */ class sa implements pic {
                                         locationManager.requestLocationUpdates("gps", 1L, 0.0f, locationListener);
                                         break;
                                     } catch (Exception e2) {
-                                        ue4.g(e2, true);
+                                        ve4.g(e2, true);
                                         saVar.a(null);
                                         return;
                                     }
@@ -269,9 +269,9 @@ public final /* synthetic */ class sa implements pic {
                     saVar.a(location2);
                 }
             default:
-                z3d z3dVar = (z3d) this.c;
-                z3dVar.getMessagesController().m((String) obj, this.b);
-                z3dVar.a.g3.O(true);
+                a4d a4dVar = (a4d) this.c;
+                a4dVar.getMessagesController().m((String) obj, this.b);
+                a4dVar.a.g3.O(true);
                 break;
         }
     }

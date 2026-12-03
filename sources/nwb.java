@@ -21,7 +21,7 @@ import org.telegram.messenger.beta.R;
 import org.xml.sax.InputSource;
 import org.xml.sax.XMLReader;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class nwb extends BitmapDrawable {
     /* JADX WARN: Illegal instructions before constructor call */
@@ -34,15 +34,15 @@ public final class nwb extends BitmapDrawable {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public nwb(File file, lr3 lr3Var) {
+    public nwb(File file, mr3 mr3Var) {
         super(r9);
         int i;
         int i2;
         int i3;
         BitmapDrawable bitmapDrawable;
         int i4;
-        r77[] r77VarArr;
-        ml7 ml7Var;
+        t77[] t77VarArr;
+        nl7 nl7Var;
         Bitmap bitmap;
         int i5;
         float f;
@@ -50,11 +50,11 @@ public final class nwb extends BitmapDrawable {
         int i6;
         Paint paint = new Paint();
         Bitmap.Config config = Bitmap.Config.ARGB_8888;
-        Bitmap a = ld1.a(560, 678);
+        Bitmap a = md1.a(560, 678);
         Canvas canvas = new Canvas(a);
-        SparseIntArray R0 = wtb.R0(null, lr3Var.c.d, null);
+        SparseIntArray R0 = wtb.R0(null, mr3Var.c.d, null);
         SparseIntArray clone = R0.clone();
-        lr3Var.d.d(R0, clone);
+        mr3Var.d.d(R0, clone);
         int G0 = wtb.G0(clone, wtb.s8);
         int G02 = wtb.G0(clone, wtb.v8);
         int G03 = wtb.G0(clone, wtb.Je);
@@ -75,7 +75,7 @@ public final class nwb extends BitmapDrawable {
         Drawable mutate4 = a.b.getResources().getDrawable(R.drawable.preview_mic).mutate();
         wtb.A1(G04, mutate4);
         int i12 = 2;
-        r77[] r77VarArr2 = new r77[2];
+        t77[] t77VarArr2 = new t77[2];
         int i13 = 0;
         while (true) {
             byte b = 1;
@@ -84,56 +84,56 @@ public final class nwb extends BitmapDrawable {
                 break;
             }
             int i14 = G05;
-            jtb jtbVar = new jtb(i13 == 1, clone, b);
-            r77VarArr2[i13] = jtbVar;
-            wtb.A1(i13 == 1 ? G06 : i14, jtbVar);
+            ktb ktbVar = new ktb(i13 == 1, clone, b);
+            t77VarArr2[i13] = ktbVar;
+            wtb.A1(i13 == 1 ? G06 : i14, ktbVar);
             i13++;
             G05 = i14;
             i12 = i;
         }
         if (i9 != 0) {
-            ml7Var = new ml7(false, i7, i8, i9, i10);
+            nl7Var = new nl7(false, i7, i8, i9, i10);
             i2 = i7;
             i3 = i8;
             i4 = 120;
-            r77VarArr = r77VarArr2;
+            t77VarArr = t77VarArr2;
             bitmapDrawable = null;
         } else {
             i2 = i7;
             i3 = i8;
             int width = a.getWidth();
-            int height = a.getHeight() - ds7.E1;
-            GradientDrawable.Orientation c = ve0.c(i11);
+            int height = a.getHeight() - es7.E1;
+            GradientDrawable.Orientation c = we0.c(i11);
             i4 = 120;
             Resources resources = a.b.getResources();
-            Rect d = ve0.d(c, width, height);
-            r77VarArr = r77VarArr2;
+            Rect d = we0.d(c, width, height);
+            t77VarArr = t77VarArr2;
             Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
             Utilities.drawDitheredGradient(createBitmap, new int[]{i2, i3}, d.left, d.top, d.right, d.bottom);
             bitmapDrawable = new BitmapDrawable(resources, createBitmap);
-            ml7Var = null;
+            nl7Var = null;
         }
-        int V0 = ol.V0(ol.x0(i2, i3), false);
+        int V0 = pl.V0(pl.x0(i2, i3), false);
         if (bitmapDrawable != null) {
             bitmapDrawable.setBounds(0, i4, a.getWidth(), a.getHeight() - 120);
             bitmapDrawable.draw(canvas);
         }
         if (file != null) {
-            if ("application/x-tgwallpattern".equals(lr3Var.mime_type)) {
-                double[] dArr = cmb.a;
+            if ("application/x-tgwallpattern".equals(mr3Var.mime_type)) {
+                double[] dArr = dmb.a;
                 Bitmap bitmap2 = null;
                 try {
                     try {
                         FileInputStream fileInputStream = new FileInputStream(file);
                         try {
                             XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-                            zlb zlbVar = new zlb(560, 678, null, false, 1.0f, 1);
+                            amb ambVar = new amb(560, 678, null, false, 1.0f, 1);
                             i9 = 1143570432;
                             try {
-                                zlbVar.F = true;
-                                xMLReader.setContentHandler(zlbVar);
+                                ambVar.F = true;
+                                xMLReader.setContentHandler(ambVar);
                                 xMLReader.parse(new InputSource(fileInputStream));
-                                Bitmap bitmap3 = zlbVar.b;
+                                Bitmap bitmap3 = ambVar.b;
                                 fileInputStream.close();
                                 bitmap2 = bitmap3;
                             } catch (Throwable th) {
@@ -154,7 +154,7 @@ public final class nwb extends BitmapDrawable {
                     } catch (Exception e) {
                         e = e;
                         i9 = 1143570432;
-                        ue4.g(e, true);
+                        ve4.g(e, true);
                         decodeFile = bitmap2;
                         f = 560.0f;
                         if (decodeFile != null) {
@@ -169,15 +169,15 @@ public final class nwb extends BitmapDrawable {
                         }
                         if (mutate2 != null) {
                         }
-                        r77VarArr[1].setBounds(ds7.q2, ds7.s3, a.getWidth() - 20, ds7.e5);
-                        r77VarArr[1].o(i5, 560, 522);
-                        r77VarArr[1].draw(canvas);
-                        r77VarArr[1].setBounds(ds7.q2, 430, a.getWidth() - 20, 522);
-                        r77VarArr[1].o(430, 560, 522);
-                        r77VarArr[1].draw(canvas);
-                        r77VarArr[i5].setBounds(20, ds7.t5, 399, 415);
-                        r77VarArr[i5].o(ds7.t5, 560, 522);
-                        r77VarArr[i5].draw(canvas);
+                        t77VarArr[1].setBounds(es7.q2, es7.s3, a.getWidth() - 20, es7.e5);
+                        t77VarArr[1].o(i5, 560, 522);
+                        t77VarArr[1].draw(canvas);
+                        t77VarArr[1].setBounds(es7.q2, 430, a.getWidth() - 20, 522);
+                        t77VarArr[1].o(430, 560, 522);
+                        t77VarArr[1].draw(canvas);
+                        t77VarArr[i5].setBounds(20, es7.t5, 399, 415);
+                        t77VarArr[i5].o(es7.t5, 560, 522);
+                        t77VarArr[i5].draw(canvas);
                         paint.setColor(G03);
                         canvas.drawRect(0.0f, a.getHeight() - 120, a.getWidth(), a.getHeight(), paint);
                         if (mutate3 != null) {
@@ -187,7 +187,7 @@ public final class nwb extends BitmapDrawable {
                     }
                 } catch (Exception e2) {
                     e = e2;
-                    ue4.g(e, true);
+                    ve4.g(e, true);
                     decodeFile = bitmap2;
                     f = 560.0f;
                     if (decodeFile != null) {
@@ -202,15 +202,15 @@ public final class nwb extends BitmapDrawable {
                     }
                     if (mutate2 != null) {
                     }
-                    r77VarArr[1].setBounds(ds7.q2, ds7.s3, a.getWidth() - 20, ds7.e5);
-                    r77VarArr[1].o(i5, 560, 522);
-                    r77VarArr[1].draw(canvas);
-                    r77VarArr[1].setBounds(ds7.q2, 430, a.getWidth() - 20, 522);
-                    r77VarArr[1].o(430, 560, 522);
-                    r77VarArr[1].draw(canvas);
-                    r77VarArr[i5].setBounds(20, ds7.t5, 399, 415);
-                    r77VarArr[i5].o(ds7.t5, 560, 522);
-                    r77VarArr[i5].draw(canvas);
+                    t77VarArr[1].setBounds(es7.q2, es7.s3, a.getWidth() - 20, es7.e5);
+                    t77VarArr[1].o(i5, 560, 522);
+                    t77VarArr[1].draw(canvas);
+                    t77VarArr[1].setBounds(es7.q2, 430, a.getWidth() - 20, 522);
+                    t77VarArr[1].o(430, 560, 522);
+                    t77VarArr[1].draw(canvas);
+                    t77VarArr[i5].setBounds(20, es7.t5, 399, 415);
+                    t77VarArr[i5].o(es7.t5, 560, 522);
+                    t77VarArr[i5].draw(canvas);
                     paint.setColor(G03);
                     canvas.drawRect(0.0f, a.getHeight() - 120, a.getWidth(), a.getHeight(), paint);
                     if (mutate3 != null) {
@@ -249,16 +249,16 @@ public final class nwb extends BitmapDrawable {
                 decodeFile = BitmapFactory.decodeFile(file.getAbsolutePath(), options);
             }
             if (decodeFile != null) {
-                if (ml7Var != null) {
-                    ml7Var.u((int) (lr3Var.d.p * 100.0f), decodeFile);
-                    ml7Var.setBounds(0, ds7.E1, a.getWidth(), a.getHeight() - ds7.E1);
-                    ml7Var.draw(canvas);
+                if (nl7Var != null) {
+                    nl7Var.u((int) (mr3Var.d.p * 100.0f), decodeFile);
+                    nl7Var.setBounds(0, es7.E1, a.getWidth(), a.getHeight() - es7.E1);
+                    nl7Var.draw(canvas);
                 } else {
                     Paint paint2 = new Paint(i);
-                    if (lr3Var.d.p >= 0.0f) {
+                    if (mr3Var.d.p >= 0.0f) {
                         paint2.setColorFilter(new PorterDuffColorFilter(V0, PorterDuff.Mode.SRC_IN));
                     }
-                    paint2.setAlpha(ds7.d4);
+                    paint2.setAlpha(es7.d4);
                     float max = Math.max(f / decodeFile.getWidth(), i9 / decodeFile.getHeight());
                     int width2 = (int) (decodeFile.getWidth() * max);
                     canvas.save();
@@ -272,12 +272,12 @@ public final class nwb extends BitmapDrawable {
         } else {
             bitmap = null;
         }
-        if (bitmap == null || ml7Var == null) {
+        if (bitmap == null || nl7Var == null) {
             i5 = 0;
         } else {
             i5 = 0;
-            ml7Var.setBounds(0, ds7.E1, a.getWidth(), a.getHeight() - ds7.E1);
-            ml7Var.draw(canvas);
+            nl7Var.setBounds(0, es7.E1, a.getWidth(), a.getHeight() - es7.E1);
+            nl7Var.draw(canvas);
         }
         paint.setColor(G0);
         canvas.drawRect(0.0f, 0.0f, a.getWidth(), 120.0f, paint);
@@ -292,15 +292,15 @@ public final class nwb extends BitmapDrawable {
             mutate2.setBounds(width3, intrinsicHeight2, mutate2.getIntrinsicWidth() + width3, mutate2.getIntrinsicHeight() + intrinsicHeight2);
             mutate2.draw(canvas);
         }
-        r77VarArr[1].setBounds(ds7.q2, ds7.s3, a.getWidth() - 20, ds7.e5);
-        r77VarArr[1].o(i5, 560, 522);
-        r77VarArr[1].draw(canvas);
-        r77VarArr[1].setBounds(ds7.q2, 430, a.getWidth() - 20, 522);
-        r77VarArr[1].o(430, 560, 522);
-        r77VarArr[1].draw(canvas);
-        r77VarArr[i5].setBounds(20, ds7.t5, 399, 415);
-        r77VarArr[i5].o(ds7.t5, 560, 522);
-        r77VarArr[i5].draw(canvas);
+        t77VarArr[1].setBounds(es7.q2, es7.s3, a.getWidth() - 20, es7.e5);
+        t77VarArr[1].o(i5, 560, 522);
+        t77VarArr[1].draw(canvas);
+        t77VarArr[1].setBounds(es7.q2, 430, a.getWidth() - 20, 522);
+        t77VarArr[1].o(430, 560, 522);
+        t77VarArr[1].draw(canvas);
+        t77VarArr[i5].setBounds(20, es7.t5, 399, 415);
+        t77VarArr[i5].o(es7.t5, 560, 522);
+        t77VarArr[i5].draw(canvas);
         paint.setColor(G03);
         canvas.drawRect(0.0f, a.getHeight() - 120, a.getWidth(), a.getHeight(), paint);
         if (mutate3 != null) {

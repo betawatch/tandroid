@@ -1,18 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class au1 extends ai8 {
-    public final /* synthetic */ bw1 a;
+public final class au1 extends gk5 {
+    public final /* synthetic */ cw1 X0;
 
-    public au1(bw1 bw1Var) {
-        this.a = bw1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public au1(cw1 cw1Var, Activity activity) {
+        super(activity, 3);
+        this.X0 = cw1Var;
     }
 
-    @Override // ai8, gi8
-    public final hi8 M(s87 s87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.a.c7(s87Var, fileLocation, i, z, false);
+    @Override // gk5, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        setTranslationY(((-getTop()) - pl.M(120.0f)) + this.X0.R1);
     }
 }

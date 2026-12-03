@@ -1,29 +1,35 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class ls0 {
-    public final /* synthetic */ os0 a;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ls0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ps0 b;
+    public final /* synthetic */ AnimatorSet c;
 
-    public ls0(os0 os0Var) {
-        this.a = os0Var;
+    public /* synthetic */ ls0(ps0 ps0Var, AnimatorSet animatorSet, byte b) {
+        this.a = b;
+        this.b = ps0Var;
+        this.c = animatorSet;
     }
 
-    public final void a() {
-        d25 d25Var;
-        os0 os0Var = this.a;
-        is0 is0Var = os0Var.n;
-        d25Var = ((e) os0Var).glassEngine;
-        d25Var.g();
-        eu euVar = os0Var.c;
-        if (euVar != null) {
-            euVar.invalidate();
-        }
-        if (os0Var.s == null) {
-            ol.r(is0Var);
-            ol.e3(is0Var, 300L);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        AnimatorSet animatorSet = this.c;
+        ps0 ps0Var = this.b;
+        switch (b) {
+            case 0:
+                ps0Var.c.postOnAnimation(new ls0(ps0Var, animatorSet, (byte) 1));
+                break;
+            default:
+                if (ps0Var.y == animatorSet) {
+                    animatorSet.start();
+                    break;
+                }
+                break;
         }
     }
 }

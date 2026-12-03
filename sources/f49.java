@@ -1,127 +1,69 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class f49 extends View {
-    public final int a;
-    public dm b;
-    public final Paint c;
-    public long d;
-    public TLRPC.Document e;
-    public String f;
-    public float h;
-    public float n;
-    public float r;
+public final class f49 extends sc9 {
+    public final /* synthetic */ a59 c;
 
-    public f49(Context context, int i) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.n = 1.0f;
-        this.r = 1.0f;
-        this.a = i;
-        paint.setColor(738197503);
+    public f49(a59 a59Var) {
+        this.c = a59Var;
     }
 
-    public String getKey() {
-        return this.f;
+    @Override // sc9
+    public final int b() {
+        return this.c.s;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        dm dmVar = this.b;
-        if (dmVar != null) {
-            dmVar.b(this);
-        }
+    @Override // sc9
+    public final int d(int i) {
+        a59 a59Var = this.c;
+        j49 j49Var = (j49) a59Var.n.get(a59Var.f(i));
+        return (j49Var.b == null || i != j49Var.d) ? 1 : 0;
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        dm dmVar = this.b;
-        if (dmVar != null) {
-            dmVar.o(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ul ulVar;
-        float f = isPressed() ? 1.0f : 0.0f;
-        float f2 = this.h;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.h;
-                f = ig4.A(f, f3, 0.35f, f3);
-            }
-            this.h = f;
-            invalidate();
-        }
-        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
-        if (f4 > 0.01f) {
-            float width = getWidth() * 0.78f * f4;
-            float width2 = getWidth() / 2.0f;
-            float height = getHeight() / 2.0f;
-            dm dmVar = this.b;
-            if (dmVar == null || (ulVar = dmVar.k) == null || !ulVar.B()) {
-                canvas.drawCircle(width2, height, 0.42f * width, this.c);
-            }
-            dm dmVar2 = this.b;
-            if (dmVar2 != null) {
-                float f5 = width / 2.0f;
-                dmVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
-                l49.b(canvas, this.b);
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        setMeasuredDimension(size, size);
-    }
-
-    public void set(TLRPC.Document document) {
-        long j = document.id;
-        if (j == 0) {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.b = null;
-            this.d = 0L;
-            this.e = document;
-            this.f = null;
-            invalidate();
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        a59 a59Var = this.c;
+        j49 j49Var = (j49) a59Var.n.get(a59Var.f(i));
+        int i2 = pd9Var.f;
+        View view = pd9Var.a;
+        if (i2 != 0) {
+            ((g49) view).set((TLRPC.Document) j49Var.c.get((i - j49Var.d) - (j49Var.b == null ? 0 : 1)));
             return;
         }
-        if (j != this.d || this.b == null) {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.d = document.id;
-            this.e = document;
-            this.f = "c:" + document.id;
-            this.b = dm.l(this.a, 2, document);
-            if (isAttachedToWindow()) {
-                this.b.b(this);
-            }
-            setContentDescription(document.id + "");
-            invalidate();
+        i49 i49Var = (i49) view;
+        String str = j49Var.b;
+        int i3 = (a59Var.x || j49Var.a != 2) ? 0 : 1;
+        TextView textView = i49Var.b;
+        TextView textView2 = i49Var.a;
+        textView2.setText(str != null ? str.replace('\n', ' ') : null);
+        textView2.setTextColor(i49Var.c.y);
+        textView.setVisibility(i3 != 0 ? 0 : 8);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        int M = pl.M(15.0f) + (i3 != 0 ? pl.M(6.0f) + pl.M(20.0f) + pl.M(12.0f) + ((int) Math.ceil(textView.getPaint().measureText(textView.getText().toString()))) : 0);
+        if (layoutParams.rightMargin != M) {
+            layoutParams.rightMargin = M;
+            textView2.setLayoutParams(layoutParams);
         }
     }
 
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        if (z != isPressed()) {
-            super.setPressed(z);
-            invalidate();
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        View g49Var;
+        a59 a59Var = this.c;
+        if (i == 0) {
+            g49Var = new i49(a59Var, viewGroup.getContext());
+            g49Var.setLayoutParams(new bd9(-1, pl.M(44.0f)));
+        } else {
+            g49Var = new g49(viewGroup.getContext(), a59Var.a);
+            g49Var.setLayoutParams(new bd9(-1, -2));
         }
+        return new e49(g49Var);
     }
 }

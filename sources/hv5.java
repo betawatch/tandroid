@@ -1,15 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public interface hv5 {
-    Object a(ma3 ma3Var);
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class hv5 {
+    public final int a;
+    public final int b;
 
-    Object b(wy2 wy2Var);
+    public hv5(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
 
-    Object c(lu4 lu4Var, wy2 wy2Var);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && hv5.class == obj.getClass()) {
+            hv5 hv5Var = (hv5) obj;
+            if (this.a == hv5Var.a && this.b == hv5Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    ep4 d();
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
+    }
 
-    Object e(zu4 zu4Var, wy2 wy2Var);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("IntSize(");
+        sb.append(this.a);
+        sb.append(", ");
+        return ep9.k(sb, this.b, ")");
+    }
 }

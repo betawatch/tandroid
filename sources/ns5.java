@@ -1,42 +1,28 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Map;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ns5 extends ufc {
-    public final ufc b;
-    public Object c;
-    public ufc d;
+public final class ns5 {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    public ns5(js5 js5Var) {
-        super((byte) 0);
-        xe9 xe9Var = js5Var.e;
-        us5 us5Var = xe9Var.a;
-        if (us5Var == null) {
-            us5Var = xe9Var.c();
-            xe9Var.a = us5Var;
-        }
-        this.b = us5Var.iterator();
-        this.c = null;
-        this.d = ky5.e;
+    public ns5(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.d.hasNext() || this.b.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!this.d.hasNext()) {
-            Map.Entry entry = (Map.Entry) this.b.next();
-            this.c = entry.getKey();
-            this.d = ((cs5) entry.getValue()).iterator();
-        }
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return new ds5(obj, this.d.next());
+    public final IllegalArgumentException a() {
+        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
+        Object obj = this.a;
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.b);
+        sb.append(" and ");
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.c);
+        return new IllegalArgumentException(sb.toString());
     }
 }

@@ -1,47 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class pc7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yg7 b;
-    public final /* synthetic */ o64 c;
+    public final /* synthetic */ ah7 b;
+    public final /* synthetic */ TLRPC.Chat c;
 
-    public /* synthetic */ pc7(yg7 yg7Var, o64 o64Var, byte b) {
+    public /* synthetic */ pc7(ah7 ah7Var, TLRPC.Chat chat, byte b) {
         this.a = b;
-        this.b = yg7Var;
-        this.c = o64Var;
+        this.b = ah7Var;
+        this.c = chat;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        o64 o64Var = this.c;
-        yg7 yg7Var = this.b;
+        TLRPC.Chat chat = this.c;
+        ah7 ah7Var = this.b;
         switch (b) {
             case 0:
-                zl6 zl6Var = o64Var.c;
-                int m = zl6Var.m();
-                for (int i = 0; i < m; i++) {
-                    yg7Var.getNotificationCenter().k(50, Long.valueOf(zl6Var.j(i)), zl6Var.n(i), Boolean.FALSE);
-                }
+                ah7Var.getNotificationCenter().k(91, chat);
                 break;
             case 1:
-                zl6 zl6Var2 = o64Var.c;
-                int m2 = zl6Var2.m();
-                for (int i2 = 0; i2 < m2; i2++) {
-                    yg7Var.getNotificationCenter().k(50, Long.valueOf(zl6Var2.j(i2)), zl6Var2.n(i2), Boolean.FALSE);
-                }
+                ah7Var.E(chat.id, true);
+                break;
+            case 2:
+                ah7Var.getNotificationCenter().k(91, chat);
+                break;
+            case 3:
+                ah7Var.getNotificationCenter().k(es7.u5, Long.valueOf(chat.id), Boolean.valueOf(chat.forum), Boolean.valueOf(chat.forum_tabs), Boolean.valueOf(chat.forum_sidebar));
+                break;
+            case 4:
+                ah7Var.i5(null);
+                ah7Var.getNotificationCenter().k(es7.W5, Long.valueOf(chat.id), Boolean.valueOf(chat.collapsed_in_dialogs));
+                ah7Var.getNotificationCenter().k(3, new Object[0]);
                 break;
             default:
-                zl6 zl6Var3 = o64Var.c;
-                if (!zl6Var3.i()) {
-                    int m3 = zl6Var3.m();
-                    for (int i3 = 0; i3 < m3; i3++) {
-                        yg7Var.getNotificationCenter().k(1, Long.valueOf(zl6Var3.j(i3)), zl6Var3.n(i3), Boolean.FALSE, 0);
-                    }
-                    break;
-                }
+                ah7Var.g(chat);
                 break;
         }
     }

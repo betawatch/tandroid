@@ -1,10 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ce9 {
-    public static String a(jv4 jv4Var) {
-        String obj = jv4Var.getClass().getGenericInterfaces()[0].toString();
-        return obj.startsWith("kotlin.jvm.functions.") ? obj.substring(21) : obj;
+public abstract class ce9 {
+    public static final de9 a;
+
+    static {
+        de9 de9Var = null;
+        try {
+            de9Var = (de9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
+        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+        }
+        if (de9Var == null) {
+            de9Var = new de9();
+        }
+        a = de9Var;
+    }
+
+    public static ak2 a(Class cls) {
+        a.getClass();
+        return new ak2(cls);
     }
 }

@@ -1,15 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.content.Context;
+import android.os.Handler;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class yw9 extends zq6 {
-    @Override // zq6
-    public final boolean V0(lq6 lq6Var) {
-        return false;
+public final class yw9 extends oe3 {
+    @Override // oe3
+    public final void a(Context context, int i, v40 v40Var, Handler handler, p84 p84Var, ArrayList arrayList) {
+        arrayList.add(new xw9(context, this.b, handler, p84Var, v40Var));
     }
 
-    @Override // zq6
-    public final boolean W0(lq6 lq6Var) {
-        return false;
+    @Override // oe3
+    public final void c(Context context, int i, Handler handler, p84 p84Var, ArrayList arrayList) {
+        zq6 zq6Var = new zq6(context);
+        zq6Var.c = this.b;
+        zq6Var.d = (short) 5000;
+        zq6Var.e = handler;
+        zq6Var.f = p84Var;
+        zq6Var.g = (byte) 50;
+        arrayList.add(new zw9(zq6Var));
     }
 }

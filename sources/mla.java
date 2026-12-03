@@ -1,32 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mla implements pic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ toa b;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ mla(toa toaVar, byte b) {
-        this.a = b;
-        this.b = toaVar;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mla implements nd, nj7 {
+    public final /* synthetic */ uoa a;
+    public final /* synthetic */ TL_stories.StoryItem b;
+
+    public /* synthetic */ mla(uoa uoaVar, TL_stories.StoryItem storyItem) {
+        this.a = uoaVar;
+        this.b = storyItem;
     }
 
-    @Override // pic
-    public final void a(Object obj) {
-        jca jcaVar;
-        byte b = this.a;
-        toa toaVar = this.b;
-        qbb qbbVar = (qbb) obj;
-        switch (b) {
-            case 0:
-                toaVar.getClass();
-                jcaVar = new jca(toaVar, qbbVar, (byte) 10);
-                break;
-            default:
-                int[] iArr = toa.t2;
-                jcaVar = new jca(toaVar, qbbVar, (byte) 10);
-                break;
-        }
-        ol.e3(jcaVar, 100L);
+    @Override // nj7
+    public final void a(String str) {
+        this.a.C0(this.b, str);
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        uoa uoaVar = this.a;
+        e eVar = uoaVar.y1;
+        eVar.getMessagesController().O1().r(arrayList, uoaVar.m1);
+        c41.b0(eVar).Q(R.raw.ic_delete, 36, qf6.G(1, "StoriesDeleted", new Object[0])).j();
+        uoaVar.F(false);
     }
 }

@@ -1,57 +1,33 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class be6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Surface b;
-    public final /* synthetic */ SurfaceTexture c;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class be6 implements VideoSink {
+    public volatile VideoSink a;
+    public volatile int b;
+    public volatile int c;
+    public final rc6 d = new rc6(this, (byte) 3);
+    public final /* synthetic */ ce6 e;
 
-    public /* synthetic */ be6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
-        this.a = b;
-        this.b = surface;
-        this.c = surfaceTexture;
+    public be6(ce6 ce6Var) {
+        this.e = ce6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        SurfaceTexture surfaceTexture = this.c;
-        Surface surface = this.b;
-        switch (b) {
-            case 0:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
-            case 1:
-                if (surface != null) {
-                    surface.release();
-                }
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
-                    break;
-                }
-                break;
-            case 2:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
-            case 3:
-                ol.d3(new be6(surface, surfaceTexture, (byte) 4));
-                break;
-            default:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.b || rotatedHeight != this.c) {
+            this.b = rotatedWidth;
+            this.c = rotatedHeight;
+            pl.e3(this.d);
+        }
+        VideoSink videoSink = this.a;
+        if (videoSink != null) {
+            videoSink.onFrame(videoFrame);
         }
     }
 }

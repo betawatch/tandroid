@@ -1,14 +1,36 @@
 // default package
 
-import android.app.Activity;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class x66 {
-    public final Activity a;
+    public static final x66 a;
+    public static final x66 b;
+    public static final x66 c;
+    public static final x66 d;
+    public static final x66 e;
+    public static final /* synthetic */ x66[] f;
 
-    public x66(Activity activity) {
-        u2f.i(activity, "Activity must not be null");
-        this.a = activity;
+    static {
+        x66 x66Var = new x66("DESTROYED", 0);
+        a = x66Var;
+        x66 x66Var2 = new x66("INITIALIZED", 1);
+        b = x66Var2;
+        x66 x66Var3 = new x66("CREATED", 2);
+        c = x66Var3;
+        x66 x66Var4 = new x66("STARTED", 3);
+        d = x66Var4;
+        x66 x66Var5 = new x66("RESUMED", 4);
+        e = x66Var5;
+        f = new x66[]{x66Var, x66Var2, x66Var3, x66Var4, x66Var5};
+    }
+
+    public static x66 valueOf(String str) {
+        return (x66) Enum.valueOf(x66.class, str);
+    }
+
+    public static x66[] values() {
+        return (x66[]) f.clone();
     }
 }

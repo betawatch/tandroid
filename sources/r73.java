@@ -1,27 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.HashSet;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class r73 {
-    public final s59 a;
-    public final boolean b;
+    public final wr2 a;
+    public final HashSet b = new HashSet();
+    public final HashSet c = new HashSet();
 
-    public r73(s59 s59Var, boolean z) {
-        this.a = s59Var;
-        this.b = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof r73) {
-            r73 r73Var = (r73) obj;
-            if (r73Var.a.equals(this.a) && r73Var.b == this.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
+    public r73(wr2 wr2Var) {
+        this.a = wr2Var;
     }
 }

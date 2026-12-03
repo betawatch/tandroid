@@ -1,35 +1,36 @@
 // default package
 
+import android.content.DialogInterface;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j46 implements z78 {
+public final /* synthetic */ class j46 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ baa b;
+    public final /* synthetic */ LaunchActivity b;
 
-    public /* synthetic */ j46(baa baaVar, byte b) {
+    public /* synthetic */ j46(LaunchActivity launchActivity, byte b) {
         this.a = b;
-        this.b = baaVar;
+        this.b = launchActivity;
     }
 
-    @Override // z78
-    public final void c(int i) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        baa baaVar = this.b;
+        byte b2 = 0;
+        LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
                 String str = LaunchActivity.C1;
-                if (i == 1) {
-                    baaVar.run();
-                    break;
-                }
+                launchActivity.w1 = false;
+                break;
+            case 1:
+                String str2 = LaunchActivity.C1;
+                pl.f3(new q36(launchActivity, (byte) 10), 30000L);
                 break;
             default:
-                if (i == 1) {
-                    baaVar.run();
-                    break;
-                }
+                String str3 = LaunchActivity.C1;
+                pl.f3(new q36(launchActivity, b2), 30000L);
                 break;
         }
     }

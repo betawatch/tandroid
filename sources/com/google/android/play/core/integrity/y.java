@@ -6,7 +6,7 @@ import android.util.Log;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 abstract class y {
     private final String b;
@@ -32,7 +32,7 @@ abstract class y {
             if (Log.isLoggable("PlayCore", 3)) {
                 Log.d("PlayCore", ybd.d(ybdVar.a, "checkAndShowDialog(%s)", objArr));
             }
-            Bundle j = my6.j(i, "dialog.intent.type");
+            Bundle j = x07.j(i, "dialog.intent.type");
             j.putString("package.name", this.b);
             j.putInt("playcore.integrity.version.major", 1);
             j.putInt("playcore.integrity.version.minor", 4);

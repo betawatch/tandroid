@@ -1,83 +1,112 @@
 // default package
 
+import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.IntentFilter;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Build;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.media.AudioDeviceInfo;
+import android.view.KeyEvent;
+import j$.util.Objects;
 import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ik {
-    public static final Uri g = Uri.parse("content://androidx.car.app.connection");
-    public final Context a;
-    public final v17 b;
-    public final Executor c;
-    public final hk d;
-    public final AtomicBoolean e;
-    public final AtomicBoolean f;
+public final class ik extends BroadcastReceiver {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ik(Context context, v17 v17Var) {
-        this.a = context.getApplicationContext();
-        this.b = v17Var;
-        Executor a = oe0.a();
-        this.c = a;
-        this.d = new hk(this, (byte) 0);
-        this.e = new AtomicBoolean();
-        this.f = new AtomicBoolean();
-        a.execute(new gk(this, (byte) 1));
+    public /* synthetic */ ik(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final /* synthetic */ void a() {
-        IntentFilter intentFilter = new IntentFilter("androidx.car.app.connection.action.CAR_CONNECTION_UPDATED");
-        int i = Build.VERSION.SDK_INT;
-        hk hkVar = this.d;
-        Context context = this.a;
-        if (i >= 33) {
-            context.registerReceiver(hkVar, intentFilter, 2);
-        } else {
-            ds.n(context, hkVar, intentFilter);
-        }
-        b();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:5:0x001e, code lost:
-    
-        if (r4 != null) goto L11;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b() {
-        Cursor query;
-        AtomicBoolean atomicBoolean = this.e;
-        boolean z = atomicBoolean.get();
-        boolean z2 = false;
-        try {
-            query = this.a.getContentResolver().query(g, new String[]{"CarConnectionState"}, null, null, null);
-        } catch (Exception unused) {
-        }
-        if (query != null) {
-            try {
-                int columnIndex = query.getColumnIndex("CarConnectionState");
-                if (columnIndex != -1 && query.moveToNext()) {
-                    boolean z3 = query.getInt(columnIndex) != 0;
-                    query.close();
-                    z2 = z3;
-                    atomicBoolean.set(z2);
-                    if (z != z2 || this.f.get()) {
-                    }
-                    this.b.run();
+    @Override // android.content.BroadcastReceiver
+    public final void onReceive(Context context, Intent intent) {
+        KeyEvent a;
+        switch (this.a) {
+            case 0:
+                jk jkVar = (jk) this.b;
+                jkVar.c.execute(new hk(jkVar, (byte) 2));
+                break;
+            case 1:
+                ((lp) this.b).k();
+                break;
+            case 2:
+                u00 u00Var = (u00) this.b;
+                if (!isInitialStickyBroadcast()) {
+                    u00Var.n(r00.b(context, intent, (o00) u00Var.w, (AudioDeviceInfo) u00Var.s, u00Var.m()));
+                    break;
+                }
+                break;
+            case 3:
+                cp1 cp1Var = new cp1(this, (byte) 23);
+                if (!"android.intent.action.MEDIA_UNMOUNTED".equals(intent.getAction())) {
+                    cp1Var.run();
+                    break;
+                } else {
+                    ((d52) this.b).K.postDelayed(cp1Var, 1000L);
+                    break;
+                }
+            case 4:
+                ((ns3) this.b).g();
+                break;
+            case 5:
+                if (e21.a) {
+                    ve4.b("file system changed");
+                }
+                sc5 sc5Var = new sc5(this, (byte) 14);
+                if (!"android.intent.action.MEDIA_UNMOUNTED".equals(intent.getAction())) {
+                    sc5Var.run();
+                    break;
+                } else {
+                    pl.f3(sc5Var, 1000L);
+                    break;
+                }
+            case 6:
+                pl.e3(new qw5(this, intent.getStringExtra("mode") != null ? intent.getStringExtra("mode") : "toggle", intent.getStringExtra("style") != null ? intent.getStringExtra("style") : "reveal", (byte) 10));
+                break;
+            case 7:
+                a.d.post(new rc6(this, (byte) 5));
+                break;
+            case 8:
+                if ("android.intent.action.SCREEN_OFF".equals(intent.getAction())) {
+                    ((my6) this.b).dismiss();
+                    break;
+                }
+                break;
+            case 9:
+                if (Objects.equals(intent.getAction(), "android.intent.action.MEDIA_BUTTON") && (a = toe.a(intent)) != null) {
+                    ((ws6) ((do4) ((o27) this.b).p.c).b).a.dispatchMediaButtonEvent(a);
+                    break;
+                }
+                break;
+            case 10:
+                ((Executor) ((wx2) this.b).b).execute(new hd7(this, context, (byte) 29));
+                break;
+            case 11:
+                ((xg3) this.b).c();
+                break;
+            case 12:
+                try {
+                    ((IntentSender) this.b).sendIntent(context, 0, null, null, null);
+                    break;
+                } catch (IntentSender.SendIntentException unused) {
                     return;
                 }
-            } finally {
-            }
-        }
-        query.close();
-        atomicBoolean.set(z2);
-        if (z != z2) {
+            default:
+                if ("org.telegram.utils.pip.ACTION".equals(intent.getAction())) {
+                    umb umbVar = (umb) this.b;
+                    sj8 sj8Var = umbVar.f;
+                    if (sj8Var == null) {
+                        sj8Var = umbVar.e;
+                    }
+                    if (sj8Var != null) {
+                        sj8Var.a.C0(intent.getIntExtra("action_id", -1));
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

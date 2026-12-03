@@ -1,35 +1,32 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.InputSerializedData;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gjc implements pic {
+public final /* synthetic */ class gjc implements ric {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ OutputSerializedData b;
+    public final /* synthetic */ InputSerializedData b;
 
-    public /* synthetic */ gjc(OutputSerializedData outputSerializedData, byte b) {
+    public /* synthetic */ gjc(InputSerializedData inputSerializedData, byte b) {
         this.a = b;
-        this.b = outputSerializedData;
+        this.b = inputSerializedData;
     }
 
-    @Override // pic
-    public final void a(Object obj) {
+    @Override // ric
+    public final Object a(Object obj) {
         byte b = this.a;
-        OutputSerializedData outputSerializedData = this.b;
+        InputSerializedData inputSerializedData = this.b;
+        boolean booleanValue = ((Boolean) obj).booleanValue();
         switch (b) {
             case 0:
-                outputSerializedData.writeInt64(((Long) obj).longValue());
-                break;
+                return Long.valueOf(inputSerializedData.readInt64(booleanValue));
             case 1:
-                outputSerializedData.writeInt32(((Integer) obj).intValue());
-                break;
+                return Integer.valueOf(inputSerializedData.readInt32(booleanValue));
             case 2:
-                outputSerializedData.writeByteArray((byte[]) obj);
-                break;
+                return inputSerializedData.readString(booleanValue);
             default:
-                outputSerializedData.writeString((String) obj);
-                break;
+                return inputSerializedData.readByteArray(booleanValue);
         }
     }
 }

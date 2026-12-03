@@ -1,288 +1,44 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.Window;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class cy3 extends FrameLayout {
-    public final /* synthetic */ byte a = 0;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public Object e;
-    public Object f;
-    public Object h;
-    public final Object n;
-    public final Object r;
-    public Object s;
-    public final /* synthetic */ Object w;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class cy3 extends ooc {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ dz3 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cy3(gka gkaVar, Activity activity, rtb rtbVar) {
-        super(activity);
-        this.w = gkaVar;
-        LinearLayout linearLayout = new LinearLayout(activity);
-        this.b = linearLayout;
-        linearLayout.setOrientation(0);
-        linearLayout.setBackground(wtb.a0(wtb.v0(wtb.i6, rtbVar), 20, 20, 6, 6));
-        d5f.b(linearLayout, 0.02f, 1.2f);
-        addView(linearLayout, sye.d(-1, -1.0f, ds7.D1, 4.0f, 4.0f, 4.0f, 4.0f));
-        ImageView imageView = new ImageView(activity);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        uub.s(imageView, wtb.lf, rtbVar, PorterDuff.Mode.MULTIPLY);
-        linearLayout.addView(imageView, sye.r(40, 38, 51));
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.h = frameLayout;
-        linearLayout.addView(frameLayout, sye.t(-2, -1, ds7.z1, 6, 0, 0, 0));
-        this.n = new af0[3];
-        for (int i = 2; i >= 0; i--) {
-            ((af0[]) this.n)[i] = new af0(activity);
-            ((af0[]) this.n)[i].setRoundRadius(ol.M(6.0f));
-            ((af0[]) this.n)[i].setVisibility(8);
-            int i2 = 32 - (i << 2);
-            ((FrameLayout) this.h).addView(((af0[]) this.n)[i], sye.d(i2, i2, 19, i * 12, 0.0f, 0.0f, 0.0f));
-        }
-        af0 af0Var = new af0(activity);
-        this.r = af0Var;
-        af0Var.setRoundRadius(ol.M(4.0f));
-        af0Var.setVisibility(8);
-        ((LinearLayout) this.b).addView(af0Var, sye.t(34, 34, 19, 6, 0, 0, 0));
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        ((LinearLayout) this.b).addView(frameLayout2, sye.p(0, -1, 1.0f, ds7.D1));
-        tra traVar = new tra(activity);
-        this.d = traVar;
-        traVar.setTextSize(14);
-        traVar.setTypeface(ol.o());
-        uub.W(traVar, wtb.nf, rtbVar);
-        frameLayout2.addView(traVar, sye.d(-1, 18.0f, 51, 8.0f, 2.0f, 8.0f, 0.0f));
-        tra traVar2 = new tra(activity);
-        this.e = traVar2;
-        traVar2.setTextSize(14);
-        int i3 = wtb.Ol;
-        uub.W(traVar2, i3, rtbVar);
-        frameLayout2.addView(traVar2, sye.d(-1, 18.0f, 51, 8.0f, 20.0f, 8.0f, 0.0f));
-        tra traVar3 = new tra(activity);
-        this.f = traVar3;
-        traVar3.setTextSize(14);
-        uub.W(traVar3, i3, rtbVar);
-        traVar3.setAlpha(0.0f);
-        frameLayout2.addView(traVar3, sye.d(-1, 18.0f, 51, 8.0f, 20.0f, 8.0f, 0.0f));
-        ImageView imageView2 = new ImageView(activity);
-        this.s = imageView2;
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        imageView2.setImageResource(R.drawable.input_clear);
-        uub.s(imageView2, wtb.Nl, rtbVar, PorterDuff.Mode.MULTIPLY);
-        imageView2.setBackground(wtb.f0(wtb.v0(wtb.i6, rtbVar), 1, ol.M(18.0f)));
-        imageView2.setVisibility(8);
-        imageView2.setOnClickListener(new ws8(this, (byte) 24));
-        ((LinearLayout) this.b).addView(imageView2, sye.t(36, 36, 21, 0, 0, 4, 0));
+    public cy3(dz3 dz3Var, boolean z, Context context) {
+        this.c = dz3Var;
+        this.a = z;
+        this.b = context;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                RectF rectF = (RectF) this.r;
-                Paint paint = (Paint) this.d;
-                Paint paint2 = (Paint) this.b;
-                int i = wtb.h5;
-                cz3 cz3Var = (cz3) this.w;
-                is1 is1Var = cz3Var.l1;
-                paint2.setColor(wtb.v0(i, cz3Var.H0));
-                paint2.setAlpha((int) ((((Bitmap) this.e) == null ? 1.0f : 0.85f) * 255.0f));
-                View[] viewPages = is1Var.getViewPages();
-                cz3Var.t1 = 0.0f;
-                for (View view : viewPages) {
-                    if (view instanceof my3) {
-                        my3 my3Var = (my3) view;
-                        cz3Var.t1 = (Utilities.i(1.0f - Math.abs(my3Var.getTranslationX() / my3Var.getMeasuredWidth()), 1.0f, 0.0f) * my3Var.b()) + cz3Var.t1;
-                        if (my3Var.getVisibility() == 0) {
-                            my3Var.c();
-                        }
-                    }
-                }
-                boolean z = false;
-                float e = ((tm) this.n).e(false, cz3Var.t1 <= 0.0f ? 1.0f : 0.0f);
-                float paddingTop = (cz3Var.t1 + is1Var.getPaddingTop()) - ol.V1(e, ol.M(8.0f), is1Var.getPaddingTop());
-                RectF rectF2 = ol.P;
-                rectF2.set(cz3Var.s0, paddingTop, getWidth() - cz3Var.s0, ol.M(8.0f) + getHeight());
-                if (((Bitmap) this.e) != null) {
-                    ((Matrix) this.h).reset();
-                    ((Matrix) this.h).postScale(16.0f, 16.0f);
-                    ((Matrix) this.h).postTranslate(0.0f, -getY());
-                    ((BitmapShader) this.f).setLocalMatrix((Matrix) this.h);
-                    canvas.drawRoundRect(rectF2, ol.M(14.0f), ol.M(14.0f), (Paint) this.c);
-                }
-                boolean z2 = rectF2.top < ((float) ol.m);
-                Boolean bool = (Boolean) this.s;
-                if (bool == null || bool.booleanValue() != z2) {
-                    this.s = Boolean.valueOf(z2);
-                    Window window = cz3Var.getWindow();
-                    if (z2 && ol.B(paint2.getColor()) >= 0.721f) {
-                        z = true;
-                    }
-                    ol.o3(window, z);
-                }
-                float f = 1.0f - e;
-                canvas.drawRoundRect(rectF2, ol.M(14.0f) * f, ol.M(14.0f) * f, paint2);
-                rectF.set((getWidth() - ol.M(36.0f)) / 2.0f, ol.M(9.66f) + paddingTop, (ol.M(36.0f) + getWidth()) / 2.0f, paddingTop + ol.M(13.66f));
-                paint.setColor(1367573379);
-                paint.setAlpha((int) (f * 81.0f));
-                canvas.drawRoundRect(rectF, ol.M(4.0f), ol.M(4.0f), paint);
-                canvas.save();
-                canvas.clipRect(rectF2);
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+    @Override // ooc
+    public final void b(View view, int i, int i2) {
+        ny3 ny3Var = (ny3) view;
+        if (this.a) {
+            i = 1;
         }
+        ny3Var.a(i);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if (motionEvent.getAction() == 0) {
-                    float y = motionEvent.getY();
-                    cz3 cz3Var = (cz3) this.w;
-                    if (y < cz3Var.t1) {
-                        cz3Var.dismiss();
-                        return true;
-                    }
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
+    @Override // ooc
+    public final View d(int i) {
+        Context context = this.b;
+        dz3 dz3Var = this.c;
+        return i == 1 ? new my3(dz3Var, context) : new sy3(dz3Var, context);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 0:
-                super.onDetachedFromWindow();
-                Bitmap bitmap = (Bitmap) this.e;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                }
-                ((Paint) this.c).setShader(null);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
+    @Override // ooc
+    public final int e() {
+        return this.a ? 1 : 3;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                cz3 cz3Var = (cz3) this.w;
-                if (((Bitmap) this.e) == null) {
-                    rtb rtbVar = cz3Var.H0;
-                    if (rtbVar == null) {
-                        if (!wtb.I.o()) {
-                        }
-                    } else if (!rtbVar.b()) {
-                    }
-                    if (cz3Var.s1 != null && lka.o() > 0 && !fc6.f()) {
-                        Point point = ol.q;
-                        Bitmap createBitmap = Bitmap.createBitmap(point.x / 16, point.y / 16, Bitmap.Config.ARGB_8888);
-                        ((mhb) cz3Var.s1.b).Z(16.0f, createBitmap);
-                        Utilities.stackBlurBitmap(createBitmap, 8);
-                        this.e = createBitmap;
-                        Paint paint = (Paint) this.c;
-                        Bitmap bitmap = (Bitmap) this.e;
-                        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-                        this.f = bitmapShader;
-                        paint.setShader(bitmapShader);
-                        Matrix matrix = (Matrix) this.h;
-                        if (matrix == null) {
-                            matrix = new Matrix();
-                            this.h = matrix;
-                        }
-                        matrix.postScale(16.0f, 16.0f);
-                        ((BitmapShader) this.f).setLocalMatrix((Matrix) this.h);
-                        invalidate();
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                float min = Math.min(size2 * 0.45f, (ol.M(350.0f) / 0.55f) * 0.45f);
-                cz3 cz3Var = (cz3) this.w;
-                cz3Var.n1 = min;
-                is1 is1Var = cz3Var.l1;
-                is1Var.setPadding(0, ol.m, 0, 0);
-                is1Var.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-                bz3 bz3Var = cz3Var.m1;
-                if (bz3Var != null) {
-                    bz3Var.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), 0);
-                }
-                setMeasuredDimension(size, size2);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.a) {
-            case 0:
-                super.setTranslationY(f);
-                invalidate();
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cy3(cz3 cz3Var, Context context) {
-        super(context);
-        this.w = cz3Var;
-        this.b = new Paint(1);
-        this.c = new Paint(3);
-        this.d = new Paint(1);
-        this.n = new tm(this, 0L, 250L, j63.h);
-        this.r = new RectF();
+    @Override // ooc
+    public final int h(int i) {
+        return (i == 0 || i == 1) ? 0 : 1;
     }
 }

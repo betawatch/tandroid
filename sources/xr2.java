@@ -1,12 +1,10 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xr2 implements dz9 {
+public final /* synthetic */ class xr2 implements lu4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -15,31 +13,24 @@ public final /* synthetic */ class xr2 implements dz9 {
         this.b = obj;
     }
 
-    @Override // dz9
-    public final Bundle c() {
+    @Override // lu4
+    public final Object invoke() {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                Bundle bundle = new Bundle();
-                zr2 zr2Var = ((fs2) obj).x;
-                zr2Var.getClass();
-                HashMap hashMap = zr2Var.b;
-                bundle.putIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS", new ArrayList<>(hashMap.values()));
-                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS", new ArrayList<>(hashMap.keySet()));
-                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS", new ArrayList<>(zr2Var.d));
-                bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) zr2Var.g.clone());
-                return bundle;
+                ((gs2) obj).reportFullyDrawn();
+                return null;
             case 1:
-                bs4 bs4Var = (bs4) obj;
-                while (bs4.v(bs4Var.u())) {
-                }
-                bs4Var.L.e(u66.ON_STOP);
-                return new Bundle();
-            case 2:
-                return ((bt4) obj).Y();
+                ((fm4) obj).a.await();
+                return gfc.a;
             default:
-                return xy9.a((xy9) obj);
+                ((wic) obj).getClass();
+                UUID randomUUID = UUID.randomUUID();
+                randomUUID.getClass();
+                String uuid = randomUUID.toString();
+                uuid.getClass();
+                return uuid;
         }
     }
 }

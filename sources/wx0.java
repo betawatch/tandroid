@@ -1,78 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class wx0 extends View {
-    public final Paint a;
-    public float b;
-    public int c;
-    public int d;
-    public final RectF e;
-    public final foc f;
-    public final int h;
-    public int n;
-    public int r;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public enum wx0 {
+    e(new long[]{7}, new int[]{65}, new long[]{60}),
+    f(new long[]{7}, new int[]{es7.a2}, new long[]{70}),
+    h(new long[]{7}, new int[]{es7.d4}, new long[]{80}),
+    n(new long[]{3}, new int[]{es7.B3}, new long[]{50}),
+    r(new long[]{10}, new int[]{es7.E2}, new long[]{55}),
+    s(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{es7.d3, 0, es7.d3, 0, es7.d4, 0, es7.a2}, new long[]{40, 60, 40, 60, 65, 60, 40}),
+    w(new long[]{14, 65, 14}, new int[]{es7.E2, 0, es7.d4}, new long[]{50, 60, 65}),
+    x(new long[]{14, 64, 14}, new int[]{es7.B3, 0, es7.E2}, new long[]{65, 60, 40}),
+    y(new long[]{1}, new int[]{65}, new long[]{30}),
+    E(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
 
-    public wx0(Context context, foc focVar, int i) {
-        super(context);
-        this.a = new Paint(1);
-        this.e = new RectF();
-        this.n = -1;
-        this.r = -1;
-        this.f = focVar;
-        this.h = i;
+    public final long[] a;
+    public final int[] b;
+    public final long[] c;
+    public Object d;
+
+    wx0(long[] jArr, int[] iArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = iArr;
+        this.c = jArr2;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        ol.M(5.0f);
-        int i = this.n;
-        Paint paint = this.a;
-        if (i >= 0) {
-            paint.setColor((wtb.w0(null, i, false) & 16777215) | (-1275068416));
-        } else {
-            paint.setColor(wtb.B0().o() ? -11184811 : -4473925);
-        }
-        this.d = this.f.getCurrentItem();
-        int i2 = 0;
-        while (true) {
-            int i3 = this.h;
-            rectF = this.e;
-            if (i2 >= i3) {
-                break;
+    public final void a() {
+        long[] jArr = this.c;
+        if (Build.VERSION.SDK_INT < 26) {
+            Vibrator vibrator = pl.J;
+            if (vibrator == null) {
+                vibrator = (Vibrator) a.b.getSystemService("vibrator");
+                pl.J = vibrator;
             }
-            if (i2 != this.d) {
-                rectF.set(ol.M(11.0f) * i2, 0.0f, ol.M(5.0f) + r5, ol.M(5.0f));
-                canvas.drawRoundRect(rectF, ol.M(2.5f), ol.M(2.5f), paint);
+            vibrator.vibrate(jArr, -1);
+            return;
+        }
+        Vibrator vibrator2 = pl.J;
+        if (vibrator2 == null) {
+            vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
+            pl.J = vibrator2;
+        }
+        Vibrator vibrator3 = vibrator2;
+        if (this.d == null) {
+            if (vibrator3 == null) {
+                vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
+                pl.J = vibrator3;
             }
-            i2++;
+            if (vibrator3.hasAmplitudeControl()) {
+                this.d = VibrationEffect.createWaveform(this.a, this.b, -1);
+            } else {
+                this.d = VibrationEffect.createWaveform(jArr, -1);
+            }
         }
-        int i4 = this.r;
-        if (i4 >= 0) {
-            paint.setColor(wtb.w0(null, i4, false));
-        } else {
-            paint.setColor(-14509328);
-        }
-        int M = ol.M(11.0f) * this.d;
-        if (this.b == 0.0f) {
-            rectF.set(M, 0.0f, ol.M(5.0f) + M, ol.M(5.0f));
-        } else if (this.c >= this.d) {
-            rectF.set(M, 0.0f, (ol.M(11.0f) * this.b) + ol.M(5.0f) + M, ol.M(5.0f));
-        } else {
-            rectF.set(my6.B(1.0f, this.b, ol.M(11.0f), M), 0.0f, ol.M(5.0f) + M, ol.M(5.0f));
-        }
-        canvas.drawRoundRect(rectF, ol.M(2.5f), ol.M(2.5f), paint);
-    }
-
-    public void setCurrentPage(int i) {
-        this.d = i;
-        invalidate();
+        vibrator2.vibrate((VibrationEffect) this.d);
     }
 }

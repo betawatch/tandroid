@@ -1,20 +1,11 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
+import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
 public final class dg7 {
-    public final TL_communities.CommunityPeer a;
-    public final TLRPC.Chat b;
-    public final TLRPC.User c;
-    public final TLRPC.Dialog d;
-
-    public dg7(TLRPC.Chat chat, TLRPC.Dialog dialog, TLRPC.User user, TL_communities.CommunityPeer communityPeer) {
-        this.a = communityPeer;
-        this.b = chat;
-        this.c = user;
-        this.d = dialog;
-    }
+    public boolean a;
+    public long b;
+    public TL_chatlists.TL_chatlists_chatlistUpdates c;
 }

@@ -1,101 +1,157 @@
 // default package
 
-import android.util.SparseArray;
+import android.content.Context;
+import android.view.View;
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r0v0 gp7, still in use, count: 1, list:
-  (r0v0 gp7) from 0x0128: INVOKE (r2v11 android.util.SparseArray), (0 int), (r0v0 gp7) VIRTUAL call: android.util.SparseArray.put(int, java.lang.Object):void A[MD:(int, E):void (c)] (LINE:297)
-	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
-	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
-	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
-	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class gp7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF15(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(10),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(11),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(12),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(13),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(14),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(15),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(16),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(17),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(18),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(19),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF236(100);
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public abstract class gp7 extends psa implements ep7, View.OnLayoutChangeListener {
+    public final w59 q0;
+    public View r0;
+    public fp7 s0;
+    public jy0 t0;
+    public int u0;
+    public boolean v0;
 
-    public static final SparseArray a;
-
-    static {
-        SparseArray sparseArray = new SparseArray();
-        a = sparseArray;
-        sparseArray.put(0, r0);
-        sparseArray.put(1, r1);
-        sparseArray.put(2, r3);
-        sparseArray.put(3, r5);
-        sparseArray.put(4, r7);
-        sparseArray.put(5, r9);
-        sparseArray.put(6, r11);
-        sparseArray.put(7, r13);
-        sparseArray.put(8, r15);
-        sparseArray.put(9, r14);
-        sparseArray.put(10, r12);
-        sparseArray.put(11, r10);
-        sparseArray.put(12, r8);
-        sparseArray.put(13, r6);
-        sparseArray.put(14, r4);
-        sparseArray.put(15, r2);
-        sparseArray.put(16, r6);
-        sparseArray.put(17, r4);
-        sparseArray.put(18, r2);
-        sparseArray.put(19, r6);
+    public gp7(Context context) {
+        super(context, null);
+        this.q0 = new w59((byte) 3);
     }
 
-    public gp7(int i) {
+    public final void Z() {
+        View view = this.r0;
+        if (view == null || this.s0 == null) {
+            return;
+        }
+        this.u0 = (view.getMeasuredHeight() - this.r0.getPaddingBottom()) - this.s0.getMeasuredHeight();
     }
 
-    public static gp7 valueOf(String str) {
-        return (gp7) Enum.valueOf(gp7.class, str);
+    @Override // dp7
+    public final void k(int i, View view) {
+        this.q0.b = 0;
+        jy0 jy0Var = this.t0;
+        if (jy0Var != null) {
+            jy0Var.onStopNestedScroll(view);
+        }
     }
 
-    public static gp7[] values() {
-        return (gp7[]) b.clone();
+    @Override // ep7
+    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
+        fp7 fp7Var;
+        if (view != this.r0 || (fp7Var = this.s0) == null || ((v81) fp7Var).getListView() == null) {
+            return;
+        }
+        mc9 listView = ((v81) this.s0).getListView();
+        if (this.s0.getTop() == this.u0) {
+            iArr[1] = i4;
+            listView.scrollBy(0, i4);
+        }
+    }
+
+    @Override // dp7
+    public final boolean n(View view, View view2, int i, int i2) {
+        return view.isAttachedToWindow() && i == 2;
+    }
+
+    @Override // psa, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.v0 = true;
+        fp7 fp7Var = this.s0;
+        if (fp7Var != null) {
+            fp7Var.addOnLayoutChangeListener(this);
+        }
+    }
+
+    @Override // psa, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.v0 = false;
+        fp7 fp7Var = this.s0;
+        if (fp7Var != null) {
+            fp7Var.removeOnLayoutChangeListener(this);
+        }
+    }
+
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        Z();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        Z();
+    }
+
+    @Override // dp7
+    public final void q(View view, View view2, int i, int i2) {
+        this.q0.b = i;
+    }
+
+    @Override // dp7
+    public final void r(View view, int i, int i2, int[] iArr, int i3) {
+        fp7 fp7Var;
+        if (view != this.r0 || (fp7Var = this.s0) == null || ((v81) fp7Var).getListView() == null) {
+            return;
+        }
+        int top = this.s0.getTop();
+        if (i2 >= 0) {
+            jy0 jy0Var = this.t0;
+            if (jy0Var != null) {
+                jy0Var.onNestedPreScroll(view, i, i2, iArr);
+                return;
+            }
+            return;
+        }
+        if (top > this.u0) {
+            if (this.t0 == null || this.r0.canScrollVertically(i2)) {
+                return;
+            }
+            this.t0.onNestedScroll(view, 0, 0, i, i2);
+            return;
+        }
+        mc9 listView = ((v81) this.s0).getListView();
+        int K0 = ((w86) listView.getLayoutManager()).K0();
+        if (K0 != -1) {
+            pd9 L = listView.L(K0);
+            int top2 = L != null ? L.a.getTop() : -1;
+            int paddingTop = listView.getPaddingTop();
+            if (top2 == paddingTop && K0 == 0) {
+                return;
+            }
+            iArr[1] = K0 != 0 ? i2 : Math.max(i2, top2 - paddingTop);
+            listView.scrollBy(0, i2);
+        }
+    }
+
+    public void setBottomSheetContainerView(jy0 jy0Var) {
+        this.t0 = jy0Var;
+    }
+
+    public void setChildLayout(fp7 fp7Var) {
+        if (this.s0 != fp7Var) {
+            this.s0 = fp7Var;
+            if (this.v0 && fp7Var != null) {
+                v81 v81Var = (v81) fp7Var;
+                if (v81Var.getListView() != null) {
+                    v81Var.getListView().addOnLayoutChangeListener(this);
+                }
+            }
+        }
+        Z();
+    }
+
+    public void setTargetListView(View view) {
+        this.r0 = view;
+        Z();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onStopNestedScroll(View view) {
+    }
+
+    @Override // dp7
+    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
     }
 }

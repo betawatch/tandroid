@@ -5,12 +5,12 @@ import android.os.Bundle;
 import com.google.android.gms.tasks.Continuation;
 import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ihd implements Continuation, v8c, gqf {
+public final /* synthetic */ class ihd implements Continuation, w8c, gqf {
     public static final /* synthetic */ ihd a = new ihd();
 
-    @Override // v8c
+    @Override // w8c
     public final Object apply(Object obj) {
         return ((a0f) obj).a();
     }
@@ -19,7 +19,7 @@ public final /* synthetic */ class ihd implements Continuation, v8c, gqf {
     public final /* synthetic */ Object then(Task task) {
         Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
         if (intent != null) {
-            return new ll2(intent);
+            return new ml2(intent);
         }
         return null;
     }

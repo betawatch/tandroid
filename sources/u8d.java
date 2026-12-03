@@ -9,7 +9,7 @@ import j$.util.Objects;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class u8d extends a9d {
     public static boolean i = false;
@@ -18,10 +18,10 @@ public abstract class u8d extends a9d {
     public static Field l;
     public static Field m;
     public final WindowInsets c;
-    public eu5[] d;
-    public eu5 e;
+    public gu5[] d;
+    public gu5 e;
     public d9d f;
-    public eu5 g;
+    public gu5 g;
     public int h;
 
     public u8d(d9d d9dVar, WindowInsets windowInsets) {
@@ -34,24 +34,24 @@ public abstract class u8d extends a9d {
         return (i2 & 6) == (i3 & 6);
     }
 
-    private eu5 u(int i2, boolean z) {
-        eu5 eu5Var = eu5.e;
+    private gu5 u(int i2, boolean z) {
+        gu5 gu5Var = gu5.e;
         for (int i3 = 1; i3 <= 512; i3 <<= 1) {
             if ((i2 & i3) != 0) {
-                eu5Var = eu5.a(eu5Var, v(i3, z));
+                gu5Var = gu5.a(gu5Var, v(i3, z));
             }
         }
-        return eu5Var;
+        return gu5Var;
     }
 
-    private eu5 w() {
+    private gu5 w() {
         d9d d9dVar = this.f;
-        return d9dVar != null ? d9dVar.a.i() : eu5.e;
+        return d9dVar != null ? d9dVar.a.i() : gu5.e;
     }
 
-    private eu5 x(View view) {
+    private gu5 x(View view) {
         if (Build.VERSION.SDK_INT >= 30) {
-            qkc.e("getVisibleInsets() should not be called on API >= 30. Use WindowInsets.isVisible() instead.");
+            rkc.e("getVisibleInsets() should not be called on API >= 30. Use WindowInsets.isVisible() instead.");
             return null;
         }
         if (!i) {
@@ -67,7 +67,7 @@ public abstract class u8d extends a9d {
                 }
                 Rect rect = (Rect) l.get(m.get(invoke));
                 if (rect != null) {
-                    return eu5.b(rect.left, rect.top, rect.right, rect.bottom);
+                    return gu5.b(rect.left, rect.top, rect.right, rect.bottom);
                 }
             } catch (ReflectiveOperationException e) {
                 Log.e("WindowInsetsCompat", "Failed to get visible insets. (Reflection error). " + e.getMessage(), e);
@@ -91,15 +91,15 @@ public abstract class u8d extends a9d {
         i = true;
     }
 
-    public void A(eu5 eu5Var) {
-        this.g = eu5Var;
+    public void A(gu5 gu5Var) {
+        this.g = gu5Var;
     }
 
     @Override // a9d
     public void d(View view) {
-        eu5 x = x(view);
+        gu5 x = x(view);
         if (x == null) {
-            x = eu5.e;
+            x = gu5.e;
         }
         A(x);
     }
@@ -114,23 +114,23 @@ public abstract class u8d extends a9d {
     }
 
     @Override // a9d
-    public eu5 f(int i2) {
+    public gu5 f(int i2) {
         return u(i2, false);
     }
 
     @Override // a9d
-    public eu5 g(int i2) {
+    public gu5 g(int i2) {
         return u(i2, true);
     }
 
     @Override // a9d
-    public final eu5 k() {
-        eu5 eu5Var = this.e;
-        if (eu5Var != null) {
-            return eu5Var;
+    public final gu5 k() {
+        gu5 gu5Var = this.e;
+        if (gu5Var != null) {
+            return gu5Var;
         }
         WindowInsets windowInsets = this.c;
-        eu5 b = eu5.b(windowInsets.getSystemWindowInsetLeft(), windowInsets.getSystemWindowInsetTop(), windowInsets.getSystemWindowInsetRight(), windowInsets.getSystemWindowInsetBottom());
+        gu5 b = gu5.b(windowInsets.getSystemWindowInsetLeft(), windowInsets.getSystemWindowInsetTop(), windowInsets.getSystemWindowInsetRight(), windowInsets.getSystemWindowInsetBottom());
         this.e = b;
         return b;
     }
@@ -161,8 +161,8 @@ public abstract class u8d extends a9d {
     }
 
     @Override // a9d
-    public void q(eu5[] eu5VarArr) {
-        this.d = eu5VarArr;
+    public void q(gu5[] gu5VarArr) {
+        this.d = gu5VarArr;
     }
 
     @Override // a9d
@@ -175,31 +175,31 @@ public abstract class u8d extends a9d {
         this.h = i2;
     }
 
-    public eu5 v(int i2, boolean z) {
-        eu5 i3;
+    public gu5 v(int i2, boolean z) {
+        gu5 i3;
         int i4;
         int i5;
         int i6;
         int i7;
-        eu5 eu5Var = eu5.e;
+        gu5 gu5Var = gu5.e;
         int i8 = 0;
         if (i2 != 1) {
             if (i2 != 2) {
                 if (i2 == 8) {
-                    eu5[] eu5VarArr = this.d;
-                    i3 = eu5VarArr != null ? eu5VarArr[w9f.a(8)] : null;
+                    gu5[] gu5VarArr = this.d;
+                    i3 = gu5VarArr != null ? gu5VarArr[w9f.a(8)] : null;
                     if (i3 != null) {
                         return i3;
                     }
-                    eu5 k2 = k();
-                    eu5 w = w();
+                    gu5 k2 = k();
+                    gu5 w = w();
                     int i9 = k2.d;
                     if (i9 > w.d) {
-                        return eu5.b(0, 0, 0, i9);
+                        return gu5.b(0, 0, 0, i9);
                     }
-                    eu5 eu5Var2 = this.g;
-                    if (eu5Var2 != null && !eu5Var2.equals(eu5Var) && (i4 = this.g.d) > w.d) {
-                        return eu5.b(0, 0, 0, i4);
+                    gu5 gu5Var2 = this.g;
+                    if (gu5Var2 != null && !gu5Var2.equals(gu5Var) && (i4 = this.g.d) > w.d) {
+                        return gu5.b(0, 0, 0, i4);
                     }
                 } else {
                     if (i2 == 16) {
@@ -213,49 +213,49 @@ public abstract class u8d extends a9d {
                     }
                     if (i2 == 128) {
                         d9d d9dVar = this.f;
-                        dr3 e = d9dVar != null ? d9dVar.a.e() : e();
+                        er3 e = d9dVar != null ? d9dVar.a.e() : e();
                         if (e != null) {
                             if (Build.VERSION.SDK_INT >= 28) {
-                                int n = so.n(e.a);
-                                i6 = so.p(e.a);
-                                i7 = so.o(e.a);
-                                i8 = so.m(e.a);
+                                int n = to.n(e.a);
+                                i6 = to.p(e.a);
+                                i7 = to.o(e.a);
+                                i8 = to.m(e.a);
                                 i5 = n;
                             } else {
                                 i5 = 0;
                                 i6 = 0;
                                 i7 = 0;
                             }
-                            return eu5.b(i5, i6, i7, i8);
+                            return gu5.b(i5, i6, i7, i8);
                         }
                     }
                 }
             } else {
                 if (z) {
-                    eu5 w2 = w();
-                    eu5 i10 = i();
-                    return eu5.b(Math.max(w2.a, i10.a), 0, Math.max(w2.c, i10.c), Math.max(w2.d, i10.d));
+                    gu5 w2 = w();
+                    gu5 i10 = i();
+                    return gu5.b(Math.max(w2.a, i10.a), 0, Math.max(w2.c, i10.c), Math.max(w2.d, i10.d));
                 }
                 if ((this.h & 2) == 0) {
-                    eu5 k3 = k();
+                    gu5 k3 = k();
                     d9d d9dVar2 = this.f;
                     i3 = d9dVar2 != null ? d9dVar2.a.i() : null;
                     int i11 = k3.d;
                     if (i3 != null) {
                         i11 = Math.min(i11, i3.d);
                     }
-                    return eu5.b(k3.a, 0, k3.c, i11);
+                    return gu5.b(k3.a, 0, k3.c, i11);
                 }
             }
         } else {
             if (z) {
-                return eu5.b(0, Math.max(w().b, k().b), 0, 0);
+                return gu5.b(0, Math.max(w().b, k().b), 0, 0);
             }
             if ((this.h & 4) == 0) {
-                return eu5.b(0, k().b, 0, 0);
+                return gu5.b(0, k().b, 0, 0);
             }
         }
-        return eu5Var;
+        return gu5Var;
     }
 
     public boolean y(int i2) {
@@ -267,6 +267,6 @@ public abstract class u8d extends a9d {
                 return true;
             }
         }
-        return !v(i2, false).equals(eu5.e);
+        return !v(i2, false).equals(gu5.e);
     }
 }

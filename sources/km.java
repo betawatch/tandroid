@@ -1,40 +1,40 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.view.View;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class km {
-    public ArrayList a;
-    public HashMap b;
-    public ArrayList c;
+public final class km implements mm {
+    public final WeakReference a;
+    public final boolean b;
+    public Layout c;
+    public pm d;
+    public Rect e;
+    public em f;
+    public px3 h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w;
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((jm) arrayList.get(i)).d.spanDrawn = false;
-        }
+    public km(View view, boolean z) {
+        this.a = new WeakReference(view);
+        this.b = z;
     }
 
-    public final void b(int i) {
-        jm jmVar = (jm) this.a.remove(i);
-        HashMap hashMap = this.b;
-        mm mmVar = (mm) hashMap.get(jmVar.c);
-        if (mmVar == null) {
-            dl4.i("!!!");
+    @Override // mm
+    public final void invalidate() {
+        View view = (View) this.a.get();
+        if (view == null) {
             return;
         }
-        ArrayList arrayList = mmVar.b;
-        arrayList.remove(jmVar);
-        mmVar.a();
-        if (arrayList.isEmpty()) {
-            hashMap.remove(jmVar.c);
-            this.c.remove(mmVar);
-        }
-        dm dmVar = jmVar.f;
-        if (dmVar != null) {
-            dmVar.n(jmVar);
+        if (!this.b || view.getParent() == null) {
+            view.invalidate();
+        } else {
+            ((View) view.getParent()).invalidate();
         }
     }
 }

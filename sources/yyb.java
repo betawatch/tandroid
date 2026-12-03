@@ -9,7 +9,7 @@ import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class yyb {
     public static void a(TLRPC.GroupCall groupCall, TLRPC.GroupCall groupCall2) {
@@ -55,7 +55,7 @@ public abstract class yyb {
             }
             ArrayList<TLRPC.PollAnswer> arrayList = new ArrayList<>(poll.answers);
             poll.shuffled_answers = arrayList;
-            List.-EL.sort(arrayList, new xsa((byte) 11));
+            List.-EL.sort(arrayList, new ysa((byte) 11));
         }
     }
 

@@ -1,11 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class fb5 implements wd5 {
-    public final /* synthetic */ dd5 a;
+public final class fb5 implements eoc {
+    public final /* synthetic */ fd5 a;
 
-    public fb5(dd5 dd5Var) {
-        this.a = dd5Var;
+    public fb5(fd5 fd5Var) {
+        this.a = fd5Var;
+    }
+
+    @Override // eoc
+    public final void a(int i) {
+        fd5 fd5Var = this.a;
+        fd5Var.h1.E0.k(i);
+        bb5 bb5Var = fd5Var.p4;
+        bb5Var.K = bb5Var.M;
+        bb5Var.L = bb5Var.N;
+        bb5Var.O = 0.0f;
+        bb5Var.P = 1;
+        bb5Var.invalidate();
+    }
+
+    @Override // eoc
+    public final void c(int i) {
+    }
+
+    @Override // eoc
+    public final void b(float f, int i, int i2) {
     }
 }

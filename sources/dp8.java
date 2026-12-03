@@ -1,35 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class dp8 extends w26 implements ju4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ Object d;
+public final class dp8 implements o93 {
+    public final o93 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dp8(byte b, Context context, Object obj) {
-        super(0);
-        this.b = b;
-        this.c = context;
-        this.d = obj;
+    public dp8(o93 o93Var) {
+        this.a = o93Var;
     }
 
-    @Override // ju4
-    public final Object invoke() {
-        byte b = this.b;
-        Object obj = this.d;
-        Context context = this.c;
-        switch (b) {
-            case 0:
-                return hoe.a(context, ((String) ((f66) obj).a).concat(".preferences_pb"));
-            default:
-                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
-                sharedPreferences.getClass();
-                return sharedPreferences;
-        }
+    @Override // o93
+    public final Object a(bv4 bv4Var, yy2 yy2Var) {
+        return this.a.a(new cp8(bv4Var, null, (byte) 0), yy2Var);
+    }
+
+    @Override // o93
+    public final gp4 getData() {
+        return this.a.getData();
     }
 }

@@ -1,55 +1,53 @@
 // default package
 
-import org.webrtc.DataChannel;
-import org.webrtc.NativeLifecycleLock;
+import android.animation.AnimatorSet;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.ui.DataAutoDownloadActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class n83 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ DataChannel b;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class n83 extends wp6 {
+    public final /* synthetic */ int e;
+    public final /* synthetic */ grb f;
+    public final /* synthetic */ uqb[] h;
+    public final /* synthetic */ AnimatorSet[] n;
+    public final /* synthetic */ DataAutoDownloadActivity r;
 
-    public /* synthetic */ n83(DataChannel dataChannel, byte b) {
-        this.a = b;
-        this.b = dataChannel;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        DataChannel.State lambda$state$4;
-        String lambda$label$2;
-        Integer lambda$id$3;
-        Long lambda$bufferedAmount$5;
-        byte b = this.a;
-        DataChannel dataChannel = this.b;
-        switch (b) {
-            case 1:
-                lambda$state$4 = dataChannel.lambda$state$4();
-                return lambda$state$4;
-            case 2:
-            default:
-                lambda$bufferedAmount$5 = dataChannel.lambda$bufferedAmount$5();
-                return lambda$bufferedAmount$5;
-            case 3:
-                lambda$label$2 = dataChannel.lambda$label$2();
-                return lambda$label$2;
-            case 4:
-                lambda$id$3 = dataChannel.lambda$id$3();
-                return lambda$id$3;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        byte b = this.a;
-        DataChannel dataChannel = this.b;
-        switch (b) {
-            case 0:
-                dataChannel.lambda$close$6();
-                break;
-            default:
-                dataChannel.lambda$unregisterObserver$1();
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n83(DataAutoDownloadActivity dataAutoDownloadActivity, Activity activity, int i, grb grbVar, uqb[] uqbVarArr, AnimatorSet[] animatorSetArr) {
+        super(activity);
+        this.r = dataAutoDownloadActivity;
+        this.e = i;
+        this.f = grbVar;
+        this.h = uqbVarArr;
+        this.n = animatorSetArr;
+        setWillNotDraw(false);
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        uub.X(textView, wtb.j5, null);
+        op8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((qf6.a0 ? 5 : 3) | 48);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setImportantForAccessibility(2);
+        addView(textView, sye.d(-1, -1.0f, (qf6.a0 ? 5 : 3) | 48, 21.0f, 13.0f, 21.0f, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        uub.X(textView2, wtb.n5, null);
+        op8.w(textView2, 1, 16.0f, 1, 1);
+        textView2.setSingleLine(true);
+        textView2.setGravity((qf6.a0 ? 3 : 5) | 48);
+        textView2.setImportantForAccessibility(2);
+        addView(textView2, sye.d(-2, -1.0f, (qf6.a0 ? 3 : 5) | 48, 21.0f, 13.0f, 21.0f, 0.0f));
+        a01 a01Var = new a01(activity);
+        this.c = a01Var;
+        a01Var.setReportChanges(true);
+        a01Var.setDelegate(new do4(this, (byte) 15));
+        a01Var.setImportantForAccessibility(2);
+        addView(a01Var, sye.d(-1, 38.0f, 51, 6.0f, 36.0f, 6.0f, 0.0f));
+        setImportantForAccessibility(1);
+        setAccessibilityDelegate(a01Var.getSeekBarAccessibilityDelegate());
     }
 }

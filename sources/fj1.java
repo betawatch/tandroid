@@ -1,72 +1,89 @@
 // default package
 
 import android.content.Context;
-import android.view.ContextThemeWrapper;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class fj1 extends RadialProgressView {
-    public final /* synthetic */ byte O;
-    public final /* synthetic */ Object P;
+public final class fj1 extends o79 {
+    public final /* synthetic */ byte r;
+    public final /* synthetic */ Object s;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fj1(rr5 rr5Var, Context context, byte b) {
-        super(context, null);
-        this.O = b;
-        this.P = rr5Var;
+    public /* synthetic */ fj1(byte b, Context context, Object obj) {
+        super(context);
+        this.r = b;
+        this.s = obj;
     }
 
     @Override // android.view.View
     public final void invalidate() {
-        switch (this.O) {
-            case 3:
-                super.invalidate();
-                ci8 ci8Var = ((PhotoViewer) this.P).f0;
-                if (ci8Var != null) {
-                    ci8Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate();
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.RadialProgressView, android.view.View
-    public final void setAlpha(float f) {
-        byte b = this.O;
-        Object obj = this.P;
+        byte b = this.r;
+        Object obj = this.s;
         switch (b) {
             case 0:
-                super.setAlpha(f);
-                ((hj1) obj).h.invalidate();
+                super.invalidate();
+                ((ij1) obj).h.invalidate();
                 break;
             case 1:
-                super.setAlpha(f);
-                ((rg5) obj).e.invalidate();
+            default:
+                super.invalidate();
                 break;
             case 2:
-                super.setAlpha(f);
-                ((dk6) obj).h.invalidate();
+                super.invalidate();
+                ((kd5) obj).invalidate();
                 break;
-            default:
-                super.setAlpha(f);
-                ci8 ci8Var = ((PhotoViewer) obj).f0;
-                if (ci8Var != null) {
-                    ci8Var.invalidate();
-                    break;
-                }
+            case 3:
+                super.invalidate();
+                ((tg5) obj).e.invalidate();
+                break;
+            case 4:
+                super.invalidate();
+                ((fk6) obj).h.invalidate();
                 break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fj1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, rtb rtbVar) {
-        super(contextThemeWrapper, rtbVar);
-        this.O = (byte) 3;
-        this.P = photoViewer;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.r) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                if (!((fg2) this.s).C1) {
+                    accessibilityNodeInfo.setText(qf6.M0(2131754745, null));
+                    break;
+                } else {
+                    accessibilityNodeInfo.setText(qf6.M0(2131754746, null));
+                    break;
+                }
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        byte b = this.r;
+        Object obj = this.s;
+        switch (b) {
+            case 0:
+                super.invalidate(i, i2, i3, i4);
+                ((ij1) obj).h.invalidate();
+                break;
+            case 1:
+            case 2:
+            default:
+                super.invalidate(i, i2, i3, i4);
+                break;
+            case 3:
+                super.invalidate(i, i2, i3, i4);
+                ((tg5) obj).e.invalidate();
+                break;
+            case 4:
+                super.invalidate(i, i2, i3, i4);
+                ((fk6) obj).h.invalidate();
+                break;
+        }
     }
 }

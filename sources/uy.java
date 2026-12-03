@@ -1,452 +1,660 @@
 // default package
 
-import android.app.Notification;
-import android.content.ComponentName;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.BlendMode;
-import android.graphics.BlendModeColorFilter;
+import android.content.res.Configuration;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RecordingCanvas;
-import android.graphics.RectF;
-import android.graphics.Region;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.media.AudioDescriptor;
-import android.media.MediaDrm;
-import android.media.MediaFormat;
-import android.media.metrics.LogSessionId;
-import android.media.session.MediaSession;
+import android.graphics.Rect;
 import android.os.Build;
-import android.telephony.TelephonyManager;
-import android.view.RoundedCorner;
+import android.util.Property;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
-import android.view.WindowInsets;
-import j$.util.Comparator$-CC;
-import j$.util.Comparator$-EL;
-import java.io.ByteArrayInputStream;
-import java.util.Iterator;
-import java.util.List;
-import java.util.TreeSet;
-import java.util.concurrent.Executor;
-import org.telegram.utils.twidget.y;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public abstract class uy {
-    public static float a = -1.0f;
-    public static RenderEffect b;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class uy extends FrameLayout implements ptb {
+    public final w59 a;
+    public final Paint b;
+    public AnimatorSet c;
+    public boolean d;
+    public int e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public float r;
+    public boolean s;
+    public final /* synthetic */ xy w;
 
-    public static void A(qp qpVar, nl8 nl8Var) {
-        LogSessionId logSessionId;
-        LogSessionId a2 = nl8Var.a();
-        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-        if (a2.equals(logSessionId)) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uy(xy xyVar, Context context) {
+        super(context);
+        this.w = xyVar;
+        this.b = new Paint();
+        this.e = -1;
+        this.a = new w59((byte) 3);
+        setWillNotDraw(false);
+    }
+
+    public final void a() {
+        xy xyVar = this.w;
+        float translationY = xyVar.d.getTranslationY();
+        float b1 = pl.b1(false, 0.8f);
+        b();
+        this.d = false;
+        this.c = new AnimatorSet();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.addUpdateListener(new g0(this, (byte) 9));
+        this.c.playTogether(ObjectAnimator.ofFloat(xyVar.d, (Property<g22, Float>) View.TRANSLATION_Y, 0.0f), ofFloat);
+        this.c.setDuration((int) (Math.min(1.0f, Math.max(0.0f, translationY) / b1) * 250.0f));
+        this.c.setInterpolator(k63.f);
+        this.c.addListener(new h0(this, (byte) 15));
+        es7.e().k(es7.j1, 512);
+        this.c.start();
+    }
+
+    public final void b() {
+        AnimatorSet animatorSet = this.c;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.c = null;
+        }
+    }
+
+    public final boolean c(MotionEvent motionEvent) {
+        xy xyVar = this.w;
+        if (xyVar.N) {
+            return false;
+        }
+        x22 x22Var = (x22) xyVar;
+        if (!x22Var.H1.u(motionEvent)) {
+            if (x22Var.H1.d() && motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.d && motionEvent.getPointerCount() == 1)) {
+                if (!xyVar.n(motionEvent.getX(), motionEvent.getY())) {
+                    this.e = motionEvent.getPointerId(0);
+                    this.d = true;
+                    b();
+                    return true;
+                }
+                if (x22Var.H1.y()) {
+                    x22Var.dismiss();
+                    return true;
+                }
+            } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.e && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
+                this.d = false;
+                this.e = -1;
+                if (!xyVar.N && this.c == null && xyVar.y == null && xyVar.d.getTranslationY() > 0.0f) {
+                    a();
+                }
+            }
+        }
+        return true;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        xy xyVar = this.w;
+        if (xyVar.d == null || Build.VERSION.SDK_INT >= 26) {
             return;
         }
-        ((MediaFormat) qpVar.b).setString("log-session-id", a2.getStringId());
-    }
-
-    public static void B(m17 m17Var, ComponentName componentName) {
-        try {
-            MediaSession mediaSession = ((c17) m17Var.b).a;
-            mediaSession.getClass();
-            mediaSession.setMediaButtonBroadcastReceiver(componentName);
-        } catch (IllegalArgumentException e) {
-            if (!Build.MANUFACTURER.equals("motorola")) {
-                throw e;
-            }
-            amd.d("MediaSessionLegacyStub", "caught IllegalArgumentException on a motorola device when attempting to set the media button broadcast receiver. See https://github.com/androidx/media/issues/1730 for details.", e);
-        }
-    }
-
-    public static ColorFilter C(int i) {
-        BlendMode blendMode;
-        wl1.l();
-        blendMode = BlendMode.SRC_IN;
-        return new BlendModeColorFilter(i, blendMode);
-    }
-
-    public static void a(y yVar, wta wtaVar, o6d o6dVar, int i, rn2 rn2Var, RectF rectF, float[] fArr, k7d k7dVar, float f) {
-        Path path;
-        RenderEffect k = k(rn2Var, f, Shader.TileMode.CLAMP);
-        Matrix matrix = new Matrix();
-        if (k == null || !((Matrix) wtaVar.f).invert(matrix) || rectF.isEmpty()) {
+        wy wyVar = xyVar.T;
+        if (wyVar.g != 0 || wyVar.e <= 0) {
             return;
         }
-        if (yVar.q(wtaVar, new RectF(rectF), y.k(rn2Var, new RectF(rectF)))) {
-            int floor = (int) Math.floor(r3.left * f);
-            int floor2 = (int) Math.floor(r3.top * f);
-            int ceil = (int) Math.ceil(r3.right * f);
-            int ceil2 = (int) Math.ceil(r3.bottom * f);
-            if (yVar.p((ceil2 - floor2) * (ceil - floor))) {
-                yVar.w++;
-                RenderNode renderNode = new RenderNode("widget-backdrop");
-                renderNode.setPosition(floor, floor2, ceil, ceil2);
-                RecordingCanvas beginRecording = renderNode.beginRecording();
-                beginRecording.translate(-floor, -floor2);
-                beginRecording.scale(f, f);
-                beginRecording.concat(matrix);
-                yVar.f(beginRecording, o6dVar, i, k7dVar, f, false);
-                renderNode.endRecording();
-                renderNode.setRenderEffect(k);
-                Canvas canvas = (Canvas) wtaVar.d;
-                canvas.save();
-                path = yVar.f;
-                path.rewind();
-                if (fArr == null) {
-                    path.addRect(rectF, Path.Direction.CW);
-                } else {
-                    path.addRoundRect(rectF, fArr, Path.Direction.CW);
+        Paint paint = this.b;
+        paint.setColor(-16777216);
+        canvas.drawRect(0.0f, getMeasuredHeight() - xyVar.T.e, getMeasuredWidth(), getMeasuredHeight(), paint);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
+        if (super.dispatchKeyEventPreIme(keyEvent)) {
+            return true;
+        }
+        if (keyEvent.getKeyCode() == 4) {
+            if (keyEvent.getAction() == 0) {
+                if (keyEvent.getRepeatCount() == 0) {
+                    this.s = true;
+                    return false;
                 }
-                canvas.clipPath(path);
-                canvas.drawColor(0, PorterDuff.Mode.CLEAR);
-                float f2 = 1.0f / f;
-                canvas.scale(f2, f2);
-                canvas.drawRenderNode(renderNode);
-                canvas.restore();
-            }
-        }
-    }
-
-    public static Canvas b(y yVar, j7d j7dVar, RectF rectF, rn2 rn2Var, float f) {
-        Shader.TileMode tileMode;
-        tileMode = Shader.TileMode.DECAL;
-        RenderEffect k = k(rn2Var, f, tileMode);
-        if (k == null) {
-            return null;
-        }
-        int floor = ((int) Math.floor(rectF.left * f)) - 1;
-        int floor2 = ((int) Math.floor(rectF.top * f)) - 1;
-        int ceil = ((int) Math.ceil(rectF.right * f)) + 1;
-        int ceil2 = ((int) Math.ceil(rectF.bottom * f)) + 1;
-        if (!yVar.p((ceil2 - floor2) * (ceil - floor))) {
-            return null;
-        }
-        RenderNode renderNode = new RenderNode("widget-filter");
-        j7dVar.d = floor;
-        j7dVar.e = floor2;
-        renderNode.setPosition(floor, floor2, ceil, ceil2);
-        renderNode.setRenderEffect(k);
-        j7dVar.c = renderNode;
-        RecordingCanvas beginRecording = renderNode.beginRecording();
-        beginRecording.translate(-j7dVar.d, -j7dVar.e);
-        beginRecording.scale(f, f);
-        return beginRecording;
-    }
-
-    public static Canvas c(int i, int i2, Object obj) {
-        RenderNode g = on0.g(obj);
-        g.setPosition(0, 0, i, i2);
-        return g.beginRecording();
-    }
-
-    public static int d(WindowInsets windowInsets) {
-        RoundedCorner roundedCorner = windowInsets.getRoundedCorner(3);
-        if (roundedCorner == null) {
-            return 0;
-        }
-        return roundedCorner.getRadius();
-    }
-
-    public static int e(WindowInsets windowInsets) {
-        RoundedCorner roundedCorner = windowInsets.getRoundedCorner(2);
-        if (roundedCorner == null) {
-            return 0;
-        }
-        return roundedCorner.getRadius();
-    }
-
-    public static void f(Canvas canvas, Path path) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            canvas.clipOutPath(path);
-        } else {
-            canvas.clipPath(path, Region.Op.DIFFERENCE);
-        }
-    }
-
-    public static RenderEffect g() {
-        ColorMatrix colorMatrix = new ColorMatrix();
-        colorMatrix.setSaturation(1.125f);
-        return RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix));
-    }
-
-    public static Bitmap h(int i, int i2, byte[] bArr) {
-        BitmapFactory.Options options;
-        int i3 = 0;
-        if (i2 != -1) {
-            options = new BitmapFactory.Options();
-            options.inJustDecodeBounds = true;
-            BitmapFactory.decodeByteArray(bArr, 0, i, options);
-            options.inJustDecodeBounds = false;
-            options.inSampleSize = 1;
-            for (int max = Math.max(options.outWidth, options.outHeight); max > i2; max /= 2) {
-                options.inSampleSize <<= 1;
-            }
-        } else {
-            options = null;
-        }
-        Bitmap decodeByteArray = BitmapFactory.decodeByteArray(bArr, 0, i, options);
-        if (options != null) {
-            options.inSampleSize = 1;
-        }
-        if (decodeByteArray == null) {
-            throw f38.a("Could not decode image data", new IllegalStateException());
-        }
-        ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr);
-        try {
-            z74 z74Var = new z74(byteArrayInputStream);
-            byteArrayInputStream.close();
-            switch (z74Var.c()) {
-                case 3:
-                case 4:
-                    i3 = ds7.J2;
-                    break;
-                case 5:
-                case 8:
-                    i3 = ds7.s4;
-                    break;
-                case 6:
-                case 7:
-                    i3 = 90;
-                    break;
-            }
-            if (i3 == 0) {
-                return decodeByteArray;
-            }
-            Matrix matrix = new Matrix();
-            matrix.postRotate(i3);
-            return Bitmap.createBitmap(decodeByteArray, 0, 0, decodeByteArray.getWidth(), decodeByteArray.getHeight(), matrix, false);
-        } finally {
-        }
-    }
-
-    public static void i(Context context, vx2 vx2Var) {
-        try {
-            TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
-            telephonyManager.getClass();
-            jp7 jp7Var = new jp7(vx2Var);
-            telephonyManager.registerTelephonyCallback((Executor) vx2Var.b, jp7Var);
-            telephonyManager.unregisterTelephonyCallback(jp7Var);
-        } catch (RuntimeException unused) {
-            vx2Var.i(5);
-        }
-    }
-
-    public static void j(Canvas canvas, Object obj) {
-        canvas.drawRenderNode(on0.g(obj));
-    }
-
-    public static RenderEffect k(rn2 rn2Var, float f, Shader.TileMode tileMode) {
-        BlendMode blendMode;
-        Shader.TileMode tileMode2;
-        RenderEffect renderEffect = null;
-        int i = 0;
-        while (true) {
-            int[] iArr = (int[]) rn2Var.b;
-            if (i >= iArr.length) {
-                return renderEffect;
-            }
-            float f2 = ((float[]) rn2Var.f)[i];
-            int i2 = iArr[i];
-            if (i2 == 0) {
-                float f3 = f2 * f;
-                float f4 = f3 > 0.5f ? (f3 - 0.5f) / 0.57735f : 0.0f;
-                if (f4 > 0.0f) {
-                    renderEffect = renderEffect == null ? RenderEffect.createBlurEffect(f4, f4, tileMode) : RenderEffect.createBlurEffect(f4, f4, renderEffect, tileMode);
-                }
-            } else if (i2 != 1) {
-                if (i2 == 9) {
-                    if (renderEffect == null) {
-                        renderEffect = RenderEffect.createOffsetEffect(0.0f, 0.0f);
+            } else if (keyEvent.getAction() == 1) {
+                if (this.s && !keyEvent.isCanceled()) {
+                    xy xyVar = this.w;
+                    if (xyVar.r(true)) {
+                        post(new oy(xyVar, (byte) 4));
                     }
-                    RenderEffect createOffsetEffect = RenderEffect.createOffsetEffect(((float[]) rn2Var.d)[i] * f, ((float[]) rn2Var.e)[i] * f, RenderEffect.createColorFilterEffect(new PorterDuffColorFilter(((int[]) rn2Var.c)[i], PorterDuff.Mode.SRC_IN), renderEffect));
-                    float f5 = (f2 / 2.0f) * f;
-                    float f6 = f5 > 0.5f ? (f5 - 0.5f) / 0.57735f : 0.0f;
-                    if (f6 > 0.0f) {
-                        tileMode2 = Shader.TileMode.DECAL;
-                        createOffsetEffect = RenderEffect.createBlurEffect(f6, f6, createOffsetEffect, tileMode2);
-                    }
-                    blendMode = BlendMode.SRC_OVER;
-                    renderEffect = RenderEffect.createBlendModeEffect(createOffsetEffect, renderEffect, blendMode);
                 }
-            } else if (renderEffect == null) {
-                ColorMatrix colorMatrix = new ColorMatrix();
-                colorMatrix.setScale(f2, f2, f2, 1.0f);
-                renderEffect = RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix));
+                this.s = false;
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        try {
+            return super.drawChild(canvas, view, j);
+        } catch (Exception e) {
+            ve4.g(e, true);
+            return true;
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public int getNestedScrollAxes() {
+        return this.a.b();
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        setTag(R.id.bulletin_delegate_tag, new ty(this, (byte) 0));
+    }
+
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        requestApplyInsets();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        setTag(R.id.bulletin_delegate_tag, null);
+        xy xyVar = this.w;
+        xyVar.s();
+        VelocityTracker velocityTracker = xyVar.m0;
+        if (velocityTracker != null) {
+            velocityTracker.recycle();
+            xyVar.m0 = null;
+        }
+        xyVar.n0 = -1;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        xy xyVar = this.w;
+        g22 g22Var = xyVar.d;
+        if (g22Var != null) {
+            float left = g22Var.getLeft() + xyVar.w;
+            float right = xyVar.d.getRight() - xyVar.w;
+            if (left > 0.0f) {
+                canvas2 = canvas;
+                xyVar.e(0.0f, 0.0f, left, getMeasuredHeight(), canvas2);
             } else {
-                ColorMatrix colorMatrix2 = new ColorMatrix();
-                colorMatrix2.setScale(f2, f2, f2, 1.0f);
-                renderEffect = RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix2), renderEffect);
+                canvas2 = canvas;
             }
-            i++;
+            if (right < getMeasuredWidth()) {
+                xyVar.e(right, 0.0f, getMeasuredWidth(), getMeasuredHeight(), canvas2);
+            }
         }
     }
 
-    public static void l(j7d j7dVar, float f) {
-        RenderNode g = on0.g(j7dVar.c);
-        g.endRecording();
-        j7dVar.a.save();
-        float f2 = 1.0f / f;
-        j7dVar.a.scale(f2, f2);
-        j7dVar.a.drawRenderNode(g);
-        j7dVar.a.restore();
-    }
-
-    public static void m(Object obj) {
-        on0.g(obj).endRecording();
-    }
-
-    public static is5 n(List list) {
-        if (Build.VERSION.SDK_INT < 31 || list == null) {
-            gs5 gs5Var = is5.b;
-            return se9.e;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        p1 p1Var;
+        boolean z2;
+        boolean z3;
+        int i5;
+        int i6;
+        int i7;
+        int M;
+        int measuredWidth;
+        xy xyVar = this.w;
+        Rect rect = xyVar.j0;
+        boolean z4 = true;
+        xyVar.Q--;
+        g22 g22Var = xyVar.d;
+        boolean z5 = false;
+        if (g22Var != null) {
+            int measuredHeight = (i4 - i2) - g22Var.getMeasuredHeight();
+            wy wyVar = xyVar.T;
+            int i8 = wyVar.b;
+            int i9 = i3 - i;
+            int measuredWidth2 = ((((i9 - i8) - wyVar.d) - xyVar.d.getMeasuredWidth()) / 2) + i8;
+            if (xyVar.g(rect) && rect.width() < i9) {
+                measuredWidth2 = yze.b(rect.centerX() - (xyVar.d.getMeasuredWidth() / 2), 0, Math.max(0, i9 - xyVar.d.getMeasuredWidth()));
+            }
+            g22 g22Var2 = xyVar.d;
+            g22Var2.layout(measuredWidth2, measuredHeight, g22Var2.getMeasuredWidth() + measuredWidth2, xyVar.d.getMeasuredHeight() + measuredHeight);
         }
-        TreeSet treeSet = new TreeSet(Comparator$-EL.reversed(Comparator$-CC.comparing(new w00((byte) 0))));
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            AudioDescriptor b2 = v00.b(it.next());
-            if (b2.getStandard() == 1) {
-                byte[] descriptor = b2.getDescriptor();
-                if (descriptor.length != 3) {
-                    amd.f("AudioDescriptorUtil", "Invalid SAD length: " + descriptor.length);
+        int childCount = getChildCount();
+        int i10 = 0;
+        while (i10 < childCount) {
+            View childAt = getChildAt(i10);
+            if (childAt.getVisibility() == 8 || childAt == xyVar.d) {
+                z2 = z4;
+                z3 = z5;
+            } else {
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((x22) xyVar).p1;
+                iad iadVar = chatAttachAlertPhotoLayout.x0;
+                hd hdVar = chatAttachAlertPhotoLayout.v0;
+                t62 t62Var = chatAttachAlertPhotoLayout.K;
+                TextView textView = chatAttachAlertPhotoLayout.B0;
+                int i11 = i3 - i;
+                int i12 = i4 - i2;
+                boolean z6 = i11 < i12 ? z4 : z5;
+                wy wyVar2 = chatAttachAlertPhotoLayout.d.T;
+                int i13 = wyVar2.e;
+                int i14 = !z6 ? i3 - wyVar2.d : i3;
+                if (childAt == hdVar) {
+                    if (z6) {
+                        if (t62Var.getVisibility() == 0) {
+                            hdVar.layout(0, x07.x(222.0f, i4, i13), i11, x07.x(96.0f, i4, i13));
+                        } else {
+                            hdVar.layout(0, x07.x(126.0f, i4, i13), i11, i4 - i13);
+                        }
+                    } else if (t62Var.getVisibility() == 0) {
+                        hdVar.layout(x07.x(222.0f, i14, i13), 0, i14 - pl.M(96.0f), i12 - i13);
+                    } else {
+                        hdVar.layout(x07.x(126.0f, i14, i13), 0, i14, i12 - i13);
+                    }
+                } else if (childAt == iadVar) {
+                    if (z6) {
+                        if (t62Var.getVisibility() == 0) {
+                            iadVar.layout(0, x07.x(310.0f, i4, i13), i11, x07.x(260.0f, i4, i13));
+                        } else {
+                            iadVar.layout(0, x07.x(176.0f, i4, i13), i11, x07.x(126.0f, i4, i13));
+                        }
+                    } else if (t62Var.getVisibility() == 0) {
+                        iadVar.layout(x07.x(310.0f, i14, i13), 0, i14 - pl.M(260.0f), i12 - i13);
+                    } else {
+                        iadVar.layout(x07.x(176.0f, i14, i13), 0, i14 - pl.M(126.0f), i12 - i13);
+                    }
+                } else if (childAt == textView) {
+                    if (z6) {
+                        M = (i11 - textView.getMeasuredWidth()) / 2;
+                        int M2 = i4 - pl.M(167.0f);
+                        textView.setRotation(0.0f);
+                        if (t62Var.getVisibility() == 0) {
+                            M2 -= pl.M(96.0f);
+                        }
+                        measuredWidth = M2 - i13;
+                    } else {
+                        M = i14 - pl.M(167.0f);
+                        measuredWidth = (textView.getMeasuredWidth() / 2) + (i12 / 2);
+                        textView.setRotation(-90.0f);
+                        if (t62Var.getVisibility() == 0) {
+                            M -= pl.M(96.0f);
+                        }
+                    }
+                    textView.layout(M, measuredWidth, textView.getMeasuredWidth() + M, textView.getMeasuredHeight() + measuredWidth);
+                } else if (childAt == t62Var) {
+                    if (z6) {
+                        int x = x07.x(88.0f, i12, i13);
+                        z3 = false;
+                        childAt.layout(0, x, childAt.getMeasuredWidth(), childAt.getMeasuredHeight() + x);
+                    } else {
+                        z3 = false;
+                        int M3 = (i + i11) - pl.M(88.0f);
+                        childAt.layout(M3, 0, childAt.getMeasuredWidth() + M3, childAt.getMeasuredHeight());
+                    }
+                    z2 = true;
                 } else {
-                    byte b3 = descriptor[0];
-                    int i = (b3 & 7) + 1;
-                    if (((b3 >> 3) & 15) == 1) {
-                        treeSet.add(Integer.valueOf(gic.t(i)));
+                    z3 = false;
+                    FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                    int measuredWidth3 = childAt.getMeasuredWidth();
+                    int measuredHeight2 = childAt.getMeasuredHeight();
+                    int i15 = layoutParams.gravity;
+                    if (i15 == -1) {
+                        i15 = 51;
+                    }
+                    int i16 = i15 & 7;
+                    z2 = true;
+                    int i17 = i16 != 1 ? i16 != 5 ? layoutParams.leftMargin : (i3 - measuredWidth3) - layoutParams.rightMargin : (((i11 - measuredWidth3) / 2) + layoutParams.leftMargin) - layoutParams.rightMargin;
+                    int i18 = i15 & es7.w1;
+                    if (i18 == 16) {
+                        i5 = ((i12 - measuredHeight2) / 2) + layoutParams.topMargin;
+                        i6 = layoutParams.bottomMargin;
+                    } else if (i18 != 80) {
+                        i7 = layoutParams.topMargin;
+                        childAt.layout(i17, i7, measuredWidth3 + i17, measuredHeight2 + i7);
+                    } else {
+                        i5 = i12 - measuredHeight2;
+                        i6 = layoutParams.bottomMargin;
+                    }
+                    i7 = i5 - i6;
+                    childAt.layout(i17, i7, measuredWidth3 + i17, measuredHeight2 + i7);
+                }
+                z3 = false;
+                z2 = true;
+            }
+            i10++;
+            z4 = z2;
+            z5 = z3;
+        }
+        if (xyVar.Q != 0 || (p1Var = xyVar.O) == null) {
+            return;
+        }
+        pl.r(p1Var);
+        p1Var.run();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        uy uyVar = this;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        xy xyVar = uyVar.w;
+        Rect rect = xyVar.j0;
+        int i4 = xyVar.g0;
+        boolean z = (i4 == 0 || (i4 == size && xyVar.h0 == size2)) ? false : true;
+        xyVar.g0 = size;
+        xyVar.h0 = size2;
+        if (z) {
+            x22 x22Var = (x22) xyVar;
+            x22Var.B3 = 0;
+            x22Var.C3 = 0;
+            l22 l22Var = x22Var.H1;
+            if (l22Var != null) {
+                l22Var.S();
+            }
+            l22 l22Var2 = x22Var.I1;
+            if (l22Var2 != null && l22Var2 != x22Var.H1) {
+                l22Var2.S();
+            }
+            x22Var.K();
+        }
+        uyVar.setMeasuredDimension(size, size2);
+        wy wyVar = xyVar.T;
+        int i5 = (size - wyVar.b) - wyVar.d;
+        boolean z2 = i5 < size2;
+        if (xyVar.d != null) {
+            if (xyVar.m()) {
+                i3 = (int) Math.min(pl.M(500.0f), Math.min(size, size2) * 0.8f);
+            } else {
+                if (!z2) {
+                    i5 = (int) Math.max(i5 * 0.8f, Math.min(pl.M(480.0f), i5));
+                }
+                i3 = i5;
+            }
+            if (xyVar.g(rect) && rect.width() < size) {
+                i3 = Math.min(i3, rect.width());
+            }
+            xyVar.d.measure(View.MeasureSpec.makeMeasureSpec(i3 + (xyVar.w << 1), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
+        }
+        int childCount = uyVar.getChildCount();
+        int i6 = 0;
+        while (i6 < childCount) {
+            View childAt = uyVar.getChildAt(i6);
+            if (childAt.getVisibility() != 8 && childAt != xyVar.d) {
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((x22) xyVar).p1;
+                i72 i72Var = chatAttachAlertPhotoLayout.M;
+                t62 t62Var = chatAttachAlertPhotoLayout.K;
+                ms msVar = chatAttachAlertPhotoLayout.L;
+                boolean z3 = size < size2;
+                d72 d72Var = chatAttachAlertPhotoLayout.e0;
+                if (childAt == d72Var) {
+                    if (chatAttachAlertPhotoLayout.n0 && !chatAttachAlertPhotoLayout.p0) {
+                        d72Var.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                    }
+                    uyVar.measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), 0, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30), 0);
+                } else {
+                    hd hdVar = chatAttachAlertPhotoLayout.v0;
+                    if (childAt != hdVar) {
+                        iad iadVar = chatAttachAlertPhotoLayout.x0;
+                        if (childAt != iadVar) {
+                            if (childAt == t62Var) {
+                                chatAttachAlertPhotoLayout.V0 = true;
+                                if (z3) {
+                                    t62Var.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(80.0f), TLObject.FLAG_30));
+                                    if (msVar.o) {
+                                        t62Var.setPadding(pl.M(8.0f), 0, pl.M(8.0f), 0);
+                                        msVar.i1(0);
+                                        i72Var.f();
+                                    }
+                                } else {
+                                    t62Var.measure(View.MeasureSpec.makeMeasureSpec(pl.M(80.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                                    if (!msVar.o) {
+                                        t62Var.setPadding(0, pl.M(8.0f), 0, pl.M(8.0f));
+                                        msVar.i1(1);
+                                        i72Var.f();
+                                    }
+                                }
+                                chatAttachAlertPhotoLayout.V0 = false;
+                            }
+                            uyVar.measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), 0, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30), 0);
+                        } else if (z3) {
+                            iadVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(50.0f), TLObject.FLAG_30));
+                        } else {
+                            iadVar.measure(View.MeasureSpec.makeMeasureSpec(pl.M(50.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                        }
+                    } else if (z3) {
+                        hdVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(126.0f), TLObject.FLAG_30));
+                    } else {
+                        hdVar.measure(View.MeasureSpec.makeMeasureSpec(pl.M(126.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
                     }
                 }
             }
+            i6++;
+            uyVar = this;
         }
-        return is5.q(treeSet);
     }
 
-    public static RenderEffect o() {
-        RenderEffect renderEffect = b;
-        if (renderEffect != null) {
-            return renderEffect;
-        }
-        ColorMatrix colorMatrix = new ColorMatrix();
-        colorMatrix.setSaturation(3.0f);
-        RenderEffect createColorFilterEffect = RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colorMatrix));
-        b = createColorFilterEffect;
-        return createColorFilterEffect;
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final boolean onNestedFling(View view, float f, float f2, boolean z) {
+        return false;
     }
 
-    public static boolean p(Object obj) {
-        return obj != null && on0.g(obj).hasDisplayList();
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final boolean onNestedPreFling(View view, float f, float f2) {
+        xy xyVar = this.w;
+        return !xyVar.N && ((x22) xyVar).L3 && f2 < 0.0f;
     }
 
-    public static boolean q() {
-        return Build.VERSION.SDK_INT >= 31;
-    }
-
-    public static Bitmap r(Bitmap bitmap) {
-        return Build.VERSION.SDK_INT >= 31 ? bitmap.asShared() : bitmap;
-    }
-
-    public static boolean s(MediaDrm mediaDrm, String str, int i) {
-        return mediaDrm.requiresSecureDecoder(str, i);
-    }
-
-    public static float t(View view) {
-        float f;
-        int identifier;
-        float f2;
-        if (Build.VERSION.SDK_INT >= 31) {
-            WindowInsets rootWindowInsets = view != null ? view.getRootWindowInsets() : null;
-            if (rootWindowInsets == null) {
-                f2 = -1.0f;
-            } else {
-                f2 = rootWindowInsets.getRoundedCorner(0) != null ? r5.getRadius() : 0.0f;
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
+        l22 l22Var;
+        int currentItemTop;
+        int max;
+        xy xyVar = this.w;
+        if (!xyVar.N && i2 != 0) {
+            x22 x22Var = (x22) xyVar;
+            int i3 = 0;
+            if (i2 < 0) {
+                if (x22Var.L3) {
+                    i3 = i2;
+                } else if (x22Var.y0(view) && (currentItemTop = (l22Var = x22Var.H1).getCurrentItemTop()) != Integer.MAX_VALUE && (-i2) > (max = Math.max(0, x22Var.o0(l22Var) - currentItemTop))) {
+                    x22Var.u0();
+                    i3 = i2 + max;
+                }
             }
-            if (f2 >= 0.0f) {
-                return f2;
+            if (i3 != 0) {
+                iArr[1] = i3;
+                return;
             }
         }
-        float f3 = a;
-        if (f3 >= 0.0f) {
-            return f3;
-        }
-        try {
-            Resources system = Resources.getSystem();
-            f = system.getIdentifier("rounded_corner_radius_top", "dimen", "android") != 0 ? system.getDimensionPixelSize(r3) : 0.0f;
-            if (f <= 0.0f && (identifier = system.getIdentifier("rounded_corner_radius", "dimen", "android")) != 0) {
-                f = system.getDimensionPixelSize(identifier);
-            }
-        } catch (Exception unused) {
-            f = 0.0f;
-        }
-        float max = Math.max(0.0f, f);
-        a = max;
-        return max;
-    }
-
-    public static void u(Object obj, float f) {
-        on0.g(obj).setAlpha(f);
-    }
-
-    public static void v(Notification.Action.Builder builder) {
-        builder.setAuthenticationRequired(false);
-    }
-
-    public static void w(int i, Paint paint) {
-        BlendMode blendMode;
-        switch (i) {
-            case 1:
-                blendMode = BlendMode.PLUS;
-                break;
-            case 2:
-                blendMode = BlendMode.SCREEN;
-                break;
-            case 3:
-                blendMode = BlendMode.COLOR_DODGE;
-                break;
-            case 4:
-                blendMode = BlendMode.OVERLAY;
-                break;
-            case 5:
-                blendMode = BlendMode.SOFT_LIGHT;
-                break;
-            case 6:
-                blendMode = BlendMode.COLOR_BURN;
-                break;
-            default:
-                blendMode = null;
-                break;
-        }
-        paint.setBlendMode(blendMode);
-    }
-
-    public static void x(Object obj, float f) {
-        ((RenderNode) obj).setRenderEffect(f > 0.0f ? RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP) : null);
-    }
-
-    public static void y(Object obj, float f, float[] fArr) {
-        on0.g(obj).setRenderEffect(RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(fArr), RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP)));
-    }
-
-    public static void z(MediaDrm mediaDrm, byte[] bArr, nl8 nl8Var) {
-        LogSessionId logSessionId;
-        LogSessionId a2 = nl8Var.a();
-        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-        if (a2.equals(logSessionId)) {
+        if (xyVar.N || !xyVar.J) {
             return;
         }
-        MediaDrm.PlaybackComponent playbackComponent = mediaDrm.getPlaybackComponent(bArr);
-        playbackComponent.getClass();
-        playbackComponent.setLogSessionId(a2);
+        b();
+        if (xyVar.d.getTranslationY() <= 0.0f || i2 <= 0) {
+            return;
+        }
+        iArr[1] = i2;
+        ((x22) xyVar).d0();
+        if (!this.n) {
+            this.n = true;
+            this.r = xyVar.d.getTranslationY();
+        }
+        g22 g22Var = xyVar.d;
+        g22Var.setTranslationY(Math.max(0.0f, g22Var.getTranslationY() - i2));
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        int i5;
+        xy xyVar = this.w;
+        if (xyVar.N) {
+            return;
+        }
+        if (i4 < 0 && xyVar.d.getTranslationY() == 0.0f) {
+            int i6 = -i4;
+            x22 x22Var = (x22) xyVar;
+            if (x22Var.L3 || x22Var.y0(view)) {
+                if (!x22Var.L3) {
+                    x22Var.u0();
+                }
+                i5 = i6;
+            } else {
+                i5 = 0;
+            }
+            i4 += Math.max(0, Math.min(i6, i5));
+        }
+        if (!xyVar.J || this.f) {
+            return;
+        }
+        b();
+        if (i4 != 0) {
+            ((x22) xyVar).d0();
+            if (!this.n) {
+                this.n = true;
+                this.r = xyVar.d.getTranslationY();
+            }
+            g22 g22Var = xyVar.d;
+            g22Var.setTranslationY(Math.max(0.0f, g22Var.getTranslationY() - i4));
+            invalidate();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedScrollAccepted(View view, View view2, int i) {
+        this.a.b = i;
+        xy xyVar = this.w;
+        x22 x22Var = (x22) xyVar;
+        x22Var.L3 = false;
+        this.f = !xyVar.N && x22Var.y0(view2);
+        this.h = false;
+        this.n = false;
+        if (xyVar.N || !xyVar.J) {
+            return;
+        }
+        this.h = this.c != null;
+        b();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final boolean onStartNestedScroll(View view, View view2, int i) {
+        xy xyVar = this.w;
+        if (xyVar.N) {
+            return false;
+        }
+        if (!xyVar.J) {
+            x22 x22Var = (x22) xyVar;
+            if (!x22Var.L3 && !x22Var.y0(view2)) {
+                return false;
+            }
+        }
+        return i == 2;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onStopNestedScroll(View view) {
+        this.a.b = 0;
+        boolean z = this.f;
+        xy xyVar = this.w;
+        float f = 0.0f;
+        if (z) {
+            this.f = false;
+            if (!this.h || xyVar.N || !xyVar.J || xyVar.d.getTranslationY() <= 0.0f) {
+                return;
+            }
+            a();
+            return;
+        }
+        if (xyVar.N || !xyVar.J) {
+            return;
+        }
+        if (!this.n) {
+            if (xyVar.y == null && this.c == null && xyVar.d.getTranslationY() > 0.0f) {
+                a();
+                return;
+            }
+            return;
+        }
+        float translationY = xyVar.d.getTranslationY() - this.r;
+        float b1 = pl.b1(false, 0.8f);
+        VelocityTracker velocityTracker = xyVar.m0;
+        if (velocityTracker != null) {
+            velocityTracker.computeCurrentVelocity(1000);
+            int i = xyVar.n0;
+            VelocityTracker velocityTracker2 = xyVar.m0;
+            f = i >= 0 ? velocityTracker2.getYVelocity(i) : velocityTracker2.getYVelocity();
+        }
+        boolean z2 = !xyVar.o0 && f >= ((float) pl.M(700.0f)) && translationY >= ((float) pl.M(24.0f));
+        if (f <= (-pl.M(400.0f)) || (translationY < b1 && !z2)) {
+            a();
+            return;
+        }
+        boolean z3 = xyVar.K;
+        xyVar.K = false;
+        xyVar.dismiss();
+        xyVar.K = z3;
+        if (xyVar.N) {
+            return;
+        }
+        a();
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return c(motionEvent);
+    }
+
+    @Override // android.view.View
+    public final void onWindowFocusChanged(boolean z) {
+        super.onWindowFocusChanged(z);
+        if (z) {
+            return;
+        }
+        this.s = false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void requestDisallowInterceptTouchEvent(boolean z) {
+        if (this.d) {
+            c(null);
+        }
+        super.requestDisallowInterceptTouchEvent(z);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        x22 x22Var = (x22) this.w;
+        try {
+            x22Var.O();
+            x22Var.o1();
+            int v0 = wtb.v0(wtb.j5, x22Var.a);
+            r7 r7Var = x22Var.w2;
+            if (r7Var == null || v0 == x22Var.V3) {
+                return;
+            }
+            x22Var.V3 = v0;
+            r7Var.setIconColor(v0);
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

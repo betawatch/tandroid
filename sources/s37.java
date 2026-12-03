@@ -1,7 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public interface s37 {
-    void a(ph0 ph0Var, wxb wxbVar);
+    s37 a();
+
+    s37 b();
+
+    s37 c(lpf lpfVar);
+
+    qh0 d(dx6 dx6Var);
 }

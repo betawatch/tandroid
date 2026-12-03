@@ -1,66 +1,130 @@
 // default package
 
-import java.util.Comparator;
-import java.util.List;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class g36 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lf6 b;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class g36 implements e36 {
+    public final b9f a;
+    public final h9f b;
+    public final Executor c;
+    public final AtomicReference d;
+    public final CancellationTokenSource e = new CancellationTokenSource();
+    public final cse f;
 
-    public /* synthetic */ g36(lf6 lf6Var, byte b) {
-        this.a = b;
-        this.b = lf6Var;
+    public g36(lhe lheVar, b9f b9fVar, Executor executor) {
+        this.a = b9fVar;
+        this.c = executor;
+        this.d = new AtomicReference(lheVar);
+        lheVar.getClass();
+        this.f = cse.b;
+        this.b = new h9f(pk7.c().b(), (byte) 0);
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        lf6 lf6Var = this.b;
-        lf6 lf6Var2 = (lf6) obj;
-        lf6 lf6Var3 = (lf6) obj2;
-        switch (b) {
-            case 0:
-                if (lf6Var2 != lf6Var) {
-                    if (lf6Var3 != lf6Var) {
-                        int i = lf6Var2.k;
-                        int i2 = lf6Var3.k;
-                        if (i == i2) {
-                            break;
-                        } else if (i <= i2) {
-                            if (i >= i2) {
-                            }
-                        }
-                    }
-                    break;
+    public static final tre e() {
+        wed wedVar = new wed();
+        wedVar.b = Float.valueOf(-1.0f);
+        return new tre(wedVar);
+    }
+
+    @Override // wy7
+    public final bb4[] a() {
+        return this.f == cse.b ? xy7.a : new bb4[]{xy7.b};
+    }
+
+    public final Task c(final String str) {
+        u2f.i(str, "Text can not be null");
+        final lhe lheVar = (lhe) this.d.get();
+        u2f.j("LanguageIdentification has been closed", lheVar != null);
+        final boolean z = !((AtomicBoolean) lheVar.c).get();
+        return lheVar.a(this.c, new Callable() { // from class: r4e
+            @Override // java.util.concurrent.Callable
+            public final Object call() {
+                g36 g36Var = g36.this;
+                lhe lheVar2 = lheVar;
+                String str2 = str;
+                boolean z2 = z;
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                try {
+                    String h = lheVar2.h(str2.substring(0, Math.min(str2.length(), es7.d3)));
+                    gxd gxdVar = new gxd();
+                    se3 se3Var = new se3();
+                    se3Var.a = h;
+                    gxdVar.a = new lxe(se3Var);
+                    g36Var.d(elapsedRealtime, z2, new oye(gxdVar), ise.b);
+                    return h;
+                } catch (RuntimeException e) {
+                    g36Var.d(elapsedRealtime, z2, null, ise.c);
+                    throw e;
                 }
-                break;
-            default:
-                if (lf6Var2 != lf6Var) {
-                    if (lf6Var3 != lf6Var) {
-                        List list = yac.N;
-                        int indexOf = list.indexOf(lf6Var2.f);
-                        int indexOf2 = list.indexOf(lf6Var3.f);
-                        if (indexOf >= 0) {
-                            if (indexOf2 >= 0) {
-                                break;
-                            }
-                        } else if (indexOf2 < 0) {
-                            int i3 = lf6Var2.k;
-                            int i4 = lf6Var3.k;
-                            if (i3 == i4) {
-                                break;
-                            } else if (i3 <= i4) {
-                                if (i3 >= i4) {
-                                }
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
+            }
+        }, this.e.getToken());
+    }
+
+    @Override // e36, java.io.Closeable, java.lang.AutoCloseable
+    @cx7(w66.ON_DESTROY)
+    public void close() {
+        lhe lheVar = (lhe) this.d.getAndSet(null);
+        if (lheVar == null) {
+            return;
         }
-        return -1;
+        this.e.cancel();
+        lheVar.g(this.c);
+        hea heaVar = new hea();
+        heaVar.c = this.f;
+        myd mydVar = new myd((byte) 7);
+        mydVar.c = e();
+        heaVar.d = new oze(mydVar);
+        ey eyVar = new ey(heaVar, 1);
+        b9f b9fVar = this.a;
+        Task task = b9fVar.e;
+        zzb.c(1, new ee1(b9fVar, eyVar, qse.d, task.isSuccessful() ? (String) task.getResult() : t66.c.a(b9fVar.g), (byte) 3));
+    }
+
+    public final void d(long j, boolean z, oye oyeVar, ise iseVar) {
+        long elapsedRealtime = SystemClock.elapsedRealtime() - j;
+        b9f b9fVar = this.a;
+        qse qseVar = qse.b;
+        b9fVar.getClass();
+        long elapsedRealtime2 = SystemClock.elapsedRealtime();
+        HashMap hashMap = b9fVar.i;
+        if (hashMap.get(qseVar) == null || elapsedRealtime2 - ((Long) hashMap.get(qseVar)).longValue() > 30000) {
+            hashMap.put(qseVar, Long.valueOf(elapsedRealtime2));
+            myd mydVar = new myd((byte) 7);
+            mydVar.c = e();
+            myd mydVar2 = new myd((byte) 6);
+            mydVar2.b = Long.valueOf(Long.MAX_VALUE & elapsedRealtime);
+            mydVar2.d = Boolean.valueOf(z);
+            mydVar2.c = iseVar;
+            mydVar.b = new qqe(mydVar2);
+            if (oyeVar != null) {
+                mydVar.d = oyeVar;
+            }
+            hea heaVar = new hea();
+            heaVar.c = this.f;
+            heaVar.d = new oze(mydVar);
+            ey eyVar = new ey(heaVar, 0);
+            Task task = b9fVar.e;
+            zzb.c(1, new ee1(b9fVar, eyVar, qseVar, task.isSuccessful() ? (String) task.getResult() : t66.c.a(b9fVar.g), (byte) 3));
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        h9f h9fVar = this.b;
+        int i = this.f == cse.b ? 24603 : 24602;
+        short s = iseVar.a;
+        long j2 = currentTimeMillis - elapsedRealtime;
+        synchronized (h9fVar) {
+            long elapsedRealtime3 = SystemClock.elapsedRealtime();
+            if (h9fVar.b.get() == -1 || elapsedRealtime3 - h9fVar.b.get() > 1800000) {
+                h9fVar.a.i(new gqb(0, Arrays.asList(new hk7(i, s, 0, j2, currentTimeMillis, null, null, 0, -1)))).addOnFailureListener(new pi2(h9fVar, elapsedRealtime3, (byte) 10));
+            }
+        }
     }
 }

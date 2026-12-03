@@ -1,13 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class z3a {
-    public final byte[] a;
-    public final byte[] b;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public z3a(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class z3a extends TLObject {
+    public final a4a a;
+    public final TLRPC.TL_secureFile b;
+    public final String c;
+    public TLRPC.TL_inputFile d;
+    public final byte[] e;
+    public final byte[] f;
+    public byte i;
+
+    public z3a(a4a a4aVar, TLRPC.TL_secureFile tL_secureFile, String str, byte[] bArr, byte[] bArr2) {
+        this.a = a4aVar;
+        this.b = tL_secureFile;
+        this.c = str;
+        this.f = bArr;
+        this.e = bArr2;
     }
 }

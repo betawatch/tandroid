@@ -4,9 +4,9 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class k extends n94 {
+public final class k extends o94 {
     public final /* synthetic */ l o;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -15,7 +15,7 @@ public final class k extends n94 {
         this.o = lVar;
     }
 
-    @Override // n94
+    @Override // o94
     public final int g(float f, float f2) {
         l lVar = this.o;
         ChatActivityEnterView chatActivityEnterView = lVar.W0;
@@ -25,7 +25,7 @@ public final class k extends n94 {
         return (!chatActivityEnterView.Q || chatActivityEnterView.C2 == null || chatActivityEnterView.b5 <= 0.1f || !lVar.K.contains(f, f2)) ? -1 : 4;
     }
 
-    @Override // n94
+    @Override // o94
     public final void h(ArrayList arrayList) {
         ChatActivityEnterView chatActivityEnterView = this.o.W0;
         if (chatActivityEnterView.j5) {
@@ -37,12 +37,12 @@ public final class k extends n94 {
         arrayList.add(4);
     }
 
-    @Override // n94
+    @Override // o94
     public final boolean k(int i, int i2) {
         return true;
     }
 
-    @Override // n94
+    @Override // o94
     public final void l(int i, v4 v4Var) {
         l lVar = this.o;
         ChatActivityEnterView chatActivityEnterView = lVar.W0;
@@ -51,7 +51,7 @@ public final class k extends n94 {
             RectF rectF = chatActivityEnterView.G4;
             rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
             v4Var.h(chatActivityEnterView.I4);
-            v4Var.o(of6.M0(chatActivityEnterView.d5 > 0.5f ? 2131754923 : 2131754926, null));
+            v4Var.o(qf6.M0(chatActivityEnterView.d5 > 0.5f ? 2131754923 : 2131754926, null));
             return;
         }
         if (i == 4) {
@@ -59,7 +59,7 @@ public final class k extends n94 {
             RectF rectF2 = lVar.K;
             rect2.set((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, (int) rectF2.bottom);
             v4Var.h(chatActivityEnterView.I4);
-            v4Var.o(of6.M0(chatActivityEnterView.P ? 2131754930 : 2131754931, null));
+            v4Var.o(qf6.M0(chatActivityEnterView.P ? 2131754930 : 2131754931, null));
         }
     }
 }

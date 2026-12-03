@@ -1,112 +1,34 @@
 // default package
 
-import java.net.URI;
-import java.security.SecureRandom;
-import java.util.TreeMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import javax.net.SocketFactory;
-import javax.net.ssl.SSLSocketFactory;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class k5d {
-    public final khe a;
-    public short b;
+public class k5d {
+    public final String a;
+    public final LinkedHashMap b;
 
-    public k5d() {
-        khe kheVar = new khe();
-        new TreeMap(String.CASE_INSENSITIVE_ORDER).clear();
-        this.a = kheVar;
+    public k5d(String str) {
+        if (!c7f.a(str)) {
+            pf6.i("'name' is not a valid token.");
+            throw null;
+        }
+        this.a = str;
+        this.b = new LinkedHashMap();
     }
 
-    public final h5d a(String str) {
-        String str2;
-        boolean z;
-        String str3;
-        Matcher matcher;
-        Matcher matcher2;
-        short s = this.b;
-        if (str == null) {
-            nf6.i("The given URI is null.");
-            return null;
-        }
-        if (s < 0) {
-            nf6.i("The given timeout value is negative.");
-            return null;
-        }
-        URI create = URI.create(str);
-        if (create == null) {
-            nf6.i("The given URI is null.");
-            return null;
-        }
-        if (s < 0) {
-            nf6.i("The given timeout value is negative.");
-            return null;
-        }
-        String scheme = create.getScheme();
-        String userInfo = create.getUserInfo();
-        SecureRandom secureRandom = mk7.a;
-        String host = create.getHost();
-        if (host == null) {
-            String rawAuthority = create.getRawAuthority();
-            host = (rawAuthority == null || (matcher2 = Pattern.compile("^(.*@)?([^:]+)(:\\d+)?$").matcher(rawAuthority)) == null || !matcher2.matches()) ? null : matcher2.group(2);
-            if (host == null) {
-                String uri = create.toString();
-                if (uri == null || (matcher = Pattern.compile("^\\w+://([^@/]*@)?([^:/]+)(:\\d+)?(/.*)?$").matcher(uri)) == null || !matcher.matches()) {
-                    str2 = null;
-                    int port = create.getPort();
-                    String rawPath = create.getRawPath();
-                    String rawQuery = create.getRawQuery();
-                    if (scheme != null || scheme.length() == 0) {
-                        nf6.i("The scheme part is empty.");
-                        return null;
-                    }
-                    if ("wss".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
-                        z = true;
-                    } else {
-                        if (!"ws".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
-                            nf6.i("Bad scheme: ".concat(scheme));
-                            return null;
-                        }
-                        z = false;
-                    }
-                    if (str2 == null || str2.length() == 0) {
-                        nf6.i("The host part is empty.");
-                        return null;
-                    }
-                    if (rawPath == null || rawPath.length() == 0) {
-                        str3 = "/";
-                    } else {
-                        if (!rawPath.startsWith("/")) {
-                            rawPath = "/".concat(rawPath);
-                        }
-                        str3 = rawPath;
-                    }
-                    int i = port >= 0 ? port : z ? 443 : 80;
-                    this.a.getClass();
-                    pta ptaVar = new pta(z ? SSLSocketFactory.getDefault() : SocketFactory.getDefault(), new ra(str2, i), s, null, null);
-                    ptaVar.d = 1;
-                    ptaVar.e = (short) 250;
-                    ptaVar.f = true;
-                    if (port >= 0) {
-                        str2 = str2 + ":" + port;
-                    }
-                    if (rawQuery != null) {
-                        str3 = ig4.y(str3, "?", rawQuery);
-                    }
-                    return new h5d(z, userInfo, str2, str3, ptaVar);
-                }
-                host = matcher.group(2);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(this.a);
+        for (Map.Entry entry : this.b.entrySet()) {
+            sb.append("; ");
+            sb.append((String) entry.getKey());
+            String str = (String) entry.getValue();
+            if (str != null && str.length() != 0) {
+                sb.append("=");
+                sb.append(str);
             }
         }
-        str2 = host;
-        int port2 = create.getPort();
-        String rawPath2 = create.getRawPath();
-        String rawQuery2 = create.getRawQuery();
-        if (scheme != null) {
-        }
-        nf6.i("The scheme part is empty.");
-        return null;
+        return sb.toString();
     }
 }

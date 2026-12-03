@@ -1,98 +1,88 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import java.util.concurrent.CancellationException;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class nl6 extends AnimatedPhoneNumberEditText {
-    public final /* synthetic */ byte d2;
-    public final /* synthetic */ ql6 e2;
+public final /* synthetic */ class nl6 implements h03, OnSuccessListener, OnFailureListener {
+    public final /* synthetic */ sl6 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ nl6(ql6 ql6Var, Context context, byte b) {
-        super(context);
-        this.d2 = b;
-        this.e2 = ql6Var;
+    public /* synthetic */ nl6(sl6 sl6Var) {
+        this.a = sl6Var;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        byte b = this.d2;
-        float f = 1.0f;
-        ql6 ql6Var = this.e2;
-        switch (b) {
-            case 0:
-                super.onFocusChanged(z, i, rect);
-                hz7 hz7Var = ql6Var.f;
-                if (!z && !ql6Var.b.isFocused()) {
-                    f = 0.0f;
+    @Override // h03
+    public final void k(e03 e03Var) {
+        sl6 sl6Var = this.a;
+        sl6Var.L = true;
+        String str = e03Var.c;
+        sl6Var.a.setText(str);
+        sl6Var.u(str, e03Var);
+        sl6Var.G = e03Var;
+        sl6Var.F = (byte) 0;
+        sl6Var.L = false;
+        ah7.e1().edit().putString("phone_code_last_matched_" + e03Var.c, e03Var.d).apply();
+        pl.f3(new hl6(sl6Var, (byte) 4), 300L);
+        pl6 pl6Var = sl6Var.b;
+        pl6Var.requestFocus();
+        pl6Var.setSelection(pl6Var.length());
+    }
+
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        int i;
+        sl6 sl6Var = this.a;
+        tl6 tl6Var = sl6Var.h0;
+        if (sl6Var.a0) {
+            return;
+        }
+        byte b = 1;
+        if (exc instanceof ConnectionsManager.RequestException) {
+            String message = exc.getMessage();
+            if (message != null) {
+                if (message.contains("SESSION_PASSWORD_NEEDED")) {
+                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                    i = ((e) tl6Var).currentAccount;
+                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new ml6(sl6Var, b), 10);
+                    return;
                 }
-                hz7Var.b(f, f, true);
-                if (z) {
-                    ql6Var.h0.c.setEditText(this);
-                    break;
-                }
-                break;
-            default:
-                super.onFocusChanged(z, i, rect);
-                rl6 rl6Var = ql6Var.h0;
-                hz7 hz7Var2 = ql6Var.f;
-                if (!z && !ql6Var.a.isFocused()) {
-                    f = 0.0f;
-                }
-                hz7Var2.b(f, f, true);
-                if (!z) {
-                    if (ql6Var.F == 2) {
-                        ql6Var.setCountryButtonText(null);
-                        break;
-                    }
-                } else {
-                    rl6Var.c.setEditText(this);
-                    rl6Var.c.setDispatchBackWhenEmpty(true);
-                    if (ql6Var.F == 2) {
-                        ql6Var.setCountryButtonText(of6.M0(2131742403, null));
-                        break;
-                    }
-                }
-                break;
+                boolean z = e21.a;
+                new c41(tl6Var.a0, null).f0(message, false);
+            }
+        } else if (!(exc instanceof CancellationException)) {
+            ve4.g(exc, true);
+        }
+        if (sl6Var.o()) {
+            sl6Var.t(false);
         }
     }
 
-    @Override // android.widget.TextView, android.view.View, android.view.KeyEvent.Callback
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        switch (this.d2) {
-            case 1:
-                ql6 ql6Var = this.e2;
-                nl6 nl6Var = ql6Var.a;
-                if (i == 67 && ql6Var.b.length() == 0) {
-                    nl6Var.requestFocus();
-                    nl6Var.setSelection(nl6Var.length());
-                    nl6Var.dispatchKeyEvent(keyEvent);
-                }
-                return super.onKeyDown(i, keyEvent);
-            default:
-                return super.onKeyDown(i, keyEvent);
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        TLRPC.auth_Authorization auth_authorization = (TLRPC.auth_Authorization) obj;
+        sl6 sl6Var = this.a;
+        tl6 tl6Var = sl6Var.h0;
+        if (sl6Var.a0) {
+            return;
         }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.d2) {
-            case 1:
-                if (motionEvent.getAction() == 0) {
-                    rl6 rl6Var = this.e2.h0;
-                    short s = rl6.A0;
-                    if (!rl6Var.M1(this)) {
-                        clearFocus();
-                        requestFocus();
-                    }
-                }
-                break;
+        if (auth_authorization instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
+            TLRPC.TL_help_termsOfService tL_help_termsOfService = ((TLRPC.TL_auth_authorizationSignUpRequired) auth_authorization).terms_of_service;
+            if (tL_help_termsOfService != null) {
+                tl6Var.s0 = tL_help_termsOfService;
+            }
+            tl6Var.J1(5, true, zt2.k("fromFirebasePhoneNumberVerification", true), false);
+            return;
         }
-        return super.onTouchEvent(motionEvent);
+        if (auth_authorization instanceof TLRPC.TL_auth_authorization) {
+            tl6Var.C1((TLRPC.TL_auth_authorization) auth_authorization, false);
+        } else {
+            sl6Var.t(false);
+        }
     }
 }

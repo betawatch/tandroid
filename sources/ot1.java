@@ -1,164 +1,84 @@
 // default package
 
-import android.content.Context;
+import android.animation.AnimatorSet;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.ui.ProfileActivity;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ot1 extends tra {
-    public final /* synthetic */ byte N0;
-    public final Object O0;
+public final class ot1 extends FrameLayout {
+    public float a;
+    public float b;
+    public final /* synthetic */ cw1 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ot1(Context context, AtomicReference atomicReference) {
-        super(context);
-        this.N0 = (byte) 1;
-        this.O0 = atomicReference;
+    public ot1(cw1 cw1Var, Activity activity) {
+        super(activity);
+        this.c = cw1Var;
+        setOnLongClickListener(new mt(this, (byte) 2));
     }
 
-    @Override // tra
-    public final boolean k(CharSequence charSequence) {
-        tra traVar;
-        switch (this.N0) {
-            case 1:
-                AtomicReference atomicReference = (AtomicReference) this.O0;
-                if (atomicReference != null && (traVar = (tra) atomicReference.get()) != null) {
-                    traVar.k(charSequence);
-                }
-                return l(charSequence, false);
-            default:
-                return super.k(charSequence);
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        cw1 cw1Var = this.c;
+        if (view == cw1Var.O2) {
+            canvas.save();
+            canvas.clipRect(0, 0, getMeasuredWidth(), pl.M(48.0f));
         }
-    }
-
-    @Override // tra, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.N0) {
-            case 2:
-                super.onAttachedToWindow();
-                ((e98) this.O0).s.a();
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
+        ura[] uraVarArr = cw1Var.S2;
+        if (view != uraVarArr[0] && view != uraVarArr[1]) {
+            boolean drawChild = super.drawChild(canvas, view, j);
+            if (view == cw1Var.O2) {
+                canvas.restore();
+            }
+            return drawChild;
         }
+        canvas.save();
+        canvas.clipRect(0, 0, getMeasuredWidth() - pl.M(38.0f), getMeasuredHeight());
+        boolean drawChild2 = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild2;
     }
 
-    @Override // tra, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.N0) {
-            case 2:
-                super.onDetachedFromWindow();
-                ((e98) this.O0).s.b();
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        cw1 cw1Var = this.c;
+        if (!cw1Var.P2) {
+            return;
         }
-    }
-
-    @Override // tra, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.N0) {
-            case 3:
-                int rightDrawableX = getRightDrawableX();
-                super.onDraw(canvas);
-                if (rightDrawableX != getRightDrawableX()) {
-                    ((ProfileActivity) this.O0).K3();
-                    break;
-                }
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // tra, android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.N0) {
-            case 3:
-                ProfileActivity profileActivity = (ProfileActivity) this.O0;
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                if (isFocusable()) {
-                    if (profileActivity.h != null || profileActivity.n != null) {
-                        StringBuilder sb = new StringBuilder(getText());
-                        if (profileActivity.n != null) {
-                            if (sb.length() > 0) {
-                                sb.append(", ");
-                            }
-                            sb.append(profileActivity.n);
-                        }
-                        if (profileActivity.h != null) {
-                            if (sb.length() > 0) {
-                                sb.append(", ");
-                            }
-                            sb.append(profileActivity.h);
-                        }
-                        accessibilityNodeInfo.setText(sb);
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
-        }
-    }
-
-    @Override // tra
-    public final void setTextColor(int i) {
-        switch (this.N0) {
-            case 3:
-                ProfileActivity profileActivity = (ProfileActivity) this.O0;
-                profileActivity.J5 = i;
-                super.setTextColor(lo2.f(profileActivity.G5, i, wtb.v0(wtb.G6, profileActivity.A0)));
-                break;
-            default:
-                super.setTextColor(i);
-                break;
+        int i3 = 0;
+        while (true) {
+            AnimatorSet[] animatorSetArr = cw1Var.W2;
+            if (i3 >= animatorSetArr.length) {
+                cw1Var.P2 = false;
+                return;
+            }
+            AnimatorSet animatorSet = animatorSetArr[i3];
+            if (animatorSet != null) {
+                animatorSet.start();
+            }
+            i3++;
         }
     }
 
     @Override // android.view.View
-    public final void setTranslationY(float f) {
-        tra traVar;
-        byte b = this.N0;
-        Object obj = this.O0;
-        switch (b) {
-            case 0:
-                super.setTranslationY(f);
-                bw1 bw1Var = (bw1) obj;
-                if (this == bw1Var.S2[0] && bw1Var.W2[1] != null) {
-                    if (bw1Var.c5 && f < 0.0f) {
-                        bw1Var.O2.setTranslationY(f / 2.0f);
-                        break;
-                    } else {
-                        bw1Var.O2.setTranslationY(0.0f);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                AtomicReference atomicReference = (AtomicReference) obj;
-                if (atomicReference != null && (traVar = (tra) atomicReference.get()) != null) {
-                    traVar.setTranslationY(f);
-                }
-                super.setTranslationY(f);
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.a = motionEvent.getY();
+        int action = motionEvent.getAction();
+        cw1 cw1Var = this.c;
+        if (action == 1) {
+            cw1Var.finishPreviewFragment();
+        } else if (motionEvent.getAction() == 2) {
+            float f = this.b - this.a;
+            cw1Var.movePreviewFragment(f);
+            if (f < 0.0f) {
+                this.b = this.a;
+            }
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ot1(byte b, Context context, Object obj) {
-        super(context);
-        this.N0 = b;
-        this.O0 = obj;
+        return super.onTouchEvent(motionEvent);
     }
 }

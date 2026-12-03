@@ -1,9 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface kg7 {
-    boolean b(TLRPC.TL_error tL_error);
+public final class kg7 {
+    public final int a;
+    public final int b;
+
+    public kg7(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof kg7)) {
+            return false;
+        }
+        kg7 kg7Var = (kg7) obj;
+        return this.a == kg7Var.a && this.b == kg7Var.b;
+    }
 }

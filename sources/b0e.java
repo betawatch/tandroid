@@ -11,7 +11,7 @@ import java.util.concurrent.TimeoutException;
 import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class b0e extends jvd implements hyd {
     public hyd n;
@@ -161,7 +161,7 @@ public final class b0e extends jvd implements hyd {
         try {
             executor.execute(runnable);
         } catch (Exception e) {
-            jvd.e.c().logp(Level.SEVERE, "com.google.common.util.concurrent.AbstractFuture", "executeListener", ig4.q("RuntimeException while executing runnable ", String.valueOf(runnable), " with executor ", String.valueOf(executor)), (Throwable) e);
+            jvd.e.c().logp(Level.SEVERE, "com.google.common.util.concurrent.AbstractFuture", "executeListener", en4.q("RuntimeException while executing runnable ", String.valueOf(runnable), " with executor ", String.valueOf(executor)), (Throwable) e);
         }
     }
 
@@ -170,7 +170,7 @@ public final class b0e extends jvd implements hyd {
         vud vudVar;
         vud vudVar2 = vud.d;
         if (executor == null) {
-            g7d.j("Executor was null.");
+            h7d.j("Executor was null.");
             return;
         }
         if (!isDone() && (vudVar = this.b) != vudVar2) {
@@ -246,14 +246,14 @@ public final class b0e extends jvd implements hyd {
         if (hydVar == null) {
             return null;
         }
-        String y = ig4.y("inputFuture=[", hydVar.toString(), "]");
+        String x = en4.x("inputFuture=[", hydVar.toString(), "]");
         if (scheduledFuture != null) {
             long delay = scheduledFuture.getDelay(TimeUnit.MILLISECONDS);
             if (delay > 0) {
-                return y + ", remaining delay=[" + delay + " ms]";
+                return x + ", remaining delay=[" + delay + " ms]";
             }
         }
-        return y;
+        return x;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:41:0x00a4  */
@@ -337,14 +337,14 @@ public final class b0e extends jvd implements hyd {
                     concat = str2.concat(" ");
                 }
                 if (z) {
-                    concat = np8.n(nanos2, concat, " nanoseconds ");
+                    concat = op8.n(nanos2, concat, " nanoseconds ");
                 }
                 str = concat.concat("delay)");
             }
             if (isDone()) {
                 throw new TimeoutException(str.concat(" but future completed as timeout expired"));
             }
-            throw new TimeoutException(ig4.y(str, " for ", b0eVar));
+            throw new TimeoutException(en4.x(str, " for ", b0eVar));
         }
         Object obj5 = this.a;
         if ((obj5 != null) && g(obj5)) {
@@ -473,7 +473,7 @@ public final class b0e extends jvd implements hyd {
                     concat = "Exception thrown from implementation: ".concat(String.valueOf(th2.getClass()));
                 }
                 if (concat != null) {
-                    np8.z(", info=[", concat, "]", sb);
+                    op8.z(", info=[", concat, "]", sb);
                 }
             }
             if (isDone()) {

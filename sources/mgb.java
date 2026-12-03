@@ -1,47 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import org.telegram.messenger.camera.CameraController;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class mgb implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ ngb b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ boolean d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ogb b;
 
-    public /* synthetic */ mgb(ngb ngbVar, Runnable runnable, boolean z) {
-        this.b = ngbVar;
-        this.c = runnable;
-        this.d = z;
+    public /* synthetic */ mgb(ogb ogbVar, byte b) {
+        this.a = b;
+        this.b = ogbVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        boolean z = this.d;
-        Runnable runnable = this.c;
-        ngb ngbVar = this.b;
+        ogb ogbVar = this.b;
         switch (b) {
             case 0:
-                ngbVar.g(runnable, z);
+                ohb ohbVar = ogbVar.a;
+                hd1 hd1Var = ohbVar.D0;
+                if (hd1Var != null) {
+                    hd1Var.g(false);
+                }
+                if (ohbVar.R1 && ohbVar.S1 && ohbVar.C0 != null) {
+                    ohbVar.j0(false);
+                    CameraController.getInstance().stopVideoRecording(ohbVar.C0.getCameraSessionRecording(), false, false);
+                    break;
+                }
+                break;
+            case 1:
+                ogbVar.a.J(1, true);
+                break;
+            case 2:
+                ogbVar.a.J(1, true);
                 break;
             default:
-                runnable.run();
-                nhb nhbVar = ngbVar.a;
-                ak5 ak5Var = nhbVar.U0;
-                ak5Var.a.t(of6.M0(z ? 2131744300 : 2131744301, null), false, true);
-                ak5Var.invalidate();
-                nhbVar.f(true, true);
-                nhbVar.d0(true);
-                nhbVar.J0.a(false, true);
-                nhbVar.K0.b(true, true);
-                nhbVar.i0(true, true);
+                ogbVar.a.J(1, true);
                 break;
         }
-    }
-
-    public /* synthetic */ mgb(ngb ngbVar, boolean z, Runnable runnable) {
-        this.b = ngbVar;
-        this.d = z;
-        this.c = runnable;
     }
 }

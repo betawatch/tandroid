@@ -1,406 +1,380 @@
 // default package
 
-import android.app.Activity;
+import android.content.ContentUris;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.provider.MediaStore;
+import android.text.TextUtils;
+import android.util.Size;
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import java.io.File;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public abstract class nn7 extends FrameLayout {
-    public final RectF E;
-    public final Paint F;
-    public final RectF G;
-    public final RectF H;
-    private final Path I;
-    public boolean J;
-    public final tm K;
-    public mqb L;
-    private final Path M;
-    public boolean N;
-    public final um0 a;
-    public final wa b;
-    public ArrayList c;
-    public ArrayList d;
-    public ArrayList e;
-    public int f;
-    public final nf7 h;
-    public final t51 n;
-    public final RectF r;
-    public final RectF s;
-    public final Paint w;
-    public mqb x;
-    private final Path y;
+public final class nn7 extends View implements ptb {
+    public float E;
+    public final um F;
+    public final um G;
+    public final stb a;
+    public final ImageReceiver b;
+    public final Paint c;
+    public final Paint d;
+    public final un e;
+    public boolean f;
+    public boolean h;
+    public View.OnClickListener n;
+    public final u51 r;
+    public int s;
+    public String w;
+    public float x;
+    public float y;
 
-    /* JADX WARN: Type inference failed for: r5v0, types: [in7] */
-    public nn7(Activity activity, w73 w73Var, qm0 qm0Var) {
-        super(activity);
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        final jgb jgbVar = (jgb) this;
-        this.h = new nf7(jgbVar, (byte) 4);
-        this.n = new t51(this);
-        this.r = new RectF();
-        this.s = new RectF();
-        final byte b = 1;
+    public nn7(Context context, stb stbVar) {
+        super(context);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
         Paint paint = new Paint(1);
-        this.w = paint;
-        Path path = new Path();
-        this.y = path;
-        this.E = new RectF();
-        this.F = new Paint(1);
-        this.G = new RectF();
-        this.H = new RectF();
-        this.I = new Path();
-        this.K = new tm(this, 0L, 320L, j63.h);
-        this.M = new Path();
-        this.N = true;
-        path.rewind();
-        path.moveTo(-ol.M(4.33f), -ol.M(4.33f));
-        path.lineTo(ol.M(4.33f), ol.M(4.33f));
-        path.moveTo(-ol.M(4.33f), ol.M(4.33f));
-        path.lineTo(ol.M(4.33f), -ol.M(4.33f));
-        final byte b2 = 0;
-        this.a = new um0(qm0Var, this, 0, !jgbVar.P.s0.c());
-        setPadding(ol.M(12.0f), ol.M(12.0f), ol.M(12.0f), ol.M(44.0f));
-        wa waVar = new wa(jgbVar, activity, xgc.t0, (in7) new iic() { // from class: in7
-            @Override // iic
-            public final void a(Object obj, Object obj2) {
-                byte b3 = b2;
-                int i = 0;
-                jgb jgbVar2 = jgbVar;
-                switch (b3) {
-                    case 0:
-                        ArrayList arrayList = (ArrayList) obj;
-                        kfc kfcVar = (kfc) obj2;
-                        kfcVar.M();
-                        int i2 = 0;
-                        for (int i3 = 0; i3 < jgbVar2.d.size(); i3++) {
-                            Integer num = (Integer) jgbVar2.d.get(i3);
-                            int intValue = num.intValue();
-                            vdb vdbVar = (vdb) jgbVar2.c.get(intValue);
-                            int i4 = ln7.b;
-                            bec L = bec.L(ln7.class);
-                            L.d = intValue;
-                            L.H = vdbVar;
-                            L.A = i2;
-                            L.M(jgbVar2.f == intValue);
-                            L.f = jgbVar2.e.contains(num);
-                            L.E = new w0(jgbVar2, intValue, (byte) 12);
-                            arrayList.add(L);
-                            if (jgbVar2.e.contains(num)) {
-                                i2++;
-                            }
-                        }
-                        kfcVar.L();
-                        break;
-                    default:
-                        ((Integer) obj).getClass();
-                        ArrayList arrayList2 = (ArrayList) obj2;
-                        jgbVar2.d.clear();
-                        int size = arrayList2.size();
-                        while (i < size) {
-                            Object obj3 = arrayList2.get(i);
-                            i++;
-                            jgbVar2.d.add(Integer.valueOf(((bec) obj3).d));
-                        }
-                        ol.e0(jgbVar2.b, new km7(jgbVar2, (byte) 1));
-                        break;
-                }
-            }
-        }, new zp6(jgbVar, (byte) 15), w73Var);
-        this.b = waVar;
-        waVar.g3.r = false;
-        waVar.setClipToPadding(false);
-        waVar.setClipChildren(false);
-        waVar.setPadding(ol.M(2.0f), 0, ol.M(2.0f), 0);
-        addView(waVar, sye.e(-2, ds7.E1, 85));
-        waVar.G1(true);
-        waVar.L1(new iic() { // from class: in7
-            @Override // iic
-            public final void a(Object obj, Object obj2) {
-                byte b3 = b;
-                int i = 0;
-                jgb jgbVar2 = jgbVar;
-                switch (b3) {
-                    case 0:
-                        ArrayList arrayList = (ArrayList) obj;
-                        kfc kfcVar = (kfc) obj2;
-                        kfcVar.M();
-                        int i2 = 0;
-                        for (int i3 = 0; i3 < jgbVar2.d.size(); i3++) {
-                            Integer num = (Integer) jgbVar2.d.get(i3);
-                            int intValue = num.intValue();
-                            vdb vdbVar = (vdb) jgbVar2.c.get(intValue);
-                            int i4 = ln7.b;
-                            bec L = bec.L(ln7.class);
-                            L.d = intValue;
-                            L.H = vdbVar;
-                            L.A = i2;
-                            L.M(jgbVar2.f == intValue);
-                            L.f = jgbVar2.e.contains(num);
-                            L.E = new w0(jgbVar2, intValue, (byte) 12);
-                            arrayList.add(L);
-                            if (jgbVar2.e.contains(num)) {
-                                i2++;
-                            }
-                        }
-                        kfcVar.L();
-                        break;
-                    default:
-                        ((Integer) obj).getClass();
-                        ArrayList arrayList2 = (ArrayList) obj2;
-                        jgbVar2.d.clear();
-                        int size = arrayList2.size();
-                        while (i < size) {
-                            Object obj3 = arrayList2.get(i);
-                            i++;
-                            jgbVar2.d.add(Integer.valueOf(((bec) obj3).d));
-                        }
-                        ol.e0(jgbVar2.b, new km7(jgbVar2, (byte) 1));
-                        break;
-                }
-            }
-        }, true);
-        d(false, false);
-        setWillNotDraw(false);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        un unVar = new un(false, false, false);
+        this.e = unVar;
+        this.r = new u51(this);
+        this.s = -1;
+        k63 k63Var = k63.h;
+        this.F = new um(this, 0L, 320L, k63Var);
+        this.G = new um(this, 0L, 320L, k63Var);
+        unVar.setCallback(this);
+        unVar.u(-1);
+        unVar.b = 17;
+        unVar.w(pl.M(16.0f));
+        unVar.x(pl.p1("fonts/num.otf"));
+        unVar.N = pl.q.x;
+        unVar.n(0.65f, 480L, k63Var);
+        unVar.B = 0.35f;
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setColor(-1);
+        this.a = stbVar;
+        paint2.setColor(wtb.v0(wtb.Fi, stbVar));
+        imageReceiver.q0(pl.M(6.0f));
+        d5f.a(this);
     }
 
-    public abstract void a(um0 um0Var, Canvas canvas, RectF rectF, float f);
-
-    public final void b(Canvas canvas, RectF rectF, float f, float f2) {
-        if (f2 < 1.0f) {
-            canvas.saveLayerAlpha(rectF, (int) (255.0f * f2), 31);
+    public final void a(int i, int i2, final wdb wdbVar) {
+        String str;
+        if (this.s != i) {
+            this.w = null;
+            this.b.f();
+            this.s = i;
         }
-        boolean c = ((jgb) this).P.s0.c();
-        Paint paint = this.F;
-        um0 um0Var = this.a;
-        if (c) {
-            a(um0Var, canvas, rectF, f);
-            paint.setAlpha(38);
-            canvas.drawRoundRect(rectF, f, f, paint);
-        } else {
-            Paint[] d = um0Var.d();
-            if (d[1] == null) {
-                paint.setAlpha(128);
-                canvas.drawRoundRect(rectF, f, f, paint);
-            } else {
-                Paint paint2 = d[0];
-                if (paint2 != null) {
-                    canvas.drawRoundRect(rectF, f, f, paint2);
+        final byte b = 1;
+        final byte b2 = 0;
+        this.e.t(Integer.toString(i2 + 1), false, true);
+        File file = wdbVar.O0;
+        if (file != null) {
+            if (TextUtils.equals(this.w, file.getPath())) {
+                return;
+            }
+            this.w = wdbVar.O0.getPath();
+            Utilities.g.b(new Runnable(this) { // from class: kn7
+                public final /* synthetic */ nn7 b;
+
+                {
+                    this.b = this;
                 }
-                Paint paint3 = d[1];
-                if (paint3 != null) {
-                    canvas.drawRoundRect(rectF, f, f, paint3);
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b3 = b2;
+                    wdb wdbVar2 = wdbVar;
+                    final nn7 nn7Var = this.b;
+                    final byte b4 = 0;
+                    final byte b5 = 1;
+                    switch (b3) {
+                        case 0:
+                            BitmapFactory.Options options = new BitmapFactory.Options();
+                            options.inJustDecodeBounds = true;
+                            BitmapFactory.decodeFile(wdbVar2.O0.getPath(), options);
+                            wdb.B(options, pl.M(94.0f));
+                            options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                            options.inDither = true;
+                            options.inJustDecodeBounds = false;
+                            final Bitmap decodeFile = BitmapFactory.decodeFile(wdbVar2.O0.getPath(), options);
+                            pl.e3(new Runnable() { // from class: ln7
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b6 = b5;
+                                    Bitmap bitmap = decodeFile;
+                                    nn7 nn7Var2 = nn7Var;
+                                    switch (b6) {
+                                        case 0:
+                                            nn7Var2.b.f0(bitmap);
+                                            break;
+                                        default:
+                                            nn7Var2.b.f0(bitmap);
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                        default:
+                            BitmapFactory.Options options2 = new BitmapFactory.Options();
+                            options2.inJustDecodeBounds = true;
+                            BitmapFactory.decodeFile(wdbVar2.L.getPath(), options2);
+                            wdb.B(options2, pl.M(94.0f));
+                            options2.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                            options2.inDither = true;
+                            options2.inJustDecodeBounds = false;
+                            final Bitmap decodeFile2 = BitmapFactory.decodeFile(wdbVar2.L.getPath(), options2);
+                            pl.e3(new Runnable() { // from class: ln7
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b6 = b4;
+                                    Bitmap bitmap = decodeFile2;
+                                    nn7 nn7Var2 = nn7Var;
+                                    switch (b6) {
+                                        case 0:
+                                            nn7Var2.b.f0(bitmap);
+                                            break;
+                                        default:
+                                            nn7Var2.b.f0(bitmap);
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                    }
                 }
-                paint.setAlpha((int) (f2 * 51.0f));
-                canvas.drawRoundRect(rectF, f, f, paint);
+            });
+            return;
+        }
+        if (!wdbVar.K) {
+            File file2 = wdbVar.L;
+            if (file2 == null || TextUtils.equals(this.w, file2.getPath())) {
+                return;
+            }
+            this.w = wdbVar.L.getPath();
+            Utilities.g.b(new Runnable(this) { // from class: kn7
+                public final /* synthetic */ nn7 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b3 = b;
+                    wdb wdbVar2 = wdbVar;
+                    final nn7 nn7Var = this.b;
+                    final byte b4 = 0;
+                    final byte b5 = 1;
+                    switch (b3) {
+                        case 0:
+                            BitmapFactory.Options options = new BitmapFactory.Options();
+                            options.inJustDecodeBounds = true;
+                            BitmapFactory.decodeFile(wdbVar2.O0.getPath(), options);
+                            wdb.B(options, pl.M(94.0f));
+                            options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                            options.inDither = true;
+                            options.inJustDecodeBounds = false;
+                            final Bitmap decodeFile = BitmapFactory.decodeFile(wdbVar2.O0.getPath(), options);
+                            pl.e3(new Runnable() { // from class: ln7
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b6 = b5;
+                                    Bitmap bitmap = decodeFile;
+                                    nn7 nn7Var2 = nn7Var;
+                                    switch (b6) {
+                                        case 0:
+                                            nn7Var2.b.f0(bitmap);
+                                            break;
+                                        default:
+                                            nn7Var2.b.f0(bitmap);
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                        default:
+                            BitmapFactory.Options options2 = new BitmapFactory.Options();
+                            options2.inJustDecodeBounds = true;
+                            BitmapFactory.decodeFile(wdbVar2.L.getPath(), options2);
+                            wdb.B(options2, pl.M(94.0f));
+                            options2.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                            options2.inDither = true;
+                            options2.inJustDecodeBounds = false;
+                            final Bitmap decodeFile2 = BitmapFactory.decodeFile(wdbVar2.L.getPath(), options2);
+                            pl.e3(new Runnable() { // from class: ln7
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b6 = b4;
+                                    Bitmap bitmap = decodeFile2;
+                                    nn7 nn7Var2 = nn7Var;
+                                    switch (b6) {
+                                        case 0:
+                                            nn7Var2.b.f0(bitmap);
+                                            break;
+                                        default:
+                                            nn7Var2.b.f0(bitmap);
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                    }
+                }
+            });
+            return;
+        }
+        Bitmap bitmap = wdbVar.M0;
+        if (bitmap == null) {
+            bitmap = null;
+        }
+        if (bitmap == null && (str = wdbVar.N) != null && str.startsWith("vthumb://")) {
+            if (TextUtils.equals(this.w, wdbVar.N)) {
+                return;
+            }
+            String str2 = wdbVar.N;
+            this.w = str2;
+            long parseLong = Long.parseLong(str2.substring(9));
+            if (bitmap == null && Build.VERSION.SDK_INT >= 29) {
+                try {
+                    bitmap = getContext().getContentResolver().loadThumbnail(wdbVar.K ? ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, parseLong) : ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, parseLong), new Size(pl.M(94.0f), pl.M(112.0f)), null);
+                } catch (Exception unused) {
+                }
             }
         }
-        if (f2 < 1.0f) {
-            canvas.restore();
-        }
+        this.b.f0(bitmap);
     }
 
-    public final int c(int i) {
-        if (!this.d.contains(Integer.valueOf(i))) {
-            return -1;
+    public final void b(boolean z, boolean z2) {
+        if (this.f == z) {
+            return;
         }
-        int i2 = 0;
-        for (int i3 = 0; i3 < Math.min(i, this.c.size()); i3++) {
-            if (this.d.contains(Integer.valueOf(i3))) {
-                i2++;
-            }
+        this.f = z;
+        if (!z2) {
+            this.F.a(z);
         }
-        return i2;
+        invalidate();
     }
 
-    public final void d(boolean z, boolean z2) {
-        if (this.N != z) {
-            this.N = z;
-            wa waVar = this.b;
-            waVar.animate().cancel();
-            if (z2) {
-                waVar.setVisibility(0);
-                np8.t(waVar.animate().alpha(z ? 1.0f : 0.0f).scaleX(z ? 1.0f : 0.65f).scaleY(z ? 1.0f : 0.65f).setListener(new zh4((byte) 16, this, z)).setUpdateListener(new xh4((Object) this, (byte) 29)), j63.h, 360L);
-            } else {
-                waVar.setVisibility(z ? 0 : 8);
-                waVar.setAlpha(z ? 1.0f : 0.0f);
-                waVar.setScaleX(z ? 1.0f : 0.65f);
-                waVar.setScaleY(z ? 1.0f : 0.65f);
-                invalidate();
-            }
-            if (z && this.J) {
-                this.J = false;
-                invalidate();
-            }
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
+    @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        float a = this.n.a(0.1f);
-        canvas.save();
-        float width = getWidth() - ol.M(42.0f);
-        float height = getHeight() - ol.M(34.0f);
-        float width2 = getWidth() - ol.M(12.0f);
-        float height2 = getHeight() - ol.M(4.0f);
-        RectF rectF = this.r;
-        rectF.set(width, height, width2, height2);
-        RectF rectF2 = this.s;
-        rectF2.set(rectF);
-        rectF2.inset(-ol.M(8.0f), -ol.M(8.0f));
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        b(canvas, rectF, rectF.width() / 2.0f, 1.0f);
-        float M = ol.M(2.0f);
-        Paint paint = this.w;
-        paint.setStrokeWidth(M);
-        paint.setAlpha(ds7.d4);
-        canvas.drawCircle(rectF.centerX(), rectF.centerY(), (rectF.width() / 2.0f) - ol.M(0.9f), paint);
-        mqb mqbVar = this.x;
-        wa waVar = this.b;
-        if (mqbVar != null) {
-            mqbVar.c(rectF.centerX() - (this.x.c / 2.0f), rectF.centerY() - ol.M(0.6f), 1.0f - waVar.getAlpha(), -1, canvas);
-        }
-        if (waVar.getAlpha() > 0.0f) {
-            canvas.save();
-            canvas.translate(rectF.centerX(), rectF.centerY());
-            paint.setAlpha((int) (waVar.getAlpha() * 255.0f));
-            canvas.drawPath(this.y, paint);
-            canvas.restore();
-        }
-        canvas.restore();
-        if (this.L != null) {
-            float d = this.K.d(this.J);
-            if (d > 0.0f) {
-                float S1 = ol.S1(0.6f, 1.0f, d);
-                float j = this.L.j() + ol.M(11.0f) + ol.M(11.0f);
-                float M2 = ol.M(32.0f);
-                float f = rectF.right - j;
-                float M3 = (rectF.top - ol.M(9.66f)) - M2;
-                float f2 = rectF.right;
-                float M4 = rectF.top - ol.M(9.66f);
-                RectF rectF3 = this.G;
-                rectF3.set(f, M3, f2, M4);
-                rectF3.set(rectF3.right - (rectF3.width() * S1), rectF3.bottom - (rectF3.height() * S1), rectF3.right, rectF3.bottom);
-                rectF3.offset(0.0f, (1.0f - d) * ol.M(4.0f));
-                this.I.rewind();
-                float M5 = ol.M(8.0f);
-                float f3 = rectF3.left;
-                float f4 = rectF3.top;
-                RectF rectF4 = this.H;
-                rectF4.set(f3, f4, f3 + M5, f4 + M5);
-                this.I.arcTo(rectF4, 180.0f, 90.0f, false);
-                float f5 = rectF3.right;
-                float f6 = rectF3.top;
-                rectF4.set(f5 - M5, f6, f5, f6 + M5);
-                this.I.arcTo(rectF4, 270.0f, 90.0f, false);
-                float f7 = rectF3.right;
-                float f8 = rectF3.bottom;
-                rectF4.set(f7 - M5, f8 - M5, f7, f8);
-                this.I.arcTo(rectF4, 0.0f, 90.0f, false);
-                this.I.lineTo(rectF3.right - ol.M(8.0f), rectF3.bottom);
-                this.I.lineTo(rectF3.right - ol.M(14.5f), rectF3.bottom + ol.M(5.66f));
-                this.I.lineTo(rectF3.right - ol.M(21.0f), rectF3.bottom);
-                float f9 = rectF3.left;
-                float f10 = rectF3.bottom;
-                rectF4.set(f9, f10 - M5, f9 + M5, f10);
-                this.I.arcTo(rectF4, 90.0f, 90.0f, false);
-                this.I.close();
-                rectF3.bottom += ol.M(5.66f);
-                canvas.save();
-                canvas.clipPath(this.I);
-                b(canvas, rectF3, M5, d);
-                canvas.restore();
-                canvas.save();
-                canvas.scale(S1, S1, rectF3.right, rectF3.bottom);
-                this.L.c((rectF.right - j) + ol.M(11.0f), (rectF.top - ol.M(9.66f)) - (M2 / 2.0f), d, -1, canvas);
-                canvas.restore();
-            }
-        }
         super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        wa waVar = this.b;
-        if (view != waVar) {
-            return super.drawChild(canvas, view, j);
+        float M = pl.M(2.0f);
+        float M2 = pl.M(4.0f);
+        float M3 = pl.M(94.0f);
+        float M4 = pl.M(112.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.i0(M, M2, M3, M4);
+        imageReceiver.h(canvas, null);
+        float M5 = pl.M(1.5f);
+        Paint paint = this.c;
+        paint.setStrokeWidth(M5);
+        float d = this.F.d(this.f);
+        if (d > 0.0f) {
+            RectF rectF = pl.P;
+            rectF.set(pl.M(2.0f), pl.M(4.0f), pl.M(96.0f), pl.M(116.0f));
+            paint.setAlpha((int) (d * 255.0f));
+            canvas.drawRoundRect(rectF, pl.M(6.0f), pl.M(6.0f), paint);
         }
-        float x = waVar.getX();
-        float y = waVar.getY();
-        float x2 = waVar.getX() + waVar.getWidth();
-        float y2 = waVar.getY() + waVar.getHeight();
-        RectF rectF = this.E;
-        rectF.set(x, y, x2, y2);
-        ol.f3(rectF, waVar.getScaleX(), waVar.getPivotX() + waVar.getX(), waVar.getPivotY() + waVar.getY());
-        b(canvas, rectF, ol.M(10.0f), waVar.getAlpha());
-        this.M.rewind();
-        this.M.addRoundRect(rectF, ol.M(10.0f), ol.M(10.0f), Path.Direction.CW);
+        this.x = (getWidth() - pl.M(17.163f)) - pl.M(3.0f);
+        this.y = pl.M(3.0f) + pl.M(17.833f);
+        this.E = pl.M(12.833f);
+        float d2 = this.G.d(this.h);
+        float a = this.r.a(0.075f);
         canvas.save();
-        canvas.clipPath(this.M);
-        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.scale(a, a, this.x, this.y);
+        if (d2 > 0.0f) {
+            Paint paint2 = this.d;
+            paint2.setAlpha((int) (d2 * 255.0f));
+            canvas.drawCircle(this.x, this.y, this.E, paint2);
+        }
+        paint.setAlpha(es7.d4);
+        canvas.drawCircle(this.x, this.y, this.E - pl.M(1.0f), paint);
+        if (d2 > 0.0f) {
+            float f = this.x;
+            float f2 = this.E;
+            float f3 = this.y;
+            un unVar = this.e;
+            unVar.o(f - f2, f3, f + f2, f3);
+            unVar.C = (int) (d2 * 255.0f);
+            unVar.draw(canvas);
+        }
         canvas.restore();
-        return drawChild;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        wa waVar = this.b;
-        waVar.setPivotX(waVar.getWidth() - ol.M(15.0f));
-        waVar.setPivotY(waVar.getHeight());
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.I();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b.K();
+    }
+
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(176.0f), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pl.M(98.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(120.0f), TLObject.FLAG_30));
     }
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean contains = this.r.contains(motionEvent.getX(), motionEvent.getY());
+        View.OnClickListener onClickListener;
+        boolean z = motionEvent.getX() >= this.x - ((float) pl.M(14.0f)) && motionEvent.getX() <= this.x + ((float) pl.M(14.0f)) && motionEvent.getY() >= this.y - ((float) pl.M(14.0f)) && motionEvent.getY() <= this.y + ((float) pl.M(14.0f));
         int action = motionEvent.getAction();
-        t51 t51Var = this.n;
+        u51 u51Var = this.r;
         if (action == 0) {
-            t51Var.c(contains);
-            if (this.N && !contains) {
-                if (!this.E.contains(motionEvent.getX(), motionEvent.getY())) {
-                    d(false, true);
-                    return true;
-                }
-            }
-        } else if (motionEvent.getAction() == 2) {
-            if (!contains) {
-                t51Var.c(false);
-            }
+            u51Var.c(z);
         } else if (motionEvent.getAction() == 1) {
-            if (t51Var.i) {
-                d(!this.N, true);
+            if (u51Var.i && z && (onClickListener = this.n) != null) {
+                onClickListener.onClick(this);
             }
-            t51Var.c(false);
+            u51Var.c(false);
         } else if (motionEvent.getAction() == 3) {
-            t51Var.c(false);
+            u51Var.c(false);
         }
-        return t51Var.i || super.onTouchEvent(motionEvent);
+        return u51Var.i || super.onTouchEvent(motionEvent);
     }
 
-    public void setSelected(int i) {
-        if (this.f == i) {
-            return;
+    public void setOnCheckboxClick(View.OnClickListener onClickListener) {
+        this.n = onClickListener;
+    }
+
+    public void setPosition(int i) {
+        this.e.t(i < 0 ? "" : Integer.toString(i + 1), true, true);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        try {
+            this.d.setColor(wtb.v0(wtb.Fi, this.a));
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
-        this.f = i;
-        ol.e0(this.b, new gr0(this, i, (byte) 2));
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.e || super.verifyDrawable(drawable);
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

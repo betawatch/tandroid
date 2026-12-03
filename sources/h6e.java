@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class h6e implements Iterable, Serializable {
     public static final h6e c = new h6e(pee.b);
@@ -26,14 +26,14 @@ public class h6e implements Iterable, Serializable {
             return i4;
         }
         if (i < 0) {
-            xt3.g(ig4.n(i, "Beginning index: ", " < 0"));
+            yt3.g(en4.n(i, "Beginning index: ", " < 0"));
             return 0;
         }
         if (i2 < i) {
-            xt3.g(z00.h(i, i2, "Beginning index larger than ending index: ", ", "));
+            yt3.g(a10.h(i, i2, "Beginning index larger than ending index: ", ", "));
             return 0;
         }
-        xt3.g(z00.h(i2, i3, "End index: ", " >= "));
+        yt3.g(a10.h(i2, i3, "End index: ", " >= "));
         return 0;
     }
 
@@ -61,11 +61,11 @@ public class h6e implements Iterable, Serializable {
             if (i == 0 || i2 == 0 || i == i2) {
                 int j = j();
                 if (j > h6eVar.j()) {
-                    g7d.c(j, j());
+                    h7d.c(j, j());
                     return false;
                 }
                 if (j > h6eVar.j()) {
-                    nf6.i(z00.h(j, h6eVar.j(), "Ran off end of other: 0, ", ", "));
+                    pf6.i(a10.h(j, h6eVar.j(), "Ran off end of other: 0, ", ", "));
                     return false;
                 }
                 byte[] bArr = h6eVar.b;
@@ -110,7 +110,7 @@ public class h6e implements Iterable, Serializable {
 
     @Override // java.lang.Iterable
     public final /* synthetic */ Iterator iterator() {
-        return new i61(this);
+        return new j61(this);
     }
 
     public int j() {
@@ -133,6 +133,6 @@ public class h6e implements Iterable, Serializable {
         sb.append(" size=");
         sb.append(j);
         sb.append(" contents=\"");
-        return z00.k(sb, concat, "\">");
+        return a10.k(sb, concat, "\">");
     }
 }

@@ -1,30 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public abstract class ny0 extends lz0 {
-    public final LinearLayout O1;
-    public FrameLayout P1;
-    public a61 Q1;
+public final class ny0 extends View {
+    public int a;
 
-    public ny0(Context context, rtb rtbVar) {
-        super(context, null, false, false, rtbVar);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.O1 = linearLayout;
-        linearLayout.setOrientation(1);
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 
-    @Override // lz0
-    public final CharSequence E0() {
-        return null;
-    }
-
-    @Override // ky0, android.app.Dialog
-    public final void setTitle(CharSequence charSequence) {
-        this.k1.setTitle(charSequence);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
     }
 }

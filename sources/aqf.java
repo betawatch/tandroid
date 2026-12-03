@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class aqf implements krf {
     public static final aqf b = new aqf(0);
@@ -15,13 +15,13 @@ public final class aqf implements krf {
         switch (this.a) {
             case 0:
                 if (!cqf.class.isAssignableFrom(cls)) {
-                    nf6.i("Unsupported message type: ".concat(cls.getName()));
+                    pf6.i("Unsupported message type: ".concat(cls.getName()));
                     return null;
                 }
                 try {
                     return (zrf) cqf.k(cls.asSubclass(cqf.class)).h(3, null);
                 } catch (Exception e) {
-                    qkc.f("Unable to get message info for ".concat(cls.getName()), e);
+                    rkc.f("Unable to get message info for ".concat(cls.getName()), e);
                     return null;
                 }
             default:

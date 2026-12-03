@@ -1,13 +1,12 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zgc implements pic {
+public final /* synthetic */ class zgc implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ UserInfoActivity b;
 
@@ -16,33 +15,26 @@ public final /* synthetic */ class zgc implements pic {
         this.b = userInfoActivity;
     }
 
-    @Override // pic
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
         UserInfoActivity userInfoActivity = this.b;
         switch (b) {
             case 0:
-                userInfoActivity.K = (TL_account.TL_birthday) obj;
+                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
+                break;
+            case 1:
                 wa waVar = userInfoActivity.y;
                 if (waVar != null) {
                     waVar.g3.O(true);
+                    break;
                 }
-                userInfoActivity.f0(true);
+                break;
+            case 2:
+                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
                 break;
             default:
-                TLRPC.Chat chat = (TLRPC.Chat) obj;
-                if (userInfoActivity.L != chat) {
-                    userInfoActivity.L = chat;
-                    if (chat != null) {
-                        wt2.v(null, 2131751190, b41.b0(userInfoActivity), R.raw.contact_check, 36);
-                    }
-                    userInfoActivity.f0(true);
-                    wa waVar2 = userInfoActivity.y;
-                    if (waVar2 != null) {
-                        waVar2.g3.O(true);
-                        break;
-                    }
-                }
+                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
                 break;
         }
     }

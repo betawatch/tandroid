@@ -11,7 +11,7 @@ import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class pid implements Map, Serializable, j$.util.Map {
     public final /* synthetic */ byte a;
@@ -643,7 +643,7 @@ public abstract class pid implements Map, Serializable, j$.util.Map {
             case 0:
                 int i = ((fkd) this).h;
                 if (i < 0) {
-                    nf6.i(cn9.k(i, "size cannot be negative but was: "));
+                    pf6.i(ep9.j(i, "size cannot be negative but was: "));
                     return null;
                 }
                 StringBuilder sb = new StringBuilder((int) Math.min(i << 3, 1073741824L));
@@ -696,7 +696,7 @@ public abstract class pid implements Map, Serializable, j$.util.Map {
             case 3:
                 int i2 = ((ztd) this).h;
                 if (i2 < 0) {
-                    nf6.i(cn9.k(i2, "size cannot be negative but was: "));
+                    pf6.i(ep9.j(i2, "size cannot be negative but was: "));
                     return null;
                 }
                 StringBuilder sb4 = new StringBuilder((int) Math.min(i2 << 3, 1073741824L));
@@ -717,7 +717,7 @@ public abstract class pid implements Map, Serializable, j$.util.Map {
             case 4:
                 int i3 = ((hie) this).h;
                 if (i3 < 0) {
-                    nf6.i(cn9.k(i3, "size cannot be negative but was: "));
+                    pf6.i(ep9.j(i3, "size cannot be negative but was: "));
                     return null;
                 }
                 StringBuilder sb5 = new StringBuilder((int) Math.min(i3 << 3, 1073741824L));

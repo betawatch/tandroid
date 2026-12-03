@@ -1,64 +1,50 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.Iterator;
+import java.io.EOFException;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rq3 implements Handler.Callback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class rq3 implements v7c {
+    public final byte[] a = new byte[TLObject.FLAG_12];
 
-    public /* synthetic */ rq3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override // v7c
+    public final void b(d38 d38Var, int i, int i2) {
+        d38Var.O(i);
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((vq3) obj).handleMessage(message);
-                return true;
-            case 1:
-                bc6 bc6Var = (bc6) obj;
-                zb6 zb6Var = bc6Var.c;
-                zb6Var.getClass();
-                Iterator it = bc6Var.d.iterator();
-                while (it.hasNext()) {
-                    ac6 ac6Var = (ac6) it.next();
-                    if (!ac6Var.d && ac6Var.c) {
-                        cn4 f = ac6Var.b.f();
-                        ac6Var.b = new l41();
-                        ac6Var.c = false;
-                        zb6Var.b(ac6Var.a, f);
-                    }
-                    smb smbVar = bc6Var.b;
-                    smbVar.getClass();
-                    if (smbVar.a.hasMessages(1)) {
-                        return true;
-                    }
-                }
-                return true;
-            default:
-                na0 na0Var = (na0) obj;
-                int i = message.what;
-                if (i == 1) {
-                    ((qjb) na0Var.g).a();
-                } else if (i == 2) {
-                    ((rjb) na0Var.h).a();
-                } else if (i == 3) {
-                    ((sjb) na0Var.i).a();
-                } else {
-                    if (i != 4) {
-                        return false;
-                    }
-                    ((tjb) na0Var.j).a();
-                }
-                return true;
+    @Override // v7c
+    public final int c(z83 z83Var, int i, boolean z) {
+        byte[] bArr = this.a;
+        int read = z83Var.read(bArr, 0, Math.min(bArr.length, i));
+        if (read != -1) {
+            return read;
         }
+        if (z) {
+            return -1;
+        }
+        throw new EOFException();
+    }
+
+    @Override // v7c
+    public final /* synthetic */ void e(int i, d38 d38Var) {
+        zzb.b(this, d38Var, i);
+    }
+
+    @Override // v7c
+    public final int f(z83 z83Var, int i, boolean z) {
+        return c(z83Var, i, z);
+    }
+
+    @Override // v7c
+    public final void d(long j) {
+    }
+
+    @Override // v7c
+    public final void g(er4 er4Var) {
+    }
+
+    @Override // v7c
+    public final void a(long j, int i, int i2, int i3, u7c u7cVar) {
     }
 }

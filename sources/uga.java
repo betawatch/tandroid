@@ -1,30 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uga implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fha b;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class uga {
+    public final e40 a;
+    public final i10 b;
+    public final long c;
+    public final double d;
+    public final double e;
+    public final int f;
 
-    public /* synthetic */ uga(fha fhaVar, byte b) {
-        this.a = b;
-        this.b = fhaVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fha fhaVar = this.b;
-        switch (b) {
-            case 0:
-                fhaVar.c0();
-                break;
-            case 1:
-                k11.u(fhaVar.getParentActivity(), of6.M0(2131752111, null));
-                break;
-            default:
-                fhaVar.c.g3.O(true);
-                break;
-        }
+    public uga(long j, e40 e40Var, i10 i10Var, double d, double d2, int i) {
+        this.c = j;
+        this.a = e40Var;
+        this.b = i10Var;
+        this.d = d;
+        this.e = d2;
+        this.f = i;
     }
 }

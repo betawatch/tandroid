@@ -1,63 +1,46 @@
 // default package
 
-import java.util.ArrayList;
+import j$.util.Objects;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class fta implements xj7 {
-    public final ArrayList a;
+public final class fta {
+    public final long a;
+    public final long b;
+    public final int c;
 
-    public fta(ArrayList arrayList) {
-        this.a = arrayList;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            long j = ((eta) arrayList.get(0)).b;
-            int i = 1;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                if (((eta) arrayList.get(i)).a < j) {
-                    z = true;
-                    break;
-                } else {
-                    j = ((eta) arrayList.get(i)).b;
-                    i++;
-                }
-            }
-        }
-        v2f.f(!z);
-    }
-
-    @Override // xj7
-    public final cr4 a() {
-        return null;
-    }
-
-    @Override // xj7
-    public final byte[] c() {
-        return null;
+    public fta(long j, int i, long j2) {
+        v2f.f(j < j2);
+        this.a = j;
+        this.b = j2;
+        this.c = i;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj == null || fta.class != obj.getClass()) {
-            return false;
+        if (obj != null && fta.class == obj.getClass()) {
+            fta ftaVar = (fta) obj;
+            if (this.a == ftaVar.a && this.b == ftaVar.b && this.c == ftaVar.c) {
+                return true;
+            }
         }
-        return this.a.equals(((fta) obj).a);
+        return false;
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
     }
 
     public final String toString() {
-        return "SlowMotion: segments=" + this.a;
-    }
-
-    @Override // xj7
-    public final void b(hx6 hx6Var) {
+        String str = hic.a;
+        Locale locale = Locale.US;
+        StringBuilder o = op8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
+        o.append(this.b);
+        o.append(", speedDivisor=");
+        o.append(this.c);
+        return o.toString();
     }
 }

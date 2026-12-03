@@ -1,41 +1,120 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ac3 implements yb6, bc9 {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ac3 implements ac6 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ac3(bk bkVar, int i, hl8 hl8Var, hl8 hl8Var2) {
-        this.b = bkVar;
-        this.a = i;
-    }
-
-    @Override // bc9
-    public final boolean c(int i, View view) {
-        p99 p99Var;
-        q99 q99Var = (q99) this.b;
-        if (this.a == 5 || (p99Var = q99Var.h0) == null || !(view instanceof o99)) {
-            return false;
-        }
-        p99Var.k(q99Var, ((o99) view).e, true, false);
-        return true;
-    }
-
-    @Override // yb6
+    @Override // ac6
     public final void invoke(Object obj) {
-        bk bkVar = (bk) this.b;
-        ck ckVar = (ck) obj;
-        ckVar.getClass();
-        ckVar.y(bkVar, this.a);
+        dk dkVar = (dk) obj;
+        switch (this.a) {
+            case 0:
+                dkVar.getClass();
+                break;
+            case 1:
+                dkVar.getClass();
+                break;
+            case 2:
+                dkVar.getClass();
+                break;
+            case 3:
+                dkVar.getClass();
+                break;
+            case 4:
+                dkVar.getClass();
+                break;
+            case 5:
+                dkVar.getClass();
+                break;
+            case 6:
+                dkVar.getClass();
+                break;
+            case 7:
+                dkVar.getClass();
+                break;
+            case 8:
+                dkVar.getClass();
+                break;
+            case 9:
+                dkVar.getClass();
+                break;
+            case 10:
+                dkVar.getClass();
+                break;
+            case 11:
+                dkVar.getClass();
+                break;
+            case 12:
+                dkVar.getClass();
+                break;
+            case 13:
+                dkVar.getClass();
+                break;
+            case 14:
+                dkVar.getClass();
+                break;
+            case 15:
+                dkVar.getClass();
+                break;
+            case 16:
+                dkVar.getClass();
+                break;
+            case 17:
+                dkVar.getClass();
+                break;
+            case 18:
+                dkVar.getClass();
+                break;
+            case 19:
+                dkVar.getClass();
+                break;
+            case 20:
+                dkVar.getClass();
+                break;
+            case 21:
+                dkVar.getClass();
+                break;
+            case 22:
+                dkVar.getClass();
+                break;
+            case 23:
+                dkVar.getClass();
+                break;
+            case 24:
+                dkVar.getClass();
+                break;
+            case 25:
+                dkVar.getClass();
+                break;
+            case 26:
+                dkVar.getClass();
+                break;
+            case 27:
+                dkVar.getClass();
+                break;
+            case 28:
+                dkVar.getClass();
+                break;
+            default:
+                dkVar.getClass();
+                break;
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ac3(q99 q99Var, int i) {
-        this.b = q99Var;
-        this.a = i;
+    public /* synthetic */ ac3(ck ckVar, int i, byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ ac3(ck ckVar, byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ ac3(ck ckVar, Object obj, Object obj2, byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ ac3(ck ckVar, String str, long j, long j2) {
+        this.a = (byte) 6;
     }
 }

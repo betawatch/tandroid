@@ -1,27 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class o0d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r0d b;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ o0d(r0d r0dVar, byte b) {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class o0d implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s0d b;
+
+    public /* synthetic */ o0d(s0d s0dVar, byte b) {
         this.a = b;
-        this.b = r0dVar;
+        this.b = s0dVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qic
+    public final void a(Object obj) {
+        l7 l7Var;
         byte b = this.a;
-        r0d r0dVar = this.b;
+        s0d s0dVar = this.b;
         switch (b) {
             case 0:
-                r0dVar.e0 = null;
+                s0dVar.f0((String) obj);
                 break;
             default:
-                r0dVar.getClass();
-                b41.b0(r0dVar).N(of6.M0(2131745576, null), of6.M0(2131751062, null)).j();
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!s0dVar.isFinished && (l7Var = s0dVar.O) != null) {
+                    if (user != null) {
+                        pl.v1(l7Var);
+                        s0dVar.m0(null, user);
+                        break;
+                    } else {
+                        pl.e3(new p0d(s0dVar, (byte) 1));
+                        break;
+                    }
+                }
                 break;
         }
     }

@@ -1,65 +1,54 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPPendingCall;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kx2 implements zr7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class kx2 extends LinearLayout {
+    public final bf0 a;
 
-    public /* synthetic */ kx2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public kx2(Context context) {
+        super(context);
+        setOrientation(1);
+        bf0 bf0Var = new bf0(context);
+        this.a = bf0Var;
+        bf0Var.setImageDrawable(new af6(bf0Var, "m418 282.6c13.4-21.1 20.2-44.9 20.2-70.8 0-88.3-79.8-175.3-178.9-175.3-100.1 0-178.9 88-178.9 175.3 0 46.6 16.9 73.1 29.1 86.1-19.3 23.4-30.9 52.3-34.6 86.1-2.5 22.7 3.2 41.4 17.4 57.3 14.3 16 51.7 35 148.1 35 41.2 0 119.9-5.3 156.7-18.3 49.5-17.4 59.2-41.1 59.2-76.2 0-41.5-12.9-74.8-38.3-99.2z", pl.M(110.0f), pl.M(110.0f)));
+        if (!pl.Q1()) {
+            addView(bf0Var, sye.r(es7.u1, es7.u1, 49));
+        }
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        uub.X(textView, wtb.G6, null);
+        textView.setGravity(1);
+        textView.setText(qf6.M0(2131747937, null));
+        textView.setTypeface(pl.o());
+        addView(textView, sye.t(-2, -2, 49, 0, 15, 0, 7));
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 14.0f);
+        uub.X(textView2, wtb.c7, null);
+        textView2.setGravity(1);
+        textView2.setText(qf6.M0(2131747936, null));
+        textView2.setMaxWidth(pl.M(260.0f));
+        textView2.setLineSpacing(pl.M(2.0f), 1.0f);
+        addView(textView2, sye.t(-2, -2, 49, 0, 0, 0, 19));
+        b61 b61Var = new b61(null, context, true);
+        b61Var.setUseWrapContent(true);
+        b61Var.f();
+        b61Var.setPadding(pl.M(28.0f), 0, pl.M(28.0f), 0);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
+        spannableStringBuilder.setSpan(new no2(R.drawable.filled_new_contact_24, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) qf6.M0(2131748026, null));
+        b61Var.i(spannableStringBuilder, false, true);
+        addView(b61Var, sye.r(-2, 44, 49));
     }
 
-    @Override // zr7
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-        wa waVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                z30 z30Var = (z30) obj;
-                if (i == 25) {
-                    z30Var.o(false);
-                    break;
-                }
-                break;
-            case 1:
-                nsb nsbVar = (nsb) obj;
-                if (i == 263) {
-                    nsbVar.getTextView().invalidate();
-                    break;
-                }
-                break;
-            case 2:
-                ((cy0) obj).invalidate();
-                break;
-            case 3:
-                p59 p59Var = (p59) obj;
-                if (objArr.length > 1 && objArr[1] == p59Var.k2) {
-                    p59Var.y0();
-                    break;
-                }
-                break;
-            case 4:
-                aqb aqbVar = (aqb) obj;
-                if (i == 257) {
-                    ol.d3(new ncb(aqbVar, (byte) 17));
-                    break;
-                }
-                break;
-            case 5:
-                ((VoIPPendingCall) obj).lambda$new$0(i, i2, objArr);
-                break;
-            default:
-                r0d r0dVar = (r0d) obj;
-                if (!r0dVar.r && (waVar = r0dVar.a) != null) {
-                    waVar.g3.O(true);
-                    break;
-                }
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.setImageDrawable(new l79(R.raw.utyan_empty, pl.M(110.0f), pl.M(110.0f)));
     }
 }

@@ -1,31 +1,57 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cy2 implements Runnable {
+public final /* synthetic */ class cy2 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public final /* synthetic */ py2 b;
 
-    public /* synthetic */ cy2(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
+    public /* synthetic */ cy2(py2 py2Var, byte b) {
         this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.b = py2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        py2 py2Var = this.b;
         switch (b) {
             case 0:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                py2Var.K = false;
+                py2Var.z.invalidate();
+                py2Var.b();
+                break;
+            case 1:
+                Activity activity = py2Var.w;
+                if (activity instanceof LaunchActivity) {
+                    LaunchActivity launchActivity = (LaunchActivity) activity;
+                    if (launchActivity.N() != null && launchActivity.N().getLastFragment() != null) {
+                        launchActivity.N().getLastFragment().dismissCurrentDialog();
+                    }
+                    launchActivity.t0(new PremiumPreviewFragment(0, PremiumPreviewFragment.p0(5)));
+                }
+                py2Var.K = false;
+                py2Var.z.invalidate();
+                py2Var.b();
+                break;
+            case 2:
+                ny2 ny2Var = py2Var.l;
+                if (ny2Var != null) {
+                    ny2Var.N();
+                }
+                py2Var.d();
                 break;
             default:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                    break;
+                ny2 ny2Var2 = py2Var.l;
+                if (ny2Var2 != null) {
+                    ny2Var2.p();
                 }
+                py2Var.d();
                 break;
         }
     }

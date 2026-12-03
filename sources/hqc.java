@@ -26,7 +26,7 @@ import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.WallpapersListActivity;
 import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hqc implements Runnable {
     public final /* synthetic */ byte a;
@@ -37,14 +37,14 @@ public final /* synthetic */ class hqc implements Runnable {
         this.b = obj;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:129:0x01f6, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:127:0x01ee, code lost:
     
-        if ((r11 - r1.p) < (r15 ? 16 : 33)) goto L120;
+        if ((r10 - r1.p) < (r14 ? 16 : 33)) goto L118;
      */
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:137:0x0413 A[Catch: all -> 0x042c, TRY_LEAVE, TryCatch #8 {all -> 0x042c, blocks: (B:135:0x040c, B:137:0x0413), top: B:134:0x040c }] */
-    /* JADX WARN: Removed duplicated region for block: B:145:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:150:0x0436  */
+    /* JADX WARN: Removed duplicated region for block: B:135:0x040b A[Catch: all -> 0x0424, TRY_LEAVE, TryCatch #2 {all -> 0x0424, blocks: (B:133:0x0404, B:135:0x040b), top: B:132:0x0404 }] */
+    /* JADX WARN: Removed duplicated region for block: B:143:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:148:0x042e  */
     /* JADX WARN: Type inference failed for: r16v4 */
     /* JADX WARN: Type inference failed for: r16v5 */
     /* JADX WARN: Type inference failed for: r16v6 */
@@ -61,8 +61,8 @@ public final /* synthetic */ class hqc implements Runnable {
         View e;
         ?? r16;
         boolean z;
-        vxc vxcVar;
-        vxc vxcVar2 = null;
+        wxc wxcVar;
+        wxc wxcVar2 = null;
         byte b = 1;
         r7 = true;
         r7 = true;
@@ -71,53 +71,56 @@ public final /* synthetic */ class hqc implements Runnable {
         int i = 0;
         switch (this.a) {
             case 0:
-                pqc pqcVar = ((eqc) this.b).b;
-                pqcVar.L0.e();
-                grc.d().getClass();
+                ((iqc) this.b).a.y();
+                return;
+            case 1:
+                qqc qqcVar = ((fqc) this.b).b;
+                qqcVar.L0.e();
+                hrc.d().getClass();
                 if (VoIPService.getSharedInstance() != null) {
                     VoIPService.getSharedInstance().swapSinks();
                 }
-                pqcVar.Z.setCornerRadius(-1.0f);
-                pqcVar.d0.d.e();
-                pqcVar.e0.d.e();
-                pqcVar.c0.e();
-                pqcVar.b();
-                pqcVar.u0.d();
-                grc.T = false;
-                pqcVar.E0 = false;
-                pqc.m1 = null;
-                hrc.c();
+                qqcVar.Z.setCornerRadius(-1.0f);
+                qqcVar.d0.d.e();
+                qqcVar.e0.d.e();
+                qqcVar.c0.e();
+                qqcVar.b();
+                qqcVar.u0.d();
+                hrc.T = false;
+                qqcVar.E0 = false;
+                qqc.m1 = null;
+                irc.c();
                 return;
-            case 1:
-                nqc nqcVar = (nqc) this.b;
+            case 2:
+                oqc oqcVar = (oqc) this.b;
                 if (VoIPService.getSharedState() != null) {
                     VoIPService.getSharedState().acceptIncomingCall();
-                    if (!nqcVar.a.n0 || VoIPService.getSharedInstance() == null) {
+                    if (!oqcVar.a.n0 || VoIPService.getSharedInstance() == null) {
                         return;
                     }
                     VoIPService.getSharedInstance().requestVideoCall(false);
                     return;
                 }
                 return;
-            case 2:
-                crc crcVar = (crc) this.b;
-                crcVar.e = false;
-                HashMap hashMap = crcVar.a;
-                ArrayList arrayList = crcVar.c;
-                ArrayList arrayList2 = crcVar.b;
+            case 3:
+                drc drcVar = (drc) this.b;
+                drcVar.e = false;
+                HashMap hashMap = drcVar.a;
+                ArrayList arrayList = drcVar.c;
+                ArrayList arrayList2 = drcVar.b;
                 if (arrayList2.isEmpty() && arrayList.isEmpty()) {
                     return;
                 }
-                if (crcVar.getParent() != null) {
-                    TransitionManager.beginDelayedTransition(crcVar, crcVar.d);
+                if (drcVar.getParent() != null) {
+                    TransitionManager.beginDelayedTransition(drcVar, drcVar.d);
                 }
                 int i2 = 0;
                 while (i2 < arrayList2.size()) {
-                    brc brcVar = (brc) arrayList2.get(i2);
+                    crc crcVar = (crc) arrayList2.get(i2);
                     int i3 = 0;
                     while (true) {
                         if (i3 < arrayList.size()) {
-                            if (brcVar.a.equals(((brc) arrayList.get(i3)).a)) {
+                            if (crcVar.a.equals(((crc) arrayList.get(i3)).a)) {
                                 arrayList2.remove(i2);
                                 arrayList.remove(i3);
                                 i2--;
@@ -129,127 +132,127 @@ public final /* synthetic */ class hqc implements Runnable {
                     i2++;
                 }
                 for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                    crcVar.addView((View) arrayList2.get(i4), sye.t(-2, -2, 1, 4, 0, 0, 4));
+                    drcVar.addView((View) arrayList2.get(i4), sye.t(-2, -2, 1, 4, 0, 0, 4));
                 }
                 for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                    crcVar.removeView((View) arrayList.get(i5));
+                    drcVar.removeView((View) arrayList.get(i5));
                 }
                 hashMap.clear();
-                while (i < crcVar.getChildCount()) {
-                    brc brcVar2 = (brc) crcVar.getChildAt(i);
-                    hashMap.put(brcVar2.a, brcVar2);
+                while (i < drcVar.getChildCount()) {
+                    crc crcVar2 = (crc) drcVar.getChildAt(i);
+                    hashMap.put(crcVar2.a, crcVar2);
                     i++;
                 }
                 arrayList2.clear();
                 arrayList.clear();
-                crcVar.e = true;
-                ol.e3(new hqc(crcVar, (byte) 2), 700L);
-                Runnable runnable = crcVar.h;
+                drcVar.e = true;
+                pl.f3(new hqc(drcVar, (byte) 3), 700L);
+                Runnable runnable = drcVar.h;
                 if (runnable != null) {
                     runnable.run();
                     return;
                 }
                 return;
-            case 3:
+            case 4:
                 ((VoIPPendingCall) this.b).lambda$new$1();
                 return;
-            case 4:
+            case 5:
                 ((VoIPPermissionActivity) this.b).finish();
                 return;
-            case 5:
-                bx9 bx9Var = (bx9) this.b;
-                bx9Var.a.clear();
-                SurfaceTextureHelper surfaceTextureHelper = bx9Var.b;
+            case 6:
+                cx9 cx9Var = (cx9) this.b;
+                cx9Var.a.clear();
+                SurfaceTextureHelper surfaceTextureHelper = cx9Var.b;
                 if (surfaceTextureHelper != null) {
                     surfaceTextureHelper.stopListening();
-                    bx9Var.b.dispose();
-                    bx9Var.b = null;
+                    cx9Var.b.dispose();
+                    cx9Var.b = null;
                 }
-                Surface surface = bx9Var.c;
+                Surface surface = cx9Var.c;
                 if (surface != null) {
                     surface.release();
-                    bx9Var.c = null;
+                    cx9Var.c = null;
                     return;
                 }
                 return;
-            case 6:
+            case 7:
                 VoIPService.lambda$updateBluetoothHeadsetState$110((VoipAudioManager) this.b);
                 return;
-            case 7:
-                TextView[] textViewArr = ((gsc) this.b).a;
+            case 8:
+                TextView[] textViewArr = ((hsc) this.b).a;
                 TextView textView = textViewArr[0];
                 textViewArr[0] = textViewArr[1];
                 textViewArr[1] = textView;
                 return;
-            case 8:
-                TextView[] textViewArr2 = ((gsc) ((b22) this.b).e).a;
+            case 9:
+                TextView[] textViewArr2 = ((hsc) ((c22) this.b).e).a;
                 TextView textView2 = textViewArr2[0];
                 textViewArr2[0] = textViewArr2[1];
                 textViewArr2[1] = textView2;
                 return;
-            case 9:
-                ksc kscVar = (ksc) this.b;
-                if (kscVar.getVisibility() == 0) {
-                    kscVar.a();
+            case 10:
+                lsc lscVar = (lsc) this.b;
+                if (lscVar.getVisibility() == 0) {
+                    lscVar.a();
                     return;
                 }
-                return;
-            case 10:
-                tsc tscVar = (tsc) this.b;
-                tscVar.e = Bitmap.createBitmap(tscVar.getMeasuredWidth(), tscVar.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                new Canvas(tscVar.e).drawText(tscVar.d, tscVar.getMeasuredWidth() / 2, (int) ((tscVar.getMeasuredHeight() / 2) - ((tscVar.a.ascent() + tscVar.a.descent()) / 2.0f)), tscVar.a);
-                tscVar.postInvalidate();
                 return;
             case 11:
-                ytc ytcVar = (ytc) this.b;
-                if (ytcVar.s0) {
-                    return;
-                }
-                ytcVar.setVisibility(8);
-                ytcVar.s();
-                ytc ytcVar2 = ytcVar.a.h;
-                if (ytcVar2 != null) {
-                    ol.C2(ytcVar2);
-                    ue4.b("VoiceLive: overlay removed");
-                    return;
-                }
+                usc uscVar = (usc) this.b;
+                uscVar.e = Bitmap.createBitmap(uscVar.getMeasuredWidth(), uscVar.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
+                new Canvas(uscVar.e).drawText(uscVar.d, uscVar.getMeasuredWidth() / 2, (int) ((uscVar.getMeasuredHeight() / 2) - ((uscVar.a.ascent() + uscVar.a.descent()) / 2.0f)), uscVar.a);
+                uscVar.postInvalidate();
                 return;
             case 12:
-                ((fwc) this.b).a();
+                ztc ztcVar = (ztc) this.b;
+                if (ztcVar.s0) {
+                    return;
+                }
+                ztcVar.setVisibility(8);
+                ztcVar.s();
+                ztc ztcVar2 = ztcVar.a.h;
+                if (ztcVar2 != null) {
+                    pl.D2(ztcVar2);
+                    ve4.b("VoiceLive: overlay removed");
+                    return;
+                }
                 return;
             case 13:
-                twc twcVar = (twc) this.b;
-                wa waVar = twcVar.c;
+                ((gwc) this.b).a();
+                return;
+            case 14:
+                uwc uwcVar = (uwc) this.b;
+                wa waVar = uwcVar.c;
                 if (waVar == null || waVar.getScrollState() != 0) {
                     return;
                 }
-                pfc r0 = twcVar.j.r0();
-                if ((r0 == null || r0.getScrollState() == 0) && (e = twcVar.e(twcVar.c.f3)) != null) {
-                    u86 u86Var = twcVar.c.f3;
-                    u86Var.getClass();
-                    int i6 = new int[]{0, zc9.y(e) - u86Var.E()}[1];
+                qfc r0 = uwcVar.j.r0();
+                if ((r0 == null || r0.getScrollState() == 0) && (e = uwcVar.e(uwcVar.c.f3)) != null) {
+                    w86 w86Var = uwcVar.c.f3;
+                    w86Var.getClass();
+                    int i6 = new int[]{0, ad9.y(e) - w86Var.E()}[1];
                     if (i6 != 0) {
-                        twcVar.c.A0(0, i6, null);
+                        uwcVar.c.A0(0, i6, null);
                         return;
                     }
                     return;
                 }
                 return;
-            case 14:
-                no4 no4Var = (no4) this.b;
-                a49 a49Var = (a49) no4Var.b;
-                z39 z39Var = (z39) no4Var.c;
-                if (z39Var != null) {
-                    a49Var.a(z39Var);
-                    a49Var.D = 0.0f;
-                    no4Var.c = null;
-                    no4Var.invalidate();
+            case 15:
+                po4 po4Var = (po4) this.b;
+                b49 b49Var = (b49) po4Var.b;
+                a49 a49Var = (a49) po4Var.c;
+                if (a49Var != null) {
+                    b49Var.a(a49Var);
+                    b49Var.D = 0.0f;
+                    po4Var.c = null;
+                    po4Var.invalidate();
                     return;
                 }
                 return;
-            case 15:
-                uxc uxcVar = (uxc) this.b;
-                wxc[] wxcVarArr = uxcVar.f;
+            case 16:
+                vxc vxcVar = (vxc) this.b;
+                xxc[] xxcVarArr = vxcVar.f;
                 try {
                     try {
                     } catch (RuntimeException e2) {
@@ -257,20 +260,20 @@ public final /* synthetic */ class hqc implements Runnable {
                         r16 = false;
                         z = true;
                     }
-                    if (wxcVarArr.length != 0) {
-                        if (uxcVar.m == null) {
+                    if (xxcVarArr.length != 0) {
+                        if (vxcVar.m == null) {
                             try {
-                                uxcVar.a();
+                                vxcVar.a();
                             } catch (RuntimeException e3) {
                                 e = e3;
                                 z = true;
                                 r16 = false;
                                 try {
-                                    ue4.g(e, z);
-                                    for (wxc wxcVar : wxcVarArr) {
-                                        wxcVar.a.post(new hqc(wxcVar, (byte) 16));
+                                    ve4.g(e, z);
+                                    for (xxc xxcVar : xxcVarArr) {
+                                        xxcVar.a.post(new hqc(xxcVar, (byte) 17));
                                     }
-                                    uxcVar.g.set(false);
+                                    vxcVar.g.set(false);
                                     if (r16 == false) {
                                         return;
                                     }
@@ -279,7 +282,7 @@ public final /* synthetic */ class hqc implements Runnable {
                                 } catch (Throwable th) {
                                     th = th;
                                     b = r16;
-                                    uxcVar.g.set(false);
+                                    vxcVar.g.set(false);
                                     if (b != 0) {
                                         Trace.endSection();
                                     }
@@ -288,144 +291,144 @@ public final /* synthetic */ class hqc implements Runnable {
                             }
                         }
                         long uptimeMillis = SystemClock.uptimeMillis();
-                        int length = wxcVarArr.length;
+                        int length = xxcVarArr.length;
                         int i7 = 0;
                         boolean z3 = false;
                         boolean z4 = false;
                         while (i7 < length) {
-                            wxc wxcVar2 = wxcVarArr[i7];
-                            vxc vxcVar3 = wxcVar2.e;
-                            if (wxcVar2.c && vxcVar3 != null) {
-                                boolean z5 = vxcVar3.c;
+                            xxc xxcVar2 = xxcVarArr[i7];
+                            wxc wxcVar3 = xxcVar2.e;
+                            if (xxcVar2.c && wxcVar3 != null) {
+                                boolean z5 = wxcVar3.c;
                                 z4 |= z5;
                                 if (!z5) {
-                                    vxcVar2 = vxcVar3;
+                                    wxcVar2 = wxcVar3;
                                 }
                             }
                             i7++;
-                            z3 |= (!wxcVar2.c || wxcVar2.d || vxcVar3 == null) ? false : true;
+                            z3 |= (!xxcVar2.c || xxcVar2.d || wxcVar3 == null) ? false : true;
                         }
                         if (!z3) {
                             break;
                         }
                         Trace.beginSection(z4 ? "WalletTextures.dragBatch" : "WalletTextures.idleBatch");
                         try {
-                            float min = uxcVar.p == 0 ? 0.0f : Math.min(0.1f, (uptimeMillis - r2) / 1000.0f);
-                            uxcVar.p = uptimeMillis;
-                            EGLDisplay eGLDisplay = uxcVar.i;
-                            EGLSurface eGLSurface = uxcVar.k;
-                            EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, uxcVar.j);
-                            if (vxcVar2 != null) {
+                            float min = vxcVar.p == 0 ? 0.0f : Math.min(0.1f, (uptimeMillis - r3) / 1000.0f);
+                            vxcVar.p = uptimeMillis;
+                            EGLDisplay eGLDisplay = vxcVar.i;
+                            EGLSurface eGLSurface = vxcVar.k;
+                            EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, vxcVar.j);
+                            if (wxcVar2 != null) {
                                 try {
-                                    long j = uxcVar.q;
+                                    long j = vxcVar.q;
                                     if (j == 0 || uptimeMillis - j >= 33) {
-                                        rn3 rn3Var = uxcVar.m;
-                                        int i8 = uxcVar.c;
-                                        rn3Var.c(i8, i8, vxcVar2.a, vxcVar2.b, 0.0f, j == 0 ? 0.0f : (uptimeMillis - j) / 1000.0f, 1.0f, 0.0f, true);
-                                        uxcVar.q = uptimeMillis;
-                                        uxcVar.r++;
+                                        sn3 sn3Var = vxcVar.m;
+                                        int i8 = vxcVar.c;
+                                        sn3Var.c(i8, i8, wxcVar2.a, wxcVar2.b, 0.0f, j == 0 ? 0.0f : (uptimeMillis - j) / 1000.0f, 1.0f, 0.0f, true);
+                                        vxcVar.q = uptimeMillis;
+                                        vxcVar.r++;
                                     }
                                 } catch (RuntimeException e4) {
                                     e = e4;
                                     z = true;
                                     r16 = true;
-                                    ue4.g(e, z);
+                                    ve4.g(e, z);
                                     while (r2 < r0) {
                                     }
-                                    uxcVar.g.set(false);
+                                    vxcVar.g.set(false);
                                     if (r16 == false) {
                                     }
                                     Trace.endSection();
                                     return;
                                 } catch (Throwable th2) {
                                     th = th2;
-                                    uxcVar.g.set(false);
+                                    vxcVar.g.set(false);
                                     if (b != 0) {
                                     }
                                     throw th;
                                 }
                             }
-                            int length2 = wxcVarArr.length;
+                            int length2 = xxcVarArr.length;
                             int i9 = 0;
                             boolean z6 = false;
                             boolean z7 = false;
                             while (i9 < length2) {
-                                wxc wxcVar3 = wxcVarArr[i9];
-                                if (wxcVar3.c && ((vxcVar = wxcVar3.e) != null || !wxcVar3.i)) {
-                                    EGLSurface eGLSurface2 = wxcVar3.h;
+                                xxc xxcVar3 = xxcVarArr[i9];
+                                if (xxcVar3.c && ((wxcVar = xxcVar3.e) != null || !xxcVar3.i)) {
+                                    EGLSurface eGLSurface2 = xxcVar3.h;
                                     if (eGLSurface2 == EGL14.EGL_NO_SURFACE) {
-                                        eGLSurface2 = EGL14.eglCreateWindowSurface(uxcVar.i, uxcVar.l, wxcVar3.b, new int[]{12344}, 0);
-                                        wxcVar3.h = eGLSurface2;
+                                        eGLSurface2 = EGL14.eglCreateWindowSurface(vxcVar.i, vxcVar.l, xxcVar3.b, new int[]{12344}, 0);
+                                        xxcVar3.h = eGLSurface2;
                                         if (eGLSurface2 == EGL14.EGL_NO_SURFACE) {
-                                            if (wxcVar3.c) {
+                                            if (xxcVar3.c) {
                                                 throw new IllegalStateException("Wallet EGL window failed");
                                             }
                                         }
                                     }
-                                    if (EGL14.eglMakeCurrent(uxcVar.i, eGLSurface2, eGLSurface2, uxcVar.j)) {
-                                        EGL14.eglSwapInterval(uxcVar.i, 0);
-                                        if (EGL14.eglQuerySurface(uxcVar.i, wxcVar3.h, 12375, uxcVar.h, 0) && EGL14.eglQuerySurface(uxcVar.i, wxcVar3.h, 12374, uxcVar.h, r7)) {
-                                            int i10 = wxcVar3.f;
-                                            int[] iArr = uxcVar.h;
+                                    if (EGL14.eglMakeCurrent(vxcVar.i, eGLSurface2, eGLSurface2, vxcVar.j)) {
+                                        EGL14.eglSwapInterval(vxcVar.i, 0);
+                                        if (EGL14.eglQuerySurface(vxcVar.i, xxcVar3.h, 12375, vxcVar.h, 0) && EGL14.eglQuerySurface(vxcVar.i, xxcVar3.h, 12374, vxcVar.h, r7)) {
+                                            int i10 = xxcVar3.f;
+                                            int[] iArr = vxcVar.h;
                                             int i11 = iArr[0];
-                                            boolean z8 = (i10 == i11 && wxcVar3.g == iArr[r7]) ? false : r7;
-                                            wxcVar3.f = i11;
-                                            wxcVar3.g = iArr[r7];
-                                            if (vxcVar == null) {
-                                                if (wxcVar3.i) {
+                                            boolean z8 = (i10 == i11 && xxcVar3.g == iArr[r7]) ? false : r7;
+                                            xxcVar3.f = i11;
+                                            xxcVar3.g = iArr[r7];
+                                            if (wxcVar == null) {
+                                                if (xxcVar3.i) {
                                                     continue;
                                                 } else {
                                                     GLES20.glBindFramebuffer(36160, 0);
                                                     GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
                                                     GLES20.glClear(TLObject.FLAG_14);
-                                                    if (!EGL14.eglSwapBuffers(uxcVar.i, wxcVar3.h) && wxcVar3.c) {
+                                                    if (!EGL14.eglSwapBuffers(vxcVar.i, xxcVar3.h) && xxcVar3.c) {
                                                         throw new IllegalStateException("Wallet EGL swap failed");
                                                     }
-                                                    wxcVar3.i = r7;
+                                                    xxcVar3.i = r7;
                                                 }
-                                            } else if (z8 || vxcVar.c || wxcVar3.j || wxcVar3.i || wxcVar3.k != uxcVar.r || wxcVar3.l != 1.0f) {
-                                                rn3 rn3Var2 = uxcVar.m;
-                                                if (vxcVar.c) {
-                                                    if (vxcVar.d) {
-                                                        rn3 rn3Var3 = uxcVar.n;
-                                                        rn3Var3.c(378, 378, vxcVar.a, vxcVar.b, 0.0f, z6 ? 0.0f : min, 1.0f, 0.0f, true);
-                                                        rn3Var2 = rn3Var3;
+                                            } else if (z8 || wxcVar.c || xxcVar3.j || xxcVar3.i || xxcVar3.k != vxcVar.r || xxcVar3.l != 1.0f) {
+                                                sn3 sn3Var2 = vxcVar.m;
+                                                if (wxcVar.c) {
+                                                    if (wxcVar.d) {
+                                                        sn3 sn3Var3 = vxcVar.n;
+                                                        sn3Var3.c(378, 378, wxcVar.a, wxcVar.b, 0.0f, z6 ? 0.0f : min, 1.0f, 0.0f, true);
+                                                        sn3Var2 = sn3Var3;
                                                         z6 = true;
                                                     } else {
-                                                        rn3 rn3Var4 = uxcVar.o;
-                                                        if (rn3Var4 == null) {
-                                                            rn3Var4 = new rn3(uxcVar.a, 2);
-                                                            rn3Var4.C = uxcVar.d;
-                                                            uxcVar.o = rn3Var4;
+                                                        sn3 sn3Var4 = vxcVar.o;
+                                                        if (sn3Var4 == null) {
+                                                            sn3Var4 = new sn3(vxcVar.a, 2);
+                                                            sn3Var4.C = vxcVar.d;
+                                                            vxcVar.o = sn3Var4;
                                                         }
-                                                        rn3 rn3Var5 = rn3Var4;
-                                                        int i12 = uxcVar.c;
-                                                        rn3Var5.c(i12, i12, vxcVar.a, vxcVar.b, 0.0f, z7 ? 0.0f : min, 1.0f, 0.0f, true);
-                                                        rn3Var2 = rn3Var5;
+                                                        sn3 sn3Var5 = sn3Var4;
+                                                        int i12 = vxcVar.c;
+                                                        sn3Var5.c(i12, i12, wxcVar.a, wxcVar.b, 0.0f, z7 ? 0.0f : min, 1.0f, 0.0f, true);
+                                                        sn3Var2 = sn3Var5;
                                                         z7 = true;
                                                     }
                                                 }
-                                                rn3Var2.d(1.0f, 0.0f, wxcVar3.f, wxcVar3.g);
-                                                if (!EGL14.eglSwapBuffers(uxcVar.i, wxcVar3.h) && wxcVar3.c) {
+                                                sn3Var2.d(1.0f, 0.0f, xxcVar3.f, xxcVar3.g);
+                                                if (!EGL14.eglSwapBuffers(vxcVar.i, xxcVar3.h) && xxcVar3.c) {
                                                     throw new IllegalStateException("Wallet EGL swap failed");
                                                 }
-                                                wxcVar3.i = false;
-                                                wxcVar3.k = uxcVar.r;
-                                                wxcVar3.l = 1.0f;
-                                                wxcVar3.j = vxcVar.c;
-                                                wxcVar3.d = true;
+                                                xxcVar3.i = false;
+                                                xxcVar3.k = vxcVar.r;
+                                                xxcVar3.l = 1.0f;
+                                                xxcVar3.j = wxcVar.c;
+                                                xxcVar3.d = true;
                                             }
-                                        } else if (wxcVar3.c) {
+                                        } else if (xxcVar3.c) {
                                             throw new IllegalStateException("Wallet EGL surface size failed");
                                         }
-                                    } else if (wxcVar3.c) {
+                                    } else if (xxcVar3.c) {
                                         throw new IllegalStateException("Wallet EGL makeCurrent failed");
                                     }
                                 }
                                 i9++;
                                 r7 = 1;
                             }
-                            uxcVar.g.set(false);
+                            vxcVar.g.set(false);
                         } catch (RuntimeException e5) {
                             e = e5;
                             z = true;
@@ -437,66 +440,66 @@ public final /* synthetic */ class hqc implements Runnable {
                         Trace.endSection();
                         return;
                     }
-                    uxcVar.g.set(false);
+                    vxcVar.g.set(false);
                     return;
                 } catch (Throwable th4) {
                     th = th4;
                     b = 0;
                 }
                 break;
-            case 16:
-                wxc wxcVar4 = (wxc) this.b;
-                xxc xxcVar = wxcVar4.a;
-                if (xxcVar.e == wxcVar4) {
-                    xxcVar.n = false;
-                    xxcVar.a();
+            case 17:
+                xxc xxcVar4 = (xxc) this.b;
+                yxc yxcVar = xxcVar4.a;
+                if (yxcVar.e == xxcVar4) {
+                    yxcVar.n = false;
+                    yxcVar.a();
                     return;
                 }
                 return;
-            case 17:
+            case 18:
                 ((WalletEngine2) this.b).lambda$close$56();
                 return;
-            case 18:
-                ozc ozcVar = (ozc) this.b;
-                boolean z9 = ozcVar.h != -1;
-                if (!z9 && !ozcVar.s) {
-                    ozcVar.c = ozcVar.c();
-                    ozcVar.d = 0.0f;
+            case 19:
+                pzc pzcVar = (pzc) this.b;
+                boolean z9 = pzcVar.h != -1;
+                if (!z9 && !pzcVar.s) {
+                    pzcVar.c = pzcVar.c();
+                    pzcVar.d = 0.0f;
                 }
-                if (!z9 && !ozcVar.s && ozcVar.e <= 1.001f) {
+                if (!z9 && !pzcVar.s && pzcVar.e <= 1.001f) {
                     z2 = false;
                 }
-                bvc bvcVar = ozcVar.b;
-                float f = ozcVar.c;
-                float f2 = ozcVar.d;
-                bvcVar.r = f;
-                bvcVar.s = f2;
-                bvcVar.w = z2;
-                bvcVar.x = z2;
+                cvc cvcVar = pzcVar.b;
+                float f = pzcVar.c;
+                float f2 = pzcVar.d;
+                cvcVar.r = f;
+                cvcVar.s = f2;
+                cvcVar.w = z2;
+                cvcVar.x = z2;
                 return;
-            case 19:
-                uzc uzcVar = (uzc) this.b;
-                uzcVar.removeSelfFromStack();
-                Runnable runnable2 = uzcVar.f;
+            case 20:
+                vzc vzcVar = (vzc) this.b;
+                vzcVar.removeSelfFromStack();
+                Runnable runnable2 = vzcVar.f;
                 if (runnable2 != null) {
                     runnable2.run();
                     return;
                 }
                 return;
-            case 20:
-                ((zi) this.b).requestLayout();
-                return;
             case 21:
-                ((e1d) this.b).Z();
+                ((aj) this.b).requestLayout();
                 return;
             case 22:
+                ((f1d) this.b).Z();
+                return;
+            case 23:
                 SharedPreferences sharedPreferences = (SharedPreferences) this.b;
                 try {
                     File h = a.h();
                     String[] list = h.list();
                     if (list != null) {
                         for (String str : list) {
-                            if (r1d.a.matcher(str).matches()) {
+                            if (s1d.a.matcher(str).matches()) {
                                 new File(h, str).delete();
                             }
                         }
@@ -514,17 +517,17 @@ public final /* synthetic */ class hqc implements Runnable {
                     sharedPreferences.edit().putInt("wallpaperFilesCleanup", 1).apply();
                     return;
                 } catch (Throwable th5) {
-                    ue4.g(th5, true);
+                    ve4.g(th5, true);
                     return;
                 }
-            case 23:
+            case 24:
                 ((WallpapersListActivity) this.b).E0(false);
                 return;
-            case 24:
-                ((s3d) this.b).invalidateSelf();
-                return;
             case 25:
-                z3d z3dVar = (z3d) this.b;
+                ((t3d) this.b).invalidateSelf();
+                return;
+            case 26:
+                a4d a4dVar = (a4d) this.b;
                 File databasePath = a.b.getDatabasePath("webview.db");
                 long length4 = (databasePath == null || !databasePath.exists()) ? 0L : databasePath.length();
                 File databasePath2 = a.b.getDatabasePath("webviewCache.db");
@@ -533,28 +536,25 @@ public final /* synthetic */ class hqc implements Runnable {
                 }
                 File file2 = new File(a.b.getApplicationInfo().dataDir, "app_webview");
                 if (file2.exists()) {
-                    length4 += z3d.e0(file2, Boolean.FALSE);
+                    length4 += a4d.e0(file2, Boolean.FALSE);
                 }
                 File file3 = new File(a.b.getApplicationInfo().dataDir, "cache/WebView");
                 if (file3.exists()) {
-                    length4 += z3d.e0(file3, null);
+                    length4 += a4d.e0(file3, null);
                 }
                 long j2 = length4;
                 File file4 = new File(a.b.getApplicationInfo().dataDir, "app_webview");
-                ol.d3(new t30(z3dVar, j2, file4.exists() ? z3d.e0(file4, Boolean.TRUE) : 0L, (byte) 5));
-                return;
-            case 26:
-                ((y4d) ((qv5) ((gb) this.b).b).b).w.c();
+                pl.e3(new u30(a4dVar, j2, file4.exists() ? a4d.e0(file4, Boolean.TRUE) : 0L, (byte) 5));
                 return;
             case 27:
-                ((u4d) this.b).d(false, true);
+                ((z4d) ((sv5) ((gb) this.b).b).b).w.c();
                 return;
             case 28:
-                a5d a5dVar = (a5d) this.b;
-                ol.e3(new z4d(a5dVar.a, a5dVar.b, b), 500L);
+                ((v4d) this.b).d(false, true);
                 return;
             default:
-                b7d.s((x6d) this.b);
+                b5d b5dVar = (b5d) this.b;
+                pl.f3(new a5d(b5dVar.a, b5dVar.b, b), 500L);
                 return;
         }
     }

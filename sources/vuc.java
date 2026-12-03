@@ -1,7 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class vuc {
-    public static final mo a = new mo("Wallet.API", new lv5((byte) 12), new ko());
+public final class vuc implements ko {
+    public final byte a;
+
+    public vuc(c10 c10Var) {
+        this.a = c10Var.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vuc) || !p1f.a(Integer.valueOf(this.a), Integer.valueOf(((vuc) obj).a)) || !p1f.a(1, 1) || !p1f.a(null, null)) {
+            return false;
+        }
+        Boolean bool = Boolean.TRUE;
+        return p1f.a(bool, bool);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
+    }
 }

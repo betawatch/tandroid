@@ -1,29 +1,40 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class fsc extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class fsc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gsc b;
+    public final /* synthetic */ VoIPService b;
 
-    public /* synthetic */ fsc(gsc gscVar, byte b) {
+    public /* synthetic */ fsc(VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = gscVar;
+        this.b = voIPService;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        gsc gscVar = this.b;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                gscVar.b.setVisibility(8);
+                voIPService.destroyConverting();
+                break;
+            case 1:
+                voIPService.lambda$updateConnectionState$79();
+                break;
+            case 2:
+                voIPService.lambda$updateConnectionState$80();
+                break;
+            case 3:
+                voIPService.lambda$playConnectedSound$85();
+                break;
+            case 4:
+                voIPService.lambda$onConnectionStateChanged$114();
                 break;
             default:
-                gscVar.c.setVisibility(8);
+                voIPService.lambda$onConnectionStateChanged$115();
                 break;
         }
     }

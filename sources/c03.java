@@ -1,51 +1,45 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class c03 extends ReplacementSpan {
-    public final /* synthetic */ byte a;
+public final class c03 extends View {
+    public final b03 a;
 
-    public /* synthetic */ c03(byte b) {
-        this.a = b;
+    public c03(Context context, stb stbVar) {
+        super(context);
+        setVisibility(8);
+        b03 b03Var = new b03(this, true, stbVar);
+        this.a = b03Var;
+        b03Var.F = true;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        byte b = this.a;
+    public float getEnterProgress() {
+        int i;
+        b03 b03Var = this.a;
+        float f = b03Var.l;
+        return (f == 1.0f || !((i = b03Var.c) == 0 || i == 1)) ? b03Var.h == 0 ? 0.0f : 1.0f : i == 0 ? f : 1.0f - f;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return ol.M(16.0f);
-            case 1:
-                return (int) paint.measureText(charSequence, i, i2);
-            case 2:
-                return ol.M(12.0f);
-            case 3:
-                return ol.M(12.0f);
-            default:
-                return ol.M(16.0f);
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        this.a.a(canvas);
     }
 
-    private final void a(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.d(getMeasuredHeight(), getMeasuredWidth());
     }
 
-    private final void b(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public void setGravity(int i) {
+        this.a.z = i;
     }
 
-    private final void c(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void d(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void e(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public void setReverse(boolean z) {
+        this.a.C = z;
     }
 }

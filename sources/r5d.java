@@ -1,34 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class r5d extends po {
-    public final /* synthetic */ byte e;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+import java.lang.reflect.InvocationTargetException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ r5d(String str, String str2, byte b) {
-        super(str, str2, (byte) 2);
-        this.e = b;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class r5d extends ro {
+    public final Pattern d;
+
+    public r5d() {
+        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
+        this.d = Pattern.compile("\\A\\d+");
     }
 
-    @Override // qo
+    @Override // ro
     public final boolean b() {
-        switch (this.e) {
-            case 0:
-                if (!super.b() || !s5d.a("MULTI_PROCESS")) {
-                    return false;
-                }
-                boolean z = p5d.a;
-                if (s5d.b.b()) {
-                    return t5d.a.getStatics().isMultiProcessEnabled();
-                }
-                qkc.e("This method is not supported by the current version of the framework and the current WebView APK");
-                return false;
-            default:
-                if (s5d.a("MULTI_PROFILE")) {
-                    return super.b();
-                }
-                return false;
+        int i;
+        PackageInfo packageInfo;
+        boolean b = super.b();
+        if (!b || (i = Build.VERSION.SDK_INT) >= 29) {
+            return b;
         }
+        boolean z = q5d.a;
+        if (i >= 26) {
+            packageInfo = lu5.c();
+        } else {
+            try {
+                packageInfo = q5d.b();
+            } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
+                packageInfo = null;
+            }
+        }
+        if (packageInfo == null) {
+            return false;
+        }
+        Matcher matcher = this.d.matcher(packageInfo.versionName);
+        return matcher.find() && Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) >= 105;
     }
 }

@@ -1,57 +1,211 @@
 // default package
 
-import java.util.Comparator;
+import java.util.AbstractCollection;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Iterator;
-import java.util.SortedSet;
+import java.util.List;
+import java.util.RandomAccess;
+import java.util.Set;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class qga extends pga implements SortedSet {
-    @Override // java.util.SortedSet
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
+public class qga extends AbstractCollection implements Set {
+    public final Set a;
+    public final vo8 b;
+
+    public qga(Set set, vo8 vo8Var) {
+        this.a = set;
+        this.b = vo8Var;
     }
 
-    @Override // java.util.SortedSet
-    public final Object first() {
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean add(Object obj) {
+        v2f.f(this.b.apply(obj));
+        return this.a.add(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean addAll(Collection collection) {
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            v2f.f(this.b.apply(it.next()));
+        }
+        return this.a.addAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        Set set = this.a;
+        boolean z = set instanceof RandomAccess;
+        vo8 vo8Var = this.b;
+        if (!z || !(set instanceof List)) {
+            Iterator it = set.iterator();
+            vo8Var.getClass();
+            while (it.hasNext()) {
+                if (vo8Var.apply(it.next())) {
+                    it.remove();
+                }
+            }
+            return;
+        }
+        List list = (List) set;
+        vo8Var.getClass();
+        int i = 0;
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            Object obj = list.get(i2);
+            if (!vo8Var.apply(obj)) {
+                if (i2 > i) {
+                    try {
+                        list.set(i, obj);
+                    } catch (IllegalArgumentException unused) {
+                        xwe.c(list, vo8Var, i, i2);
+                        return;
+                    } catch (UnsupportedOperationException unused2) {
+                        xwe.c(list, vo8Var, i, i2);
+                        return;
+                    }
+                }
+                i++;
+            }
+        }
+        list.subList(i, list.size()).clear();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        boolean z;
+        Set set = this.a;
+        set.getClass();
+        try {
+            z = set.contains(obj);
+        } catch (ClassCastException | NullPointerException unused) {
+            z = false;
+        }
+        if (z) {
+            return this.b.apply(obj);
+        }
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            if (!contains(it.next())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        return l5f.a(this, obj);
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return l5f.c(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        Iterator it = this.a.iterator();
+        vo8 vo8Var = this.b;
+        v2f.l(vo8Var, "predicate");
+        int i = 0;
+        while (true) {
+            if (!it.hasNext()) {
+                i = -1;
+                break;
+            }
+            if (vo8Var.apply(it.next())) {
+                break;
+            }
+            i++;
+        }
+        return !(i != -1);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
         Iterator it = this.a.iterator();
         it.getClass();
-        uo8 uo8Var = this.b;
-        uo8Var.getClass();
+        vo8 vo8Var = this.b;
+        vo8Var.getClass();
+        return new ky5(it, vo8Var);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        return contains(obj) && this.a.remove(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean removeAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
         while (it.hasNext()) {
             Object next = it.next();
-            if (uo8Var.apply(next)) {
-                return next;
+            if (this.b.apply(next) && collection.contains(next)) {
+                it.remove();
+                z = true;
             }
         }
-        u95.m();
-        return null;
+        return z;
     }
 
-    @Override // java.util.SortedSet
-    public final SortedSet headSet(Object obj) {
-        return new qga(((SortedSet) this.a).headSet(obj), this.b);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean retainAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && !collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
     }
 
-    @Override // java.util.SortedSet
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        Iterator it = this.a.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            if (this.b.apply(it.next())) {
+                i++;
+            }
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final Object[] toArray() {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
         while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
+            ky5 ky5Var = (ky5) it;
+            if (!ky5Var.hasNext()) {
+                return arrayList.toArray();
             }
-            sortedSet = sortedSet.headSet(last);
+            arrayList.add(ky5Var.next());
         }
     }
 
-    @Override // java.util.SortedSet
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new qga(((SortedSet) this.a).subSet(obj, obj2), this.b);
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet tailSet(Object obj) {
-        return new qga(((SortedSet) this.a).tailSet(obj), this.b);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final Object[] toArray(Object[] objArr) {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            ky5 ky5Var = (ky5) it;
+            if (ky5Var.hasNext()) {
+                arrayList.add(ky5Var.next());
+            } else {
+                return arrayList.toArray(objArr);
+            }
+        }
     }
 }

@@ -1,69 +1,55 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bp2 implements iic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gp2 b;
+public final class bp2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final RectF d;
+    public final /* synthetic */ stb e;
 
-    public /* synthetic */ bp2(gp2 gp2Var, byte b) {
-        this.a = b;
-        this.b = gp2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bp2(Context context, stb stbVar) {
+        super(context);
+        this.e = stbVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        Paint paint3 = new Paint(1);
+        this.c = paint3;
+        this.d = new RectF();
+        paint2.setColor(-1);
+        paint.setColor(wtb.v0(wtb.d6, stbVar));
+        paint3.setColor(wtb.v0(wtb.nk, stbVar));
     }
 
-    @Override // iic
-    public final void a(Object obj, Object obj2) {
-        String M0;
-        byte b = this.a;
-        gp2 gp2Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                arrayList.add(bec.l(0, gp2Var.h));
-                bec c = bec.c(1, R.drawable.msg_groups_create, of6.M0(2131751896, null));
-                c.r = true;
-                arrayList.add(c);
-                arrayList.add(bec.F(2, ol.M(14.0f)));
-                ArrayList arrayList2 = gp2Var.n;
-                if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    arrayList.add(bec.u(3, of6.M0(2131751926, null)));
-                    ArrayList arrayList3 = gp2Var.n;
-                    int size = arrayList3.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj3 = arrayList3.get(i);
-                        i++;
-                        TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                        TLRPC.ChatFull N0 = gp2Var.getMessagesController().N0(chat.id);
-                        bec x = bec.x(chat);
-                        long j = chat.id;
-                        x.d = (int) (j ^ (j >>> 32));
-                        if (N0 != null) {
-                            ArrayList<TL_communities.CommunityPeer> arrayList4 = N0.linked_peers;
-                            M0 = of6.G(arrayList4 != null ? arrayList4.size() : 0, "Chats", new Object[0]);
-                        } else {
-                            M0 = of6.M0(2131748522, null);
-                        }
-                        x.n = M0;
-                        arrayList.add(x);
-                    }
-                    break;
-                }
-                break;
-            default:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error == null) {
-                    wq2.d(0, gp2Var.b, gp2Var);
-                    break;
-                } else {
-                    b41.b0(gp2Var).g0(tL_error, false);
-                    break;
-                }
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int i = wtb.d6;
+        stb stbVar = this.e;
+        int v0 = wtb.v0(i, stbVar);
+        Paint paint = this.a;
+        paint.setColor(v0);
+        int v02 = wtb.v0(wtb.nk, stbVar);
+        Paint paint2 = this.c;
+        paint2.setColor(v02);
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.d;
+        rectF.set(0.0f, 0.0f, width, height);
+        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint);
+        rectF.inset(pl.M(1.33f), pl.M(1.33f));
+        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint2);
+        rectF.inset(pl.O(4.67f), pl.O(9.066f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.b);
     }
 }

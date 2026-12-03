@@ -3,7 +3,7 @@
 import android.os.Bundle;
 import android.os.Parcel;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class vhd extends lad {
     public final /* synthetic */ byte b;
@@ -21,7 +21,7 @@ public abstract class vhd extends lad {
         }
     }
 
-    public abstract void T(is isVar, String str, String str2, boolean z);
+    public abstract void T(js jsVar, String str, String str2, boolean z);
 
     public abstract void U(Bundle bundle);
 
@@ -60,12 +60,12 @@ public abstract class vhd extends lad {
                         d0(readInt);
                         break;
                     case 2:
-                        is isVar = (is) srd.a(parcel, is.CREATOR);
+                        js jsVar = (js) srd.a(parcel, js.CREATOR);
                         String readString = parcel.readString();
                         String readString2 = parcel.readString();
                         boolean z = parcel.readInt() != 0;
                         srd.b(parcel);
-                        T(isVar, readString, readString2, z);
+                        T(jsVar, readString, readString2, z);
                         break;
                     case 3:
                         int readInt2 = parcel.readInt();

@@ -1,111 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public class b71 extends e {
-    public z61 a;
-    public lc9 b;
-    public final ArrayList c;
-    public ArrayList d;
-    public int e;
+public final class b71 extends ka {
+    public final t61 c;
 
-    public b71(Bundle bundle) {
-        super(bundle);
-        this.c = new ArrayList();
-        this.d = new ArrayList();
+    public b71(int i, t61 t61Var) {
+        super(i, false);
+        this.c = t61Var;
     }
 
-    public final void Z() {
-        ArrayList arrayList;
-        boolean z = this.isPaused;
-        ArrayList arrayList2 = this.c;
-        if (z || this.a == null) {
-            arrayList = null;
-        } else {
-            arrayList = new ArrayList();
-            arrayList.addAll(arrayList2);
+    public final boolean equals(Object obj) {
+        t61 t61Var;
+        if (this == obj) {
+            return true;
         }
-        arrayList2.clear();
-        arrayList2.add(new a71(1, null));
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        boolean z2 = false;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList3.get(i);
-            i++;
-            arrayList2.add(new a71(2, (s61) obj));
-            z2 = true;
+        if (obj == null || b71.class != obj.getClass()) {
+            return false;
         }
-        if (z2) {
-            arrayList2.add(new a71(3, null));
-            arrayList2.add(new a71(4, null));
+        b71 b71Var = (b71) obj;
+        if (this.a != b71Var.a) {
+            return false;
         }
-        arrayList2.add(new a71(3, null));
-        z61 z61Var = this.a;
-        if (z61Var != null) {
-            if (arrayList != null) {
-                z61Var.E(arrayList, arrayList2);
-            } else {
-                z61Var.f();
-            }
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.simpleActionBar.setBackButtonDrawable(new de0(false));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 13));
-        this.simpleActionBar.setTitle(of6.M0(2131747626, null));
-        lc9 lc9Var = new lc9(context, null);
-        this.b = lc9Var;
-        lc9Var.y1();
-        this.b.setSectionsDrawBackground(true);
-        yd3 yd3Var = new yd3();
-        yd3Var.C = false;
-        yd3Var.m = false;
-        this.b.setItemAnimator(yd3Var);
-        this.b.setLayoutManager(new u86());
-        lc9 lc9Var2 = this.b;
-        z61 z61Var = new z61(this);
-        this.a = z61Var;
-        lc9Var2.setAdapter(z61Var);
-        this.b.setOnItemClickListener(new ah0(this, (byte) 20));
-        frameLayout.addView(this.b);
-        Z();
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final lc9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        this.e = getArguments().getInt(TeXSymbolParser.TYPE_ATTR);
-        Z();
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+        t61 t61Var2 = this.c;
+        return t61Var2 == null || (t61Var = b71Var.c) == null || t61Var2.a == t61Var.a;
     }
 }

@@ -1,85 +1,68 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLParseException;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class tec extends TLObject {
-    public final boolean a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final String f;
-    public final /* synthetic */ uec i;
+public final /* synthetic */ class tec implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uec b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ h71 d;
+    public final /* synthetic */ TLRPC.TL_error e;
 
-    public tec(uec uecVar, NativeByteBuffer nativeByteBuffer) {
-        this.i = uecVar;
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 2058772876) {
-            this.b = nativeByteBuffer.readInt64(true);
-            this.d = nativeByteBuffer.readInt32(true);
-            this.e = nativeByteBuffer.readString(true);
-            this.f = nativeByteBuffer.readString(true);
-            return;
+    public /* synthetic */ tec(uec uecVar, TLObject tLObject, h71 h71Var, TLRPC.TL_error tL_error) {
+        this.a = (byte) 1;
+        this.b = uecVar;
+        this.c = tLObject;
+        this.d = h71Var;
+        this.e = tL_error;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.c;
+        h71 h71Var = this.d;
+        uec uecVar = this.b;
+        switch (b) {
+            case 0:
+                vec vecVar = uecVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    vecVar.getClass();
+                    r1 = false;
+                }
+                h71Var.a(Boolean.valueOf(r1));
+                vecVar.getClass();
+                break;
+            case 1:
+                vec vecVar2 = uecVar.i;
+                boolean z = tLObject instanceof TLRPC.Updates;
+                if (z) {
+                    ah7.s1(vecVar2.a).Z3((TLRPC.Updates) tLObject, false);
+                }
+                x41.a(vecVar2.a).b();
+                h71Var.a(Boolean.valueOf(z && tL_error == null));
+                break;
+            default:
+                vec vecVar3 = uecVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    vecVar3.getClass();
+                    r1 = false;
+                }
+                h71Var.a(Boolean.valueOf(r1));
+                vecVar3.getClass();
+                break;
         }
-        if (readInt32 != 2058772877) {
-            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
-            return;
-        }
-        this.c = nativeByteBuffer.readInt64(true);
-        this.d = nativeByteBuffer.readInt32(true);
-        this.e = nativeByteBuffer.readString(true);
-        this.f = nativeByteBuffer.readString(true);
     }
 
-    public final long a() {
-        return (yg7.s1(this.i.a).l4.s3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(r0.a).getCurrentTime()) - this.d;
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z = this.a;
-        String str = this.f;
-        String str2 = this.e;
-        int i = this.d;
-        if (z) {
-            outputSerializedData.writeInt32(2058772877);
-            outputSerializedData.writeInt64(this.c);
-            outputSerializedData.writeInt32(i);
-            outputSerializedData.writeString(str2);
-            outputSerializedData.writeString(str);
-            return;
-        }
-        outputSerializedData.writeInt32(2058772876);
-        outputSerializedData.writeInt64(this.b);
-        outputSerializedData.writeInt32(i);
-        outputSerializedData.writeString(str2);
-        outputSerializedData.writeString(str);
-    }
-
-    public tec(uec uecVar, TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
-        this.i = uecVar;
-        this.b = tL_updateNewAuthorization.hash;
-        this.d = tL_updateNewAuthorization.date;
-        this.e = tL_updateNewAuthorization.device;
-        this.f = tL_updateNewAuthorization.location;
-    }
-
-    public tec(uec uecVar, TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
-        this.i = uecVar;
-        this.a = true;
-        long j = tL_updateNewBotConnection.bot_id;
-        this.c = j;
-        this.b = j;
-        this.d = tL_updateNewBotConnection.date;
-        this.e = tL_updateNewBotConnection.device;
-        this.f = tL_updateNewBotConnection.location;
+    public /* synthetic */ tec(uec uecVar, h71 h71Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = uecVar;
+        this.d = h71Var;
+        this.c = tLObject;
+        this.e = tL_error;
     }
 }

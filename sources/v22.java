@@ -2,70 +2,54 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
 public final class v22 extends View {
-    public final int a;
-    public final w73 b;
-    public final w45 c;
-    public final w45 d;
-    public int e;
-    public int f;
+    public final l25 a;
+    public final u22 b;
 
-    public v22(Context context, int i, w73 w73Var) {
+    public v22(Context context, x22 x22Var, u22 u22Var) {
         super(context);
-        this.c = new w45(2);
-        this.d = new w45(2);
-        this.e = -1;
-        this.f = -1;
-        this.b = w73Var;
-        this.a = i;
+        this.b = u22Var;
+        l25 a = dh0.a(x22Var.e, x22Var.I4, x22Var.J4, this);
+        this.a = a;
+        a.setCallback(this);
+        a.setAlpha(0);
+        x22Var.g1.add(a);
+        setVisibility(4);
     }
 
-    private int getStatusBarInset() {
-        WeakHashMap weakHashMap = jnc.a;
-        d9d a = cnc.a(this);
-        return a != null ? ol.I0(a, false).b : ol.m;
-    }
-
-    public final void a() {
-        int width = getWidth();
-        int statusBarInset = getStatusBarInset();
-        if (width == this.e && statusBarInset == this.f) {
-            return;
-        }
-        this.e = width;
-        this.f = statusBarInset;
-        int M = ol.M(12.0f) + statusBarInset;
-        w45 w45Var = this.c;
-        w45Var.c(M, 0);
-        w45Var.setBounds(0, 0, width, ol.M(52.0f) + statusBarInset);
-        w45 w45Var2 = this.d;
-        w45Var2.c(statusBarInset / 3, 0);
-        w45Var2.setBounds(0, 0, width, statusBarInset);
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        a();
-        int i = this.a;
-        w73 w73Var = this.b;
-        int p1 = wtb.p1(0.5f, wtb.v0(i, w73Var));
-        w45 w45Var = this.c;
-        w45Var.b(p1);
-        w45Var.draw(canvas);
-        int p12 = wtb.p1(0.95f, wtb.v0(i, w73Var));
-        w45 w45Var2 = this.d;
-        w45Var2.b(p12);
-        w45Var2.draw(canvas);
+        int min = Math.min(getHeight(), (int) Math.ceil(this.b.get() + pl.M(5.33f)));
+        l25 l25Var = this.a;
+        Rect bounds = l25Var.getBounds();
+        if (bounds.right != getWidth() || bounds.bottom != min || bounds.left != 0 || bounds.top != 0) {
+            l25Var.setBounds(0, 0, getWidth(), min);
+        }
+        l25Var.draw(canvas);
+    }
+
+    public void setFadeAlpha(float f) {
+        int i = (int) (f * 255.0f);
+        l25 l25Var = this.a;
+        if (l25Var.c != i) {
+            l25Var.setAlpha(i);
+        }
+        setVisibility(i > 0 ? 0 : 4);
     }
 
     @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

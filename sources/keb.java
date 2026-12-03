@@ -1,99 +1,49 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.SpannableString;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class keb extends FrameLayout {
-    public final Paint a;
-    public final ImageView b;
-    public final ImageView c;
-    public final un d;
-    public final un e;
-    public final ImageView f;
-    public final SpannableString h;
-    public final SpannableString n;
+public final class keb extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    public keb(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        setWillNotDraw(false);
-        paint.setColor(-16777216);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(R.drawable.filled_link);
-        imageView.setColorFilter(new PorterDuffColorFilter(-15033089, PorterDuff.Mode.SRC_IN));
-        addView(imageView, sye.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setBackground(new ai2(ol.M(20.0f), ol.M(2.4f), -15033089));
-        addView(imageView2, sye.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
-        un unVar = new un(context, false, false, false);
-        this.d = unVar;
-        unVar.setTextColor(-15033089);
-        unVar.setTextSize(ol.M(14.21f));
-        unVar.setTypeface(ol.o());
-        unVar.setEllipsizeByGradient(true);
-        tn drawable = unVar.getDrawable();
-        Point point = ol.q;
-        drawable.N = point.x;
-        addView(unVar, sye.d(-1, 24.0f, 55, 57.0f, 2.33f, 48.0f, 0.0f));
-        un unVar2 = new un(context, false, false, false);
-        this.e = unVar2;
-        unVar2.setTextColor(-8355712);
-        unVar2.setTextSize(ol.M(14.21f));
-        unVar2.setEllipsizeByGradient(true);
-        unVar2.getDrawable().N = point.x;
-        addView(unVar2, sye.d(-1, 24.0f, 55, 57.0f, 20.66f, 48.0f, 0.0f));
-        int textColor = unVar.getTextColor();
-        SpannableString spannableString = new SpannableString("x");
-        this.h = spannableString;
-        xe6 xe6Var = new xe6(ol.M(200.0f), unVar);
-        xe6Var.e = 0.8f;
-        xe6Var.a(wtb.p1(0.4f, textColor), wtb.p1(0.08f, textColor));
-        spannableString.setSpan(xe6Var, 0, spannableString.length(), 33);
-        int textColor2 = unVar2.getTextColor();
-        SpannableString spannableString2 = new SpannableString("x");
-        this.n = spannableString2;
-        xe6 xe6Var2 = new xe6(ol.M(140.0f), unVar2);
-        xe6Var2.e = 0.8f;
-        xe6Var2.a(wtb.p1(0.4f, textColor2), wtb.p1(0.08f, textColor2));
-        spannableString2.setSpan(xe6Var2, 0, spannableString2.length(), 33);
-        ImageView imageView3 = new ImageView(context);
-        this.f = imageView3;
-        imageView3.setColorFilter(new PorterDuffColorFilter(1694498815, PorterDuff.Mode.MULTIPLY));
-        imageView3.setImageResource(R.drawable.input_clear);
-        imageView3.setScaleType(scaleType);
-        imageView3.setBackground(wtb.f0(436207615, 1, ol.M(18.0f)));
-        addView(imageView3, sye.d(48, 48.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+    static {
+        bec.h(new keb());
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float width = getWidth();
-        float f1 = ol.f1();
-        Paint paint = this.a;
-        canvas.drawRect(0.0f, 0.0f, width, f1, paint);
-        canvas.drawRect(0.0f, getHeight() - ol.f1(), getWidth(), getHeight(), paint);
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        leb lebVar = (leb) view;
+        Object obj = cecVar.H;
+        TLRPC.WebPage webPage = obj instanceof TLRPC.WebPage ? (TLRPC.WebPage) obj : null;
+        View.OnClickListener onClickListener = cecVar.E;
+        vn vnVar = lebVar.e;
+        ImageView imageView = lebVar.b;
+        ImageView imageView2 = lebVar.c;
+        boolean z2 = (webPage == null || (webPage instanceof TLRPC.TL_webPagePending)) ? false : true;
+        imageView.setAlpha(z2 ? 1.0f : 0.0f);
+        imageView.setScaleX(z2 ? 1.0f : 0.4f);
+        imageView.setScaleY(z2 ? 1.0f : 0.4f);
+        imageView2.setAlpha(z2 ? 0.0f : 1.0f);
+        imageView2.setScaleX(z2 ? 0.4f : 1.0f);
+        imageView2.setScaleY(z2 ? 0.4f : 1.0f);
+        vn vnVar2 = lebVar.d;
+        if (z2) {
+            vnVar2.c(TextUtils.isEmpty(webPage.site_name) ? webPage.title : webPage.site_name, false, true);
+            vnVar.c(webPage.description, false, true);
+        } else {
+            vnVar2.c(lebVar.h, false, true);
+            vnVar.c(lebVar.n, false, true);
+        }
+        lebVar.f.setOnClickListener(onClickListener);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), TLObject.FLAG_30));
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new leb(context);
     }
 }

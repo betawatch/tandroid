@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class jgf extends c4 {
     public static final Parcelable.Creator<jgf> CREATOR = new kbf((byte) 14);
@@ -46,13 +46,13 @@ public final class jgf extends c4 {
     public final String toString() {
         String valueOf = String.valueOf(this.h);
         String valueOf2 = String.valueOf(this.c);
-        StringBuilder l = ttb.l("AppParcelable{title='", this.b, "', developerName='", this.d, "', formattedPrice='");
+        StringBuilder l = zzb.l("AppParcelable{title='", this.b, "', developerName='", this.d, "', formattedPrice='");
         l.append(this.e);
         l.append("', starRating=");
         l.append(this.f);
         l.append(", wearDetails=");
-        my6.u(l, valueOf, ", deepLinkUri='", this.a, "', icon=");
-        return z00.k(l, valueOf2, "}");
+        x07.u(l, valueOf, ", deepLinkUri='", this.a, "', icon=");
+        return a10.k(l, valueOf2, "}");
     }
 
     @Override // android.os.Parcelable

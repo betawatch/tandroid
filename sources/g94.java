@@ -1,6 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.List;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class g94 {
+public interface g94 {
+    boolean a(int i, long j);
+
+    void b(long j, long j2, long j3, List list, gq6[] gq6VarArr);
+
+    r7c c();
+
+    int d();
+
+    int e(er4 er4Var);
+
+    void enable();
+
+    void f();
+
+    boolean g(long j, hj2 hj2Var, List list);
+
+    void h(boolean z);
+
+    er4 i(int i);
+
+    int j(int i);
+
+    int k(long j, List list);
+
+    void l();
+
+    int length();
+
+    int m();
+
+    er4 n();
+
+    int o();
+
+    boolean p(int i, long j);
+
+    void q(float f);
+
+    Object r();
+
+    void s();
+
+    void t();
+
+    int u(int i);
 }

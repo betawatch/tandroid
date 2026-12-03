@@ -5,7 +5,7 @@ import android.os.RemoteException;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class aed extends kdd {
     public final TaskCompletionSource b;
@@ -13,15 +13,15 @@ public final class aed extends kdd {
     public final Object d;
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public aed(vb6 vb6Var, TaskCompletionSource taskCompletionSource) {
+    public aed(xb6 xb6Var, TaskCompletionSource taskCompletionSource) {
         this(4, taskCompletionSource);
         this.c = (byte) 1;
-        this.d = vb6Var;
+        this.d = xb6Var;
     }
 
     @Override // fed
     public final void a(Status status) {
-        this.b.trySetException(new no(status));
+        this.b.trySetException(new oo(status));
     }
 
     @Override // fed
@@ -30,7 +30,7 @@ public final class aed extends kdd {
     }
 
     @Override // fed
-    public final /* bridge */ /* synthetic */ void c(pib pibVar, boolean z) {
+    public final /* bridge */ /* synthetic */ void c(qib qibVar, boolean z) {
         byte b = this.c;
     }
 
@@ -49,14 +49,14 @@ public final class aed extends kdd {
     }
 
     @Override // kdd
-    public final ab4[] f(cdd cddVar) {
+    public final bb4[] f(cdd cddVar) {
         byte b = this.c;
         Object obj = this.d;
         switch (b) {
             case 0:
                 return ((odd) obj).a.b;
             default:
-                odd oddVar = (odd) cddVar.f.get((vb6) obj);
+                odd oddVar = (odd) cddVar.f.get((xb6) obj);
                 if (oddVar == null) {
                     return null;
                 }
@@ -72,7 +72,7 @@ public final class aed extends kdd {
             case 0:
                 return ((odd) obj).a.c;
             default:
-                odd oddVar = (odd) cddVar.f.get((vb6) obj);
+                odd oddVar = (odd) cddVar.f.get((xb6) obj);
                 return oddVar != null && oddVar.a.c;
         }
     }
@@ -85,7 +85,7 @@ public final class aed extends kdd {
             case 0:
                 return ((odd) obj).a.d;
             default:
-                odd oddVar = (odd) cddVar.f.get((vb6) obj);
+                odd oddVar = (odd) cddVar.f.get((xb6) obj);
                 if (oddVar != null) {
                     return oddVar.a.d;
                 }
@@ -99,19 +99,19 @@ public final class aed extends kdd {
                 odd oddVar = (odd) this.d;
                 pdd pddVar = oddVar.a;
                 pddVar.e.a.accept(cddVar.b, this.b);
-                vb6 vb6Var = pddVar.a.b;
-                if (vb6Var != null) {
-                    cddVar.f.put(vb6Var, oddVar);
+                xb6 xb6Var = pddVar.a.b;
+                if (xb6Var != null) {
+                    cddVar.f.put(xb6Var, oddVar);
                     break;
                 }
                 break;
             default:
-                odd oddVar2 = (odd) cddVar.f.remove((vb6) this.d);
+                odd oddVar2 = (odd) cddVar.f.remove((xb6) this.d);
                 if (oddVar2 == null) {
                     this.b.trySetResult(Boolean.FALSE);
                     break;
                 } else {
-                    ((pe9) oddVar2.b.c).b.accept(cddVar.b, this.b);
+                    ((qe9) oddVar2.b.c).b.accept(cddVar.b, this.b);
                     oddVar2.a.a.b = null;
                     break;
                 }
@@ -130,9 +130,9 @@ public final class aed extends kdd {
         this.d = oddVar;
     }
 
-    private final /* bridge */ /* synthetic */ void i(pib pibVar, boolean z) {
+    private final /* bridge */ /* synthetic */ void i(qib qibVar, boolean z) {
     }
 
-    private final /* bridge */ /* synthetic */ void j(pib pibVar, boolean z) {
+    private final /* bridge */ /* synthetic */ void j(qib qibVar, boolean z) {
     }
 }

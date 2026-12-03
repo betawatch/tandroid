@@ -2,38 +2,28 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class rj9 implements Serializable {
-    public final Object a;
+    public final Throwable a;
 
-    public static final Throwable a(Object obj) {
-        if (obj instanceof qj9) {
-            return ((qj9) obj).a;
-        }
-        return null;
+    public rj9(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 
     public final boolean equals(Object obj) {
         if (obj instanceof rj9) {
-            return ov5.a(this.a, ((rj9) obj).a);
+            return qv5.a(this.a, ((rj9) obj).a);
         }
         return false;
     }
 
     public final int hashCode() {
-        Object obj = this.a;
-        if (obj == null) {
-            return 0;
-        }
-        return obj.hashCode();
+        return this.a.hashCode();
     }
 
     public final String toString() {
-        Object obj = this.a;
-        if (obj instanceof qj9) {
-            return ((qj9) obj).toString();
-        }
-        return "Success(" + obj + ')';
+        return "Failure(" + this.a + ')';
     }
 }

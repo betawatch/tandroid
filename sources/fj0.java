@@ -1,38 +1,24 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class fj0 extends TLObject {
+public final class fj0 {
     public int a;
-    public long b;
-    public TLRPC.InputStorePaymentPurpose c;
+    public int b;
+    public String c;
 
-    public static fj0 a(int i, SerializedData serializedData) {
-        return (fj0) TLObject.TLdeserialize(fj0.class, i != 495638674 ? null : new fj0(), serializedData, i, true);
+    public static h1 a() {
+        h1 h1Var = new h1();
+        h1Var.b = 0;
+        h1Var.c = "";
+        return h1Var;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt32(z);
-        this.b = inputSerializedData.readInt64(z);
-        if ((this.a & 1) != 0) {
-            this.c = TLRPC.InputStorePaymentPurpose.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(495638674);
-        outputSerializedData.writeInt32(this.a);
-        outputSerializedData.writeInt64(this.b);
-        if ((this.a & 1) != 0) {
-            this.c.serializeToStream(outputSerializedData);
-        }
+    public final String toString() {
+        int i = this.a;
+        int i2 = gsd.a;
+        ztd ztdVar = qmd.c;
+        Integer valueOf = Integer.valueOf(i);
+        return en4.q("Response Code: ", (!ztdVar.containsKey(valueOf) ? qmd.b : (qmd) ztdVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
     }
 }

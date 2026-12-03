@@ -19,7 +19,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class tnd {
     public static final jqf a = new jqf(23);
@@ -59,21 +59,21 @@ public abstract class tnd {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void b(Context context, Executor executor, vz8 vz8Var, boolean z) {
+    public static void b(Context context, Executor executor, xz8 xz8Var, boolean z) {
         boolean z2;
         FileInputStream fileInputStream;
         byte[] bArr;
         ?? r6;
-        xg3[] xg3VarArr;
-        xg3[] xg3VarArr2;
-        xg3[] xg3VarArr3;
+        yg3[] yg3VarArr;
+        yg3[] yg3VarArr2;
+        yg3[] yg3VarArr3;
         byte[] bArr2;
         ?? r62;
         boolean z3;
         boolean z4;
         ByteArrayOutputStream byteArrayOutputStream;
         int i;
-        wg3 wg3Var;
+        xg3 xg3Var;
         FileInputStream a2;
         boolean z5;
         Context applicationContext = context.getApplicationContext();
@@ -94,7 +94,7 @@ public abstract class tnd {
                             dataInputStream.close();
                             z5 = readLong == packageInfo.lastUpdateTime;
                             if (z5) {
-                                vz8Var.i(2, null);
+                                xz8Var.i(2, null);
                             }
                         } finally {
                         }
@@ -102,7 +102,7 @@ public abstract class tnd {
                     }
                     if (z5) {
                         Log.d("ProfileInstaller", "Skipping profile installation for " + context.getPackageName());
-                        u09.c(context, false);
+                        v09.c(context, false);
                         return;
                     }
                 }
@@ -112,161 +112,161 @@ public abstract class tnd {
             }
             Log.d("ProfileInstaller", "Installing profile for " + context.getPackageName());
             File file2 = new File(new File("/data/misc/profiles/cur/0", packageName), "primary.prof");
-            wg3 wg3Var2 = new wg3(assets, executor, vz8Var, name, file2);
-            byte[] bArr3 = (byte[]) wg3Var2.d;
+            xg3 xg3Var2 = new xg3(assets, executor, xz8Var, name, file2);
+            byte[] bArr3 = (byte[]) xg3Var2.d;
             if (bArr3 == null) {
-                wg3Var2.b(3, Integer.valueOf(Build.VERSION.SDK_INT));
+                xg3Var2.b(3, Integer.valueOf(Build.VERSION.SDK_INT));
             } else {
                 if (!file2.exists()) {
                     try {
                         file2.createNewFile();
                     } catch (IOException unused2) {
                         z2 = true;
-                        wg3Var2.b(4, null);
+                        xg3Var2.b(4, null);
                     }
                 } else if (!file2.canWrite()) {
-                    wg3Var2.b(4, null);
+                    xg3Var2.b(4, null);
                 }
-                wg3Var2.a = true;
+                xg3Var2.a = true;
                 try {
                     try {
-                        fileInputStream = wg3Var2.a(assets, "dexopt/baseline.prof");
+                        fileInputStream = xg3Var2.a(assets, "dexopt/baseline.prof");
                     } catch (FileNotFoundException e) {
-                        vz8Var.i(6, e);
+                        xz8Var.i(6, e);
                         fileInputStream = null;
                         bArr = und.a;
                         r6 = 8;
                         r62 = 8;
                         if (fileInputStream != null) {
                         }
-                        xg3VarArr2 = (xg3[]) wg3Var2.h;
-                        if (xg3VarArr2 != null) {
+                        yg3VarArr2 = (yg3[]) xg3Var2.h;
+                        if (yg3VarArr2 != null) {
                         }
-                        vz8 vz8Var2 = (vz8) wg3Var2.c;
-                        xg3VarArr3 = (xg3[]) wg3Var2.h;
-                        byte[] bArr4 = (byte[]) wg3Var2.d;
-                        if (xg3VarArr3 != null) {
+                        xz8 xz8Var2 = (xz8) xg3Var2.c;
+                        yg3VarArr3 = (yg3[]) xg3Var2.h;
+                        byte[] bArr4 = (byte[]) xg3Var2.d;
+                        if (yg3VarArr3 != null) {
                         }
-                        bArr2 = (byte[]) wg3Var2.e;
+                        bArr2 = (byte[]) xg3Var2.e;
                         if (bArr2 == null) {
                         }
                         if (z4) {
                         }
-                        u09.c(context, (z4 || !z) ? false : z2);
+                        v09.c(context, (z4 || !z) ? false : z2);
                     } catch (IOException e2) {
-                        vz8Var.i(7, e2);
+                        xz8Var.i(7, e2);
                         fileInputStream = null;
                         bArr = und.a;
                         r6 = 8;
                         r62 = 8;
                         if (fileInputStream != null) {
                         }
-                        xg3VarArr2 = (xg3[]) wg3Var2.h;
-                        if (xg3VarArr2 != null) {
+                        yg3VarArr2 = (yg3[]) xg3Var2.h;
+                        if (yg3VarArr2 != null) {
                         }
-                        vz8 vz8Var22 = (vz8) wg3Var2.c;
-                        xg3VarArr3 = (xg3[]) wg3Var2.h;
-                        byte[] bArr42 = (byte[]) wg3Var2.d;
-                        if (xg3VarArr3 != null) {
+                        xz8 xz8Var22 = (xz8) xg3Var2.c;
+                        yg3VarArr3 = (yg3[]) xg3Var2.h;
+                        byte[] bArr42 = (byte[]) xg3Var2.d;
+                        if (yg3VarArr3 != null) {
                         }
-                        bArr2 = (byte[]) wg3Var2.e;
+                        bArr2 = (byte[]) xg3Var2.e;
                         if (bArr2 == null) {
                         }
                         if (z4) {
                         }
-                        u09.c(context, (z4 || !z) ? false : z2);
+                        v09.c(context, (z4 || !z) ? false : z2);
                     }
                     if (fileInputStream != null) {
                         try {
                         } catch (IOException e3) {
-                            vz8Var.i(7, e3);
+                            xz8Var.i(7, e3);
                             try {
                                 fileInputStream.close();
                             } catch (IOException e4) {
-                                vz8Var.i(7, e4);
+                                xz8Var.i(7, e4);
                             }
-                            xg3VarArr = null;
-                            wg3Var2.h = xg3VarArr;
-                            xg3VarArr2 = (xg3[]) wg3Var2.h;
-                            if (xg3VarArr2 != null) {
+                            yg3VarArr = null;
+                            xg3Var2.h = yg3VarArr;
+                            yg3VarArr2 = (yg3[]) xg3Var2.h;
+                            if (yg3VarArr2 != null) {
                                 if (i != 24) {
                                     switch (i) {
                                     }
                                 }
                                 try {
-                                    a2 = wg3Var2.a(assets, "dexopt/baseline.profm");
+                                    a2 = xg3Var2.a(assets, "dexopt/baseline.profm");
                                     if (a2 == null) {
                                     }
                                 } catch (FileNotFoundException e5) {
-                                    vz8Var.i(9, e5);
+                                    xz8Var.i(9, e5);
                                 } catch (IOException e6) {
-                                    vz8Var.i(7, e6);
+                                    xz8Var.i(7, e6);
                                 } catch (IllegalStateException e7) {
-                                    wg3Var2.h = null;
-                                    vz8Var.i(8, e7);
+                                    xg3Var2.h = null;
+                                    xz8Var.i(8, e7);
                                 }
                             }
-                            vz8 vz8Var222 = (vz8) wg3Var2.c;
-                            xg3VarArr3 = (xg3[]) wg3Var2.h;
-                            byte[] bArr422 = (byte[]) wg3Var2.d;
-                            if (xg3VarArr3 != null) {
-                                if (wg3Var2.a) {
+                            xz8 xz8Var222 = (xz8) xg3Var2.c;
+                            yg3VarArr3 = (yg3[]) xg3Var2.h;
+                            byte[] bArr422 = (byte[]) xg3Var2.d;
+                            if (yg3VarArr3 != null) {
+                                if (xg3Var2.a) {
                                 }
                             }
-                            bArr2 = (byte[]) wg3Var2.e;
+                            bArr2 = (byte[]) xg3Var2.e;
                             if (bArr2 == null) {
                             }
                             if (z4) {
                             }
-                            u09.c(context, (z4 || !z) ? false : z2);
+                            v09.c(context, (z4 || !z) ? false : z2);
                         } catch (IllegalStateException e8) {
-                            vz8Var.i(8, e8);
+                            xz8Var.i(8, e8);
                             fileInputStream.close();
-                            xg3VarArr = null;
-                            wg3Var2.h = xg3VarArr;
-                            xg3VarArr2 = (xg3[]) wg3Var2.h;
-                            if (xg3VarArr2 != null) {
+                            yg3VarArr = null;
+                            xg3Var2.h = yg3VarArr;
+                            yg3VarArr2 = (yg3[]) xg3Var2.h;
+                            if (yg3VarArr2 != null) {
                             }
-                            vz8 vz8Var2222 = (vz8) wg3Var2.c;
-                            xg3VarArr3 = (xg3[]) wg3Var2.h;
-                            byte[] bArr4222 = (byte[]) wg3Var2.d;
-                            if (xg3VarArr3 != null) {
+                            xz8 xz8Var2222 = (xz8) xg3Var2.c;
+                            yg3VarArr3 = (yg3[]) xg3Var2.h;
+                            byte[] bArr4222 = (byte[]) xg3Var2.d;
+                            if (yg3VarArr3 != null) {
                             }
-                            bArr2 = (byte[]) wg3Var2.e;
+                            bArr2 = (byte[]) xg3Var2.e;
                             if (bArr2 == null) {
                             }
                             if (z4) {
                             }
-                            u09.c(context, (z4 || !z) ? false : z2);
+                            v09.c(context, (z4 || !z) ? false : z2);
                         }
                         if (!Arrays.equals(bArr, are.b(4, fileInputStream))) {
                             throw new IllegalStateException("Invalid magic");
                         }
-                        xg3VarArr = und.g(fileInputStream, are.b(4, fileInputStream), (String) wg3Var2.g);
+                        yg3VarArr = und.g(fileInputStream, are.b(4, fileInputStream), (String) xg3Var2.g);
                         try {
                             fileInputStream.close();
                         } catch (IOException e9) {
-                            vz8Var.i(7, e9);
+                            xz8Var.i(7, e9);
                         }
-                        wg3Var2.h = xg3VarArr;
+                        xg3Var2.h = yg3VarArr;
                     }
-                    xg3VarArr2 = (xg3[]) wg3Var2.h;
-                    if (xg3VarArr2 != null && (i = Build.VERSION.SDK_INT) >= 24 && i <= 34) {
+                    yg3VarArr2 = (yg3[]) xg3Var2.h;
+                    if (yg3VarArr2 != null && (i = Build.VERSION.SDK_INT) >= 24 && i <= 34) {
                         if (i != 24 && i != 25) {
                             switch (i) {
                             }
                         }
-                        a2 = wg3Var2.a(assets, "dexopt/baseline.profm");
+                        a2 = xg3Var2.a(assets, "dexopt/baseline.profm");
                         if (a2 == null) {
                             try {
                                 if (!Arrays.equals(und.b, are.b(4, a2))) {
                                     throw new IllegalStateException("Invalid magic");
                                 }
-                                wg3Var2.h = und.d(a2, are.b(4, a2), bArr3, xg3VarArr2);
+                                xg3Var2.h = und.d(a2, are.b(4, a2), bArr3, yg3VarArr2);
                                 a2.close();
-                                wg3Var = wg3Var2;
-                                if (wg3Var != null) {
-                                    wg3Var2 = wg3Var;
+                                xg3Var = xg3Var2;
+                                if (xg3Var != null) {
+                                    xg3Var2 = xg3Var;
                                 }
                             } finally {
                             }
@@ -274,17 +274,17 @@ public abstract class tnd {
                             if (a2 != null) {
                                 a2.close();
                             }
-                            wg3Var = null;
-                            if (wg3Var != null) {
+                            xg3Var = null;
+                            if (xg3Var != null) {
                             }
                         }
                     }
-                    vz8 vz8Var22222 = (vz8) wg3Var2.c;
-                    xg3VarArr3 = (xg3[]) wg3Var2.h;
-                    byte[] bArr42222 = (byte[]) wg3Var2.d;
-                    if (xg3VarArr3 != null && bArr42222 != null) {
-                        if (wg3Var2.a) {
-                            jnb.g("This device doesn't support aot. Did you call deviceSupportsAotProfile()?");
+                    xz8 xz8Var22222 = (xz8) xg3Var2.c;
+                    yg3VarArr3 = (yg3[]) xg3Var2.h;
+                    byte[] bArr42222 = (byte[]) xg3Var2.d;
+                    if (yg3VarArr3 != null && bArr42222 != null) {
+                        if (xg3Var2.a) {
+                            knb.g("This device doesn't support aot. Did you call deviceSupportsAotProfile()?");
                             return;
                         }
                         try {
@@ -295,35 +295,35 @@ public abstract class tnd {
                             } finally {
                             }
                         } catch (IOException e10) {
-                            vz8Var22222.i(7, e10);
+                            xz8Var22222.i(7, e10);
                         } catch (IllegalStateException e11) {
-                            vz8Var22222.i(8, e11);
+                            xz8Var22222.i(8, e11);
                         }
-                        if (und.i(byteArrayOutputStream, bArr42222, xg3VarArr3)) {
-                            wg3Var2.e = byteArrayOutputStream.toByteArray();
+                        if (und.i(byteArrayOutputStream, bArr42222, yg3VarArr3)) {
+                            xg3Var2.e = byteArrayOutputStream.toByteArray();
                             byteArrayOutputStream.close();
-                            wg3Var2.h = null;
+                            xg3Var2.h = null;
                         } else {
-                            vz8Var22222.i(5, null);
-                            wg3Var2.h = null;
+                            xz8Var22222.i(5, null);
+                            xg3Var2.h = null;
                             byteArrayOutputStream.close();
                         }
                     }
-                    bArr2 = (byte[]) wg3Var2.e;
+                    bArr2 = (byte[]) xg3Var2.e;
                     if (bArr2 == null) {
                         z4 = false;
                         z2 = true;
                     } else {
                         try {
-                            if (!wg3Var2.a) {
-                                jnb.g("This device doesn't support aot. Did you call deviceSupportsAotProfile()?");
+                            if (!xg3Var2.a) {
+                                knb.g("This device doesn't support aot. Did you call deviceSupportsAotProfile()?");
                                 return;
                             }
                             try {
                                 try {
                                     ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr2);
                                     try {
-                                        FileOutputStream fileOutputStream = new FileOutputStream((File) wg3Var2.f);
+                                        FileOutputStream fileOutputStream = new FileOutputStream((File) xg3Var2.f);
                                         try {
                                             try {
                                                 byte[] bArr5 = new byte[512];
@@ -334,11 +334,11 @@ public abstract class tnd {
                                                     } else {
                                                         z2 = true;
                                                         try {
-                                                            wg3Var2.b(1, null);
+                                                            xg3Var2.b(1, null);
                                                             fileOutputStream.close();
                                                             byteArrayInputStream.close();
-                                                            wg3Var2.e = null;
-                                                            wg3Var2.h = null;
+                                                            xg3Var2.e = null;
+                                                            xg3Var2.h = null;
                                                             z4 = true;
                                                         } catch (Throwable th) {
                                                             th = th;
@@ -372,62 +372,62 @@ public abstract class tnd {
                                     }
                                 } catch (FileNotFoundException e12) {
                                     e = e12;
-                                    wg3Var2.b(6, e);
+                                    xg3Var2.b(6, e);
                                     z3 = r62;
-                                    wg3Var2.e = null;
-                                    wg3Var2.h = null;
+                                    xg3Var2.e = null;
+                                    xg3Var2.h = null;
                                     z4 = false;
                                     z2 = z3;
                                     if (z4) {
                                     }
-                                    u09.c(context, (z4 || !z) ? false : z2);
+                                    v09.c(context, (z4 || !z) ? false : z2);
                                 } catch (IOException e13) {
                                     e = e13;
-                                    wg3Var2.b(7, e);
+                                    xg3Var2.b(7, e);
                                     z3 = r6;
-                                    wg3Var2.e = null;
-                                    wg3Var2.h = null;
+                                    xg3Var2.e = null;
+                                    xg3Var2.h = null;
                                     z4 = false;
                                     z2 = z3;
                                     if (z4) {
                                     }
-                                    u09.c(context, (z4 || !z) ? false : z2);
+                                    v09.c(context, (z4 || !z) ? false : z2);
                                 }
                             } catch (FileNotFoundException e14) {
                                 e = e14;
                                 r62 = 1;
-                                wg3Var2.b(6, e);
+                                xg3Var2.b(6, e);
                                 z3 = r62;
-                                wg3Var2.e = null;
-                                wg3Var2.h = null;
+                                xg3Var2.e = null;
+                                xg3Var2.h = null;
                                 z4 = false;
                                 z2 = z3;
                                 if (z4) {
                                 }
-                                u09.c(context, (z4 || !z) ? false : z2);
+                                v09.c(context, (z4 || !z) ? false : z2);
                             } catch (IOException e15) {
                                 e = e15;
                                 r6 = 1;
-                                wg3Var2.b(7, e);
+                                xg3Var2.b(7, e);
                                 z3 = r6;
-                                wg3Var2.e = null;
-                                wg3Var2.h = null;
+                                xg3Var2.e = null;
+                                xg3Var2.h = null;
                                 z4 = false;
                                 z2 = z3;
                                 if (z4) {
                                 }
-                                u09.c(context, (z4 || !z) ? false : z2);
+                                v09.c(context, (z4 || !z) ? false : z2);
                             }
                         } catch (Throwable th9) {
-                            wg3Var2.e = null;
-                            wg3Var2.h = null;
+                            xg3Var2.e = null;
+                            xg3Var2.h = null;
                             throw th9;
                         }
                     }
                     if (z4) {
                         a(packageInfo, filesDir);
                     }
-                    u09.c(context, (z4 || !z) ? false : z2);
+                    v09.c(context, (z4 || !z) ? false : z2);
                 } finally {
                 }
                 bArr = und.a;
@@ -436,10 +436,10 @@ public abstract class tnd {
             }
             z2 = true;
             z4 = false;
-            u09.c(context, (z4 || !z) ? false : z2);
+            v09.c(context, (z4 || !z) ? false : z2);
         } catch (PackageManager.NameNotFoundException e16) {
-            vz8Var.i(7, e16);
-            u09.c(context, false);
+            xz8Var.i(7, e16);
+            v09.c(context, false);
         }
     }
 }

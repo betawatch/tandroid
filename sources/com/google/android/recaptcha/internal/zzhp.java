@@ -8,10 +8,10 @@ import java.net.URLConnection;
 import java.util.zip.GZIPInputStream;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class zzhp implements zzhn {
-    private final d66 zza;
+    private final f66 zza;
 
     public zzhp() {
         int i = zzby.zza;
@@ -36,7 +36,7 @@ public final class zzhp implements zzhn {
                     if (zzhlVar == null) {
                         throw e;
                     }
-                    if (!ov5.a(e.zza(), zzcd.zzax)) {
+                    if (!qv5.a(e.zza(), zzcd.zzax)) {
                         throw e;
                     }
                     try {

@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ef3 implements Comparable {
-    public final boolean a;
-    public final boolean b;
+public final class ef3 extends kf3 implements Comparable {
+    public final int e;
+    public final int f;
 
-    public ef3(cr4 cr4Var, int i) {
-        this.a = (cr4Var.e & 1) != 0;
-        this.b = my6.c(i, false);
+    public ef3(int i, r7c r7cVar, int i2, hf3 hf3Var, int i3) {
+        super(i, r7cVar, i2);
+        int i4;
+        this.e = x07.c(i3, hf3Var.B0) ? 1 : 0;
+        er4 er4Var = this.d;
+        int i5 = er4Var.A;
+        int i6 = -1;
+        if (i5 != -1 && (i4 = er4Var.B) != -1) {
+            i6 = i5 * i4;
+        }
+        this.f = i6;
+    }
+
+    @Override // kf3
+    public final int a() {
+        return this.e;
     }
 
     @Override // java.lang.Comparable
     public final int compareTo(Object obj) {
-        ef3 ef3Var = (ef3) obj;
-        return fr2.a.c(this.b, ef3Var.b).c(this.a, ef3Var.a).e();
+        return Integer.compare(this.f, ((ef3) obj).f);
     }
 }

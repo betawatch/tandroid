@@ -1,30 +1,49 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.a;
+import android.location.Location;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class b45 implements t35 {
-    public final /* synthetic */ hn5 a;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b45 implements OnCompleteListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mv2 b;
 
-    public b45(hn5 hn5Var) {
-        this.a = hn5Var;
+    public /* synthetic */ b45(mv2 mv2Var, byte b) {
+        this.a = b;
+        this.b = mv2Var;
     }
 
-    @Override // t35
-    public final void onConnected(Bundle bundle) {
-        ih6 ih6Var = (ih6) this.a;
-        ih6Var.M = true;
-        try {
-            ((no3) a.i()).checkLocationSettings(ih6Var.O, new bh6(ih6Var, (byte) 1));
-        } catch (Throwable th) {
-            ue4.g(th, true);
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        byte b = this.a;
+        mv2 mv2Var = this.b;
+        switch (b) {
+            case 0:
+                if (task.getException() == null) {
+                    mv2Var.accept((Location) task.getResult());
+                    break;
+                }
+                break;
+            default:
+                try {
+                    task.getResult(oo.class);
+                    mv2Var.accept(0);
+                    break;
+                } catch (oo e) {
+                    int statusCode = e.getStatusCode();
+                    if (statusCode == 6) {
+                        mv2Var.accept(1);
+                        return;
+                    } else {
+                        if (statusCode == 8502) {
+                            mv2Var.accept(2);
+                            return;
+                        }
+                        return;
+                    }
+                }
         }
-    }
-
-    @Override // t35
-    public final void onConnectionSuspended(int i) {
-        this.a.getClass();
     }
 }

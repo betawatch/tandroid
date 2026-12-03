@@ -1,35 +1,38 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bfc implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ UndoView b;
+public final class bfc {
+    public afc a;
+    public final HashMap b = new HashMap();
+    public final ArrayList c = new ArrayList();
 
-    public /* synthetic */ bfc(UndoView undoView, byte b) {
-        this.a = b;
-        this.b = undoView;
+    public final boolean a() {
+        return !this.c.isEmpty();
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        UndoView undoView = this.b;
-        switch (b) {
-            case 0:
-                int i = UndoView.j0;
-                if (undoView.a()) {
-                    undoView.d(1, false);
-                    break;
-                }
-                break;
-            default:
-                int i2 = UndoView.j0;
-                undoView.d(1, false);
-                break;
+    public final void b(UUID uuid, Runnable runnable) {
+        this.b.put(uuid, runnable);
+        this.c.add(uuid);
+        pl.e3(new byb(this, (byte) 13));
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.c;
+        if (arrayList.size() == 0) {
+            return;
         }
+        int size = arrayList.size() - 1;
+        UUID uuid = (UUID) arrayList.get(size);
+        HashMap hashMap = this.b;
+        Runnable runnable = (Runnable) hashMap.get(uuid);
+        hashMap.remove(uuid);
+        arrayList.remove(size);
+        runnable.run();
+        pl.e3(new byb(this, (byte) 13));
     }
 }

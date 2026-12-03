@@ -2,34 +2,44 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import org.telegram.tgnet.tl.TL_stars;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class k0b extends AnimatorListenerAdapter {
-    public final /* synthetic */ l0b a;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m0b b;
 
-    public k0b(l0b l0bVar) {
-        this.a = l0bVar;
+    public /* synthetic */ k0b(m0b m0bVar, byte b) {
+        this.a = b;
+        this.b = m0bVar;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        l0b l0bVar = this.a;
-        eoa eoaVar = l0bVar.p0;
-        l0bVar.z0 = l0bVar.y0;
-        l0bVar.d(l0bVar.b0);
-        TL_stars.starGiftAttributeModel[] stargiftattributemodelArr = l0bVar.e;
-        int i = 2 - l0bVar.y0;
-        stargiftattributemodelArr[i] = (TL_stars.starGiftAttributeModel) l0bVar.d0.f;
-        e5b.e1(l0bVar.d[i].getImageReceiver(), stargiftattributemodelArr[2 - l0bVar.y0].document, ds7.p2);
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) l0bVar.e0.f;
-        if (stargiftattributepattern != null) {
-            dm l = dm.l(xgc.t0, 7, stargiftattributepattern.document);
-            l.m = true;
-            l.u();
+        byte b = this.a;
+        m0b m0bVar = this.b;
+        switch (b) {
+            case 0:
+                m0bVar.k0 = false;
+                break;
+            case 1:
+                m0bVar.k0 = false;
+                break;
+            case 2:
+                m0bVar.P.setVisibility(4);
+                break;
+            case 3:
+                m0bVar.z0 = m0bVar.y0;
+                m0bVar.d(m0bVar.b0);
+                break;
+            default:
+                m0bVar.A0 = 1.0f;
+                FrameLayout frameLayout = m0bVar.b;
+                frameLayout.setScaleX(1.0f);
+                frameLayout.setScaleY(m0bVar.A0);
+                m0bVar.invalidate();
+                break;
         }
-        ol.r(eoaVar);
-        ol.e3(eoaVar, 2500L);
     }
 }

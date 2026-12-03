@@ -1,62 +1,77 @@
 // default package
 
-import android.graphics.Canvas;
-import android.os.Bundle;
-import android.text.TextPaint;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.Locale;
+import android.util.DisplayMetrics;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class co4 extends FrameLayout {
-    public e4a a;
+public final class co4 extends GestureDetector.SimpleOnGestureListener {
+    public float a;
     public float b;
-    public float c;
-    public float d;
-    public eo e;
-    public String f;
-    public TextPaint h;
-    public int n;
+    public final /* synthetic */ fo4 c;
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
+    public co4(fo4 fo4Var) {
+        this.c = fo4Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        TextPaint textPaint = this.h;
-        textPaint.setColor(wtb.w0(null, wtb.G6, false));
-        canvas.drawText(this.f, ol.M(24.0f), ol.M(24.0f), textPaint);
-        textPaint.setColor(wtb.w0(null, wtb.I6, false));
-        String format = String.format(Locale.ROOT, "%.2f", Float.valueOf(this.d));
-        canvas.drawText(format, (getMeasuredWidth() - ol.M(8.0f)) - textPaint.measureText(format), this.a.getY() + ol.M(23.0f), textPaint);
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        return true;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int size = View.MeasureSpec.getSize(i);
-        if (this.n != size) {
-            e4a e4aVar = this.a;
-            float floatValue = ((Float) this.e.get(null)).floatValue();
-            float f = this.b;
-            e4aVar.setProgress((floatValue - f) / (this.c - f));
-            this.n = size;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        DisplayMetrics displayMetrics;
+        float f3;
+        fo4 fo4Var = this.c;
+        if (!fo4Var.f || fo4Var.n) {
+            return false;
         }
+        ova ovaVar = fo4Var.c.m;
+        if ((f / 7.0f) + ((float) ovaVar.i) >= fo4Var.getWidth() / 2.0f) {
+            displayMetrics = fo4Var.getResources().getDisplayMetrics();
+            f3 = 2.1474836E9f;
+        } else {
+            displayMetrics = fo4Var.getResources().getDisplayMetrics();
+            f3 = -2.1474836E9f;
+        }
+        ovaVar.i = fo4.a(displayMetrics, f3);
+        fo4Var.d.m.i = fo4.b(fo4Var.getResources().getDisplayMetrics(), (f2 / 10.0f) + ((float) fo4Var.d.m.i));
+        fo4Var.c.h();
+        fo4Var.d.h();
+        fo4Var.h = true;
+        return true;
     }
 
-    @Override // android.view.View
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        return super.performAccessibilityAction(i, bundle) || this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle);
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        fo4 fo4Var = this.c;
+        int i = fo4Var.G;
+        if (!fo4Var.n) {
+            pl.r(fo4Var.r);
+        }
+        if (!fo4Var.f && (Math.abs(f) >= i || Math.abs(f2) >= i)) {
+            this.a = (float) fo4Var.c.m.i;
+            this.b = (float) fo4Var.d.m.i;
+            fo4Var.f = true;
+        }
+        if (fo4Var.f && !fo4Var.n) {
+            fo4Var.c.m.i = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
+            fo4Var.d.m.i = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
+            fo4Var.c.h();
+            fo4Var.d.h();
+        }
+        return fo4Var.f;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        fo4 fo4Var = this.c;
+        if (fo4Var.n || fo4Var.s) {
+            return false;
+        }
+        fo4Var.c(true);
+        return true;
     }
 }

@@ -4,7 +4,7 @@ import android.content.Context;
 import com.google.android.gms.tasks.Task;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class b9f {
     public static zsf j;
@@ -12,7 +12,7 @@ public final class b9f {
     public final String a;
     public final String b;
     public final g8f c;
-    public final zoa d;
+    public final apa d;
     public final Task e;
     public final Task f;
     public final String g;
@@ -26,19 +26,19 @@ public final class b9f {
         k = new mhd(objArr);
     }
 
-    public b9f(Context context, zoa zoaVar, g8f g8fVar, String str) {
+    public b9f(Context context, apa apaVar, g8f g8fVar, String str) {
         this.a = context.getPackageName();
-        this.b = xo2.a(context);
-        this.d = zoaVar;
+        this.b = yo2.a(context);
+        this.d = apaVar;
         this.c = g8fVar;
         qaf.n();
         this.g = str;
-        hf9.I0();
-        this.e = hf9.O0(new xk7(this, (byte) 5));
-        hf9.I0();
-        zoaVar.getClass();
-        this.f = hf9.O0(new q8f(zoaVar, (byte) 0));
+        if9.I0();
+        this.e = if9.O0(new yk7(this, (byte) 5));
+        if9.I0();
+        apaVar.getClass();
+        this.f = if9.O0(new q8f(apaVar, (byte) 0));
         mhd mhdVar = k;
-        this.h = mhdVar.containsKey(str) ? xu3.d(context, (String) mhdVar.get(str), false) : -1;
+        this.h = mhdVar.containsKey(str) ? yu3.d(context, (String) mhdVar.get(str), false) : -1;
     }
 }

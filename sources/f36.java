@@ -1,32 +1,20 @@
 // default package
 
-import org.telegram.ui.LanguageSelectActivity;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class f36 {
+    public final b9f a;
+    public final lhe b;
+    public final s74 c;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class f36 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ LanguageSelectActivity b;
-
-    public /* synthetic */ f36(LanguageSelectActivity languageSelectActivity, byte b) {
-        this.a = b;
-        this.b = languageSelectActivity;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        LanguageSelectActivity languageSelectActivity = this.b;
-        switch (b) {
-            case 0:
-                languageSelectActivity.l0();
-                break;
-            case 1:
-                languageSelectActivity.a.f();
-                break;
-            default:
-                languageSelectActivity.h0();
-                break;
+    public f36(lhe lheVar, s74 s74Var) {
+        b9f d;
+        this.b = lheVar;
+        this.c = s74Var;
+        lheVar.getClass();
+        synchronized (maf.class) {
+            d = maf.d(new o7f("language-id"));
         }
+        this.a = d;
     }
 }

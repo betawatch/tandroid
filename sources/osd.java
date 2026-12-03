@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class osd extends c4 {
     public static final Parcelable.Creator<osd> CREATOR = new rrd(24);
@@ -35,7 +35,7 @@ public final class osd extends c4 {
         } else {
             StringBuilder sb = new StringBuilder(29);
             sb.append((CharSequence) "expected a non-null reference", 0, 29);
-            throw new pr2(sb.toString());
+            throw new qr2(sb.toString());
         }
     }
 
@@ -49,7 +49,7 @@ public final class osd extends c4 {
         sb.append("' } ");
         String str = this.d;
         if (str != null) {
-            np8.z("{ objectSameAs: '", str, "' } ", sb);
+            op8.z("{ objectSameAs: '", str, "' } ", sb);
         }
         vmd vmdVar = this.e;
         if (vmdVar != null) {
@@ -59,7 +59,7 @@ public final class osd extends c4 {
         }
         String str2 = this.f;
         if (str2 != null) {
-            np8.z("{ actionStatus: '", str2, "' } ", sb);
+            op8.z("{ actionStatus: '", str2, "' } ", sb);
         }
         Bundle bundle = this.h;
         if (!bundle.isEmpty()) {

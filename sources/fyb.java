@@ -9,7 +9,7 @@ import android.media.MediaMetadataRetriever;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public final class fyb {
     public long a;
@@ -30,7 +30,7 @@ public final class fyb {
     public fyb(hyb hybVar, boolean z, final String str, final int i, final int i2, final Long l, final long j, final long j2, final long j3, final Runnable runnable) {
         this.n = hybVar;
         this.h = z;
-        Utilities.i.c(new Runnable() { // from class: dyb
+        Utilities.i.b(new Runnable() { // from class: dyb
             /* JADX WARN: Removed duplicated region for block: B:25:0x0087  */
             /* JADX WARN: Removed duplicated region for block: B:36:0x00e3  */
             @Override // java.lang.Runnable
@@ -79,7 +79,7 @@ public final class fyb {
                         r16 = i5;
                         i3 = i9;
                         fybVar.e = null;
-                        ue4.g(e, true);
+                        ve4.g(e, true);
                         i4 = i3;
                         i5 = r16;
                         if (l2 != null) {
@@ -97,7 +97,7 @@ public final class fyb {
                         if (j4 != -1) {
                         }
                         fybVar.b();
-                        ol.d3(runnable2);
+                        pl.e3(runnable2);
                     }
                 } catch (Exception e2) {
                     e = e2;
@@ -121,18 +121,17 @@ public final class fyb {
                     fybVar.j = j4 - fybVar.b;
                 }
                 fybVar.b();
-                ol.d3(runnable2);
+                pl.e3(runnable2);
             }
         });
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final void a() {
         this.i = true;
-        int i = 0;
-        Utilities.i.a(new cyb(this, 0 == true ? 1 : 0));
+        Utilities.i.a(new byb(this, (byte) 1));
         ArrayList arrayList = this.d;
         int size = arrayList.size();
+        int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
@@ -148,7 +147,7 @@ public final class fyb {
                 mediaMetadataRetriever.release();
             } catch (Exception e) {
                 this.e = null;
-                ue4.g(e, true);
+                ve4.g(e, true);
             }
         }
     }
@@ -159,9 +158,9 @@ public final class fyb {
         }
         this.k = true;
         this.j += this.b;
-        byte b = 0;
-        Utilities.i.a(new cyb(this, b));
-        Utilities.i.c(new cyb(this, b));
+        byte b = 1;
+        Utilities.i.a(new byb(this, b));
+        Utilities.i.b(new byb(this, b));
     }
 
     public final void c() {
@@ -193,8 +192,8 @@ public final class fyb {
                 bitmap = createBitmap;
             }
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         }
-        ol.d3(new heb((Object) this, (Object) bitmap, (byte) 17));
+        pl.e3(new ieb((Object) this, (Object) bitmap, (byte) 17));
     }
 }

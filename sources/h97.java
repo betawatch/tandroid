@@ -1,45 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class h97 extends a8 {
-    public final /* synthetic */ byte W;
+public final /* synthetic */ class h97 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q97 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ h97(Context context, int i, boolean z, boolean z2, rtb rtbVar, byte b) {
-        super(i, rtbVar, context, z, z2);
-        this.W = b;
+    public /* synthetic */ h97(q97 q97Var, byte b) {
+        this.a = b;
+        this.b = q97Var;
     }
 
-    @Override // a8
-    public final void l() {
-        switch (this.W) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        q97 q97Var = this.b;
+        switch (b) {
             case 0:
-                setBackground(null);
-                break;
-            default:
-                setBackground(null);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.W) {
-            case 0:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                boolean z = q97Var.d0.d.r;
+                su suVar = q97Var.f;
+                if (!z) {
+                    suVar.B0(suVar.computeVerticalScrollRange() - (suVar.computeVerticalScrollExtent() + suVar.computeVerticalScrollOffset()), es7.Y3, qc2.V);
+                    break;
+                } else {
+                    suVar.B0(-suVar.computeVerticalScrollOffset(), es7.Y3, qc2.V);
                     break;
                 }
-                break;
             default:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-                    break;
-                }
+                q97Var.g(true, false);
                 break;
         }
-        return super.onTouchEvent(motionEvent);
     }
 }

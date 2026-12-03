@@ -1,55 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.net.Uri;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class zt implements RequestDelegate {
     public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ as7 d;
 
-    public /* synthetic */ zt(j11 j11Var, pd[] pdVarArr, int i, Uri uri, Context context, boolean z) {
-        this.d = j11Var;
-        this.e = pdVarArr;
-        this.b = i;
-        this.f = uri;
-        this.g = context;
-        this.c = z;
+    public /* synthetic */ zt(ah7 ah7Var, long j, int i) {
+        this.d = ah7Var;
+        this.b = j;
+        this.c = i;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        Object obj = this.g;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
+        as7 as7Var = this.d;
         switch (b) {
             case 0:
-                ol.d3(new qt((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (s87) obj2, this.c, (String) obj));
+                pl.e3(new ub7((o) as7Var, tLObject, this.c, this.b, (byte) 2));
                 break;
             default:
-                ol.d3(new qt((j11) obj4, (pd[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
+                ah7 ah7Var = (ah7) as7Var;
+                ah7Var.k5.remove(this.b + "_" + this.c);
+                if (tL_error == null && tLObject != null) {
+                    ah7Var.Z3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
                 break;
         }
     }
 
-    public /* synthetic */ zt(o oVar, int i, TLRPC.WebPage webPage, s87 s87Var, boolean z, String str) {
+    public /* synthetic */ zt(o oVar, int i, long j) {
         this.d = oVar;
-        this.b = i;
-        this.e = webPage;
-        this.f = s87Var;
-        this.c = z;
-        this.g = str;
+        this.c = i;
+        this.b = j;
     }
 }

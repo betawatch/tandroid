@@ -1,12 +1,456 @@
 // default package
 
-import android.content.Context;
-import android.media.MediaRouter2;
+import android.app.PendingIntent;
+import android.app.PictureInPictureParams;
+import android.app.PictureInPictureUiState;
+import android.app.RemoteAction;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.SurfaceTexture;
+import android.graphics.drawable.Icon;
+import android.os.Build;
+import android.provider.Settings;
+import android.util.Rational;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public abstract class umb {
-    public static MediaRouter2 a(Context context) {
-        return MediaRouter2.getInstance(context);
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class umb {
+    public final fe3 a;
+    public LaunchActivity b;
+    public xmb c;
+    public c66 d;
+    public sj8 e;
+    public sj8 f;
+    public tj8 g;
+    public View h;
+    public boolean i;
+    public boolean j;
+    public w07 k;
+    public String n;
+    public boolean o;
+    public boolean q;
+    public String r;
+    public boolean u;
+    public final RectF l = new RectF();
+    public final int[] m = new int[2];
+    public final Rect p = new Rect();
+    public final StringBuilder s = new StringBuilder();
+    public final ArrayList t = new ArrayList();
+    public final ik v = new ik(this, 13);
+
+    public umb(fe3 fe3Var) {
+        this.a = fe3Var;
+    }
+
+    public final void a(sj8 sj8Var) {
+        PictureInPictureParams b = b(sj8Var);
+        String str = this.r;
+        if (str == null || !str.equals(this.n)) {
+            this.n = this.r;
+            pl.s3(this.b, b);
+        }
+    }
+
+    public final PictureInPictureParams b(sj8 sj8Var) {
+        PictureInPictureParams.Builder c = ok.c();
+        StringBuilder sb = this.s;
+        boolean z = false;
+        sb.setLength(0);
+        int S = sj8Var.a.S();
+        oj8 oj8Var = sj8Var.a;
+        int o0 = oj8Var.o0();
+        if (S > 0 && o0 > 0) {
+            float f = S / o0;
+            Rational rational = f < 0.45f ? new Rational(45, 100) : f > 2.35f ? new Rational(es7.K3, 100) : new Rational(S, o0);
+            c.setAspectRatio(rational);
+            sb.append(rational);
+        }
+        byte b = sj8Var.c;
+        Rect rect = this.p;
+        if (b != 2) {
+            this.q = e(sj8Var, rect);
+        }
+        if (this.q) {
+            c.setSourceRectHint(rect);
+            sb.append('|');
+            sb.append(rect.toShortString());
+        }
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = this.t;
+        arrayList2.clear();
+        oj8Var.t0(this.b.getMaxNumPictureInPictureActions(), arrayList2);
+        for (int i = 0; i < arrayList2.size(); i++) {
+            nj8 nj8Var = (nj8) arrayList2.get(i);
+            Intent intent = new Intent("org.telegram.utils.pip.ACTION");
+            intent.setPackage(this.b.getPackageName());
+            intent.putExtra("action_id", (int) nj8Var.a);
+            PendingIntent broadcast = PendingIntent.getBroadcast(this.b, nj8Var.a, intent, 201326592);
+            Icon createWithResource = Icon.createWithResource(this.b, nj8Var.b);
+            String str = nj8Var.c;
+            RemoteAction remoteAction = new RemoteAction(createWithResource, str, str, broadcast);
+            remoteAction.setEnabled(nj8Var.d);
+            arrayList.add(remoteAction);
+        }
+        arrayList2.clear();
+        if (!arrayList.isEmpty() && !this.u) {
+            this.u = true;
+            IntentFilter intentFilter = new IntentFilter("org.telegram.utils.pip.ACTION");
+            int i2 = Build.VERSION.SDK_INT;
+            LaunchActivity launchActivity = this.b;
+            ik ikVar = this.v;
+            if (i2 >= 33) {
+                launchActivity.registerReceiver(ikVar, intentFilter, 4);
+            } else {
+                launchActivity.registerReceiver(ikVar, intentFilter);
+            }
+        }
+        c.setActions(arrayList);
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            RemoteAction remoteAction2 = (RemoteAction) arrayList.get(i3);
+            sb.append('|');
+            sb.append(remoteAction2.getTitle());
+            sb.append(remoteAction2.isEnabled());
+        }
+        int i4 = Build.VERSION.SDK_INT;
+        if (i4 >= 31) {
+            if (i4 >= 31 && sj8Var.c != 2) {
+                z = true;
+            }
+            c.setAutoEnterEnabled(z);
+            sb.append('|');
+            sb.append(z);
+        }
+        this.r = sb.toString();
+        return c.build();
+    }
+
+    public final void c() {
+        LaunchActivity launchActivity;
+        h();
+        if (this.u && (launchActivity = this.b) != null) {
+            this.u = false;
+            try {
+                launchActivity.unregisterReceiver(this.v);
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
+        xmb xmbVar = this.c;
+        if (xmbVar != null) {
+            pl.D2(xmbVar);
+            this.c = null;
+        }
+        c66 c66Var = this.d;
+        if (c66Var != null) {
+            c66Var.a();
+            this.d = null;
+        }
+        this.b = null;
+        this.e = null;
+        this.f = null;
+        this.g = null;
+        this.j = false;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0036  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x003d  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0044  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d() {
+        Bitmap bitmap;
+        c66 c66Var;
+        xmb xmbVar;
+        ro4 ro4Var;
+        sj8 sj8Var = this.f;
+        tj8 tj8Var = this.g;
+        View view = this.h;
+        fe3.e("system: exit to app");
+        if (sj8Var != null && view == null && tj8Var != null && sj8Var.d != 1 && tj8Var.isAvailable()) {
+            try {
+                bitmap = tj8Var.getBitmap();
+            } catch (Throwable th) {
+                ve4.g(th, true);
+            }
+            this.f = null;
+            this.g = null;
+            this.h = null;
+            this.i = false;
+            this.o = false;
+            c66Var = this.d;
+            if (c66Var != null) {
+                c66Var.b(false);
+            }
+            xmbVar = this.c;
+            if (xmbVar != null) {
+                xmbVar.a(null, null);
+            }
+            fe3 fe3Var = this.a;
+            if (sj8Var != null) {
+                oj8 oj8Var = sj8Var.a;
+                if (view != null) {
+                    sj8Var.c = sj8Var.d;
+                    oj8Var.l(view);
+                    oj8Var.H(view);
+                    fe3Var.d();
+                    return;
+                }
+                if (tj8Var != null) {
+                    if (sj8Var.d != 1 || (ro4Var = sj8Var.e) == null) {
+                        sj8Var.c = (byte) 0;
+                        SurfaceTexture surfaceTexture = tj8Var.a;
+                        tj8Var.a = null;
+                        if (surfaceTexture == null && Build.VERSION.SDK_INT >= 26) {
+                            surfaceTexture = ok.d();
+                        }
+                        if (surfaceTexture != null) {
+                            oj8Var.r(surfaceTexture, bitmap);
+                        }
+                    } else {
+                        sj8Var.c = (byte) 1;
+                        ro4Var.l = tj8Var;
+                        pl.D2(tj8Var);
+                        ro4Var.k.addView(tj8Var, 0, sye.c(-1.0f, -1));
+                        ro4Var.a();
+                        ro4Var.l();
+                    }
+                    fe3Var.d();
+                    return;
+                }
+            }
+            fe3Var.d();
+        }
+        bitmap = null;
+        this.f = null;
+        this.g = null;
+        this.h = null;
+        this.i = false;
+        this.o = false;
+        c66Var = this.d;
+        if (c66Var != null) {
+        }
+        xmbVar = this.c;
+        if (xmbVar != null) {
+        }
+        fe3 fe3Var2 = this.a;
+        if (sj8Var != null) {
+        }
+        fe3Var2.d();
+    }
+
+    public final boolean e(sj8 sj8Var, Rect rect) {
+        if (this.b != null) {
+            if (sj8Var.g()) {
+                ro4 ro4Var = sj8Var.e;
+                RectF rectF = this.l;
+                ro4Var.g(rectF);
+                rectF.round(rect);
+            } else {
+                sj8Var.a.F(rect);
+            }
+            if (!rect.isEmpty()) {
+                View decorView = this.b.getWindow().getDecorView();
+                int[] iArr = this.m;
+                decorView.getLocationOnScreen(iArr);
+                rect.offset(-iArr[0], -iArr[1]);
+                float width = rect.width() / rect.height();
+                if (rect.intersect(0, 0, decorView.getWidth(), decorView.getHeight()) && Math.abs(((rect.width() / rect.height()) / width) - 1.0f) < 0.02f) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public final void f(Object obj) {
+        sj8 sj8Var;
+        if (Build.VERSION.SDK_INT >= 35 && op8.A(obj) && ((PictureInPictureUiState) obj).isTransitioningToPip() && this.f == null && (sj8Var = this.e) != null) {
+            i(sj8Var);
+        }
+    }
+
+    public final void g() {
+        int i;
+        if (this.b == null || (i = Build.VERSION.SDK_INT) < 26 || i >= 31 || this.f != null) {
+            return;
+        }
+        j();
+        sj8 sj8Var = this.e;
+        if (sj8Var != null) {
+            PictureInPictureParams b = b(sj8Var);
+            i(this.e);
+            try {
+                if (this.b.enterPictureInPictureMode(b)) {
+                    return;
+                }
+                d();
+            } catch (Exception e) {
+                ve4.g(e, true);
+                d();
+            }
+        }
+    }
+
+    public final void h() {
+        w07 w07Var = this.k;
+        if (w07Var != null) {
+            try {
+                synchronized (w07.c) {
+                    w07.d.remove(w07Var.a.i);
+                }
+                w07Var.a.p();
+            } catch (Exception unused) {
+            }
+            this.k = null;
+        }
+    }
+
+    public final void i(sj8 sj8Var) {
+        ro4 ro4Var;
+        if (this.c == null || this.b == null) {
+            return;
+        }
+        StringBuilder sb = new StringBuilder("system: start enter, from state ");
+        byte b = sj8Var.c;
+        oj8 oj8Var = sj8Var.a;
+        sb.append((int) b);
+        fe3.e(sb.toString());
+        Rect rect = new Rect();
+        if (!e(sj8Var, rect)) {
+            rect.setEmpty();
+        }
+        this.f = sj8Var;
+        tj8 tj8Var = null;
+        this.e = null;
+        this.o = true;
+        sj8Var.d = sj8Var.c;
+        View G = sj8Var.e == null ? oj8Var.G(this.b) : null;
+        boolean z = G != null && rect.isEmpty();
+        c66 c66Var = this.d;
+        if (c66Var != null && !z) {
+            c66Var.b(true);
+        }
+        if (G != null) {
+            if (z) {
+                G.setVisibility(4);
+            }
+            this.c.a(G, rect);
+            oj8Var.l0(G);
+        } else if (sj8Var.c != 1 || (ro4Var = sj8Var.e) == null) {
+            tj8Var = new tj8(this.b);
+            this.c.a(tj8Var, rect);
+            oj8Var.O(tj8Var);
+        } else {
+            tj8 tj8Var2 = ro4Var.l;
+            ro4Var.l = null;
+            ro4Var.d();
+            ro4Var.m();
+            if (tj8Var2 != null) {
+                pl.D2(tj8Var2);
+            }
+            this.c.a(tj8Var2, rect);
+            tj8Var = tj8Var2;
+        }
+        this.c.bringToFront();
+        this.g = tj8Var;
+        this.h = G;
+        sj8Var.c = (byte) 2;
+        k(sj8Var);
+    }
+
+    public final void j() {
+        sj8 sj8Var;
+        ro4 ro4Var;
+        LaunchActivity launchActivity = this.b;
+        if (launchActivity == null || Build.VERSION.SDK_INT < 26) {
+            return;
+        }
+        sj8 sj8Var2 = this.f;
+        if (sj8Var2 != null) {
+            if (!this.o) {
+                a(sj8Var2);
+            }
+            k(this.f);
+            return;
+        }
+        if (!m2f.a(launchActivity) || Settings.canDrawOverlays(this.b)) {
+            sj8Var = null;
+        } else {
+            ArrayList arrayList = (ArrayList) this.a.c;
+            int size = arrayList.size() - 1;
+            while (true) {
+                if (size >= 0) {
+                    sj8Var = (sj8) arrayList.get(size);
+                    boolean z = sj8Var.a.P() != 1;
+                    oj8 oj8Var = sj8Var.a;
+                    if (z && sj8Var.c == 0 && oj8Var.M() == null && oj8Var.N() && oj8Var.W()) {
+                        break;
+                    } else {
+                        size--;
+                    }
+                } else {
+                    sj8Var = null;
+                    for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
+                        sj8 sj8Var3 = (sj8) arrayList.get(size2);
+                        boolean z2 = sj8Var3.a.P() != 1;
+                        oj8 oj8Var2 = sj8Var3.a;
+                        if (z2 && sj8Var3.c == 1 && oj8Var2.W() && ((ro4Var = sj8Var3.e) == null ? !(!sj8Var3.g || sj8Var3.h) : !(ro4Var.g || ro4Var.m != null)) && (sj8Var == null || oj8Var2.p() > sj8Var.a.p())) {
+                            sj8Var = sj8Var3;
+                        }
+                    }
+                    if (sj8Var == null) {
+                        for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
+                            sj8 sj8Var4 = (sj8) arrayList.get(size3);
+                            boolean z3 = sj8Var4.a.P() != 1;
+                            oj8 oj8Var3 = sj8Var4.a;
+                            if (z3 && sj8Var4.c == 0 && oj8Var3.c0() && oj8Var3.W() && (sj8Var == null || oj8Var3.p() > sj8Var.a.p())) {
+                                sj8Var = sj8Var4;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        this.e = sj8Var;
+        if (sj8Var != null) {
+            this.j = true;
+            a(sj8Var);
+        } else if (this.j) {
+            this.j = false;
+            this.n = null;
+            pl.Z2(this.b);
+        }
+        h();
+    }
+
+    public final void k(sj8 sj8Var) {
+        jl8 a0 = sj8Var != null ? sj8Var.a.a0() : null;
+        if (a0 == null) {
+            h();
+            return;
+        }
+        w07 w07Var = this.k;
+        if (w07Var != null) {
+            w17 w17Var = w07Var.a;
+            w17Var.t();
+            if (w17Var.t.a == a0) {
+                return;
+            }
+        }
+        h();
+        try {
+            q07 q07Var = new q07(this.b, a0);
+            q07Var.c = "utils-pip-media-session";
+            this.k = q07Var.a();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
     }
 }

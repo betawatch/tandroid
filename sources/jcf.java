@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class jcf {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final class jcf {
             i3 = a << 8;
         } else {
             if (i2 != 2) {
-                u95.g();
+                w95.h();
                 return 0;
             }
             byte a2 = rbf.a(j, bArr);
@@ -96,7 +96,7 @@ public final class jcf {
                                     char charAt4 = str.charAt(i10);
                                     if (Character.isSurrogatePair(charAt3, charAt4)) {
                                         int codePoint = Character.toCodePoint(charAt3, charAt4);
-                                        bArr[i8] = (byte) ((codePoint >>> 18) | ds7.O3);
+                                        bArr[i8] = (byte) ((codePoint >>> 18) | es7.O3);
                                         bArr[i8 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
                                         int i11 = i8 + 3;
                                         bArr[i8 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
@@ -172,7 +172,7 @@ public final class jcf {
                                     char charAt7 = str.charAt(i14);
                                     if (Character.isSurrogatePair(charAt6, charAt7)) {
                                         int codePoint2 = Character.toCodePoint(charAt6, charAt7);
-                                        rbf.e(bArr, j4, (byte) ((codePoint2 >>> 18) | ds7.O3));
+                                        rbf.e(bArr, j4, (byte) ((codePoint2 >>> 18) | es7.O3));
                                         rbf.e(bArr, j4 + j2, (byte) (((codePoint2 >>> 12) & 63) | 128));
                                         long j6 = j4 + 3;
                                         rbf.e(bArr, j4 + 2, (byte) (((codePoint2 >>> 6) & 63) | 128));

@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLObject;
 /* loaded from: classes.dex */
 public final class o5e {
     public Object A;
-    public final jm5 a;
+    public final lm5 a;
     public final Object[] b;
     public final Class c;
     public final int d;
@@ -37,11 +37,11 @@ public final class o5e {
 
     public o5e(Class cls, String str, Object[] objArr) {
         this.c = cls;
-        jm5 jm5Var = new jm5(str, (byte) 4);
-        this.a = jm5Var;
+        lm5 lm5Var = new lm5(str, (byte) 4);
+        this.a = lm5Var;
         this.b = objArr;
-        this.d = jm5Var.b();
-        int b = jm5Var.b();
+        this.d = lm5Var.b();
+        int b = lm5Var.b();
         this.e = b;
         if (b == 0) {
             this.f = 0;
@@ -54,16 +54,16 @@ public final class o5e {
             this.m = null;
             return;
         }
-        int b2 = jm5Var.b();
+        int b2 = lm5Var.b();
         this.f = b2;
-        int b3 = jm5Var.b();
-        this.g = jm5Var.b();
-        this.h = jm5Var.b();
-        this.k = jm5Var.b();
-        this.j = jm5Var.b();
-        this.i = jm5Var.b();
-        this.l = jm5Var.b();
-        int b4 = jm5Var.b();
+        int b3 = lm5Var.b();
+        this.g = lm5Var.b();
+        this.h = lm5Var.b();
+        this.k = lm5Var.b();
+        this.j = lm5Var.b();
+        this.i = lm5Var.b();
+        this.l = lm5Var.b();
+        int b4 = lm5Var.b();
         this.m = b4 != 0 ? new int[b4] : null;
         this.n = (b2 << 1) + b3;
     }
@@ -85,7 +85,7 @@ public final class o5e {
             sb.append(str);
             sb.append(" for ");
             sb.append(name);
-            dl4.i(z00.k(sb, " not found. Known fields are ", arrays));
+            el4.i(a10.k(sb, " not found. Known fields are ", arrays));
             return null;
         }
     }
@@ -102,14 +102,14 @@ public final class o5e {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean a() {
-        jm5 jm5Var = this.a;
-        if (jm5Var.b >= jm5Var.c.length()) {
+        lm5 lm5Var = this.a;
+        if (lm5Var.b >= lm5Var.c.length()) {
             return false;
         }
-        this.s = jm5Var.b();
-        int b = jm5Var.b();
+        this.s = lm5Var.b();
+        int b = lm5Var.b();
         this.t = b;
-        int i = b & ds7.d4;
+        int i = b & es7.d4;
         this.u = i;
         int i2 = this.s;
         if (i2 < this.p) {
@@ -135,7 +135,7 @@ public final class o5e {
         this.A = null;
         int i4 = this.d;
         if (i > b2) {
-            this.v = jm5Var.b();
+            this.v = lm5Var.b();
             int i5 = this.u;
             if (i5 != ysd.b.a + 51 && i5 != ysd.d.a + 51) {
                 if (i5 != ysd.c.a + 51 || (i4 & 1) != 1) {
@@ -148,7 +148,7 @@ public final class o5e {
         }
         this.x = b(this.c, (String) c());
         if ((i4 & 1) == 1 && this.u <= ysd.d.a) {
-            this.w = jm5Var.b();
+            this.w = lm5Var.b();
         }
         int i6 = this.u;
         if (i6 == ysd.b.a || i6 == ysd.d.a) {

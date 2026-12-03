@@ -1,30 +1,123 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class sg0 extends ug0 {
-    public final char[] e;
+import java.math.RoundingMode;
+import java.util.Arrays;
 
-    public sg0(rg0 rg0Var) {
-        super(rg0Var, (Character) null);
-        this.e = new char[512];
-        char[] cArr = rg0Var.b;
-        v2f.f(cArr.length == 16);
-        for (int i = 0; i < 256; i++) {
-            char[] cArr2 = this.e;
-            cArr2[i] = cArr[i >>> 4];
-            cArr2[i | 256] = cArr[i & 15];
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class sg0 {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x007a A[LOOP:0: B:11:0x0076->B:13:0x007a, LOOP_END] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public sg0(String str, char[] cArr, byte[] bArr, boolean z) {
+        int i;
+        this.a = str;
+        cArr.getClass();
+        this.b = cArr;
+        try {
+            int length = cArr.length;
+            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
+            RoundingMode roundingMode2 = RoundingMode.UNNECESSARY;
+            if (length > 0) {
+                switch (cv5.a[roundingMode2.ordinal()]) {
+                    case 1:
+                        vze.b((length > 0) & (((length + (-1)) & length) == 0));
+                    case 2:
+                    case 3:
+                        i = 31 - Integer.numberOfLeadingZeros(length);
+                        break;
+                    case 4:
+                    case 5:
+                        i = 32 - Integer.numberOfLeadingZeros(length - 1);
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int numberOfLeadingZeros = Integer.numberOfLeadingZeros(length);
+                        i = (31 - numberOfLeadingZeros) + ((~(~(((-1257966797) >>> numberOfLeadingZeros) - length))) >>> 31);
+                        break;
+                    default:
+                        w95.h();
+                        break;
+                }
+                this.d = i;
+                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(i);
+                int i2 = 1 << (3 - numberOfTrailingZeros);
+                this.e = i2;
+                this.f = i >> numberOfTrailingZeros;
+                this.c = cArr.length - 1;
+                this.g = bArr;
+                boolean[] zArr = new boolean[i2];
+                for (int i3 = 0; i3 < this.f; i3++) {
+                    int i4 = this.d;
+                    RoundingMode roundingMode3 = RoundingMode.CEILING;
+                    zArr[pwe.b(i3 << 3, i4)] = true;
+                }
+                this.h = z;
+            }
+            pf6.i(en4.n(length, "x (", ") must be > 0"));
+            i = 0;
+            this.d = i;
+            int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(i);
+            int i22 = 1 << (3 - numberOfTrailingZeros2);
+            this.e = i22;
+            this.f = i >> numberOfTrailingZeros2;
+            this.c = cArr.length - 1;
+            this.g = bArr;
+            boolean[] zArr2 = new boolean[i22];
+            while (i3 < this.f) {
+            }
+            this.h = z;
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException("Illegal alphabet length " + cArr.length, e);
         }
     }
 
-    @Override // ug0
-    public final void b(StringBuilder sb, byte[] bArr, int i) {
-        v2f.n(0, i, bArr.length);
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = bArr[i2] & 255;
-            char[] cArr = this.e;
-            sb.append(cArr[i3]);
-            sb.append(cArr[i3 | 256]);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof sg0)) {
+            return false;
+        }
+        sg0 sg0Var = (sg0) obj;
+        return this.h == sg0Var.h && Arrays.equals(this.b, sg0Var.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + (this.h ? 1231 : 1237);
+    }
+
+    public final String toString() {
+        return this.a;
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public sg0(String str, char[] cArr) {
+        this(str, cArr, r1, false);
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < cArr.length; i++) {
+            char c = cArr[i];
+            if (!(c < 128)) {
+                pf6.i(a6f.a("Non-ASCII character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            if (!(bArr[c] == -1)) {
+                pf6.i(a6f.a("Duplicate character: %s", Character.valueOf(c)));
+                throw null;
+            }
+            bArr[c] = (byte) i;
         }
     }
 }

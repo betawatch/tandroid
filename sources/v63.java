@@ -1,65 +1,139 @@
 // default package
 
 import android.database.Cursor;
-import android.util.Log;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
 import android.widget.Filter;
-import androidx.appcompat.widget.SearchView;
+import android.widget.Filterable;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class v63 extends Filter {
-    public u63 a;
+public abstract class v63 extends BaseAdapter implements Filterable {
+    public boolean a;
+    public boolean b;
+    public Cursor c;
+    public int d;
+    public t63 e;
+    public u63 f;
+    public w63 h;
 
-    @Override // android.widget.Filter
-    public final CharSequence convertResultToString(Object obj) {
-        return this.a.c((Cursor) obj);
-    }
+    public abstract void a(View view, Cursor cursor);
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0038  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0041  */
-    @Override // android.widget.Filter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Filter.FilterResults performFiltering(CharSequence charSequence) {
-        Cursor cursor;
-        blb blbVar = (blb) this.a;
-        SearchView searchView = blbVar.w;
-        String charSequence2 = charSequence == null ? "" : charSequence.toString();
-        if (searchView.getVisibility() == 0 && searchView.getWindowVisibility() == 0) {
-            try {
-                cursor = blbVar.f(blbVar.x, charSequence2);
-            } catch (RuntimeException e) {
-                Log.w("SuggestionsAdapter", "Search suggestions query threw an exception.", e);
-            }
-            if (cursor != null) {
-                cursor.getCount();
-                Filter.FilterResults filterResults = new Filter.FilterResults();
-                if (cursor == null) {
-                    filterResults.count = cursor.getCount();
-                    filterResults.values = cursor;
-                } else {
-                    filterResults.count = 0;
-                    filterResults.values = null;
+    public void b(Cursor cursor) {
+        Cursor cursor2 = this.c;
+        if (cursor == cursor2) {
+            cursor2 = null;
+        } else {
+            if (cursor2 != null) {
+                t63 t63Var = this.e;
+                if (t63Var != null) {
+                    cursor2.unregisterContentObserver(t63Var);
                 }
-                return filterResults;
+                u63 u63Var = this.f;
+                if (u63Var != null) {
+                    cursor2.unregisterDataSetObserver(u63Var);
+                }
+            }
+            this.c = cursor;
+            if (cursor != null) {
+                t63 t63Var2 = this.e;
+                if (t63Var2 != null) {
+                    cursor.registerContentObserver(t63Var2);
+                }
+                u63 u63Var2 = this.f;
+                if (u63Var2 != null) {
+                    cursor.registerDataSetObserver(u63Var2);
+                }
+                this.d = cursor.getColumnIndexOrThrow("_id");
+                this.a = true;
+                notifyDataSetChanged();
+            } else {
+                this.d = -1;
+                this.a = false;
+                notifyDataSetInvalidated();
             }
         }
-        cursor = null;
-        Filter.FilterResults filterResults2 = new Filter.FilterResults();
-        if (cursor == null) {
+        if (cursor2 != null) {
+            cursor2.close();
         }
-        return filterResults2;
     }
 
-    @Override // android.widget.Filter
-    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
-        u63 u63Var = this.a;
-        Cursor cursor = u63Var.c;
-        Object obj = filterResults.values;
-        if (obj == null || obj == cursor) {
-            return;
+    public abstract String c(Cursor cursor);
+
+    @Override // android.widget.Adapter
+    public final int getCount() {
+        Cursor cursor;
+        if (!this.a || (cursor = this.c) == null) {
+            return 0;
         }
-        u63Var.b((Cursor) obj);
+        return cursor.getCount();
+    }
+
+    @Override // android.widget.BaseAdapter, android.widget.SpinnerAdapter
+    public View getDropDownView(int i, View view, ViewGroup viewGroup) {
+        if (!this.a) {
+            return null;
+        }
+        this.c.moveToPosition(i);
+        if (view == null) {
+            clb clbVar = (clb) this;
+            view = clbVar.s.inflate(clbVar.r, viewGroup, false);
+        }
+        a(view, this.c);
+        return view;
+    }
+
+    @Override // android.widget.Filterable
+    public final Filter getFilter() {
+        w63 w63Var = this.h;
+        if (w63Var != null) {
+            return w63Var;
+        }
+        w63 w63Var2 = new w63();
+        w63Var2.a = this;
+        this.h = w63Var2;
+        return w63Var2;
+    }
+
+    @Override // android.widget.Adapter
+    public final Object getItem(int i) {
+        Cursor cursor;
+        if (!this.a || (cursor = this.c) == null) {
+            return null;
+        }
+        cursor.moveToPosition(i);
+        return this.c;
+    }
+
+    @Override // android.widget.Adapter
+    public final long getItemId(int i) {
+        Cursor cursor;
+        if (this.a && (cursor = this.c) != null && cursor.moveToPosition(i)) {
+            return this.c.getLong(this.d);
+        }
+        return 0L;
+    }
+
+    @Override // android.widget.Adapter
+    public View getView(int i, View view, ViewGroup viewGroup) {
+        if (!this.a) {
+            knb.g("this should only be called when the cursor is valid");
+            return null;
+        }
+        if (!this.c.moveToPosition(i)) {
+            knb.g(ep9.j(i, "couldn't move cursor to position "));
+            return null;
+        }
+        if (view == null) {
+            clb clbVar = (clb) this;
+            view = clbVar.s.inflate(clbVar.n, viewGroup, false);
+            view.setTag(new blb(view));
+            ((ImageView) view.findViewById(R.id.edit_query)).setImageResource(clbVar.F);
+        }
+        a(view, this.c);
+        return view;
     }
 }

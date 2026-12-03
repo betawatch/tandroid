@@ -1,43 +1,265 @@
 // default package
 
 import java.io.ByteArrayOutputStream;
+import java.io.OutputStream;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.Charset;
+import java.util.Collection;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class a29 implements p54 {
-    public final HashMap a;
+public final class a29 implements yv7 {
+    public static final Charset e = Charset.forName("UTF-8");
+    public static final ld4 f = new ld4("key", a10.n(a10.m(x19.class, new jy(1))));
+    public static final ld4 g = new ld4("value", a10.n(a10.m(x19.class, new jy(2))));
+    public static final p06 h = new p06((byte) 1);
+    public OutputStream a;
     public final HashMap b;
+    public final HashMap c;
+    public final c29 d = new c29(this, (byte) 0);
 
-    public a29() {
-        this.a = new HashMap();
-        this.b = new HashMap();
+    public a29(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
+        this.a = byteArrayOutputStream;
+        this.b = hashMap;
+        this.c = hashMap2;
     }
 
-    @Override // p54
-    public final /* bridge */ /* synthetic */ p54 a(Class cls, wv7 wv7Var) {
-        this.a.put(cls, wv7Var);
-        this.b.remove(cls);
+    public static int k(ld4 ld4Var) {
+        x19 x19Var = (x19) ld4Var.b(x19.class);
+        if (x19Var != null) {
+            return x19Var.tag();
+        }
+        throw new s54("Field has no @Protobuf config");
+    }
+
+    @Override // yv7
+    public final yv7 a(ld4 ld4Var, Object obj) {
+        i(ld4Var, obj, true);
         return this;
     }
 
-    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
-        HashMap hashMap = this.b;
-        HashMap hashMap2 = this.a;
-        z19 z19Var = new z19(byteArrayOutputStream, hashMap2, hashMap);
-        if (obj == null) {
+    public final void b(ld4 ld4Var, double d, boolean z) {
+        if (z && d == 0.0d) {
             return;
         }
-        wv7 wv7Var = (wv7) hashMap2.get(obj.getClass());
-        if (wv7Var != null) {
-            wv7Var.a(obj, z19Var);
-            return;
-        }
-        throw new r54("No encoder for " + obj.getClass());
+        l((k(ld4Var) << 3) | 1);
+        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
     }
 
-    public a29(HashMap hashMap, HashMap hashMap2) {
-        this.a = hashMap;
-        this.b = hashMap2;
+    public final void c(ld4 ld4Var, int i, boolean z) {
+        if (z && i == 0) {
+            return;
+        }
+        x19 x19Var = (x19) ld4Var.b(x19.class);
+        if (x19Var == null) {
+            throw new s54("Field has no @Protobuf config");
+        }
+        int ordinal = x19Var.intEncoding().ordinal();
+        if (ordinal == 0) {
+            l(x19Var.tag() << 3);
+            l(i);
+        } else if (ordinal == 1) {
+            l(x19Var.tag() << 3);
+            l((i << 1) ^ (i >> 31));
+        } else {
+            if (ordinal != 2) {
+                return;
+            }
+            l((x19Var.tag() << 3) | 5);
+            this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
+        }
+    }
+
+    @Override // yv7
+    public final yv7 d(ld4 ld4Var, boolean z) {
+        c(ld4Var, z ? 1 : 0, true);
+        return this;
+    }
+
+    @Override // yv7
+    public final yv7 e(ld4 ld4Var, int i) {
+        c(ld4Var, i, true);
+        return this;
+    }
+
+    @Override // yv7
+    public final yv7 f(ld4 ld4Var, double d) {
+        b(ld4Var, d, true);
+        return this;
+    }
+
+    @Override // yv7
+    public final yv7 g(ld4 ld4Var, long j) {
+        h(ld4Var, j, true);
+        return this;
+    }
+
+    public final void h(ld4 ld4Var, long j, boolean z) {
+        if (z && j == 0) {
+            return;
+        }
+        x19 x19Var = (x19) ld4Var.b(x19.class);
+        if (x19Var == null) {
+            throw new s54("Field has no @Protobuf config");
+        }
+        int ordinal = x19Var.intEncoding().ordinal();
+        if (ordinal == 0) {
+            l(x19Var.tag() << 3);
+            m(j);
+        } else if (ordinal == 1) {
+            l(x19Var.tag() << 3);
+            m((j << 1) ^ (j >> 63));
+        } else {
+            if (ordinal != 2) {
+                return;
+            }
+            l((x19Var.tag() << 3) | 1);
+            this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
+        }
+    }
+
+    public final void i(ld4 ld4Var, Object obj, boolean z) {
+        if (obj != null) {
+            if (obj instanceof CharSequence) {
+                CharSequence charSequence = (CharSequence) obj;
+                if (z && charSequence.length() == 0) {
+                    return;
+                }
+                l((k(ld4Var) << 3) | 2);
+                byte[] bytes = charSequence.toString().getBytes(e);
+                l(bytes.length);
+                this.a.write(bytes);
+                return;
+            }
+            if (obj instanceof Collection) {
+                Iterator it = ((Collection) obj).iterator();
+                while (it.hasNext()) {
+                    i(ld4Var, it.next(), false);
+                }
+                return;
+            }
+            if (obj instanceof Map) {
+                Iterator it2 = ((Map) obj).entrySet().iterator();
+                while (it2.hasNext()) {
+                    j(h, ld4Var, (Map.Entry) it2.next(), false);
+                }
+                return;
+            }
+            if (obj instanceof Double) {
+                b(ld4Var, ((Double) obj).doubleValue(), z);
+                return;
+            }
+            if (obj instanceof Float) {
+                float floatValue = ((Float) obj).floatValue();
+                if (z && floatValue == 0.0f) {
+                    return;
+                }
+                l((k(ld4Var) << 3) | 5);
+                this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
+                return;
+            }
+            if (obj instanceof Number) {
+                h(ld4Var, ((Number) obj).longValue(), z);
+                return;
+            }
+            if (obj instanceof Boolean) {
+                c(ld4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
+                return;
+            }
+            if (obj instanceof byte[]) {
+                byte[] bArr = (byte[]) obj;
+                if (z && bArr.length == 0) {
+                    return;
+                }
+                l((k(ld4Var) << 3) | 2);
+                l(bArr.length);
+                this.a.write(bArr);
+                return;
+            }
+            xv7 xv7Var = (xv7) this.b.get(obj.getClass());
+            if (xv7Var != null) {
+                j(xv7Var, ld4Var, obj, z);
+                return;
+            }
+            zic zicVar = (zic) this.c.get(obj.getClass());
+            if (zicVar != null) {
+                c29 c29Var = this.d;
+                c29Var.b = false;
+                c29Var.d = ld4Var;
+                c29Var.c = z;
+                zicVar.a(obj, c29Var);
+                return;
+            }
+            if (obj instanceof v19) {
+                c(ld4Var, ((v19) obj).a(), true);
+            } else if (obj instanceof Enum) {
+                c(ld4Var, ((Enum) obj).ordinal(), true);
+            } else {
+                j(xnd.a, ld4Var, obj, z);
+            }
+        }
+    }
+
+    public final void j(xv7 xv7Var, ld4 ld4Var, Object obj, boolean z) {
+        p66 p66Var = new p66((byte) 0);
+        p66Var.b = 0L;
+        try {
+            OutputStream outputStream = this.a;
+            this.a = p66Var;
+            try {
+                xv7Var.a(obj, this);
+                this.a = outputStream;
+                long j = p66Var.b;
+                p66Var.close();
+                if (z && j == 0) {
+                    return;
+                }
+                l((k(ld4Var) << 3) | 2);
+                m(j);
+                xv7Var.a(obj, this);
+            } catch (Throwable th) {
+                this.a = outputStream;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            try {
+                p66Var.close();
+            } catch (Throwable th3) {
+                th2.addSuppressed(th3);
+            }
+            throw th2;
+        }
+    }
+
+    public final void l(int i) {
+        while (true) {
+            long j = i & (-128);
+            OutputStream outputStream = this.a;
+            if (j == 0) {
+                outputStream.write(i & es7.K1);
+                return;
+            } else {
+                outputStream.write((i & es7.K1) | 128);
+                i >>>= 7;
+            }
+        }
+    }
+
+    public final void m(long j) {
+        while (true) {
+            long j2 = (-128) & j;
+            OutputStream outputStream = this.a;
+            if (j2 == 0) {
+                outputStream.write(((int) j) & es7.K1);
+                return;
+            } else {
+                outputStream.write((((int) j) & es7.K1) | 128);
+                j >>>= 7;
+            }
+        }
     }
 }

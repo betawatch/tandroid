@@ -1,29 +1,79 @@
 // default package
 
-import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class kq7 extends zi4 {
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onInterceptTouchEvent(motionEvent);
+public final class kq7 extends bi8 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ u87 b;
+    public final /* synthetic */ xq7 c;
+
+    public kq7(xq7 xq7Var, int i, u87 u87Var) {
+        this.c = xq7Var;
+        this.a = i;
+        this.b = u87Var;
     }
 
-    @Override // zi4, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int paddingRight = getPaddingRight() + getPaddingLeft() + (ol.M(11.5f) << 1);
-        int i3 = 0;
-        int i4 = 0;
-        while (i3 < getTabsCount()) {
-            i4 = cn9.w(24.0f, ((i3 < 0 || i3 >= getTabsCount()) ? null : (vi4) this.h.get(i3)).a(false), i4);
-            i3++;
+    @Override // bi8, hi8
+    public final ii8 M(u87 u87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        if (u87Var != null) {
+            xq7 xq7Var = this.c;
+            uq7[] uq7VarArr = xq7Var.b;
+            int length = uq7VarArr.length;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= length) {
+                    break;
+                }
+                tq7 tq7Var = uq7VarArr[i2].g;
+                if (tq7Var != null && tq7Var.H) {
+                    for (int i3 = 0; i3 < tq7Var.getChildCount(); i3++) {
+                        View childAt = tq7Var.getChildAt(i3);
+                        if (childAt instanceof hc4) {
+                            hc4 hc4Var = (hc4) childAt;
+                            ArrayList<u87> media = hc4Var.getMedia();
+                            int i4 = 0;
+                            while (i4 < media.size()) {
+                                u87 u87Var2 = media.get(i4);
+                                if (u87Var2.f1() == u87Var.f1() && u87.B0(u87Var2.k) == u87.B0(u87Var.k)) {
+                                    ArrayList arrayList = hc4Var.G;
+                                    bf0 bf0Var = (i4 < 0 || i4 >= arrayList.size()) ? null : (bf0) arrayList.get(i4);
+                                    if (bf0Var != null && bf0Var.isAttachedToWindow() && bf0Var.getAlpha() > 0.0f) {
+                                        int[] iArr = new int[2];
+                                        bf0Var.getLocationInWindow(iArr);
+                                        ii8 ii8Var = new ii8();
+                                        ii8Var.b = iArr[0];
+                                        ii8Var.c = iArr[1];
+                                        ii8Var.d = tq7Var;
+                                        tq7Var.getLocationInWindow(iArr);
+                                        ii8Var.n = -iArr[1];
+                                        ImageReceiver imageReceiver = bf0Var.getImageReceiver();
+                                        ii8Var.a = imageReceiver;
+                                        ii8Var.e = imageReceiver.p();
+                                        ii8Var.h = ii8Var.a.z();
+                                        ii8Var.f = u87.B0(u87Var.k);
+                                        ii8Var.j = xq7Var.x0();
+                                        return ii8Var;
+                                    }
+                                } else {
+                                    i4++;
+                                }
+                            }
+                        }
+                    }
+                }
+                i2++;
+            }
         }
-        int round = getTabsCount() > 0 ? Math.round((i4 * 0.25f) / getTabsCount()) : 0;
-        setExtraTabWidth(round);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * round) + i4 + paddingRight, TLObject.FLAG_30), i2);
+        return null;
+    }
+
+    @Override // bi8, hi8
+    public final void Y(cw1 cw1Var) {
+        this.c.c1(cw1Var, this.a, this.b);
     }
 }

@@ -10,7 +10,7 @@ import android.util.Log;
 import android.util.TypedValue;
 import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class ywb {
     public static final ThreadLocal a = new ThreadLocal();
@@ -22,9 +22,9 @@ public abstract class ywb {
     public static final int[] g = new int[1];
 
     public static void a(Context context, View view) {
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(f79.j);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(g79.j);
         try {
-            if (!obtainStyledAttributes.hasValue(ds7.B1)) {
+            if (!obtainStyledAttributes.hasValue(es7.B1)) {
                 Log.e("ThemeUtils", "View " + view.getClass() + " is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).");
             }
         } finally {
@@ -45,7 +45,7 @@ public abstract class ywb {
         }
         context.getTheme().resolveAttribute(R.attr.disabledAlpha, typedValue, true);
         float f2 = typedValue.getFloat();
-        return lo2.o(c(context, i), Math.round(Color.alpha(r4) * f2));
+        return mo2.o(c(context, i), Math.round(Color.alpha(r4) * f2));
     }
 
     public static int c(Context context, int i) {
@@ -66,7 +66,7 @@ public abstract class ywb {
         iArr[0] = i;
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
         try {
-            if (!obtainStyledAttributes.hasValue(0) || (resourceId = obtainStyledAttributes.getResourceId(0, 0)) == 0 || (colorStateList = ds.e(context, resourceId)) == null) {
+            if (!obtainStyledAttributes.hasValue(0) || (resourceId = obtainStyledAttributes.getResourceId(0, 0)) == 0 || (colorStateList = es.e(context, resourceId)) == null) {
                 colorStateList = obtainStyledAttributes.getColorStateList(0);
             }
             return colorStateList;

@@ -1,152 +1,330 @@
 // default package
 
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.view.animation.PathInterpolator;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class w45 extends Drawable {
-    public static final PathInterpolator i = new PathInterpolator(0.42f, 0.0f, 0.58f, 1.0f);
-    public final PathInterpolator a;
-    public final GradientDrawable b;
-    public final byte e;
-    public final int[] f;
-    public int g;
-    public final Paint c = new Paint(1);
-    public final Rect d = new Rect();
-    public int h = ds7.d4;
+public final class w45 extends gp7 {
+    public final Paint A0;
+    public Boolean B0;
+    public final /* synthetic */ x45 C0;
+    public boolean w0;
+    public boolean x0;
+    public boolean y0;
+    public boolean z0;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public w45(int i2) {
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        this.b = gradientDrawable;
-        this.a = i;
-        this.f = new int[8];
-        this.e = i2;
-        if (i2 == 1) {
-            gradientDrawable.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
-        } else if (i2 == 2) {
-            gradientDrawable.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);
-        } else if (i2 == 4) {
-            gradientDrawable.setOrientation(GradientDrawable.Orientation.RIGHT_LEFT);
-        } else if (i2 == 8) {
-            gradientDrawable.setOrientation(GradientDrawable.Orientation.BOTTOM_TOP);
-        }
-        b(0);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w45(x45 x45Var, Activity activity) {
+        super(activity);
+        this.C0 = x45Var;
+        new Paint(1);
+        this.A0 = new Paint(1);
     }
 
-    public static void a(PathInterpolator pathInterpolator, int i2, int[] iArr) {
-        int length = iArr.length - 1;
-        int alpha = Color.alpha(i2);
-        for (int i3 = length; i3 >= 0; i3--) {
-            iArr[i3] = lo2.o(i2, (int) (pathInterpolator.getInterpolation((length - i3) / length) * alpha));
+    private void setLightStatusBar(int i) {
+        boolean z = pl.B(i) >= 0.721f;
+        Boolean bool = this.B0;
+        if (bool == null || bool.booleanValue() != z) {
+            View view = this.C0.fragmentView;
+            this.B0 = Boolean.valueOf(z);
+            pl.o3(view, z);
         }
     }
 
-    public final void b(int i2) {
-        if (this.g == i2) {
+    @Override // psa, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        a aVar;
+        stb stbVar;
+        so5 so5Var;
+        a aVar2;
+        x45 x45Var = this.C0;
+        Paint paint = x45Var.L;
+        bs0 bs0Var = x45Var.E;
+        if (!x45Var.f) {
+            boolean z = x45Var.h;
+            float f = x45Var.n;
+            if (z) {
+                float f2 = f + 0.016f;
+                x45Var.n = f2;
+                if (f2 > 3.0f) {
+                    x45Var.h = false;
+                }
+            } else {
+                float f3 = f - 0.016f;
+                x45Var.n = f3;
+                if (f3 < 1.0f) {
+                    x45Var.h = true;
+                }
+            }
+        }
+        x45Var.r = (x45Var.c.getLayoutManager() != null ? x45Var.c.getLayoutManager().m(0) : null) == null ? 0 : Math.round(x45Var.q0() + r3.getBottom());
+        FrameLayout p0 = x45Var.p0();
+        int M = pl.M(16.0f) + p0.getBottom();
+        float f4 = 1.0f - ((x45Var.r - M) / (x45Var.K - M));
+        x45Var.w = f4;
+        x45Var.w = Utilities.i(f4, 1.0f, 0.0f);
+        int M2 = pl.M(16.0f) + p0.getBottom();
+        int i = x45Var.r;
+        if (i < M2) {
+            x45Var.r = M2;
+            i = M2;
+        }
+        float f5 = x45Var.y;
+        x45Var.y = 0.0f;
+        if (i < pl.M(30.0f) + M2) {
+            x45Var.y = ((pl.M(30.0f) + M2) - x45Var.r) / pl.M(30.0f);
+        }
+        if (x45Var.I) {
+            x45Var.y = 1.0f;
+            x45Var.w = 1.0f;
+        }
+        if (f5 != x45Var.y) {
+            x45Var.c.invalidate();
+        }
+        x45Var.t0(x45Var.w);
+        int measuredHeight = p0.getMeasuredHeight();
+        int i2 = x45Var.r;
+        int measuredHeight2 = bs0Var.getMeasuredHeight();
+        oa6 oa6Var = (oa6) bs0Var.c;
+        FrameLayout frameLayout = (FrameLayout) bs0Var.e;
+        TextView textView = (TextView) bs0Var.b;
+        FrameLayout frameLayout2 = (FrameLayout) bs0Var.d;
+        float max = Math.max((((((measuredHeight - x45Var.J) - textView.getMeasuredHeight()) / 2.0f) + x45Var.J) - bs0Var.getTop()) - textView.getTop(), pl.M(16.0f) + (i2 - ((measuredHeight2 + measuredHeight) - x45Var.J)));
+        bs0Var.setTranslationY(max);
+        frameLayout2.setTranslationY(((-max) / 4.0f) + pl.M(16.0f) + pl.M(16.0f));
+        float f6 = x45Var.w;
+        float z2 = en4.z(1.0f, f6, 0.4f, 0.6f);
+        float f7 = 1.0f - (f6 > 0.5f ? (f6 - 0.5f) / 0.5f : 0.0f);
+        frameLayout2.setScaleX(z2);
+        frameLayout2.setScaleY(z2);
+        frameLayout2.setAlpha(f7);
+        frameLayout.setAlpha(f7);
+        oa6Var.setAlpha(f7);
+        if (x45Var.z0()) {
+            int i3 = f7 > 0.0f ? 0 : 4;
+            frameLayout2.setVisibility(i3);
+            frameLayout.setVisibility(i3);
+            oa6Var.setVisibility(i3);
+        }
+        x45Var.e.setAlpha(1.0f - x45Var.w);
+        x45Var.e.setTranslationY((frameLayout2.getY() + bs0Var.getY()) - pl.M(30.0f));
+        float M3 = pl.M(72.0f) - textView.getLeft();
+        float f8 = x45Var.w;
+        textView.setTranslationX(x45Var.z0() ? 0.0f : (1.0f - k63.h.getInterpolation(1.0f - (f8 > 0.3f ? (f8 - 0.3f) / 0.7f : 0.0f))) * M3);
+        if (!x45Var.f) {
+            invalidate();
+        }
+        x45Var.a.d(0, (-getMeasuredWidth()) * 0.1f * x45Var.n, 0, getMeasuredWidth(), 0.0f, getMeasuredHeight());
+        if (x45Var.N) {
+            int themedColor = x45Var.getThemedColor(wtb.a7);
+            Paint paint2 = this.A0;
+            paint2.setColor(themedColor);
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint2);
+        } else {
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), x45Var.a.f);
+        }
+        int f9 = mo2.f(f7, x45Var.getThemedColor(wtb.j5), x45Var.getThemedColor(x45Var.N ? wtb.G6 : wtb.Kk));
+        aVar = ((e) x45Var).actionBar;
+        if (aVar != null) {
+            aVar2 = ((e) x45Var).actionBar;
+            aVar2.getBackButton().setColorFilter(f9);
+        }
+        textView.setTextColor(f9);
+        paint.setAlpha((int) ((1.0f - f7) * 255.0f));
+        x45Var.s0(paint.getAlpha() > 0);
+        int i4 = wtb.Jk;
+        stbVar = ((e) x45Var).resourceProvider;
+        setLightStatusBar(wtb.v(wtb.v0(i4, stbVar), paint.getColor()));
+        if (!x45Var.z0()) {
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), p0.getMeasuredHeight(), paint);
+        }
+        super.dispatchDraw(canvas);
+        if (f7 > 0.01f || !x45Var.n0()) {
             return;
         }
-        this.g = i2;
-        PathInterpolator pathInterpolator = this.a;
-        int[] iArr = this.f;
-        a(pathInterpolator, i2, iArr);
-        this.b.setColors(iArr);
-        this.c.setColor(wtb.p1(this.h / 255.0f, this.g));
+        so5Var = ((e) x45Var).parentLayout;
+        ((ActionBarLayout) so5Var).n(canvas, es7.d4, p0.getMeasuredHeight());
     }
 
-    public final void c(int i2, int i3) {
-        Rect rect = this.d;
-        if (rect.left == 0 && rect.top == i2 && rect.right == 0 && rect.bottom == i3) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        Layout layout;
+        float f;
+        a aVar2;
+        x45 x45Var = this.C0;
+        if (x45Var.z0()) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        rect.set(0, i2, 0, i3);
-        onBoundsChange(getBounds());
+        aVar = ((e) x45Var).actionBar;
+        if (aVar != null) {
+            aVar2 = ((e) x45Var).actionBar;
+            ImageView backButton = aVar2.getBackButton();
+            if (backButton != null && backButton.getVisibility() == 0) {
+                if (motionEvent.getAction() == 0) {
+                    RectF rectF = pl.P;
+                    if (zoc.c(backButton, this, rectF) && rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                        this.z0 = true;
+                    }
+                }
+                if (this.z0) {
+                    boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+                    if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
+                        return dispatchTouchEvent;
+                    }
+                    this.z0 = false;
+                    return dispatchTouchEvent;
+                }
+            }
+        }
+        bs0 bs0Var = x45Var.E;
+        float x = bs0Var.getX();
+        FrameLayout frameLayout = (FrameLayout) bs0Var.e;
+        FrameLayout frameLayout2 = (FrameLayout) bs0Var.d;
+        oa6 oa6Var = (oa6) bs0Var.c;
+        float x2 = oa6Var.getX() + x;
+        float y = oa6Var.getY() + bs0Var.getY();
+        RectF rectF2 = pl.P;
+        rectF2.set(x2, y, oa6Var.getMeasuredWidth() + x2, oa6Var.getMeasuredHeight() + y);
+        if ((!rectF2.contains(motionEvent.getX(), motionEvent.getY()) && !this.x0) || x45Var.c.J1 || (layout = oa6Var.getLayout()) == null) {
+            f = 1.0f;
+        } else {
+            CharSequence text = layout.getText();
+            f = 1.0f;
+            if (text instanceof Spanned) {
+                Spanned spanned = (Spanned) text;
+                ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spanned.getSpans(0, spanned.length(), ClickableSpan.class);
+                if (clickableSpanArr != null && clickableSpanArr.length > 0 && x45Var.y < 1.0f) {
+                    motionEvent.offsetLocation(-x2, -y);
+                    if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
+                        this.x0 = true;
+                    } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        this.x0 = false;
+                    }
+                    oa6Var.dispatchTouchEvent(motionEvent);
+                    return true;
+                }
+            }
+        }
+        float x3 = frameLayout2.getX() + bs0Var.getX();
+        float y2 = frameLayout2.getY() + bs0Var.getY();
+        boolean isClickable = frameLayout2.isClickable();
+        rectF2.set(x3, y2, frameLayout2.getMeasuredWidth() + x3, frameLayout2.getMeasuredHeight() + y2);
+        if ((rectF2.contains(motionEvent.getX(), motionEvent.getY()) || this.w0) && !x45Var.c.J1 && isClickable && x45Var.y < f) {
+            motionEvent.offsetLocation(-x3, -y2);
+            if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
+                this.w0 = true;
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                this.w0 = false;
+            }
+            frameLayout2.dispatchTouchEvent(motionEvent);
+            return true;
+        }
+        float x4 = frameLayout.getX() + bs0Var.getX();
+        float y3 = frameLayout.getY() + bs0Var.getY();
+        rectF2.set(x4, y3, frameLayout.getMeasuredWidth() + x4, frameLayout.getMeasuredHeight() + y3);
+        if ((rectF2.contains(motionEvent.getX(), motionEvent.getY()) || this.y0) && !x45Var.c.J1 && x45Var.y < f) {
+            motionEvent.offsetLocation(-x4, -y3);
+            if (motionEvent.getAction() == 0) {
+                this.y0 = true;
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                this.y0 = false;
+            }
+            frameLayout.dispatchTouchEvent(motionEvent);
+            if (this.y0) {
+                return true;
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:13:? A[RETURN, SYNTHETIC] */
-    @Override // android.graphics.drawable.Drawable
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        x45 x45Var = this.C0;
+        if (view != x45Var.r0() || x45Var.z0()) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        canvas.clipRect(0, x45Var.p0().getBottom(), getMeasuredWidth(), getMeasuredHeight());
+        super.drawChild(canvas, view, j);
+        canvas.restore();
+        return true;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0037  */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0043  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0068  */
+    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
+    @Override // gp7, android.widget.FrameLayout, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        GradientDrawable gradientDrawable;
-        int i2;
+    public final void onMeasure(int i, int i2) {
+        so5 so5Var;
         int i3;
         int i4;
-        int i5;
-        Rect bounds = getBounds();
-        if (!bounds.isEmpty()) {
-            Paint paint = this.c;
-            Rect rect = this.d;
-            byte b = this.e;
-            if (b == 1 && (i5 = rect.left) > 0) {
-                canvas2 = canvas;
-                canvas2.drawRect(bounds.left, bounds.top, Math.min(bounds.right, r2 + i5), bounds.bottom, paint);
-            } else if (b == 2 && (i4 = rect.top) > 0) {
-                float f = bounds.left;
-                int i6 = bounds.top;
-                float f2 = i6;
-                float f3 = bounds.right;
-                float min = Math.min(bounds.bottom, i6 + i4);
-                canvas2 = canvas;
-                canvas2.drawRect(f, f2, f3, min, paint);
-            } else if (b == 4 && (i3 = rect.right) > 0) {
-                canvas2 = canvas;
-                canvas2.drawRect(Math.max(bounds.left, bounds.right - i3), bounds.top, bounds.right, bounds.bottom, paint);
-            } else if (b == 8 && (i2 = rect.bottom) > 0) {
-                canvas2 = canvas;
-                canvas2.drawRect(bounds.left, Math.max(bounds.top, bounds.bottom - i2), bounds.right, bounds.bottom, paint);
-            }
-            gradientDrawable = this.b;
-            if (gradientDrawable.getBounds().isEmpty()) {
-                gradientDrawable.draw(canvas2);
+        w86 w86Var;
+        so5 so5Var2;
+        x45 x45Var = this.C0;
+        bs0 bs0Var = x45Var.E;
+        x45Var.I = View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2);
+        so5Var = ((e) x45Var).parentLayout;
+        if (so5Var != null) {
+            so5Var2 = ((e) x45Var).parentLayout;
+            if (((ActionBarLayout) so5Var2).T0) {
+                i3 = 0;
+                x45Var.J = i3;
+                bs0Var.measure(i, 0);
+                ViewGroup.LayoutParams layoutParams = x45Var.e.getLayoutParams();
+                i4 = x45Var.F;
+                if (i4 <= 0) {
+                    i4 = bs0Var.getMeasuredHeight();
+                }
+                layoutParams.height = i4;
+                w86Var = x45Var.G;
+                if (w86Var instanceof mg4) {
+                    mg4 mg4Var = (mg4) w86Var;
+                    mg4Var.M = x45Var.p0().getMeasuredHeight();
+                    mg4Var.o1();
+                    ((mg4) x45Var.G).S = 0;
+                }
+                super.onMeasure(i, i2);
+                if (((getMeasuredWidth() + getMeasuredHeight()) << 16) == 0) {
+                    x45Var.w0();
+                    return;
+                }
                 return;
             }
-            return;
         }
-        canvas2 = canvas;
-        gradientDrawable = this.b;
-        if (gradientDrawable.getBounds().isEmpty()) {
+        i3 = pl.m;
+        x45Var.J = i3;
+        bs0Var.measure(i, 0);
+        ViewGroup.LayoutParams layoutParams2 = x45Var.e.getLayoutParams();
+        i4 = x45Var.F;
+        if (i4 <= 0) {
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.h;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        int i2 = rect.left;
-        Rect rect2 = this.d;
-        this.b.setBounds(i2 + rect2.left, rect.top + rect2.top, rect.right - rect2.right, rect.bottom - rect2.bottom);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i2) {
-        this.h = i2;
-        this.b.setAlpha(i2);
-        this.c.setColor(wtb.p1(this.h / 255.0f, this.g));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
-        this.c.setColorFilter(colorFilter);
+        layoutParams2.height = i4;
+        w86Var = x45Var.G;
+        if (w86Var instanceof mg4) {
+        }
+        super.onMeasure(i, i2);
+        if (((getMeasuredWidth() + getMeasuredHeight()) << 16) == 0) {
+        }
     }
 }

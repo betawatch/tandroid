@@ -1,46 +1,40 @@
 // default package
 
+import android.content.res.ColorStateList;
 import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.VectorDrawable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class qjc extends Drawable.ConstantState {
-    public final Drawable.ConstantState a;
-
-    public qjc(Drawable.ConstantState constantState) {
-        this.a = constantState;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final boolean canApplyTheme() {
-        return this.a.canApplyTheme();
-    }
+    public int a;
+    public pjc b;
+    public ColorStateList c;
+    public PorterDuff.Mode d;
+    public boolean e;
+    public Bitmap f;
+    public ColorStateList g;
+    public PorterDuff.Mode h;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public Paint l;
 
     @Override // android.graphics.drawable.Drawable.ConstantState
     public int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
+        return this.a;
     }
 
     @Override // android.graphics.drawable.Drawable.ConstantState
     public final Drawable newDrawable() {
-        rjc rjcVar = new rjc();
-        rjcVar.b = (VectorDrawable) this.a.newDrawable();
-        return rjcVar;
+        return new sjc(this);
     }
 
     @Override // android.graphics.drawable.Drawable.ConstantState
     public final Drawable newDrawable(Resources resources) {
-        rjc rjcVar = new rjc();
-        rjcVar.b = (VectorDrawable) this.a.newDrawable(resources);
-        return rjcVar;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
-        rjc rjcVar = new rjc();
-        rjcVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
-        return rjcVar;
+        return new sjc(this);
     }
 }

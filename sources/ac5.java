@@ -1,36 +1,36 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ac5 implements ViewTreeObserver.OnPreDrawListener {
+public final /* synthetic */ class ac5 implements DialogInterface.OnShowListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dd5 b;
+    public final /* synthetic */ qd b;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ ac5(dd5 dd5Var, byte b) {
+    public /* synthetic */ ac5(Object obj, qd qdVar, EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = dd5Var;
+        this.d = obj;
+        this.b = qdVar;
+        this.c = editTextBoldCursor;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        dd5 dd5Var = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        qd qdVar = this.b;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                dd5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
-                dd5Var.P3.h(null);
-                ol.W3(dd5Var.a4);
-                dd5Var.b.requestLayout();
+                ((gc5) obj).b.f1(null, qdVar, editTextBoldCursor, true);
                 break;
             default:
-                dd5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
-                dd5Var.P3.h(null);
-                ol.W3(dd5Var.a4);
-                dd5Var.b.requestLayout();
+                ((bc5) obj).n1.b.f1(null, qdVar, editTextBoldCursor, true);
                 break;
         }
-        return false;
     }
 }

@@ -6,18 +6,18 @@ import android.os.IInterface;
 import android.os.Parcel;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class did {
-    public static final ii6 a = new ii6("CastDynamiteModule", null);
+    public static final ki6 a = new ki6("CastDynamiteModule", null);
 
-    public static wid a(Context context, le1 le1Var, aod aodVar, HashMap hashMap) {
+    public static wid a(Context context, me1 me1Var, aod aodVar, HashMap hashMap) {
         wid midVar;
         yid b = b(context);
-        yv7 yv7Var = new yv7(context.getApplicationContext());
+        zv7 zv7Var = new zv7(context.getApplicationContext());
         Parcel R = b.R();
-        srd.d(R, yv7Var);
-        srd.c(R, le1Var);
+        srd.d(R, zv7Var);
+        srd.c(R, me1Var);
         srd.d(R, aodVar);
         R.writeMap(hashMap);
         Parcel T = b.T(R, 1);
@@ -35,14 +35,14 @@ public abstract class did {
 
     public static yid b(Context context) {
         try {
-            IBinder b = xu3.c(context, xu3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
+            IBinder b = yu3.c(context, yu3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
             if (b == null) {
                 return null;
             }
             IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
             return queryLocalInterface instanceof yid ? (yid) queryLocalInterface : new yid(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
-        } catch (uu3 e) {
-            throw new dl7(e);
+        } catch (vu3 e) {
+            throw new el7(e);
         }
     }
 }

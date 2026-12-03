@@ -1,48 +1,112 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ig6 extends d6 {
-    public final /* synthetic */ ug6 a;
+public final /* synthetic */ class ig6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vg6 b;
 
-    public ig6(ug6 ug6Var) {
-        this.a = ug6Var;
+    public /* synthetic */ ig6(vg6 vg6Var, byte b) {
+        this.a = b;
+        this.b = vg6Var;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        ug6 ug6Var = this.a;
-        if (i == -1) {
-            ug6Var.finishFragment();
-            return;
-        }
-        if (i != 1) {
-            if (i == 5) {
-                ug6Var.C0(false);
-                return;
-            }
-            if (i == 6) {
-                ug6Var.B0(null);
-                return;
-            }
-            if ((i == 2 || i == 3 || i == 4) && ug6Var.F != null) {
-                ug6Var.D0();
-                ug6Var.F.j(i != 3 ? i == 4 ? 2 : 0 : 1);
-                return;
-            }
-            return;
-        }
-        try {
-            TLRPC.GeoPoint geoPoint = ug6Var.J0.k.media.geo;
-            double d = geoPoint.lat;
-            double d2 = geoPoint._long;
-            ug6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-        } catch (Exception e) {
-            ue4.g(e, true);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final vg6 vg6Var = this.b;
+        switch (b) {
+            case 0:
+                vg6Var.getClass();
+                final byte b2 = 1;
+                pl.e3(new Runnable() { // from class: cg6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        vg6 vg6Var2 = vg6Var;
+                        switch (b3) {
+                            case 0:
+                                vg6Var2.b.b(false);
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        vg6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        zzb.x(null, 2131743518, c41.b0(vg6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    c41.e0(tL_error2);
+                                    break;
+                                }
+                            default:
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        vg6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        vg6Var2.b.b(false);
+                                        zzb.x(null, 2131743518, c41.b0(vg6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    vg6Var2.b.b(false);
+                                    c41.e0(tL_error2);
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 0;
+                pl.e3(new Runnable() { // from class: cg6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        vg6 vg6Var2 = vg6Var;
+                        switch (b32) {
+                            case 0:
+                                vg6Var2.b.b(false);
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        vg6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        zzb.x(null, 2131743518, c41.b0(vg6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    c41.e0(tL_error2);
+                                    break;
+                                }
+                            default:
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        vg6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        vg6Var2.b.b(false);
+                                        zzb.x(null, 2131743518, c41.b0(vg6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    vg6Var2.b.b(false);
+                                    c41.e0(tL_error2);
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
         }
     }
 }

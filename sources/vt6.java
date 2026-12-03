@@ -1,35 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class vt6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gw6 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ iw6 b;
+    public final /* synthetic */ oj7 c;
+    public final /* synthetic */ TLRPC.Message d;
 
-    public /* synthetic */ vt6(gw6 gw6Var, boolean z, int i, byte b) {
-        this.a = b;
-        this.b = gw6Var;
-        this.c = z;
-        this.d = i;
+    public /* synthetic */ vt6(iw6 iw6Var, oj7 oj7Var, TLRPC.Message message) {
+        this.b = iw6Var;
+        this.c = oj7Var;
+        this.d = message;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.d;
-        boolean z = this.c;
-        gw6 gw6Var = this.b;
+        TLRPC.Message message = this.d;
+        oj7 oj7Var = this.c;
+        iw6 iw6Var = this.b;
         switch (b) {
             case 0:
-                gw6Var.r0[z ? 1 : 0] = i;
+                iw6Var.getNotificationCenter().k(70, message, oj7Var);
                 break;
             default:
-                gw6Var.x0[z ? 1 : 0] = false;
-                gw6Var.y0[z ? 1 : 0] = true;
-                gw6Var.r0[z ? 1 : 0] = i;
+                bm6 bm6Var = iw6Var.B1;
+                HashMap hashMap = iw6Var.A1;
+                TLRPC.Message message2 = (TLRPC.Message) hashMap.get(oj7Var);
+                hashMap.put(oj7Var, message);
+                bm6 bm6Var2 = iw6Var.z1;
+                ArrayList arrayList = (ArrayList) bm6Var2.f(oj7Var.a);
+                if (arrayList == null) {
+                    arrayList = new ArrayList();
+                }
+                arrayList.add(message);
+                bm6Var2.k(oj7Var.a, arrayList);
+                if (u87.v0(message) == 0) {
+                    if (message2 != null) {
+                        bm6Var.e(message2.id);
+                    }
+                    bm6Var.k(message.id, oj7Var);
+                }
+                iw6Var.getNotificationCenter().k(70, message, oj7Var);
                 break;
         }
+    }
+
+    public /* synthetic */ vt6(iw6 iw6Var, TLRPC.Message message, oj7 oj7Var) {
+        this.b = iw6Var;
+        this.d = message;
+        this.c = oj7Var;
     }
 }

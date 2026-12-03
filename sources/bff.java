@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class bff implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -33,27 +33,27 @@ public final /* synthetic */ class bff implements Runnable {
                 HashMap hashMap = hffVar.j;
                 l4f l4fVar = l4f.f;
                 if (!hashMap.containsKey(l4fVar)) {
-                    br2 br2Var = new br2((byte) 2);
+                    cr2 cr2Var = new cr2((byte) 2);
                     tid tidVar = new tid();
-                    if (!br2Var.isEmpty()) {
-                        yf8.d();
+                    if (!cr2Var.isEmpty()) {
+                        zf8.d();
                         throw null;
                     }
-                    tidVar.c = br2Var;
+                    tidVar.c = cr2Var;
                     hashMap.put(l4fVar, tidVar);
                 }
                 tid tidVar2 = (tid) hashMap.get(l4fVar);
                 Long valueOf = Long.valueOf(j);
-                br2 br2Var2 = tidVar2.c;
-                Collection collection = (Collection) br2Var2.get(k0eVar);
+                cr2 cr2Var2 = tidVar2.c;
+                Collection collection = (Collection) cr2Var2.get(k0eVar);
                 if (collection == null) {
                     ArrayList arrayList = new ArrayList(3);
                     if (!arrayList.add(valueOf)) {
-                        a37.c("New Collection violated the Collection spec");
+                        c37.c("New Collection violated the Collection spec");
                         return;
                     } else {
                         tidVar2.d++;
-                        br2Var2.put(k0eVar, arrayList);
+                        cr2Var2.put(k0eVar, arrayList);
                     }
                 } else if (collection.add(valueOf)) {
                     tidVar2.d++;
@@ -61,7 +61,7 @@ public final /* synthetic */ class bff implements Runnable {
                 long elapsedRealtime = SystemClock.elapsedRealtime();
                 if (hffVar.c(l4fVar, elapsedRealtime)) {
                     hffVar.i.put(l4fVar, Long.valueOf(elapsedRealtime));
-                    ttb.c(1, new znd(hffVar, (byte) 5));
+                    zzb.c(1, new znd(hffVar, (byte) 5));
                     return;
                 }
                 return;
@@ -71,33 +71,33 @@ public final /* synthetic */ class bff implements Runnable {
                 q3e q3eVar = (q3e) obj;
                 HashMap hashMap2 = zpfVar.j;
                 if (!hashMap2.containsKey(xgfVar)) {
-                    br2 br2Var3 = new br2((byte) 1);
+                    cr2 cr2Var3 = new cr2((byte) 1);
                     ctf ctfVar = new ctf();
-                    if (!br2Var3.isEmpty()) {
-                        yf8.d();
+                    if (!cr2Var3.isEmpty()) {
+                        zf8.d();
                         throw null;
                     }
-                    ctfVar.c = br2Var3;
+                    ctfVar.c = cr2Var3;
                     hashMap2.put(xgfVar, ctfVar);
                 }
                 ctf ctfVar2 = (ctf) hashMap2.get(xgfVar);
                 Long valueOf2 = Long.valueOf(j);
-                br2 br2Var4 = ctfVar2.c;
-                Collection collection2 = (Collection) br2Var4.get(q3eVar);
+                cr2 cr2Var4 = ctfVar2.c;
+                Collection collection2 = (Collection) cr2Var4.get(q3eVar);
                 if (collection2 == null) {
                     ArrayList arrayList2 = new ArrayList(3);
                     if (!arrayList2.add(valueOf2)) {
-                        a37.c("New Collection violated the Collection spec");
+                        c37.c("New Collection violated the Collection spec");
                         return;
                     }
-                    br2Var4.put(q3eVar, arrayList2);
+                    cr2Var4.put(q3eVar, arrayList2);
                 } else {
                     collection2.add(valueOf2);
                 }
                 long elapsedRealtime2 = SystemClock.elapsedRealtime();
                 if (zpfVar.d(xgfVar, elapsedRealtime2)) {
                     zpfVar.i.put(xgfVar, Long.valueOf(elapsedRealtime2));
-                    ttb.c(1, new znd(zpfVar));
+                    zzb.c(1, new znd(zpfVar));
                     return;
                 }
                 return;

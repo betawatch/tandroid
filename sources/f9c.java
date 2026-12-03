@@ -2,20 +2,19 @@
 
 import android.app.Activity;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class f9c extends o9c {
-    public final /* synthetic */ ho1 P1;
+public final class f9c extends p9c {
+    public final /* synthetic */ Runnable P1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f9c(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, TL_iv.RichMessage richMessage, ho1 ho1Var) {
-        super(activity, str, str2, null, inputPeer, i, false, richMessage);
-        this.P1 = ho1Var;
+    public f9c(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
+        super(activity, str, str2, charSequence, inputPeer, i, z, null);
+        this.P1 = runnable;
     }
 
-    @Override // o9c, ky0, android.app.Dialog, android.content.DialogInterface, xg0
+    @Override // p9c, ly0, android.app.Dialog, android.content.DialogInterface, yg0
     public final void dismiss() {
         super.dismiss();
         this.P1.run();

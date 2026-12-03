@@ -1,28 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class ur0 extends kp {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ ds0 d;
+import android.view.View;
 
-    public /* synthetic */ ur0(ds0 ds0Var, byte b) {
-        this.c = b;
-        this.d = ds0Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ur0 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ es0 b;
+
+    public /* synthetic */ ur0(es0 es0Var, byte b) {
+        this.a = b;
+        this.b = es0Var;
     }
 
-    @Override // kp
-    public final int i(int i) {
-        byte b = this.c;
-        ds0 ds0Var = this.d;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        es0 es0Var = this.b;
         switch (b) {
             case 0:
-                ds0Var.w.getClass();
+                rla rlaVar = es0Var.a0;
+                kbb kbbVar = es0Var.a;
+                rlaVar.a(kbbVar == null ? "" : kbbVar.E);
                 break;
             default:
-                ds0Var.w.getClass();
+                es0Var.a0.b(es0Var.a.E);
                 break;
         }
-        return 1;
     }
 }

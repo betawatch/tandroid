@@ -1,64 +1,23 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class x14 extends FrameLayout {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ r44 b;
+public final class x14 extends g44 {
+    public final /* synthetic */ s44 I;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x14(r44 r44Var, Context context, boolean z) {
-        super(context);
-        this.b = r44Var;
-        this.a = z;
+    public x14(s44 s44Var, Context context) {
+        super(s44Var, context, 2);
+        this.I = s44Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        r44 r44Var = this.b;
-        e24 e24Var = r44Var.C0;
-        z14 z14Var = r44Var.E0;
-        d24 d24Var = r44Var.H0;
-        if (this.a || !(view == z14Var || view == d24Var)) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        float y = e24Var.getY() + e24Var.getMeasuredHeight() + 1.0f;
-        if (view == z14Var) {
-            y = Math.max(y, d24Var.getY() + d24Var.getMeasuredHeight() + 1.0f);
-        }
-        canvas.clipRect(0.0f, y - (ol.M(16.0f) * r44Var.a.e), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        r44 r44Var = this.b;
-        r44Var.L0 = true;
-        r44Var.Z();
-        k24 k24Var = r44Var.U0;
-        if (k24Var != null) {
-            k24Var.a();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        r44 r44Var = this.b;
-        r44Var.L0 = false;
-        r44Var.Z();
-        k24 k24Var = r44Var.U0;
-        if (k24Var != null) {
-            k24Var.a();
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            super.setTranslationY(f);
+            this.I.h0.invalidate();
         }
     }
 }

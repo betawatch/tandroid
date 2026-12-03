@@ -1,21 +1,30 @@
 // default package
 
-import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class jh2 extends j15 {
-    public final /* synthetic */ rh2 i1;
+public final class jh2 implements hg5 {
+    public final /* synthetic */ ng5 a;
+    public final /* synthetic */ sh2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jh2(rh2 rh2Var, Activity activity, rh2 rh2Var2) {
-        super(activity, rh2Var2);
-        this.i1 = rh2Var;
+    public jh2(sh2 sh2Var, ng5 ng5Var) {
+        this.b = sh2Var;
+        this.a = ng5Var;
     }
 
-    @Override // j15
-    public final void z0() {
-        rh2 rh2Var = this.i1;
-        rh2Var.getMessagesController().Q(rh2Var.getParentActivity(), rh2Var.n, rh2Var, new re1(this, (byte) 27));
+    @Override // hg5
+    public final void f(TLRPC.User user) {
+        this.b.x0(user.id, null, null, null, "", true, 0, false);
+    }
+
+    @Override // hg5
+    public final void g(int i, ArrayList arrayList) {
+        if (this.a.getParentActivity() == null) {
+            return;
+        }
+        sh2 sh2Var = this.b;
+        sh2Var.getMessagesController().l(sh2Var.n, sh2Var, arrayList, i, new tw(this, (byte) 6), new e62((byte) 1), null);
     }
 }

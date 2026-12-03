@@ -8,10 +8,10 @@ import android.text.TextUtils;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class PlaybackStateCompat implements Parcelable {
-    public static final Parcelable.Creator<PlaybackStateCompat> CREATOR = new i17((byte) 10);
+    public static final Parcelable.Creator<PlaybackStateCompat> CREATOR = new k17((byte) 10);
     public final int a;
     public final long b;
     public final long c;
@@ -35,7 +35,7 @@ public final class PlaybackStateCompat implements Parcelable {
         this.h = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
         this.r = parcel.createTypedArrayList(CustomAction.CREATOR);
         this.s = parcel.readLong();
-        this.w = parcel.readBundle(n17.class.getClassLoader());
+        this.w = parcel.readBundle(p17.class.getClassLoader());
         this.f = parcel.readInt();
     }
 
@@ -45,15 +45,15 @@ public final class PlaybackStateCompat implements Parcelable {
         if (playbackState == null) {
             return null;
         }
-        List<PlaybackState.CustomAction> j = uk8.j(playbackState);
+        List<PlaybackState.CustomAction> j = vk8.j(playbackState);
         if (j != null) {
             ArrayList arrayList2 = new ArrayList(j.size());
             for (PlaybackState.CustomAction customAction2 : j) {
                 if (customAction2 != null) {
                     PlaybackState.CustomAction customAction3 = customAction2;
-                    Bundle l = uk8.l(customAction3);
-                    n17.E(l);
-                    customAction = new CustomAction(uk8.f(customAction3), uk8.o(customAction3), uk8.m(customAction3), l);
+                    Bundle l = vk8.l(customAction3);
+                    p17.E(l);
+                    customAction = new CustomAction(vk8.f(customAction3), vk8.o(customAction3), vk8.m(customAction3), l);
                     customAction.e = customAction3;
                 } else {
                     customAction = null;
@@ -64,9 +64,9 @@ public final class PlaybackStateCompat implements Parcelable {
         } else {
             arrayList = null;
         }
-        Bundle a = vk8.a(playbackState);
-        n17.E(a);
-        PlaybackStateCompat playbackStateCompat = new PlaybackStateCompat(uk8.r(playbackState), uk8.q(playbackState), uk8.i(playbackState), uk8.p(playbackState), uk8.g(playbackState), 0, uk8.k(playbackState), uk8.n(playbackState), arrayList, uk8.h(playbackState), a);
+        Bundle a = wk8.a(playbackState);
+        p17.E(a);
+        PlaybackStateCompat playbackStateCompat = new PlaybackStateCompat(vk8.r(playbackState), vk8.q(playbackState), vk8.i(playbackState), vk8.p(playbackState), vk8.g(playbackState), 0, vk8.k(playbackState), vk8.n(playbackState), arrayList, vk8.h(playbackState), a);
         playbackStateCompat.x = playbackState;
         return playbackStateCompat;
     }
@@ -96,7 +96,7 @@ public final class PlaybackStateCompat implements Parcelable {
         sb.append(", custom actions=");
         sb.append(this.r);
         sb.append(", active item id=");
-        return my6.p(sb, this.s, "}");
+        return x07.p(sb, this.s, "}");
     }
 
     @Override // android.os.Parcelable
@@ -114,7 +114,7 @@ public final class PlaybackStateCompat implements Parcelable {
         parcel.writeInt(this.f);
     }
 
-    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
     public static final class CustomAction implements Parcelable {
         public static final Parcelable.Creator<CustomAction> CREATOR = new g();
         public final String a;
@@ -127,7 +127,7 @@ public final class PlaybackStateCompat implements Parcelable {
             this.a = parcel.readString();
             this.b = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
             this.c = parcel.readInt();
-            this.d = parcel.readBundle(n17.class.getClassLoader());
+            this.d = parcel.readBundle(p17.class.getClassLoader());
         }
 
         @Override // android.os.Parcelable

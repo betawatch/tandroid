@@ -1,78 +1,10 @@
 // default package
 
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zp4 implements pic {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ ty1 b;
-    public final /* synthetic */ qo5 c;
-
-    public /* synthetic */ zp4(ty1 ty1Var, qo5 qo5Var) {
-        this.b = ty1Var;
-        this.c = qo5Var;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0043  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0050  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0063  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x0049  */
-    @Override // pic
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        boolean z;
-        byte b = this.a;
-        qo5 qo5Var = this.c;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                List fragmentStack = qo5Var.getFragmentStack();
-                boolean z2 = true;
-                e eVar = null;
-                for (int size = fragmentStack.size() - 1; size >= 0; size--) {
-                    eVar = (e) fragmentStack.get(size);
-                    if (!(eVar instanceof rl3) && !(eVar instanceof en6)) {
-                        if (z2) {
-                            eVar.finishFragment();
-                            z2 = false;
-                        } else {
-                            eVar.removeSelfFromStack();
-                        }
-                    }
-                    e eVar2 = eVar;
-                    e eVar3 = !(eVar2 instanceof en6) ? ((en6) eVar2).N : eVar2;
-                    z = eVar3 instanceof rl3;
-                    ty1 ty1Var = this.b;
-                    if (z) {
-                        ty1Var.a(eVar2);
-                        break;
-                    } else {
-                        rl3 rl3Var = (rl3) eVar3;
-                        rl3Var.g3();
-                        ol.e3(new cp1(rl3Var, num, ty1Var, eVar2, (byte) 21), 80L);
-                        break;
-                    }
-                }
-                e eVar22 = eVar;
-                if (!(eVar22 instanceof en6)) {
-                }
-                z = eVar3 instanceof rl3;
-                ty1 ty1Var2 = this.b;
-                if (z) {
-                }
-                break;
-            default:
-                this.b.a(qo5Var.getLastFragment());
-                break;
-        }
-    }
-
-    public /* synthetic */ zp4(qo5 qo5Var, ty1 ty1Var) {
-        this.c = qo5Var;
-        this.b = ty1Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public abstract class zp4 extends u2 implements p2 {
+    @Override // u2, java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.a instanceof i2;
     }
 }

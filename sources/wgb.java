@@ -1,32 +1,22 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.style.ImageSpan;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class wgb extends ImageSpan {
-    public final /* synthetic */ Drawable a;
+public final class wgb implements jn4 {
+    public final /* synthetic */ ohb a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wgb(Drawable drawable, Drawable drawable2) {
-        super(drawable);
-        this.a = drawable2;
+    public wgb(ohb ohbVar) {
+        this.a = ohbVar;
     }
 
-    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        canvas.save();
-        canvas.translate(0.0f, ol.M(1.0f) + ((i5 - i3) / 2));
-        this.a.setAlpha(paint.getAlpha());
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.restore();
+    @Override // jn4
+    public final void setInvert(float f) {
+        ohb ohbVar = this.a;
+        pl.l3(ohbVar.n, f > 0.5f);
+        pl.o3(ohbVar.n, f > 0.5f);
     }
 
-    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (super.getSize(paint, charSequence, i, i2, fontMetricsInt) / 3) << 1;
+    @Override // jn4
+    public final void invalidate() {
     }
 }

@@ -6,31 +6,31 @@ import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class FirebaseInstallationsRegistrar implements ComponentRegistrar {
     private static final String LIBRARY_NAME = "fire-installations";
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static kl4 lambda$getComponents$0(gs2 gs2Var) {
-        return new jl4((bl4) gs2Var.b(bl4.class), gs2Var.e(kj5.class), (ExecutorService) gs2Var.j(new s59(le0.class, ExecutorService.class)), new zda((Executor) gs2Var.j(new s59(ll0.class, Executor.class))));
+    public static ll4 lambda$getComponents$0(hs2 hs2Var) {
+        return new kl4((cl4) hs2Var.b(cl4.class), hs2Var.e(mj5.class), (ExecutorService) hs2Var.j(new t59(me0.class, ExecutorService.class)), new aea((Executor) hs2Var.j(new t59(ml0.class, Executor.class))));
     }
 
     @Override // com.google.firebase.components.ComponentRegistrar
-    public List<vr2> getComponents() {
-        ur2 b = vr2.b(kl4.class);
+    public List<wr2> getComponents() {
+        vr2 b = wr2.b(ll4.class);
         b.a = LIBRARY_NAME;
-        b.a(pg3.b(bl4.class));
+        b.a(qg3.b(cl4.class));
         byte b2 = 1;
-        b.a(new pg3(0, 1, kj5.class));
-        b.a(new pg3(new s59(le0.class, ExecutorService.class), 1, 0));
-        b.a(new pg3(new s59(ll0.class, Executor.class), 1, 0));
-        b.f = new dl4(b2);
-        vr2 b3 = b.b();
-        jj5 jj5Var = new jj5((byte) 0);
-        ur2 b4 = vr2.b(jj5.class);
+        b.a(new qg3(0, 1, mj5.class));
+        b.a(new qg3(new t59(me0.class, ExecutorService.class), 1, 0));
+        b.a(new qg3(new t59(ml0.class, Executor.class), 1, 0));
+        b.f = new el4(b2);
+        wr2 b3 = b.b();
+        lj5 lj5Var = new lj5((byte) 0);
+        vr2 b4 = wr2.b(lj5.class);
         b4.e = true;
-        b4.f = new tr2(jj5Var, b2);
+        b4.f = new ur2(lj5Var, b2);
         return Arrays.asList(b3, b4.b(), eze.a(LIBRARY_NAME, "19.1.2"));
     }
 }

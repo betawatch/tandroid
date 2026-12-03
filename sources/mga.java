@@ -1,24 +1,54 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class mga extends xy2 {
-    public /* synthetic */ Object a;
-    public final /* synthetic */ nga b;
-    public int c;
+public final class mga implements Application.ActivityLifecycleCallbacks {
+    public final npa a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mga(nga ngaVar, xy2 xy2Var) {
-        super(xy2Var);
-        this.b = ngaVar;
+    public mga(npa npaVar) {
+        npaVar.getClass();
+        this.a = npaVar;
     }
 
-    @Override // ng0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.b.b(this);
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityDestroyed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityPaused(Activity activity) {
+        activity.getClass();
+        this.a.a();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityResumed(Activity activity) {
+        activity.getClass();
+        this.a.b();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

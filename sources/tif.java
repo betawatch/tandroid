@@ -14,21 +14,21 @@ import java.util.Iterator;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class tif implements ServiceConnection {
     public byte a = 0;
     public final Messenger b;
-    public pib c;
+    public qib c;
     public final ArrayDeque d;
     public final SparseArray e;
     public final /* synthetic */ prf f;
 
     public tif(prf prfVar) {
         this.f = prfVar;
-        ke9 ke9Var = new ke9(Looper.getMainLooper(), new ngf(this, (byte) 0));
+        le9 le9Var = new le9(Looper.getMainLooper(), new ngf(this, (byte) 0));
         Looper.getMainLooper();
-        this.b = new Messenger(ke9Var);
+        this.b = new Messenger(le9Var);
         this.d = new ArrayDeque();
         this.e = new SparseArray();
     }
@@ -36,7 +36,7 @@ public final class tif implements ServiceConnection {
     public final synchronized boolean a(lmf lmfVar) {
         Throwable th;
         tif tifVar;
-        uu2 H;
+        vu2 H;
         prf prfVar;
         Context context;
         try {
@@ -65,7 +65,7 @@ public final class tif implements ServiceConnection {
                     Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
                     intent.setPackage("com.google.android.gms");
                     try {
-                        H = uu2.H();
+                        H = vu2.H();
                         prfVar = this.f;
                         try {
                             context = (Context) prfVar.b;
@@ -134,12 +134,12 @@ public final class tif implements ServiceConnection {
             Log.v("MessengerIpcClient", "Unbinding service");
         }
         this.a = (byte) 4;
-        uu2.H().L((Context) this.f.b, this);
-        s40 s40Var = new s40(str, securityException);
+        vu2.H().L((Context) this.f.b, this);
+        t40 t40Var = new t40(str, securityException);
         ArrayDeque arrayDeque = this.d;
         Iterator it = arrayDeque.iterator();
         while (it.hasNext()) {
-            ((lmf) it.next()).c(s40Var);
+            ((lmf) it.next()).c(t40Var);
         }
         arrayDeque.clear();
         int i = 0;
@@ -149,7 +149,7 @@ public final class tif implements ServiceConnection {
                 sparseArray.clear();
                 return;
             } else {
-                ((lmf) sparseArray.valueAt(i)).c(s40Var);
+                ((lmf) sparseArray.valueAt(i)).c(t40Var);
                 i++;
             }
         }
@@ -161,7 +161,7 @@ public final class tif implements ServiceConnection {
                 Log.v("MessengerIpcClient", "Finished handling requests, unbinding");
             }
             this.a = (byte) 3;
-            uu2.H().L((Context) this.f.b, this);
+            vu2.H().L((Context) this.f.b, this);
         }
     }
 
@@ -170,7 +170,7 @@ public final class tif implements ServiceConnection {
         if (Log.isLoggable("MessengerIpcClient", 2)) {
             Log.v("MessengerIpcClient", "Service connected");
         }
-        ((ScheduledExecutorService) this.f.c).execute(new ov4(this, iBinder, (byte) 21));
+        ((ScheduledExecutorService) this.f.c).execute(new qv4(this, iBinder, (byte) 21));
     }
 
     @Override // android.content.ServiceConnection

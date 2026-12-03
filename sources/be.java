@@ -1,12 +1,13 @@
 // default package
 
-import android.content.DialogInterface;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class be implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class be implements nd, Continuation, mg7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Runnable b;
 
@@ -15,30 +16,79 @@ public final /* synthetic */ class be implements DialogInterface.OnDismissListen
         this.b = runnable;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // mg7
+    public final boolean b(TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 9:
+                runnable.run();
+                break;
+            case 10:
+                runnable.run();
+                break;
+            case 11:
+                runnable.run();
+                break;
+            case 12:
+                runnable.run();
+                break;
+            case 13:
+                runnable.run();
+                break;
+            default:
+                runnable.run();
+                break;
+        }
+        return true;
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
         Runnable runnable = this.b;
         switch (b) {
             case 0:
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
+                runnable.run();
                 break;
             case 1:
                 runnable.run();
                 break;
             case 2:
-                Drawable[] drawableArr = PhotoViewer.e9;
                 runnable.run();
                 break;
+            case 3:
+                qdVar.dismiss();
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 4:
+                runnable.run();
+                break;
+            case 5:
+                runnable.run();
+                break;
+            case 6:
             default:
+                runnable.run();
+                break;
+            case 7:
+                runnable.run();
+                break;
+            case 8:
                 if (runnable != null) {
                     runnable.run();
                     break;
                 }
                 break;
         }
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        this.b.run();
+        return Tasks.forResult(null);
     }
 }

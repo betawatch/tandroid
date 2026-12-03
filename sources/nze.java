@@ -3,7 +3,7 @@
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class nze {
     public static final Charset a = Charset.forName("UTF-8");
@@ -40,7 +40,7 @@ public abstract class nze {
             qyeVar.a((uye) xoeVar);
             return qyeVar.e();
         }
-        nf6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        pf6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
         return null;
     }
 }

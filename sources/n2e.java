@@ -2,9 +2,9 @@
 
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class n2e extends ufc implements ListIterator {
+public final class n2e extends vfc implements ListIterator {
     public final int b;
     public int c;
     public final v2e d;
@@ -14,7 +14,7 @@ public final class n2e extends ufc implements ListIterator {
         super((byte) 11);
         int size = v2eVar.size();
         if (i < 0 || i > size) {
-            xt3.g(vcf.c(i, size, "index"));
+            yt3.g(vcf.c(i, size, "index"));
             throw null;
         }
         this.b = size;
@@ -44,7 +44,7 @@ public final class n2e extends ufc implements ListIterator {
     @Override // java.util.Iterator, java.util.ListIterator
     public final Object next() {
         if (!hasNext()) {
-            u95.m();
+            w95.o();
             return null;
         }
         int i = this.c;
@@ -60,7 +60,7 @@ public final class n2e extends ufc implements ListIterator {
     @Override // java.util.ListIterator
     public final Object previous() {
         if (!hasPrevious()) {
-            u95.m();
+            w95.o();
             return null;
         }
         int i = this.c - 1;

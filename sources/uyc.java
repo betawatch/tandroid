@@ -1,28 +1,80 @@
 // default package
 
-import android.view.animation.OvershootInterpolator;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class uyc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ryc b;
+    public final /* synthetic */ ezc b;
 
-    public /* synthetic */ uyc(ryc rycVar, byte b) {
+    public /* synthetic */ uyc(ezc ezcVar, byte b) {
         this.a = b;
-        this.b = rycVar;
+        this.b = ezcVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        syc j;
         byte b = this.a;
-        ryc rycVar = this.b;
+        ezc ezcVar = this.b;
         switch (b) {
             case 0:
-                rycVar.animate().rotation(0.0f).setDuration(120L).start();
+                ezcVar.t0 = false;
+                ezcVar.h0 = null;
+                ezcVar.h0();
+                break;
+            case 1:
+                ezcVar.R();
+                break;
+            case 2:
+                dzc dzcVar = ezcVar.h0;
+                if (dzcVar != null && !ezcVar.n0) {
+                    if (!ezcVar.v0) {
+                        if (ezcVar.q0 && (j = ezcVar.j(dzcVar)) != null) {
+                            ezcVar.T(j);
+                            break;
+                        }
+                    } else {
+                        ezcVar.o0 = true;
+                        ezcVar.i0 = dzcVar;
+                        ezcVar.C0 = Float.NaN;
+                        ezcVar.F0 = Float.NaN;
+                        ezcVar.D0 = 0.0f;
+                        ezcVar.M0 = false;
+                        ezcVar.E0 = dzcVar.i.b;
+                        dzcVar.q.a(0.0f);
+                        dzc dzcVar2 = ezcVar.h0;
+                        czc czcVar = dzcVar2.l;
+                        czcVar.d = 260.0f;
+                        czcVar.e = 0.58f;
+                        czcVar.b = 1.0f;
+                        long j2 = ezcVar.O0 + 1;
+                        ezcVar.O0 = j2;
+                        dzcVar2.I = j2;
+                        vl vlVar = dzcVar2.c;
+                        vlVar.v0 = true;
+                        vlVar.w0(false);
+                        ezcVar.performHapticFeedback(0);
+                        ezcVar.h0();
+                        break;
+                    }
+                }
                 break;
             default:
-                rycVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
+                if (ezcVar.r0 && ezcVar.h0 != null) {
+                    ezcVar.r0 = false;
+                    ezcVar.q0 = true;
+                    ezcVar.removeCallbacks(ezcVar.C1);
+                    ((ug6) ezcVar.d.b).Z();
+                    ezcVar.getParent().requestDisallowInterceptTouchEvent(true);
+                    ezcVar.performHapticFeedback(4);
+                    syc j3 = ezcVar.j(ezcVar.h0);
+                    if (j3 != null) {
+                        j3.o();
+                        j3.animate().scaleX(0.94f).scaleY(0.94f).setDuration(100L).start();
+                    }
+                    ezcVar.h0();
+                    break;
+                }
                 break;
         }
     }

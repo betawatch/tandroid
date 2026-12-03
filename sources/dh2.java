@@ -3,23 +3,23 @@
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class dh2 implements df2 {
+public final class dh2 implements ef2 {
     public final /* synthetic */ TLObject a;
-    public final /* synthetic */ rh2 b;
+    public final /* synthetic */ sh2 b;
 
-    public dh2(rh2 rh2Var, TLObject tLObject) {
-        this.b = rh2Var;
+    public dh2(sh2 sh2Var, TLObject tLObject) {
+        this.b = sh2Var;
         this.a = tLObject;
     }
 
-    @Override // df2
+    @Override // ef2
     public final void a(TLRPC.User user) {
         this.b.w0(user);
     }
 
-    @Override // df2
+    @Override // ef2
     public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
         TLObject tLObject = this.a;
         if (tLObject instanceof TLRPC.ChannelParticipant) {

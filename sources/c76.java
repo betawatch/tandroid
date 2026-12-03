@@ -1,16 +1,9 @@
 // default package
 
-import android.app.Activity;
-import android.content.Intent;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface c76 {
-    void a(String str, y66 y66Var);
-
-    y66 b(Class cls, String str);
-
-    Activity e();
-
-    void startActivityForResult(Intent intent, int i);
+public abstract class c76 {
+    public static final AtomicBoolean a = new AtomicBoolean(false);
 }

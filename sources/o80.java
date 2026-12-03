@@ -2,26 +2,26 @@
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class o80 implements wv7 {
+public final class o80 implements xv7 {
     public static final o80 a = new o80();
-    public static final kd4 b = kd4.c("appId");
-    public static final kd4 c = kd4.c("deviceModel");
-    public static final kd4 d = kd4.c("sessionSdkVersion");
-    public static final kd4 e = kd4.c("osVersion");
-    public static final kd4 f = kd4.c("logEnvironment");
-    public static final kd4 g = kd4.c("androidAppInfo");
+    public static final ld4 b = ld4.c("packageName");
+    public static final ld4 c = ld4.c("versionName");
+    public static final ld4 d = ld4.c("appBuildVersion");
+    public static final ld4 e = ld4.c("deviceManufacturer");
+    public static final ld4 f = ld4.c("currentProcessDetails");
+    public static final ld4 g = ld4.c("appProcessDetails");
 
-    @Override // o54
+    @Override // p54
     public final void a(Object obj, Object obj2) {
-        es esVar = (es) obj;
-        xv7 xv7Var = (xv7) obj2;
-        xv7Var.a(b, esVar.a);
-        xv7Var.a(c, Build.MODEL);
-        xv7Var.a(d, "3.0.8");
-        xv7Var.a(e, Build.VERSION.RELEASE);
-        xv7Var.a(f, ai6.b);
-        xv7Var.a(g, esVar.b);
+        gk gkVar = (gk) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, gkVar.a);
+        yv7Var.a(c, gkVar.b);
+        yv7Var.a(d, gkVar.c);
+        yv7Var.a(e, Build.MANUFACTURER);
+        yv7Var.a(f, gkVar.d);
+        yv7Var.a(g, gkVar.e);
     }
 }

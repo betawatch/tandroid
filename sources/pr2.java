@@ -1,28 +1,18 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public class pr2 extends RuntimeException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public pr2(String str, Parcel parcel) {
-        super(r2.toString());
-        int dataPosition = parcel.dataPosition();
-        int dataSize = parcel.dataSize();
-        int length = str.length();
-        StringBuilder sb = new StringBuilder(length + 13 + String.valueOf(dataPosition).length() + 6 + String.valueOf(dataSize).length());
-        sb.append(str);
-        sb.append(" Parcel: pos=");
-        sb.append(dataPosition);
-        sb.append(" size=");
-        sb.append(dataSize);
+public class pr2 {
+    public static final /* synthetic */ long b = rx.a.objectFieldOffset(pr2.class.getDeclaredField("_handled$volatile"));
+    private volatile /* synthetic */ int _handled$volatile;
+    public final Throwable a;
+
+    public pr2(Throwable th, boolean z) {
+        this.a = th;
+        this._handled$volatile = z ? 1 : 0;
     }
 
-    public pr2() {
-        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+    public final String toString() {
+        return getClass().getSimpleName() + '[' + this.a + ']';
     }
 }

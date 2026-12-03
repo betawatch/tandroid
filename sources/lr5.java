@@ -1,14 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class lr5 {
-    public static final lr5 c = new lr5(-9223372036854775807L, -9223372036854775807L);
-    public final long a;
-    public final long b;
+import android.graphics.drawable.Drawable;
 
-    public lr5(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-    }
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class lr5 {
+    public er5 a;
+    public String b;
+    public er5 c;
+    public String d;
+    public er5 e;
+    public String f;
+    public Drawable g;
+    public long h;
+    public int i;
+    public Object j;
+    public String k;
 }

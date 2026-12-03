@@ -8,14 +8,14 @@ import android.view.View;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public final class lo9 extends ReplacementSpan {
     public final TL_iv.textButton a;
-    public pp9 b;
+    public qp9 b;
     public View c;
-    public int d = xgc.t0;
-    public rtb e;
+    public int d = ygc.t0;
+    public stb e;
 
     public lo9(TL_iv.textButton textbutton) {
         this.a = textbutton;
@@ -25,29 +25,29 @@ public final class lo9 extends ReplacementSpan {
         return (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) || (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) || (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile);
     }
 
-    public final void a(int i, rtb rtbVar, View view) {
+    public final void a(int i, stb stbVar, View view) {
         View view2;
-        pp9 pp9Var = this.b;
-        if (pp9Var != null && (view2 = this.c) != null) {
-            pp9Var.h = null;
-            pp9Var.a.a.h(view2);
+        qp9 qp9Var = this.b;
+        if (qp9Var != null && (view2 = this.c) != null) {
+            qp9Var.h = null;
+            qp9Var.a.a.h(view2);
         }
         this.c = view;
         this.d = i;
-        this.e = rtbVar;
+        this.e = stbVar;
         this.b = null;
         b();
     }
 
-    public final pp9 b() {
+    public final qp9 b() {
         if (this.b == null) {
             int i = this.d;
-            int M = ol.M(240.0f);
-            pp9 pp9Var = new pp9(new qq9(i, M, this.e), M, this.a, Boolean.FALSE);
-            this.b = pp9Var;
+            int M = pl.M(240.0f);
+            qp9 qp9Var = new qp9(new rq9(i, M, this.e), M, this.a, Boolean.FALSE);
+            this.b = qp9Var;
             View view = this.c;
             if (view != null) {
-                pp9Var.a(view);
+                qp9Var.a(view);
             }
         }
         return this.b;

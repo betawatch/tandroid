@@ -4,7 +4,7 @@ import j$.util.Objects;
 import java.io.IOException;
 import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class tie {
     public static final cie d;
@@ -25,7 +25,7 @@ public class tie {
         if (ch != null) {
             byte[] bArr = wheVar.g;
             if (bArr.length > 61 && bArr[61] != -1) {
-                nf6.i(zbf.a("Padding character %s was already in alphabet", ch));
+                pf6.i(zbf.a("Padding character %s was already in alphabet", ch));
                 throw null;
             }
         }
@@ -48,7 +48,7 @@ public class tie {
         int i3 = wheVar.f;
         int i4 = wheVar.d;
         if (i2 > i3) {
-            yf8.d();
+            zf8.d();
             return;
         }
         int i5 = 0;
@@ -79,7 +79,7 @@ public class tie {
             a(sb, bArr, i);
             return sb.toString();
         } catch (IOException e) {
-            a37.c(e);
+            c37.c(e);
             return null;
         }
     }

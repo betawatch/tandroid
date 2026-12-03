@@ -1,39 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class kt6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gw6 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int[] e;
+    public final /* synthetic */ iw6 b;
+    public final /* synthetic */ TLRPC.Document c;
 
-    public /* synthetic */ kt6(gw6 gw6Var, long j, long j2, int[] iArr, byte b) {
+    public /* synthetic */ kt6(iw6 iw6Var, TLRPC.Document document, byte b) {
         this.a = b;
-        this.b = gw6Var;
-        this.c = j;
-        this.d = j2;
-        this.e = iArr;
+        this.b = iw6Var;
+        this.c = document;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int[] iArr = this.e;
-        long j = this.d;
-        long j2 = this.c;
-        gw6 gw6Var = this.b;
+        TLRPC.Document document = this.c;
+        iw6 iw6Var = this.b;
         switch (b) {
             case 0:
-                gw6Var.getNotificationCenter().k(35, Long.valueOf(j2), Long.valueOf(j), iArr);
-                break;
-            case 1:
-                gw6Var.getNotificationCenter().k(35, Long.valueOf(j2), Long.valueOf(j), iArr);
-                break;
+                try {
+                    iw6Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
+                    break;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                }
             default:
-                gw6Var.getNotificationCenter().k(35, Long.valueOf(j2), Long.valueOf(j), iArr);
-                break;
+                try {
+                    iw6Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
+                    break;
+                } catch (Exception e2) {
+                    ve4.g(e2, true);
+                    return;
+                }
         }
     }
 }

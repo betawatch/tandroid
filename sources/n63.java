@@ -1,17 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.List;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface n63 {
-    long a(long j);
+public final class n63 {
+    public static final c61 c = new c61(new o41(2), so7.b);
+    public static final n63 d;
+    public static final String e;
+    public static final String f;
+    public final te9 a;
+    public final long b;
 
-    boolean b(o63 o63Var, long j);
+    static {
+        is5 is5Var = ks5.b;
+        d = new n63(0L, te9.e);
+        String str = hic.a;
+        e = "0";
+        f = "1";
+    }
 
-    is5 c(long j);
-
-    void clear();
-
-    long d(long j);
-
-    void e(long j);
+    public n63(long j, List list) {
+        this.a = ks5.w(c, list);
+        this.b = j;
+    }
 }

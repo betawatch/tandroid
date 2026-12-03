@@ -1,35 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class f19 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l19 b;
+import android.graphics.Paint;
 
-    public /* synthetic */ f19(l19 l19Var, byte b) {
-        this.a = b;
-        this.b = l19Var;
-    }
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class f19 {
+    public Paint a;
+    public Paint b;
+    public float c;
+    public int d;
+    public int e;
+    public float f;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        l19 l19Var = this.b;
-        switch (b) {
-            case 0:
-                l19Var.e0 = true;
-                break;
-            case 1:
-                l19Var.t();
-                break;
-            default:
-                if (!l19Var.k0) {
-                    sx6 sx6Var = l19Var.J;
-                    sx6Var.getClass();
-                    sx6Var.t(l19Var);
-                    break;
-                }
-                break;
+    public final void a(float f) {
+        this.c = f;
+        if (f < 0.0f) {
+            this.c = 0.0f;
+        } else if (f > 1.0f) {
+            this.c = 1.0f;
         }
     }
 }

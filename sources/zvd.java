@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.TreeSet;
 import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class zvd {
     public static final String a(String str) {
@@ -131,8 +131,8 @@ public abstract class zvd {
             boolean z = true;
             if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List")) {
                 String valueOf = String.valueOf(substring.substring(0, 1).toLowerCase());
-                String n = wt2.n(4, 1, substring);
-                String concat = n.length() != 0 ? valueOf.concat(n) : new String(valueOf);
+                String m = zt2.m(4, 1, substring);
+                String concat = m.length() != 0 ? valueOf.concat(m) : new String(valueOf);
                 Method method2 = (Method) hashMap.get(str);
                 if (method2 != null && method2.getReturnType().equals(List.class)) {
                     b(sb, i, a(concat), uye.e(method2, uyeVar, new Object[0]));
@@ -140,8 +140,8 @@ public abstract class zvd {
             }
             if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL)) {
                 String valueOf2 = String.valueOf(substring.substring(0, 1).toLowerCase());
-                String n2 = wt2.n(3, 1, substring);
-                String concat2 = n2.length() != 0 ? valueOf2.concat(n2) : new String(valueOf2);
+                String m2 = zt2.m(3, 1, substring);
+                String concat2 = m2.length() != 0 ? valueOf2.concat(m2) : new String(valueOf2);
                 Method method3 = (Method) hashMap.get(str);
                 if (method3 != null && method3.getReturnType().equals(Map.class) && !method3.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method3.getModifiers())) {
                     b(sb, i, a(concat2), uye.e(method3, uyeVar, new Object[0]));
@@ -149,8 +149,8 @@ public abstract class zvd {
             }
             if (((Method) hashMap2.get(substring.length() != 0 ? "set".concat(substring) : new String("set"))) != null) {
                 if (substring.endsWith("Bytes")) {
-                    String n3 = wt2.n(5, 0, substring);
-                    if (!hashMap.containsKey(n3.length() != 0 ? "get".concat(n3) : new String("get"))) {
+                    String m3 = zt2.m(5, 0, substring);
+                    if (!hashMap.containsKey(m3.length() != 0 ? "get".concat(m3) : new String("get"))) {
                     }
                 }
                 String valueOf3 = String.valueOf(substring.substring(0, 1).toLowerCase());

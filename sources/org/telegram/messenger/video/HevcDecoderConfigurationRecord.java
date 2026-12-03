@@ -8,7 +8,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class HevcDecoderConfigurationRecord {
     int avgFrameRate;
@@ -39,7 +39,7 @@ public class HevcDecoderConfigurationRecord {
     int reserved5 = 31;
     List<Array> arrays = new ArrayList();
 
-    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
     public static class Array {
         public boolean array_completeness;
         public List<byte[]> nalUnits;
@@ -86,7 +86,7 @@ public class HevcDecoderConfigurationRecord {
         }
     }
 
-    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
     public static class H265NalUnitHeader {
         public int forbiddenZeroFlag;
         public int nalUnitType;
@@ -94,14 +94,14 @@ public class HevcDecoderConfigurationRecord {
         public int nuhTemporalIdPlusOne;
     }
 
-    private static jpc createSampleEntry(ArrayList<ByteBuffer> arrayList, ArrayList<ByteBuffer> arrayList2, ArrayList<ByteBuffer> arrayList3, SequenceParameterSetRbsp sequenceParameterSetRbsp) {
-        jpc jpcVar = new jpc("hvc1");
-        jpcVar.n = "HEVC Coding";
+    private static kpc createSampleEntry(ArrayList<ByteBuffer> arrayList, ArrayList<ByteBuffer> arrayList2, ArrayList<ByteBuffer> arrayList3, SequenceParameterSetRbsp sequenceParameterSetRbsp) {
+        kpc kpcVar = new kpc("hvc1");
+        kpcVar.n = "HEVC Coding";
         HevcConfigurationBox hevcConfigurationBox = new HevcConfigurationBox();
         hevcConfigurationBox.getHevcDecoderConfigurationRecord().setConfigurationVersion(1);
         if (sequenceParameterSetRbsp != null) {
-            jpcVar.f = sequenceParameterSetRbsp.pic_width_in_luma_samples;
-            jpcVar.h = sequenceParameterSetRbsp.pic_height_in_luma_samples;
+            kpcVar.f = sequenceParameterSetRbsp.pic_width_in_luma_samples;
+            kpcVar.h = sequenceParameterSetRbsp.pic_height_in_luma_samples;
             HevcDecoderConfigurationRecord hevcDecoderConfigurationRecord = hevcConfigurationBox.getHevcDecoderConfigurationRecord();
             hevcDecoderConfigurationRecord.setChromaFormat(sequenceParameterSetRbsp.chroma_format_idc);
             hevcDecoderConfigurationRecord.setGeneral_profile_idc(sequenceParameterSetRbsp.general_profile_idc);
@@ -149,8 +149,8 @@ public class HevcDecoderConfigurationRecord {
             array3.nalUnits.add(byteBuffer3.array());
         }
         hevcConfigurationBox.getArrays().addAll(Arrays.asList(array, array2, array3));
-        jpcVar.a(hevcConfigurationBox);
-        return jpcVar;
+        kpcVar.a(hevcConfigurationBox);
+        return kpcVar;
     }
 
     private static H265NalUnitHeader getNalUnitHeader(ByteBuffer byteBuffer) {
@@ -169,7 +169,7 @@ public class HevcDecoderConfigurationRecord {
         return i >= 0 && i <= 31;
     }
 
-    public static jpc parseFromCsd(List<ByteBuffer> list) {
+    public static kpc parseFromCsd(List<ByteBuffer> list) {
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         ArrayList arrayList3 = new ArrayList();
@@ -185,9 +185,9 @@ public class HevcDecoderConfigurationRecord {
                     arrayList.add(byteBuffer.duplicate());
                     byteBuffer.position(2);
                     ByteBuffer slice = byteBuffer.slice();
-                    e61 e61Var = new e61();
-                    e61Var.a = slice;
-                    sequenceParameterSetRbsp = new SequenceParameterSetRbsp(new dk2(Channels.newInputStream(e61Var)));
+                    f61 f61Var = new f61();
+                    f61Var.a = slice;
+                    sequenceParameterSetRbsp = new SequenceParameterSetRbsp(new ek2(Channels.newInputStream(f61Var)));
                     break;
                 case 34:
                     arrayList2.add(byteBuffer.duplicate());
@@ -327,13 +327,13 @@ public class HevcDecoderConfigurationRecord {
     public void parse(ByteBuffer byteBuffer) {
         this.configurationVersion = uwe.i(byteBuffer);
         int a = uwe.a(byteBuffer.get());
-        this.general_profile_space = (a & ds7.V2) >> 6;
+        this.general_profile_space = (a & es7.V2) >> 6;
         this.general_tier_flag = (a & 32) > 0;
         this.general_profile_idc = a & 31;
         this.general_profile_compatibility_flags = uwe.g(byteBuffer);
         long f = uwe.f(byteBuffer) << 32;
         if (f < 0) {
-            dl4.i("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
+            el4.i("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
             return;
         }
         long g = uwe.g(byteBuffer) + f;
@@ -348,20 +348,20 @@ public class HevcDecoderConfigurationRecord {
         this.reserved1 = (61440 & f2) >> 12;
         this.min_spatial_segmentation_idc = f2 & 4095;
         int a2 = uwe.a(byteBuffer.get());
-        this.reserved2 = (a2 & ds7.a4) >> 2;
+        this.reserved2 = (a2 & es7.a4) >> 2;
         this.parallelismType = a2 & 3;
         int a3 = uwe.a(byteBuffer.get());
-        this.reserved3 = (a3 & ds7.a4) >> 2;
+        this.reserved3 = (a3 & es7.a4) >> 2;
         this.chromaFormat = a3 & 3;
         int a4 = uwe.a(byteBuffer.get());
-        this.reserved4 = (a4 & ds7.W3) >> 3;
+        this.reserved4 = (a4 & es7.W3) >> 3;
         this.bitDepthLumaMinus8 = a4 & 7;
         int a5 = uwe.a(byteBuffer.get());
-        this.reserved5 = (a5 & ds7.W3) >> 3;
+        this.reserved5 = (a5 & es7.W3) >> 3;
         this.bitDepthChromaMinus8 = a5 & 7;
         this.avgFrameRate = uwe.f(byteBuffer);
         int a6 = uwe.a(byteBuffer.get());
-        this.constantFrameRate = (a6 & ds7.V2) >> 6;
+        this.constantFrameRate = (a6 & es7.V2) >> 6;
         this.numTemporalLayers = (a6 & 56) >> 3;
         this.temporalIdNested = (a6 & 4) > 0;
         this.lengthSizeMinusOne = a6 & 3;
@@ -548,7 +548,7 @@ public class HevcDecoderConfigurationRecord {
 
     public void write(ByteBuffer byteBuffer) {
         wwe.f(this.configurationVersion, byteBuffer);
-        byteBuffer.put((byte) (((this.general_profile_space << 6) + (this.general_tier_flag ? 32 : 0) + this.general_profile_idc) & ds7.d4));
+        byteBuffer.put((byte) (((this.general_profile_space << 6) + (this.general_tier_flag ? 32 : 0) + this.general_profile_idc) & es7.d4));
         byteBuffer.putInt((int) this.general_profile_compatibility_flags);
         long j = this.general_constraint_indicator_flags;
         if (this.frame_only_constraint_flag) {
@@ -565,17 +565,17 @@ public class HevcDecoderConfigurationRecord {
         }
         wwe.d((int) ((281474976710655L & j) >> 32), byteBuffer);
         byteBuffer.putInt((int) (j & 4294967295L));
-        byteBuffer.put((byte) (this.general_level_idc & ds7.d4));
+        byteBuffer.put((byte) (this.general_level_idc & es7.d4));
         wwe.d((this.reserved1 << 12) + this.min_spatial_segmentation_idc, byteBuffer);
-        byteBuffer.put((byte) (((this.reserved2 << 2) + this.parallelismType) & ds7.d4));
-        byteBuffer.put((byte) (((this.reserved3 << 2) + this.chromaFormat) & ds7.d4));
-        byteBuffer.put((byte) (((this.reserved4 << 3) + this.bitDepthLumaMinus8) & ds7.d4));
-        byteBuffer.put((byte) (((this.reserved5 << 3) + this.bitDepthChromaMinus8) & ds7.d4));
+        byteBuffer.put((byte) (((this.reserved2 << 2) + this.parallelismType) & es7.d4));
+        byteBuffer.put((byte) (((this.reserved3 << 2) + this.chromaFormat) & es7.d4));
+        byteBuffer.put((byte) (((this.reserved4 << 3) + this.bitDepthLumaMinus8) & es7.d4));
+        byteBuffer.put((byte) (((this.reserved5 << 3) + this.bitDepthChromaMinus8) & es7.d4));
         wwe.d(this.avgFrameRate, byteBuffer);
-        byteBuffer.put((byte) (((this.constantFrameRate << 6) + (this.numTemporalLayers << 3) + (this.temporalIdNested ? 4 : 0) + this.lengthSizeMinusOne) & ds7.d4));
-        byteBuffer.put((byte) (this.arrays.size() & ds7.d4));
+        byteBuffer.put((byte) (((this.constantFrameRate << 6) + (this.numTemporalLayers << 3) + (this.temporalIdNested ? 4 : 0) + this.lengthSizeMinusOne) & es7.d4));
+        byteBuffer.put((byte) (this.arrays.size() & es7.d4));
         for (Array array : this.arrays) {
-            byteBuffer.put((byte) (((array.array_completeness ? 128 : 0) + (array.reserved ? 64 : 0) + array.nal_unit_type) & ds7.d4));
+            byteBuffer.put((byte) (((array.array_completeness ? 128 : 0) + (array.reserved ? 64 : 0) + array.nal_unit_type) & es7.d4));
             wwe.d(array.nalUnits.size(), byteBuffer);
             for (byte[] bArr : array.nalUnits) {
                 wwe.d(bArr.length, byteBuffer);

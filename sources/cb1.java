@@ -1,81 +1,178 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.os.Handler;
+import android.text.TextUtils;
+import j$.util.Objects;
+import java.io.File;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class cb1 extends sh0 {
-    public final rb3 K;
-    public final c38 L;
-    public p84 M;
-    public long N;
+public final /* synthetic */ class cb1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public cb1() {
-        super(6);
-        this.K = new rb3(1, 0);
-        this.L = new c38();
+    public /* synthetic */ cb1(ry2 ry2Var, String str, File file, boolean z, boolean z2) {
+        this.a = (byte) 1;
+        this.d = ry2Var;
+        this.e = str;
+        this.b = z;
+        this.c = z2;
     }
 
-    @Override // sh0
-    public final void B(long j, long j2) {
-        float[] fArr;
-        while (!m() && this.N < 100000 + j) {
-            rb3 rb3Var = this.K;
-            rb3Var.clear();
-            dm4 dm4Var = this.c;
-            dm4Var.i();
-            if (A(dm4Var, rb3Var, 0) != -4 || rb3Var.isEndOfStream()) {
-                return;
-            }
-            long j3 = rb3Var.e;
-            this.N = j3;
-            boolean z = j3 < this.x;
-            if (this.M != null && !z) {
-                rb3Var.e();
-                ByteBuffer byteBuffer = rb3Var.c;
-                String str = gic.a;
-                if (byteBuffer.remaining() != 16) {
-                    fArr = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        hg4 hg4Var;
+        hg4 hg4Var2;
+        NativeInstance nativeInstance;
+        switch (this.a) {
+            case 0:
+                ((CameraController) this.d).lambda$stopVideoRecording$17(this.e, this.b, this.c);
+                break;
+            case 1:
+                ry2 ry2Var = (ry2) this.d;
+                String str = (String) this.e;
+                boolean z = this.b;
+                boolean z2 = this.c;
+                ty2 ty2Var = ry2Var.b;
+                ty2Var.f0 = false;
+                ty2Var.g0 = str;
+                if (str == null) {
+                    ty2Var.g0 = "";
+                }
+                ty2Var.h0 = z;
+                ty2Var.f(z2, true);
+                break;
+            case 2:
+                ne4 ne4Var = (ne4) this.d;
+                boolean z3 = this.b;
+                String str2 = (String) this.e;
+                boolean z4 = this.c;
+                qe4 qe4Var = ne4Var.d;
+                if (z3) {
+                    qe4Var.n.remove(str2);
                 } else {
-                    byte[] array = byteBuffer.array();
-                    int limit = byteBuffer.limit();
-                    c38 c38Var = this.L;
-                    c38Var.L(limit, array);
-                    c38Var.N(byteBuffer.arrayOffset() + 4);
-                    float[] fArr2 = new float[3];
-                    for (int i = 0; i < 3; i++) {
-                        fArr2[i] = Float.intBitsToFloat(c38Var.o());
+                    qe4Var.h.remove(str2);
+                }
+                nq5 nq5Var = ne4Var.d.F;
+                if (nq5Var != null) {
+                    Utilities.d.b(new rt1((Object) nq5Var, nq5Var.a, (Object) str2, z3, (byte) 6));
+                }
+                qe4 qe4Var2 = ne4Var.d;
+                if (!z4) {
+                    int i = qe4Var2.r - 1;
+                    qe4Var2.r = i;
+                    if (i < 1 && (hg4Var = (hg4) qe4Var2.e.poll()) != null) {
+                        ne4Var.d.r++;
+                        hg4Var.c();
+                        break;
                     }
-                    fArr = fArr2;
+                } else {
+                    int i2 = qe4Var2.s - 1;
+                    qe4Var2.s = i2;
+                    if (i2 < 1 && (hg4Var2 = (hg4) qe4Var2.f.poll()) != null) {
+                        ne4Var.d.s++;
+                        hg4Var2.c();
+                        break;
+                    }
                 }
-                if (fArr != null) {
-                    this.M.a();
+                break;
+            case 3:
+                c cVar = (c) this.d;
+                qic qicVar = (qic) this.e;
+                boolean z5 = this.b;
+                boolean z6 = this.c;
+                TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) cVar.e;
+                e75 e75Var = cVar.c;
+                if (e75Var == null || !TextUtils.equals(e75Var.c, tL_walletState.address) || !cVar.c.f(tL_walletState.public_key)) {
+                    cVar.F(z5, z6, false, new p((Object) cVar, (Object) qicVar, (Object) tL_walletState, (byte) 14));
+                    break;
+                } else {
+                    qicVar.a(null);
+                    break;
                 }
-            }
+                break;
+            case 4:
+                gr7 gr7Var = (gr7) this.d;
+                boolean z7 = this.b;
+                String str3 = (String) this.e;
+                boolean z8 = this.c;
+                xq7 xq7Var = gr7Var.a;
+                pl.g(z7 ? str3.substring(7) : str3);
+                if (!str3.startsWith("@")) {
+                    if (!z8) {
+                        c41.b0(xq7Var).k(false).j();
+                        break;
+                    } else {
+                        c41.b0(xq7Var).i(qf6.M0(2131749108, null)).j();
+                        break;
+                    }
+                } else {
+                    c41.b0(xq7Var).i(qf6.M0(2131743304, null)).j();
+                    break;
+                }
+            case 5:
+                nv9 nv9Var = (nv9) this.d;
+                NativeInstance nativeInstance2 = (NativeInstance) this.e;
+                boolean z9 = this.b;
+                boolean z10 = this.c;
+                boolean z11 = nv9Var.w;
+                if (!z11 && (nativeInstance = nv9Var.P) == nativeInstance2 && !z9 && !nv9Var.h) {
+                    if (!z10) {
+                        f11 f11Var = nv9Var.Y;
+                        if (f11Var != null) {
+                            f11Var.k();
+                            nv9Var.Y = null;
+                        }
+                        nv9Var.Z = false;
+                        break;
+                    } else if (!z11 && nativeInstance != null && nv9Var.Y == null) {
+                        f11 f11Var2 = new f11(nv9Var.e, nv9Var.f, nv9Var.k(), nv9Var.P, new gv9(nv9Var, nativeInstance));
+                        nv9Var.Y = f11Var2;
+                        f11Var2.b.post(new xgc((byte) 6, f11Var2, a.o()));
+                        nv9Var.N();
+                        f11 f11Var3 = nv9Var.Y;
+                        Handler handler = f11Var3.b;
+                        w01 w01Var = f11Var3.d;
+                        Objects.requireNonNull(w01Var);
+                        handler.post(new f01(w01Var, (byte) 6));
+                        break;
+                    }
+                }
+                break;
+            default:
+                uuc uucVar = (uuc) this.d;
+                AtomicBoolean atomicBoolean = (AtomicBoolean) this.e;
+                boolean z12 = this.b;
+                boolean z13 = this.c;
+                atomicBoolean.set(false);
+                ((jpb) uucVar.c).e(z12, z13);
+                break;
         }
     }
 
-    @Override // sh0, ql8
-    public final void d(int i, Object obj) {
-        if (i == 8) {
-            this.M = (p84) obj;
-        }
+    public /* synthetic */ cb1(Object obj, Object obj2, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = z;
+        this.c = z2;
     }
 
-    @Override // sh0
-    public final void q() {
-        p84 p84Var = this.M;
-        if (p84Var != null) {
-            p84Var.c();
-        }
-    }
-
-    @Override // sh0
-    public final void s(long j, boolean z, boolean z2) {
-        this.N = Long.MIN_VALUE;
-        p84 p84Var = this.M;
-        if (p84Var != null) {
-            p84Var.c();
-        }
+    public /* synthetic */ cb1(Object obj, boolean z, String str, boolean z2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = z;
+        this.e = str;
+        this.c = z2;
     }
 }

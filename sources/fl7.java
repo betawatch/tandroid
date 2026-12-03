@@ -1,72 +1,89 @@
 // default package
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.RunnableFuture;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class fl7 extends wte implements ScheduledFuture, ub6, Future {
-    public final u2 b;
-    public final ScheduledFuture c;
+public class fl7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
+    public final ExecutorService a;
 
-    public fl7(u2 u2Var, ScheduledFuture scheduledFuture) {
-        this.b = u2Var;
-        this.c = scheduledFuture;
+    public fl7(ExecutorService executorService) {
+        executorService.getClass();
+        this.a = executorService;
     }
 
-    @Override // ub6
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
+    public final wb6 a(Callable callable) {
+        return (wb6) super.submit(callable);
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        boolean e = e(z);
-        if (e) {
-            this.c.cancel(z);
-        }
-        return e;
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
+    @Override // java.lang.AutoCloseable
+    public /* synthetic */ void close() {
+        a3.f(this);
     }
 
-    @Override // wte
-    public final Object d() {
-        return this.b;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 
-    public final boolean e(boolean z) {
-        return this.b.cancel(z);
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
     }
 
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.b.get();
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
     }
 
-    @Override // java.util.concurrent.Delayed
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
+    @Override // java.util.concurrent.AbstractExecutorService
+    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
+        return new gcc(Executors.callable(runnable, obj));
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.b.isCancelled();
+    @Override // java.util.concurrent.ExecutorService
+    public final void shutdown() {
+        this.a.shutdown();
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return this.b.isDone();
+    @Override // java.util.concurrent.ExecutorService
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
     }
 
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable) {
+        return (wb6) super.submit(runnable);
+    }
+
+    public final String toString() {
+        return super.toString() + "[" + this.a + "]";
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable, Object obj) {
+        return (wb6) super.submit(runnable, obj);
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final Future submit(Callable callable) {
+        return (wb6) super.submit(callable);
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService
+    public final RunnableFuture newTaskFor(Callable callable) {
+        return new gcc(callable);
     }
 }

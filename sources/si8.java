@@ -1,236 +1,75 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.webkit.WebView;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
+import android.webkit.JavascriptInterface;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public abstract class si8 extends FrameLayout {
-    public TLRPC.WebPage E;
-    public float F;
-    public boolean G;
-    public boolean H;
-    public int I;
-    public int J;
-    public float K;
-    public boolean L;
-    public u58 M;
-    public int a;
-    public PhotoViewer b;
-    public LinearLayout c;
-    public TextView d;
-    public TextView e;
-    public hx3 f;
-    public tb h;
-    public RadialProgressView n;
-    public a8 r;
-    public String s;
-    public ArrayList w;
-    public String x;
-    public boolean y;
+public final class si8 {
+    public final /* synthetic */ qh8 a;
 
-    public final void a(boolean z) {
-        u58 u58Var = this.M;
-        boolean z2 = this.H;
-        if (z) {
-            if (z2) {
-                return;
-            }
-            ol.r(u58Var);
-        } else if (z2) {
-            ol.e3(u58Var, 500L);
+    public si8(qh8 qh8Var) {
+        this.a = qh8Var;
+    }
+
+    @JavascriptInterface
+    public void onPlayerError(String str) {
+        pl.e3(new oi7((Object) this, Integer.parseInt(str), (byte) 8));
+    }
+
+    @JavascriptInterface
+    public void onPlayerLoaded() {
+        pl.e3(new qi8(this, (byte) 0));
+    }
+
+    @JavascriptInterface
+    public void onPlayerNotifyBufferedPosition(float f) {
+        this.a.K = f;
+    }
+
+    @JavascriptInterface
+    public void onPlayerNotifyCurrentPosition(int i) {
+        this.a.J = i * 1000;
+    }
+
+    @JavascriptInterface
+    public void onPlayerNotifyDuration(int i) {
+        qh8 qh8Var = this.a;
+        qh8Var.I = i * 1000;
+        String str = qh8Var.s;
+        if (str != null) {
+            qh8Var.g(str);
+            qh8Var.s = null;
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0047 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x0040  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String b(int i) {
-        float f;
-        int i2;
-        ArrayList arrayList = this.w;
-        int videoDuration = getVideoDuration() / 1000;
-        if (videoDuration > 100) {
-            if (videoDuration <= 250) {
-                i2 = ((int) (i / 2.0f)) / 25;
-            } else if (videoDuration <= 500) {
-                i2 = ((int) (i / 4.0f)) / 25;
-            } else if (videoDuration <= 1000) {
-                i2 = ((int) (i / 5.0f)) / 25;
+    @JavascriptInterface
+    public void onPlayerStateChange(String str) {
+        int i;
+        int parseInt = Integer.parseInt(str);
+        qh8 qh8Var = this.a;
+        boolean z = qh8Var.H;
+        boolean z2 = false;
+        byte b = 1;
+        qh8Var.H = parseInt == 1 || parseInt == 3;
+        qh8Var.a(z);
+        if (parseInt != 0) {
+            if (parseInt != 1) {
+                i = 2;
+                if (parseInt == 2) {
+                    i = 3;
+                } else if (parseInt != 3) {
+                    i = 1;
+                }
             } else {
-                f = i / 10.0f;
+                i = 3;
             }
-            if (i2 >= arrayList.size()) {
-                return (String) arrayList.get(i2);
-            }
-            return null;
-        }
-        f = i;
-        i2 = (int) (f / 25.0f);
-        if (i2 >= arrayList.size()) {
-        }
-    }
-
-    public final boolean c() {
-        return this.y && "inapp".equals(yg7.s1(this.a).l4.S0.f);
-    }
-
-    public final boolean d() {
-        if (this.n.getVisibility() != 0) {
-            rj8 a = ee3.b().a();
-            if (a != null) {
-                a.b();
-                ol.e3(new oi8(this, (byte) 0), 300L);
-                return true;
-            }
-            this.h.setVisibility(0);
-            PhotoViewer photoViewer = this.b;
-            if (photoViewer.E != null && photoViewer.g0 != null) {
-                photoViewer.W();
-                photoViewer.V8.i(photoViewer.E, null, true);
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.L) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public final void e() {
-        if (this.H && this.y) {
-            h("pauseVideo();");
-            this.H = false;
-            a(true);
-        }
-    }
-
-    public final void f() {
-        if (this.H || !this.y) {
-            return;
-        }
-        h("playVideo();");
-        this.H = true;
-        a(false);
-    }
-
-    public final void g(String str) {
-        int videoDuration = getVideoDuration() / 1000;
-        ArrayList arrayList = this.w;
-        arrayList.clear();
-        if (videoDuration > 15) {
-            String[] split = str.split("\\|");
-            String k = z00.k(new StringBuilder(), split[0].split("\\$")[0], "2/");
-            String str2 = split[0].split("\\$N")[1];
-            String str3 = split.length == 3 ? split[2].split("M#")[1] : split.length == 2 ? split[1].split("t#")[1] : split[3].split("M#")[1];
-            int ceil = (int) (videoDuration <= 100 ? Math.ceil(videoDuration / 25.0f) : videoDuration <= 250 ? Math.ceil((videoDuration / 2.0f) / 25.0f) : videoDuration <= 500 ? Math.ceil((videoDuration / 4.0f) / 25.0f) : videoDuration <= 1000 ? Math.ceil((videoDuration / 5.0f) / 25.0f) : Math.ceil((videoDuration / 10.0f) / 25.0f));
-            for (int i = 0; i < ceil; i++) {
-                Locale locale = Locale.ROOT;
-                arrayList.add(k + "M" + i + str2 + "&sigh=" + str3);
-            }
-        }
-    }
-
-    public float getBufferedPosition() {
-        return this.K;
-    }
-
-    public int getCurrentPosition() {
-        return this.J;
-    }
-
-    public int getEmbedHeight() {
-        TLRPC.WebPage webPage = this.E;
-        if (webPage != null) {
-            return webPage.embed_height;
-        }
-        return 0;
-    }
-
-    public int getEmbedWidth() {
-        TLRPC.WebPage webPage = this.E;
-        if (webPage != null) {
-            return webPage.embed_width;
-        }
-        return 0;
-    }
-
-    public int getVideoDuration() {
-        return this.I;
-    }
-
-    public WebView getWebView() {
-        return this.f;
-    }
-
-    public final void h(String str) {
-        this.f.evaluateJavascript(str, null);
-    }
-
-    public final void i(long j) {
-        boolean z = this.H;
-        this.J = (int) j;
-        if (z) {
-            e();
-            ol.e3(new vt((Object) this, j, (byte) 25), 100L);
+            z2 = true;
         } else {
-            h("seekTo(" + Math.round(j / 1000.0f) + ", true);");
+            i = 4;
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        hx3 hx3Var = this.f;
-        if (hx3Var.getParent() == this) {
-            TLRPC.WebPage webPage = this.E;
-            int i3 = webPage.embed_width;
-            if (i3 == 0) {
-                i3 = 100;
-            }
-            int i4 = webPage.embed_height;
-            int i5 = i4 != 0 ? i4 : 100;
-            int size = View.MeasureSpec.getSize(i);
-            int size2 = View.MeasureSpec.getSize(i2);
-            float f = i3;
-            float f2 = i5;
-            float min = Math.min(size / f, size2 / f2);
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) hx3Var.getLayoutParams();
-            int i6 = (int) (f * min);
-            layoutParams.width = i6;
-            int i7 = (int) (f2 * min);
-            layoutParams.height = i7;
-            layoutParams.topMargin = (size2 - i7) / 2;
-            layoutParams.leftMargin = (size - i6) / 2;
+        if (i == 3 && qh8Var.h.getVisibility() != 4) {
+            pl.f3(new qi8(this, b), 300L);
         }
-        super.onMeasure(i, i2);
-    }
-
-    public void setPlaybackSpeed(float f) {
-        this.F = f;
-        if (this.n.getVisibility() == 0) {
-            this.G = true;
-        } else if (this.y) {
-            h("setPlaybackSpeed(" + f + ");");
-        }
-    }
-
-    public void setTouchDisabled(boolean z) {
-        this.L = z;
+        pl.e3(new uv6(this, z2, i, b));
     }
 }

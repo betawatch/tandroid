@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class e6f implements wv7 {
+public final class e6f implements xv7 {
     public static final e6f a = new e6f();
-    public static final kd4 b = new kd4("inferenceCommonLogEvent", z00.n(ttb.p(ptd.class, new krd(1))));
-    public static final kd4 c = new kd4("imageInfo", z00.n(ttb.p(ptd.class, new krd(2))));
-    public static final kd4 d = new kd4("subjectSegmenterOptions", z00.n(ttb.p(ptd.class, new krd(3))));
-    public static final kd4 e = new kd4("subjectInfos", z00.n(ttb.p(ptd.class, new krd(4))));
-    public static final kd4 f = new kd4("qualityScores", z00.n(ttb.p(ptd.class, new krd(5))));
+    public static final ld4 b = new ld4("inferenceCommonLogEvent", a10.n(zzb.p(ptd.class, new krd(1))));
+    public static final ld4 c = new ld4("imageInfo", a10.n(zzb.p(ptd.class, new krd(2))));
+    public static final ld4 d = new ld4("subjectSegmenterOptions", a10.n(zzb.p(ptd.class, new krd(3))));
+    public static final ld4 e = new ld4("subjectInfos", a10.n(zzb.p(ptd.class, new krd(4))));
+    public static final ld4 f = new ld4("qualityScores", a10.n(zzb.p(ptd.class, new krd(5))));
 
-    @Override // o54
+    @Override // p54
     public final void a(Object obj, Object obj2) {
         qmf qmfVar = (qmf) obj;
-        xv7 xv7Var = (xv7) obj2;
-        xv7Var.a(b, qmfVar.a);
-        xv7Var.a(c, qmfVar.b);
-        xv7Var.a(d, qmfVar.c);
-        xv7Var.a(e, qmfVar.d);
-        xv7Var.a(f, qmfVar.e);
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, qmfVar.a);
+        yv7Var.a(c, qmfVar.b);
+        yv7Var.a(d, qmfVar.c);
+        yv7Var.a(e, qmfVar.d);
+        yv7Var.a(f, qmfVar.e);
     }
 }

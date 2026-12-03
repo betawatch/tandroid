@@ -1,64 +1,34 @@
 // default package
 
 import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mf implements DialogInterface.OnCancelListener {
+public final /* synthetic */ class mf implements DialogInterface.OnShowListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ qj b;
 
-    public /* synthetic */ mf(int i, int[] iArr, nk5 nk5Var) {
-        this.a = (byte) 1;
-        this.b = i;
-        this.c = iArr;
-        this.d = nk5Var;
+    public /* synthetic */ mf(qj qjVar, byte b) {
+        this.a = b;
+        this.b = qjVar;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        Object obj = this.d;
-        int i = this.b;
-        Object obj2 = this.c;
+        qj qjVar = this.b;
         switch (b) {
             case 0:
-                in1 in1Var = (in1) obj;
-                for (int i2 : (int[]) obj2) {
-                    if (i2 != 0) {
-                        ConnectionsManager.getInstance(i).cancelRequest(i2, true);
-                    }
-                }
-                if (in1Var != null) {
-                    in1Var.run();
-                    break;
-                }
+                qjVar.requestFocus();
+                pl.G3(qjVar);
                 break;
             case 1:
-                nk5 nk5Var = (nk5) obj;
-                String str = LaunchActivity.C1;
-                ConnectionsManager.getInstance(i).cancelRequest(((int[]) obj2)[0], true);
-                if (nk5Var != null) {
-                    nk5Var.run();
-                    break;
-                }
+                qjVar.requestFocus();
+                pl.G3(qjVar);
                 break;
             default:
-                ((yg7) obj2).getConnectionsManager().cancelRequest(i, true);
-                ((e) obj).setVisibleDialog(null);
+                pl.e3(new c1(qjVar, (byte) 10));
                 break;
         }
-    }
-
-    public /* synthetic */ mf(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
     }
 }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public abstract class cpd {
     public static final Object a = new Object();
@@ -13,7 +13,7 @@ public abstract class cpd {
                 return;
             }
             c = true;
-            Thread thread = new Thread(new gya((byte) 22), "widget-engine-memory");
+            Thread thread = new Thread(new hya((byte) 22), "widget-engine-memory");
             thread.setDaemon(true);
             thread.start();
         }

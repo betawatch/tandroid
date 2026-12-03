@@ -1,45 +1,28 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class u44 implements Application.ActivityLifecycleCallbacks {
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
+public final class u44 implements ct5 {
+    public final boolean a;
+
+    public u44(boolean z) {
+        this.a = z;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityDestroyed(Activity activity) {
-        activity.getClass();
+    @Override // ct5
+    public final lr7 b() {
+        return null;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
+    @Override // ct5
+    public final boolean isActive() {
+        return this.a;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityResumed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-        activity.getClass();
-        bundle.getClass();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityStarted(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Empty{");
+        sb.append(this.a ? "Active" : "New");
+        sb.append('}');
+        return sb.toString();
     }
 }

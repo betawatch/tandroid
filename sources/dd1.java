@@ -1,28 +1,19 @@
 // default package
 
-import android.text.TextPaint;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class dd1 implements jxc {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dd1 implements hdb, jd1 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TextPaint b;
+    public final /* synthetic */ fd1 b;
 
-    public /* synthetic */ dd1(TextPaint textPaint, byte b) {
+    public /* synthetic */ dd1(fd1 fd1Var, byte b) {
         this.a = b;
-        this.b = textPaint;
+        this.b = fd1Var;
     }
 
-    public final float a(CharSequence charSequence) {
+    @Override // hdb, jd1
+    public final long get() {
         byte b = this.a;
-        TextPaint textPaint = this.b;
-        switch (b) {
-        }
-        return textPaint.measureText(charSequence, 0, charSequence.length());
-    }
-
-    @Override // jxc
-    public final void b(float f, float f2, int i) {
-        this.b.setShadowLayer(f, 0.0f, f2, i);
+        return this.b.r();
     }
 }

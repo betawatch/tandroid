@@ -1,28 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class my5 extends ufc {
-    public final Object b;
-    public boolean c;
+public final class my5 extends v2 {
+    public static final my5 e = new my5(new Object[0]);
+    public final Object[] d;
 
-    public my5(Object obj) {
-        super((byte) 0);
-        this.b = obj;
+    public my5(Object[] objArr) {
+        super(objArr.length, 0);
+        this.d = objArr;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return !this.c;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.c) {
-            u95.m();
-            return null;
-        }
-        this.c = true;
-        return this.b;
+    @Override // v2
+    public final Object a(int i) {
+        return this.d[i];
     }
 }

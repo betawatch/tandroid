@@ -1,21 +1,73 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class vr4 {
-    public final /* synthetic */ yr4 a;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class vr4 extends FrameLayout implements ptb {
+    public final stb a;
+    public final ImageView b;
+    public final TextView c;
+    public int d;
+    public boolean e;
 
-    public vr4(yr4 yr4Var) {
-        this.a = yr4Var;
+    public vr4(Context context, stb stbVar) {
+        super(context);
+        this.a = stbVar;
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.msg_arrow_back);
+        addView(imageView, sye.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setText(qf6.M0(2131751123, null));
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(pl.o());
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, sye.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
+        updateColors();
     }
 
-    public final void a() {
-        yr4 yr4Var = this.a;
-        yr4Var.h0.f();
-        eod.b(yr4Var);
-        Bundle bundle = yr4Var.b;
-        yr4Var.h0.g(bundle != null ? bundle.getBundle("registryState") : null);
+    public final int a(float f) {
+        return mo2.o(wtb.v0(wtb.Nl, this.a), (int) (f * 255.0f));
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.Nl));
+    }
+
+    public void setOnBackClickListener(View.OnClickListener onClickListener) {
+        this.b.setOnClickListener(onClickListener);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        this.c.setTextColor(a(0.6f));
+        int a = a(1.0f);
+        if (this.e && a == this.d) {
+            return;
+        }
+        this.e = true;
+        this.d = a;
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(a(0.6f), PorterDuff.Mode.MULTIPLY);
+        ImageView imageView = this.b;
+        imageView.setColorFilter(porterDuffColorFilter);
+        if (imageView.getBackground() != null) {
+            wtb.F1(imageView.getBackground(), a(0.1f), true);
+        } else {
+            imageView.setBackground(wtb.f0(a(0.1f), 1, -1));
+        }
     }
 }

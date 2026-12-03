@@ -1,19 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface u7c {
-    void a(long j, int i, int i2, int i3, t7c t7cVar);
+public final class u7c {
+    public final byte a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
 
-    void b(c38 c38Var, int i, int i2);
+    /* JADX WARN: Multi-variable type inference failed */
+    public u7c(int i, int i2, int i3, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = i2;
+        this.d = i3;
+    }
 
-    int c(y83 y83Var, int i, boolean z);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || u7c.class != obj.getClass()) {
+            return false;
+        }
+        u7c u7cVar = (u7c) obj;
+        return this.a == u7cVar.a && this.c == u7cVar.c && this.d == u7cVar.d && Arrays.equals(this.b, u7cVar.b);
+    }
 
-    void d(long j);
-
-    void e(int i, c38 c38Var);
-
-    int f(y83 y83Var, int i, boolean z);
-
-    void g(cr4 cr4Var);
+    public final int hashCode() {
+        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
+    }
 }

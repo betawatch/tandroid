@@ -1,26 +1,46 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class wbc implements ValueAnimator.AnimatorUpdateListener {
-    public int a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ acc c;
+public final class wbc implements lab {
+    public final /* synthetic */ TLRPC.InputStickerSet a;
+    public final /* synthetic */ bcc b;
 
-    public wbc(acc accVar, int i) {
-        this.c = accVar;
-        this.b = i;
+    public wbc(bcc bccVar, TLRPC.InputStickerSet inputStickerSet) {
+        this.b = bccVar;
+        this.a = inputStickerSet;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
-        acc accVar = this.c;
-        accVar.O = true;
-        accVar.n.scrollBy(0, floatValue - this.a);
-        accVar.O = false;
-        this.a = floatValue;
+    @Override // lab
+    public final void a() {
+        bcc bccVar = this.b;
+        sc9 adapter = bccVar.n.getAdapter();
+        acc accVar = bccVar.s;
+        TLRPC.InputStickerSet inputStickerSet = this.a;
+        int i = 0;
+        if (adapter == accVar) {
+            while (i < accVar.e.size()) {
+                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) accVar.e.get(i);
+                if (stickerSetCovered.set.id == inputStickerSet.id) {
+                    accVar.F(stickerSetCovered, null);
+                    return;
+                }
+                i++;
+            }
+            return;
+        }
+        uab uabVar = bccVar.w;
+        ArrayList arrayList = uabVar.F;
+        while (i < arrayList.size()) {
+            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
+            if (stickerSetCovered2.set.id == inputStickerSet.id) {
+                uabVar.F(stickerSetCovered2, null);
+                return;
+            }
+            i++;
+        }
     }
 }

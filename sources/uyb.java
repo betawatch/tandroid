@@ -11,7 +11,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class uyb {
     public static volatile uyb[] e = new uyb[4];
@@ -145,7 +145,7 @@ public final class uyb {
             return "";
         }
         if (z) {
-            String displayName = of.getRules().getOffset(Instant.now()).getDisplayName(TextStyle.FULL, of6.D0().y);
+            String displayName = of.getRules().getOffset(Instant.now()).getDisplayName(TextStyle.FULL, qf6.D0().y);
             str2 = "GMT";
             if (displayName.length() != 1 || displayName.charAt(0) != 'Z') {
                 str2 = "GMT".concat(displayName);
@@ -165,7 +165,7 @@ public final class uyb {
         }
         this.b = true;
         int i = this.a;
-        SharedPreferences sharedPreferences = yg7.s1(i).Y3;
+        SharedPreferences sharedPreferences = ah7.s1(i).a4;
         TLRPC.help_timezonesList help_timezoneslist = null;
         String string = sharedPreferences.getString("timezones", null);
         if (string != null) {
@@ -177,9 +177,9 @@ public final class uyb {
         if (help_timezoneslist != null) {
             arrayList.addAll(help_timezoneslist.timezones);
         }
-        ds7.f(i).k(ds7.s3, new Object[0]);
+        es7.f(i).k(es7.s3, new Object[0]);
         TLRPC.TL_help_getTimezonesList tL_help_getTimezonesList = new TLRPC.TL_help_getTimezonesList();
         tL_help_getTimezonesList.hash = help_timezoneslist != null ? help_timezoneslist.hash : 0;
-        ConnectionsManager.getInstance(i).sendRequest(tL_help_getTimezonesList, new yxa(this, sharedPreferences, (byte) 16));
+        ConnectionsManager.getInstance(i).sendRequest(tL_help_getTimezonesList, new zxa(this, sharedPreferences, (byte) 16));
     }
 }

@@ -1,34 +1,22 @@
 // default package
 
-import java.io.InputStream;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class y74 extends u74 {
-    public y74(InputStream inputStream) {
-        super(inputStream);
-        if (inputStream.markSupported()) {
-            this.a.mark(ConnectionsManager.DEFAULT_DATACENTER_ID);
+public final class y74 {
+    public final long a;
+    public final long b;
+
+    public y74(long j, long j2) {
+        if (j2 == 0) {
+            this.a = 0L;
+            this.b = 1L;
         } else {
-            nf6.i("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
-            throw null;
+            this.a = j;
+            this.b = j2;
         }
     }
 
-    public final void b(long j) {
-        int i = this.c;
-        if (i > j) {
-            this.c = 0;
-            this.a.reset();
-        } else {
-            j -= i;
-        }
-        a((int) j);
-    }
-
-    public y74(byte[] bArr) {
-        super(bArr);
-        this.a.mark(ConnectionsManager.DEFAULT_DATACENTER_ID);
+    public final String toString() {
+        return this.a + "/" + this.b;
     }
 }

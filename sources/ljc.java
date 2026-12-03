@@ -1,233 +1,126 @@
 // default package
 
-import android.graphics.Matrix;
+import android.content.res.ColorStateList;
 import android.graphics.Paint;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ljc extends mjc {
-    public final Matrix a;
-    public final ArrayList b;
-    public float c;
-    public float d;
+public final class ljc extends ojc {
+    public xp d;
     public float e;
-    public float f;
+    public xp f;
     public float g;
     public float h;
     public float i;
-    public final Matrix j;
-    public String k;
+    public float j;
+    public float k;
+    public Paint.Cap l;
+    public Paint.Join m;
+    public float n;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ljc(ljc ljcVar, bt btVar) {
-        jjc jjcVar;
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        Matrix matrix = new Matrix();
-        this.j = matrix;
-        this.k = null;
-        this.c = ljcVar.c;
-        this.d = ljcVar.d;
-        this.e = ljcVar.e;
-        this.f = ljcVar.f;
-        this.g = ljcVar.g;
-        this.h = ljcVar.h;
-        this.i = ljcVar.i;
-        String str = ljcVar.k;
-        this.k = str;
-        if (str != null) {
-            btVar.put(str, this);
-        }
-        matrix.set(ljcVar.j);
-        ArrayList arrayList = ljcVar.b;
-        for (int i = 0; i < arrayList.size(); i++) {
-            Object obj = arrayList.get(i);
-            if (obj instanceof ljc) {
-                this.b.add(new ljc((ljc) obj, btVar));
-            } else {
-                if (obj instanceof kjc) {
-                    kjc kjcVar = (kjc) obj;
-                    kjc kjcVar2 = new kjc(kjcVar);
-                    kjcVar2.e = 0.0f;
-                    kjcVar2.g = 1.0f;
-                    kjcVar2.h = 1.0f;
-                    kjcVar2.i = 0.0f;
-                    kjcVar2.j = 1.0f;
-                    kjcVar2.k = 0.0f;
-                    kjcVar2.l = Paint.Cap.BUTT;
-                    kjcVar2.m = Paint.Join.MITER;
-                    kjcVar2.n = 4.0f;
-                    kjcVar2.d = kjcVar.d;
-                    kjcVar2.e = kjcVar.e;
-                    kjcVar2.g = kjcVar.g;
-                    kjcVar2.f = kjcVar.f;
-                    kjcVar2.c = kjcVar.c;
-                    kjcVar2.h = kjcVar.h;
-                    kjcVar2.i = kjcVar.i;
-                    kjcVar2.j = kjcVar.j;
-                    kjcVar2.k = kjcVar.k;
-                    kjcVar2.l = kjcVar.l;
-                    kjcVar2.m = kjcVar.m;
-                    kjcVar2.n = kjcVar.n;
-                    jjcVar = kjcVar2;
-                } else {
-                    if (!(obj instanceof jjc)) {
-                        jnb.g("Unknown object in the tree!");
-                        throw null;
-                    }
-                    jjcVar = new jjc((jjc) obj);
-                }
-                this.b.add(jjcVar);
-                Object obj2 = jjcVar.b;
-                if (obj2 != null) {
-                    btVar.put(obj2, jjcVar);
-                }
-            }
-        }
-    }
-
-    @Override // mjc
+    @Override // njc
     public final boolean a() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return false;
-            }
-            if (((mjc) arrayList.get(i)).a()) {
-                return true;
-            }
-            i++;
-        }
+        return this.f.n() || this.d.n();
     }
 
-    @Override // mjc
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0027  */
+    @Override // njc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final boolean b(int[] iArr) {
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return z;
+        boolean z;
+        xp xpVar;
+        xp xpVar2 = this.f;
+        boolean z2 = true;
+        if (xpVar2.n()) {
+            ColorStateList colorStateList = (ColorStateList) xpVar2.d;
+            int colorForState = colorStateList.getColorForState(iArr, colorStateList.getDefaultColor());
+            if (colorForState != xpVar2.b) {
+                xpVar2.b = colorForState;
+                z = true;
+                xpVar = this.d;
+                if (xpVar.n()) {
+                    ColorStateList colorStateList2 = (ColorStateList) xpVar.d;
+                    int colorForState2 = colorStateList2.getColorForState(iArr, colorStateList2.getDefaultColor());
+                    if (colorForState2 != xpVar.b) {
+                        xpVar.b = colorForState2;
+                        return z | z2;
+                    }
+                }
+                z2 = false;
+                return z | z2;
             }
-            z |= ((mjc) arrayList.get(i)).b(iArr);
-            i++;
         }
+        z = false;
+        xpVar = this.d;
+        if (xpVar.n()) {
+        }
+        z2 = false;
+        return z | z2;
     }
 
-    public final void c() {
-        Matrix matrix = this.j;
-        matrix.reset();
-        matrix.postTranslate(-this.d, -this.e);
-        matrix.postScale(this.f, this.g);
-        matrix.postRotate(this.c, 0.0f, 0.0f);
-        matrix.postTranslate(this.h + this.d, this.i + this.e);
-    }
-
-    public String getGroupName() {
-        return this.k;
-    }
-
-    public Matrix getLocalMatrix() {
-        return this.j;
-    }
-
-    public float getPivotX() {
-        return this.d;
-    }
-
-    public float getPivotY() {
-        return this.e;
-    }
-
-    public float getRotation() {
-        return this.c;
-    }
-
-    public float getScaleX() {
-        return this.f;
-    }
-
-    public float getScaleY() {
-        return this.g;
-    }
-
-    public float getTranslateX() {
+    public float getFillAlpha() {
         return this.h;
     }
 
-    public float getTranslateY() {
+    public int getFillColor() {
+        return this.f.b;
+    }
+
+    public float getStrokeAlpha() {
+        return this.g;
+    }
+
+    public int getStrokeColor() {
+        return this.d.b;
+    }
+
+    public float getStrokeWidth() {
+        return this.e;
+    }
+
+    public float getTrimPathEnd() {
+        return this.j;
+    }
+
+    public float getTrimPathOffset() {
+        return this.k;
+    }
+
+    public float getTrimPathStart() {
         return this.i;
     }
 
-    public void setPivotX(float f) {
-        if (f != this.d) {
-            this.d = f;
-            c();
-        }
+    public void setFillAlpha(float f) {
+        this.h = f;
     }
 
-    public void setPivotY(float f) {
-        if (f != this.e) {
-            this.e = f;
-            c();
-        }
+    public void setFillColor(int i) {
+        this.f.b = i;
     }
 
-    public void setRotation(float f) {
-        if (f != this.c) {
-            this.c = f;
-            c();
-        }
+    public void setStrokeAlpha(float f) {
+        this.g = f;
     }
 
-    public void setScaleX(float f) {
-        if (f != this.f) {
-            this.f = f;
-            c();
-        }
+    public void setStrokeColor(int i) {
+        this.d.b = i;
     }
 
-    public void setScaleY(float f) {
-        if (f != this.g) {
-            this.g = f;
-            c();
-        }
+    public void setStrokeWidth(float f) {
+        this.e = f;
     }
 
-    public void setTranslateX(float f) {
-        if (f != this.h) {
-            this.h = f;
-            c();
-        }
+    public void setTrimPathEnd(float f) {
+        this.j = f;
     }
 
-    public void setTranslateY(float f) {
-        if (f != this.i) {
-            this.i = f;
-            c();
-        }
+    public void setTrimPathOffset(float f) {
+        this.k = f;
     }
 
-    public ljc() {
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        this.j = new Matrix();
-        this.k = null;
+    public void setTrimPathStart(float f) {
+        this.i = f;
     }
 }

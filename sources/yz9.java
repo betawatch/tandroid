@@ -1,9 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public interface yz9 {
-    void onScrollLimit(int i, int i2, int i3, boolean z);
+import android.view.ScrollFeedbackProvider;
+import androidx.core.widget.NestedScrollView;
 
-    void onScrollProgress(int i, int i2, int i3, int i4);
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class yz9 implements zz9 {
+    public final ScrollFeedbackProvider a;
+
+    public yz9(NestedScrollView nestedScrollView) {
+        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
+    }
+
+    @Override // zz9
+    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
+        this.a.onScrollLimit(i, i2, i3, z);
+    }
+
+    @Override // zz9
+    public final void onScrollProgress(int i, int i2, int i3, int i4) {
+        this.a.onScrollProgress(i, i2, i3, i4);
+    }
 }

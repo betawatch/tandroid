@@ -1,52 +1,40 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class yj3 extends eo {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ rl3 c;
+public final class yj3 extends FragmentContextView {
+    public final /* synthetic */ byte X0;
+    public final /* synthetic */ sl3 Y0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yj3(rl3 rl3Var, byte b) {
-        super("animationValue", (byte) 0);
-        this.b = b;
+    public yj3(sl3 sl3Var, Context context, sl3 sl3Var2, byte b) {
+        super(context, sl3Var2, true);
+        this.X0 = b;
         switch (b) {
             case 1:
-                this.c = rl3Var;
-                super("viewPagerTranslation", (byte) 0);
+                this.Y0 = sl3Var;
+                super(context, sl3Var2, false);
                 break;
             default:
-                this.c = rl3Var;
+                this.Y0 = sl3Var;
                 break;
         }
     }
 
-    @Override // eo
-    public final void b(Object obj, float f) {
-        switch (this.b) {
-            case 0:
-                ((rl3) obj).W4(f);
-                break;
-            default:
-                rl3 rl3Var = this.c;
-                rl3Var.J0 = f;
-                ((View) obj).setTranslationY(rl3Var.K0 + f);
-                rl3Var.b3();
-                break;
-        }
-    }
-
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        byte b = this.b;
-        rl3 rl3Var = this.c;
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.X0;
+        sl3 sl3Var = this.Y0;
         switch (b) {
             case 0:
-                return Float.valueOf(rl3Var.O);
+                sl3Var.L1.j(sl3Var.I1, i == 0, true);
+                break;
             default:
-                return Float.valueOf(rl3Var.J0);
+                sl3Var.L1.j(sl3Var.K1, i == 0, true);
+                break;
         }
     }
 }

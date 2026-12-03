@@ -1,76 +1,81 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ez implements Iterable, Cloneable {
-    public static final String[] d = new String[0];
-    public int a = 0;
-    public String[] b;
-    public String[] c;
-
-    public ez() {
-        String[] strArr = d;
-        this.b = strArr;
-        this.c = strArr;
-    }
+public final class ez implements Map.Entry, Cloneable {
+    public String a;
+    public String b;
+    public fz c;
 
     public final Object clone() {
         try {
-            ez ezVar = (ez) super.clone();
-            ezVar.a = this.a;
-            String[] strArr = this.b;
-            int i = this.a;
-            String[] strArr2 = new String[i];
-            System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i));
-            this.b = strArr2;
-            String[] strArr3 = this.c;
-            int i2 = this.a;
-            String[] strArr4 = new String[i2];
-            System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
-            this.c = strArr4;
-            return ezVar;
+            return (ez) super.clone();
         } catch (CloneNotSupportedException e) {
-            jnb.h(e);
+            knb.h(e);
             return null;
         }
     }
 
+    @Override // java.util.Map.Entry
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj == null || ez.class != obj.getClass()) {
-            return false;
-        }
-        ez ezVar = (ez) obj;
-        if (this.a == ezVar.a && Arrays.equals(this.b, ezVar.b)) {
-            return Arrays.equals(this.c, ezVar.c);
+        if (obj != null && ez.class == obj.getClass()) {
+            ez ezVar = (ez) obj;
+            String str = this.a;
+            String str2 = ezVar.a;
+            if (str == null ? str2 != null : !str.equals(str2)) {
+                return false;
+            }
+            String str3 = this.b;
+            String str4 = ezVar.b;
+            if (str3 != null) {
+                return str3.equals(str4);
+            }
+            if (str4 == null) {
+                return true;
+            }
         }
         return false;
     }
 
-    public final int h(String str) {
-        if (str == null) {
-            nf6.i("Object must not be null");
-            return 0;
-        }
-        for (int i = 0; i < this.a; i++) {
-            if (str.equals(this.b[i])) {
-                return i;
-            }
-        }
-        return -1;
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.a;
     }
 
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
     public final int hashCode() {
-        return (((this.a * 31) + Arrays.hashCode(this.b)) * 31) + Arrays.hashCode(this.c);
+        String str = this.a;
+        int hashCode = (str != null ? str.hashCode() : 0) * 31;
+        String str2 = this.b;
+        return hashCode + (str2 != null ? str2.hashCode() : 0);
     }
 
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new w2(this);
+    @Override // java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        String str;
+        String str2 = (String) obj;
+        fz fzVar = this.c;
+        String str3 = this.a;
+        int h = fzVar.h(str3);
+        String str4 = "";
+        if (h != -1 && (str = fzVar.c[h]) != null) {
+            str4 = str;
+        }
+        int h2 = fzVar.h(str3);
+        if (h2 != -1) {
+            fzVar.c[h2] = str2;
+        }
+        this.b = str2;
+        return str4;
     }
 }

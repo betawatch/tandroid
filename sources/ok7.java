@@ -1,60 +1,32 @@
 // default package
 
-import android.content.Context;
-import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
 import java.util.ArrayList;
-import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ok7 {
-    public static final Object b = new Object();
-    public static ok7 c;
-    public ns2 a;
+public final class ok7 extends eea {
+    public final ArrayList a;
 
-    public static ok7 c() {
-        ok7 ok7Var;
-        synchronized (b) {
-            u2f.j("MlKitContext has not been initialized", c != null);
-            ok7Var = c;
-            u2f.h(ok7Var);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ok7(String str, ArrayList arrayList) {
+        super(r3, null);
+        String str2;
+        str.getClass();
+        if (arrayList.size() == 1) {
+            str2 = "Field '" + ((String) arrayList.get(0)) + "' is required for type with serial name '" + str + "', but it was missing";
+        } else {
+            str2 = "Fields " + arrayList + " are required for type with serial name '" + str + "', but they were missing";
         }
-        return ok7Var;
+        this.a = arrayList;
     }
 
-    public static ok7 d(Context context, Executor executor) {
-        ok7 ok7Var;
-        synchronized (b) {
-            boolean z = false;
-            u2f.j("MlKitContext is already initialized", c == null);
-            ok7 ok7Var2 = new ok7();
-            c = ok7Var2;
-            Context applicationContext = context.getApplicationContext();
-            if (applicationContext != null) {
-                context = applicationContext;
-            }
-            ArrayList C = new m17(context, new ks9((Object) MlKitComponentDiscoveryService.class, (byte) 22), z, (byte) 16).C();
-            ArrayList arrayList = new ArrayList();
-            ArrayList arrayList2 = new ArrayList();
-            k32 k32Var = ks2.q;
-            arrayList.addAll(C);
-            arrayList2.add(vr2.c(context, Context.class, new Class[0]));
-            arrayList2.add(vr2.c(ok7Var2, ok7.class, new Class[0]));
-            ns2 ns2Var = new ns2(executor, arrayList, arrayList2, k32Var);
-            ok7Var2.a = ns2Var;
-            ns2Var.l(true);
-            ok7Var = c;
-        }
-        return ok7Var;
-    }
-
-    public final Object a(Class cls) {
-        u2f.j("MlKitContext has been deleted", c == this);
-        u2f.h(this.a);
-        return this.a.b(cls);
-    }
-
-    public final Context b() {
-        return (Context) a(Context.class);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ok7(ArrayList arrayList, String str, ok7 ok7Var) {
+        super(str, ok7Var);
+        arrayList.getClass();
+        this.a = arrayList;
     }
 }

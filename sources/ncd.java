@@ -4,7 +4,7 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.util.Log;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class ncd extends ycd {
     public final /* synthetic */ byte b = 0;
@@ -12,43 +12,43 @@ public final class ncd extends ycd {
     public final /* synthetic */ Object d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ncd(ocd ocdVar, xcd xcdVar, ru2 ru2Var) {
+    public ncd(ocd ocdVar, xcd xcdVar, su2 su2Var) {
         super(xcdVar);
-        this.c = ru2Var;
+        this.c = su2Var;
         this.d = ocdVar;
     }
 
     @Override // ycd
     public final void a() {
-        qm5 rpfVar;
+        sm5 rpfVar;
         byte b = this.b;
         Object obj = this.d;
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                ((ocd) obj).c.g((ru2) obj2);
+                ((ocd) obj).c.g((su2) obj2);
                 break;
             default:
                 rcd rcdVar = (rcd) obj2;
                 ked kedVar = (ked) obj;
                 if (rcdVar.i(0)) {
-                    ru2 ru2Var = kedVar.b;
-                    if (!ru2Var.c()) {
-                        if (rcdVar.x && !ru2Var.b()) {
+                    su2 su2Var = kedVar.b;
+                    if (!su2Var.c()) {
+                        if (rcdVar.x && !su2Var.b()) {
                             rcdVar.f();
                             rcdVar.b();
                             break;
                         } else {
-                            rcdVar.g(ru2Var);
+                            rcdVar.g(su2Var);
                             break;
                         }
                     } else {
                         ted tedVar = kedVar.c;
                         u2f.h(tedVar);
-                        ru2 ru2Var2 = tedVar.c;
-                        if (!ru2Var2.c()) {
-                            Log.wtf("GACConnecting", "Sign-in succeeded with resolve account failure: ".concat(String.valueOf(ru2Var2)), new Exception());
-                            rcdVar.g(ru2Var2);
+                        su2 su2Var2 = tedVar.c;
+                        if (!su2Var2.c()) {
+                            Log.wtf("GACConnecting", "Sign-in succeeded with resolve account failure: ".concat(String.valueOf(su2Var2)), new Exception());
+                            rcdVar.g(su2Var2);
                             break;
                         } else {
                             rcdVar.E = true;
@@ -58,7 +58,7 @@ public final class ncd extends ycd {
                             } else {
                                 int i = f5.b;
                                 IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-                                rpfVar = queryLocalInterface instanceof qm5 ? (qm5) queryLocalInterface : new rpf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+                                rpfVar = queryLocalInterface instanceof sm5 ? (sm5) queryLocalInterface : new rpf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
                             }
                             u2f.h(rpfVar);
                             rcdVar.F = rpfVar;

@@ -1,44 +1,51 @@
 // default package
 
-import android.graphics.Bitmap;
 import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.ComposeShader;
-import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Shader;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class ss2 extends ps2 {
-    public final cia d;
-    public final cia e;
+public final class ss2 extends qs2 {
+    public int d;
+    public boolean e;
+    public final /* synthetic */ byte f;
 
-    public ss2() {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ss2(byte b) {
         super((byte) 0);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.d = new cia(tileMode);
-        this.e = new cia(tileMode);
+        this.f = b;
     }
 
-    @Override // e2d
-    public final void F(Canvas canvas, s1d s1dVar) {
-        Paint paint = (Paint) this.a;
-        boolean f = f(s1dVar.k, s1dVar);
-        Bitmap bitmap = s1dVar.h;
-        cia ciaVar = this.d;
-        boolean c = f | ciaVar.c(bitmap);
-        Bitmap d = s1dVar.d();
-        cia ciaVar2 = this.e;
-        boolean c2 = c | ciaVar2.c(d);
-        BitmapShader bitmapShader = ciaVar.d;
-        Matrix matrix = s1dVar.c;
-        bitmapShader.setLocalMatrix(matrix);
-        ciaVar2.d.setLocalMatrix(matrix);
-        if (c2 || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(ciaVar.d, new ComposeShader(ciaVar2.d, ((cia) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
+    @Override // f2d
+    public final void F(Canvas canvas, t1d t1dVar) {
+        switch (this.f) {
+            case 0:
+                h(canvas, t1dVar, t1dVar.b(), -16777216);
+                break;
+            default:
+                h(canvas, t1dVar, t1dVar.e(), t1dVar.j);
+                break;
         }
-        c(canvas, s1dVar);
+    }
+
+    public final void h(Canvas canvas, t1d t1dVar, int i, int i2) {
+        f(t1dVar.k, t1dVar);
+        Paint paint = (Paint) this.a;
+        Shader shader = paint.getShader();
+        BitmapShader bitmapShader = ((dia) this.b).d;
+        if (shader != bitmapShader) {
+            paint.setShader(bitmapShader);
+        }
+        if (!this.e || this.d != i2) {
+            this.e = true;
+            this.d = i2;
+            paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.DST_OVER));
+        }
+        paint.setColor(i);
+        c(canvas, t1dVar);
     }
 }

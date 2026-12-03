@@ -1,15 +1,14 @@
 // default package
 
-import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class c88 extends c4 {
-    public static final Parcelable.Creator<c88> CREATOR = new dgd((byte) 15);
+    public static final Parcelable.Creator<c88> CREATOR = new dgd(13);
     public int a;
-    public Bundle b;
+    public String b;
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
@@ -17,7 +16,7 @@ public final class c88 extends c4 {
         int i2 = this.a;
         v4f.q(parcel, 2, 4);
         parcel.writeInt(i2);
-        v4f.b(parcel, 3, this.b);
+        v4f.l(parcel, 3, this.b);
         v4f.s(parcel, r);
     }
 }

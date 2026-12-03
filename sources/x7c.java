@@ -1,27 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.Collections;
+import java.util.List;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class x7c {
-    public static final x7c d = new x7c(new v02());
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
+    public static final String c;
+    public static final String d;
+    public final r7c a;
+    public final ks5 b;
 
     static {
-        String str = gic.a;
-        e = "1";
-        f = "2";
-        g = "3";
+        String str = hic.a;
+        c = "0";
+        d = "1";
     }
 
-    public x7c(v02 v02Var) {
-        this.a = v02Var.a;
-        this.b = v02Var.b;
-        this.c = v02Var.c;
+    public x7c(r7c r7cVar, List list) {
+        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= r7cVar.a)) {
+            throw new IndexOutOfBoundsException();
+        }
+        this.a = r7cVar;
+        this.b = ks5.q(list);
     }
 
     public final boolean equals(Object obj) {
@@ -30,7 +31,7 @@ public final class x7c {
         }
         if (obj != null && x7c.class == obj.getClass()) {
             x7c x7cVar = (x7c) obj;
-            if (this.a == x7cVar.a && this.b == x7cVar.b && this.c == x7cVar.c) {
+            if (this.a.equals(x7cVar.a) && this.b.equals(x7cVar.b)) {
                 return true;
             }
         }
@@ -38,6 +39,10 @@ public final class x7c {
     }
 
     public final int hashCode() {
-        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    public x7c(r7c r7cVar, int i) {
+        this(r7cVar, ks5.u(Integer.valueOf(i)));
     }
 }

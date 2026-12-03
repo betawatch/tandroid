@@ -13,17 +13,17 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class utd extends si0 {
+public final class utd extends ti0 {
     public final Context C;
     public volatile byte D;
     public volatile kld E;
-    public volatile fea F;
+    public volatile gea F;
     public volatile ScheduledExecutorService G;
 
-    public utd(khe kheVar, Context context, ak akVar) {
-        super(kheVar, context, akVar);
+    public utd(khe kheVar, Context context, bk bkVar) {
+        super(kheVar, context, bkVar);
         this.D = (byte) 0;
         this.C = context;
     }
@@ -35,16 +35,16 @@ public final class utd extends si0 {
             F(94, 28, zud.a(-1, "Billing Override Service connection is disconnected."));
             return new wxd(0);
         }
-        cj0 cj0Var = new cj0();
-        cj0Var.b = this;
-        cj0Var.a = i;
+        dj0 dj0Var = new dj0();
+        dj0Var.b = this;
+        dj0Var.a = i;
         pif pifVar = new pif();
         pifVar.c = new mrf();
         ppf ppfVar = new ppf(pifVar);
         pifVar.b = ppfVar;
-        pifVar.a = cj0Var.getClass();
+        pifVar.a = dj0Var.getClass();
         try {
-            pifVar.a = cj0Var.a(pifVar);
+            pifVar.a = dj0Var.a(pifVar);
         } catch (Exception e) {
             hhe hheVar = new hhe(e);
             rcf rcfVar = ggf.f;
@@ -56,14 +56,14 @@ public final class utd extends si0 {
         return ppfVar;
     }
 
-    public final void F(int i, int i2, ej0 ej0Var) {
+    public final void F(int i, int i2, fj0 fj0Var) {
         int i3 = hud.a;
-        mse b = hud.b(i, i2, ej0Var, null, kve.b);
+        mse b = hud.b(i, i2, fj0Var, null, kve.b);
         Objects.requireNonNull(b, "ApiFailure should not be null");
         this.h.y(b);
     }
 
-    public final void G(int i, lv2 lv2Var, Runnable runnable) {
+    public final void G(int i, mv2 mv2Var, Runnable runnable) {
         ScheduledExecutorService scheduledExecutorService;
         hyd E = E(i);
         TimeUnit timeUnit = TimeUnit.MILLISECONDS;
@@ -82,8 +82,8 @@ public final class utd extends si0 {
             E.c(zndVar, jwd.a);
             E = b0eVar;
         }
-        s28 s28Var = new s28(this, i, lv2Var, runnable);
-        E.c(new cxd(E, s28Var, (byte) 0), e());
+        t28 t28Var = new t28(this, i, mv2Var, runnable);
+        E.c(new cxd(E, t28Var, (byte) 0), e());
     }
 
     public final synchronized boolean J() {
@@ -95,18 +95,18 @@ public final class utd extends si0 {
         return false;
     }
 
-    @Override // si0
-    public final void a(iv2 iv2Var, jv2 jv2Var) {
-        G(4, new qq4(iv2Var, jv2Var), new wz1(this, iv2Var, jv2Var, false, (byte) 7));
+    @Override // ti0
+    public final void a(jv2 jv2Var, kv2 kv2Var) {
+        G(4, new sq4(jv2Var, kv2Var), new xz1(this, jv2Var, kv2Var, false, (byte) 7));
     }
 
-    @Override // si0
-    public final ej0 b(Activity activity, dj0 dj0Var) {
+    @Override // ti0
+    public final fj0 b(Activity activity, ej0 ej0Var) {
         int i = 0;
         try {
             i = ((Integer) E(2).get(28500L, TimeUnit.MILLISECONDS)).intValue();
         } catch (TimeoutException e) {
-            F(ds7.m1, 28, zud.p);
+            F(es7.m1, 28, zud.p);
             gsd.i("BillingClientTesting", "Asynchronous call to Billing Override Service timed out.", e);
         } catch (Exception e2) {
             if (e2 instanceof InterruptedException) {
@@ -116,38 +116,38 @@ public final class utd extends si0 {
             gsd.i("BillingClientTesting", "An error occurred while retrieving billing override.", e2);
         }
         if (i > 0) {
-            ej0 a = zud.a(i, "Billing override value was set by a license tester.");
+            fj0 a = zud.a(i, "Billing override value was set by a license tester.");
             F(93, 2, a);
             D(a);
             return a;
         }
         try {
-            return super.b(activity, dj0Var);
+            return super.b(activity, ej0Var);
         } catch (Exception e3) {
-            ej0 ej0Var = zud.f;
-            F(ds7.n1, 2, ej0Var);
+            fj0 fj0Var = zud.f;
+            F(es7.n1, 2, fj0Var);
             gsd.i("BillingClientTesting", "An internal error occurred.", e3);
-            return ej0Var;
+            return fj0Var;
         }
     }
 
-    @Override // si0
-    public final void c(u59 u59Var, ah0 ah0Var) {
-        G(7, new qq4((Object) ah0Var, (byte) 2), new wz1(this, u59Var, ah0Var, false, (byte) 6));
+    @Override // ti0
+    public final void c(v59 v59Var, bh0 bh0Var) {
+        G(7, new sq4((Object) bh0Var, (byte) 2), new xz1(this, v59Var, bh0Var, false, (byte) 6));
     }
 
-    @Override // si0
-    public final void d(aj0 aj0Var) {
+    @Override // ti0
+    public final void d(bj0 bj0Var) {
         synchronized (this) {
             if (J()) {
                 gsd.g("BillingClientTesting", "Billing Override Service connection is valid. No need to re-initialize.");
                 int i = hud.a;
                 mte c = hud.c(26, kve.b);
                 Objects.requireNonNull(c, "ApiSuccess should not be null");
-                pib pibVar = this.h;
-                pibVar.getClass();
+                qib qibVar = this.h;
+                qibVar.getClass();
                 try {
-                    pibVar.J(c, (swe) pibVar.b);
+                    qibVar.J(c, (swe) qibVar.b);
                 } catch (Throwable th) {
                     gsd.i("BillingLogger", "Unable to log.", th);
                 }
@@ -161,7 +161,7 @@ public final class utd extends si0 {
                 } else {
                     this.D = (byte) 1;
                     gsd.g("BillingClientTesting", "Starting Billing Override Service setup.");
-                    this.F = new fea(this, (byte) 2);
+                    this.F = new gea(this, (byte) 2);
                     Intent intent = new Intent("com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND");
                     intent.setPackage("com.google.android.apps.play.billingtestcompanion");
                     Context context = this.C;
@@ -194,11 +194,11 @@ public final class utd extends si0 {
                 }
             }
         }
-        l(aj0Var, 0);
+        l(bj0Var, 0);
     }
 
-    public utd(khe kheVar, Context context, aj0 aj0Var, ak akVar) {
-        super(kheVar, context, aj0Var, akVar);
+    public utd(khe kheVar, Context context, bj0 bj0Var, bk bkVar) {
+        super(kheVar, context, bj0Var, bkVar);
         this.D = (byte) 0;
         this.C = context;
     }

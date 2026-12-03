@@ -12,7 +12,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class MediaTrack extends c4 implements ReflectedParcelable {
     public static final Parcelable.Creator<MediaTrack> CREATOR = new rrd(17);
@@ -106,7 +106,7 @@ public final class MediaTrack extends c4 implements ReflectedParcelable {
         if (z != (jSONObject2 == null)) {
             return false;
         }
-        return (jSONObject == null || jSONObject2 == null || v06.a(jSONObject, jSONObject2)) && this.a == mediaTrack.a && this.b == mediaTrack.b && qe1.d(this.c, mediaTrack.c) && qe1.d(this.d, mediaTrack.d) && qe1.d(this.e, mediaTrack.e) && qe1.d(this.f, mediaTrack.f) && this.h == mediaTrack.h && qe1.d(this.n, mediaTrack.n);
+        return (jSONObject == null || jSONObject2 == null || x06.a(jSONObject, jSONObject2)) && this.a == mediaTrack.a && this.b == mediaTrack.b && re1.d(this.c, mediaTrack.c) && re1.d(this.d, mediaTrack.d) && re1.d(this.e, mediaTrack.e) && re1.d(this.f, mediaTrack.f) && this.h == mediaTrack.h && re1.d(this.n, mediaTrack.n);
     }
 
     public final int hashCode() {

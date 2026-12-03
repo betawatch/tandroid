@@ -1,418 +1,50 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.media3.decoder.SimpleDecoderOutputBuffer;
-import androidx.media3.decoder.ffmpeg.FfmpegAudioDecoder;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.OnTokenCanceledListener;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.WriteToSocketDelegate;
+import android.graphics.Canvas;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.FiltersSetupActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iw3 implements md, ob9, m7, nic, yb6, b48, sb3, WriteToSocketDelegate, k8, wb9, OnTokenCanceledListener, kj0, cg9, bc9, OnSuccessListener, kw7, a25 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class iw3 extends s44 {
+    public int V2;
+    public boolean W2;
+    public boolean X2;
+    public final /* synthetic */ ow3 Y2;
 
-    public /* synthetic */ iw3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iw3(ow3 ow3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, stb stbVar, boolean z4) {
+        super(eVar, z, false, false, context, z2, null, null, z3, stbVar, false, z4);
+        this.Y2 = ow3Var;
     }
 
-    @Override // b48
-    public final void a(d48 d48Var) {
-        ExternalActionActivity externalActionActivity = (ExternalActionActivity) this.b;
-        ArrayList arrayList = ExternalActionActivity.y;
-        lka.A = false;
-        Intent intent = externalActionActivity.h;
-        if (intent != null) {
-            externalActionActivity.d(intent, externalActionActivity.n, externalActionActivity.w, true, externalActionActivity.r, externalActionActivity.s ? 1 : 0);
-            externalActionActivity.h = null;
+    @Override // s44, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ow3 ow3Var = this.Y2;
+        int i = ow3Var.L;
+        if (i == 2 || i == 3) {
+            ow3Var.h(canvas, this);
         }
-        externalActionActivity.c.e0();
-        if (ol.P1()) {
-            externalActionActivity.d.e0();
-        }
-        ds7.e().k(ds7.o0, d48Var);
+        super.dispatchDraw(canvas);
     }
 
-    @Override // sb3
-    public final void b(tb3 tb3Var) {
-        ((FfmpegAudioDecoder) this.b).o((SimpleDecoderOutputBuffer) tb3Var);
-    }
-
-    @Override // bc9
-    public final boolean c(int i, View view) {
-        rw4 rw4Var = (rw4) this.b;
-        ArrayList arrayList = rw4Var.c0;
-        ArrayList arrayList2 = rw4Var.k0;
-        if (i < 2 || rw4Var.a0 == null || !(view instanceof nw4)) {
-            return false;
-        }
-        int i2 = i - 2;
-        if (rw4Var.d0) {
-            if (i2 == 0) {
-                return false;
+    @Override // s44, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        ow3 ow3Var = this.Y2;
+        if (ow3Var.b()) {
+            int i6 = i4 - i2;
+            if (!this.W2 && ow3Var.y) {
+                this.X2 = true;
             }
-            i2 = i - 3;
-        } else if (rw4Var.e0) {
-            if (i2 >= 0 && i2 < arrayList.size()) {
-                return false;
+            if (this.X2 && (i5 = this.V2) > 0 && i6 > 0 && i6 != i5) {
+                setTranslationY(i6 - i5);
+                op8.t(animate().translationY(0.0f), hb.w, 250L);
+                this.X2 = false;
             }
-            i2 -= arrayList.size();
+            this.W2 = ow3Var.y;
+            this.V2 = i6;
         }
-        if (i2 < 0 || i2 >= rw4Var.g0.size()) {
-            return false;
-        }
-        ks6 ks6Var = (ks6) rw4Var.g0.get(i2);
-        if (!arrayList2.isEmpty() || rw4Var.R) {
-            return false;
-        }
-        if (arrayList2.contains(ks6Var)) {
-            arrayList2.remove(ks6Var);
-        } else {
-            if (arrayList2.size() + 1 > rw4Var.S) {
-                int i3 = -rw4Var.O;
-                rw4Var.O = i3;
-                ol.B3(i3, view, null);
-                vx0.E.a();
-                return true;
-            }
-            arrayList2.add(ks6Var);
-        }
-        ol.W3(rw4Var.d);
-        rw4Var.k();
-        return true;
-    }
-
-    @Override // kj0
-    public final long d(long j) {
-        return gic.j((j * r8.e) / 1000000, 0L, ((ym4) this.b).j - 1);
-    }
-
-    @Override // ob9
-    public final void e() {
-        ((hy3) this.b).invalidate();
-    }
-
-    @Override // nic
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        TLRPC.StickerSet stickerSet;
-        float f;
-        TLRPC.StickerSet stickerSet2;
-        byte b = this.a;
-        Object obj3 = this.b;
-        switch (b) {
-            case 4:
-                r34 r34Var = (r34) obj3;
-                bec becVar = (bec) obj;
-                View view = (View) obj2;
-                m34 m34Var = r34Var.c;
-                r44 r44Var = r34Var.G;
-                cn0 cn0Var = r44Var.b;
-                Object obj4 = becVar.H;
-                if (obj4 instanceof TLRPC.StickerSetCovered) {
-                    k34 k34Var = (k34) becVar.I;
-                    long j = r34Var.d;
-                    TLRPC.StickerSet stickerSet3 = ((TLRPC.StickerSetCovered) obj4).set;
-                    long j2 = stickerSet3.id;
-                    if (j == j2) {
-                        r34Var.d = 0L;
-                        stickerSet3 = null;
-                    } else {
-                        r34Var.d = j2;
-                        r34Var.f = k34Var.d;
-                        r34Var.e = stickerSet3;
-                    }
-                    stickerSet = stickerSet3;
-                } else {
-                    if (obj4 instanceof TLRPC.TL_messages_stickerSet) {
-                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj4;
-                        long j3 = r34Var.d;
-                        TLRPC.StickerSet stickerSet4 = tL_messages_stickerSet.set;
-                        long j4 = stickerSet4.id;
-                        if (j3 == j4) {
-                            r34Var.d = 0L;
-                        } else {
-                            r34Var.d = j4;
-                            r34Var.f = tL_messages_stickerSet.documents;
-                            r34Var.e = stickerSet4;
-                            stickerSet = stickerSet4;
-                        }
-                    }
-                    stickerSet = null;
-                }
-                int childCount = m34Var.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    sr4 sr4Var = (sr4) m34Var.getChildAt(i);
-                    if (sr4Var != view) {
-                        sr4Var.a(false, true);
-                    }
-                }
-                if (r34Var.d != 0 && r34Var.f.size() < r34Var.e.count) {
-                    gw6 d0 = gw6.d0(r44Var.d1);
-                    TLRPC.StickerSet stickerSet5 = r34Var.e;
-                    TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
-                    tL_inputStickerSetID.id = stickerSet5.id;
-                    tL_inputStickerSetID.access_hash = stickerSet5.access_hash;
-                    TLRPC.TL_messages_stickerSet n0 = d0.n0(tL_inputStickerSetID, false);
-                    if (n0 != null) {
-                        r34Var.f = n0.documents;
-                    }
-                }
-                TLObject tLObject = (TLObject) becVar.H;
-                rr4 rr4Var = r44Var.M;
-                ArrayList arrayList = r34Var.f;
-                r44Var.J(rr4Var, tLObject, stickerSet, (arrayList == null || arrayList.isEmpty()) ? null : (TLRPC.Document) r34Var.f.get(0), true, cn0Var.e > 0.0f);
-                ((sr4) view).a(r34Var.d != 0, true);
-                cn0Var.a(r34Var.d != 0, true);
-                r34Var.f();
-                r44Var.W.a();
-                if (r34Var.d != 0) {
-                    m34Var.S1(view);
-                    break;
-                }
-                break;
-            case 5:
-            default:
-                k54 k54Var = (k54) obj3;
-                View view2 = (View) obj2;
-                if (((bec) obj).d == 1 && k54Var.b != null) {
-                    boolean z = !k54Var.c;
-                    k54Var.c = z;
-                    np0 np0Var = k54Var.h;
-                    if (np0Var != null) {
-                        np0Var.a(Boolean.valueOf(z), Boolean.valueOf(k54Var.d), Boolean.valueOf(k54Var.e));
-                    }
-                    ((tqb) view2).setChecked(k54Var.c);
-                    k54Var.f.g3.O(true);
-                    break;
-                }
-                break;
-            case 6:
-                m44 m44Var = (m44) obj3;
-                bec becVar2 = (bec) obj;
-                View view3 = (View) obj2;
-                m34 m34Var2 = m44Var.c;
-                r44 r44Var2 = m44Var.R;
-                cn0 cn0Var2 = r44Var2.a;
-                Object obj5 = becVar2.H;
-                if (obj5 instanceof TLRPC.StickerSetCovered) {
-                    k34 k34Var2 = (k34) becVar2.I;
-                    long j5 = m44Var.d;
-                    TLRPC.StickerSet stickerSet6 = ((TLRPC.StickerSetCovered) obj5).set;
-                    f = 0.0f;
-                    long j6 = stickerSet6.id;
-                    if (j5 == j6) {
-                        m44Var.d = 0L;
-                        stickerSet6 = null;
-                    } else {
-                        m44Var.d = j6;
-                        m44Var.f = k34Var2.d;
-                        m44Var.e = stickerSet6;
-                    }
-                    stickerSet2 = stickerSet6;
-                } else {
-                    f = 0.0f;
-                    if (obj5 instanceof TLRPC.TL_messages_stickerSet) {
-                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) obj5;
-                        long j7 = m44Var.d;
-                        stickerSet2 = tL_messages_stickerSet2.set;
-                        long j8 = stickerSet2.id;
-                        if (j7 == j8) {
-                            m44Var.d = 0L;
-                        } else {
-                            m44Var.d = j8;
-                            m44Var.f = tL_messages_stickerSet2.documents;
-                            m44Var.e = stickerSet2;
-                        }
-                    }
-                    stickerSet2 = null;
-                }
-                int childCount2 = m34Var2.getChildCount();
-                for (int i2 = 0; i2 < childCount2; i2++) {
-                    sr4 sr4Var2 = (sr4) m34Var2.getChildAt(i2);
-                    if (sr4Var2 != view3) {
-                        sr4Var2.a(false, true);
-                    }
-                }
-                if (m44Var.d != 0 && m44Var.f.size() < m44Var.e.count) {
-                    gw6 d02 = gw6.d0(r44Var2.d1);
-                    TLRPC.StickerSet stickerSet7 = m44Var.e;
-                    TLRPC.TL_inputStickerSetID tL_inputStickerSetID2 = new TLRPC.TL_inputStickerSetID();
-                    tL_inputStickerSetID2.id = stickerSet7.id;
-                    tL_inputStickerSetID2.access_hash = stickerSet7.access_hash;
-                    TLRPC.TL_messages_stickerSet n02 = d02.n0(tL_inputStickerSetID2, false);
-                    if (n02 != null) {
-                        m44Var.f = n02.documents;
-                    }
-                }
-                TLObject tLObject2 = (TLObject) becVar2.H;
-                rr4 rr4Var2 = r44Var2.O;
-                ArrayList arrayList2 = m44Var.f;
-                r44Var2.J(rr4Var2, tLObject2, stickerSet2, (arrayList2 == null || arrayList2.isEmpty()) ? null : (TLRPC.Document) m44Var.f.get(0), false, cn0Var2.e > f);
-                ((sr4) view3).a(m44Var.d != 0, true);
-                cn0Var2.a(m44Var.d != 0, true);
-                m44Var.f();
-                r44Var2.H0.a();
-                if (m44Var.d != 0) {
-                    m34Var2.S1(view3);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // a25
-    public final int g() {
-        return wtb.v0(wtb.a7, ((j05) this.b).H0);
-    }
-
-    @Override // yb6
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 8:
-                ((gl8) obj).B((jx6) obj2);
-                break;
-            case 9:
-                ((gl8) obj).l((n00) obj2);
-                break;
-            case 10:
-                ((gl8) obj).m((z7c) obj2);
-                break;
-            case 11:
-                ((gl8) obj).x((m63) obj2);
-                break;
-            case 12:
-                ((gl8) obj).B(((o84) obj2).a.Q);
-                break;
-            case 13:
-                ((gl8) obj).L((zj7) obj2);
-                break;
-            default:
-                ((gl8) obj).G((se9) obj2);
-                break;
-        }
-    }
-
-    @Override // k8
-    public final void j(KeyEvent keyEvent) {
-        ah4 ah4Var = (ah4) this.b;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && ah4Var.y.isShowing()) {
-            ah4Var.y.d(true);
-        }
-    }
-
-    @Override // m7
-    public final void k(int i) {
-        ArrayList arrayList;
-        String str;
-        o04 o04Var = (o04) this.b;
-        Pattern pattern = o04.L1;
-        e eVar = o04Var.i1;
-        a04 a04Var = o04Var.k1;
-        if (a04Var == null || (arrayList = a04Var.b) == null || arrayList.isEmpty()) {
-            return;
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) a04Var.b.get(0);
-        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-        if (stickerSet == null || !stickerSet.emojis) {
-            str = "https://" + yg7.s1(o04Var.a).N2 + "/addstickers/" + tL_messages_stickerSet.set.short_name;
-        } else {
-            str = "https://" + yg7.s1(o04Var.a).N2 + "/addemoji/" + tL_messages_stickerSet.set.short_name;
-        }
-        String str2 = str;
-        if (i != 1) {
-            if (i == 2) {
-                try {
-                    ol.g(str2);
-                    new b41((FrameLayout) o04Var.b, o04Var.H0).k(false).j();
-                    return;
-                } catch (Exception e) {
-                    ue4.g(e, true);
-                    return;
-                }
-            }
-            return;
-        }
-        Context parentActivity = eVar != null ? eVar.getParentActivity() : null;
-        if (parentActivity == null) {
-            parentActivity = o04Var.getContext();
-        }
-        d04 d04Var = new d04(o04Var, parentActivity, str2, str2, o04Var.H0);
-        if (eVar != null) {
-            eVar.showDialog(d04Var);
-        } else {
-            d04Var.show();
-        }
-    }
-
-    @Override // md
-    public final void n(pd pdVar, int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((kw3) obj).a.d.p();
-                break;
-            case 5:
-                gw6 d0 = gw6.d0(((j44) obj).w.d1);
-                d0.getConnectionsManager().sendRequest(new TLRPC.TL_messages_clearRecentStickers(), new ct6(d0, (byte) 2));
-                break;
-            case 23:
-                ((ej7) obj).run();
-                break;
-            default:
-                ((j15) obj).z0();
-                break;
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnTokenCanceledListener
-    public final void onCanceled() {
-        Runnable runnable = ((Runnable[]) this.b)[0];
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        ((j33) this.b).invoke(obj);
-    }
-
-    @Override // kw7
-    public final d9d p0(View view, d9d d9dVar) {
-        ((pz4) this.b).m1.j(d9dVar);
-        return d9d.b;
-    }
-
-    @Override // cg9
-    public final void q(long j, c38 c38Var) {
-        f2e.a(j, c38Var, ((yt4) this.b).K);
-    }
-
-    @Override // org.telegram.tgnet.WriteToSocketDelegate
-    public final void run() {
-        Utilities.d.c(new bg4((fg4) this.b, (byte) 3));
-    }
-
-    @Override // wb9
-    public final int run() {
-        return ((FiltersSetupActivity) this.b).x;
     }
 }

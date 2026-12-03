@@ -1,29 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class nc1 extends tn {
-    public final /* synthetic */ byte e0;
-    public final /* synthetic */ oc1 f0;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.ImageView;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ nc1(oc1 oc1Var, byte b) {
-        super(true, false, false);
-        this.e0 = b;
-        this.f0 = oc1Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class nc1 extends ImageView {
+    public final float a;
+    public final u51 b;
+
+    public nc1(Context context) {
+        super(context);
+        this.b = new u51(this);
+        this.a = 0.2f;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        byte b = this.e0;
-        oc1 oc1Var = this.f0;
-        switch (b) {
-            case 0:
-                oc1Var.invalidateSelf();
-                break;
-            default:
-                oc1Var.invalidateSelf();
-                break;
-        }
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        float a = this.b.a(this.a);
+        canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.b.c(z);
     }
 }

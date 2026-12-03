@@ -1,136 +1,479 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import android.text.style.CharacterStyle;
+import android.text.style.URLSpan;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class p97 extends Drawable {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public Object c;
-    public Object d;
-    public Object e;
+public final class p97 implements gd2 {
+    public final /* synthetic */ wr a;
 
-    public p97(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.c = new Paint(1);
-                Paint paint = new Paint(1);
-                this.d = paint;
-                this.e = new Matrix();
-                paint.setStyle(Paint.Style.STROKE);
-                paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, ol.M(28.0f), new int[]{1308622847, 0, 452984831}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP));
-                break;
+    public p97(wr wrVar) {
+        this.a = wrVar;
+    }
+
+    @Override // gd2
+    public final boolean A1(pm pmVar) {
+        return false;
+    }
+
+    @Override // gd2
+    public final boolean E(md2 md2Var, TLRPC.TodoItem todoItem) {
+        return false;
+    }
+
+    @Override // gd2
+    public final boolean G0(md2 md2Var, TLRPC.TodoItem todoItem, boolean z) {
+        return false;
+    }
+
+    @Override // gd2
+    public final ij8 J1() {
+        return null;
+    }
+
+    @Override // gd2
+    public final boolean K() {
+        return true;
+    }
+
+    @Override // gd2
+    public final void L(md2 md2Var, CharacterStyle characterStyle, boolean z) {
+        q97 q97Var = (q97) this.a.d;
+        if (q97Var.a != 2 || q97Var.d0.d.w == characterStyle || md2Var.getMessageObject() == null || !(characterStyle instanceof URLSpan)) {
+            return;
         }
-    }
-
-    public final void b(int i, int i2) {
-        ((Paint) this.c).setShader(new LinearGradient(0.0f, 0.0f, 0.0f, ol.M(28.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                k79 k79Var = (k79) this.d;
-                k79 k79Var2 = (k79) this.c;
-                Rect rect = ol.Q;
-                rect.set(getBounds().centerX() - ol.M(12.0f), getBounds().centerY() - ol.M(12.0f), ol.M(12.0f) + getBounds().centerX(), ol.M(12.0f) + getBounds().centerY());
-                if (((k79) this.e).w()) {
-                    k79 k79Var3 = (k79) this.e;
-                    boolean z = this.b;
-                    if (k79Var3 != (z ? k79Var2 : k79Var)) {
-                        if (z) {
-                            k79Var = k79Var2;
-                        }
-                        this.e = k79Var;
-                        k79Var.I(k79Var.e[0] - 1);
-                    }
-                }
-                ((k79) this.e).setBounds(rect);
-                ((k79) this.e).draw(canvas);
-                break;
-            default:
-                Paint paint = (Paint) this.d;
-                float M = ol.M(10.0f);
-                RectF rectF = ol.P;
-                rectF.set(getBounds());
-                Matrix matrix = (Matrix) this.e;
-                matrix.reset();
-                matrix.postTranslate(rectF.left, rectF.top);
-                canvas.drawRoundRect(rectF, M, M, (Paint) this.c);
-                if (this.b) {
-                    float M2 = ol.M(1.0f);
-                    paint.setStrokeWidth(M2);
-                    matrix.reset();
-                    matrix.postTranslate(rectF.left, rectF.top);
-                    float f = M2 / 2.0f;
-                    rectF.inset(f, f);
-                    canvas.drawRoundRect(rectF, M, M, paint);
-                    break;
-                }
-                break;
+        URLSpan uRLSpan = (URLSpan) characterStyle;
+        String url = uRLSpan.getURL();
+        w97 w97Var = q97Var.d0;
+        y87 y87Var = w97Var.d;
+        y87Var.w = uRLSpan;
+        y87Var.v = null;
+        cw1 cw1Var = w97Var.c;
+        if (cw1Var != null && url != null) {
+            cw1Var.ub(url, true);
         }
+        q97Var.h(md2Var);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return ol.M(24.0f);
-            default:
-                return super.getIntrinsicHeight();
+    @Override // gd2
+    public final boolean L1(long j) {
+        return false;
+    }
+
+    @Override // gd2
+    public final boolean M() {
+        return false;
+    }
+
+    @Override // gd2
+    public final String M0(md2 md2Var) {
+        return null;
+    }
+
+    @Override // gd2
+    public final int N() {
+        return 0;
+    }
+
+    @Override // gd2
+    public final int P(md2 md2Var) {
+        return 0;
+    }
+
+    @Override // gd2
+    public final boolean P0(md2 md2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override // gd2
+    public final boolean R1(u87 u87Var) {
+        return true;
+    }
+
+    @Override // gd2
+    public final lw1 S() {
+        return null;
+    }
+
+    @Override // gd2
+    public final boolean V1(md2 md2Var, TLRPC.User user) {
+        return false;
+    }
+
+    @Override // gd2
+    public final boolean W1(md2 md2Var) {
+        return false;
+    }
+
+    @Override // gd2
+    public final boolean Z() {
+        return false;
+    }
+
+    @Override // gd2
+    public final CharacterStyle a0(md2 md2Var) {
+        q97 q97Var = (q97) this.a.d;
+        if (q97Var.a != 2) {
+            return null;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return ol.M(24.0f);
-            default:
-                return super.getIntrinsicWidth();
+        y87 y87Var = q97Var.d0.d;
+        if (y87Var.n) {
+            return null;
         }
+        return y87Var.w;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                ((k79) this.c).setAlpha(i);
-                ((k79) this.d).setAlpha(i);
-                break;
+    @Override // gd2
+    public final boolean b() {
+        q97 q97Var = (q97) this.a.d;
+        if (q97Var.a != 2) {
+            return false;
         }
+        y87 y87Var = q97Var.d0.d;
+        return (y87Var.n || y87Var.i) ? false : true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-                ((k79) this.c).setColorFilter(colorFilter);
-                ((k79) this.d).setColorFilter(colorFilter);
-                break;
+    @Override // gd2
+    public final boolean c0() {
+        return b();
+    }
+
+    @Override // gd2
+    public final boolean g() {
+        return true;
+    }
+
+    @Override // gd2
+    public final boolean i1() {
+        return false;
+    }
+
+    @Override // gd2
+    public final boolean i2(int i) {
+        return false;
+    }
+
+    @Override // gd2
+    public final /* synthetic */ boolean j1(u87 u87Var) {
+        return dq1.a(u87Var);
+    }
+
+    @Override // gd2
+    public final boolean j2(md2 md2Var, u87 u87Var) {
+        return false;
+    }
+
+    @Override // gd2
+    public final boolean k0(md2 md2Var, boolean z) {
+        return false;
+    }
+
+    @Override // gd2
+    public final boolean k1(md2 md2Var, int i) {
+        q97 q97Var = (q97) this.a.d;
+        if (q97Var.a != 2 || i != 1) {
+            return false;
         }
+        y87 y87Var = q97Var.d0.d;
+        if (y87Var.n) {
+            return false;
+        }
+        TLRPC.WebPage webPage = y87Var.v;
+        return webPage == null || (webPage instanceof TLRPC.TL_webPagePending);
     }
 
-    private final void a(int i) {
+    @Override // gd2
+    public final asb l2() {
+        return ((q97) this.a.d).e;
     }
 
-    private final void c(ColorFilter colorFilter) {
+    @Override // gd2
+    public final boolean o0(md2 md2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    @Override // gd2
+    public final boolean s0(md2 md2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override // gd2
+    public final String u(long j) {
+        return null;
+    }
+
+    @Override // gd2
+    public final void u1(md2 md2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        l11.u(md2Var.getContext(), str);
+    }
+
+    @Override // gd2
+    public final boolean w0(md2 md2Var) {
+        return false;
+    }
+
+    @Override // gd2
+    public final boolean w1() {
+        return false;
+    }
+
+    @Override // gd2
+    public final boolean y0(long j) {
+        return false;
+    }
+
+    @Override // gd2
+    public final void A(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void C0(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void G(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void G1(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void I1(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void J0(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void N0(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void N1(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void O(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void Q(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void Q0() {
+    }
+
+    @Override // gd2
+    public final void T(u87 u87Var) {
+    }
+
+    @Override // gd2
+    public final void T0(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void X0(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void Y(int i) {
+    }
+
+    @Override // gd2
+    public final void Z0(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void d() {
+    }
+
+    @Override // gd2
+    public final void d0(u87 u87Var) {
+    }
+
+    @Override // gd2
+    public final void d2() {
+    }
+
+    @Override // gd2
+    public final void e2(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void g0(String str) {
+    }
+
+    @Override // gd2
+    public final void h() {
+    }
+
+    @Override // gd2
+    public final void h1(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void j0(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void k2() {
+    }
+
+    @Override // gd2
+    public final void l(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void m2(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void n1(r87 r87Var) {
+    }
+
+    @Override // gd2
+    public final void r() {
+    }
+
+    @Override // gd2
+    public final void r0() {
+    }
+
+    @Override // gd2
+    public final void v1(md2 md2Var) {
+    }
+
+    @Override // gd2
+    public final void z1() {
+    }
+
+    @Override // gd2
+    public final void A0(md2 md2Var, boolean z) {
+    }
+
+    @Override // gd2
+    public final void I0(md2 md2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // gd2
+    public final void K1(String str, String str2) {
+    }
+
+    @Override // gd2
+    public final void M1(md2 md2Var, r88 r88Var) {
+    }
+
+    @Override // gd2
+    public final void U(md2 md2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override // gd2
+    public final void U1(md2 md2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override // gd2
+    public final void h0(md2 md2Var, int i) {
+    }
+
+    @Override // gd2
+    public final void l0(md2 md2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // gd2
+    public final void l1(md2 md2Var, boolean z) {
+    }
+
+    @Override // gd2
+    public final void q1(md2 md2Var, int i) {
+    }
+
+    @Override // gd2
+    public final void u0(md2 md2Var, long j) {
+    }
+
+    @Override // gd2
+    public final void y1(md2 md2Var, gr0 gr0Var) {
+    }
+
+    @Override // gd2
+    public final void F(md2 md2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override // gd2
+    public final void F1(md2 md2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override // gd2
+    public final void K0(md2 md2Var, float f, float f2) {
+    }
+
+    @Override // gd2
+    public final void a2(md2 md2Var, float f, float f2) {
+    }
+
+    @Override // gd2
+    public final void f1(md2 md2Var, float f, float f2) {
+    }
+
+    @Override // gd2
+    public final void h2(md2 md2Var, boolean z, boolean z2) {
+    }
+
+    @Override // gd2
+    public final void n0(md2 md2Var, int i, int i2) {
+    }
+
+    @Override // gd2
+    public final void r1(md2 md2Var, boolean z, boolean z2) {
+    }
+
+    @Override // gd2
+    public final void v(md2 md2Var, float f, float f2) {
+    }
+
+    @Override // gd2
+    public final void W(md2 md2Var, TLRPC.User user, float f, float f2) {
+    }
+
+    @Override // gd2
+    public final void p(md2 md2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override // gd2
+    public final void q0(md2 md2Var, float f, float f2, boolean z) {
+    }
+
+    @Override // gd2
+    public final void z(md2 md2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override // gd2
+    public final void H(md2 md2Var, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // gd2
+    public final void U0(md2 md2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    }
+
+    @Override // gd2
+    public final void b1(md2 md2Var, ArrayList arrayList, int i, int i2, int i3) {
+    }
+
+    @Override // gd2
+    public final void T1(md2 md2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // gd2
+    public final void t1(u87 u87Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

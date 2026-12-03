@@ -1,62 +1,34 @@
 // default package
 
-import android.os.SystemClock;
-import java.io.File;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class op3 implements zr7 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ long[] b;
-    public final /* synthetic */ pp3 c;
-    public final /* synthetic */ File[] d;
-    public final /* synthetic */ File e;
-    public final /* synthetic */ CountDownLatch f;
+public final /* synthetic */ class op3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ CountDownLatch b;
 
-    public op3(String str, long[] jArr, pp3 pp3Var, File[] fileArr, File file, CountDownLatch countDownLatch) {
-        this.a = str;
-        this.b = jArr;
-        this.c = pp3Var;
-        this.d = fileArr;
-        this.e = file;
-        this.f = countDownLatch;
+    public /* synthetic */ op3(CountDownLatch countDownLatch, byte b) {
+        this.a = b;
+        this.b = countDownLatch;
     }
 
-    @Override // zr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        File file;
-        if (objArr.length != 0) {
-            Object obj = objArr[0];
-            String str = this.a;
-            if (str.equals(obj)) {
-                this.b[0] = SystemClock.elapsedRealtime();
-                if (i == ds7.X1) {
-                    this.c.a(((Long) objArr[1]).longValue(), ((Long) objArr[2]).longValue());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        CountDownLatch countDownLatch = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    countDownLatch.await(20000L, TimeUnit.MILLISECONDS);
+                    break;
+                } catch (InterruptedException unused) {
                     return;
                 }
-                if (i == ds7.Y1) {
-                    if (objArr.length > 1) {
-                        Object obj2 = objArr[1];
-                        if (obj2 instanceof File) {
-                            file = (File) obj2;
-                            this.d[0] = file;
-                        }
-                    }
-                    file = this.e;
-                    this.d[0] = file;
-                } else {
-                    if (i != ds7.Z1) {
-                        return;
-                    }
-                    StringBuilder p = np8.p("Dictation: speech models: ", str, " download failed (");
-                    p.append(objArr.length > 1 ? objArr[1] : "");
-                    p.append(")");
-                    ue4.b(p.toString());
-                    yg7.e1().edit().remove("speech_models_checked").apply();
-                }
-                this.f.countDown();
-            }
+            default:
+                countDownLatch.countDown();
+                break;
         }
     }
 }

@@ -20,7 +20,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class PushListenerController {
     public static final int NOTIFICATION_ID = 1;
@@ -28,7 +28,7 @@ public class PushListenerController {
     public static final int PUSH_TYPE_HUAWEI = 13;
     private static CountDownLatch countDownLatch = new CountDownLatch(1);
 
-    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
     public interface IPushListenerServiceProvider {
         String getLogTitle();
 
@@ -43,146 +43,146 @@ public class PushListenerController {
         str.getClass();
         switch (str) {
             case "CHAT_REACT_CONTACT":
-                return of6.a0(null, null, 2131746288, objArr);
+                return qf6.a0(null, null, 2131746288, objArr);
             case "REACT_WALLET_TONCONNECT_REQUEST":
-                return of6.a0(null, null, 2131746225, objArr);
+                return qf6.a0(null, null, 2131746225, objArr);
             case "CHAT_REACT_POLL_APPEND":
-                return of6.a0(null, null, 2131746277, objArr);
+                return qf6.a0(null, null, 2131746277, objArr);
             case "REACT_GEOLIVE":
-                return of6.a0(null, null, 2131746261, objArr);
+                return qf6.a0(null, null, 2131746261, objArr);
             case "REACT_GAME_SCORE":
-                return of6.a0(null, null, 2131746263, objArr);
+                return qf6.a0(null, null, 2131746263, objArr);
             case "REACT_STORY_HIDDEN":
-                return of6.a0(null, null, 2131746237, objArr);
+                return qf6.a0(null, null, 2131746237, objArr);
             case "CHAT_REACT_TODO_DONE":
             case "CHAT_REACT_TODO_APPEND":
-                return of6.a0(null, null, 2131746269, objArr);
+                return qf6.a0(null, null, 2131746269, objArr);
             case "REACT_RECURRING_PAY":
-                return of6.a0(null, null, 2131746247, objArr);
+                return qf6.a0(null, null, 2131746247, objArr);
             case "REACT_STARGIFT_UPGRADE":
-                return of6.a0(null, null, 2131746240, objArr);
+                return qf6.a0(null, null, 2131746240, objArr);
             case "REACT_HIDDEN":
-                return of6.a0(null, null, 2131746256, objArr);
+                return qf6.a0(null, null, 2131746256, objArr);
             case "CHAT_REACT_NOTEXT":
-                return of6.a0(null, null, 2131746280, objArr);
+                return qf6.a0(null, null, 2131746280, objArr);
             case "CHAT_REACT_GAME_SCORE":
-                return of6.a0(null, null, 2131746285, objArr);
+                return qf6.a0(null, null, 2131746285, objArr);
             case "REACT_NOTEXT":
-                return of6.a0(null, null, 2131746254, objArr);
+                return qf6.a0(null, null, 2131746254, objArr);
             case "REACT_PHOTO_SECRET":
-                return of6.a0(null, null, 2131746251, objArr);
+                return qf6.a0(null, null, 2131746251, objArr);
             case "REACT_WALLPAPER":
-                return of6.a0(null, null, 2131746224, objArr);
+                return qf6.a0(null, null, 2131746224, objArr);
             case "CHAT_REACT_INVOICE":
-                return of6.a0(null, null, 2131746281, objArr);
+                return qf6.a0(null, null, 2131746281, objArr);
             case "CHAT_REACT_NOTHEME":
             case "CHAT_REACT_THEME":
-                return of6.a0(null, null, 2131746271, objArr);
+                return qf6.a0(null, null, 2131746271, objArr);
             case "REACT_CONTACT":
-                return of6.a0(null, null, 2131746266, objArr);
+                return qf6.a0(null, null, 2131746266, objArr);
             case "REACT_STARGIFT_PREPAID_UPGRADE":
-                return of6.a0(null, null, 2131746242, objArr);
+                return qf6.a0(null, null, 2131746242, objArr);
             case "CHAT_REACT_STICKER":
-                return of6.a0(null, null, 2131746274, objArr);
+                return qf6.a0(null, null, 2131746274, objArr);
             case "REACT_SAME_WALLPAPER":
-                return of6.a0(null, null, 2131746245, objArr);
+                return qf6.a0(null, null, 2131746245, objArr);
             case "REACT_GRAM_TRANSFER_COMMENT":
-                return of6.a0(null, null, 2131746257, objArr);
+                return qf6.a0(null, null, 2131746257, objArr);
             case "REACT_GAME":
-                return of6.a0(null, null, 2131746264, objArr);
+                return qf6.a0(null, null, 2131746264, objArr);
             case "REACT_POLL":
-                return of6.a0(null, null, 2131746250, objArr);
+                return qf6.a0(null, null, 2131746250, objArr);
             case "REACT_QUIZ":
-                return of6.a0(null, null, 2131746248, objArr);
+                return qf6.a0(null, null, 2131746248, objArr);
             case "REACT_TEXT":
-                return of6.a0(null, null, 2131746232, objArr);
+                return qf6.a0(null, null, 2131746232, objArr);
             case "REACT_TODO":
-                return of6.a0(null, null, 2131746230, objArr);
+                return qf6.a0(null, null, 2131746230, objArr);
             case "REACT_INVOICE":
-                return of6.a0(null, null, 2131746255, objArr);
+                return qf6.a0(null, null, 2131746255, objArr);
             case "REACT_SCREENSHOT":
-                return of6.a0(null, null, 2131746244, objArr);
+                return qf6.a0(null, null, 2131746244, objArr);
             case "CHAT_REACT_DOC":
-                return of6.a0(null, null, 2131746287, objArr);
+                return qf6.a0(null, null, 2131746287, objArr);
             case "CHAT_REACT_GEO":
-                return of6.a0(null, null, 2131746284, objArr);
+                return qf6.a0(null, null, 2131746284, objArr);
             case "CHAT_REACT_GIF":
-                return of6.a0(null, null, 2131746282, objArr);
+                return qf6.a0(null, null, 2131746282, objArr);
             case "REACT_TODO_DONE":
             case "REACT_TODO_APPEND":
-                return of6.a0(null, null, 2131746229, objArr);
+                return qf6.a0(null, null, 2131746229, objArr);
             case "REACT_NOTHEME":
             case "REACT_THEME":
             case "REACT_GIFT_THEME":
-                return of6.a0(null, null, 2131746231, objArr);
+                return qf6.a0(null, null, 2131746231, objArr);
             case "REACT_GRAM_TRANSFER":
-                return of6.a0(null, null, 2131746258, objArr);
+                return qf6.a0(null, null, 2131746258, objArr);
             case "REACT_STARGIFT_UNPACK_UPGRADE":
-                return of6.a0(null, null, 2131746241, objArr);
+                return qf6.a0(null, null, 2131746241, objArr);
             case "REACT_GIFTCODE":
-                return of6.a0(null, null, 2131746259, objArr);
+                return qf6.a0(null, null, 2131746259, objArr);
             case "REACT_STICKER":
-                return of6.a0(null, null, 2131746239, objArr);
+                return qf6.a0(null, null, 2131746239, objArr);
             case "CHAT_REACT_AUDIO":
-                return of6.a0(null, null, 2131746289, objArr);
+                return qf6.a0(null, null, 2131746289, objArr);
             case "CHAT_REACT_PHOTO":
-                return of6.a0(null, null, 2131746279, objArr);
+                return qf6.a0(null, null, 2131746279, objArr);
             case "CHAT_REACT_ROUND":
-                return of6.a0(null, null, 2131746275, objArr);
+                return qf6.a0(null, null, 2131746275, objArr);
             case "CHAT_REACT_STORY":
-                return of6.a0(null, null, 2131746273, objArr);
+                return qf6.a0(null, null, 2131746273, objArr);
             case "CHAT_REACT_VIDEO":
-                return of6.a0(null, null, 2131746268, objArr);
+                return qf6.a0(null, null, 2131746268, objArr);
             case "CHAT_REACT_GIVEAWAY":
-                return of6.a0(null, null, 2131747763, objArr);
+                return qf6.a0(null, null, 2131747763, objArr);
             case "REACT_UNIQUE_STARGIFT":
-                return of6.a0(null, null, 2131746228, objArr);
+                return qf6.a0(null, null, 2131746228, objArr);
             case "REACT_STORY_MENTION":
-                return of6.a0(null, null, 2131746235, objArr);
+                return qf6.a0(null, null, 2131746235, objArr);
             case "REACT_GIVEAWAY_STARS":
-                return of6.a0(null, null, 2131747651, objArr);
+                return qf6.a0(null, null, 2131747651, objArr);
             case "REACT_GIVEAWAY":
-                return of6.a0(null, null, 2131747651, objArr);
+                return qf6.a0(null, null, 2131747651, objArr);
             case "REACT_STARGIFT":
-                return of6.a0(null, null, 2131746243, objArr);
+                return qf6.a0(null, null, 2131746243, objArr);
             case "CHAT_REACT_GEOLIVE":
-                return of6.a0(null, null, 2131746283, objArr);
+                return qf6.a0(null, null, 2131746283, objArr);
             case "REACT_VIDEO_SECRET":
-                return of6.a0(null, null, 2131746226, objArr);
+                return qf6.a0(null, null, 2131746226, objArr);
             case "REACT_SUGGEST_BIRTHDAY":
-                return of6.a0(null, null, 2131746234, objArr);
+                return qf6.a0(null, null, 2131746234, objArr);
             case "REACT_PROXIMITY":
-                return of6.a0(null, null, 2131746249, objArr);
+                return qf6.a0(null, null, 2131746249, objArr);
             case "REACT_PAID_MEDIA":
-                return of6.a0(null, null, 2131746253, objArr);
+                return qf6.a0(null, null, 2131746253, objArr);
             case "REACT_AUDIO":
-                return of6.a0(null, null, 2131746267, objArr);
+                return qf6.a0(null, null, 2131746267, objArr);
             case "REACT_PHOTO":
-                return of6.a0(null, null, 2131746252, objArr);
+                return qf6.a0(null, null, 2131746252, objArr);
             case "REACT_ROUND":
-                return of6.a0(null, null, 2131746246, objArr);
+                return qf6.a0(null, null, 2131746246, objArr);
             case "REACT_STORY":
-                return of6.a0(null, null, 2131746238, objArr);
+                return qf6.a0(null, null, 2131746238, objArr);
             case "REACT_VIDEO":
-                return of6.a0(null, null, 2131746227, objArr);
+                return qf6.a0(null, null, 2131746227, objArr);
             case "REACT_SUGGEST_USERPIC":
-                return of6.a0(null, null, 2131746233, objArr);
+                return qf6.a0(null, null, 2131746233, objArr);
             case "REACT_DOC":
-                return of6.a0(null, null, 2131746265, objArr);
+                return qf6.a0(null, null, 2131746265, objArr);
             case "REACT_GEO":
-                return of6.a0(null, null, 2131746262, objArr);
+                return qf6.a0(null, null, 2131746262, objArr);
             case "REACT_GIF":
-                return of6.a0(null, null, 2131746260, objArr);
+                return qf6.a0(null, null, 2131746260, objArr);
             case "CHAT_REACT_GAME":
-                return of6.a0(null, null, 2131746286, objArr);
+                return qf6.a0(null, null, 2131746286, objArr);
             case "CHAT_REACT_POLL":
-                return of6.a0(null, null, 2131746278, objArr);
+                return qf6.a0(null, null, 2131746278, objArr);
             case "CHAT_REACT_QUIZ":
-                return of6.a0(null, null, 2131746276, objArr);
+                return qf6.a0(null, null, 2131746276, objArr);
             case "CHAT_REACT_TEXT":
-                return of6.a0(null, null, 2131746272, objArr);
+                return qf6.a0(null, null, 2131746272, objArr);
             case "CHAT_REACT_TODO":
-                return of6.a0(null, null, 2131746270, objArr);
+                return qf6.a0(null, null, 2131746270, objArr);
             default:
                 return null;
         }
@@ -190,20 +190,20 @@ public class PushListenerController {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$processRemoteMessage$2(int i, TLRPC.TL_updates tL_updates) {
-        yg7.s1(i).X3(tL_updates, false);
+        ah7.s1(i).Z3(tL_updates, false);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$processRemoteMessage$3(int i) {
-        if (xgc.h(i).e() != 0) {
-            xgc.h(i).b();
-            yg7.s1(i).I3(0);
+        if (ygc.h(i).e() != 0) {
+            ygc.h(i).b();
+            ah7.s1(i).K3(0);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static void lambda$processRemoteMessage$4(int i) {
-        ih6 f = ih6.f(i);
+        kh6 f = kh6.f(i);
         if (f.b.isEmpty()) {
             return;
         }
@@ -213,7 +213,7 @@ public class PushListenerController {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$processRemoteMessage$5(int i, long j, int i2) {
-        yg7.s1(i).x4(i2, j, true);
+        ah7.s1(i).z4(i2, j, true);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -224,7 +224,7 @@ public class PushListenerController {
      */
     /* JADX WARN: Code restructure failed: missing block: B:1080:0x072e, code lost:
     
-        if (oj7.a0(r27).n(r12) == false) goto L261;
+        if (pj7.a0(r27).n(r12) == false) goto L261;
      */
     /* JADX WARN: Code restructure failed: missing block: B:125:0x039d, code lost:
     
@@ -366,18 +366,18 @@ public class PushListenerController {
         String G;
         int i14;
         int i15;
-        if (d21.a) {
-            ue4.b(str + " START PROCESSING");
+        if (e21.a) {
+            ve4.b(str + " START PROCESSING");
         }
         try {
             decode = Base64.decode(str2, 8);
             nativeByteBuffer = new NativeByteBuffer(decode.length);
             nativeByteBuffer.writeBytes(decode);
             nativeByteBuffer.position(0);
-            if (lka.l == null) {
-                lka.l = new byte[8];
-                byte[] n = Utilities.n(lka.k);
-                System.arraycopy(n, n.length - 8, lka.l, 0, 8);
+            if (mka.l == null) {
+                mka.l = new byte[8];
+                byte[] n = Utilities.n(mka.k);
+                System.arraycopy(n, n.length - 8, mka.l, 0, 8);
             }
             bArr = new byte[8];
             nativeByteBuffer.readBytes(bArr, true);
@@ -387,23 +387,23 @@ public class PushListenerController {
             str3 = null;
             str4 = null;
         }
-        if (!Arrays.equals(lka.l, bArr)) {
+        if (!Arrays.equals(mka.l, bArr)) {
             onDecryptError();
-            if (d21.a) {
-                ue4.b(String.format(Locale.US, str + " DECRYPT ERROR 2 k1=%s k2=%s, key=%s", Utilities.f(lka.l), Utilities.f(bArr), Utilities.f(lka.k)));
+            if (e21.a) {
+                ve4.b(String.format(Locale.US, str + " DECRYPT ERROR 2 k1=%s k2=%s, key=%s", Utilities.f(mka.l), Utilities.f(bArr), Utilities.f(mka.k)));
             }
             return;
         }
         byte[] bArr2 = new byte[16];
         nativeByteBuffer.readBytes(bArr2, true);
-        sp4 Y3 = sp4.Y(2, true, lka.k, bArr2);
+        up4 Y3 = up4.Y(2, true, mka.k, bArr2);
         Utilities.c(nativeByteBuffer.buffer, (byte[]) Y3.b, (byte[]) Y3.c, false, false, 24, decode.length - 24);
-        byte[] bArr3 = lka.k;
+        byte[] bArr3 = mka.k;
         ByteBuffer byteBuffer = nativeByteBuffer.buffer;
         if (!Utilities.d(bArr2, Utilities.p(bArr3, 96, byteBuffer, 24, byteBuffer.limit()), 8)) {
             onDecryptError();
-            if (d21.a) {
-                ue4.b(String.format(str + " DECRYPT ERROR 3, key = %s", Utilities.f(lka.k)));
+            if (e21.a) {
+                ve4.b(String.format(str + " DECRYPT ERROR 3, key = %s", Utilities.f(mka.k)));
                 return;
             }
             return;
@@ -419,7 +419,7 @@ public class PushListenerController {
                 jSONObject2 = jSONObject.get(GroupCallEngine.NAME_CUSTOM) instanceof JSONObject ? jSONObject.getJSONObject(GroupCallEngine.NAME_CUSTOM) : new JSONObject();
                 Object obj2 = jSONObject.has("user_id") ? jSONObject.get("user_id") : null;
                 if (obj2 == null) {
-                    e = xgc.h(xgc.t0).e();
+                    e = ygc.h(ygc.t0).e();
                 } else if (obj2 instanceof Long) {
                     e = ((Long) obj2).longValue();
                 } else {
@@ -428,11 +428,11 @@ public class PushListenerController {
                     } else if (obj2 instanceof String) {
                         intValue = Utilities.z((String) obj2).intValue();
                     } else {
-                        e = xgc.h(xgc.t0).e();
+                        e = ygc.h(ygc.t0).e();
                     }
                     e = intValue;
                 }
-                int i16 = xgc.t0;
+                int i16 = ygc.t0;
                 i2 = 0;
                 while (true) {
                     if (i2 >= 4) {
@@ -440,7 +440,7 @@ public class PushListenerController {
                         z = false;
                         break;
                     } else {
-                        if (xgc.h(i2).e() == e) {
+                        if (ygc.h(i2).e() == e) {
                             z = true;
                             break;
                         }
@@ -453,9 +453,9 @@ public class PushListenerController {
                 i2 = -1;
                 if (i2 != i) {
                 }
-                if (d21.a) {
+                if (e21.a) {
                 }
-                ue4.f(th);
+                ve4.f(th);
                 return;
             }
         } catch (Throwable th3) {
@@ -464,8 +464,8 @@ public class PushListenerController {
             str3 = null;
         }
         if (!z) {
-            if (d21.a) {
-                ue4.b(str + " ACCOUNT NOT FOUND");
+            if (e21.a) {
+                ve4.b(str + " ACCOUNT NOT FOUND");
             }
             countDownLatch.countDown();
             return;
@@ -479,15 +479,15 @@ public class PushListenerController {
             th = th5;
             str5 = str4;
         }
-        if (!xgc.h(i2).o()) {
-            if (d21.a) {
-                ue4.b(str + " ACCOUNT NOT ACTIVATED");
+        if (!ygc.h(i2).o()) {
+            if (e21.a) {
+                ve4.b(str + " ACCOUNT NOT ACTIVATED");
             }
             countDownLatch.countDown();
             return;
         }
-        if (d21.a) {
-            ue4.b(str + " " + str3);
+        if (e21.a) {
+            ve4.b(str + " " + str3);
         }
         try {
         } catch (Throwable th6) {
@@ -497,7 +497,7 @@ public class PushListenerController {
         switch (str3.hashCode()) {
             case -1963663249:
                 if (str3.equals("SESSION_REVOKE")) {
-                    ol.d3(new dx0(i2, (byte) 11));
+                    pl.e3(new ex0(i2, (byte) 11));
                     countDownLatch.countDown();
                     break;
                 }
@@ -556,18 +556,18 @@ public class PushListenerController {
                         sb.append(j7);
                         sb.append(" custom topicId ");
                         sb.append(i5);
-                        ue4.b(sb.toString());
+                        ve4.b(sb.toString());
                         if (jSONObject3.has("encryption_id")) {
                             str9 = "silent";
                             str10 = "loc_args";
-                            j5 = uh3.E(jSONObject3.getInt("encryption_id"));
+                            j5 = vh3.E(jSONObject3.getInt("encryption_id"));
                         } else {
                             str9 = "silent";
                             str10 = "loc_args";
                         }
                         z2 = !jSONObject3.has("schedule") && jSONObject3.getInt("schedule") == 1;
                         if (j5 == j2 && "ENCRYPTED_MESSAGE".equals(str3)) {
-                            j5 = eu7.o0;
+                            j5 = fu7.o0;
                         }
                         j8 = j5;
                         try {
@@ -582,9 +582,9 @@ public class PushListenerController {
                         i = -1;
                         if (i2 != i) {
                         }
-                        if (d21.a) {
+                        if (e21.a) {
                         }
-                        ue4.f(th);
+                        ve4.f(th);
                         return;
                     }
                 } catch (Throwable th10) {
@@ -605,8 +605,8 @@ public class PushListenerController {
                     } else if ("READ_HISTORY".equals(str3)) {
                         int i17 = jSONObject3.getInt("max_id");
                         ArrayList arrayList = new ArrayList();
-                        if (d21.a) {
-                            ue4.b(str + " received read notification max_id = " + i17 + " for dialogId = " + j8);
+                        if (e21.a) {
+                            ve4.b(str + " received read notification max_id = " + i17 + " for dialogId = " + j8);
                         }
                         if (j3 != j2) {
                             TL_update.TL_updateReadChannelInbox tL_updateReadChannelInbox = new TL_update.TL_updateReadChannelInbox();
@@ -628,29 +628,29 @@ public class PushListenerController {
                             tL_updateReadHistoryInbox.max_id = i17;
                             arrayList.add(tL_updateReadHistoryInbox);
                         }
-                        yg7.s1(i4).W3(arrayList, null, null, false, 0);
+                        ah7.s1(i4).Y3(arrayList, null, null, false, 0);
                     } else if ("READ_STORIES".equals(str3)) {
-                        eu7.l0.c(new ut7(eu7.n(i4), j8, jSONObject3.getInt("max_id"), (byte) 1));
+                        fu7.l0.b(new vt7(fu7.n(i4), j8, jSONObject3.getInt("max_id"), (byte) 1));
                     } else if ("STORY_DELETED".equals(str3)) {
-                        eu7.l0.c(new ut7(eu7.n(i4), j8, jSONObject3.getInt("story_id"), (byte) 0));
+                        fu7.l0.b(new vt7(fu7.n(i4), j8, jSONObject3.getInt("story_id"), (byte) 0));
                     } else if ("MESSAGE_DELETED".equals(str3)) {
                         String[] split = jSONObject3.getString("messages").split(",");
-                        zl6 zl6Var = new zl6();
+                        bm6 bm6Var = new bm6();
                         ArrayList arrayList2 = new ArrayList();
                         for (String str22 : split) {
                             arrayList2.add(Utilities.z(str22));
                         }
-                        zl6Var.k(-j3, arrayList2);
-                        eu7.n(i4).M(zl6Var, false);
-                        yg7.s1(i4).a0(j8, j3, arrayList2);
-                        if (d21.a) {
-                            ue4.b(str + " received " + str3 + " for dialogId = " + j8 + " mids = " + TextUtils.join(",", arrayList2));
+                        bm6Var.k(-j3, arrayList2);
+                        fu7.n(i4).M(bm6Var, false);
+                        ah7.s1(i4).a0(j8, j3, arrayList2);
+                        if (e21.a) {
+                            ve4.b(str + " received " + str3 + " for dialogId = " + j8 + " mids = " + TextUtils.join(",", arrayList2));
                         }
                     } else {
                         long j17 = j6;
                         if ("READ_REACTION".equals(str3)) {
                             String[] split2 = jSONObject3.getString("messages").split(",");
-                            zl6 zl6Var2 = new zl6();
+                            bm6 bm6Var2 = new bm6();
                             ArrayList arrayList3 = new ArrayList();
                             SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
                             for (String str23 : split2) {
@@ -659,11 +659,11 @@ public class PushListenerController {
                                 arrayList3.add(z17);
                                 sparseBooleanArray.put(intValue2, false);
                             }
-                            zl6Var2.k(-j3, arrayList3);
-                            eu7.n(i4).M(zl6Var2, true);
-                            yg7.s1(i4).N(j8, i5, sparseBooleanArray, true);
-                            if (d21.a) {
-                                ue4.b(str + " received " + str3 + " for dialogId = " + j8 + " mids = " + TextUtils.join(",", arrayList3));
+                            bm6Var2.k(-j3, arrayList3);
+                            fu7.n(i4).M(bm6Var2, true);
+                            ah7.s1(i4).N(j8, i5, sparseBooleanArray, true);
+                            if (e21.a) {
+                                ve4.b(str + " received " + str3 + " for dialogId = " + j8 + " mids = " + TextUtils.join(",", arrayList3));
                             }
                         } else if (!TextUtils.isEmpty(str3)) {
                             if (jSONObject3.has("msg_id")) {
@@ -687,10 +687,10 @@ public class PushListenerController {
                                     }
                                 } else {
                                     j12 = j3;
-                                    Integer num = (Integer) yg7.s1(i4).P.get(Long.valueOf(j8));
+                                    Integer num = (Integer) ah7.s1(i4).R.get(Long.valueOf(j8));
                                     if (num == null) {
-                                        num = Integer.valueOf(oj7.a0(i4).U(j8, false));
-                                        yg7.s1(i4).P.put(Long.valueOf(j8), num);
+                                        num = Integer.valueOf(pj7.a0(i4).U(j8, false));
+                                        ah7.s1(i4).R.put(Long.valueOf(j8), num);
                                     }
                                     z3 = i7 > num.intValue();
                                 }
@@ -779,15 +779,15 @@ public class PushListenerController {
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
                                                         if (str3.equals(obj)) {
-                                                            str20 = of6.L0(2131744234);
+                                                            str20 = qf6.L0(2131744232);
                                                             z15 = false;
                                                             i11 = i18;
                                                             str18 = str27;
                                                             str19 = null;
                                                             break;
                                                         }
-                                                        if (d21.a) {
-                                                            ue4.l("unhandled loc_key = " + str3);
+                                                        if (e21.a) {
+                                                            ve4.l("unhandled loc_key = " + str3);
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -800,7 +800,7 @@ public class PushListenerController {
                                                         if (!str3.equals("MESSAGE_GAME_SCORE")) {
                                                             z14 = false;
                                                             obj = "STORY_NOTEXT";
-                                                            if (d21.a) {
+                                                            if (e21.a) {
                                                             }
                                                             z15 = z14;
                                                             i11 = i10;
@@ -810,7 +810,7 @@ public class PushListenerController {
                                                             break;
                                                         }
                                                         z14 = false;
-                                                        Y2 = of6.Y(2131747718, "NotificationMessageGameScored", strArr2[0], strArr2[1], strArr2[2]);
+                                                        Y2 = qf6.Y(2131747718, "NotificationMessageGameScored", strArr2[0], strArr2[1], strArr2[2]);
                                                         z15 = false;
                                                         i11 = i10;
                                                         str18 = str27;
@@ -821,8 +821,8 @@ public class PushListenerController {
                                                     case -2091498420:
                                                         i5 = i4;
                                                         if (str3.equals("CHANNEL_MESSAGE_CONTACT")) {
-                                                            Y = of6.Y(2131752337, "ChannelMessageContact2", strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131753964);
+                                                            Y = qf6.Y(2131752337, "ChannelMessageContact2", strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131753964);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -834,7 +834,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -850,11 +850,11 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         if (str3.equals("MESSAGE_STICKER")) {
                                                             if (strArr2.length <= 1 || TextUtils.isEmpty(strArr2[1])) {
-                                                                Y = of6.Y(2131747671, "NotificationMessageSticker", strArr2[0]);
-                                                                L0 = of6.L0(2131753921);
+                                                                Y = qf6.Y(2131747671, "NotificationMessageSticker", strArr2[0]);
+                                                                L0 = qf6.L0(2131753921);
                                                             } else {
-                                                                Y = of6.Y(2131747670, "NotificationMessageStickerEmoji", strArr2[0], strArr2[1]);
-                                                                L0 = strArr2[1] + str28 + of6.L0(2131753921);
+                                                                Y = qf6.Y(2131747670, "NotificationMessageStickerEmoji", strArr2[0], strArr2[1]);
+                                                                L0 = strArr2[1] + str28 + qf6.L0(2131753921);
                                                             }
                                                             i11 = i10;
                                                             str18 = str27;
@@ -867,7 +867,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -878,7 +878,7 @@ public class PushListenerController {
                                                     case -2023218804:
                                                         i5 = i4;
                                                         if (str3.equals("CHANNEL_MESSAGE_VIDEOS")) {
-                                                            Y2 = of6.Y(2131752335, "ChannelMessageFew", strArr2[0], of6.G(Utilities.z(strArr2[1]).intValue(), "Videos", new Object[0]));
+                                                            Y2 = qf6.Y(2131752335, "ChannelMessageFew", strArr2[0], qf6.G(Utilities.z(strArr2[1]).intValue(), "Videos", new Object[0]));
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -890,7 +890,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -901,8 +901,8 @@ public class PushListenerController {
                                                     case -1979538588:
                                                         i5 = i4;
                                                         if (str3.equals("CHANNEL_MESSAGE_DOC")) {
-                                                            Y = of6.Y(2131752336, "ChannelMessageDocument", strArr2[0]);
-                                                            L0 = of6.L0(2131753960);
+                                                            Y = qf6.Y(2131752336, "ChannelMessageDocument", strArr2[0]);
+                                                            L0 = qf6.L0(2131753960);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -914,7 +914,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -925,8 +925,8 @@ public class PushListenerController {
                                                     case -1979536003:
                                                         i5 = i4;
                                                         if (str3.equals("CHANNEL_MESSAGE_GEO")) {
-                                                            Y = of6.Y(2131752332, "ChannelMessageMap", strArr2[0]);
-                                                            L0 = of6.L0(2131753946);
+                                                            Y = qf6.Y(2131752332, "ChannelMessageMap", strArr2[0]);
+                                                            L0 = qf6.L0(2131753946);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -938,7 +938,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -949,8 +949,8 @@ public class PushListenerController {
                                                     case -1979535888:
                                                         i5 = i4;
                                                         if (str3.equals("CHANNEL_MESSAGE_GIF")) {
-                                                            Y = of6.Y(2131752334, "ChannelMessageGIF", strArr2[0]);
-                                                            L0 = of6.L0(2131753956);
+                                                            Y = qf6.Y(2131752334, "ChannelMessageGIF", strArr2[0]);
+                                                            L0 = qf6.L0(2131753956);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -962,7 +962,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -973,7 +973,7 @@ public class PushListenerController {
                                                     case -1969004705:
                                                         i5 = i4;
                                                         if (str3.equals("CHAT_ADD_MEMBER")) {
-                                                            Y2 = of6.Y(2131747748, "NotificationGroupAddMember", strArr2[0], strArr2[1], strArr2[2]);
+                                                            Y2 = qf6.Y(2131747748, "NotificationGroupAddMember", strArr2[0], strArr2[1], strArr2[2]);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -985,7 +985,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -996,7 +996,7 @@ public class PushListenerController {
                                                     case -1946699248:
                                                         i5 = i4;
                                                         if (str3.equals("CHAT_JOINED")) {
-                                                            Y2 = of6.Y(2131747746, "NotificationGroupAddSelfMega", strArr2[0], strArr2[1]);
+                                                            Y2 = qf6.Y(2131747746, "NotificationGroupAddSelfMega", strArr2[0], strArr2[1]);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -1008,7 +1008,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1019,7 +1019,7 @@ public class PushListenerController {
                                                     case -1891964556:
                                                         i5 = i4;
                                                         if (str3.equals("CHAT_MESSAGE_TODO_APPEND")) {
-                                                            Y2 = of6.Z(2131747695, strArr2[0], strArr2[1], strArr2[2]);
+                                                            Y2 = qf6.Z(2131747695, strArr2[0], strArr2[1], strArr2[2]);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -1031,7 +1031,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1047,8 +1047,8 @@ public class PushListenerController {
                                                             } catch (Exception unused) {
                                                                 i13 = 1;
                                                             }
-                                                            Y = of6.Z(2131747724, strArr2[0], strArr2[1], of6.G(i13, "AmongWinners", new Object[0]), strArr2[3]);
-                                                            L0 = of6.L0(2131753477);
+                                                            Y = qf6.Z(2131747724, strArr2[0], strArr2[1], qf6.G(i13, "AmongWinners", new Object[0]), strArr2[3]);
+                                                            L0 = qf6.L0(2131753477);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -1060,7 +1060,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1071,7 +1071,7 @@ public class PushListenerController {
                                                     case -1717283471:
                                                         i5 = i4;
                                                         if (str3.equals("CHAT_REQ_JOINED")) {
-                                                            Y2 = of6.Y(2131743410, "UserAcceptedToGroupPushWithGroup", strArr2[0], strArr2[1]);
+                                                            Y2 = qf6.Y(2131743408, "UserAcceptedToGroupPushWithGroup", strArr2[0], strArr2[1]);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -1083,7 +1083,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1094,7 +1094,7 @@ public class PushListenerController {
                                                     case -1646640058:
                                                         i5 = i4;
                                                         if (str3.equals("CHAT_VOICECHAT_START")) {
-                                                            Y2 = of6.Y(2131747744, "NotificationGroupCreatedCall", strArr2[0], strArr2[1]);
+                                                            Y2 = qf6.Y(2131747744, "NotificationGroupCreatedCall", strArr2[0], strArr2[1]);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -1106,7 +1106,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1118,8 +1118,8 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         if (str3.equals("PINNED_PAID_MEDIA")) {
                                                             int parseInt = Integer.parseInt(strArr2[1]);
-                                                            reactedText = of6.G(parseInt, "NotificationPinnedPaidMedia", strArr2[0]);
-                                                            str19 = of6.G(parseInt, "NotificationPinnedPaidMedia", strArr2[0]);
+                                                            reactedText = qf6.G(parseInt, "NotificationPinnedPaidMedia", strArr2[0]);
+                                                            str19 = qf6.G(parseInt, "NotificationPinnedPaidMedia", strArr2[0]);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             obj = "STORY_NOTEXT";
@@ -1129,7 +1129,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1140,7 +1140,7 @@ public class PushListenerController {
                                                     case -1528047021:
                                                         i5 = i4;
                                                         if (str3.equals("CHAT_MESSAGES")) {
-                                                            Y2 = of6.Y(2131747745, "NotificationGroupAlbum", strArr2[0], strArr2[1]);
+                                                            Y2 = qf6.Y(2131747745, "NotificationGroupAlbum", strArr2[0], strArr2[1]);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -1152,7 +1152,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1163,8 +1163,8 @@ public class PushListenerController {
                                                     case -1507149394:
                                                         i5 = i4;
                                                         if (str3.equals("MESSAGE_RECURRING_PAY")) {
-                                                            Y = of6.Y(2131747681, "NotificationMessageRecurringPay", strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131747112);
+                                                            Y = qf6.Y(2131747681, "NotificationMessageRecurringPay", strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131747112);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -1176,7 +1176,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1187,8 +1187,8 @@ public class PushListenerController {
                                                     case -1493579426:
                                                         i5 = i4;
                                                         if (str3.equals("MESSAGE_AUDIO")) {
-                                                            Y = of6.Z(2131747728, strArr2[0]);
-                                                            L0 = of6.L0(2131753967);
+                                                            Y = qf6.Z(2131747728, strArr2[0]);
+                                                            L0 = qf6.L0(2131753967);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -1200,7 +1200,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1214,8 +1214,8 @@ public class PushListenerController {
                                                     case -1480102982:
                                                         i5 = i4;
                                                         if (str3.equals("MESSAGE_PHOTO")) {
-                                                            Y = of6.Y(2131747684, "NotificationMessagePhoto", strArr2[0]);
-                                                            L0 = of6.L0(2131753933);
+                                                            Y = qf6.Y(2131747684, "NotificationMessagePhoto", strArr2[0]);
+                                                            L0 = qf6.L0(2131753933);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -1227,7 +1227,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1238,8 +1238,8 @@ public class PushListenerController {
                                                     case -1478041834:
                                                         i5 = i4;
                                                         if (str3.equals("MESSAGE_ROUND")) {
-                                                            Y = of6.Y(2131747680, "NotificationMessageRound", strArr2[0]);
-                                                            L0 = of6.L0(2131753926);
+                                                            Y = qf6.Y(2131747680, "NotificationMessageRound", strArr2[0]);
+                                                            L0 = qf6.L0(2131753926);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -1251,7 +1251,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1262,8 +1262,8 @@ public class PushListenerController {
                                                     case -1476974979:
                                                         i5 = i4;
                                                         if (str3.equals("MESSAGE_STORY")) {
-                                                            Y = of6.Y(2131747645, "NotificationStory", strArr2[0]);
-                                                            L0 = of6.L0(2131744378);
+                                                            Y = qf6.Y(2131747645, "NotificationStory", strArr2[0]);
+                                                            L0 = qf6.L0(2131744376);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -1275,7 +1275,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1286,8 +1286,8 @@ public class PushListenerController {
                                                     case -1474543101:
                                                         i5 = i4;
                                                         if (str3.equals("MESSAGE_VIDEO")) {
-                                                            Y = of6.Y(2131747660, "NotificationMessageVideo", strArr2[0]);
-                                                            L0 = of6.L0(2131753918);
+                                                            Y = qf6.Y(2131747660, "NotificationMessageVideo", strArr2[0]);
+                                                            L0 = qf6.L0(2131753918);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -1299,7 +1299,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1321,7 +1321,7 @@ public class PushListenerController {
                                                         }
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1334,7 +1334,7 @@ public class PushListenerController {
                                                             i5 = i4;
                                                             VoIPGroupNotification.hideByCallId(a.b, i5, jSONObject9.getLong("call_id"));
                                                             int parseInt2 = Integer.parseInt(strArr2[1]);
-                                                            Y2 = parseInt2 <= 0 ? of6.Z(2131747834, strArr2[0]) : of6.J(parseInt2, "NotificationActionMissedCallConferenceOther", strArr2[0]);
+                                                            Y2 = parseInt2 <= 0 ? qf6.Z(2131747834, strArr2[0]) : qf6.J(parseInt2, "NotificationActionMissedCallConferenceOther", strArr2[0]);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -1347,7 +1347,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1357,8 +1357,8 @@ public class PushListenerController {
                                                         break;
                                                     case -1374906292:
                                                         if (str3.equals("ENCRYPTED_MESSAGE")) {
-                                                            Y2 = of6.L0(2131742381);
-                                                            str18 = of6.L0(2131745408);
+                                                            Y2 = qf6.L0(2131742379);
+                                                            str18 = qf6.L0(2131745406);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             z14 = false;
@@ -1371,7 +1371,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1381,7 +1381,7 @@ public class PushListenerController {
                                                         break;
                                                     case -1372940586:
                                                         if (str3.equals("CHAT_RETURNED")) {
-                                                            Y2 = of6.Y(2131747747, "NotificationGroupAddSelf", strArr2[0], strArr2[1]);
+                                                            Y2 = qf6.Y(2131747747, "NotificationGroupAddSelf", strArr2[0], strArr2[1]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1395,7 +1395,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1405,7 +1405,7 @@ public class PushListenerController {
                                                         break;
                                                     case -1264245338:
                                                         if (str3.equals("PINNED_INVOICE")) {
-                                                            Y2 = j8 > j2 ? of6.Z(2131747807, strArr2[0], strArr2[1]) : z6 ? of6.Z(2131747809, strArr2[0], strArr2[1]) : of6.Z(2131747808, strArr2[0]);
+                                                            Y2 = j8 > j2 ? qf6.Z(2131747807, strArr2[0], strArr2[1]) : z6 ? qf6.Z(2131747809, strArr2[0], strArr2[1]) : qf6.Z(2131747808, strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1419,7 +1419,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1429,7 +1429,7 @@ public class PushListenerController {
                                                         break;
                                                     case -1236154001:
                                                         if (str3.equals("CHANNEL_MESSAGE_DOCS")) {
-                                                            Y2 = of6.Y(2131752335, "ChannelMessageFew", strArr2[0], of6.G(Utilities.z(strArr2[1]).intValue(), "Files", new Object[0]));
+                                                            Y2 = qf6.Y(2131752335, "ChannelMessageFew", strArr2[0], qf6.G(Utilities.z(strArr2[1]).intValue(), "Files", new Object[0]));
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1443,7 +1443,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1453,7 +1453,7 @@ public class PushListenerController {
                                                         break;
                                                     case -1236086700:
                                                         if (str3.equals("CHANNEL_MESSAGE_FWDS")) {
-                                                            Y2 = of6.Y(2131752335, "ChannelMessageFew", strArr2[0], of6.G(Utilities.z(strArr2[1]).intValue(), "ForwardedMessageCount", new Object[0]).toLowerCase());
+                                                            Y2 = qf6.Y(2131752335, "ChannelMessageFew", strArr2[0], qf6.G(Utilities.z(strArr2[1]).intValue(), "ForwardedMessageCount", new Object[0]).toLowerCase());
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1467,7 +1467,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1477,8 +1477,8 @@ public class PushListenerController {
                                                         break;
                                                     case -1236077786:
                                                         if (str3.equals("CHANNEL_MESSAGE_GAME")) {
-                                                            Y = of6.Y(2131747719, "NotificationMessageGame", strArr2[0]);
-                                                            L0 = of6.L0(2131753957);
+                                                            Y = qf6.Y(2131747719, "NotificationMessageGame", strArr2[0]);
+                                                            L0 = qf6.L0(2131753957);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1492,7 +1492,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1502,8 +1502,8 @@ public class PushListenerController {
                                                         break;
                                                     case -1235796237:
                                                         if (str3.equals("CHANNEL_MESSAGE_POLL")) {
-                                                            Y = of6.Z(2131752328, strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131746899);
+                                                            Y = qf6.Z(2131752328, strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131746899);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1517,7 +1517,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1527,8 +1527,8 @@ public class PushListenerController {
                                                         break;
                                                     case -1235760759:
                                                         if (str3.equals("CHANNEL_MESSAGE_QUIZ")) {
-                                                            Y = of6.Y(2131752327, "ChannelMessageQuiz2", strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131746159);
+                                                            Y = qf6.Y(2131752327, "ChannelMessageQuiz2", strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131746159);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1542,7 +1542,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1554,8 +1554,8 @@ public class PushListenerController {
                                                         break;
                                                     case -1235677318:
                                                         if (str3.equals("CHANNEL_MESSAGE_TODO")) {
-                                                            Y = of6.Z(2131752323, strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131743748);
+                                                            Y = qf6.Z(2131752323, strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131743746);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1569,7 +1569,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1579,8 +1579,8 @@ public class PushListenerController {
                                                         break;
                                                     case -1198046100:
                                                         if (str3.equals("MESSAGE_VIDEO_SECRET")) {
-                                                            Y = of6.Y(2131747678, "NotificationMessageSDVideo", strArr2[0]);
-                                                            L0 = of6.L0(2131753961);
+                                                            Y = qf6.Y(2131747678, "NotificationMessageSDVideo", strArr2[0]);
+                                                            L0 = qf6.L0(2131753961);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1594,7 +1594,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1604,8 +1604,8 @@ public class PushListenerController {
                                                         break;
                                                     case -1124254527:
                                                         if (str3.equals("CHAT_MESSAGE_CONTACT")) {
-                                                            Y = of6.Y(2131747713, "NotificationMessageGroupContact2", strArr2[0], strArr2[1], strArr2[2]);
-                                                            L0 = of6.L0(2131753964);
+                                                            Y = qf6.Y(2131747713, "NotificationMessageGroupContact2", strArr2[0], strArr2[1], strArr2[2]);
+                                                            L0 = qf6.L0(2131753964);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1619,7 +1619,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1629,7 +1629,7 @@ public class PushListenerController {
                                                         break;
                                                     case -1085137927:
                                                         if (str3.equals("PINNED_GAME")) {
-                                                            Y2 = j8 > j2 ? of6.Z(2131747819, strArr2[0], strArr2[1]) : z6 ? of6.Z(2131747824, strArr2[0], strArr2[1]) : of6.Z(2131747823, strArr2[0]);
+                                                            Y2 = j8 > j2 ? qf6.Z(2131747819, strArr2[0], strArr2[1]) : z6 ? qf6.Z(2131747824, strArr2[0], strArr2[1]) : qf6.Z(2131747823, strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1643,7 +1643,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1653,7 +1653,7 @@ public class PushListenerController {
                                                         break;
                                                     case -1084856378:
                                                         if (str3.equals("PINNED_POLL")) {
-                                                            Y2 = j8 > j2 ? of6.Z(2131747795, strArr2[0], strArr2[1]) : z6 ? of6.Z(2131747797, strArr2[0], strArr2[2], strArr2[1]) : of6.Z(2131747796, strArr2[0], strArr2[1]);
+                                                            Y2 = j8 > j2 ? qf6.Z(2131747795, strArr2[0], strArr2[1]) : z6 ? qf6.Z(2131747797, strArr2[0], strArr2[2], strArr2[1]) : qf6.Z(2131747796, strArr2[0], strArr2[1]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1667,7 +1667,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1677,7 +1677,7 @@ public class PushListenerController {
                                                         break;
                                                     case -1084820900:
                                                         if (str3.equals("PINNED_QUIZ")) {
-                                                            Y2 = j8 > j2 ? of6.Z(2131747792, strArr2[0], strArr2[1]) : z6 ? of6.Z(2131747794, strArr2[0], strArr2[2], strArr2[1]) : of6.Z(2131747793, strArr2[0], strArr2[1]);
+                                                            Y2 = j8 > j2 ? qf6.Z(2131747792, strArr2[0], strArr2[1]) : z6 ? qf6.Z(2131747794, strArr2[0], strArr2[2], strArr2[1]) : qf6.Z(2131747793, strArr2[0], strArr2[1]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1691,7 +1691,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1701,7 +1701,7 @@ public class PushListenerController {
                                                         break;
                                                     case -1084746444:
                                                         if (str3.equals("PINNED_TEXT")) {
-                                                            Y2 = j8 > j2 ? of6.Y(2131747780, "NotificationActionPinnedTextUser", strArr2[0], strArr2[1]) : z6 ? of6.Y(2131747782, "NotificationActionPinnedText", strArr2[0], strArr2[1], strArr2[2]) : of6.Y(2131747781, "NotificationActionPinnedTextChannel", strArr2[0], strArr2[1]);
+                                                            Y2 = j8 > j2 ? qf6.Y(2131747780, "NotificationActionPinnedTextUser", strArr2[0], strArr2[1]) : z6 ? qf6.Y(2131747782, "NotificationActionPinnedText", strArr2[0], strArr2[1], strArr2[2]) : qf6.Y(2131747781, "NotificationActionPinnedTextChannel", strArr2[0], strArr2[1]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1715,7 +1715,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1725,7 +1725,7 @@ public class PushListenerController {
                                                         break;
                                                     case -1084737459:
                                                         if (str3.equals("PINNED_TODO")) {
-                                                            Y2 = j8 > j2 ? of6.Z(2131747777, strArr2[0], strArr2[1]) : z6 ? of6.Z(2131747779, strArr2[0], strArr2[2], strArr2[1]) : of6.Z(2131747778, strArr2[0], strArr2[1]);
+                                                            Y2 = j8 > j2 ? qf6.Z(2131747777, strArr2[0], strArr2[1]) : z6 ? qf6.Z(2131747779, strArr2[0], strArr2[2], strArr2[1]) : qf6.Z(2131747778, strArr2[0], strArr2[1]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1739,7 +1739,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1749,7 +1749,7 @@ public class PushListenerController {
                                                         break;
                                                     case -947756761:
                                                         if (str3.equals("CHANNEL_MESSAGE_TODO_DONE")) {
-                                                            Y2 = of6.Z(2131752321, strArr2[0], strArr2[2]);
+                                                            Y2 = qf6.Z(2131752321, strArr2[0], strArr2[2]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1763,7 +1763,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1773,7 +1773,7 @@ public class PushListenerController {
                                                         break;
                                                     case -891852842:
                                                         if (str3.equals("STORY_HIDDEN_AUTHOR")) {
-                                                            G = of6.G(1, "StoryNotificationHidden", new Object[0]);
+                                                            G = qf6.G(1, "StoryNotificationHidden", new Object[0]);
                                                             str20 = G;
                                                             i5 = i4;
                                                             i11 = i18;
@@ -1787,7 +1787,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1797,7 +1797,7 @@ public class PushListenerController {
                                                         break;
                                                     case -819729482:
                                                         if (str3.equals("PINNED_STICKER")) {
-                                                            Y2 = j8 > j2 ? (strArr2.length <= 1 || TextUtils.isEmpty(strArr2[1])) ? of6.Y(2131747783, "NotificationActionPinnedStickerUser", strArr2[0]) : of6.Y(2131747784, "NotificationActionPinnedStickerEmojiUser", strArr2[0], strArr2[1]) : z6 ? (strArr2.length <= 2 || TextUtils.isEmpty(strArr2[2])) ? of6.Y(2131747788, "NotificationActionPinnedSticker", strArr2[0], strArr2[1]) : of6.Y(2131747786, "NotificationActionPinnedStickerEmoji", strArr2[0], strArr2[2], strArr2[1]) : (strArr2.length <= 1 || TextUtils.isEmpty(strArr2[1])) ? of6.Y(2131747787, "NotificationActionPinnedStickerChannel", strArr2[0]) : of6.Y(2131747785, "NotificationActionPinnedStickerEmojiChannel", strArr2[0], strArr2[1]);
+                                                            Y2 = j8 > j2 ? (strArr2.length <= 1 || TextUtils.isEmpty(strArr2[1])) ? qf6.Y(2131747783, "NotificationActionPinnedStickerUser", strArr2[0]) : qf6.Y(2131747784, "NotificationActionPinnedStickerEmojiUser", strArr2[0], strArr2[1]) : z6 ? (strArr2.length <= 2 || TextUtils.isEmpty(strArr2[2])) ? qf6.Y(2131747788, "NotificationActionPinnedSticker", strArr2[0], strArr2[1]) : qf6.Y(2131747786, "NotificationActionPinnedStickerEmoji", strArr2[0], strArr2[2], strArr2[1]) : (strArr2.length <= 1 || TextUtils.isEmpty(strArr2[1])) ? qf6.Y(2131747787, "NotificationActionPinnedStickerChannel", strArr2[0]) : qf6.Y(2131747785, "NotificationActionPinnedStickerEmojiChannel", strArr2[0], strArr2[1]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1811,7 +1811,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1824,8 +1824,8 @@ public class PushListenerController {
                                                     case -706345256:
                                                         if (str3.equals("MESSAGE_UNIQUE_STARGIFT")) {
                                                             str14 = strArr2[0];
-                                                            Y = of6.Z(2131747666, str14);
-                                                            L0 = of6.L0(2131749834);
+                                                            Y = qf6.Z(2131747666, str14);
+                                                            L0 = qf6.L0(2131749834);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1839,7 +1839,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1851,11 +1851,11 @@ public class PushListenerController {
                                                         String str29 = str7;
                                                         if (str3.equals("CHANNEL_MESSAGE_STICKER")) {
                                                             if (strArr2.length <= 1 || TextUtils.isEmpty(strArr2[1])) {
-                                                                Y = of6.Y(2131752325, "ChannelMessageSticker", strArr2[0]);
-                                                                L0 = of6.L0(2131753921);
+                                                                Y = qf6.Y(2131752325, "ChannelMessageSticker", strArr2[0]);
+                                                                L0 = qf6.L0(2131753921);
                                                             } else {
-                                                                Y = of6.Y(2131752324, "ChannelMessageStickerEmoji", strArr2[0], strArr2[1]);
-                                                                L0 = strArr2[1] + str29 + of6.L0(2131753921);
+                                                                Y = qf6.Y(2131752324, "ChannelMessageStickerEmoji", strArr2[0], strArr2[1]);
+                                                                L0 = strArr2[1] + str29 + qf6.L0(2131753921);
                                                             }
                                                             i5 = i4;
                                                             i11 = i10;
@@ -1870,7 +1870,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1880,7 +1880,7 @@ public class PushListenerController {
                                                         break;
                                                     case -590403924:
                                                         if (str3.equals("PINNED_GAME_SCORE")) {
-                                                            Y2 = j8 > j2 ? of6.Z(2131747820, strArr2[0], strArr2[1]) : z6 ? of6.Z(2131747822, strArr2[0], strArr2[1]) : of6.Z(2131747821, strArr2[0]);
+                                                            Y2 = j8 > j2 ? qf6.Z(2131747820, strArr2[0], strArr2[1]) : z6 ? qf6.Z(2131747822, strArr2[0], strArr2[1]) : qf6.Z(2131747821, strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1894,7 +1894,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1904,7 +1904,7 @@ public class PushListenerController {
                                                         break;
                                                     case -589196239:
                                                         if (str3.equals("PINNED_DOC")) {
-                                                            Y2 = j8 > j2 ? of6.Y(2131747825, "NotificationActionPinnedFileUser", strArr2[0], strArr2[1]) : z6 ? of6.Y(2131747827, "NotificationActionPinnedFile", strArr2[0], strArr2[1]) : of6.Y(2131747826, "NotificationActionPinnedFileChannel", strArr2[0]);
+                                                            Y2 = j8 > j2 ? qf6.Y(2131747825, "NotificationActionPinnedFileUser", strArr2[0], strArr2[1]) : z6 ? qf6.Y(2131747827, "NotificationActionPinnedFile", strArr2[0], strArr2[1]) : qf6.Y(2131747826, "NotificationActionPinnedFileChannel", strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1918,7 +1918,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1928,7 +1928,7 @@ public class PushListenerController {
                                                         break;
                                                     case -589193654:
                                                         if (str3.equals("PINNED_GEO")) {
-                                                            Y2 = j8 > j2 ? of6.Z(2131747813, strArr2[0], strArr2[1]) : z6 ? of6.Z(2131747818, strArr2[0], strArr2[1]) : of6.Z(2131747817, strArr2[0]);
+                                                            Y2 = j8 > j2 ? qf6.Z(2131747813, strArr2[0], strArr2[1]) : z6 ? qf6.Z(2131747818, strArr2[0], strArr2[1]) : qf6.Z(2131747817, strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1942,7 +1942,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1952,7 +1952,7 @@ public class PushListenerController {
                                                         break;
                                                     case -589193539:
                                                         if (str3.equals("PINNED_GIF")) {
-                                                            Y2 = j8 > j2 ? of6.Z(2131747810, strArr2[0], strArr2[1]) : z6 ? of6.Z(2131747812, strArr2[0], strArr2[1]) : of6.Z(2131747811, strArr2[0]);
+                                                            Y2 = j8 > j2 ? qf6.Z(2131747810, strArr2[0], strArr2[1]) : z6 ? qf6.Z(2131747812, strArr2[0], strArr2[1]) : qf6.Z(2131747811, strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1966,7 +1966,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -1978,8 +1978,8 @@ public class PushListenerController {
                                                         break;
                                                     case -455004278:
                                                         if (str3.equals("MESSAGE_WALLPAPER")) {
-                                                            Y = of6.Y(2131754557, "ActionSetWallpaperForThisChat", strArr2[0]);
-                                                            L0 = of6.L0(2131742497);
+                                                            Y = qf6.Y(2131754557, "ActionSetWallpaperForThisChat", strArr2[0]);
+                                                            L0 = qf6.L0(2131742495);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -1993,7 +1993,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2016,7 +2016,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2026,7 +2026,7 @@ public class PushListenerController {
                                                         break;
                                                     case -412748110:
                                                         if (str3.equals("CHAT_DELETE_YOU")) {
-                                                            Y2 = of6.Y(2131747737, "NotificationGroupKickYou", strArr2[0], strArr2[1]);
+                                                            Y2 = qf6.Y(2131747737, "NotificationGroupKickYou", strArr2[0], strArr2[1]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2040,7 +2040,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2050,7 +2050,7 @@ public class PushListenerController {
                                                         break;
                                                     case -346082433:
                                                         if (str3.equals("CHANNEL_MESSAGE_TODO_APPEND")) {
-                                                            Y2 = of6.Z(2131752322, strArr2[0], strArr2[2]);
+                                                            Y2 = qf6.Z(2131752322, strArr2[0], strArr2[2]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2064,7 +2064,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2074,8 +2074,8 @@ public class PushListenerController {
                                                         break;
                                                     case -242433887:
                                                         if (str3.equals("MESSAGE_SAME_WALLPAPER")) {
-                                                            Y = of6.Y(2131754560, "ActionSetSameWallpaperForThisChat", strArr2[0]);
-                                                            L0 = of6.L0(2131742495);
+                                                            Y = qf6.Y(2131754560, "ActionSetSameWallpaperForThisChat", strArr2[0]);
+                                                            L0 = qf6.L0(2131742493);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2089,7 +2089,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2099,8 +2099,8 @@ public class PushListenerController {
                                                         break;
                                                     case -228518075:
                                                         if (str3.equals("MESSAGE_GEOLIVE")) {
-                                                            Y = of6.Y(2131747691, "NotificationMessageLiveLocation", strArr2[0]);
-                                                            L0 = of6.L0(2131753951);
+                                                            Y = qf6.Y(2131747691, "NotificationMessageLiveLocation", strArr2[0]);
+                                                            L0 = qf6.L0(2131753951);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2114,7 +2114,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2137,7 +2137,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2147,8 +2147,8 @@ public class PushListenerController {
                                                         break;
                                                     case -115582002:
                                                         if (str3.equals("CHAT_MESSAGE_INVOICE")) {
-                                                            Y = of6.Y(2131747708, "NotificationMessageGroupInvoice", strArr2[0], strArr2[1], strArr2[2]);
-                                                            L0 = of6.L0(2131747112);
+                                                            Y = qf6.Y(2131747708, "NotificationMessageGroupInvoice", strArr2[0], strArr2[1], strArr2[2]);
+                                                            L0 = qf6.L0(2131747112);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2162,7 +2162,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2185,7 +2185,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2208,7 +2208,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2218,7 +2218,7 @@ public class PushListenerController {
                                                         break;
                                                     case -107572034:
                                                         if (str3.equals("MESSAGE_SCREENSHOT")) {
-                                                            Y2 = of6.L0(2131754528).replace("un1", strArr2[0]);
+                                                            Y2 = qf6.L0(2131754528).replace("un1", strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2232,7 +2232,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2242,7 +2242,7 @@ public class PushListenerController {
                                                         break;
                                                     case -77243824:
                                                         if (str3.equals("MESSAGE_SUGGEST_BIRTHDAY")) {
-                                                            Y2 = of6.Z(2131747669, strArr2[0]);
+                                                            Y2 = qf6.Z(2131747669, strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2256,7 +2256,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2266,7 +2266,7 @@ public class PushListenerController {
                                                         break;
                                                     case -40534265:
                                                         if (str3.equals("CHAT_DELETE_MEMBER")) {
-                                                            Y2 = of6.Y(2131747738, "NotificationGroupKickMember", strArr2[0], strArr2[1], strArr2.length <= 2 ? str8 : strArr2[2]);
+                                                            Y2 = qf6.Y(2131747738, "NotificationGroupKickMember", strArr2[0], strArr2[1], strArr2.length <= 2 ? str8 : strArr2[2]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2280,7 +2280,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2291,8 +2291,8 @@ public class PushListenerController {
                                                     case -35560251:
                                                         if (str3.equals("CHANNEL_MESSAGE_PAID_MEDIA")) {
                                                             int parseInt3 = Integer.parseInt(strArr2[1]);
-                                                            Y = of6.G(parseInt3, "NotificationChannelMessagePaidMedia", strArr2[0]);
-                                                            L0 = of6.G(parseInt3, "NotificationPaidMedia", new Object[0]);
+                                                            Y = qf6.G(parseInt3, "NotificationChannelMessagePaidMedia", strArr2[0]);
+                                                            L0 = qf6.G(parseInt3, "NotificationPaidMedia", new Object[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2306,7 +2306,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2329,7 +2329,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2340,7 +2340,7 @@ public class PushListenerController {
                                                     case 65254746:
                                                         if (str3.equals("CHAT_ADD_YOU")) {
                                                             i5 = i4;
-                                                            Y2 = of6.Y(2131747731, "NotificationInvitedToGroup", strArr2[0], strArr2[1]);
+                                                            Y2 = qf6.Y(2131747731, "NotificationInvitedToGroup", strArr2[0], strArr2[1]);
                                                             i11 = i10;
                                                             str18 = str27;
                                                             z14 = false;
@@ -2353,7 +2353,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2363,7 +2363,7 @@ public class PushListenerController {
                                                         break;
                                                     case 120441350:
                                                         if (str3.equals("PINNED_GIVEAWAY")) {
-                                                            Y2 = of6.Z(2131747655, strArr2[0]);
+                                                            Y2 = qf6.Z(2131747655, strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2377,7 +2377,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2387,7 +2387,7 @@ public class PushListenerController {
                                                         break;
                                                     case 141040782:
                                                         if (str3.equals("CHAT_LEFT")) {
-                                                            Y2 = of6.Y(2131747736, "NotificationGroupLeftMember", strArr2[0], strArr2[1]);
+                                                            Y2 = qf6.Y(2131747736, "NotificationGroupLeftMember", strArr2[0], strArr2[1]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2401,7 +2401,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2415,7 +2415,7 @@ public class PushListenerController {
                                                             boolean endsWith = str3.endsWith("_COMMENT");
                                                             if (strArr2 != null) {
                                                                 if (strArr2.length >= (endsWith ? 3 : 2)) {
-                                                                    str19 = of6.Z(startsWith ? endsWith ? 2131747749 : 2131747750 : endsWith ? 2131747752 : 2131747753, strArr2);
+                                                                    str19 = qf6.Z(startsWith ? endsWith ? 2131747749 : 2131747750 : endsWith ? 2131747752 : 2131747753, strArr2);
                                                                     i5 = i4;
                                                                     i11 = i10;
                                                                     str18 = str27;
@@ -2439,7 +2439,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2450,8 +2450,8 @@ public class PushListenerController {
                                                     case 191667248:
                                                         if (str3.equals("CHAT_MESSAGE_PAID_MEDIA")) {
                                                             int parseInt4 = Integer.parseInt(strArr2[2]);
-                                                            Y = of6.G(parseInt4, "NotificationChatMessagePaidMedia", strArr2[0], strArr2[1]);
-                                                            L0 = of6.G(parseInt4, "NotificationPaidMedia", new Object[0]);
+                                                            Y = qf6.G(parseInt4, "NotificationChatMessagePaidMedia", strArr2[0], strArr2[1]);
+                                                            L0 = qf6.G(parseInt4, "NotificationPaidMedia", new Object[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2465,7 +2465,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2475,7 +2475,7 @@ public class PushListenerController {
                                                         break;
                                                     case 202550149:
                                                         if (str3.equals("CHAT_VOICECHAT_INVITE")) {
-                                                            Y2 = of6.Y(2131747740, "NotificationGroupInvitedToCall", strArr2[0], strArr2[1], strArr2[2]);
+                                                            Y2 = qf6.Y(2131747740, "NotificationGroupInvitedToCall", strArr2[0], strArr2[1], strArr2[2]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2489,7 +2489,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2499,8 +2499,8 @@ public class PushListenerController {
                                                         break;
                                                     case 309993049:
                                                         if (str3.equals("CHAT_MESSAGE_DOC")) {
-                                                            Y = of6.Y(2131747712, "NotificationMessageGroupDocument", strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131753960);
+                                                            Y = qf6.Y(2131747712, "NotificationMessageGroupDocument", strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131753960);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2514,7 +2514,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2524,8 +2524,8 @@ public class PushListenerController {
                                                         break;
                                                     case 309995634:
                                                         if (str3.equals("CHAT_MESSAGE_GEO")) {
-                                                            Y = of6.Y(2131747706, "NotificationMessageGroupMap", strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131753946);
+                                                            Y = qf6.Y(2131747706, "NotificationMessageGroupMap", strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131753946);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2539,7 +2539,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2549,8 +2549,8 @@ public class PushListenerController {
                                                         break;
                                                     case 309995749:
                                                         if (str3.equals("CHAT_MESSAGE_GIF")) {
-                                                            Y = of6.Y(2131747709, "NotificationMessageGroupGif", strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131753956);
+                                                            Y = qf6.Y(2131747709, "NotificationMessageGroupGif", strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131753956);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2564,7 +2564,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2574,7 +2574,7 @@ public class PushListenerController {
                                                         break;
                                                     case 320532812:
                                                         if (str3.equals("MESSAGES")) {
-                                                            Y2 = of6.Z(2131747729, strArr2[0]);
+                                                            Y2 = qf6.Z(2131747729, strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2588,7 +2588,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2599,11 +2599,11 @@ public class PushListenerController {
                                                     case 328933854:
                                                         if (str3.equals("CHAT_MESSAGE_STICKER")) {
                                                             if (strArr2.length <= 2 || TextUtils.isEmpty(strArr2[2])) {
-                                                                Y = of6.Y(2131747699, "NotificationMessageGroupSticker", strArr2[0], strArr2[1]);
-                                                                L0 = strArr2[1] + str7 + of6.L0(2131753921);
+                                                                Y = qf6.Y(2131747699, "NotificationMessageGroupSticker", strArr2[0], strArr2[1]);
+                                                                L0 = strArr2[1] + str7 + qf6.L0(2131753921);
                                                             } else {
-                                                                Y = of6.Y(2131747698, "NotificationMessageGroupStickerEmoji", strArr2[0], strArr2[1], strArr2[2]);
-                                                                L0 = strArr2[2] + str7 + of6.L0(2131753921);
+                                                                Y = qf6.Y(2131747698, "NotificationMessageGroupStickerEmoji", strArr2[0], strArr2[1], strArr2[2]);
+                                                                L0 = strArr2[2] + str7 + qf6.L0(2131753921);
                                                             }
                                                             i5 = i4;
                                                             i11 = i10;
@@ -2618,7 +2618,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2628,8 +2628,8 @@ public class PushListenerController {
                                                         break;
                                                     case 331340546:
                                                         if (str3.equals("CHANNEL_MESSAGE_AUDIO")) {
-                                                            Y = of6.Y(2131752338, "ChannelMessageAudio", strArr2[0]);
-                                                            L0 = of6.L0(2131753967);
+                                                            Y = qf6.Y(2131752338, "ChannelMessageAudio", strArr2[0]);
+                                                            L0 = qf6.L0(2131753967);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2643,7 +2643,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2653,7 +2653,7 @@ public class PushListenerController {
                                                         break;
                                                     case 342406591:
                                                         if (str3.equals("CHAT_VOICECHAT_END")) {
-                                                            Y2 = of6.Y(2131747743, "NotificationGroupEndedCall", strArr2[0], strArr2[1]);
+                                                            Y2 = qf6.Y(2131747743, "NotificationGroupEndedCall", strArr2[0], strArr2[1]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2667,7 +2667,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2677,8 +2677,8 @@ public class PushListenerController {
                                                         break;
                                                     case 344816990:
                                                         if (str3.equals("CHANNEL_MESSAGE_PHOTO")) {
-                                                            Y = of6.Y(2131752329, "ChannelMessagePhoto", strArr2[0]);
-                                                            L0 = of6.L0(2131753933);
+                                                            Y = qf6.Y(2131752329, "ChannelMessagePhoto", strArr2[0]);
+                                                            L0 = qf6.L0(2131753933);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2692,7 +2692,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2702,8 +2702,8 @@ public class PushListenerController {
                                                         break;
                                                     case 346878138:
                                                         if (str3.equals("CHANNEL_MESSAGE_ROUND")) {
-                                                            Y = of6.Y(2131752326, "ChannelMessageRound", strArr2[0]);
-                                                            L0 = of6.L0(2131753926);
+                                                            Y = qf6.Y(2131752326, "ChannelMessageRound", strArr2[0]);
+                                                            L0 = qf6.L0(2131753926);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2717,7 +2717,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2727,8 +2727,8 @@ public class PushListenerController {
                                                         break;
                                                     case 347944993:
                                                         if (str3.equals("CHANNEL_MESSAGE_STORY")) {
-                                                            Y = of6.Y(2131747767, "NotificationChannelStory", strArr2[0]);
-                                                            L0 = of6.L0(2131744378);
+                                                            Y = qf6.Y(2131747767, "NotificationChannelStory", strArr2[0]);
+                                                            L0 = qf6.L0(2131744376);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2742,7 +2742,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2752,8 +2752,8 @@ public class PushListenerController {
                                                         break;
                                                     case 350376871:
                                                         if (str3.equals("CHANNEL_MESSAGE_VIDEO")) {
-                                                            Y = of6.Y(2131752320, "ChannelMessageVideo", strArr2[0]);
-                                                            L0 = of6.L0(2131753918);
+                                                            Y = qf6.Y(2131752320, "ChannelMessageVideo", strArr2[0]);
+                                                            L0 = qf6.L0(2131753918);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2767,7 +2767,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2794,7 +2794,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2804,7 +2804,7 @@ public class PushListenerController {
                                                         break;
                                                     case 510462069:
                                                         if (str3.equals("MESSAGE_GIFTCODE")) {
-                                                            Y2 = of6.Y(2131747716, "NotificationMessageGiftCode", strArr2[0], of6.G(Utilities.z(strArr2[1]).intValue(), "Months", new Object[0]));
+                                                            Y2 = qf6.Y(2131747716, "NotificationMessageGiftCode", strArr2[0], qf6.G(Utilities.z(strArr2[1]).intValue(), "Months", new Object[0]));
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2818,7 +2818,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2828,7 +2828,7 @@ public class PushListenerController {
                                                         break;
                                                     case 608430149:
                                                         if (str3.equals("CHAT_VOICECHAT_INVITE_YOU")) {
-                                                            Y2 = of6.Y(2131747739, "NotificationGroupInvitedYouToCall", strArr2[0], strArr2[1]);
+                                                            Y2 = qf6.Y(2131747739, "NotificationGroupInvitedYouToCall", strArr2[0], strArr2[1]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2842,7 +2842,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2852,8 +2852,8 @@ public class PushListenerController {
                                                         break;
                                                     case 615714517:
                                                         if (str3.equals("MESSAGE_PHOTO_SECRET")) {
-                                                            Y = of6.Y(2131747679, "NotificationMessageSDPhoto", strArr2[0]);
-                                                            L0 = of6.L0(2131753962);
+                                                            Y = qf6.Y(2131747679, "NotificationMessageSDPhoto", strArr2[0]);
+                                                            L0 = qf6.L0(2131753962);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2867,7 +2867,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2894,7 +2894,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2905,8 +2905,8 @@ public class PushListenerController {
                                                     case 702966260:
                                                         if (str3.equals("MESSAGE_STARGIFT_UNPACK_UPGRADE")) {
                                                             str14 = strArr2[0];
-                                                            Y = of6.Z(2131747662, str14);
-                                                            L0 = of6.L0(2131749828);
+                                                            Y = qf6.Z(2131747662, str14);
+                                                            L0 = qf6.L0(2131749828);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2920,7 +2920,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2930,7 +2930,7 @@ public class PushListenerController {
                                                         break;
                                                     case 715508879:
                                                         if (str3.equals("PINNED_AUDIO")) {
-                                                            Y2 = j8 > j2 ? of6.Y(2131747771, "NotificationActionPinnedVoiceUser", strArr2[0], strArr2[1]) : z6 ? of6.Y(2131747773, "NotificationActionPinnedVoice", strArr2[0], strArr2[1]) : of6.Y(2131747772, "NotificationActionPinnedVoiceChannel", strArr2[0]);
+                                                            Y2 = j8 > j2 ? qf6.Y(2131747771, "NotificationActionPinnedVoiceUser", strArr2[0], strArr2[1]) : z6 ? qf6.Y(2131747773, "NotificationActionPinnedVoice", strArr2[0], strArr2[1]) : qf6.Y(2131747772, "NotificationActionPinnedVoiceChannel", strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2944,7 +2944,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2954,7 +2954,7 @@ public class PushListenerController {
                                                         break;
                                                     case 728985323:
                                                         if (str3.equals("PINNED_PHOTO")) {
-                                                            Y2 = j8 > j2 ? of6.Y(2131747798, "NotificationActionPinnedPhotoUser", strArr2[0], strArr2[1]) : z6 ? of6.Y(2131747800, "NotificationActionPinnedPhoto", strArr2[0], strArr2[1]) : of6.Y(2131747799, "NotificationActionPinnedPhotoChannel", strArr2[0]);
+                                                            Y2 = j8 > j2 ? qf6.Y(2131747798, "NotificationActionPinnedPhotoUser", strArr2[0], strArr2[1]) : z6 ? qf6.Y(2131747800, "NotificationActionPinnedPhoto", strArr2[0], strArr2[1]) : qf6.Y(2131747799, "NotificationActionPinnedPhotoChannel", strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2968,7 +2968,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -2978,7 +2978,7 @@ public class PushListenerController {
                                                         break;
                                                     case 731046471:
                                                         if (str3.equals("PINNED_ROUND")) {
-                                                            Y2 = j8 > j2 ? of6.Y(2131747789, "NotificationActionPinnedRoundUser", strArr2[0], strArr2[1]) : z6 ? of6.Y(2131747791, "NotificationActionPinnedRound", strArr2[0], strArr2[1]) : of6.Y(2131747790, "NotificationActionPinnedRoundChannel", strArr2[0]);
+                                                            Y2 = j8 > j2 ? qf6.Y(2131747789, "NotificationActionPinnedRoundUser", strArr2[0], strArr2[1]) : z6 ? qf6.Y(2131747791, "NotificationActionPinnedRound", strArr2[0], strArr2[1]) : qf6.Y(2131747790, "NotificationActionPinnedRoundChannel", strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -2992,7 +2992,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3002,7 +3002,7 @@ public class PushListenerController {
                                                         break;
                                                     case 734545204:
                                                         if (str3.equals("PINNED_VIDEO")) {
-                                                            Y2 = j8 > j2 ? of6.Y(2131747774, "NotificationActionPinnedVideoUser", strArr2[0], strArr2[1]) : z6 ? of6.Y(2131747776, "NotificationActionPinnedVideo", strArr2[0], strArr2[1]) : of6.Y(2131747775, "NotificationActionPinnedVideoChannel", strArr2[0]);
+                                                            Y2 = j8 > j2 ? qf6.Y(2131747774, "NotificationActionPinnedVideoUser", strArr2[0], strArr2[1]) : z6 ? qf6.Y(2131747776, "NotificationActionPinnedVideo", strArr2[0], strArr2[1]) : qf6.Y(2131747775, "NotificationActionPinnedVideoChannel", strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3016,7 +3016,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3026,8 +3026,8 @@ public class PushListenerController {
                                                         break;
                                                     case 802032552:
                                                         if (str3.equals("MESSAGE_CONTACT")) {
-                                                            Y = of6.Z(2131747723, strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131753964);
+                                                            Y = qf6.Z(2131747723, strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131753964);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3041,7 +3041,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3051,7 +3051,7 @@ public class PushListenerController {
                                                         break;
                                                     case 860688476:
                                                         if (str3.equals("CHAT_MESSAGE_TODO_DONE")) {
-                                                            Y2 = of6.Z(2131747694, strArr2[0], strArr2[1], strArr2[2]);
+                                                            Y2 = qf6.Z(2131747694, strArr2[0], strArr2[1], strArr2[2]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3065,7 +3065,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3080,8 +3080,8 @@ public class PushListenerController {
                                                             } catch (Exception unused2) {
                                                                 i14 = 1;
                                                             }
-                                                            Y = of6.Z(2131747726, strArr2[0], of6.G(i14, "AmongWinners", new Object[0]), strArr2[2]);
-                                                            L0 = of6.L0(2131753477);
+                                                            Y = qf6.Z(2131747726, strArr2[0], qf6.G(i14, "AmongWinners", new Object[0]), strArr2[2]);
+                                                            L0 = qf6.L0(2131753477);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3095,7 +3095,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3105,7 +3105,7 @@ public class PushListenerController {
                                                         break;
                                                     case 954623703:
                                                         if (str3.equals("MESSAGE_GIVEAWAY")) {
-                                                            Y2 = of6.Y(2131747715, "NotificationMessageGiveaway", strArr2[0], strArr2[1], strArr2[2]);
+                                                            Y2 = qf6.Y(2131747715, "NotificationMessageGiveaway", strArr2[0], strArr2[1], strArr2[2]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3119,7 +3119,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3130,8 +3130,8 @@ public class PushListenerController {
                                                     case 977076186:
                                                         if (str3.equals("MESSAGE_STARGIFT")) {
                                                             str14 = strArr2[0];
-                                                            Y = of6.J(Integer.parseInt(strArr2[1]), "NotificationMessageStarGift", strArr2[0]);
-                                                            L0 = of6.I(Integer.parseInt(strArr2[1]), "Gift2Notification");
+                                                            Y = qf6.J(Integer.parseInt(strArr2[1]), "NotificationMessageStarGift", strArr2[0]);
+                                                            L0 = qf6.I(Integer.parseInt(strArr2[1]), "Gift2Notification");
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3145,7 +3145,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3155,7 +3155,7 @@ public class PushListenerController {
                                                         break;
                                                     case 991498806:
                                                         if (str3.equals("PINNED_GEOLIVE")) {
-                                                            Y2 = j8 > j2 ? of6.Z(2131747814, strArr2[0], strArr2[1]) : z6 ? of6.Z(2131747816, strArr2[0], strArr2[1]) : of6.Z(2131747815, strArr2[0]);
+                                                            Y2 = j8 > j2 ? qf6.Z(2131747814, strArr2[0], strArr2[1]) : z6 ? qf6.Z(2131747816, strArr2[0], strArr2[1]) : qf6.Z(2131747815, strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3169,7 +3169,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3181,7 +3181,7 @@ public class PushListenerController {
                                                         if (str3.equals("CHANNEL_MESSAGE_GAME_SCORE")) {
                                                             i5 = i4;
                                                             z14 = false;
-                                                            Y2 = of6.Y(2131747718, "NotificationMessageGameScored", strArr2[0], strArr2[1], strArr2[2]);
+                                                            Y2 = qf6.Y(2131747718, "NotificationMessageGameScored", strArr2[0], strArr2[1], strArr2[2]);
                                                             z15 = false;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3193,7 +3193,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3203,7 +3203,7 @@ public class PushListenerController {
                                                         break;
                                                     case 1019850010:
                                                         if (str3.equals("CHAT_MESSAGE_DOCS")) {
-                                                            Y2 = of6.Y(2131747742, "NotificationGroupFew", strArr2[0], strArr2[1], of6.G(Utilities.z(strArr2[2]).intValue(), "Files", new Object[0]));
+                                                            Y2 = qf6.Y(2131747742, "NotificationGroupFew", strArr2[0], strArr2[1], qf6.G(Utilities.z(strArr2[2]).intValue(), "Files", new Object[0]));
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3217,7 +3217,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3227,7 +3227,7 @@ public class PushListenerController {
                                                         break;
                                                     case 1019917311:
                                                         if (str3.equals("CHAT_MESSAGE_FWDS")) {
-                                                            Y2 = of6.Y(2131747741, "NotificationGroupForwardedFew", strArr2[0], strArr2[1], of6.G(Utilities.z(strArr2[2]).intValue(), "messages", new Object[0]));
+                                                            Y2 = qf6.Y(2131747741, "NotificationGroupForwardedFew", strArr2[0], strArr2[1], qf6.G(Utilities.z(strArr2[2]).intValue(), "messages", new Object[0]));
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3241,7 +3241,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3251,8 +3251,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1019926225:
                                                         if (str3.equals("CHAT_MESSAGE_GAME")) {
-                                                            Y = of6.Y(2131747711, "NotificationMessageGroupGame", strArr2[0], strArr2[1], strArr2[2]);
-                                                            L0 = of6.L0(2131753957);
+                                                            Y = qf6.Y(2131747711, "NotificationMessageGroupGame", strArr2[0], strArr2[1], strArr2[2]);
+                                                            L0 = qf6.L0(2131753957);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3266,7 +3266,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3276,8 +3276,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1020207774:
                                                         if (str3.equals("CHAT_MESSAGE_POLL")) {
-                                                            Y = of6.Z(2131747702, strArr2[0], strArr2[1], strArr2[2]);
-                                                            L0 = of6.L0(2131746899);
+                                                            Y = qf6.Z(2131747702, strArr2[0], strArr2[1], strArr2[2]);
+                                                            L0 = qf6.L0(2131746899);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3291,7 +3291,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3301,8 +3301,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1020243252:
                                                         if (str3.equals("CHAT_MESSAGE_QUIZ")) {
-                                                            Y = of6.Y(2131747701, "NotificationMessageGroupQuiz2", strArr2[0], strArr2[1], strArr2[2]);
-                                                            L0 = of6.L0(2131746878);
+                                                            Y = qf6.Y(2131747701, "NotificationMessageGroupQuiz2", strArr2[0], strArr2[1], strArr2[2]);
+                                                            L0 = qf6.L0(2131746878);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3316,7 +3316,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3326,7 +3326,7 @@ public class PushListenerController {
                                                         break;
                                                     case 1020317708:
                                                         if (str3.equals("CHAT_MESSAGE_TEXT")) {
-                                                            Y = of6.Y(2131747697, "NotificationMessageGroupText", strArr2[0], strArr2[1], strArr2[2]);
+                                                            Y = qf6.Y(2131747697, "NotificationMessageGroupText", strArr2[0], strArr2[1], strArr2[2]);
                                                             L0 = strArr2[2];
                                                             i5 = i4;
                                                             i11 = i10;
@@ -3341,7 +3341,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3351,8 +3351,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1020326693:
                                                         if (str3.equals("CHAT_MESSAGE_TODO")) {
-                                                            Y = of6.Z(2131747696, strArr2[0], strArr2[1], strArr2[2]);
-                                                            L0 = of6.L0(2131743748);
+                                                            Y = qf6.Z(2131747696, strArr2[0], strArr2[1], strArr2[2]);
+                                                            L0 = qf6.L0(2131743746);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3366,7 +3366,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3376,7 +3376,7 @@ public class PushListenerController {
                                                         break;
                                                     case 1054583304:
                                                         if (str3.equals("MESSAGE_STORY_MENTION")) {
-                                                            Y2 = of6.L0(2131744235);
+                                                            Y2 = qf6.L0(2131744233);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3390,7 +3390,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3400,7 +3400,7 @@ public class PushListenerController {
                                                         break;
                                                     case 1060282259:
                                                         if (str3.equals("MESSAGE_DOCS")) {
-                                                            Y2 = of6.Y(2131747721, "NotificationMessageFew", strArr2[0], of6.G(Utilities.z(strArr2[1]).intValue(), "Files", new Object[0]));
+                                                            Y2 = qf6.Y(2131747721, "NotificationMessageFew", strArr2[0], qf6.G(Utilities.z(strArr2[1]).intValue(), "Files", new Object[0]));
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3414,7 +3414,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3424,7 +3424,7 @@ public class PushListenerController {
                                                         break;
                                                     case 1060349560:
                                                         if (str3.equals("MESSAGE_FWDS")) {
-                                                            Y2 = of6.Y(2131747720, "NotificationMessageForwardFew", strArr2[0], of6.G(Utilities.z(strArr2[1]).intValue(), "messages", new Object[0]));
+                                                            Y2 = qf6.Y(2131747720, "NotificationMessageForwardFew", strArr2[0], qf6.G(Utilities.z(strArr2[1]).intValue(), "messages", new Object[0]));
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3438,7 +3438,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3448,8 +3448,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1060358474:
                                                         if (str3.equals("MESSAGE_GAME")) {
-                                                            Y = of6.Y(2131747719, "NotificationMessageGame", strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131753957);
+                                                            Y = qf6.Y(2131747719, "NotificationMessageGame", strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131753957);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3463,7 +3463,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3473,8 +3473,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1060640023:
                                                         if (str3.equals("MESSAGE_POLL")) {
-                                                            Y = of6.Z(2131747683, strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131746899);
+                                                            Y = qf6.Z(2131747683, strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131746899);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3488,7 +3488,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3498,8 +3498,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1060675501:
                                                         if (str3.equals("MESSAGE_QUIZ")) {
-                                                            Y = of6.Z(2131747682, strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131746159);
+                                                            Y = qf6.Z(2131747682, strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131746159);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3513,7 +3513,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3523,7 +3523,7 @@ public class PushListenerController {
                                                         break;
                                                     case 1060749957:
                                                         if (str3.equals("MESSAGE_TEXT")) {
-                                                            Y = of6.Y(2131747668, "NotificationMessageText", strArr2[0], strArr2[1]);
+                                                            Y = qf6.Y(2131747668, "NotificationMessageText", strArr2[0], strArr2[1]);
                                                             L0 = strArr2[1];
                                                             i5 = i4;
                                                             i11 = i10;
@@ -3538,7 +3538,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3548,8 +3548,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1060758942:
                                                         if (str3.equals("MESSAGE_TODO")) {
-                                                            Y = of6.Z(2131747667, strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131743748);
+                                                            Y = qf6.Z(2131747667, strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131743746);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3563,7 +3563,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3573,7 +3573,7 @@ public class PushListenerController {
                                                         break;
                                                     case 1073049781:
                                                         if (str3.equals("PINNED_NOTEXT")) {
-                                                            Y2 = j8 > j2 ? of6.Y(2131747801, "NotificationActionPinnedNoTextUser", strArr2[0], strArr2[1]) : z6 ? of6.Y(2131747803, "NotificationActionPinnedNoText", strArr2[0], strArr2[1]) : of6.Y(2131747802, "NotificationActionPinnedNoTextChannel", strArr2[0]);
+                                                            Y2 = j8 > j2 ? qf6.Y(2131747801, "NotificationActionPinnedNoTextUser", strArr2[0], strArr2[1]) : z6 ? qf6.Y(2131747803, "NotificationActionPinnedNoText", strArr2[0], strArr2[1]) : qf6.Y(2131747802, "NotificationActionPinnedNoTextChannel", strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3587,7 +3587,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3597,7 +3597,7 @@ public class PushListenerController {
                                                         break;
                                                     case 1078101399:
                                                         if (str3.equals("CHAT_TITLE_EDITED")) {
-                                                            Y2 = of6.Y(2131747758, "NotificationEditedGroupName", strArr2[0], strArr2[1]);
+                                                            Y2 = qf6.Y(2131747758, "NotificationEditedGroupName", strArr2[0], strArr2[1]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3611,7 +3611,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3621,8 +3621,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1110103437:
                                                         if (str3.equals("CHAT_MESSAGE_NOTEXT")) {
-                                                            Y = of6.Y(2131747704, "NotificationMessageGroupNoText", strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131748346);
+                                                            Y = qf6.Y(2131747704, "NotificationMessageGroupNoText", strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131748346);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3636,7 +3636,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3651,7 +3651,7 @@ public class PushListenerController {
                                                             } catch (Exception unused3) {
                                                                 i15 = 1;
                                                             }
-                                                            Y2 = of6.Z(2131747672, strArr2[0], of6.G(i15, "AmongWinners", new Object[0]), strArr2[2]);
+                                                            Y2 = qf6.Z(2131747672, strArr2[0], qf6.G(i15, "AmongWinners", new Object[0]), strArr2[2]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3665,7 +3665,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3676,8 +3676,8 @@ public class PushListenerController {
                                                     case 1151995881:
                                                         if (str3.equals("MESSAGE_PAID_MEDIA")) {
                                                             int parseInt5 = Integer.parseInt(strArr2[1]);
-                                                            Y = of6.G(parseInt5, "NotificationMessagePaidMedia", strArr2[0]);
-                                                            L0 = of6.G(parseInt5, "NotificationPaidMedia", new Object[0]);
+                                                            Y = qf6.G(parseInt5, "NotificationMessagePaidMedia", strArr2[0]);
+                                                            L0 = qf6.G(parseInt5, "NotificationPaidMedia", new Object[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3691,7 +3691,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3701,7 +3701,7 @@ public class PushListenerController {
                                                         break;
                                                     case 1160762272:
                                                         if (str3.equals("CHAT_MESSAGE_PHOTOS")) {
-                                                            Y2 = of6.Y(2131747742, "NotificationGroupFew", strArr2[0], strArr2[1], of6.G(Utilities.z(strArr2[2]).intValue(), "Photos", new Object[0]));
+                                                            Y2 = qf6.Y(2131747742, "NotificationGroupFew", strArr2[0], strArr2[1], qf6.G(Utilities.z(strArr2[2]).intValue(), "Photos", new Object[0]));
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3715,7 +3715,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3725,8 +3725,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1172918249:
                                                         if (str3.equals("CHANNEL_MESSAGE_GEOLIVE")) {
-                                                            Y = of6.Y(2131752333, "ChannelMessageLiveLocation", strArr2[0]);
-                                                            L0 = of6.L0(2131753951);
+                                                            Y = qf6.Y(2131752333, "ChannelMessageLiveLocation", strArr2[0]);
+                                                            L0 = qf6.L0(2131753951);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3740,7 +3740,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3750,7 +3750,7 @@ public class PushListenerController {
                                                         break;
                                                     case 1234591620:
                                                         if (str3.equals("CHAT_MESSAGE_GAME_SCORE")) {
-                                                            Y2 = of6.Y(2131747710, "NotificationMessageGroupGameScored", strArr2[0], strArr2[1], strArr2[2], strArr2[3]);
+                                                            Y2 = qf6.Y(2131747710, "NotificationMessageGroupGameScored", strArr2[0], strArr2[1], strArr2[2], strArr2[3]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3764,7 +3764,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3774,8 +3774,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1281128640:
                                                         if (str3.equals("MESSAGE_DOC")) {
-                                                            Y = of6.Y(2131747722, "NotificationMessageDocument", strArr2[0]);
-                                                            L0 = of6.L0(2131753960);
+                                                            Y = qf6.Y(2131747722, "NotificationMessageDocument", strArr2[0]);
+                                                            L0 = qf6.L0(2131753960);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3789,7 +3789,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3799,8 +3799,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1281131225:
                                                         if (str3.equals("MESSAGE_GEO")) {
-                                                            Y = of6.Y(2131747690, "NotificationMessageMap", strArr2[0]);
-                                                            L0 = of6.L0(2131753946);
+                                                            Y = qf6.Y(2131747690, "NotificationMessageMap", strArr2[0]);
+                                                            L0 = qf6.L0(2131753946);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3814,7 +3814,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3824,8 +3824,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1281131340:
                                                         if (str3.equals("MESSAGE_GIF")) {
-                                                            Y = of6.Y(2131747717, "NotificationMessageGif", strArr2[0]);
-                                                            L0 = of6.L0(2131753956);
+                                                            Y = qf6.Y(2131747717, "NotificationMessageGif", strArr2[0]);
+                                                            L0 = qf6.L0(2131753956);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3839,7 +3839,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3849,8 +3849,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1310789062:
                                                         if (str3.equals("MESSAGE_NOTEXT")) {
-                                                            Y = of6.Y(2131747688, "NotificationMessageNoText", strArr2[0]);
-                                                            L0 = of6.L0(2131748346);
+                                                            Y = qf6.Y(2131747688, "NotificationMessageNoText", strArr2[0]);
+                                                            L0 = qf6.L0(2131748346);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3864,7 +3864,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3874,7 +3874,7 @@ public class PushListenerController {
                                                         break;
                                                     case 1333118583:
                                                         if (str3.equals("CHAT_MESSAGE_VIDEOS")) {
-                                                            Y2 = of6.Y(2131747742, "NotificationGroupFew", strArr2[0], strArr2[1], of6.G(Utilities.z(strArr2[2]).intValue(), "Videos", new Object[0]));
+                                                            Y2 = qf6.Y(2131747742, "NotificationGroupFew", strArr2[0], strArr2[1], qf6.G(Utilities.z(strArr2[2]).intValue(), "Videos", new Object[0]));
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3888,7 +3888,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3898,7 +3898,7 @@ public class PushListenerController {
                                                         break;
                                                     case 1361447897:
                                                         if (str3.equals("MESSAGE_PHOTOS")) {
-                                                            Y2 = of6.Y(2131747721, "NotificationMessageFew", strArr2[0], of6.G(Utilities.z(strArr2[1]).intValue(), "Photos", new Object[0]));
+                                                            Y2 = qf6.Y(2131747721, "NotificationMessageFew", strArr2[0], qf6.G(Utilities.z(strArr2[1]).intValue(), "Photos", new Object[0]));
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3912,7 +3912,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3922,8 +3922,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1369266398:
                                                         if (str3.equals("CHAT_MESSAGE_GIVEAWAY")) {
-                                                            Y = of6.Y(2131747725, "NotificationMessageChatGiveaway", strArr2[0], strArr2[1], strArr2[2], strArr2[3]);
-                                                            L0 = of6.L0(2131753477);
+                                                            Y = qf6.Y(2131747725, "NotificationMessageChatGiveaway", strArr2[0], strArr2[1], strArr2[2], strArr2[3]);
+                                                            L0 = qf6.L0(2131753477);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3937,7 +3937,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3948,8 +3948,8 @@ public class PushListenerController {
                                                     case 1420317335:
                                                         if (str3.equals("MESSAGE_STARGIFT_UPGRADE")) {
                                                             str14 = strArr2[0];
-                                                            Y = of6.Z(2131747661, str14);
-                                                            L0 = of6.L0(2131749827);
+                                                            Y = qf6.Z(2131747661, str14);
+                                                            L0 = qf6.L0(2131749827);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3963,7 +3963,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -3973,8 +3973,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1449476787:
                                                         if (str3.equals("CHANNEL_MESSAGE_GIVEAWAY")) {
-                                                            Y = of6.Y(2131747727, "NotificationMessageChannelGiveaway", strArr2[0], strArr2[1], strArr2[2]);
-                                                            L0 = of6.L0(2131753477);
+                                                            Y = qf6.Y(2131747727, "NotificationMessageChannelGiveaway", strArr2[0], strArr2[1], strArr2[2]);
+                                                            L0 = qf6.L0(2131753477);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -3988,7 +3988,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4011,7 +4011,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4021,7 +4021,7 @@ public class PushListenerController {
                                                         break;
                                                     case 1533804208:
                                                         if (str3.equals("MESSAGE_VIDEOS")) {
-                                                            Y2 = of6.Y(2131747721, "NotificationMessageFew", strArr2[0], of6.G(Utilities.z(strArr2[1]).intValue(), "Videos", new Object[0]));
+                                                            Y2 = qf6.Y(2131747721, "NotificationMessageFew", strArr2[0], qf6.G(Utilities.z(strArr2[1]).intValue(), "Videos", new Object[0]));
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4035,7 +4035,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4045,7 +4045,7 @@ public class PushListenerController {
                                                         break;
                                                     case 1540131626:
                                                         if (str3.equals("MESSAGE_PLAYLIST")) {
-                                                            Y2 = of6.Y(2131747721, "NotificationMessageFew", strArr2[0], of6.G(Utilities.z(strArr2[1]).intValue(), "MusicFiles", new Object[0]));
+                                                            Y2 = qf6.Y(2131747721, "NotificationMessageFew", strArr2[0], qf6.G(Utilities.z(strArr2[1]).intValue(), "MusicFiles", new Object[0]));
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4059,7 +4059,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4069,8 +4069,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1547988151:
                                                         if (str3.equals("CHAT_MESSAGE_AUDIO")) {
-                                                            Y = of6.Y(2131747714, "NotificationMessageGroupAudio", strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131753967);
+                                                            Y = qf6.Y(2131747714, "NotificationMessageGroupAudio", strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131753967);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4084,7 +4084,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4094,8 +4094,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1561464595:
                                                         if (str3.equals("CHAT_MESSAGE_PHOTO")) {
-                                                            Y = of6.Y(2131747703, "NotificationMessageGroupPhoto", strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131753933);
+                                                            Y = qf6.Y(2131747703, "NotificationMessageGroupPhoto", strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131753933);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4109,7 +4109,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4119,8 +4119,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1563525743:
                                                         if (str3.equals("CHAT_MESSAGE_ROUND")) {
-                                                            Y = of6.Y(2131747700, "NotificationMessageGroupRound", strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131753926);
+                                                            Y = qf6.Y(2131747700, "NotificationMessageGroupRound", strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131753926);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4134,7 +4134,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4144,8 +4144,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1564592598:
                                                         if (str3.equals("CHAT_MESSAGE_STORY")) {
-                                                            Y = of6.Y(2131747762, "NotificationChatStory", strArr2[0]);
-                                                            L0 = of6.L0(2131744378);
+                                                            Y = qf6.Y(2131747762, "NotificationChatStory", strArr2[0]);
+                                                            L0 = qf6.L0(2131744376);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4159,7 +4159,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4169,8 +4169,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1567024476:
                                                         if (str3.equals("CHAT_MESSAGE_VIDEO")) {
-                                                            Y = of6.Y(2131747693, "NotificationMessageGroupVideo", strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131753918);
+                                                            Y = qf6.Y(2131747693, "NotificationMessageGroupVideo", strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131753918);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4184,7 +4184,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4194,8 +4194,8 @@ public class PushListenerController {
                                                         break;
                                                     case 1810705077:
                                                         if (str3.equals("MESSAGE_INVOICE")) {
-                                                            Y = of6.Y(2131747692, "NotificationMessageInvoice", strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131747112);
+                                                            Y = qf6.Y(2131747692, "NotificationMessageInvoice", strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131747112);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4209,7 +4209,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4219,7 +4219,7 @@ public class PushListenerController {
                                                         break;
                                                     case 1815177512:
                                                         if (str3.equals("CHANNEL_MESSAGES")) {
-                                                            Y2 = of6.Y(2131752339, "ChannelMessageAlbum", strArr2[0]);
+                                                            Y2 = qf6.Y(2131752339, "ChannelMessageAlbum", strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4233,7 +4233,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4244,8 +4244,8 @@ public class PushListenerController {
                                                     case 1837240696:
                                                         if (str3.equals("CHAT_REACT_PAID_MEDIA")) {
                                                             int parseInt6 = Integer.parseInt(strArr2[1]);
-                                                            reactedText = of6.G(parseInt6, "NotificationPinnedPaidMedia", strArr2[0]);
-                                                            str19 = of6.G(parseInt6, "NotificationPinnedPaidMedia", strArr2[0]);
+                                                            reactedText = qf6.G(parseInt6, "NotificationPinnedPaidMedia", strArr2[0]);
+                                                            str19 = qf6.G(parseInt6, "NotificationPinnedPaidMedia", strArr2[0]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4257,7 +4257,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4267,7 +4267,7 @@ public class PushListenerController {
                                                         break;
                                                     case 1954774321:
                                                         if (str3.equals("CHAT_MESSAGE_PLAYLIST")) {
-                                                            Y2 = of6.Y(2131747742, "NotificationGroupFew", strArr2[0], strArr2[1], of6.G(Utilities.z(strArr2[2]).intValue(), "MusicFiles", new Object[0]));
+                                                            Y2 = qf6.Y(2131747742, "NotificationGroupFew", strArr2[0], strArr2[1], qf6.G(Utilities.z(strArr2[2]).intValue(), "MusicFiles", new Object[0]));
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4281,7 +4281,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4304,7 +4304,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4314,7 +4314,7 @@ public class PushListenerController {
                                                         break;
                                                     case 2008915478:
                                                         if (str3.equals("STORY_LIVE")) {
-                                                            G = of6.L0(2131744262);
+                                                            G = qf6.L0(2131744260);
                                                             str20 = G;
                                                             i5 = i4;
                                                             i11 = i18;
@@ -4328,7 +4328,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4338,7 +4338,7 @@ public class PushListenerController {
                                                         break;
                                                     case 2014789757:
                                                         if (str3.equals("CHAT_PHOTO_EDITED")) {
-                                                            Y2 = of6.Y(2131747757, "NotificationEditedGroupPhoto", strArr2[0], strArr2[1]);
+                                                            Y2 = qf6.Y(2131747757, "NotificationEditedGroupPhoto", strArr2[0], strArr2[1]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4352,7 +4352,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4362,7 +4362,7 @@ public class PushListenerController {
                                                         break;
                                                     case 2022049433:
                                                         if (str3.equals("PINNED_CONTACT")) {
-                                                            Y2 = j8 > j2 ? of6.Y(2131747828, "NotificationActionPinnedContactUser", strArr2[0], strArr2[1]) : z6 ? of6.Y(2131747830, "NotificationActionPinnedContact2", strArr2[0], strArr2[2], strArr2[1]) : of6.Y(2131747829, "NotificationActionPinnedContactChannel2", strArr2[0], strArr2[1]);
+                                                            Y2 = j8 > j2 ? qf6.Y(2131747828, "NotificationActionPinnedContactUser", strArr2[0], strArr2[1]) : z6 ? qf6.Y(2131747830, "NotificationActionPinnedContact2", strArr2[0], strArr2[2], strArr2[1]) : qf6.Y(2131747829, "NotificationActionPinnedContactChannel2", strArr2[0], strArr2[1]);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4376,7 +4376,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4386,7 +4386,7 @@ public class PushListenerController {
                                                         break;
                                                     case 2034984710:
                                                         if (str3.equals("CHANNEL_MESSAGE_PLAYLIST")) {
-                                                            Y2 = of6.Y(2131752335, "ChannelMessageFew", strArr2[0], of6.G(Utilities.z(strArr2[1]).intValue(), "MusicFiles", new Object[0]));
+                                                            Y2 = qf6.Y(2131752335, "ChannelMessageFew", strArr2[0], qf6.G(Utilities.z(strArr2[1]).intValue(), "MusicFiles", new Object[0]));
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4400,7 +4400,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4410,8 +4410,8 @@ public class PushListenerController {
                                                         break;
                                                     case 2048733346:
                                                         if (str3.equals("CHANNEL_MESSAGE_NOTEXT")) {
-                                                            Y = of6.Y(2131752330, "ChannelMessageNoText", strArr2[0]);
-                                                            L0 = of6.L0(2131748346);
+                                                            Y = qf6.Y(2131752330, "ChannelMessageNoText", strArr2[0]);
+                                                            L0 = qf6.L0(2131748346);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4425,7 +4425,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4435,7 +4435,7 @@ public class PushListenerController {
                                                         break;
                                                     case 2099392181:
                                                         if (str3.equals("CHANNEL_MESSAGE_PHOTOS")) {
-                                                            Y2 = of6.Y(2131752335, "ChannelMessageFew", strArr2[0], of6.G(Utilities.z(strArr2[1]).intValue(), "Photos", new Object[0]));
+                                                            Y2 = qf6.Y(2131752335, "ChannelMessageFew", strArr2[0], qf6.G(Utilities.z(strArr2[1]).intValue(), "Photos", new Object[0]));
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4449,7 +4449,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4460,8 +4460,8 @@ public class PushListenerController {
                                                     case 2103150375:
                                                         if (str3.equals("MESSAGE_STARGIFT_PREPAID_UPGRADE")) {
                                                             str14 = strArr2[0];
-                                                            Y = of6.J(Integer.parseInt(strArr2[1]), "NotificationMessageUniqueStarGiftPrepaidUpgrade", strArr2[0]);
-                                                            L0 = of6.L0(2131749833);
+                                                            Y = qf6.J(Integer.parseInt(strArr2[1]), "NotificationMessageUniqueStarGiftPrepaidUpgrade", strArr2[0]);
+                                                            L0 = qf6.L0(2131749833);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4475,7 +4475,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4485,8 +4485,8 @@ public class PushListenerController {
                                                         break;
                                                     case 2140162142:
                                                         if (str3.equals("CHAT_MESSAGE_GEOLIVE")) {
-                                                            Y = of6.Y(2131747707, "NotificationMessageGroupLiveLocation", strArr2[0], strArr2[1]);
-                                                            L0 = of6.L0(2131753951);
+                                                            Y = qf6.Y(2131747707, "NotificationMessageGroupLiveLocation", strArr2[0], strArr2[1]);
+                                                            L0 = qf6.L0(2131753951);
                                                             i5 = i4;
                                                             i11 = i10;
                                                             str18 = str27;
@@ -4500,7 +4500,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4512,7 +4512,7 @@ public class PushListenerController {
                                                         i5 = i4;
                                                         obj = "STORY_NOTEXT";
                                                         z14 = false;
-                                                        if (d21.a) {
+                                                        if (e21.a) {
                                                         }
                                                         z15 = z14;
                                                         i11 = i10;
@@ -4521,7 +4521,7 @@ public class PushListenerController {
                                                         str20 = null;
                                                         break;
                                                 }
-                                                if (d21.a) {
+                                                if (e21.a) {
                                                     j15 = j8;
                                                 } else {
                                                     StringBuilder sb2 = new StringBuilder();
@@ -4533,7 +4533,7 @@ public class PushListenerController {
                                                     sb2.append(j15);
                                                     sb2.append(" mid = ");
                                                     sb2.append(i11);
-                                                    ue4.b(sb2.toString());
+                                                    ve4.b(sb2.toString());
                                                 }
                                                 if (str20 != null) {
                                                     boolean z20 = (str3.equals("REACT_STORY") || str3.equals("REACT_STORY_HIDDEN")) ? true : z14;
@@ -4593,32 +4593,32 @@ public class PushListenerController {
                                                     tL_message.mentioned = z19 || z13;
                                                     tL_message.silent = z12;
                                                     tL_message.from_scheduled = z8;
-                                                    s87 s87Var = new s87(i12, tL_message, str20, str18, str14, z15, z10, z11, has);
+                                                    u87 u87Var = new u87(i12, tL_message, str20, str18, str14, z15, z10, z11, has);
                                                     i5 = i12;
                                                     if (i6 != 0) {
                                                         tL_message.reply_to = new TLRPC.TL_messageReplyHeader();
-                                                        TLRPC.MessageReplyHeader messageReplyHeader = s87Var.k.reply_to;
+                                                        TLRPC.MessageReplyHeader messageReplyHeader = u87Var.k.reply_to;
                                                         messageReplyHeader.forum_topic = true;
                                                         messageReplyHeader.reply_to_top_id = i6;
                                                     }
-                                                    s87Var.J = z20;
-                                                    s87Var.I = !z20 && (str3.startsWith(str16) || str3.startsWith(str17));
-                                                    s87Var.K = str3.equals(obj) || str3.equals("STORY_HIDDEN_AUTHOR");
-                                                    s87Var.N = str3.equals("STORY_LIVE");
-                                                    s87Var.L = str3.equals("MESSAGE_STORY_MENTION");
-                                                    s87Var.M = str3.equals("STORY_HIDDEN_AUTHOR");
+                                                    u87Var.J = z20;
+                                                    u87Var.I = !z20 && (str3.startsWith(str16) || str3.startsWith(str17));
+                                                    u87Var.K = str3.equals(obj) || str3.equals("STORY_HIDDEN_AUTHOR");
+                                                    u87Var.N = str3.equals("STORY_LIVE");
+                                                    u87Var.L = str3.equals("MESSAGE_STORY_MENTION");
+                                                    u87Var.M = str3.equals("STORY_HIDDEN_AUTHOR");
                                                     ArrayList arrayList4 = new ArrayList();
-                                                    arrayList4.add(s87Var);
-                                                    ue4.b("PushListenerController push notification to NotificationsController of " + tL_message.dialog_id);
-                                                    if (!s87Var.J && !s87Var.I && !s87Var.L && !s87Var.K && !s87Var.M && !z19 && !z13 && i11 > 0) {
-                                                        ol.d3(new Runnable() { // from class: r39
+                                                    arrayList4.add(u87Var);
+                                                    ve4.b("PushListenerController push notification to NotificationsController of " + tL_message.dialog_id);
+                                                    if (!u87Var.J && !u87Var.I && !u87Var.L && !u87Var.K && !u87Var.M && !z19 && !z13 && i11 > 0) {
+                                                        pl.e3(new Runnable() { // from class: s39
                                                             @Override // java.lang.Runnable
                                                             public final void run() {
                                                                 PushListenerController.lambda$processRemoteMessage$5(i5, j15, i11);
                                                             }
                                                         });
                                                     }
-                                                    eu7.n(i5).K(arrayList4, true, true, countDownLatch);
+                                                    fu7.n(i5).K(arrayList4, true, true, countDownLatch);
                                                     ConnectionsManager.onInternalPushReceived(i5);
                                                     ConnectionsManager.getInstance(i5).resumeNetworkMaybe();
                                                     break;
@@ -4640,7 +4640,7 @@ public class PushListenerController {
                                                 str19 = null;
                                             }
                                             str20 = reactedText;
-                                            if (d21.a) {
+                                            if (e21.a) {
                                             }
                                             if (str20 != null) {
                                             }
@@ -4669,7 +4669,7 @@ public class PushListenerController {
                                                 str18 = str26;
                                                 str19 = null;
                                                 str20 = reactedText;
-                                                if (d21.a) {
+                                                if (e21.a) {
                                                 }
                                                 if (str20 != null) {
                                                 }
@@ -4697,12 +4697,12 @@ public class PushListenerController {
                                             str18 = str26;
                                             str19 = null;
                                             str20 = reactedText;
-                                            if (d21.a) {
+                                            if (e21.a) {
                                             }
                                             if (str20 != null) {
                                             }
                                         }
-                                    } else if (lhc.A(j8)) {
+                                    } else if (mhc.A(j8)) {
                                         str26 = str26 + " @ " + strArr2[1];
                                         z8 = z16;
                                         j13 = j10;
@@ -4727,7 +4727,7 @@ public class PushListenerController {
                                         str18 = str26;
                                         str19 = null;
                                         str20 = reactedText;
-                                        if (d21.a) {
+                                        if (e21.a) {
                                         }
                                         if (str20 != null) {
                                         }
@@ -4757,7 +4757,7 @@ public class PushListenerController {
                                         str18 = str26;
                                         str19 = null;
                                         str20 = reactedText;
-                                        if (d21.a) {
+                                        if (e21.a) {
                                         }
                                         if (str20 != null) {
                                         }
@@ -4773,10 +4773,10 @@ public class PushListenerController {
                                     } else {
                                         onDecryptError();
                                     }
-                                    if (d21.a) {
-                                        ue4.d("error in loc_key = " + str3 + " json " + str4);
+                                    if (e21.a) {
+                                        ve4.d("error in loc_key = " + str3 + " json " + str4);
                                     }
-                                    ue4.f(th);
+                                    ve4.f(th);
                                 }
                                 countDownLatch.countDown();
                                 ConnectionsManager.onInternalPushReceived(i5);
@@ -4818,7 +4818,7 @@ public class PushListenerController {
                     } else {
                         strArr = null;
                     }
-                    if (System.currentTimeMillis() - j < yg7.s1(i5).a3) {
+                    if (System.currentTimeMillis() - j < ah7.s1(i5).c3) {
                         VoIPGroupNotification.request(a.b, i5, j9, (strArr == null || strArr.length <= 2) ? null : strArr[2], j20, i21, "CONF_VIDEOCALL_REQUEST".equals(str3));
                         i5 = i5;
                     } else {
@@ -4866,14 +4866,14 @@ public class PushListenerController {
                 sb3.append(j7);
                 sb3.append(" custom topicId ");
                 sb3.append(i5);
-                ue4.b(sb3.toString());
+                ve4.b(sb3.toString());
                 if (jSONObject3.has("encryption_id")) {
                 }
                 if (jSONObject3.has("schedule")) {
                     break;
                 }
                 if (j5 == j2) {
-                    j5 = eu7.o0;
+                    j5 = fu7.o0;
                     break;
                 }
                 j8 = j5;
@@ -4896,7 +4896,7 @@ public class PushListenerController {
                         if (length3 >= 2) {
                             String optString = jSONObject2.optString("url");
                             if (!TextUtils.isEmpty(optString)) {
-                                String Z = of6.Z(2131753107, strArr4[0], strArr4[1]);
+                                String Z = qf6.Z(2131753107, strArr4[0], strArr4[1]);
                                 TLRPC.TL_message tL_message2 = new TLRPC.TL_message();
                                 tL_message2.id = 2147483637;
                                 tL_message2.random_id = 9223372036854775797L;
@@ -4909,12 +4909,12 @@ public class PushListenerController {
                                 tL_message2.flags |= 256;
                                 tL_message2.from_id = tL_peerUser4;
                                 tL_message2.silent = jSONObject2.has("silent") && jSONObject2.getInt("silent") != 0;
-                                s87 s87Var2 = new s87(i2, tL_message2, Z, optString, null, true, false, false, false);
-                                s87Var2.O = true;
+                                u87 u87Var2 = new u87(i2, tL_message2, Z, optString, null, true, false, false, false);
+                                u87Var2.O = true;
                                 ArrayList arrayList5 = new ArrayList();
-                                arrayList5.add(s87Var2);
-                                ue4.b("PushListenerController push OAUTH notification to NotificationsController of " + tL_message2.dialog_id);
-                                eu7.n(i2).K(arrayList5, true, true, countDownLatch);
+                                arrayList5.add(u87Var2);
+                                ve4.b("PushListenerController push OAUTH notification to NotificationsController of " + tL_message2.dialog_id);
+                                fu7.n(i2).K(arrayList5, true, true, countDownLatch);
                                 break;
                             }
                         }
@@ -4937,7 +4937,7 @@ public class PushListenerController {
                 sb32.append(j7);
                 sb32.append(" custom topicId ");
                 sb32.append(i5);
-                ue4.b(sb32.toString());
+                ve4.b(sb32.toString());
                 if (jSONObject3.has("encryption_id")) {
                 }
                 if (jSONObject3.has("schedule")) {
@@ -4963,7 +4963,7 @@ public class PushListenerController {
                     tL_updateServiceNotification.media = new TLRPC.TL_messageMediaEmpty();
                     TLRPC.TL_updates tL_updates = new TLRPC.TL_updates();
                     tL_updates.updates.add(tL_updateServiceNotification);
-                    Utilities.d.c(new mi7(i2, (Object) tL_updates, (byte) 12));
+                    Utilities.d.b(new oi7(i2, (Object) tL_updates, (byte) 12));
                     ConnectionsManager.getInstance(i2).resumeNetworkMaybe();
                     countDownLatch.countDown();
                     break;
@@ -4985,7 +4985,7 @@ public class PushListenerController {
                 sb322.append(j7);
                 sb322.append(" custom topicId ");
                 sb322.append(i5);
-                ue4.b(sb322.toString());
+                ve4.b(sb322.toString());
                 if (jSONObject3.has("encryption_id")) {
                 }
                 if (jSONObject3.has("schedule")) {
@@ -5003,7 +5003,7 @@ public class PushListenerController {
             case 657503015:
                 if (str3.equals("MESSAGE_WALLET_TONCONNECT_REQUEST_DAPP")) {
                     JSONArray optJSONArray = jSONObject.optJSONArray("loc_args");
-                    eu7.n(i2).a0(j, (!"MESSAGE_WALLET_TONCONNECT_REQUEST_DAPP".equals(str3) || optJSONArray == null) ? null : optJSONArray.optString(1, null));
+                    fu7.n(i2).a0(j, (!"MESSAGE_WALLET_TONCONNECT_REQUEST_DAPP".equals(str3) || optJSONArray == null) ? null : optJSONArray.optString(1, null));
                     ConnectionsManager.onInternalPushReceived(i2);
                     ConnectionsManager.getInstance(i2).resumeNetworkMaybe();
                     countDownLatch.countDown();
@@ -5026,7 +5026,7 @@ public class PushListenerController {
                 sb3222.append(j7);
                 sb3222.append(" custom topicId ");
                 sb3222.append(i5);
-                ue4.b(sb3222.toString());
+                ve4.b(sb3222.toString());
                 if (jSONObject3.has("encryption_id")) {
                 }
                 if (jSONObject3.has("schedule")) {
@@ -5043,7 +5043,7 @@ public class PushListenerController {
                 break;
             case 1365673842:
                 if (str3.equals("GEO_LIVE_PENDING")) {
-                    Utilities.d.c(new dx0(i2, (byte) 12));
+                    Utilities.d.b(new ex0(i2, (byte) 12));
                     countDownLatch.countDown();
                     break;
                 }
@@ -5064,7 +5064,7 @@ public class PushListenerController {
                 sb32222.append(j7);
                 sb32222.append(" custom topicId ");
                 sb32222.append(i5);
-                ue4.b(sb32222.toString());
+                ve4.b(sb32222.toString());
                 if (jSONObject3.has("encryption_id")) {
                 }
                 if (jSONObject3.has("schedule")) {
@@ -5097,7 +5097,7 @@ public class PushListenerController {
                 sb322222.append(j7);
                 sb322222.append(" custom topicId ");
                 sb322222.append(i5);
-                ue4.b(sb322222.toString());
+                ve4.b(sb322222.toString());
                 if (jSONObject3.has("encryption_id")) {
                 }
                 if (jSONObject3.has("schedule")) {
@@ -5117,36 +5117,36 @@ public class PushListenerController {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$processRemoteMessage$7(String str, String str2, long j) {
-        if (d21.a) {
-            ue4.b(str + " PRE INIT APP");
+        if (e21.a) {
+            ve4.b(str + " PRE INIT APP");
         }
         a.v();
-        if (d21.a) {
-            ue4.b(str + " POST INIT APP");
+        if (e21.a) {
+            ve4.b(str + " POST INIT APP");
         }
-        Utilities.d.c(new s39(str, str2, j, (byte) 0));
+        Utilities.d.b(new t39(str, str2, j, (byte) 0));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$sendRegistrationToServer$0(int i, int i2, String str) {
-        yg7.s1(i).j4(i2, str);
+        ah7.s1(i).l4(i2, str);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$sendRegistrationToServer$1(String str, int i) {
         boolean z;
-        ConnectionsManager.setRegId(str, i, lka.g);
+        ConnectionsManager.setRegId(str, i, mka.g);
         if (str != null) {
-            if (lka.h == 0 || lka.i == 0 || (lka.j && TextUtils.equals(lka.f, str))) {
+            if (mka.h == 0 || mka.i == 0 || (mka.j && TextUtils.equals(mka.f, str))) {
                 z = false;
             } else {
-                lka.j = false;
+                mka.j = false;
                 z = true;
             }
-            lka.f = str;
-            lka.e = i;
+            mka.f = str;
+            mka.e = i;
             for (int i2 = 0; i2 < 4; i2++) {
-                xgc h = xgc.h(i2);
+                ygc h = ygc.h(i2);
                 h.d = false;
                 h.u(false);
                 if (h.e() != 0) {
@@ -5154,23 +5154,23 @@ public class PushListenerController {
                         String str2 = i == 2 ? "fcm" : "hcm";
                         TLRPC.TL_help_saveAppLog tL_help_saveAppLog = new TLRPC.TL_help_saveAppLog();
                         TLRPC.TL_inputAppEvent tL_inputAppEvent = new TLRPC.TL_inputAppEvent();
-                        tL_inputAppEvent.time = lka.h;
+                        tL_inputAppEvent.time = mka.h;
                         tL_inputAppEvent.type = str2.concat("_token_request");
                         tL_inputAppEvent.peer = 0L;
                         tL_inputAppEvent.data = new TLRPC.TL_jsonNull();
                         tL_help_saveAppLog.events.add(tL_inputAppEvent);
                         TLRPC.TL_inputAppEvent tL_inputAppEvent2 = new TLRPC.TL_inputAppEvent();
-                        tL_inputAppEvent2.time = lka.i;
+                        tL_inputAppEvent2.time = mka.i;
                         tL_inputAppEvent2.type = str2.concat("_token_response");
-                        tL_inputAppEvent2.peer = lka.i - lka.h;
+                        tL_inputAppEvent2.peer = mka.i - mka.h;
                         tL_inputAppEvent2.data = new TLRPC.TL_jsonNull();
                         tL_help_saveAppLog.events.add(tL_inputAppEvent2);
-                        lka.j = true;
-                        lka.x();
+                        mka.j = true;
+                        mka.x();
                         ConnectionsManager.getInstance(i2).sendRequest(tL_help_saveAppLog, null);
                         z = false;
                     }
-                    ol.d3(new nt(i2, i, (Object) str, (byte) 13));
+                    pl.e3(new ot(i2, i, (Object) str, (byte) 13));
                 }
             }
         }
@@ -5178,7 +5178,7 @@ public class PushListenerController {
 
     private static void onDecryptError() {
         for (int i = 0; i < 4; i++) {
-            if (xgc.h(i).o()) {
+            if (ygc.h(i).o()) {
                 ConnectionsManager.onInternalPushReceived(i);
                 ConnectionsManager.getInstance(i).resumeNetworkMaybe();
             }
@@ -5188,22 +5188,22 @@ public class PushListenerController {
 
     public static void processRemoteMessage(int i, String str, long j) {
         String str2 = i == 2 ? "FCM" : "HCM";
-        if (d21.a) {
-            ue4.b(str2.concat(" PRE START PROCESSING"));
+        if (e21.a) {
+            ve4.b(str2.concat(" PRE START PROCESSING"));
         }
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        ol.d3(new s39(str2, str, j, (byte) 1));
+        pl.e3(new t39(str2, str, j, (byte) 1));
         try {
             countDownLatch.await();
         } catch (Throwable unused) {
         }
-        boolean z = d21.a;
-        StringBuilder p = np8.p("finished ", str2, " service, time = ");
+        boolean z = e21.a;
+        StringBuilder p = op8.p("finished ", str2, " service, time = ");
         p.append(SystemClock.elapsedRealtime() - elapsedRealtime);
-        ue4.b(p.toString());
+        ve4.b(p.toString());
     }
 
     public static void sendRegistrationToServer(int i, String str) {
-        Utilities.d.c(new lx7(str, i));
+        Utilities.d.b(new mx7(str, i));
     }
 }

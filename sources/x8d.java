@@ -2,12 +2,12 @@
 
 import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class x8d extends w8d {
-    public eu5 o;
-    public eu5 p;
-    public eu5 q;
+    public gu5 o;
+    public gu5 p;
+    public gu5 q;
 
     public x8d(d9d d9dVar, WindowInsets windowInsets) {
         super(d9dVar, windowInsets);
@@ -17,34 +17,34 @@ public class x8d extends w8d {
     }
 
     @Override // a9d
-    public eu5 h() {
-        eu5 eu5Var = this.p;
-        if (eu5Var != null) {
-            return eu5Var;
+    public gu5 h() {
+        gu5 gu5Var = this.p;
+        if (gu5Var != null) {
+            return gu5Var;
         }
-        eu5 c = eu5.c(this.c.getMandatorySystemGestureInsets());
+        gu5 c = gu5.c(this.c.getMandatorySystemGestureInsets());
         this.p = c;
         return c;
     }
 
     @Override // a9d
-    public eu5 j() {
-        eu5 eu5Var = this.o;
-        if (eu5Var != null) {
-            return eu5Var;
+    public gu5 j() {
+        gu5 gu5Var = this.o;
+        if (gu5Var != null) {
+            return gu5Var;
         }
-        eu5 c = eu5.c(this.c.getSystemGestureInsets());
+        gu5 c = gu5.c(this.c.getSystemGestureInsets());
         this.o = c;
         return c;
     }
 
     @Override // a9d
-    public eu5 l() {
-        eu5 eu5Var = this.q;
-        if (eu5Var != null) {
-            return eu5Var;
+    public gu5 l() {
+        gu5 gu5Var = this.q;
+        if (gu5Var != null) {
+            return gu5Var;
         }
-        eu5 c = eu5.c(this.c.getTappableElementInsets());
+        gu5 c = gu5.c(this.c.getTappableElementInsets());
         this.q = c;
         return c;
     }
@@ -55,6 +55,6 @@ public class x8d extends w8d {
     }
 
     @Override // v8d, a9d
-    public void s(eu5 eu5Var) {
+    public void s(gu5 gu5Var) {
     }
 }

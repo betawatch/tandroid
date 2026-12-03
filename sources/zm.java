@@ -1,34 +1,27 @@
 // default package
 
 import android.graphics.RectF;
-import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class zm {
-    public final StaticLayout a;
-    public final int b;
-    public final RectF c;
-    public final boolean d;
+    public final RectF a;
+    public final float b;
+    public final float c;
+    public final float d;
     public final float e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final long j;
-    public final long k;
+    public final long f;
+    public final short g;
 
-    public zm(StaticLayout staticLayout, int i, RectF rectF, boolean z, float f, float f2, float f3, float f4, float f5, long j, long j2) {
-        this.a = staticLayout;
-        this.b = i;
-        this.c = rectF;
-        this.d = z;
-        this.e = f;
-        this.f = f2;
-        this.g = f3;
-        this.h = f4;
-        this.i = f5;
-        this.j = j;
-        this.k = j2;
+    /* JADX WARN: Type inference failed for: r3v5, types: [int, short] */
+    public zm(RectF rectF, float f, float f2, long j, long j2) {
+        this.a = rectF;
+        this.b = 0.0f + rectF.left;
+        float f3 = rectF.top;
+        this.c = f3;
+        this.d = f3 + f;
+        this.e = 1.0f - f2;
+        this.f = j;
+        this.g = (int) j2;
     }
 }

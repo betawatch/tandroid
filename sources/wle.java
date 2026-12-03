@@ -4,7 +4,7 @@ import java.util.AbstractList;
 import java.util.Arrays;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class wle extends k3e implements RandomAccess {
     public static final Object[] d;
@@ -29,7 +29,7 @@ public final class wle extends k3e implements RandomAccess {
         int i2;
         h();
         if (i < 0 || i > (i2 = this.c)) {
-            xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
+            yt3.g(a10.h(i, this.c, "Index:", ", Size:"));
             return;
         }
         int i3 = i + 1;
@@ -56,7 +56,7 @@ public final class wle extends k3e implements RandomAccess {
 
     public final void i(int i) {
         if (i < 0 || i >= this.c) {
-            xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
+            yt3.g(a10.h(i, this.c, "Index:", ", Size:"));
         }
     }
 
@@ -95,7 +95,7 @@ public final class wle extends k3e implements RandomAccess {
         if (i >= this.c) {
             return new wle(i == 0 ? d : Arrays.copyOf(this.b, i), this.c, true);
         }
-        yf8.d();
+        zf8.d();
         return null;
     }
 

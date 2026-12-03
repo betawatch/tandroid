@@ -3,31 +3,31 @@
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public abstract class x0f {
-    public static jl7 a(float[] fArr, float[] fArr2, float f, float f2, int[] iArr, float f3) {
+    public static kl7 a(float[] fArr, float[] fArr2, float f, float f2, int[] iArr, float f3) {
         int[][] iArr2;
         float f4;
         float f5;
         int[][] iArr3;
         int length = fArr.length;
-        jl7 jl7Var = new jl7();
+        kl7 kl7Var = new kl7();
         float f6 = 0.0f;
         if (length == 0) {
-            jl7Var.a = Math.max(f, Math.min(f2, f3 > 0.0f ? f3 : 1.0f));
-            jl7Var.b = new float[0];
-            jl7Var.c = new int[0];
-            jl7Var.e = new int[0];
-            return jl7Var;
+            kl7Var.a = Math.max(f, Math.min(f2, f3 > 0.0f ? f3 : 1.0f));
+            kl7Var.b = new float[0];
+            kl7Var.c = new int[0];
+            kl7Var.e = new int[0];
+            return kl7Var;
         }
-        jl7Var.f = Float.MAX_VALUE;
+        kl7Var.f = Float.MAX_VALUE;
         Integer[] numArr = new Integer[length];
         for (int i = 0; i < length; i++) {
             numArr[i] = Integer.valueOf(i);
         }
         if (iArr != null) {
-            Arrays.sort(numArr, new h01(iArr, (byte) 7));
+            Arrays.sort(numArr, new i01(iArr, (byte) 7));
         }
         int[] iArr4 = new int[length];
         for (int i2 = 0; i2 < length; i2++) {
@@ -41,7 +41,7 @@ public abstract class x0f {
             for (int i4 = 0; i4 < length; i4++) {
                 numArr2[i4] = Integer.valueOf(iArr4[i4]);
             }
-            Arrays.sort(numArr2, new jo3(fArr, (byte) 3));
+            Arrays.sort(numArr2, new ko3(fArr, (byte) 3));
             int[] iArr5 = new int[length];
             int[] iArr6 = new int[length];
             for (int i5 = 0; i5 < length; i5++) {
@@ -112,8 +112,8 @@ public abstract class x0f {
         for (int i17 = 0; i17 < length; i17++) {
             fArr4[i17] = fArr2[i17];
         }
-        il7 il7Var = new il7(fArr, fArr4, f, f2, f3);
-        il7 il7Var2 = new il7(fArr3, fArr4, f5 / f2, f5 / f, f3 > f4 ? f5 / f3 : f4);
+        jl7 jl7Var = new jl7(fArr, fArr4, f, f2, f3);
+        jl7 jl7Var2 = new jl7(fArr3, fArr4, f5 / f2, f5 / f, f3 > f4 ? f5 / f3 : f4);
         int length2 = iArr7.length;
         int i18 = 0;
         while (i18 < length2) {
@@ -129,23 +129,23 @@ public abstract class x0f {
             int i21 = 0;
             while (i21 < length3) {
                 int[] iArr12 = iArr3[i21];
-                il7 il7Var3 = il7Var;
+                jl7 jl7Var3 = jl7Var;
                 int[] iArr13 = iArr11;
                 float f10 = f9;
-                jl7 jl7Var2 = jl7Var;
-                il7Var3.a(iArr13, iArr12, f10, jl7Var2, false);
+                kl7 kl7Var2 = kl7Var;
+                jl7Var3.a(iArr13, iArr12, f10, kl7Var2, false);
                 if (iArr12.length > 1) {
-                    il7Var2.a(iArr13, iArr12, f10, jl7Var2, true);
+                    jl7Var2.a(iArr13, iArr12, f10, kl7Var2, true);
                 }
                 i21++;
-                jl7Var = jl7Var2;
-                il7Var = il7Var3;
+                kl7Var = kl7Var2;
+                jl7Var = jl7Var3;
                 iArr11 = iArr13;
                 f9 = f10;
             }
             i18++;
-            il7Var = il7Var;
+            jl7Var = jl7Var;
         }
-        return jl7Var;
+        return kl7Var;
     }
 }

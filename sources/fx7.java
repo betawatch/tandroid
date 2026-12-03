@@ -1,55 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fx7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jx7 b;
-
-    public /* synthetic */ fx7(jx7 jx7Var, byte b) {
-        this.a = b;
-        this.b = jx7Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jx7 jx7Var = this.b;
-        switch (b) {
-            case 0:
-                if (jx7Var.g2) {
-                    jx7Var.g2 = false;
-                    jx7Var.Y1.setLoading(false);
-                    jx7Var.V0();
-                    break;
-                }
-                break;
-            case 1:
-                if (!jx7Var.e2) {
-                    jx7Var.e2 = true;
-                    jx7Var.d2 = false;
-                    jx7Var.c2 = false;
-                    jx7Var.dismiss();
-                    Runnable runnable = jx7Var.m2;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                }
-                if (!jx7Var.f2) {
-                    jx7Var.f2 = true;
-                    da5 da5Var = jx7Var.o2;
-                    if (da5Var != null) {
-                        da5Var.run();
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                jx7Var.U0();
-                break;
-            default:
-                jx7Var.dismiss();
-                break;
-        }
-    }
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public interface fx7 {
 }

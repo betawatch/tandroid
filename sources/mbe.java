@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class mbe implements Cloneable {
     public final kde a;
@@ -9,7 +9,7 @@ public abstract class mbe implements Cloneable {
     public mbe(kde kdeVar) {
         this.a = kdeVar;
         if (kdeVar.m()) {
-            nf6.i("Default instance must be immutable.");
+            pf6.i("Default instance must be immutable.");
             throw null;
         }
         this.b = (kde) kdeVar.d(4);

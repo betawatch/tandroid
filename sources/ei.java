@@ -1,38 +1,33 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.Context;
+import android.os.Vibrator;
+import android.text.Spanned;
 import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ei implements TextWatcher {
-    public final /* synthetic */ short a;
-    public final /* synthetic */ NumberTextView b;
+public final class ei extends qm2 {
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ NumberTextView c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ei(int i, NumberTextView numberTextView) {
-        this.a = i;
-        this.b = numberTextView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ei(int i, Context context, NumberTextView numberTextView) {
+        super(i);
+        this.b = context;
+        this.c = numberTextView;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        int codePointCount = this.a - Character.codePointCount(editable, 0, editable.length());
-        NumberTextView numberTextView = this.b;
-        if (codePointCount >= 30) {
-            ol.S3(numberTextView, false);
-        } else {
-            numberTextView.a(codePointCount, numberTextView.getVisibility() == 0);
-            ol.S3(numberTextView, true);
+    @Override // qm2, android.text.InputFilter
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
+        if (filter != null && charSequence != null && filter.length() != charSequence.length()) {
+            Vibrator vibrator = (Vibrator) this.b.getSystemService("vibrator");
+            if (vibrator != null) {
+                vibrator.vibrate(200L);
+            }
+            pl.B3(this.c);
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        return filter;
     }
 }

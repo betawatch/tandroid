@@ -5,22 +5,22 @@ import android.util.Log;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class jgd implements js2, OnSuccessListener, OnFailureListener {
+public final /* synthetic */ class jgd implements ks2, OnSuccessListener, OnFailureListener {
     public final /* synthetic */ byte a;
 
-    public /* synthetic */ jgd(ie1 ie1Var) {
+    public /* synthetic */ jgd(je1 je1Var) {
         this.a = (byte) 3;
     }
 
-    @Override // js2
-    public final Object X(rn2 rn2Var) {
+    @Override // ks2
+    public final Object X(sn2 sn2Var) {
         switch (this.a) {
             case 0:
-                return new wk7((byte) 0);
+                return new xk7((byte) 0);
             default:
-                return new hf9(rn2Var.H(gf9.class));
+                return new if9(sn2Var.H(hf9.class));
         }
     }
 

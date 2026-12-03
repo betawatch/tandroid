@@ -7,27 +7,27 @@ import java.io.File;
 import java.util.List;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class o8f {
-    public static yq4 e(yq4[] yq4VarArr, int i) {
+    public static ar4 e(ar4[] ar4VarArr, int i) {
         int i2 = (i & 1) == 0 ? 400 : 700;
         boolean z = (i & 2) != 0;
-        yq4 yq4Var = null;
+        ar4 ar4Var = null;
         int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        for (yq4 yq4Var2 : yq4VarArr) {
-            int abs = (Math.abs(yq4Var2.c - i2) << 1) + (yq4Var2.d == z ? 0 : 1);
-            if (yq4Var == null || i3 > abs) {
-                yq4Var = yq4Var2;
+        for (ar4 ar4Var2 : ar4VarArr) {
+            int abs = (Math.abs(ar4Var2.c - i2) << 1) + (ar4Var2.d == z ? 0 : 1);
+            if (ar4Var == null || i3 > abs) {
+                ar4Var = ar4Var2;
                 i3 = abs;
             }
         }
-        return yq4Var;
+        return ar4Var;
     }
 
-    public abstract Typeface a(Context context, uq4 uq4Var, Resources resources, int i);
+    public abstract Typeface a(Context context, wq4 wq4Var, Resources resources, int i);
 
-    public abstract Typeface b(Context context, yq4[] yq4VarArr, int i);
+    public abstract Typeface b(Context context, ar4[] ar4VarArr, int i);
 
     public Typeface c(Context context, List list, int i) {
         throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");

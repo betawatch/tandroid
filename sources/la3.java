@@ -1,25 +1,37 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.io.File;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class la3 extends xy2 {
-    public wd9 a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ na3 c;
-    public int d;
+public final class la3 extends y26 implements nu4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public la3(na3 na3Var, xy2 xy2Var) {
-        super(xy2Var);
-        this.c = na3Var;
+    public /* synthetic */ la3(Object obj, byte b) {
+        super(1);
+        this.b = b;
+        this.c = obj;
     }
 
-    @Override // ng0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.i(null, false, this);
+    @Override // nu4
+    public final Object invoke(Object obj) {
+        switch (this.b) {
+            case 0:
+                Throwable th = (Throwable) obj;
+                oa3 oa3Var = (oa3) this.c;
+                if (th != null) {
+                    oa3Var.h.J(new nk4(th));
+                }
+                if (oa3Var.j.b != lj5.d) {
+                    ((yf4) oa3Var.j.getValue()).close();
+                }
+                return gfc.a;
+            default:
+                File file = (File) obj;
+                file.getClass();
+                return new cn7(((vy2) this.c).a, file);
+        }
     }
 }

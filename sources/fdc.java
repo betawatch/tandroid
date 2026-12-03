@@ -1,38 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fdc implements md {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ odc b;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-    public /* synthetic */ fdc(odc odcVar, byte b) {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fdc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pdc b;
+
+    public /* synthetic */ fdc(pdc pdcVar, byte b) {
         this.a = b;
-        this.b = odcVar;
+        this.b = pdcVar;
     }
 
-    @Override // md
-    public final void n(pd pdVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        odc odcVar = this.b;
+        int i = 0;
+        pdc pdcVar = this.b;
         switch (b) {
             case 0:
-                odcVar.finishFragment();
                 break;
             case 1:
-                odcVar.G0();
-                odcVar.finishFragment();
-                break;
+                EditTextBoldCursor editTextBoldCursor = pdcVar.n;
+                if (editTextBoldCursor != null) {
+                    if (editTextBoldCursor.length() == 0) {
+                        pdcVar.K0(true);
+                        return;
+                    }
+                    pdcVar.g0[2].L(49);
+                    pdcVar.g0[2].P(false, 0.0f);
+                    pdcVar.a.d();
+                    return;
+                }
+                return;
             case 2:
-                odcVar.S = "";
-                odcVar.J0(false);
-                break;
+                EditTextBoldCursor editTextBoldCursor2 = pdcVar.n;
+                if (editTextBoldCursor2 == null || editTextBoldCursor2.getVisibility() != 0) {
+                    return;
+                }
+                pdcVar.n.requestFocus();
+                pl.G3(pdcVar.n);
+                return;
             case 3:
-                odcVar.o0();
-                break;
+                ej6 ej6Var = pdcVar.x;
+                if (ej6Var == null || ej6Var.getVisibility() != 0) {
+                    return;
+                }
+                pdcVar.x.f[0].requestFocus();
+                return;
+            case 4:
+                if (pdcVar.h0 != null) {
+                    pdcVar.K0(false);
+                    return;
+                }
+                return;
+            case 5:
+                pdcVar.v0();
+                return;
+            case 6:
+                pl.f3(new fdc(pdcVar, (byte) 7), 150L);
+                return;
             default:
-                odcVar.u0();
-                break;
+                fm2[] fm2VarArr = pdcVar.x.f;
+                int length = fm2VarArr.length;
+                while (i < length) {
+                    fm2VarArr[i].B(0.0f);
+                    i++;
+                }
+                return;
+        }
+        while (true) {
+            fm2[] fm2VarArr2 = pdcVar.x.f;
+            if (i >= fm2VarArr2.length) {
+                return;
+            }
+            fm2VarArr2[i].B(0.0f);
+            i++;
         }
     }
 }

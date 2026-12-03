@@ -1,41 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class f23 extends lv4 implements ju4 {
-    public final /* synthetic */ byte a;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ f23(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
-        super(i, obj, cls, str, str2, i2);
-        this.a = b;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class f23 implements Executor {
+    public final ExecutorService a;
+    public final Object b = new Object();
+    public Task c = Tasks.forResult(null);
+
+    public f23(ExecutorService executorService) {
+        this.a = executorService;
     }
 
-    @Override // ju4
-    public final Object invoke() {
-        byte b = this.a;
-        ffc ffcVar = ffc.a;
-        switch (b) {
-            case 0:
-                ((g23) this.receiver).getClass();
-                String name = Thread.currentThread().getName();
-                name.getClass();
-                break;
-            case 1:
-                ((g23) this.receiver).getClass();
-                String name2 = Thread.currentThread().getName();
-                name2.getClass();
-                break;
-            case 2:
-                ((g23) this.receiver).getClass();
-                break;
-            case 3:
-                ((sw7) this.receiver).c();
-                break;
-            default:
-                ((sw7) this.receiver).c();
-                break;
+    public final Task a(Runnable runnable) {
+        Task continueWithTask;
+        synchronized (this.b) {
+            continueWithTask = this.c.continueWithTask(this.a, new be(runnable, (byte) 6));
+            this.c = continueWithTask;
         }
-        return ffcVar;
+        return continueWithTask;
+    }
+
+    public final Task b(t03 t03Var) {
+        Task continueWithTask;
+        synchronized (this.b) {
+            continueWithTask = this.c.continueWithTask(this.a, new ev2(t03Var, (byte) 5));
+            this.c = continueWithTask;
+        }
+        return continueWithTask;
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 }

@@ -1,13 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class rx9 {
-    public static final bv4 a;
+public final /* synthetic */ class rx9 extends nv4 implements dv4 {
+    public static final rx9 a = new rx9(3, hp4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
 
-    static {
-        qx9 qx9Var = qx9.a;
-        qdc.a(3, qx9Var);
-        a = qx9Var;
+    @Override // dv4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        return ((hp4) obj).c(obj2, (xy2) obj3);
     }
 }

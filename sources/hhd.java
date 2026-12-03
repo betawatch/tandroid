@@ -4,26 +4,26 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class hhd extends yod {
     public final /* synthetic */ byte r;
-    public final /* synthetic */ ef9 s;
+    public final /* synthetic */ ff9 s;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hhd(ef9 ef9Var) {
-        super(ef9Var, true);
+    public hhd(ff9 ff9Var) {
+        super(ff9Var, true);
         this.r = (byte) 4;
-        this.s = ef9Var;
+        this.s = ff9Var;
     }
 
     @Override // yod
     public final void n() {
         byte b = this.r;
-        ef9 ef9Var = this.s;
+        ff9 ff9Var = this.s;
         switch (b) {
             case 0:
-                jkd jkdVar = ef9Var.c;
+                jkd jkdVar = ff9Var.c;
                 qkd o = o();
                 jkdVar.getClass();
                 JSONObject jSONObject = new JSONObject();
@@ -31,9 +31,9 @@ public final class hhd extends yod {
                 try {
                     jSONObject.put("requestId", l);
                     jSONObject.put(TeXSymbolParser.TYPE_ATTR, "GET_STATUS");
-                    f47 f47Var = jkdVar.f;
-                    if (f47Var != null) {
-                        jSONObject.put("mediaSessionId", f47Var.b);
+                    h47 h47Var = jkdVar.f;
+                    if (h47Var != null) {
+                        jSONObject.put("mediaSessionId", h47Var.b);
                     }
                 } catch (JSONException unused) {
                 }
@@ -41,16 +41,16 @@ public final class hhd extends yod {
                 jkdVar.p.a(l, o);
                 break;
             case 1:
-                ef9Var.c.a(o(), -1, null);
+                ff9Var.c.a(o(), -1, null);
                 break;
             case 2:
-                ef9Var.c.a(o(), 1, null);
+                ff9Var.c.a(o(), 1, null);
                 break;
             case 3:
-                ef9Var.c.a(o(), 0, 2);
+                ff9Var.c.a(o(), 0, 2);
                 break;
             case 4:
-                jkd jkdVar2 = ef9Var.c;
+                jkd jkdVar2 = ff9Var.c;
                 qkd o2 = o();
                 jkdVar2.getClass();
                 JSONObject jSONObject2 = new JSONObject();
@@ -65,7 +65,7 @@ public final class hhd extends yod {
                 jkdVar2.r.a(l2, o2);
                 break;
             case 5:
-                jkd jkdVar3 = ef9Var.c;
+                jkd jkdVar3 = ff9Var.c;
                 qkd o3 = o();
                 jkdVar3.getClass();
                 JSONObject jSONObject3 = new JSONObject();
@@ -80,7 +80,7 @@ public final class hhd extends yod {
                 jkdVar3.k.a(l3, o3);
                 break;
             default:
-                jkd jkdVar4 = ef9Var.c;
+                jkd jkdVar4 = ff9Var.c;
                 qkd o4 = o();
                 jkdVar4.getClass();
                 JSONObject jSONObject4 = new JSONObject();
@@ -98,9 +98,9 @@ public final class hhd extends yod {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ hhd(ef9 ef9Var, byte b) {
-        super(ef9Var, false);
+    public /* synthetic */ hhd(ff9 ff9Var, byte b) {
+        super(ff9Var, false);
         this.r = b;
-        this.s = ef9Var;
+        this.s = ff9Var;
     }
 }

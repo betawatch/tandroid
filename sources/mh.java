@@ -1,36 +1,69 @@
 // default package
 
-import java.util.function.ToLongFunction;
+import android.app.ApplicationExitInfo;
+import android.system.OsConstants;
+import j$.util.function.Predicate$-CC;
+import java.util.function.Predicate;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mh implements ToLongFunction {
+public final /* synthetic */ class mh implements Predicate {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ mh(byte b) {
         this.a = b;
     }
 
-    @Override // java.util.function.ToLongFunction
-    public final long applyAsLong(Object obj) {
+    public final /* synthetic */ Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
         switch (this.a) {
             case 0:
-                return ((s87) obj).Z0();
+                break;
             case 1:
-                return Long.parseLong((String) obj);
+                break;
             case 2:
-                return ((du7) obj).e;
-            case 3:
-                return ((du7) obj).e;
-            case 4:
-                if (((l7b) obj).b == null) {
-                    return 0L;
+                if (((String) obj) != null) {
+                    break;
                 }
-                return r0.k.date;
+                break;
+            case 3:
+                if (((Integer) obj).intValue() != 0) {
+                    break;
+                }
+                break;
+            case 4:
+                break;
             case 5:
-                return ((czc) obj).I;
+                break;
+            case 6:
+                if (((ApplicationExitInfo) obj).getReason() == 6) {
+                    break;
+                }
+                break;
             default:
-                return ((czc) obj).J;
+                ApplicationExitInfo applicationExitInfo = (ApplicationExitInfo) obj;
+                boolean z = applicationExitInfo.getReason() == 3 && applicationExitInfo.getDescription() != null && applicationExitInfo.getDescription().contains("OOM");
+                boolean z2 = applicationExitInfo.getReason() == 2 && applicationExitInfo.getStatus() == OsConstants.SIGKILL;
+                if (z || z2) {
+                    break;
+                }
+                break;
         }
+        return true;
     }
 }

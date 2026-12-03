@@ -1,25 +1,9 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_aicompose;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class zn3 {
-    public final String a;
-    public final long b;
-    public final TL_aicompose.AiComposeTone c;
-    public final boolean d;
-    public String e;
-    public int f;
-
-    public zn3(String str, long j, TL_aicompose.AiComposeTone aiComposeTone, boolean z) {
-        this.a = str;
-        this.b = j;
-        this.c = aiComposeTone;
-        this.d = z;
-    }
-
-    public final String a() {
-        return this.d ? of6.M0(2131744966, null) : this.a;
-    }
+public interface zn3 {
+    void c(TLRPC.TL_error tL_error, String str);
 }

@@ -1,64 +1,67 @@
 // default package
 
 import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
 import android.view.ViewGroup;
-import java.lang.reflect.Method;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class mh8 extends AnimatorListenerAdapter {
+public final class mh8 extends Fade {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nh8 b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ PhotoViewer d;
 
-    public /* synthetic */ mh8(nh8 nh8Var, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mh8(PhotoViewer photoViewer, boolean z, boolean z2, byte b) {
+        super(1);
         this.a = b;
-        this.b = nh8Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        nh8 nh8Var = this.b;
         switch (b) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) nh8Var.b;
-                photoViewer.R1.getNextView().setText((CharSequence) null);
-                kh8 kh8Var = photoViewer.U1;
-                kh8Var.l0 = false;
-                if (kh8Var.m0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) kh8Var.o0.getLayoutParams()).topMargin = kh8Var.m0;
-                    kh8Var.m0 = -1;
-                    kh8Var.requestLayout();
-                    break;
-                }
+            case 1:
+                this.d = photoViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
                 break;
             default:
-                ((PhotoViewer) nh8Var.b).R1.setTranslationY(0.0f);
+                this.d = photoViewer;
+                this.b = z;
+                this.c = z2;
                 break;
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         switch (this.a) {
             case 0:
-                kh8 kh8Var = ((PhotoViewer) this.b.b).U1;
-                Method method = kh8Var.f0;
-                if (method != null) {
-                    try {
-                        method.invoke(kh8Var, null);
-                        break;
-                    } catch (Exception e) {
-                        ue4.g(e, true);
-                        return;
-                    }
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.R1) {
+                    onAppear.addListener(new kb8(this, (byte) 9));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new mt7(this, (byte) 7));
                 }
-                break;
+                return onAppear;
             default:
-                super.onAnimationStart(animator);
-                break;
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+        }
+    }
+
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.R1) {
+                    onDisappear.addListener(new kb8(this, (byte) 10));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new mt7(this, (byte) 8));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 }

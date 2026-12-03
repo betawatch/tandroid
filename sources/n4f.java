@@ -5,12 +5,12 @@ import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextPaint;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public abstract class n4f {
     public static StaticLayout a;
 
-    public static kk9 a(int i, int i2, int i3, int i4) {
+    public static lk9 a(int i, int i2, int i3, int i4) {
         Rect rect = new Rect(i, i2, i3, i4);
         StaticLayout staticLayout = a;
         if (staticLayout == null) {
@@ -18,6 +18,6 @@ public abstract class n4f {
             a = staticLayout2;
             staticLayout = staticLayout2;
         }
-        return new kk9(staticLayout, rect);
+        return new lk9(staticLayout, rect);
     }
 }

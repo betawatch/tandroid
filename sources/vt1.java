@@ -1,28 +1,18 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class vt1 extends ai8 {
-    public final /* synthetic */ Bitmap a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ bw1 c;
+public final class vt1 extends bi8 {
+    public final /* synthetic */ cw1 a;
 
-    public vt1(bw1 bw1Var, Bitmap bitmap, ArrayList arrayList) {
-        this.c = bw1Var;
-        this.a = bitmap;
-        this.b = arrayList;
+    public vt1(cw1 cw1Var) {
+        this.a = cw1Var;
     }
 
-    @Override // ai8, gi8
-    public final void L(int i, okc okcVar, boolean z, int i2, int i3, boolean z2) {
-        this.c.I((ks6) this.b.get(0), okcVar, z, i2, z2, 0L);
-    }
-
-    @Override // ai8, gi8
-    public final fr5 k(int i) {
-        return new fr5(this.a, null, 0);
+    @Override // bi8, hi8
+    public final ii8 M(u87 u87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.a.c7(u87Var, fileLocation, i, z, false);
     }
 }

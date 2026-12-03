@@ -8,7 +8,7 @@ import java.io.FileOutputStream;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class yo9 implements Runnable {
     public final /* synthetic */ byte a;
@@ -60,7 +60,7 @@ public final /* synthetic */ class yo9 implements Runnable {
                     try {
                         String str3 = document.mime_type;
                         String lowerCase = str3 == null ? "" : str3.toLowerCase();
-                        bitmap = lowerCase.startsWith("image/") ? br5.H(str2, null, 320.0f, 320.0f, true) : lowerCase.equals("video/mp4") ? cda.q(1, str2) : null;
+                        bitmap = lowerCase.startsWith("image/") ? dr5.H(str2, null, 320.0f, 320.0f, true) : lowerCase.equals("video/mp4") ? dda.q(1, str2) : null;
                         if (bitmap != null) {
                             try {
                                 ArrayList<TLRPC.DocumentAttribute> arrayList = document.attributes;
@@ -79,13 +79,13 @@ public final /* synthetic */ class yo9 implements Runnable {
                                         document.attributes.add(tL_documentAttributeImageSize);
                                     }
                                 }
-                                TLRPC.PhotoSize V = br5.V(bitmap, 320.0f, 320.0f, 80, false);
+                                TLRPC.PhotoSize V = dr5.V(bitmap, 320.0f, 320.0f, 80, false);
                                 if (V != null) {
                                     document.thumbs.clear();
                                     document.thumbs.add(V);
                                     document.flags |= 1;
-                                    pe4.H(bp9Var.a);
-                                    File L = pe4.L(V, null, true, true);
+                                    qe4.H(bp9Var.a);
+                                    File L = qe4.L(V, null, true, true);
                                     if (L != null && L.exists()) {
                                         str = L.getAbsolutePath();
                                     }
@@ -98,7 +98,7 @@ public final /* synthetic */ class yo9 implements Runnable {
                                     break;
                                 }
                                 bp9Var.G = str;
-                                ol.d3(new yo9(bp9Var, (byte) 2));
+                                pl.e3(new yo9(bp9Var, (byte) 2));
                                 return;
                             }
                         } else if (bitmap != null) {
@@ -109,7 +109,7 @@ public final /* synthetic */ class yo9 implements Runnable {
                     }
                 }
                 bp9Var.G = str;
-                ol.d3(new yo9(bp9Var, (byte) 2));
+                pl.e3(new yo9(bp9Var, (byte) 2));
                 return;
             case 1:
                 String str4 = bp9Var.b;
@@ -119,13 +119,13 @@ public final /* synthetic */ class yo9 implements Runnable {
                     BitmapFactory.decodeFile(str4, options);
                     String str5 = options.outMimeType;
                     boolean z = str5 != null && (str5.equalsIgnoreCase("image/jpeg") || str5.equalsIgnoreCase("image/jpg"));
-                    float Z0 = ol.Z0(false);
-                    Bitmap H = br5.H(str4, null, Z0, Z0, true);
+                    float Z0 = pl.Z0(false);
+                    Bitmap H = dr5.H(str4, null, Z0, Z0, true);
                     if (H == null) {
-                        H = br5.H(str4, null, 800.0f, 800.0f, true);
+                        H = dr5.H(str4, null, 800.0f, 800.0f, true);
                     }
                     if (H != null) {
-                        File file = new File(pe4.A(4), "rich_jpeg_" + Math.abs(str4.hashCode()) + ".jpg");
+                        File file = new File(qe4.A(4), "rich_jpeg_" + Math.abs(str4.hashCode()) + ".jpg");
                         try {
                             FileOutputStream fileOutputStream = new FileOutputStream(file);
                             try {
@@ -148,7 +148,7 @@ public final /* synthetic */ class yo9 implements Runnable {
                     }
                 } catch (Throwable unused3) {
                 }
-                ol.d3(new zo9(bp9Var, str4, (byte) 0));
+                pl.e3(new zo9(bp9Var, str4, (byte) 0));
                 return;
             default:
                 if (bp9Var.x || bp9Var.y) {

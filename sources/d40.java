@@ -1,19 +1,18 @@
 // default package
 
-import android.content.Context;
+import java.io.File;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class d40 implements vu3 {
-    public int a;
+public final class d40 {
+    public final long a;
+    public final File b;
+    public long c;
+    public boolean d = true;
+    public boolean e;
 
-    @Override // vu3
-    public final int a(Context context, String str, boolean z) {
-        return 0;
-    }
-
-    @Override // vu3
-    public final int b(Context context, String str) {
-        return this.a;
+    public d40(long j, File file) {
+        this.a = j;
+        this.b = file;
     }
 }

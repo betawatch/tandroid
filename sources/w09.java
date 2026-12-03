@@ -1,31 +1,32 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class w09 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class w09 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b19 b;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ TL_wallet.card c;
 
-    public /* synthetic */ w09(b19 b19Var, byte b) {
+    public /* synthetic */ w09(e eVar, TL_wallet.card cardVar, byte b) {
         this.a = b;
-        this.b = b19Var;
+        this.b = eVar;
+        this.c = cardVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        b19 b19Var = this.b;
+        TL_wallet.card cardVar = this.c;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b19Var.R = floatValue;
-                b19Var.r.setUseGyroscope(floatValue);
+                eVar.presentFragment(new k0d(eVar.getCurrentAccount(), cardVar.address));
                 break;
             default:
-                b19Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b19Var.e();
+                eVar.presentFragment(new k0d(eVar.getCurrentAccount(), cardVar.address));
                 break;
         }
     }

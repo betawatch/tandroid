@@ -1,13 +1,15 @@
 // default package
 
-import android.view.Surface;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class zw9 extends br6 {
+    @Override // br6
+    public final boolean V0(nq6 nq6Var) {
+        return false;
+    }
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public interface zw9 {
-    void a(int i, int i2);
-
-    boolean b();
-
-    Surface getSurface();
+    @Override // br6
+    public final boolean W0(nq6 nq6Var) {
+        return false;
+    }
 }

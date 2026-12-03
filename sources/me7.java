@@ -1,29 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class me7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lv2 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ ah7 b;
+    public final /* synthetic */ TLRPC.Updates c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ me7(lv2 lv2Var, int i, byte b) {
+    public /* synthetic */ me7(ah7 ah7Var, TLRPC.Updates updates, boolean z, byte b) {
         this.a = b;
-        this.b = lv2Var;
-        this.c = i;
+        this.b = ah7Var;
+        this.c = updates;
+        this.d = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        lv2 lv2Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                lv2Var.accept(Integer.valueOf(i));
+                Utilities.d.b(new me7(this.b, this.c, this.d, (byte) 1));
                 break;
             default:
-                lv2Var.accept(Integer.valueOf(i));
+                this.b.Z3(this.c, this.d);
                 break;
         }
     }

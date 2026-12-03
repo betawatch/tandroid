@@ -1,49 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.animation.Interpolator;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class kz7 implements av3 {
-    public final /* synthetic */ byte a = 0;
-    public String b;
+public final class kz7 {
+    public final BitmapDrawable a;
+    public final Rect c;
+    public Interpolator d;
+    public long e;
+    public final Rect f;
+    public int g;
+    public long i;
+    public boolean j;
+    public boolean k;
+    public up4 l;
+    public float b = 1.0f;
+    public float h = 1.0f;
 
-    public kz7(String str) {
-        this.b = str;
-    }
-
-    @Override // av3
-    public final int a(int i) {
-        return -1;
-    }
-
-    @Override // av3
-    public final boolean b(int i) {
-        return false;
-    }
-
-    @Override // av3
-    public final char charAt(int i) {
-        return this.b.charAt(i);
-    }
-
-    @Override // av3
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override // av3
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return this.b;
-            default:
-                return super.toString();
+    public kz7(BitmapDrawable bitmapDrawable, Rect rect) {
+        this.a = bitmapDrawable;
+        this.f = rect;
+        Rect rect2 = new Rect(rect);
+        this.c = rect2;
+        if (bitmapDrawable != null) {
+            bitmapDrawable.setAlpha((int) (this.b * 255.0f));
+            bitmapDrawable.setBounds(rect2);
         }
-    }
-
-    public /* synthetic */ kz7() {
     }
 }

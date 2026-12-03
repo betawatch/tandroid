@@ -1,178 +1,352 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import android.animation.ValueAnimator;
+import android.content.SharedPreferences;
+import android.opengl.Matrix;
+import j$.util.Objects;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.Arrays;
 import java.util.Iterator;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class doa extends kc9 {
-    public final Context c;
-    public final wy9 d;
-    public boolean h;
-    public xla s;
-    public final /* synthetic */ toa y;
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final e1a n = new e1a(this, 29);
-    public final gd9 r = new gd9();
-    public final hy5 w = new hy5(new p20(this, 7));
-    public final HashSet x = new HashSet();
+public final /* synthetic */ class doa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public doa(toa toaVar, Context context) {
-        this.y = toaVar;
-        this.c = context;
-        wy9 F1 = toaVar.y1.getMessagesController().F1();
-        this.d = F1;
-        if (toaVar.h0()) {
-            F1.g(false);
-        }
-        C(true);
-        F(false);
+    public /* synthetic */ doa(vy3 vy3Var, int i) {
+        this.a = (byte) 22;
+        this.b = vy3Var;
     }
 
-    @Override // kc9
-    public final boolean D(od9 od9Var) {
-        return true;
-    }
-
-    public final void E(View view) {
-        ArrayList arrayList;
-        vy9 vy9Var;
-        if (view instanceof mh3) {
-            mh3 mh3Var = (mh3) view;
-            long dialogId = mh3Var.getDialogId();
-            int i = 0;
-            while (true) {
-                arrayList = this.f;
-                if (i >= arrayList.size()) {
-                    vy9Var = null;
-                    break;
-                } else {
-                    if (((vy9) arrayList.get(i)).a == dialogId) {
-                        vy9Var = (vy9) arrayList.get(i);
-                        break;
-                    }
-                    i++;
-                }
-            }
-            if (vy9Var == null) {
-                return;
-            }
-            Long valueOf = Long.valueOf(vy9Var.a);
-            HashSet hashSet = this.x;
-            boolean contains = hashSet.contains(valueOf);
-            long j = vy9Var.a;
-            toa toaVar = this.y;
-            if (contains) {
-                hashSet.remove(Long.valueOf(j));
-                if (hashSet.size() <= 0 && toaVar.F1) {
-                    toaVar.l1(false);
-                }
-            } else {
-                hashSet.add(Long.valueOf(j));
-                if (hashSet.size() > 0 && !toaVar.F1) {
-                    toaVar.l1(true);
-                    r7 r7Var = toaVar.x0;
-                    if (r7Var != null) {
-                        r7Var.setVisibility(8);
-                    }
-                    r7 r7Var2 = toaVar.w0;
-                    if (r7Var2 != null) {
-                        r7Var2.setVisibility(8);
-                    }
-                }
-            }
-            toaVar.j1(hashSet.size(), true);
-            boolean z = hashSet.size() > 0;
-            Iterator it = hashSet.iterator();
-            while (it.hasNext()) {
-                long longValue = ((Long) it.next()).longValue();
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= arrayList.size()) {
-                        break;
-                    }
-                    vy9 vy9Var2 = (vy9) arrayList.get(i2);
-                    if (vy9Var2.a != longValue) {
+    /* JADX WARN: Removed duplicated region for block: B:100:0x02f7  */
+    /* JADX WARN: Removed duplicated region for block: B:102:0x02fd A[ADDED_TO_REGION, LOOP:1: B:102:0x02fd->B:103:0x02ff, LOOP_START, PHI: r8
+      0x02fd: PHI (r8v3 int) = (r8v0 int), (r8v4 int) binds: [B:101:0x02fb, B:103:0x02ff] A[DONT_GENERATE, DONT_INLINE]] */
+    /* JADX WARN: Removed duplicated region for block: B:108:0x032b  */
+    /* JADX WARN: Removed duplicated region for block: B:110:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:111:0x02fa  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        char c;
+        char c2;
+        char c3;
+        int i;
+        int i2 = 0;
+        switch (this.a) {
+            case 0:
+                foa foaVar = (foa) this.b;
+                ArrayList arrayList = foaVar.f;
+                if (foaVar.h) {
+                    foaVar.h = false;
+                    ArrayList arrayList2 = new ArrayList();
+                    while (i2 < arrayList.size()) {
+                        if (((wy9) arrayList.get(i2)).b) {
+                            arrayList2.add(Long.valueOf(((wy9) arrayList.get(i2)).a));
+                        }
                         i2++;
-                    } else if (!vy9Var2.b) {
-                        z = false;
                     }
+                    xy9 F1 = foaVar.y.y1.getMessagesController().F1();
+                    ArrayList d = xy9.d(F1.j);
+                    int i3 = F1.a;
+                    if (arrayList2.size() > (ygc.h(i3).p() ? ah7.s1(i3).n4.s2.f() : ah7.s1(i3).n4.r2.f()) || xy9.j(d, arrayList2)) {
+                        return;
+                    }
+                    F1.o(arrayList2);
+                    return;
                 }
-                if (!z) {
-                    break;
+                return;
+            case 1:
+                ((goa) this.b).F();
+                return;
+            case 2:
+                ((yoa) this.b).h();
+                return;
+            case 3:
+                ys9 ys9Var = (ys9) this.b;
+                synchronized (((ArrayDeque) ys9Var.c)) {
+                    SharedPreferences.Editor edit = ((SharedPreferences) ys9Var.b).edit();
+                    StringBuilder sb = new StringBuilder();
+                    Iterator it = ((ArrayDeque) ys9Var.c).iterator();
+                    while (it.hasNext()) {
+                        sb.append((String) it.next());
+                        sb.append(",");
+                    }
+                    edit.putString("topic_operation_queue", sb.toString()).apply();
                 }
-            }
-            r7 r7Var3 = toaVar.y0;
-            if (r7Var3 != null) {
-                r7Var3.setVisibility(z ? 8 : 0);
-            }
-            r7 r7Var4 = toaVar.z0;
-            if (r7Var4 != null) {
-                r7Var4.setVisibility(z ? 0 : 8);
-            }
-            mh3Var.e0(hashSet.contains(Long.valueOf(vy9Var.a)), true);
+                return;
+            case 4:
+                return;
+            case 5:
+                ((nua) this.b).e();
+                return;
+            case 6:
+                ((ywa) this.b).onBackPressed();
+                return;
+            case 7:
+                hwc hwcVar = (hwc) this.b;
+                ezc ezcVar = hwcVar.c.p0;
+                if (ezcVar != null) {
+                    TL_wallet.nftItem nftitem = hwcVar.b;
+                    if (ezcVar.B()) {
+                        ezcVar.e0(ezcVar.w(nftitem));
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 8:
+                iwc iwcVar = (iwc) this.b;
+                ezc ezcVar2 = iwcVar.b.p0;
+                if (ezcVar2 != null) {
+                    ezcVar2.d0(iwcVar.a);
+                    return;
+                }
+                return;
+            case 9:
+                pza pzaVar = (pza) this.b;
+                pzaVar.i0 = false;
+                pzaVar.k0 = false;
+                pzaVar.a(pzaVar.a0, pzaVar.b0, pzaVar.c0, pzaVar.d0);
+                return;
+            case 10:
+                ((gza) this.b).invalidateSelf();
+                return;
+            case 11:
+                jza jzaVar = (jza) this.b;
+                iza izaVar = jzaVar.I;
+                if (izaVar != null) {
+                    float[] fArr = izaVar.h;
+                    jza jzaVar2 = izaVar.a;
+                    if (!izaVar.e && (i = izaVar.c) != 0) {
+                        if (izaVar.l) {
+                            jzaVar2.a();
+                        } else {
+                            int F = op8.F(((hza) izaVar.b.get(i - 1)).a);
+                            if (F == 1 || F == 2) {
+                                c = 2;
+                                c2 = 1;
+                                jzaVar2.a();
+                                int i4 = izaVar.f - 1;
+                                izaVar.f = i4;
+                                if (i4 <= 0) {
+                                    izaVar.b();
+                                }
+                            } else if (F == 3) {
+                                c = 2;
+                                char c4 = 1;
+                                float pow = 1.0f - ((float) Math.pow(1.0f - (1.0f - (izaVar.f / izaVar.g)), 3.0d));
+                                float f = 1.0f - pow;
+                                if (Math.abs(izaVar.j * f) > 1.0E-4f || Math.abs(izaVar.k * f) > 1.0E-4f) {
+                                    float[] fArr2 = new float[16];
+                                    float f2 = izaVar.j * f;
+                                    Objects.requireNonNull(jzaVar2);
+                                    jza.b(1.0f, 0.0f, f2 * 0.96f, fArr2);
+                                    jza.d(fArr2, fArr, fArr);
+                                    jza.b(0.0f, 1.0f, izaVar.k * f * 0.96f, fArr2);
+                                    jza.d(fArr2, fArr, fArr);
+                                }
+                                float[] fArr3 = izaVar.i;
+                                float[] fArr4 = jzaVar2.c;
+                                int i5 = 0;
+                                while (i5 < 16) {
+                                    float f3 = fArr[i5];
+                                    fArr4[i5] = en4.z(fArr3[i5], f3, pow, f3);
+                                    i5++;
+                                    c4 = c4;
+                                }
+                                c2 = c4;
+                                float f4 = fArr4[0];
+                                float f5 = fArr4[c2];
+                                float f6 = fArr4[2];
+                                float[] fArr5 = new float[3];
+                                fArr5[0] = f4;
+                                fArr5[c2] = f5;
+                                fArr5[2] = f6;
+                                float f7 = fArr4[4];
+                                float f8 = fArr4[5];
+                                float f9 = fArr4[6];
+                                float[] fArr6 = new float[3];
+                                fArr6[0] = f7;
+                                fArr6[c2] = f8;
+                                fArr6[2] = f9;
+                                float[] fArr7 = new float[3];
+                                jza.e(fArr5);
+                                jza.c(fArr5, fArr6, fArr7);
+                                jza.e(fArr7);
+                                jza.c(fArr7, fArr5, fArr6);
+                                fArr4[0] = fArr5[0];
+                                fArr4[c2] = fArr5[c2];
+                                fArr4[2] = fArr5[2];
+                                fArr4[4] = fArr6[0];
+                                fArr4[5] = fArr6[c2];
+                                fArr4[6] = fArr6[2];
+                                fArr4[8] = fArr7[0];
+                                fArr4[9] = fArr7[c2];
+                                fArr4[10] = fArr7[2];
+                                int i6 = izaVar.f - 1;
+                                izaVar.f = i6;
+                                if (i6 <= 0) {
+                                    System.arraycopy(izaVar.i, 0, jzaVar2.c, 0, 16);
+                                    jzaVar2.d = 0.0f;
+                                    jzaVar2.e = 0.0f;
+                                    izaVar.b();
+                                }
+                            }
+                        }
+                    }
+                    c = 2;
+                    c2 = 1;
+                } else {
+                    c = 2;
+                    c2 = 1;
+                    if (Math.abs(jzaVar.d) <= 1.0E-4f && Math.abs(jzaVar.e) <= 1.0E-4f) {
+                        c3 = 0;
+                        if ((jzaVar.H == null ? c2 : c3) != 0) {
+                            while (i2 < 6) {
+                                Matrix.multiplyMV(jzaVar.n, 0, jzaVar.c, 0, jzaVar.h[i2], 0);
+                                jzaVar.r[i2] = jzaVar.n[c];
+                                i2++;
+                            }
+                            Arrays.sort(jzaVar.s, new i01(jzaVar, (byte) 8));
+                            jzaVar.invalidate();
+                        }
+                        if (jzaVar.isAttachedToWindow()) {
+                            return;
+                        }
+                        pl.f3(jzaVar.J, 16L);
+                        return;
+                    }
+                    jzaVar.a();
+                }
+                c3 = c2;
+                if ((jzaVar.H == null ? c2 : c3) != 0) {
+                }
+                if (jzaVar.isAttachedToWindow()) {
+                }
+                break;
+            case 12:
+                ((kza) this.b).invalidate();
+                return;
+            case 13:
+                ((oza) this.b).invalidateSelf();
+                return;
+            case 14:
+                m0b m0bVar = (m0b) this.b;
+                doa doaVar = m0bVar.p0;
+                bf0[] bf0VarArr = m0bVar.d;
+                if (!bf0VarArr[2 - m0bVar.y0].getImageReceiver().C()) {
+                    pl.r(doaVar);
+                    pl.f3(doaVar, 150L);
+                    return;
+                }
+                sza szaVar = m0bVar.b0;
+                if (szaVar != null && szaVar.b == 1 && m0bVar.isAttachedToWindow()) {
+                    pl.r(doaVar);
+                    ValueAnimator valueAnimator = m0bVar.o0;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                        m0bVar.o0 = null;
+                    }
+                    int i7 = 1 - m0bVar.y0;
+                    m0bVar.y0 = i7;
+                    l79 y = bf0VarArr[2 - i7].getImageReceiver().y();
+                    l79 y2 = bf0VarArr[m0bVar.y0 + 1].getImageReceiver().y();
+                    if (y2 != null && y != null) {
+                        y2.P(false, y.p());
+                    }
+                    m0bVar.d0.b();
+                    int i8 = m0bVar.y0 + 1;
+                    TL_stars.starGiftAttributeBackdrop[] stargiftattributebackdropArr = m0bVar.c0;
+                    TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) m0bVar.f0.b();
+                    stargiftattributebackdropArr[i8] = stargiftattributebackdrop;
+                    m0bVar.e(i8, stargiftattributebackdrop);
+                    m0bVar.g(1, (TL_stars.starGiftAttributePattern) m0bVar.e0.b(), true);
+                    m0bVar.a();
+                    float f10 = m0bVar.y0;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f - f10, f10);
+                    m0bVar.o0 = ofFloat;
+                    ofFloat.addUpdateListener(new j0b(m0bVar, (byte) 2));
+                    m0bVar.o0.addListener(new l0b(m0bVar));
+                    m0bVar.o0.setDuration(320L);
+                    m0bVar.o0.setInterpolator(k63.h);
+                    m0bVar.o0.start();
+                    return;
+                }
+                return;
+            case 15:
+                f5b f5bVar = (f5b) this.b;
+                if (f5bVar.V == null || f5bVar.b0 == -1) {
+                    return;
+                }
+                f5bVar.o1("POSTED_ALIGN");
+                f5bVar.V.a();
+                return;
+            case 16:
+                ((bw4) this.b).setPaused(true);
+                return;
+            case 17:
+                ((s9a[]) this.b)[0].dismiss();
+                return;
+            case 18:
+                l11.u(((v4b) this.b).getContext(), qf6.M0(2131744607, null));
+                return;
+            case 19:
+                l11.u(((w4b) this.b).getContext(), qf6.M0(2131744607, null));
+                return;
+            case 20:
+                p7b p7bVar = (p7b) this.b;
+                p7bVar.n0.a(p7bVar.k0.f0, p7bVar.l0.isAttachedToWindow());
+                return;
+            case 21:
+                z7b z7bVar = (z7b) this.b;
+                if (z7bVar.isShowing()) {
+                    z7bVar.z0(true);
+                    return;
+                }
+                return;
+            case 22:
+                ((vy3) this.b).o0(0);
+                return;
+            case 23:
+                j8b j8bVar = (j8b) this.b;
+                if (j8bVar.x) {
+                    return;
+                }
+                j8bVar.E = 0.0f;
+                return;
+            case 24:
+                iw6.d0(ygc.t0).d(2, null, ((d9b) this.b).f.document, (int) (System.currentTimeMillis() / 1000), false);
+                return;
+            case 25:
+                ((wab) this.b).b();
+                return;
+            case 26:
+                ct3 ct3Var = (ct3) this.b;
+                ct3Var.c(ct3Var.b);
+                ct3Var.c = false;
+                return;
+            case 27:
+                ((dfb) this.b).run();
+                return;
+            case 28:
+                ck9 ck9Var = (ck9) this.b;
+                ck9Var.c();
+                ck9Var.a(true);
+                return;
+            default:
+                ((cbb) this.b).a(null);
+                return;
         }
     }
 
-    public final void F(boolean z) {
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        ArrayList arrayList2 = this.f;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        arrayList2.addAll(this.d.j);
-        if (z) {
-            f();
-        }
-    }
-
-    @Override // rc9
-    public final int b() {
-        return this.f.size();
-    }
-
-    @Override // rc9
-    public final long c(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.f;
-            if (i < arrayList.size()) {
-                return ((vy9) arrayList.get(i)).a;
-            }
-        }
-        return i;
-    }
-
-    @Override // rc9
-    public final int d(int i) {
-        return 13;
-    }
-
-    @Override // rc9
-    public final void t(od9 od9Var, int i) {
-        View view = od9Var.a;
-        if (view instanceof mh3) {
-            mh3 mh3Var = (mh3) view;
-            ArrayList arrayList = this.f;
-            vy9 vy9Var = (vy9) arrayList.get(i);
-            mh3Var.f0(vy9Var.a, vy9Var.d, vy9Var.c(), false, false);
-            mh3Var.t0 = true;
-            mh3Var.e0(this.x.contains(Long.valueOf(vy9Var.a)), false);
-            mh3Var.t2 = i + 1 < arrayList.size();
-        }
-    }
-
-    @Override // rc9
-    public final od9 x(ViewGroup viewGroup, int i) {
-        coa coaVar = new coa(this, this.c);
-        toa toaVar = this.y;
-        coaVar.setDialogCellDelegate(toaVar);
-        coaVar.s0 = true;
-        uub.h(wtb.d6, toaVar.I1, coaVar);
-        return new vb9(coaVar);
+    public /* synthetic */ doa(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

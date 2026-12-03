@@ -1,44 +1,47 @@
 // default package
 
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class gs0 extends lz0 {
-    public final int O1;
-    public final String P1;
-    public kfc Q1;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class gs0 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public boolean c;
 
-    public gs0(e eVar, String str, jg2 jg2Var) {
-        super(eVar, true, false, eVar.getResourceProvider());
-        new FrameLayout(getContext());
-        new ImageView(getContext());
-        this.O1 = eVar.getCurrentAccount();
-        this.P1 = str;
-        R0();
-        this.q1 = 0.6f;
-        this.t1 = true;
-        this.u1 = true;
-        F();
-        O0();
-        lc9 lc9Var = this.j1;
-        int i = this.s0;
-        lc9Var.setPadding(i, 0, i, 0);
-        this.j1.setOnItemClickListener(new l0(this, jg2Var, (byte) 3));
+    public gs0(Context context) {
+        super(context);
+        setPadding(pl.M(22.0f), 0, pl.M(22.0f), 0);
+        setOrientation(1);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextSize(1, 16.0f);
+        uub.X(textView, wtb.j5, null);
+        textView.setGravity(qf6.a0 ? 5 : 3);
+        addView(textView, sye.t(-1, -2, 51, 0, 7, 0, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 13.0f);
+        uub.X(textView2, wtb.q5, null);
+        textView2.setGravity(qf6.a0 ? 5 : 3);
+        addView(textView2, sye.t(-1, -2, 51, 0, 4, 0, 0));
     }
 
-    @Override // lz0
-    public final kc9 B0(lc9 lc9Var) {
-        kfc kfcVar = new kfc(lc9Var, getContext(), this.O1, 0, false, new mq0(this, (byte) 1), this.H0);
-        this.Q1 = kfcVar;
-        kfcVar.r = false;
-        return kfcVar;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            canvas.drawRect(getPaddingLeft(), getHeight() - 1, getWidth(), getHeight(), wtb.j0);
+        }
     }
 
-    @Override // lz0
-    public final CharSequence E0() {
-        return this.P1;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(56.0f), TLObject.FLAG_30));
     }
 }

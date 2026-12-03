@@ -1,45 +1,8 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public abstract class jd2 extends Drawable {
-    public final Paint a;
-    public final RectF b;
-    public final Path c;
-
-    public jd2() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        this.b = new RectF();
-        this.c = new Path();
-    }
-
-    public abstract void a();
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        a();
-        canvas.drawPath(this.c, this.a);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
+public final class jd2 {
+    public we6 a;
+    public int b;
 }

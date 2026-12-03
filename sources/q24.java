@@ -1,16 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class q24 extends bw1 {
-    @Override // bw1, org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        ns1 ns1Var;
-        super.onTransitionAnimationEnd(z, z2);
-        if (!z || (ns1Var = this.a0) == null) {
-            return;
-        }
-        ns1Var.h2();
-        this.a0.postDelayed(new xx3(this, (byte) 6), 100L);
+public final class q24 extends x86 {
+    public final /* synthetic */ int r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q24(Context context, int i) {
+        super(context);
+        this.r = i;
+    }
+
+    @Override // x86
+    public final int i(int i, int i2, int i3, int i4, int i5) {
+        return super.i(i, i2, i3, i4, i5) + this.r;
+    }
+
+    @Override // x86
+    public final int m(int i) {
+        return super.m(i) << 4;
+    }
+
+    @Override // x86
+    public final int p() {
+        return -1;
     }
 }

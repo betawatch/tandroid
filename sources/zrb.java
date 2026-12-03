@@ -1,1055 +1,992 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ValueAnimator;
-import android.content.SharedPreferences;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
 import android.text.Layout;
-import android.text.StaticLayout;
+import android.text.NoCopySpan;
+import android.text.SpanWatcher;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextWatcher;
 import android.util.SparseArray;
+import android.util.SparseIntArray;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public abstract class zrb extends ksb {
-    public final SparseArray p0 = new SparseArray();
-    public boolean q0;
-    public boolean r0;
-    public boolean s0;
-    public boolean t0;
-    public boolean u0;
-    public boolean v0;
+public class zrb extends lsb {
+    public boolean E0;
+    public int r0;
+    public int u0;
+    public w86 z0;
+    public int p0 = -1;
+    public int q0 = -1;
+    public int s0 = -1;
+    public int t0 = -1;
+    public int v0 = -1;
+    public final SparseArray w0 = new SparseArray();
+    public final SparseArray x0 = new SparseArray();
+    public final SparseIntArray y0 = new SparseIntArray();
+    public final ArrayList A0 = new ArrayList();
+    public int B0 = -1;
+    public int C0 = -1;
+    public int D0 = 0;
 
-    @Override // ksb
-    public final boolean B() {
-        fsb fsbVar;
-        qq9 qq9Var;
-        CharSequence q;
-        String str;
-        if (!this.u0 || (fsbVar = this.W) == null || ((ld2) fsbVar).getMessageObject() == null || (qq9Var = ((ld2) this.W).getMessageObject().y2) == null || qq9Var.n.isEmpty() || (q = q()) == null || q.length() == 0) {
+    public zrb() {
+        this.Z = true;
+    }
+
+    public static CharSequence X(CharSequence charSequence) {
+        if (charSequence == null) {
+            return "";
+        }
+        if (!(charSequence instanceof Spanned)) {
+            return charSequence.toString();
+        }
+        Spanned spanned = (Spanned) charSequence;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence.toString());
+        for (Object obj : spanned.getSpans(0, spanned.length(), Object.class)) {
+            if (!(obj instanceof TextWatcher) && !(obj instanceof SpanWatcher) && !(obj instanceof NoCopySpan)) {
+                int spanStart = spanned.getSpanStart(obj);
+                int spanEnd = spanned.getSpanEnd(obj);
+                if (spanStart >= 0 && spanEnd >= spanStart && spanStart <= spannableStringBuilder.length()) {
+                    spannableStringBuilder.setSpan(obj, spanStart, Math.min(spanEnd, spannableStringBuilder.length()), spanned.getSpanFlags(obj));
+                }
+            }
+        }
+        return spannableStringBuilder;
+    }
+
+    @Override // lsb
+    public void E() {
+        int c0 = c0((yrb) this.W);
+        int i = this.E0 ? this.q0 : this.t0;
+        if (c0 == this.p0 && i == this.q0) {
+            this.r0 = this.u;
+        }
+        if (c0 == this.s0 && i == this.t0) {
+            this.u0 = this.v;
+        }
+    }
+
+    @Override // lsb
+    public final void K(gsb gsbVar, gsb gsbVar2) {
+        yrb yrbVar = (yrb) gsbVar;
+        int c0 = c0(yrbVar);
+        if (c0 >= 0) {
+            this.s0 = c0;
+            this.p0 = c0;
+            int i = this.v0;
+            this.t0 = i;
+            this.q0 = i;
+            ArrayList arrayList = this.A0;
+            arrayList.clear();
+            yrbVar.k(arrayList);
+            int size = arrayList.size();
+            this.y0.put(c0, size);
+            for (int i2 = 0; i2 < size; i2++) {
+                V(c0, i2, (jsb) arrayList.get(i2));
+            }
+        }
+    }
+
+    @Override // lsb
+    public final void M() {
+        if (w()) {
+            this.E0 = false;
+            int i = this.s0;
+            if (i >= 0) {
+                w86 w86Var = this.z0;
+                yrb yrbVar = w86Var != null ? (yrb) w86Var.m(i) : i < this.F.getChildCount() ? (yrb) this.F.getChildAt(this.s0) : null;
+                if (yrbVar == null) {
+                    this.W = null;
+                    return;
+                }
+                this.W = yrbVar;
+                if (this.p0 != this.s0) {
+                    this.u = 0;
+                } else if (this.q0 != this.t0) {
+                    this.u = 0;
+                } else {
+                    this.u = this.r0;
+                }
+                this.v = this.u0;
+                CharSequence r = r(yrbVar, false);
+                if (this.v > r.length()) {
+                    this.v = r.length();
+                }
+                ArrayList arrayList = this.A0;
+                arrayList.clear();
+                ((yrb) this.W).k(arrayList);
+                int i2 = this.t0;
+                if (i2 < 0 || i2 >= arrayList.size()) {
+                    return;
+                }
+                this.a = ((jsb) arrayList.get(this.t0)).getX();
+                this.b = ((jsb) arrayList.get(this.t0)).getY();
+            }
+        }
+    }
+
+    @Override // lsb
+    public final void N() {
+        if (w()) {
+            this.E0 = true;
+            int i = this.p0;
+            if (i >= 0) {
+                w86 w86Var = this.z0;
+                yrb yrbVar = w86Var != null ? (yrb) w86Var.m(i) : this.s0 < this.F.getChildCount() ? (yrb) this.F.getChildAt(this.p0) : null;
+                if (yrbVar == null) {
+                    this.W = null;
+                    return;
+                }
+                this.W = yrbVar;
+                if (this.p0 != this.s0) {
+                    this.v = r(yrbVar, false).length();
+                } else if (this.q0 != this.t0) {
+                    this.v = r(yrbVar, false).length();
+                } else {
+                    this.v = this.u0;
+                }
+                this.u = this.r0;
+                ArrayList arrayList = this.A0;
+                arrayList.clear();
+                ((yrb) this.W).k(arrayList);
+                int i2 = this.q0;
+                if (i2 < 0 || i2 >= arrayList.size()) {
+                    return;
+                }
+                this.a = ((jsb) arrayList.get(this.q0)).getX();
+                this.b = ((jsb) arrayList.get(this.q0)).getY();
+            }
+        }
+    }
+
+    @Override // lsb
+    public final boolean O(int i, int i2) {
+        if (this.Z) {
+            if (i2 <= ((yrb) this.W).getTop() || i2 >= ((yrb) this.W).getBottom()) {
+                int childCount = this.F.getChildCount();
+                int i3 = 0;
+                while (true) {
+                    if (i3 >= childCount) {
+                        break;
+                    }
+                    if (e0(this.F.getChildAt(i3))) {
+                        yrb yrbVar = (yrb) this.F.getChildAt(i3);
+                        if (i2 > yrbVar.getTop() && i2 < yrbVar.getBottom()) {
+                            int b0 = b0((int) (i - yrbVar.getX()), (int) (i2 - yrbVar.getY()), yrbVar);
+                            if (b0 >= 0) {
+                                f0((yrb) this.W, yrbVar, b0);
+                                this.W = yrbVar;
+                                return true;
+                            }
+                        }
+                    }
+                    i3++;
+                }
+            } else {
+                int i4 = this.E0 ? this.q0 : this.t0;
+                int b02 = b0((int) (i - ((yrb) this.W).getX()), (int) (i2 - ((yrb) this.W).getY()), (yrb) this.W);
+                if (b02 != i4 && b02 >= 0) {
+                    yrb yrbVar2 = (yrb) this.W;
+                    f0(yrbVar2, yrbVar2, b02);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public final void V(int i, int i2, jsb jsbVar) {
+        int i3 = i + (i2 << 16);
+        this.w0.put(i3, X(jsbVar.getText()));
+        CharSequence prefix = jsbVar.getPrefix();
+        SparseArray sparseArray = this.x0;
+        if (prefix == null) {
+            sparseArray.remove(i3);
+        } else {
+            sparseArray.put(i3, X(prefix));
+        }
+    }
+
+    public final void W(int i, String str) {
+        this.w0.put(i, X(str));
+        this.x0.remove(i);
+        SparseIntArray sparseIntArray = this.y0;
+        sparseIntArray.put(i, Math.max(1, sparseIntArray.get(i)));
+    }
+
+    public final void Y(Canvas canvas, yrb yrbVar, int i) {
+        jsb jsbVar;
+        int i2;
+        int i3;
+        int i4 = wtb.lg;
+        this.o.setColor(wtb.v0(i4, this.g0));
+        this.p.setColor(wtb.v0(i4, this.g0));
+        int c0 = c0(yrbVar);
+        if (c0 >= 0) {
+            ArrayList arrayList = this.A0;
+            arrayList.clear();
+            yrbVar.k(arrayList);
+            if (i < 0 || i >= arrayList.size() || (jsbVar = (jsb) arrayList.get(i)) == null || jsbVar.a() == null || jsbVar.a().getText() == null) {
+                return;
+            }
+            int i5 = this.u0;
+            int length = jsbVar.a().getText().length();
+            if (i5 > length) {
+                i5 = length;
+            }
+            int i6 = this.p0;
+            if (c0 == i6) {
+                int i7 = this.s0;
+                int i8 = this.q0;
+                if (c0 == i7) {
+                    int i9 = this.t0;
+                    if (i8 == i9 && i8 == i) {
+                        g(canvas, jsbVar.a(), this.r0, i5, true, true, 0.0f);
+                        return;
+                    }
+                    if (i == i8) {
+                        g(canvas, jsbVar.a(), this.r0, length, true, false, 0.0f);
+                        return;
+                    }
+                    int i10 = i5;
+                    if (i == i9) {
+                        g(canvas, jsbVar.a(), 0, i10, false, true, 0.0f);
+                        return;
+                    } else {
+                        if (i <= i8 || i >= i9) {
+                            return;
+                        }
+                        g(canvas, jsbVar.a(), 0, length, false, false, 0.0f);
+                        return;
+                    }
+                }
+                i2 = i5;
+                i3 = length;
+                if (i8 == i) {
+                    g(canvas, jsbVar.a(), this.r0, i3, true, false, 0.0f);
+                    return;
+                }
+            } else {
+                i2 = i5;
+                i3 = length;
+            }
+            int i11 = this.s0;
+            if (c0 == i11 && this.t0 == i) {
+                g(canvas, jsbVar.a(), 0, i2, false, true, 0.0f);
+                return;
+            }
+            if ((c0 <= i6 || c0 >= i11) && ((c0 != i6 || i <= this.q0) && (c0 != i11 || i >= this.t0))) {
+                return;
+            }
+            g(canvas, jsbVar.a(), 0, i3, false, false, 0.0f);
+        }
+    }
+
+    public final boolean Z() {
+        int i;
+        int length;
+        if (w() && this.W != null && this.p0 == this.s0 && (i = this.q0) == this.t0) {
+            if (i < 0) {
+                i = 0;
+            }
+            ArrayList arrayList = this.A0;
+            arrayList.clear();
+            ((yrb) this.W).k(arrayList);
+            if (!arrayList.isEmpty() && i < arrayList.size() && (length = ((jsb) arrayList.get(i)).a().getText().length()) > 0 && (this.r0 > 0 || this.u0 < length)) {
+                return i0((yrb) this.W, i, 0, length);
+            }
+        }
+        return false;
+    }
+
+    public final boolean a0(int i, int i2, yrb yrbVar) {
+        int i3;
+        int c0 = c0(yrbVar);
+        if (c0 < 0) {
             return false;
         }
-        try {
-            str = qq9Var.v(this.u, this.v);
-        } catch (Exception e) {
-            ue4.g(e, true);
-            str = null;
+        if (this.B0 < 0) {
+            this.B0 = this.p0;
+            this.D0 = this.q0;
+            this.C0 = this.r0;
         }
-        if (str == null || str.length() == 0) {
-            return false;
+        g0(yrbVar, c0);
+        int i4 = this.B0;
+        int i5 = this.D0;
+        int compare = c0 != i4 ? Integer.compare(c0, i4) : i != i5 ? Integer.compare(i, i5) : Integer.compare(i2, this.C0);
+        int i6 = this.B0;
+        int i7 = this.D0;
+        if (compare < 0) {
+            i3 = this.C0;
+        } else {
+            i7 = i;
+            i = i7;
+            i3 = i2;
+            i2 = this.C0;
+            i6 = c0;
+            c0 = i6;
         }
-        ol.f(q, str);
+        if (c0 == i6 && i == i7 && i2 == i3) {
+            e(false);
+            return true;
+        }
+        this.p0 = c0;
+        this.q0 = i;
+        this.r0 = i2;
+        this.s0 = i6;
+        this.t0 = i7;
+        this.u0 = i3;
+        M();
+        v();
+        ksb ksbVar = this.C;
+        if (ksbVar != null) {
+            ksbVar.invalidate();
+        }
+        jcb jcbVar = this.m0;
+        pl.r(jcbVar);
+        pl.e3(jcbVar);
         return true;
     }
 
-    @Override // ksb
-    public final void D(boolean z) {
-        fsb fsbVar = this.W;
-        if (fsbVar == null || !((ld2) fsbVar).B2() || z) {
-            return;
+    @Override // lsb
+    public final boolean b(int i) {
+        if (this.p0 == this.s0 && this.q0 == this.t0) {
+            return super.b(i);
         }
-        ld2 ld2Var = (ld2) this.W;
-        int e1 = ld2Var.getMessageObject().e1();
-        SparseArray sparseArray = this.p0;
-        Animator animator = (Animator) sparseArray.get(e1);
-        if (animator != null) {
-            animator.removeAllListeners();
-            animator.cancel();
-        }
-        ld2Var.setSelectedBackgroundProgress(0.01f);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.01f, 1.0f);
-        ofFloat.addUpdateListener(new ay0(ld2Var, e1, (byte) 5));
-        ofFloat.addListener(new ed2(ld2Var, (byte) 1));
-        ofFloat.setDuration(300L);
-        ofFloat.start();
-        sparseArray.put(e1, ofFloat);
+        return true;
     }
 
-    @Override // ksb
-    public final void K(fsb fsbVar, fsb fsbVar2) {
-        ld2 ld2Var = (ld2) fsbVar;
-        ld2 ld2Var2 = (ld2) fsbVar2;
-        boolean z = ld2Var2 == null || !(ld2Var2.getMessageObject() == null || ld2Var2.getMessageObject().e1() == ld2Var.getMessageObject().e1());
-        this.w = ld2Var.getMessageObject().e1();
-        try {
-            int i = ld2Var.getMessageObject().k.edit_date;
-        } catch (Exception unused) {
-        }
-        this.U = 0.0f;
-        this.q0 = this.r0;
-        this.s0 = this.t0;
-        this.u0 = this.v0;
-        int i2 = this.w;
-        SparseArray sparseArray = this.p0;
-        Animator animator = (Animator) sparseArray.get(i2);
-        if (animator != null) {
-            animator.removeAllListeners();
-            animator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.addUpdateListener(new a30((byte) 10, this, z));
-        ofFloat.setDuration(250L);
-        ofFloat.start();
-        sparseArray.put(this.w, ofFloat);
-        if (!z) {
-            ld2Var.setSelectedBackgroundProgress(0.0f);
-        }
-        boolean z2 = lka.a;
-        SharedPreferences.Editor edit = yg7.e1().edit();
-        edit.putInt("textSelectionHintShows", 3);
-        edit.apply();
-    }
-
-    public final void V(s87 s87Var) {
-        try {
-            int i = s87Var.k.edit_date;
-        } catch (Exception unused) {
-        }
-        if (this.w == s87Var.e1()) {
-            e(true);
-        }
-    }
-
-    public final void W(s87 s87Var, p87 p87Var, Canvas canvas) {
-        s87 messageObject;
-        fsb fsbVar = this.W;
-        if (fsbVar == null || ((ld2) fsbVar).getMessageObject() == null || this.q0 || this.s0 || this.u0 || (messageObject = ((ld2) this.W).getMessageObject()) == null || messageObject.B2 == null || s87Var.e1() != this.w) {
-            return;
-        }
-        int i = this.u;
-        int i2 = p87Var.n;
-        int i3 = this.v - i2;
-        int i4 = 0;
-        int j = Utilities.j(i - i2, p87Var.e.getText().length(), 0);
-        int j2 = Utilities.j(i3, p87Var.e.getText().length(), 0);
-        if (j != j2) {
-            boolean O3 = messageObject.O3();
-            Paint paint = this.p;
-            Paint paint2 = this.o;
-            if (O3) {
-                int i5 = wtb.Mc;
-                paint2.setColor(s(i5));
-                paint.setColor(s(i5));
-            } else {
-                int i6 = wtb.lg;
-                paint2.setColor(s(i6));
-                paint.setColor(s(i6));
-            }
-            if (p87Var.J) {
-                i4 = ol.M(10.0f);
-            } else if (p87Var.I) {
-                i4 = ol.M(0.0f);
-            }
-            g(canvas, p87Var.e, j, j2, true, true, i4);
-        }
-    }
-
-    public final void X(boolean z, StaticLayout staticLayout, Canvas canvas) {
-        if (this.q0) {
-            Paint paint = this.p;
-            Paint paint2 = this.o;
-            if (z) {
-                int i = wtb.Mc;
-                paint2.setColor(s(i));
-                paint.setColor(s(i));
-            } else {
-                int i2 = wtb.lg;
-                paint2.setColor(s(i2));
-                paint.setColor(s(i2));
-            }
-            g(canvas, staticLayout, this.u, this.v, true, true, 0.0f);
-        }
-    }
-
-    public final void Y(s87 s87Var, qq9 qq9Var, Canvas canvas) {
-        zrb zrbVar;
-        Canvas canvas2;
-        if (!this.u0 || qq9Var == null) {
-            return;
-        }
-        ArrayList arrayList = qq9Var.n;
-        fsb fsbVar = this.W;
-        if (fsbVar == null || ((ld2) fsbVar).getMessageObject() == null || ((ld2) this.W).getMessageObject().e1() != s87Var.e1()) {
-            return;
-        }
-        boolean O3 = s87Var.O3();
-        Paint paint = this.p;
-        Paint paint2 = this.o;
-        if (O3) {
-            int i = wtb.Mc;
-            paint2.setColor(s(i));
-            paint.setColor(s(i));
-        } else {
-            int i2 = wtb.lg;
-            paint2.setColor(s(i2));
-            paint.setColor(s(i2));
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public final int b0(int i, int i2, yrb yrbVar) {
         int i3 = 0;
-        while (i3 < arrayList.size()) {
-            Layout a = ((isb) arrayList.get(i3)).a();
-            if (a != null && a.getText() != null) {
-                int intValue = ((Integer) qq9Var.o.get(i3)).intValue();
-                int length = a.getText().length();
-                int j = Utilities.j(this.u - intValue, length, 0);
-                int j2 = Utilities.j(this.v - intValue, length, 0);
-                if (j != j2) {
-                    boolean z = this.u >= intValue;
-                    boolean z2 = this.v <= intValue + length;
-                    canvas.save();
-                    canvas.translate(r2.getX(), r2.getY());
-                    zrbVar = this;
-                    canvas2 = canvas;
-                    zrbVar.g(canvas2, a, j, j2, z, z2, 0.0f);
-                    canvas2.restore();
-                    i3++;
-                    this = zrbVar;
-                    canvas = canvas2;
-                }
-            }
-            zrbVar = this;
-            canvas2 = canvas;
-            i3++;
-            this = zrbVar;
-            canvas = canvas2;
-        }
-    }
-
-    public final void Z(ld2 ld2Var, int i, int i2) {
-        if (ld2Var == null) {
-            return;
-        }
-        this.W = ld2Var;
-        this.w = ld2Var.getMessageObject().e1();
-        boolean z = ((ld2) this.W).getMessageObject().D == 36 && ((ld2) this.W).getMessageObject().y2 != null;
-        this.u0 = z;
-        if (z) {
-            this.q0 = false;
-            this.s0 = false;
-        }
-        this.u = i;
-        this.v = i2;
-        v();
-        u6f u6fVar = this.D;
-        if (u6fVar != null) {
-            u6fVar.a(true);
-        }
-        this.g = 0.0f;
-        this.f = 0.0f;
-        this.e = false;
-        jsb jsbVar = this.C;
-        if (jsbVar != null) {
-            jsbVar.setVisibility(0);
-        }
-        S();
-    }
-
-    public final void a0(ld2 ld2Var) {
-        ArrayList arrayList;
-        qq9 qq9Var;
-        this.X = ld2Var;
-        s87 messageObject = ld2Var.getMessageObject();
-        sd2 sd2Var = ld2Var.yb;
-        boolean z = this.r0;
-        Rect rect = this.B;
-        if (z && ld2Var.getDescriptionlayout() != null) {
-            int i = this.c;
-            rect.set(i, this.d, ld2Var.getDescriptionlayout().getWidth() + i, ld2Var.getDescriptionlayout().getHeight() + this.d);
-            return;
-        }
-        if (this.t0 && ld2Var.getFactCheckLayout() != null) {
-            int i2 = this.c;
-            rect.set(i2, this.d, ld2Var.getFactCheckLayout().getWidth() + i2, ld2Var.getFactCheckLayout().getHeight() + this.d);
-            return;
-        }
-        if (this.v0 && messageObject != null && (qq9Var = messageObject.y2) != null && !qq9Var.n.isEmpty()) {
-            qq9 qq9Var2 = messageObject.y2;
-            int i3 = this.c;
-            int i4 = this.d;
-            rect.set(i3, i4, qq9Var2.C + i3, qq9Var2.t() + i4);
-            return;
-        }
-        if (ld2Var.f2() && ld2Var.getCaptionLayout().f.size() > 0) {
-            p87 p87Var = (p87) z00.g(1, ld2Var.getCaptionLayout().f);
-            int i5 = this.c;
-            rect.set(i5, this.d, p87Var.e.getWidth() + i5, (int) (p87Var.r(ld2Var.getCaptionLayout().f, sd2Var) + this.d + p87Var.f + p87Var.e.getHeight()));
-        } else {
-            if (messageObject == null || (arrayList = messageObject.B2) == null || arrayList.size() <= 0) {
-                this.X = null;
-                return;
-            }
-            p87 p87Var2 = (p87) z00.g(1, messageObject.B2);
-            int i6 = this.c;
-            rect.set(i6, this.d, p87Var2.e.getWidth() + i6, (int) (p87Var2.r(messageObject.B2, sd2Var) + this.d + p87Var2.f + p87Var2.e.getHeight()));
-        }
-    }
-
-    public final void b0(int i, int i2) {
-        if (this.a == i && this.b == i2) {
-            return;
-        }
-        this.a = i;
-        this.b = i2;
-        v();
-    }
-
-    @Override // ksb
-    public final void e(boolean z) {
-        super.e(z);
-        this.q0 = false;
-        this.s0 = false;
-        this.u0 = false;
-    }
-
-    @Override // ksb
-    public final void h(int i, sk2 sk2Var, boolean z) {
-        ld2 ld2Var = (ld2) (z ? this.X : this.W);
-        if (ld2Var == null) {
-            sk2Var.d = null;
-            return;
-        }
-        s87 messageObject = ld2Var.getMessageObject();
-        if (this.q0) {
-            sk2Var.d = ld2Var.getDescriptionlayout();
-            sk2Var.b = 0.0f;
-            sk2Var.c = 0.0f;
-            sk2Var.a = 0;
-            return;
-        }
-        if (this.s0) {
-            sk2Var.d = ld2Var.getFactCheckLayout();
-            sk2Var.b = 0.0f;
-            sk2Var.c = 0.0f;
-            sk2Var.a = 0;
-            return;
-        }
-        if (this.u0) {
-            qq9 qq9Var = messageObject != null ? messageObject.y2 : null;
-            if (qq9Var != null) {
-                ArrayList arrayList = qq9Var.o;
-                ArrayList arrayList2 = qq9Var.n;
-                if (!arrayList2.isEmpty()) {
-                    while (true) {
-                        if (r4 >= arrayList2.size()) {
-                            r4 = -1;
-                            break;
-                        }
-                        int intValue = ((Integer) arrayList.get(r4)).intValue();
-                        int length = ((isb) arrayList2.get(r4)).a().getText().length();
-                        if (i >= intValue && i <= intValue + length) {
-                            break;
-                        } else {
-                            r4++;
-                        }
+        if (yrbVar instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) yrbVar;
+            for (int i4 = 0; i4 < viewGroup.getChildCount(); i4++) {
+                View childAt = viewGroup.getChildAt(i4);
+                if (childAt instanceof yrb) {
+                    float f = i2;
+                    if (f > childAt.getY() && f < childAt.getY() + childAt.getHeight()) {
+                        return b0((int) (i - childAt.getX()), (int) (f - childAt.getY()), (yrb) childAt);
                     }
-                    if (r4 < 0) {
-                        r4 = arrayList2.size() - 1;
-                    }
-                    sk2Var.d = ((isb) arrayList2.get(r4)).a();
-                    sk2Var.b = r9.getY();
-                    sk2Var.c = r9.getX();
-                    sk2Var.a = ((Integer) arrayList.get(r4)).intValue();
-                    return;
                 }
             }
-            sk2Var.d = null;
-            return;
         }
-        if (ld2Var.f2()) {
-            ArrayList arrayList3 = ld2Var.getCaptionLayout().f;
-            if (arrayList3.size() == 1) {
-                sk2Var.d = ((p87) arrayList3.get(0)).e;
-                sk2Var.b = r10.f;
-                p87 p87Var = (p87) arrayList3.get(0);
-                float f = -(p87Var.n() ? ((int) Math.ceil(r9.e)) - (p87Var.J ? ol.M(10.0f) : 0) : 0);
-                sk2Var.c = f;
-                if (p87Var.I && !p87Var.J) {
-                    sk2Var.c = f + (p87Var.V ? ol.M(14.0f) : ol.M(8.0f));
+        ArrayList arrayList = this.A0;
+        arrayList.clear();
+        yrbVar.k(arrayList);
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size() - 1;
+            int i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+            int i6 = -1;
+            int i7 = Integer.MAX_VALUE;
+            while (true) {
+                if (size < 0) {
+                    i3 = i7;
+                    size = i6;
+                    break;
                 }
-                sk2Var.a = 0;
-                return;
+                jsb jsbVar = (jsb) arrayList.get(size);
+                int y = jsbVar.getY();
+                int height = jsbVar.a().getHeight() + y;
+                if (i2 >= y && i2 < height) {
+                    break;
+                }
+                int min = Math.min(Math.abs(i2 - y), Math.abs(i2 - height));
+                if (min < i7) {
+                    i6 = size;
+                    i7 = min;
+                }
+                size--;
             }
-            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                p87 p87Var2 = (p87) arrayList3.get(i2);
-                int i3 = i - p87Var2.n;
-                if (i3 >= 0 && i3 <= p87Var2.e.getText().length()) {
-                    sk2Var.d = p87Var2.e;
-                    sk2Var.b = p87Var2.q(arrayList3) + p87Var2.f;
-                    float f2 = -(p87Var2.n() ? ((int) Math.ceil(r9.e)) - (p87Var2.J ? ol.M(10.0f) : 0) : 0);
-                    sk2Var.c = f2;
-                    if (p87Var2.I && !p87Var2.J) {
-                        sk2Var.c = f2 + (p87Var2.V ? ol.M(14.0f) : ol.M(8.0f));
-                    }
-                    sk2Var.a = p87Var2.n;
-                    return;
-                }
-            }
-            sk2Var.d = null;
-            return;
-        }
-        ArrayList arrayList4 = messageObject.B2;
-        if (arrayList4 == null) {
-            sk2Var.d = null;
-            return;
-        }
-        if (arrayList4.size() == 1) {
-            sk2Var.d = ((p87) messageObject.B2.get(0)).e;
-            sk2Var.b = r9.f;
-            p87 p87Var3 = (p87) messageObject.B2.get(0);
-            float f3 = -(p87Var3.n() ? ((int) Math.ceil(messageObject.x2)) - (p87Var3.J ? ol.M(10.0f) : 0) : 0);
-            sk2Var.c = f3;
-            if (p87Var3.I && !p87Var3.J) {
-                sk2Var.c = f3 + (p87Var3.V ? ol.M(14.0f) : ol.M(8.0f));
-            }
-            sk2Var.a = 0;
-            return;
-        }
-        for (int i4 = 0; i4 < messageObject.B2.size(); i4++) {
-            p87 p87Var4 = (p87) messageObject.B2.get(i4);
-            int i5 = i - p87Var4.n;
-            if (i5 >= 0 && i5 <= p87Var4.e.getText().length()) {
-                sk2Var.d = p87Var4.e;
-                sk2Var.b = p87Var4.q(messageObject.B2) + p87Var4.f;
-                float f4 = -(p87Var4.n() ? ((int) Math.ceil(messageObject.x2)) - (p87Var4.J ? ol.M(10.0f) : 0) : 0);
-                sk2Var.c = f4;
-                if (p87Var4.I && !p87Var4.J) {
-                    sk2Var.c = f4 + (p87Var4.V ? ol.M(14.0f) : ol.M(8.0f));
-                }
-                sk2Var.a = p87Var4.n;
-                return;
-            }
-        }
-        sk2Var.d = null;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:100:0x02f0, code lost:
-    
-        r2 = ol.M(14.0f);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x02fb, code lost:
-    
-        r7.c = r0 + r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:103:0x02f6, code lost:
-    
-        r2 = ol.M(8.0f);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:104:0x02fe, code lost:
-    
-        r7.a = r1.n;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:105:0x02df, code lost:
-    
-        r5 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:107:0x02c7, code lost:
-    
-        if (r1.I == false) goto L139;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:108:0x02c9, code lost:
-    
-        r0 = ol.M(0.0f);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:109:0x02ce, code lost:
-    
-        r0 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:111:0x0303, code lost:
-    
-        r0 = r0 + 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:114:0x010c, code lost:
-    
-        if (r6 == null) goto L57;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:115:0x010e, code lost:
-    
-        r0 = r6.y2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:116:0x0112, code lost:
-    
-        if (r0 == null) goto L96;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:117:0x0114, code lost:
-    
-        r1 = r0.n;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:118:0x011a, code lost:
-    
-        if (r1.isEmpty() != false) goto L96;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:119:0x011c, code lost:
-    
-        r6 = org.telegram.tgnet.TLObject.FLAG_31;
-        r8 = 0;
-        r9 = -1;
-        r12 = -1;
-        r13 = org.telegram.tgnet.ConnectionsManager.DEFAULT_DATACENTER_ID;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:121:0x0128, code lost:
-    
-        if (r8 >= r1.size()) goto L183;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:122:0x012a, code lost:
-    
-        r14 = (isb) r1.get(r8);
-        r15 = r14.getY();
-        r2 = r14.a().getHeight() + r15;
-        r5 = r14.getX();
-        r10 = r14.a().getWidth() + r5;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:123:0x014c, code lost:
-    
-        if (r4 < r15) goto L68;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:124:0x014e, code lost:
-    
-        if (r4 >= r2) goto L68;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:125:0x0150, code lost:
-    
-        r2 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:126:0x0153, code lost:
-    
-        if (r3 < r5) goto L72;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:127:0x0155, code lost:
-    
-        if (r3 >= r10) goto L72;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:128:0x0157, code lost:
-    
-        r15 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:129:0x015a, code lost:
-    
-        r14.a().getText();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:130:0x0161, code lost:
-    
-        if (r2 == false) goto L185;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:131:0x0163, code lost:
-    
-        if (r5 > r3) goto L78;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:132:0x0165, code lost:
-    
-        if (r5 <= r6) goto L78;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:133:0x0167, code lost:
-    
-        r6 = r5;
-        r9 = r8;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:134:0x0169, code lost:
-    
-        if (r15 == false) goto L80;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:135:0x016b, code lost:
-    
-        r2 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:136:0x017d, code lost:
-    
-        if (r2 >= r13) goto L186;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:137:0x017f, code lost:
-    
-        r13 = r2;
-        r12 = r8;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:139:0x0181, code lost:
-    
-        r8 = r8 + 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:141:0x016d, code lost:
-    
-        r2 = java.lang.Math.min(java.lang.Math.abs(r3 - r5), java.lang.Math.abs(r3 - r10));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:143:0x0159, code lost:
-    
-        r15 = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:144:0x0152, code lost:
-    
-        r2 = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:146:0x0184, code lost:
-    
-        r19 = -1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:147:0x0186, code lost:
-    
-        if (r9 >= 0) goto L87;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:148:0x0188, code lost:
-    
-        r9 = r12;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:149:0x0189, code lost:
-    
-        if (r9 >= 0) goto L95;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:150:0x018b, code lost:
-    
-        r2 = 0;
-        r5 = org.telegram.tgnet.ConnectionsManager.DEFAULT_DATACENTER_ID;
-        r9 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:152:0x0194, code lost:
-    
-        if (r2 >= r1.size()) goto L187;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:153:0x0196, code lost:
-    
-        r6 = (isb) r1.get(r2);
-        r8 = r6.getY();
-        r6 = java.lang.Math.min(java.lang.Math.abs(r4 - r8), java.lang.Math.abs(r4 - (r6.a().getHeight() + r8)));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:154:0x01b9, code lost:
-    
-        if (r6 >= r5) goto L189;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:155:0x01bb, code lost:
-    
-        r9 = r2;
-        r5 = r6;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:157:0x01bd, code lost:
-    
-        r2 = r2 + 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:160:0x01c0, code lost:
-    
-        r7.d = ((isb) r1.get(r9)).a();
-        r7.b = r1.getY();
-        r7.c = r1.getX();
-        r7.a = ((java.lang.Integer) r0.o.get(r9)).intValue();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:161:0x01ea, code lost:
-    
-        r19 = -1;
-        r7.d = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:162:0x0111, code lost:
-    
-        r0 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:171:0x010a, code lost:
-    
-        if (r18.u0 != false) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x00e0, code lost:
-    
-        if (r18.v0 != false) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x01f0, code lost:
-    
-        r19 = -1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x01fc, code lost:
-    
-        if (r1.f2() == false) goto L126;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x01fe, code lost:
-    
-        r0 = r1.getCaptionLayout();
-        r1 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x0203, code lost:
-    
-        r6 = r0.f;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0209, code lost:
-    
-        if (r1 >= r6.size()) goto L171;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x020b, code lost:
-    
-        r9 = (p87) r6.get(r1);
-        r11 = r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0218, code lost:
-    
-        if (r11 < r9.q(r6)) goto L173;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x022a, code lost:
-    
-        if (r11 > ((r9.q(r6) + r9.f) + r9.l(r5))) goto L174;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x022c, code lost:
-    
-        r7.d = r9.e;
-        r7.b = r9.q(r6) + r9.f;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x023c, code lost:
-    
-        if (r9.J == false) goto L109;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x023e, code lost:
-    
-        r1 = ol.M(10.0f);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0248, code lost:
-    
-        if (r9.n() == false) goto L113;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x024a, code lost:
-    
-        r0 = ((int) java.lang.Math.ceil(r0.e)) - r1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0255, code lost:
-    
-        r0 = -r0;
-        r7.c = r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x025b, code lost:
-    
-        if (r9.I == false) goto L124;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x025f, code lost:
-    
-        if (r9.J != false) goto L124;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x0263, code lost:
-    
-        if (r9.V == false) goto L122;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x0265, code lost:
-    
-        r1 = ol.M(14.0f);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x0270, code lost:
-    
-        r7.c = r0 + r1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x026b, code lost:
-    
-        r1 = ol.M(8.0f);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x0273, code lost:
-    
-        r7.a = r9.n;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:74:0x0254, code lost:
-    
-        r0 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:75:0x0243, code lost:
-    
-        r1 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:77:0x0279, code lost:
-    
-        r1 = r1 + 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:80:0x027c, code lost:
-    
-        r0 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:82:0x0283, code lost:
-    
-        if (r0 >= r6.B2.size()) goto L179;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:83:0x0285, code lost:
-    
-        r1 = (p87) r6.B2.get(r0);
-        r11 = r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:84:0x0296, code lost:
-    
-        if (r11 < r1.q(r6.B2)) goto L181;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:86:0x02aa, code lost:
-    
-        if (r11 > ((r1.q(r6.B2) + r1.f) + r1.l(r5))) goto L182;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:88:0x02ac, code lost:
-    
-        r7.d = r1.e;
-        r7.b = r1.q(r6.B2) + r1.f;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:89:0x02be, code lost:
-    
-        if (r1.J == false) goto L136;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x02c0, code lost:
-    
-        r0 = ol.M(10.0f);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:92:0x02d3, code lost:
-    
-        if (r1.n() == false) goto L143;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:93:0x02d5, code lost:
-    
-        r5 = ((int) java.lang.Math.ceil(r6.x2)) - r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:94:0x02e0, code lost:
-    
-        r0 = -r5;
-        r7.c = r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:95:0x02e6, code lost:
-    
-        if (r1.I == false) goto L154;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:97:0x02ea, code lost:
-    
-        if (r1.J != false) goto L154;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:99:0x02ee, code lost:
-    
-        if (r1.V == false) goto L152;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x00b9  */
-    @Override // ksb
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int j(int i, int i2, int i3, int i4, fsb fsbVar, boolean z) {
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        Layout layout;
-        float q;
-        int i5;
-        float f;
-        float f2;
-        Layout layout2;
-        int i6;
-        ld2 ld2Var = (ld2) fsbVar;
-        if (ld2Var == null) {
-            return 0;
-        }
-        int i7 = i - i3;
-        int i8 = i2 - i4;
-        if (z) {
-            z2 = this.r0;
-            z3 = this.t0;
-            z4 = this.v0;
-        } else {
-            z2 = this.q0;
-            z3 = this.s0;
-            z4 = this.u0;
-        }
-        if (z2) {
-            layout2 = ld2Var.getDescriptionlayout();
-        } else {
-            if (!z3) {
-                if (z4) {
-                    qq9 qq9Var = ld2Var.getMessageObject() != null ? ld2Var.getMessageObject().y2 : null;
-                    if (qq9Var != null) {
-                        ArrayList arrayList = qq9Var.n;
-                        if (!arrayList.isEmpty()) {
-                            isb isbVar = (isb) z00.g(1, arrayList);
-                            layout = isbVar.a();
-                            f = isbVar.getY();
-                        }
-                    }
-                    return -1;
-                }
-                if (ld2Var.f2()) {
-                    p87 p87Var = (p87) ld2Var.getCaptionLayout().f.get(ld2Var.getCaptionLayout().f.size() - 1);
-                    layout = p87Var.e;
-                    q = p87Var.q(ld2Var.getCaptionLayout().f);
-                    i5 = p87Var.f;
-                } else {
-                    p87 p87Var2 = (p87) ld2Var.getMessageObject().B2.get(ld2Var.getMessageObject().B2.size() - 1);
-                    layout = p87Var2.e;
-                    q = p87Var2.q(ld2Var.getMessageObject().B2);
-                    i5 = p87Var2.f;
-                }
-                f = i5 + q;
-                Layout layout3 = layout;
-                f2 = f;
-                layout2 = layout3;
-                if (layout2 != null) {
-                    if (i8 < 0) {
-                        i8 = 1;
-                    }
-                    int lineBottom = (int) (f2 + layout2.getLineBottom(layout2.getLineCount() - 1));
-                    if (i8 > lineBottom) {
-                        i8 = lineBottom - 1;
-                    }
-                    sd2 sd2Var = ld2Var.yb;
-                    s87 messageObject = ld2Var.getMessageObject();
-                    sk2 sk2Var = this.a0;
-                    if (z) {
-                        if (!this.r0) {
-                            if (!this.t0) {
+            if (size >= 0) {
+                int row = ((jsb) arrayList.get(size)).getRow();
+                if (row > 0 && i3 < pl.M(24.0f)) {
+                    for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
+                        jsb jsbVar2 = (jsb) arrayList.get(size2);
+                        if (jsbVar2.getRow() == row) {
+                            int x = jsbVar2.getX();
+                            int width = jsbVar2.a().getWidth() + jsbVar2.getX();
+                            if (i >= x && i <= width) {
+                                return size2;
                             }
-                            sk2Var.d = ld2Var.getFactCheckLayout();
-                            sk2Var.c = 0.0f;
-                            sk2Var.b = 0.0f;
-                            sk2Var.a = 0;
-                            i6 = -1;
-                        }
-                        sk2Var.d = ld2Var.getDescriptionlayout();
-                        sk2Var.c = 0.0f;
-                        sk2Var.b = 0.0f;
-                        sk2Var.a = 0;
-                        i6 = -1;
-                    } else {
-                        if (!this.q0) {
-                            if (!this.s0) {
+                            int min2 = Math.min(Math.abs(i - x), Math.abs(i - width));
+                            if (min2 < i5) {
+                                size = size2;
+                                i5 = min2;
                             }
-                            sk2Var.d = ld2Var.getFactCheckLayout();
-                            sk2Var.c = 0.0f;
-                            sk2Var.b = 0.0f;
-                            sk2Var.a = 0;
-                            i6 = -1;
                         }
-                        sk2Var.d = ld2Var.getDescriptionlayout();
-                        sk2Var.c = 0.0f;
-                        sk2Var.b = 0.0f;
-                        sk2Var.a = 0;
-                        i6 = -1;
                     }
-                    Layout layout4 = (Layout) sk2Var.d;
-                    if (layout4 == null) {
-                        return i6;
-                    }
-                    int i9 = (int) (i7 - sk2Var.c);
-                    int i10 = 0;
-                    while (true) {
-                        if (i10 >= layout4.getLineCount()) {
-                            i10 = i6;
-                            break;
-                        }
-                        float f3 = i8;
-                        if (f3 > sk2Var.b + layout4.getLineTop(i10) && f3 < sk2Var.b + layout4.getLineBottom(i10)) {
-                            break;
-                        }
-                        i10++;
-                    }
-                    if (i10 >= 0) {
-                        return layout4.getOffsetForHorizontal(i10, i9) + sk2Var.a;
-                    }
-                    return i6;
                 }
-                return -1;
+                return size;
             }
-            layout2 = ld2Var.getFactCheckLayout();
-        }
-        f2 = 0.0f;
-        if (layout2 != null) {
         }
         return -1;
     }
 
-    @Override // ksb
-    public final int l() {
-        Layout layout;
-        fsb fsbVar = this.W;
-        if (fsbVar != null && ((ld2) fsbVar).getMessageObject() != null) {
-            s87 messageObject = ((ld2) this.W).getMessageObject();
-            if (this.q0) {
-                layout = ((ld2) this.W).getDescriptionlayout();
-            } else if (this.s0) {
-                layout = ((ld2) this.W).getFactCheckLayout();
-            } else if (this.u0) {
-                qq9 qq9Var = messageObject != null ? messageObject.y2 : null;
-                if (qq9Var != null) {
-                    ArrayList arrayList = qq9Var.n;
-                    if (!arrayList.isEmpty()) {
-                        layout = ((isb) arrayList.get(0)).a();
+    @Override // lsb
+    public final boolean c() {
+        w86 w86Var = this.z0;
+        if (w86Var == null) {
+            return true;
+        }
+        int K0 = w86Var.K0();
+        int M0 = this.z0.M0();
+        int i = this.p0;
+        if ((K0 < i || K0 > this.s0) && (M0 < i || M0 > this.s0)) {
+            return i >= K0 && this.s0 <= M0;
+        }
+        return true;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final int c0(yrb yrbVar) {
+        ViewGroup viewGroup;
+        View view = (View) yrbVar;
+        ViewParent parent = view.getParent();
+        while (true) {
+            viewGroup = this.F;
+            if (parent != viewGroup && parent != null) {
+                if (!(parent instanceof View)) {
+                    parent = null;
+                    break;
+                }
+                view = parent;
+                parent = view.getParent();
+            } else {
+                break;
+            }
+        }
+        if (parent != null) {
+            return this.E != null ? RecyclerView.S(view) : viewGroup.indexOfChild(view);
+        }
+        return -1;
+    }
+
+    @Override // lsb
+    /* renamed from: d0, reason: merged with bridge method [inline-methods] */
+    public final CharSequence r(yrb yrbVar, boolean z) {
+        ArrayList arrayList = this.A0;
+        arrayList.clear();
+        yrbVar.k(arrayList);
+        int i = z ? this.v0 : this.E0 ? this.q0 : this.t0;
+        return (arrayList.isEmpty() || i < 0 || i >= arrayList.size()) ? "" : ((jsb) arrayList.get(i)).a().getText();
+    }
+
+    @Override // lsb
+    public final void e(boolean z) {
+        super.e(z);
+        this.p0 = -1;
+        this.s0 = -1;
+        this.q0 = -1;
+        this.t0 = -1;
+        this.w0.clear();
+        this.y0.clear();
+        this.B0 = -1;
+        this.C0 = -1;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final boolean e0(View view) {
+        if (!(view instanceof yrb)) {
+            return false;
+        }
+        ArrayList arrayList = this.A0;
+        arrayList.clear();
+        ((yrb) view).k(arrayList);
+        if (view instanceof hw) {
+            return true;
+        }
+        return !arrayList.isEmpty();
+    }
+
+    public final void f0(yrb yrbVar, yrb yrbVar2, int i) {
+        int i2;
+        int c0 = c0(yrbVar2);
+        int c02 = yrbVar != null ? c0(yrbVar) : -1;
+        v();
+        if (this.R && (i2 = this.p0) == this.s0) {
+            if (c0 == i2) {
+                if (i < this.q0) {
+                    this.q0 = i;
+                    N();
+                    this.j = true;
+                    int i3 = this.v;
+                    this.r0 = i3;
+                    this.u = i3 - 1;
+                } else {
+                    this.t0 = i;
+                    M();
+                    this.j = false;
+                    this.u0 = 0;
+                }
+            } else if (c0 < i2) {
+                this.p0 = c0;
+                this.q0 = i;
+                N();
+                this.j = true;
+                int i4 = this.v;
+                this.r0 = i4;
+                this.u = i4 - 1;
+            } else {
+                this.s0 = c0;
+                this.t0 = i;
+                M();
+                this.j = false;
+                this.u0 = 0;
+            }
+        } else if (this.j) {
+            if (c0 == c02) {
+                int i5 = this.t0;
+                if (i <= i5 || c0 < this.s0) {
+                    this.p0 = c0;
+                    this.q0 = i;
+                    N();
+                    this.r0 = this.v;
+                } else {
+                    this.s0 = c0;
+                    this.q0 = i5;
+                    this.t0 = i;
+                    this.r0 = this.u0;
+                    M();
+                    this.u0 = 0;
+                    this.j = false;
+                }
+            } else if (c0 <= this.s0) {
+                this.p0 = c0;
+                this.q0 = i;
+                N();
+                this.r0 = this.v;
+            } else {
+                this.s0 = c0;
+                this.q0 = this.t0;
+                this.t0 = i;
+                this.r0 = this.u0;
+                M();
+                this.u0 = 0;
+                this.j = false;
+            }
+        } else if (c0 == c02) {
+            int i6 = this.q0;
+            if (i >= i6 || c0 > this.p0) {
+                this.s0 = c0;
+                this.t0 = i;
+                M();
+                this.u0 = 0;
+            } else {
+                this.p0 = c0;
+                this.t0 = i6;
+                this.q0 = i;
+                this.u0 = this.r0;
+                N();
+                this.j = true;
+                this.r0 = this.v;
+            }
+        } else if (c0 >= this.p0) {
+            this.s0 = c0;
+            this.t0 = i;
+            M();
+            this.u0 = 0;
+        } else {
+            this.p0 = c0;
+            this.t0 = this.q0;
+            this.q0 = i;
+            this.u0 = this.r0;
+            N();
+            this.j = true;
+            this.r0 = this.v;
+        }
+        ArrayList arrayList = this.A0;
+        arrayList.clear();
+        yrbVar2.k(arrayList);
+        int size = arrayList.size();
+        this.y0.put(c0, size);
+        for (int i7 = 0; i7 < size; i7++) {
+            V(c0, i7, (jsb) arrayList.get(i7));
+        }
+    }
+
+    public final void g0(yrb yrbVar, int i) {
+        ArrayList arrayList = this.A0;
+        arrayList.clear();
+        yrbVar.k(arrayList);
+        int size = arrayList.size();
+        this.y0.put(i, size);
+        for (int i2 = 0; i2 < size; i2++) {
+            V(i, i2, (jsb) arrayList.get(i2));
+        }
+    }
+
+    @Override // lsb
+    public final void h(int i, tk2 tk2Var, boolean z) {
+        ArrayList arrayList = this.A0;
+        arrayList.clear();
+        tk2Var.e = null;
+        yrb yrbVar = (yrb) (z ? this.X : this.W);
+        if (yrbVar == null) {
+            tk2Var.d = null;
+            return;
+        }
+        yrbVar.k(arrayList);
+        int i2 = z ? this.v0 : this.E0 ? this.q0 : this.t0;
+        if (i2 < 0 || i2 >= arrayList.size()) {
+            tk2Var.d = null;
+            return;
+        }
+        tk2Var.d = ((jsb) arrayList.get(i2)).a();
+        tk2Var.e = ((jsb) arrayList.get(i2)).c();
+        tk2Var.b = 0.0f;
+        tk2Var.c = 0.0f;
+    }
+
+    public final void h0(int i, int i2) {
+        yrb yrbVar;
+        if (i < 0 || i2 < i) {
+            return;
+        }
+        CharSequence charSequence = (CharSequence) this.w0.get(i2);
+        int length = charSequence == null ? 0 : charSequence.length();
+        if (this.F != null) {
+            for (int i3 = 0; i3 < this.F.getChildCount(); i3++) {
+                KeyEvent.Callback childAt = this.F.getChildAt(i3);
+                if (childAt instanceof yrb) {
+                    yrbVar = (yrb) childAt;
+                    if (c0(yrbVar) == i2) {
+                        break;
                     }
                 }
-                layout = null;
-            } else if (((ld2) this.W).f2()) {
-                layout = ((p87) ((ld2) this.W).getCaptionLayout().f.get(0)).e;
-            } else {
-                ArrayList arrayList2 = messageObject.B2;
-                if (arrayList2 != null) {
-                    layout = ((p87) arrayList2.get(0)).e;
-                }
-                layout = null;
             }
-            if (layout != null) {
-                return layout.getLineBottom(0) - layout.getLineTop(0);
+        }
+        yrbVar = null;
+        this.W = yrbVar;
+        this.u = 0;
+        this.v = length;
+        this.p0 = i;
+        this.s0 = i2;
+        this.t0 = 0;
+        this.q0 = 0;
+        this.r0 = 0;
+        this.u0 = length;
+        SparseIntArray sparseIntArray = this.y0;
+        sparseIntArray.put(i, Math.max(1, sparseIntArray.get(i)));
+        sparseIntArray.put(i2, Math.max(1, sparseIntArray.get(i2)));
+        this.B0 = i;
+        this.C0 = 0;
+        ksb ksbVar = this.C;
+        if (ksbVar != null) {
+            ksbVar.setVisibility(0);
+        }
+        S();
+        v();
+        t();
+        jcb jcbVar = this.m0;
+        pl.r(jcbVar);
+        pl.e3(jcbVar);
+        u6f u6fVar = this.D;
+        if (u6fVar != null) {
+            u6fVar.a(true);
+        }
+    }
+
+    public final boolean i0(yrb yrbVar, int i, int i2, int i3) {
+        int c0 = c0(yrbVar);
+        if (c0 < 0 || i2 == i3) {
+            return false;
+        }
+        int min = Math.min(i2, i3);
+        int max = Math.max(i2, i3);
+        this.W = yrbVar;
+        this.u = min;
+        this.v = max;
+        this.s0 = c0;
+        this.p0 = c0;
+        this.t0 = i;
+        this.q0 = i;
+        this.r0 = min;
+        this.u0 = max;
+        this.B0 = c0;
+        this.C0 = i2;
+        this.D0 = i;
+        g0(yrbVar, c0);
+        ArrayList arrayList = this.A0;
+        if (!arrayList.isEmpty() && i >= 0 && i < arrayList.size()) {
+            this.a = ((jsb) arrayList.get(i)).getX();
+            this.b = ((jsb) arrayList.get(i)).getY();
+        } else if (!arrayList.isEmpty()) {
+            this.a = ((jsb) arrayList.get(0)).getX();
+            this.b = ((jsb) arrayList.get(0)).getY();
+        }
+        ksb ksbVar = this.C;
+        if (ksbVar != null) {
+            ksbVar.setVisibility(0);
+        }
+        S();
+        v();
+        t();
+        jcb jcbVar = this.m0;
+        pl.r(jcbVar);
+        pl.e3(jcbVar);
+        u6f u6fVar = this.D;
+        if (u6fVar != null) {
+            u6fVar.a(true);
+        }
+        yrbVar.invalidate();
+        return true;
+    }
+
+    @Override // lsb
+    public final int j(int i, int i2, int i3, int i4, gsb gsbVar, boolean z) {
+        yrb yrbVar = (yrb) gsbVar;
+        if (yrbVar != null) {
+            int i5 = i - i3;
+            int i6 = i2 - i4;
+            ArrayList arrayList = this.A0;
+            arrayList.clear();
+            yrbVar.k(arrayList);
+            int i7 = z ? this.v0 : this.E0 ? this.q0 : this.t0;
+            if (i7 >= 0 && i7 < arrayList.size()) {
+                Layout a = ((jsb) arrayList.get(i7)).a();
+                if (i5 < 0) {
+                    i5 = 1;
+                }
+                if (i6 < 0) {
+                    i6 = 1;
+                }
+                if (i5 > a.getWidth()) {
+                    i5 = a.getWidth();
+                }
+                if (i6 > a.getLineBottom(a.getLineCount() - 1)) {
+                    i6 = a.getLineBottom(a.getLineCount() - 1) - 1;
+                }
+                int i8 = 0;
+                while (true) {
+                    if (i8 >= a.getLineCount()) {
+                        i8 = -1;
+                        break;
+                    }
+                    if (i6 >= a.getLineTop(i8) && i6 <= a.getLineBottom(i8)) {
+                        break;
+                    }
+                    i8++;
+                }
+                if (i8 >= 0) {
+                    return a.getOffsetForHorizontal(i8, i5);
+                }
+            }
+        }
+        return -1;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void j0(View view, int i, int i2) {
+        if (view instanceof yrb) {
+            this.s = i;
+            this.t = i2;
+            yrb yrbVar = (yrb) view;
+            this.X = yrbVar;
+            int b0 = b0(i, i2, yrbVar);
+            this.v0 = b0;
+            if (b0 < 0) {
+                this.X = null;
+                return;
+            }
+            ArrayList arrayList = this.A0;
+            this.c = ((jsb) arrayList.get(b0)).getX();
+            this.d = ((jsb) arrayList.get(this.v0)).getY();
+        }
+    }
+
+    public final void k0() {
+        if (this.X != null) {
+            this.f0.run();
+        }
+    }
+
+    @Override // lsb
+    public final int l() {
+        if (this.W != null) {
+            ArrayList arrayList = this.A0;
+            arrayList.clear();
+            ((yrb) this.W).k(arrayList);
+            int i = this.E0 ? this.q0 : this.t0;
+            if (i >= 0 && i < arrayList.size()) {
+                Layout a = ((jsb) arrayList.get(i)).a();
+                int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                for (int i3 = 0; i3 < a.getLineCount(); i3++) {
+                    int lineBottom = a.getLineBottom(i3) - a.getLineTop(i3);
+                    if (lineBottom < i2) {
+                        i2 = lineBottom;
+                    }
+                }
+                return i2;
             }
         }
         return 0;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0016, code lost:
-    
-        if (r1.v0 != false) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0049, code lost:
-    
-        if (r2.f2() == false) goto L34;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0051, code lost:
-    
-        return r2.getCaptionLayout().a;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0058, code lost:
-    
-        return r2.getMessageObject().v;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x0037, code lost:
-    
-        r1 = r2.getMessageObject().y2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x003d, code lost:
-    
-        if (r1 == null) goto L28;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x0041, code lost:
-    
-        return r1.q;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0042, code lost:
-    
-        return "";
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0035, code lost:
-    
-        if (r1.u0 != false) goto L24;
-     */
-    @Override // ksb
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final CharSequence r(fsb fsbVar, boolean z) {
-        ld2 ld2Var = (ld2) fsbVar;
-        if (ld2Var == null || ld2Var.getMessageObject() == null) {
+    @Override // lsb
+    public final CharSequence q() {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        int i = this.p0;
+        while (true) {
+            int i2 = this.s0;
+            if (i > i2) {
+                break;
+            }
+            int i3 = this.p0;
+            SparseIntArray sparseIntArray = this.y0;
+            SparseArray sparseArray = this.w0;
+            SparseArray sparseArray2 = this.x0;
+            if (i == i3) {
+                int i4 = i3 == i2 ? this.t0 : sparseIntArray.get(i) - 1;
+                for (int i5 = this.q0; i5 <= i4; i5++) {
+                    int i6 = (i5 << 16) + i;
+                    CharSequence charSequence = (CharSequence) sparseArray.get(i6);
+                    if (charSequence != null) {
+                        int i7 = this.p0;
+                        int i8 = this.s0;
+                        if (i7 == i8 && i5 == this.t0 && i5 == this.q0) {
+                            int i9 = this.u0;
+                            int i10 = this.r0;
+                            if (i9 >= i10) {
+                                i10 = i9;
+                                i9 = i10;
+                            }
+                            if (i9 < charSequence.length()) {
+                                if (i10 > charSequence.length()) {
+                                    i10 = charSequence.length();
+                                }
+                                spannableStringBuilder.append(charSequence.subSequence(i9, i10));
+                                spannableStringBuilder.append('\n');
+                            }
+                        } else if (i7 == i8 && i5 == this.t0) {
+                            CharSequence charSequence2 = (CharSequence) sparseArray2.get(i6);
+                            if (charSequence2 != null) {
+                                spannableStringBuilder.append(charSequence2).append(' ');
+                            }
+                            int i11 = this.u0;
+                            if (i11 > charSequence.length()) {
+                                i11 = charSequence.length();
+                            }
+                            spannableStringBuilder.append(charSequence.subSequence(0, i11));
+                            spannableStringBuilder.append('\n');
+                        } else if (i5 == this.q0) {
+                            int i12 = this.r0;
+                            if (i12 < charSequence.length()) {
+                                spannableStringBuilder.append(charSequence.subSequence(i12, charSequence.length()));
+                                spannableStringBuilder.append('\n');
+                            }
+                        } else {
+                            CharSequence charSequence3 = (CharSequence) sparseArray2.get(i6);
+                            if (charSequence3 != null) {
+                                spannableStringBuilder.append(charSequence3).append(' ');
+                            }
+                            spannableStringBuilder.append(charSequence);
+                            spannableStringBuilder.append('\n');
+                        }
+                    }
+                }
+            } else if (i == i2) {
+                for (int i13 = 0; i13 <= this.t0; i13++) {
+                    int i14 = (i13 << 16) + i;
+                    CharSequence charSequence4 = (CharSequence) sparseArray.get(i14);
+                    if (charSequence4 != null) {
+                        if (this.p0 == this.s0 && i13 == this.t0 && i13 == this.q0) {
+                            int i15 = this.u0;
+                            int i16 = this.r0;
+                            if (i16 < charSequence4.length()) {
+                                if (i15 > charSequence4.length()) {
+                                    i15 = charSequence4.length();
+                                }
+                                spannableStringBuilder.append(charSequence4.subSequence(i16, i15));
+                                spannableStringBuilder.append('\n');
+                            }
+                        } else if (i13 == this.t0) {
+                            CharSequence charSequence5 = (CharSequence) sparseArray2.get(i14);
+                            if (charSequence5 != null) {
+                                spannableStringBuilder.append(charSequence5).append(' ');
+                            }
+                            int i17 = this.u0;
+                            if (i17 > charSequence4.length()) {
+                                i17 = charSequence4.length();
+                            }
+                            spannableStringBuilder.append(charSequence4.subSequence(0, i17));
+                            spannableStringBuilder.append('\n');
+                        } else {
+                            CharSequence charSequence6 = (CharSequence) sparseArray2.get(i14);
+                            if (charSequence6 != null) {
+                                spannableStringBuilder.append(charSequence6).append(' ');
+                            }
+                            spannableStringBuilder.append(charSequence4);
+                            spannableStringBuilder.append('\n');
+                        }
+                    }
+                }
+            } else {
+                int i18 = sparseIntArray.get(i);
+                for (int i19 = this.q0; i19 < i18; i19++) {
+                    int i20 = (i19 << 16) + i;
+                    CharSequence charSequence7 = (CharSequence) sparseArray2.get(i20);
+                    if (charSequence7 != null) {
+                        spannableStringBuilder.append(charSequence7).append(' ');
+                    }
+                    spannableStringBuilder.append((CharSequence) sparseArray.get(i20));
+                    spannableStringBuilder.append('\n');
+                }
+            }
+            i++;
+        }
+        if (spannableStringBuilder.length() <= 0) {
             return null;
         }
-        if (z) {
-            if (!this.r0) {
-                if (!this.t0) {
+        esb[] esbVarArr = (esb[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length() - 1, esb.class);
+        if (esbVarArr != null && esbVarArr.length > 0) {
+            Arrays.sort(esbVarArr, new i01(spannableStringBuilder, (byte) 12));
+            for (esb esbVar : esbVarArr) {
+                int spanStart = spannableStringBuilder.getSpanStart(esbVar);
+                int spanEnd = spannableStringBuilder.getSpanEnd(esbVar);
+                if (spanStart >= 0 && spanEnd > spanStart) {
+                    String str = esbVar.a;
+                    if (str == null) {
+                        str = "";
+                    }
+                    spannableStringBuilder.replace(spanStart, spanEnd, (CharSequence) str);
                 }
-                return ld2Var.getFactCheckLayout().getText();
             }
-            return ld2Var.getDescriptionlayout().getText();
         }
-        if (!this.q0) {
-            if (!this.s0) {
-            }
-            return ld2Var.getFactCheckLayout().getText();
+        for (bsb bsbVar : (bsb[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length() - 1, bsb.class)) {
+            spannableStringBuilder.delete(spannableStringBuilder.getSpanStart(bsbVar), spannableStringBuilder.getSpanEnd(bsbVar));
         }
-        return ld2Var.getDescriptionlayout().getText();
+        return spannableStringBuilder.subSequence(0, spannableStringBuilder.length() - 1);
     }
 
-    @Override // ksb
-    public void v() {
+    @Override // lsb
+    public final void v() {
         super.v();
-        fsb fsbVar = this.W;
-        if (fsbVar != null && ((ld2) fsbVar).getCurrentMessagesGroup() != null) {
-            this.F.invalidate();
-        }
-        fsb fsbVar2 = this.W;
-        if (fsbVar2 != null) {
-            if (this.s0 || this.t0) {
-                ((ld2) fsbVar2).r2();
+        if (this.F != null) {
+            for (int i = 0; i < this.F.getChildCount(); i++) {
+                this.F.getChildAt(i).invalidate();
             }
+        }
+    }
+
+    @Override // lsb
+    public final void z(int i, int i2, boolean z, float f, float f2, gsb gsbVar) {
+        yrb yrbVar = (yrb) gsbVar;
+        if (!z || yrbVar != this.W || f2 != f) {
+            super.z(i, i2, z, f, f2, yrbVar);
+        } else if (this.j) {
+            this.u = i;
+        } else {
+            this.v = i;
         }
     }
 }

@@ -1,469 +1,384 @@
 // default package
 
 import android.content.Context;
+import android.content.res.Configuration;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.Bundle;
-import android.text.TextPaint;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Point;
+import android.graphics.RenderNode;
+import android.graphics.Typeface;
+import android.os.Build;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class r32 extends k22 implements zr7 {
-    public final mx0 J;
+public abstract class r32 extends FrameLayout {
+    public static final rra c0 = new rra(new l32((byte) 2), new l32((byte) 3));
+    public Runnable E;
+    public Runnable F;
+    public q32 G;
+    public nva H;
+    public int I;
+    public xx4 J;
     public boolean K;
-    public long L;
-    public long M;
-    public long N;
-    public int O;
-    public long P;
-    public int Q;
-    public String R;
-    public boolean S;
-    public final l32 T;
-    public final lx0 U;
-    public final hra V;
-    public final a8 W;
-    public final a8 a0;
-    public int b0;
-    public boolean c0;
-    public boolean d0;
-    public int e0;
-    public boolean f0;
-    public boolean g0;
-    public final h32 h0;
-    public boolean i0;
-    public int j0;
-    public final Paint k0;
-    public boolean l0;
-    public int m0;
+    public boolean L;
+    public boolean M;
+    public boolean N;
+    public boolean O;
+    public boolean P;
+    public boolean Q;
+    public float R;
+    public float S;
+    public boolean T;
+    public final float U;
+    public final boolean V;
+    public long W;
+    public Object a;
+    public float a0;
+    public final oz3 b;
+    public float b0;
+    public boolean c;
+    public boolean d;
+    public float e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
+    public boolean s;
+    public nva w;
+    public boolean x;
+    public lw0 y;
 
-    public r32(w22 w22Var, rtb rtbVar, Context context) {
-        super(w22Var, rtbVar, context);
-        this.h0 = new h32(this, (byte) 2);
-        this.k0 = new Paint();
-        this.m0 = -1;
-        hra a = this.d.h2.E().a(0, R.drawable.ic_ab_other);
-        this.V = a;
-        a.setVisibility(8);
-        a.e(R.id.menu_open_bot, R.drawable.msg_bot, of6.M0(2131752885, null));
-        a8 e = a.e(R.id.menu_settings, R.drawable.msg_settings, of6.M0(2131752870, null));
-        this.W = e;
-        e.setVisibility(8);
-        a.e(R.id.menu_reload_page, R.drawable.msg_retry, of6.M0(2131752884, null));
-        a8 e2 = a.e(R.id.menu_add_to_home_screen_bot, R.drawable.msg_home, of6.M0(2131754383, null));
-        this.a0 = e2;
-        e2.setVisibility(8);
-        a.e(R.id.menu_tos_bot, R.drawable.menu_intro, of6.M0(2131752867, null));
-        a.e(R.id.menu_report_bot, R.drawable.msg_report, of6.M0(2131752883, null));
-        a.e(R.id.menu_delete_bot, R.drawable.msg_delete, of6.M0(2131752888, null));
-        mx0 mx0Var = new mx0(this, context, rtbVar, wtb.v0(wtb.h5, this.c), (byte) 1);
-        this.J = mx0Var;
-        lx0 lx0Var = new lx0((byte) 1, context, this);
-        this.U = lx0Var;
-        lx0Var.addView(mx0Var, sye.c(-1.0f, -1));
-        lx0Var.setScrollListener(new h32(this, (byte) 3));
-        lx0Var.setScrollEndListener(new h32(this, (byte) 4));
-        lx0Var.setDelegate(new i32(this));
-        lx0Var.setIsKeyboardVisible(new i32(this));
-        addView(lx0Var, sye.c(-1.0f, -1));
-        l32 l32Var = new l32(context, rtbVar);
-        this.T = l32Var;
-        addView(l32Var, sye.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 84.0f));
-        mx0Var.setWebViewProgressListener(new sw(this, (byte) 5));
-        ds7.e().b(this, ds7.q4);
+    public r32(Context context) {
+        super(context);
+        this.e = a.getCurrentActionBarHeight();
+        this.f = 0.0f;
+        this.h = -1.0f;
+        this.n = -2.1474836E9f;
+        this.J = new l32((byte) 4);
+        this.N = true;
+        this.S = 0.0f;
+        this.T = false;
+        this.U = pl.M(60.0f);
+        this.V = true;
+        this.b = new oz3(context, new p32(this, ViewConfiguration.get(context).getScaledTouchSlop(), (byte) 0));
+        Point point = pl.q;
+        this.I = pl.M(point.x > point.y ? 8.0f : 64.0f);
     }
 
-    private int getCaptureColor() {
-        return this.d0 ? this.e0 : wtb.v0(wtb.h5, this.c);
+    public final void a(boolean z, boolean z2) {
+        this.P = z;
+        this.Q = z2;
     }
 
-    @Override // k22
-    public final void A() {
-        this.d.u(false, false);
+    public final boolean b(boolean z) {
+        lw0 lw0Var = this.y;
+        if (lw0Var == null || !lw0Var.O) {
+            return true;
+        }
+        return z ? this.P : this.Q;
     }
 
-    @Override // k22
-    public final void B() {
-        if (this.g0) {
+    public final void c() {
+        setTranslationY(Math.max(this.e, this.f + this.r));
+        byte b = 22;
+        pl.r(new cp1(this, b));
+        pl.e3(new cp1(this, b));
+        Runnable runnable = this.E;
+        if (runnable != null) {
+            runnable.run();
+        }
+        u31 u31Var = u31.x;
+        if (u31Var != null) {
+            u31Var.l();
+        }
+    }
+
+    public final void d(float f) {
+        e(f, false, null);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (!canvas.isHardwareAccelerated()) {
+            super.dispatchDraw(canvas);
             return;
         }
-        this.c0 = false;
-        mx0 mx0Var = this.J;
-        if (mx0Var.U) {
-            mx0Var.f();
-            this.S = true;
+        Object obj = this.a;
+        if (obj != null) {
+            RenderNode g = pn0.g(obj);
+            g.setPosition(0, 0, getWidth(), getHeight());
+            canvas2 = g.beginRecording();
+        } else {
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas2);
+        Object obj2 = this.a;
+        if (obj2 != null) {
+            RenderNode g2 = pn0.g(obj2);
+            g2.endRecording();
+            canvas.drawRenderNode(g2);
         }
     }
 
-    @Override // k22
-    public final void I(boolean z) {
-        if (z) {
-            lx0 lx0Var = this.U;
-            float topActionBarOffsetY = lx0Var.getTopActionBarOffsetY() + (-lx0Var.getOffsetY());
-            if (lx0Var.getSwipeOffsetY() != topActionBarOffsetY) {
-                lx0Var.d(topActionBarOffsetY);
-            }
-        }
-    }
-
-    @Override // k22
-    public final void J(int i) {
-        mx0 mx0Var = this.J;
-        if (i == -1) {
-            if (mx0Var.A()) {
-                return;
-            }
-            c0();
-            return;
-        }
-        w22 w22Var = this.d;
-        if (i == R.id.menu_open_bot) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", this.L);
-            w22Var.k1.presentFragment(new bw1(bundle));
-            w22Var.dismiss();
-            return;
-        }
-        int i2 = 0;
-        if (i == R.id.menu_reload_page) {
-            if (mx0Var.getWebView() != null) {
-                mx0Var.getWebView().animate().cancel();
-                mx0Var.getWebView().animate().alpha(0.0f).start();
-            }
-            l32 l32Var = this.T;
-            l32Var.setLoadProgress(0.0f);
-            l32Var.setAlpha(1.0f);
-            l32Var.setVisibility(0);
-            mx0Var.setBotUser(yg7.s1(this.Q).X1(Long.valueOf(this.L)));
-            mx0Var.p(this.Q, this.L);
-            ds7.f(mx0Var.N).d(new zu0(mx0Var, (byte) 1));
-            return;
-        }
-        if (i == R.id.menu_delete_bot) {
-            ArrayList<TLRPC.TL_attachMenuBot> arrayList = gw6.d0(this.Q).b.bots;
-            int size = arrayList.size();
-            while (i2 < size) {
-                TLRPC.TL_attachMenuBot tL_attachMenuBot = arrayList.get(i2);
-                i2++;
-                TLRPC.TL_attachMenuBot tL_attachMenuBot2 = tL_attachMenuBot;
-                if (tL_attachMenuBot2.bot_id == this.L) {
-                    w22Var.E0(tL_attachMenuBot2, yg7.s1(this.Q).X1(Long.valueOf(this.L)));
-                    return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!this.c || motionEvent.getActionIndex() == 0) {
+            if (motionEvent.getAction() == 0) {
+                this.W = motionEvent.getEventTime();
+                this.a0 = motionEvent.getX();
+                this.b0 = motionEvent.getY();
+                this.T = false;
+                this.S = 0.0f;
+                if (this.O) {
+                    this.P = false;
+                    this.Q = false;
                 }
             }
-            return;
-        }
-        if (i == R.id.menu_settings) {
-            mx0Var.getClass();
-            mx0Var.Q = System.currentTimeMillis();
-            mx0Var.v("settings_button_pressed", null);
-        } else if (i == R.id.menu_add_to_home_screen_bot) {
-            gw6.d0(this.Q).z0(this.L, gw6.f2 ? 1 : 0, null);
-        } else if (i == R.id.menu_tos_bot) {
-            k11.u(getContext(), of6.M0(2131752866, null));
-        } else if (i == R.id.menu_report_bot) {
-            xg9.z0(this.Q, getContext(), new b41(m21.a(getContext()), this.c), this.L);
-        }
-    }
-
-    @Override // k22
-    public final void N(int i, int i2) {
-        w22 w22Var = this.d;
-        float N0 = w22Var.N0();
-        lx0 lx0Var = this.U;
-        lx0Var.e = N0;
-        int i3 = w22Var.l() ? (int) (i2 / 3.5f) : (i2 / 5) << 1;
-        w22Var.J = true;
-        if (i3 < 0) {
-            i3 = 0;
-        }
-        float f = i3;
-        if (lx0Var.getOffsetY() != f) {
-            this.K = true;
-            lx0Var.setOffsetY(f);
-            this.K = false;
-        }
-    }
-
-    @Override // k22
-    public final void T(k22 k22Var) {
-        CharSequence r = lhc.r(yg7.s1(this.Q).X1(Long.valueOf(this.L)));
-        try {
-            TextPaint textPaint = new TextPaint();
-            textPaint.setTextSize(ol.M(20.0f));
-            r = sx3.m(r, textPaint.getFontMetricsInt(), false, null, 0);
-        } catch (Exception unused) {
-        }
-        setHeaderTitle(r);
-        this.U.setSwipeOffsetY(0.0f);
-        mx0 mx0Var = this.J;
-        if (mx0Var.getWebView() != null) {
-            mx0Var.getWebView().scrollTo(0, 0);
-        }
-        e eVar = this.d.k1;
-        if (eVar != null) {
-            mx0Var.setParentActivity(eVar.getParentActivity());
-        }
-        setHeaderBackIcon(mx0Var.S ? 0 : R.drawable.ic_close_white);
-    }
-
-    @Override // k22
-    public final void U() {
-        if (this.J.O) {
-            d0();
-        }
-        this.U.setSwipeOffsetAnimationDisallowed(false);
-        ol.d3(new h32(this, (byte) 0));
-    }
-
-    @Override // k22
-    public final void V() {
-        lx0 lx0Var = this.U;
-        lx0Var.d(lx0Var.getTopActionBarOffsetY() + (-lx0Var.getOffsetY()));
-    }
-
-    @Override // k22
-    public final boolean X() {
-        return false;
-    }
-
-    @Override // k22
-    public final void b0(uq uqVar) {
-        int captureColor = getCaptureColor();
-        uqVar.a(captureColor >>> 16);
-        uqVar.a(captureColor & 65535);
-    }
-
-    public final boolean c0() {
-        if (!this.f0) {
-            this.d.dismiss();
-            return true;
-        }
-        TLRPC.User X1 = yg7.s1(this.Q).X1(Long.valueOf(this.L));
-        String m = X1 != null ? ix2.m(0, X1.first_name, X1.last_name) : null;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-        pd pdVar = alertDialog$Builder.a;
-        pdVar.S = m;
-        pdVar.U = of6.M0(2131752890, null);
-        alertDialog$Builder.j(of6.M0(2131752889, null), new i32(this));
-        alertDialog$Builder.g(of6.M0(2131752562, null), null);
-        pdVar.show();
-        uub.X((TextView) pdVar.c(-1), wtb.q7, this.c);
-        return false;
-    }
-
-    public final void d0() {
-        if (this.g0) {
-            return;
-        }
-        w22 w22Var = this.d;
-        boolean z = w22Var.N;
-        e eVar = w22Var.k1;
-        if (z) {
-            return;
-        }
-        if (w22Var.H1 == this || w22Var.I1 == this) {
-            byte b = 1;
-            if (!(eVar instanceof bw1) || ((bw1) eVar).m1.R() <= ol.M(20.0f)) {
-                setFocusable(true);
-                w22Var.u(true, true);
+            MotionEvent obtain = MotionEvent.obtain(motionEvent);
+            int actionIndex = motionEvent.getActionIndex();
+            if (Build.VERSION.SDK_INT >= 29) {
+                obtain.setLocation(motionEvent.getRawX(actionIndex), motionEvent.getRawY(actionIndex));
             } else {
-                ol.u1(eVar.getFragmentView());
-                ol.e3(new h32(this, b), 250L);
+                obtain.setLocation(motionEvent.getX(actionIndex) + (motionEvent.getRawX() - motionEvent.getX()), motionEvent.getY(actionIndex) + (motionEvent.getRawY() - motionEvent.getY()));
+            }
+            boolean onTouchEvent = ((GestureDetector) this.b.b).onTouchEvent(obtain);
+            obtain.recycle();
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                boolean z = this.c;
+                this.d = false;
+                this.c = false;
+                if (!this.K || this.M) {
+                    if (this.x) {
+                        this.x = false;
+                    } else if (this.N && (!this.O || (this.r != (-this.f) + this.e && b(false)))) {
+                        float f = this.r;
+                        int i = this.I;
+                        float f2 = -i;
+                        boolean z2 = this.V;
+                        if (f <= f2) {
+                            if (z2) {
+                                d((-this.f) + this.e);
+                            }
+                        } else if (f <= f2 || f > i) {
+                            float x = motionEvent.getX();
+                            float y = motionEvent.getY();
+                            float f3 = this.a0;
+                            float f4 = this.b0;
+                            Typeface typeface = pl.a;
+                            float f5 = f3 - x;
+                            float f6 = f4 - y;
+                            float sqrt = (float) Math.sqrt((f6 * f6) + (f5 * f5));
+                            long eventTime = motionEvent.getEventTime() - this.W;
+                            if (this.G != null && (eventTime > 250 || sqrt > pl.M(200.0f))) {
+                                this.G.c(!z);
+                            } else if (z2) {
+                                d((-this.f) + this.e);
+                            }
+                        } else if (z2) {
+                            d(0.0f);
+                        }
+                    }
+                }
+            }
+            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+            if ((!dispatchTouchEvent && !onTouchEvent && motionEvent.getAction() == 0) || dispatchTouchEvent || onTouchEvent) {
+                return true;
             }
         }
+        return false;
     }
 
-    @Override // zr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ds7.z1;
-        mx0 mx0Var = this.J;
-        if (i != i3) {
-            if (i == ds7.q4) {
-                mx0Var.n.b(wtb.v0(wtb.h5, this.c), ds7.i2);
+    public final void e(float f, boolean z, Runnable runnable) {
+        nva nvaVar;
+        if (this.K && !z) {
+            f = (-getOffsetY()) + getTopActionBarOffsetY();
+        }
+        if (this.r == f || ((nvaVar = this.H) != null && ((float) nvaVar.m.i) == f)) {
+            if (runnable != null) {
+                runnable.run();
+            }
+            Runnable runnable2 = this.F;
+            if (runnable2 != null) {
+                runnable2.run();
                 return;
             }
             return;
         }
-        if (this.N == ((Long) objArr[0]).longValue()) {
-            mx0Var.f();
-            this.S = true;
-            this.d.dismiss();
+        this.n = f;
+        nva nvaVar2 = this.w;
+        if (nvaVar2 != null) {
+            nvaVar2.d();
+        }
+        nva nvaVar3 = this.H;
+        if (nvaVar3 != null) {
+            nvaVar3.d();
+        }
+        nva nvaVar4 = new nva(this, c0, f);
+        nvaVar4.m = dq1.k(f, 1200.0f, 1.0f);
+        nvaVar4.a(new w21(this, runnable, (byte) 2));
+        this.H = nvaVar4;
+        nvaVar4.h();
+    }
+
+    public float getOffsetY() {
+        return this.f;
+    }
+
+    public Object getRenderNode() {
+        if (this.a == null && Build.VERSION.SDK_INT >= 31) {
+            this.a = xl1.c();
+        }
+        return this.a;
+    }
+
+    public float getSwipeOffsetY() {
+        return this.r;
+    }
+
+    public float getTopActionBarOffsetY() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        Point point = pl.q;
+        this.I = pl.M(point.x > point.y ? 8.0f : 64.0f);
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void requestDisallowInterceptTouchEvent(boolean z) {
+        super.requestDisallowInterceptTouchEvent(z);
+        if (z) {
+            this.d = true;
+            this.c = false;
         }
     }
 
-    @Override // k22
-    public final void f(Canvas canvas, RectF rectF) {
-        Canvas canvas2;
-        lx0 lx0Var = this.U;
-        if (lx0Var.getVisibility() != 0 || lx0Var.getAlpha() <= 0.0f) {
-            canvas2 = canvas;
-        } else {
-            int captureColor = getCaptureColor();
-            Paint paint = this.k0;
-            paint.setColor(captureColor);
-            paint.setAlpha((int) (lx0Var.getAlpha() * Color.alpha(captureColor)));
-            float x = lx0Var.getX();
-            float y = lx0Var.getY();
-            canvas2 = canvas;
-            canvas2.drawRect(x, y, x + lx0Var.getWidth(), y + lx0Var.getHeight(), paint);
-        }
-        h(canvas2, rectF, this.T, false);
-    }
-
-    @Override // k22
-    public int getButtonsHideOffset() {
-        return ol.M(12.0f) + ((int) this.U.getTopActionBarOffsetY());
-    }
-
-    @Override // k22
-    public int getCurrentItemTop() {
-        lx0 lx0Var = this.U;
-        return (int) (lx0Var.getOffsetY() + lx0Var.getSwipeOffsetY());
-    }
-
-    @Override // k22
-    public int getCustomActionBarBackground() {
-        return this.j0;
-    }
-
-    public int getCustomActionBarColorKey() {
-        return this.m0;
-    }
-
-    @Override // k22
-    public int getCustomBackground() {
-        return this.e0;
-    }
-
-    @Override // k22
-    public int getFirstOffset() {
-        return ol.M(56.0f) + getListTopPadding();
-    }
-
-    @Override // k22
-    public int getImeMode() {
-        return 2;
-    }
-
-    @Override // k22
-    public int getListTopPadding() {
-        return (int) this.U.getOffsetY();
-    }
-
-    public String getStartCommand() {
-        return this.R;
-    }
-
-    public ow0 getWebViewContainer() {
-        return this.J;
-    }
-
-    @Override // k22
-    public final void j(ArrayList arrayList) {
-        arrayList.add(this.U);
-        arrayList.add(this.T);
-    }
-
-    @Override // k22
-    public final int q() {
-        return 1;
-    }
-
-    @Override // k22
-    public final boolean r() {
-        if (this.J.A()) {
-            return true;
-        }
-        c0();
-        return true;
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.K) {
-            return;
-        }
-        super.requestLayout();
+    public void setAllowFullSizeSwipe(boolean z) {
+        this.M = z;
     }
 
     public void setAllowSwipes(boolean z) {
-        this.U.setAllowSwipes(z);
+        if (this.N != z) {
+            this.N = z;
+        }
     }
 
-    public void setCustomActionBarBackground(int i) {
-        this.i0 = true;
-        this.j0 = i;
+    public void setDelegate(q32 q32Var) {
+        this.G = q32Var;
     }
 
-    public void setCustomActionBarColorKey(int i) {
-        this.m0 = i;
+    public void setForceOffsetY(float f) {
+        this.f = f;
+        c();
     }
 
-    public void setCustomActionBarColorsOverride(boolean z) {
-        this.l0 = z;
+    public void setFullSize(boolean z) {
+        if (this.K != z) {
+            this.K = z;
+            if (!z) {
+                d(0.0f);
+            } else if (this.L) {
+                d(getTopActionBarOffsetY() + (-getOffsetY()));
+            }
+        }
     }
 
-    public void setCustomBackground(int i) {
-        this.e0 = i;
-        this.d0 = true;
+    public void setIsKeyboardVisible(xx4 xx4Var) {
+        this.J = xx4Var;
     }
 
-    public void setDelegate(sv0 sv0Var) {
-        this.J.setDelegate(sv0Var);
+    public void setOffsetY(final float f) {
+        if (this.n != -2.1474836E9f) {
+            this.h = f;
+            return;
+        }
+        nva nvaVar = this.w;
+        if (nvaVar != null) {
+            nvaVar.d();
+        }
+        final float f2 = this.f;
+        final float f3 = f - f2;
+        byte b = 0;
+        final boolean z = Math.abs((this.r + f2) - this.e) <= ((float) pl.M(1.0f));
+        if (this.s) {
+            this.f = f;
+            if (z) {
+                this.r = yze.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
+            }
+            c();
+            return;
+        }
+        nva nvaVar2 = this.w;
+        if (nvaVar2 != null) {
+            nvaVar2.d();
+        }
+        nva nvaVar3 = new nva(new qn4(f2));
+        nvaVar3.m = dq1.k(f, 1400.0f, 1.0f);
+        nvaVar3.b(new tu3() { // from class: n32
+            @Override // tu3
+            public final void a(nva nvaVar4, float f4, float f5) {
+                r32 r32Var = r32.this;
+                r32Var.f = f4;
+                float f6 = f3;
+                float f7 = f2;
+                float f8 = f6 == 0.0f ? 1.0f : (f4 - f7) / f6;
+                if (z) {
+                    r32Var.r = yze.a(r32Var.r - (Math.max(0.0f, f6) * f8), (-r32Var.f) + r32Var.e, (r32Var.getHeight() - r32Var.f) + r32Var.e);
+                }
+                nva nvaVar5 = r32Var.H;
+                if (nvaVar5 != null) {
+                    ova ovaVar = nvaVar5.m;
+                    if (((float) ovaVar.i) == (-f7) + r32Var.e) {
+                        ovaVar.i = (-f) + r1;
+                    }
+                }
+                r32Var.c();
+            }
+        });
+        nvaVar3.a(new o32(this, f, b));
+        this.w = nvaVar3;
+        nvaVar3.h();
     }
 
-    public void setMeasureOffsetY(int i) {
-        this.b0 = i;
-        this.U.requestLayout();
+    public void setScrollEndListener(Runnable runnable) {
+        this.F = runnable;
     }
 
-    public void setNeedCloseConfirmation(boolean z) {
-        this.f0 = z;
+    public void setScrollListener(Runnable runnable) {
+        this.E = runnable;
+    }
+
+    public void setShouldWaitWebViewScroll(boolean z) {
+        this.O = z;
+    }
+
+    public void setSwipeOffsetAnimationDisallowed(boolean z) {
+        this.s = z;
+    }
+
+    public void setSwipeOffsetY(float f) {
+        this.r = f;
+        c();
+    }
+
+    public void setTopActionBarOffsetY(float f) {
+        this.e = f;
+        c();
     }
 
     @Override // android.view.View
     public void setTranslationY(float f) {
         super.setTranslationY(f);
-        this.d.d.invalidate();
     }
 
-    @Override // k22
-    public final void v() {
-        ds7.f(this.Q).n(this, ds7.z1);
-        ds7.e().n(this, ds7.q4);
-        gra E = this.d.h2.E();
-        hra hraVar = this.V;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = hraVar.b;
-        if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
-            actionBarPopupWindow$ActionBarPopupWindowLayout.d();
-        }
-        E.removeView(hraVar);
-        this.J.f();
-        this.g0 = true;
-        ol.r(this.h0);
-    }
-
-    @Override // k22
-    public final boolean y() {
-        c0();
-        return false;
-    }
-
-    @Override // k22
-    public final void z(boolean z) {
-        if (this.g0) {
-            return;
-        }
-        this.V.setVisibility(z ? 0 : 8);
+    public void setWebView(lw0 lw0Var) {
+        this.y = lw0Var;
     }
 }

@@ -1,44 +1,63 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class a92 implements a62, d32 {
-    public final /* synthetic */ j92 a;
-    public final /* synthetic */ w22 b;
+public final /* synthetic */ class a92 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k92 b;
 
-    public /* synthetic */ a92(j92 j92Var, w22 w22Var) {
-        this.a = j92Var;
-        this.b = w22Var;
+    public /* synthetic */ a92(k92 k92Var, byte b) {
+        this.a = b;
+        this.b = k92Var;
     }
 
-    @Override // a62
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        w22 w22Var = this.b;
-        if (messageMedia == null || messageMedia.geo == null) {
-            w22Var.W(true);
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        k92 k92Var = this.b;
+        switch (b) {
+            case 0:
+                k92 k92Var2 = this.b;
+                k92Var2.W(true, 2147483646, 0, 0L, false);
+                ua7 ua7Var = k92Var2.l0;
+                if (ua7Var != null) {
+                    ua7Var.f(false);
+                    k92Var2.l0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                k92 k92Var3 = this.b;
+                k92Var3.W(false, 0, 0, 0L, false);
+                ua7 ua7Var2 = k92Var3.l0;
+                if (ua7Var2 != null) {
+                    ua7Var2.f(true);
+                    k92Var3.l0 = null;
+                    break;
+                }
+                break;
+            case 2:
+                if (!ygc.h(k92Var.J).p()) {
+                    new dq8(k92Var.d.k1, k92Var.getContext(), k92Var.J, 43, true).show();
+                    break;
+                }
+                break;
+            case 3:
+                if (k92Var.a0 && k92Var.c0 == null && k92Var.d0 == 0) {
+                    k92Var.p0();
+                    break;
+                }
+                break;
+            case 4:
+                co9 co9Var = k92Var.L;
+                if (co9Var != null) {
+                    co9Var.setSendEnabled(k92Var.K.P3());
+                    break;
+                }
+                break;
+            default:
+                k92Var.x0();
+                break;
         }
-        TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
-        pageblockmap.geo = messageMedia.geo;
-        pageblockmap.zoom = 15;
-        pageblockmap.w = 600;
-        pageblockmap.h = 400;
-        j92 j92Var = this.a;
-        j92Var.K.U1(pageblockmap);
-        j92Var.r0(true);
-        w22Var.W(true);
-    }
-
-    @Override // d32
-    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.K.d2((s87) arrayList.get(0));
-        }
-        this.b.W(true);
     }
 }

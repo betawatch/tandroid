@@ -1,17 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class p60 implements wv7 {
+public final class p60 implements xv7 {
     public static final p60 a = new p60();
-    public static final kd4 b = kd4.c("key");
-    public static final kd4 c = kd4.c("value");
+    public static final ld4 b = ld4.c("pid");
+    public static final ld4 c = ld4.c("processName");
+    public static final ld4 d = ld4.c("reasonCode");
+    public static final ld4 e = ld4.c("importance");
+    public static final ld4 f = ld4.c("pss");
+    public static final ld4 g = ld4.c("rss");
+    public static final ld4 h = ld4.c("timestamp");
+    public static final ld4 i = ld4.c("traceFile");
+    public static final ld4 j = ld4.c("buildIdMappingForArch");
 
-    @Override // o54
+    @Override // p54
     public final void a(Object obj, Object obj2) {
         z03 z03Var = (z03) obj;
-        xv7 xv7Var = (xv7) obj2;
-        xv7Var.a(b, ((e90) z03Var).a);
-        xv7Var.a(c, ((e90) z03Var).b);
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.e(b, ((d90) z03Var).a);
+        d90 d90Var = (d90) z03Var;
+        yv7Var.a(c, d90Var.b);
+        yv7Var.e(d, d90Var.c);
+        yv7Var.e(e, d90Var.d);
+        yv7Var.g(f, d90Var.e);
+        yv7Var.g(g, d90Var.f);
+        yv7Var.g(h, d90Var.g);
+        yv7Var.a(i, d90Var.h);
+        yv7Var.a(j, d90Var.i);
     }
 }

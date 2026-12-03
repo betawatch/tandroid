@@ -1,81 +1,45 @@
 // default package
 
-import java.util.Map;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class dz implements Map.Entry, Cloneable {
-    public String a;
-    public String b;
-    public ez c;
+public enum dz implements Parcelable {
+    b("none"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF19("indirect"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF29("direct");
 
-    public final Object clone() {
-        try {
-            return (dz) super.clone();
-        } catch (CloneNotSupportedException e) {
-            jnb.h(e);
-            return null;
-        }
+    public static final Parcelable.Creator<dz> CREATOR = new ukd((byte) 10);
+    public final String a;
+
+    dz(String str) {
+        this.a = str;
     }
 
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && dz.class == obj.getClass()) {
-            dz dzVar = (dz) obj;
-            String str = this.a;
-            String str2 = dzVar.a;
-            if (str == null ? str2 != null : !str.equals(str2)) {
-                return false;
-            }
-            String str3 = this.b;
-            String str4 = dzVar.b;
-            if (str3 != null) {
-                return str3.equals(str4);
-            }
-            if (str4 == null) {
-                return true;
+    public static dz a(String str) {
+        for (dz dzVar : values()) {
+            if (str.equals(dzVar.a)) {
+                return dzVar;
             }
         }
-        return false;
+        throw new cz(en4.x("Attestation conveyance preference ", str, " not supported"));
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
         return this.a;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = (str != null ? str.hashCode() : 0) * 31;
-        String str2 = this.b;
-        return hashCode + (str2 != null ? str2.hashCode() : 0);
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        String str;
-        String str2 = (String) obj;
-        ez ezVar = this.c;
-        String str3 = this.a;
-        int h = ezVar.h(str3);
-        String str4 = "";
-        if (h != -1 && (str = ezVar.c[h]) != null) {
-            str4 = str;
-        }
-        int h2 = ezVar.h(str3);
-        if (h2 != -1) {
-            ezVar.c[h2] = str2;
-        }
-        this.b = str2;
-        return str4;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

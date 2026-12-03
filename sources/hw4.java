@@ -1,29 +1,86 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.ArrayList;
+import java.util.Comparator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hw4 implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hw4 implements Comparator {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zm0 b;
+    public final /* synthetic */ ArrayList b;
 
-    public /* synthetic */ hw4(zm0 zm0Var, byte b) {
+    public /* synthetic */ hw4(ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = zm0Var;
+        this.b = arrayList;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0069, code lost:
+    
+        if (r8.a != 0) goto L35;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x006e, code lost:
+    
+        if (r8.a != 0) goto L31;
+     */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        zm0 zm0Var = this.b;
+        ArrayList arrayList = this.b;
         switch (b) {
             case 0:
-                ((rw4) zm0Var.c).invalidate();
-                break;
+                cs6 cs6Var = (cs6) obj;
+                cs6 cs6Var2 = (cs6) obj2;
+                if (cs6Var.a != 0) {
+                    break;
+                } else {
+                    break;
+                }
+                int indexOf = arrayList.indexOf(cs6Var);
+                int indexOf2 = arrayList.indexOf(cs6Var2);
+                if (indexOf <= indexOf2) {
+                    if (indexOf >= indexOf2) {
+                        return 0;
+                    }
+                    return -1;
+                }
+                return 1;
+            case 1:
+                int indexOf3 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj).set.id));
+                int indexOf4 = arrayList.indexOf(Long.valueOf(((TLRPC.TL_messages_stickerSet) obj2).set.id));
+                if (indexOf3 > indexOf4) {
+                    return 1;
+                }
+                return indexOf3 < indexOf4 ? -1 : 0;
             default:
-                ((rw4) zm0Var.c).invalidate();
-                break;
+                ew6 ew6Var = (ew6) obj;
+                ew6 ew6Var2 = (ew6) obj2;
+                int indexOf5 = arrayList.indexOf(ew6Var.a);
+                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                if (indexOf5 < 0) {
+                    indexOf5 = Integer.MAX_VALUE;
+                }
+                int indexOf6 = arrayList.indexOf(ew6Var2.a);
+                if (indexOf6 >= 0) {
+                    i = indexOf6;
+                }
+                if (indexOf5 >= i) {
+                    if (indexOf5 <= i) {
+                        int length = ew6Var.b.length();
+                        int length2 = ew6Var2.b.length();
+                        if (length >= length2) {
+                            if (length <= length2) {
+                                return 0;
+                            }
+                        }
+                    }
+                    return 1;
+                }
+                return -1;
         }
     }
 }

@@ -1,38 +1,76 @@
 // default package
 
-import java.io.FileInputStream;
+import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class bfa implements eea {
-    public final lfa a;
+public final class bfa {
+    public static final afa Companion = new afa();
+    public static final f66[] d = {null, null, vye.a(new zl8())};
+    public final ffa a;
+    public final kxb b;
+    public final Map c;
 
-    public bfa(lfa lfaVar) {
-        lfaVar.getClass();
-        this.a = lfaVar;
-    }
-
-    @Override // eea
-    public final Object e() {
-        return new afa(this.a.a(null), null, null);
-    }
-
-    @Override // eea
-    public final void m(Object obj, oec oecVar) {
-        byte[] bytes = l06.d.b(afa.Companion.serializer(), (afa) obj).getBytes(ll1.a);
-        bytes.getClass();
-        oecVar.a.write(bytes);
-    }
-
-    @Override // eea
-    public final Object q(FileInputStream fileInputStream) {
-        try {
-            l06 l06Var = l06.d;
-            String str = new String(t1e.b(fileInputStream), ll1.a);
-            jqf jqfVar = l06Var.b;
-            return (afa) l06Var.a(afa.Companion.serializer(), str);
-        } catch (Exception e) {
-            throw new wz2("Cannot parse session data", e);
+    public /* synthetic */ bfa(int i, ffa ffaVar, kxb kxbVar, Map map) {
+        if (1 != (i & 1)) {
+            o2f.a(i, 1, zea.a.d());
+            throw null;
         }
+        this.a = ffaVar;
+        if ((i & 2) == 0) {
+            this.b = null;
+        } else {
+            this.b = kxbVar;
+        }
+        if ((i & 4) == 0) {
+            this.c = null;
+        } else {
+            this.c = map;
+        }
+    }
+
+    public static bfa a(bfa bfaVar, ffa ffaVar, kxb kxbVar, Map map, int i) {
+        if ((i & 1) != 0) {
+            ffaVar = bfaVar.a;
+        }
+        if ((i & 2) != 0) {
+            kxbVar = bfaVar.b;
+        }
+        if ((i & 4) != 0) {
+            map = bfaVar.c;
+        }
+        bfaVar.getClass();
+        ffaVar.getClass();
+        return new bfa(ffaVar, kxbVar, map);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof bfa)) {
+            return false;
+        }
+        bfa bfaVar = (bfa) obj;
+        return qv5.a(this.a, bfaVar.a) && qv5.a(this.b, bfaVar.b) && qv5.a(this.c, bfaVar.c);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        kxb kxbVar = this.b;
+        int hashCode2 = (hashCode + (kxbVar == null ? 0 : kxbVar.hashCode())) * 31;
+        Map map = this.c;
+        return hashCode2 + (map != null ? map.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
+    }
+
+    public bfa(ffa ffaVar, kxb kxbVar, Map map) {
+        ffaVar.getClass();
+        this.a = ffaVar;
+        this.b = kxbVar;
+        this.c = map;
     }
 }

@@ -7,7 +7,7 @@ import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class mtd implements Map, Serializable, j$.util.Map {
     public static final Map.Entry[] b = new Map.Entry[0];
@@ -129,7 +129,7 @@ public abstract class mtd implements Map, Serializable, j$.util.Map {
         wud wudVar = (wud) this;
         int size = wudVar.size();
         if (size < 0) {
-            nf6.i(cn9.k(size, "size cannot be negative but was: "));
+            pf6.i(ep9.j(size, "size cannot be negative but was: "));
             return null;
         }
         StringBuilder sb = new StringBuilder((int) Math.min(size << 3, 1073741824L));

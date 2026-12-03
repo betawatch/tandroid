@@ -1,65 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public enum h1c extends p2c {
+public enum h1c extends q2c {
     public h1c() {
-        super("AttributeValue_unquoted", 39);
+        super("Rcdata", 2);
     }
 
-    @Override // p2c
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        String h = jl1Var.h(p2c.I0);
-        if (h.length() > 0) {
-            zzbVar.i.w(h);
-        }
-        char d = jl1Var.d();
-        if (d == 0) {
-            zzbVar.m(this);
-            zzbVar.i.v((char) 65533);
-            return;
-        }
-        if (d != ' ') {
-            if (d != '\"' && d != '`') {
-                k0c k0cVar = p2c.a;
-                if (d == 65535) {
-                    zzbVar.l(this);
-                    zzbVar.c = k0cVar;
-                    return;
-                }
-                if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                    if (d == '&') {
-                        int[] c = zzbVar.c('>', true);
-                        uzb uzbVar = zzbVar.i;
-                        if (c != null) {
-                            uzbVar.x(c);
-                            return;
-                        } else {
-                            uzbVar.v('&');
-                            return;
-                        }
-                    }
-                    if (d != '\'') {
-                        switch (d) {
-                            case ds7.w0 /* 60 */:
-                            case ds7.x0 /* 61 */:
-                                break;
-                            case ds7.y0 /* 62 */:
-                                zzbVar.k();
-                                zzbVar.c = k0cVar;
-                                break;
-                            default:
-                                zzbVar.i.v(d);
-                                break;
-                        }
-                        return;
-                    }
-                }
+    @Override // q2c
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        char i = kl1Var.i();
+        if (i == 0) {
+            a0cVar.m(this);
+            kl1Var.a();
+            a0cVar.f((char) 65533);
+        } else {
+            if (i == '&') {
+                a0cVar.a(q2c.d);
+                return;
             }
-            zzbVar.m(this);
-            zzbVar.i.v(d);
-            return;
+            if (i == '<') {
+                a0cVar.a(q2c.s);
+            } else if (i != 65535) {
+                a0cVar.h(kl1Var.g('&', '<', 0));
+            } else {
+                a0cVar.g(new rzb());
+            }
         }
-        zzbVar.c = p2c.X;
     }
 }

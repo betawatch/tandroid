@@ -1,20 +1,19 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.NinePatch;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
 public final class r25 {
-    public final NinePatch a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
+    public final q25 a;
+    public final q25 b;
+    public float c;
+    public float d;
 
-    public r25(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
-        this.a = ninePatch;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
+    static {
+        q25 q25Var = q25.c;
+    }
+
+    public r25(q25 q25Var, q25 q25Var2) {
+        this.a = q25Var;
+        this.b = q25Var2;
     }
 }

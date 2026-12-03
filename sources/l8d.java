@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class l8d extends WindowInsetsAnimation$Callback {
     public final b8d a;
@@ -66,9 +66,9 @@ public final class l8d extends WindowInsetsAnimation$Callback {
     }
 
     public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
-        ipb e = this.a.e(a(windowInsetsAnimation), new ipb(bounds));
+        jpb e = this.a.e(a(windowInsetsAnimation), new jpb(bounds));
         e.getClass();
-        te3.d();
-        return te3.a(((eu5) e.b).d(), ((eu5) e.c).d());
+        ue3.d();
+        return ue3.a(((gu5) e.b).d(), ((gu5) e.c).d());
     }
 }

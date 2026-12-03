@@ -9,9 +9,9 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class tub implements lv2 {
+public final class tub implements mv2 {
     public final IdentityHashMap a = new IdentityHashMap();
     public boolean b;
     public boolean c;
@@ -24,22 +24,22 @@ public final class tub implements lv2 {
         this.e = false;
     }
 
-    @Override // lv2
+    @Override // mv2
     public final void accept(Object obj) {
         b((View) obj);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void b(View view) {
-        gd9 recycledViewPool;
+        hd9 recycledViewPool;
         if (view == 0 || this.a.put(view, Boolean.TRUE) != null) {
             return;
         }
         int i = 0;
         if (this.c) {
             HashSet hashSet = this.d;
-            if (view instanceof otb) {
-                ((otb) view).addColorKeys(hashSet);
+            if (view instanceof ptb) {
+                ((ptb) view).addColorKeys(hashSet);
             }
             pub o = uub.o(view, false);
             if (o != null) {
@@ -69,33 +69,33 @@ public final class tub implements lv2 {
                 }
             }
         } else {
-            if (view instanceof otb) {
+            if (view instanceof ptb) {
                 try {
-                    ((otb) view).updateColors();
+                    ((ptb) view).updateColors();
                 } catch (Exception e) {
-                    ue4.g(e, true);
+                    ve4.g(e, true);
                 }
             }
             try {
                 uub.a0(view);
             } catch (Exception e2) {
-                ue4.g(e2, true);
+                ve4.g(e2, true);
             }
             Drawable background = view.getBackground();
-            if (background instanceof otb) {
+            if (background instanceof ptb) {
                 try {
-                    ((otb) background).updateColors();
+                    ((ptb) background).updateColors();
                 } catch (Exception e3) {
-                    ue4.g(e3, true);
+                    ve4.g(e3, true);
                 }
                 background.invalidateSelf();
             }
             Drawable foreground = view.getForeground();
-            if (foreground instanceof otb) {
+            if (foreground instanceof ptb) {
                 try {
-                    ((otb) foreground).updateColors();
+                    ((ptb) foreground).updateColors();
                 } catch (Exception e4) {
-                    ue4.g(e4, true);
+                    ve4.g(e4, true);
                 }
                 foreground.invalidateSelf();
             }
@@ -132,9 +132,9 @@ public final class tub implements lv2 {
         ArrayList arrayList = new ArrayList();
         SparseArray sparseArray = recycledViewPool.a;
         for (int i9 = 0; i9 < sparseArray.size(); i9++) {
-            ArrayList arrayList2 = ((fd9) sparseArray.valueAt(i9)).a;
+            ArrayList arrayList2 = ((gd9) sparseArray.valueAt(i9)).a;
             for (int i10 = 0; i10 < arrayList2.size(); i10++) {
-                arrayList.add(((od9) arrayList2.get(i10)).a);
+                arrayList.add(((pd9) arrayList2.get(i10)).a);
             }
         }
         while (i < arrayList.size()) {

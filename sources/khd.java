@@ -2,7 +2,7 @@
 
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class khd {
     public final long a;
@@ -11,8 +11,8 @@ public final class khd {
     public final AtomicInteger d;
     public final byte e;
 
-    public khd(b10 b10Var) {
-        this.e = b10Var.a;
+    public khd(c10 c10Var) {
+        this.e = c10Var.a;
         long currentTimeMillis = System.currentTimeMillis();
         this.a = currentTimeMillis;
         this.b = currentTimeMillis;

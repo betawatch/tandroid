@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class a3f {
     /* JADX WARN: Removed duplicated region for block: B:18:0x002e  */
@@ -10,55 +10,55 @@ public abstract class a3f {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static final Object a(au8 au8Var, sf4 sf4Var, xy2 xy2Var) {
-        zt8 zt8Var;
+    public static final Object a(bu8 bu8Var, uf4 uf4Var, yy2 yy2Var) {
+        au8 au8Var;
         int i;
         try {
-            if (xy2Var instanceof zt8) {
-                zt8Var = (zt8) xy2Var;
-                int i2 = zt8Var.c;
+            if (yy2Var instanceof au8) {
+                au8Var = (au8) yy2Var;
+                int i2 = au8Var.c;
                 if ((i2 & TLObject.FLAG_31) != 0) {
-                    zt8Var.c = i2 - TLObject.FLAG_31;
-                    Object obj = zt8Var.b;
-                    i = zt8Var.c;
+                    au8Var.c = i2 - TLObject.FLAG_31;
+                    Object obj = au8Var.b;
+                    i = au8Var.c;
                     if (i != 0) {
                         j4f.b(obj);
-                        if (zt8Var.getContext().get(jj5.c) != au8Var) {
-                            jnb.g("awaitClose() can only be invoked from the producer context");
+                        if (au8Var.getContext().get(lj5.c) != bu8Var) {
+                            knb.g("awaitClose() can only be invoked from the producer context");
                             return null;
                         }
-                        zt8Var.a = sf4Var;
-                        zt8Var.c = 1;
-                        vb1 vb1Var = new vb1(1, qwe.a(zt8Var));
-                        vb1Var.s();
-                        au8Var.S(new d43(vb1Var, (byte) 1));
-                        Object q = vb1Var.q();
-                        sz2 sz2Var = sz2.a;
-                        if (q == sz2Var) {
-                            return sz2Var;
+                        au8Var.a = uf4Var;
+                        au8Var.c = 1;
+                        wb1 wb1Var = new wb1(1, qwe.a(au8Var));
+                        wb1Var.s();
+                        bu8Var.S(new e43(wb1Var, (byte) 1));
+                        Object q = wb1Var.q();
+                        tz2 tz2Var = tz2.a;
+                        if (q == tz2Var) {
+                            return tz2Var;
                         }
                     } else {
                         if (i != 1) {
-                            jnb.g("call to 'resume' before 'invoke' with coroutine");
+                            knb.g("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        sf4Var = zt8Var.a;
+                        uf4Var = au8Var.a;
                         j4f.b(obj);
                     }
-                    sf4Var.invoke();
-                    return ffc.a;
+                    uf4Var.invoke();
+                    return gfc.a;
                 }
             }
             if (i != 0) {
             }
-            sf4Var.invoke();
-            return ffc.a;
+            uf4Var.invoke();
+            return gfc.a;
         } catch (Throwable th) {
-            sf4Var.invoke();
+            uf4Var.invoke();
             throw th;
         }
-        zt8Var = new zt8(xy2Var);
-        Object obj2 = zt8Var.b;
-        i = zt8Var.c;
+        au8Var = new au8(yy2Var);
+        Object obj2 = au8Var.b;
+        i = au8Var.c;
     }
 }

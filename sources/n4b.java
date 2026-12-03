@@ -1,43 +1,75 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.ImageView;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class n4b extends aec {
-    public static final /* synthetic */ int b = 0;
+public final class n4b extends bf0 {
+    public eva H;
+    private Path I;
+    public final RectF J;
+    public final Drawable K;
 
-    static {
-        aec.h(new n4b());
+    public n4b(Context context, Context context2) {
+        super(context);
+        this.I = new Path();
+        this.J = new RectF();
+        this.K = a10.e(context2, R.drawable.large_locked_post);
     }
 
-    @Override // aec
-    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
-        o4b o4bVar = (o4b) view;
-        ImageView imageView = o4bVar.b;
-        un unVar = o4bVar.a;
-        int i = o4bVar.c;
-        int i2 = becVar.d;
-        boolean z2 = i == i2;
-        o4bVar.c = i2;
-        unVar.c(becVar.m, z2, true);
-        wtb.u0(becVar.r ? wtb.o6 : wtb.G6);
-        uub.U(unVar, becVar.r ? wtb.o6 : wtb.G6, null);
-        uub.s(imageView, becVar.r ? wtb.o6 : wtb.G6, null, PorterDuff.Mode.SRC_IN);
-        if (z2) {
-            imageView.animate().rotation(becVar.f ? 0.0f : 180.0f).setDuration(340L).setInterpolator(j63.h);
-        } else {
-            imageView.setRotation(becVar.f ? 0.0f : 180.0f);
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        n4b n4bVar;
+        Canvas canvas2;
+        super.dispatchDraw(canvas);
+        eva evaVar = this.H;
+        if (evaVar == null) {
+            evaVar = eva.e(this);
+            this.H = evaVar;
         }
-        o4bVar.d = z;
-        o4bVar.setWillNotDraw(!z);
+        if (evaVar != null) {
+            float width = getWidth();
+            float height = getHeight();
+            RectF rectF = this.J;
+            rectF.set(0.0f, 0.0f, width, height);
+            this.I.rewind();
+            this.I.addRoundRect(rectF, pl.M(24.0f), pl.M(24.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.I);
+            n4bVar = this;
+            canvas2 = canvas;
+            this.H.c(canvas2, n4bVar, getWidth(), getHeight(), 1.0f, false);
+            canvas2.restore();
+        } else {
+            n4bVar = this;
+            canvas2 = canvas;
+        }
+        int width2 = n4bVar.getWidth();
+        Drawable drawable = n4bVar.K;
+        drawable.setBounds((width2 - drawable.getIntrinsicWidth()) / 2, (n4bVar.getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + n4bVar.getWidth()) / 2, (drawable.getIntrinsicHeight() + n4bVar.getHeight()) / 2);
+        drawable.draw(canvas2);
     }
 
-    @Override // aec
-    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
-        return new o4b(context);
+    @Override // bf0, android.view.View
+    public final void onAttachedToWindow() {
+        eva evaVar = this.H;
+        if (evaVar != null) {
+            evaVar.a(this);
+        }
+        super.onAttachedToWindow();
+    }
+
+    @Override // bf0, android.view.View
+    public final void onDetachedFromWindow() {
+        eva evaVar = this.H;
+        if (evaVar != null) {
+            evaVar.b(this);
+        }
+        super.onDetachedFromWindow();
     }
 }

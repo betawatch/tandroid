@@ -6,20 +6,20 @@ import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class ded extends kdd {
-    public final tpb b;
+    public final upb b;
     public final TaskCompletionSource c;
     public final lpf d;
 
-    public ded(int i, tpb tpbVar, TaskCompletionSource taskCompletionSource, lpf lpfVar) {
+    public ded(int i, upb upbVar, TaskCompletionSource taskCompletionSource, lpf lpfVar) {
         super(i);
         this.c = taskCompletionSource;
-        this.b = tpbVar;
+        this.b = upbVar;
         this.d = lpfVar;
-        if (i == 2 && tpbVar.b) {
-            nf6.i("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
+        if (i == 2 && upbVar.b) {
+            pf6.i("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
             throw null;
         }
     }
@@ -39,13 +39,13 @@ public final class ded extends kdd {
                     if (str == null) {
                         str = h4e.a(i2);
                     }
-                    a = new xk4(str);
+                    a = new yk4(str);
                     break;
                 } else {
                     if (str == null) {
                         str = h4e.a(i2);
                     }
-                    a = new s40(str);
+                    a = new t40(str);
                     break;
                 }
         }
@@ -58,12 +58,12 @@ public final class ded extends kdd {
     }
 
     @Override // fed
-    public final void c(pib pibVar, boolean z) {
+    public final void c(qib qibVar, boolean z) {
         Boolean valueOf = Boolean.valueOf(z);
-        Map map = (Map) pibVar.c;
+        Map map = (Map) qibVar.c;
         TaskCompletionSource taskCompletionSource = this.c;
         map.put(taskCompletionSource, valueOf);
-        taskCompletionSource.getTask().addOnCompleteListener(new ipb(pibVar, taskCompletionSource));
+        taskCompletionSource.getTask().addOnCompleteListener(new jpb(qibVar, taskCompletionSource));
     }
 
     @Override // fed
@@ -81,7 +81,7 @@ public final class ded extends kdd {
     }
 
     @Override // kdd
-    public final ab4[] f(cdd cddVar) {
+    public final bb4[] f(cdd cddVar) {
         return this.b.a;
     }
 

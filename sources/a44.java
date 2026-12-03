@@ -1,101 +1,48 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class a44 extends ImageView {
-    public int a;
-    public dm b;
-    public boolean c;
-    public om d;
-    public f34 e;
-    public final er5[] f;
-    public float h;
-    public ValueAnimator n;
+public final class a44 {
+    public final ArrayList a = new ArrayList();
+    public final /* synthetic */ s44 b;
 
-    public a44(Context context) {
-        super(context);
-        this.f = new er5[2];
-        setScaleType(ImageView.ScaleType.CENTER);
-        int i = wtb.i6;
-        eg0 Y = wtb.Y(wtb.w0(null, i, false), ol.M(2.0f), ol.M(2.0f));
-        qub M = uub.M(i);
-        setBackground(Y);
-        uub.j(this, Y, null, M, null);
+    public a44(s44 s44Var) {
+        this.b = s44Var;
     }
 
-    public final void a(ox3 ox3Var, boolean z) {
-        setImageDrawable(ox3Var);
-        this.c = z;
-    }
-
-    public om getSpan() {
-        return this.d;
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (isPressed()) {
-            float f = this.h;
-            if (f != 1.0f) {
-                float min = (Math.min(40.0f, 1000.0f / ol.r) / 100.0f) + f;
-                this.h = min;
-                this.h = Utilities.i(min, 1.0f, 0.0f);
-                invalidate();
-            }
+    public final void a(String str, boolean z) {
+        s44 s44Var = this.b;
+        int i = s44Var.d1;
+        String x = en4.x("gif_search_", str, "_");
+        if (z && s44Var.m0.containsKey(x)) {
+            return;
         }
-        float f2 = ((1.0f - this.h) * 0.2f) + 0.8f;
-        canvas.save();
-        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        super.onDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.view.View");
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i));
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        if (isPressed() != z) {
-            super.setPressed(z);
-            invalidate();
-            if (z && (valueAnimator = this.n) != null) {
-                valueAnimator.removeAllListeners();
-                this.n.cancel();
-            }
-            if (z) {
-                return;
-            }
-            float f = this.h;
-            if (f != 0.0f) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                this.n = ofFloat;
-                ofFloat.addUpdateListener(new gt1(this, (byte) 27));
-                this.n.addListener(new ei2(this, (byte) 20));
-                z00.o(5.0f, this.n);
-                this.n.setDuration(350L);
-                this.n.start();
-            }
+        String str2 = str;
+        uj1 uj1Var = new uj1((Object) this, (Object) str2, z, (Object) x, (byte) 5);
+        ArrayList arrayList = this.a;
+        if (z) {
+            arrayList.add(x);
+            pj7.a0(i).N(x, uj1Var);
+            return;
         }
-    }
-
-    public void setSpan(om omVar) {
-        this.d = omVar;
+        ah7 s1 = ah7.s1(i);
+        TLObject c2 = s1.c2(s1.r3);
+        if (c2 instanceof TLRPC.User) {
+            arrayList.add(x);
+            TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+            if (str2 == null) {
+                str2 = "";
+            }
+            tL_messages_getInlineBotResults.query = str2;
+            tL_messages_getInlineBotResults.bot = s1.q1((TLRPC.User) c2);
+            tL_messages_getInlineBotResults.offset = "";
+            tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+            ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, uj1Var, 2);
+        }
     }
 }

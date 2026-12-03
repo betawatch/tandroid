@@ -1,60 +1,118 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class a27 implements l27 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m27 b;
-    public final /* synthetic */ int c;
+import android.os.Bundle;
 
-    public /* synthetic */ a27(m27 m27Var, int i, byte b) {
-        this.a = b;
-        this.b = m27Var;
-        this.c = i;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class a27 implements n27 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o27 b;
+
+    public /* synthetic */ a27(o27 o27Var, c89 c89Var) {
+        this.a = (byte) 1;
+        this.b = o27Var;
     }
 
-    @Override // l27
-    public final void a(t07 t07Var) {
+    @Override // n27
+    public final void a(u07 u07Var) {
         byte b = this.a;
-        int i = 0;
-        r0 = false;
-        boolean z = false;
-        i = 0;
-        i = 0;
-        int i2 = this.c;
-        m27 m27Var = this.b;
+        o27 o27Var = this.b;
         switch (b) {
             case 0:
-                u17 u17Var = m27Var.j;
-                u17Var.t();
-                tl8 tl8Var = u17Var.t;
-                int i3 = j66.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 == 1) {
-                        i = 1;
-                    } else if (i2 == 2 || i2 == 3) {
-                        i = 2;
-                    } else {
-                        amd.f("LegacyConversions", "Unrecognized PlaybackStateCompat.RepeatMode: " + i2 + " was converted to `Player.REPEAT_MODE_OFF`");
-                    }
+                o27Var.j.m(u07Var);
+                break;
+            case 1:
+                w17 w17Var = o27Var.j;
+                w17Var.t();
+                if (w17Var.t.S0() != null) {
+                    jqf jqfVar = w17Var.e;
+                    w17Var.q(u07Var);
+                    jqfVar.getClass();
+                    due.c(new tfa(-6));
+                    break;
                 }
-                tl8Var.n0(i);
+                break;
+            case 2:
+                w17 w17Var2 = o27Var.j;
+                w17Var2.t();
+                w17Var2.t.S();
+                break;
+            case 3:
+                w17 w17Var3 = o27Var.j;
+                w17Var3.t();
+                w17Var3.t.C();
+                break;
+            case 4:
+                w17 w17Var4 = o27Var.j;
+                w17Var4.t();
+                w17Var4.t.L0();
+                break;
+            case 5:
+                w17 w17Var5 = o27Var.j;
+                w17Var5.t();
+                w17Var5.t.K0();
+                break;
+            case 6:
+                w17 w17Var6 = o27Var.j;
+                w17Var6.getClass();
+                yr5 c = due.c(Boolean.TRUE);
+                s17 s17Var = new s17(w17Var6, u07Var, true);
+                c.b(new qv4(c, s17Var, (byte) 0), new gg2(w17Var6, (byte) 3));
+                break;
+            case 7:
+                w17 w17Var7 = o27Var.j;
+                w17Var7.t();
+                w17Var7.t.a();
+                break;
+            case 8:
+                w17 w17Var8 = o27Var.j;
+                w17Var8.t();
+                w17Var8.t.stop();
+                break;
+            case 9:
+                w17 w17Var9 = o27Var.j;
+                w17Var9.t();
+                ul8 ul8Var = w17Var9.t;
+                if (!hic.d0(ul8Var, w17Var9.p)) {
+                    if (ul8Var != null && ul8Var.m0(1)) {
+                        ul8Var.b();
+                        break;
+                    }
+                } else {
+                    hic.L(ul8Var);
+                    break;
+                }
+                break;
+            case 10:
+                w17 w17Var10 = o27Var.j;
+                w17Var10.t();
+                w17Var10.t.J0();
+                break;
+            case 11:
+                w17 w17Var11 = o27Var.j;
+                w17Var11.t();
+                w17Var11.t.d0();
                 break;
             default:
-                u17 u17Var2 = m27Var.j;
-                u17Var2.t();
-                tl8 tl8Var2 = u17Var2.t;
-                int i4 = j66.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 != 1 && i2 != 2) {
-                        nf6.i(cn9.k(i2, "Unrecognized ShuffleMode: "));
-                        break;
-                    } else {
-                        z = true;
-                    }
+                w17 w17Var12 = o27Var.j;
+                w17Var12.t();
+                ul8 ul8Var2 = w17Var12.t;
+                String str = hic.a;
+                if (ul8Var2 != null && ul8Var2.m0(1)) {
+                    ul8Var2.b();
+                    break;
                 }
-                tl8Var2.v(z);
                 break;
         }
+    }
+
+    public /* synthetic */ a27(o27 o27Var, byte b) {
+        this.a = b;
+        this.b = o27Var;
+    }
+
+    public /* synthetic */ a27(o27 o27Var, uea ueaVar, Bundle bundle) {
+        this.a = (byte) 0;
+        this.b = o27Var;
     }
 }

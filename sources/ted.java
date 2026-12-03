@@ -5,20 +5,20 @@ import android.os.IInterface;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class ted extends c4 {
     public static final Parcelable.Creator<ted> CREATOR = new jcd((byte) 15);
     public final int a;
     public final IBinder b;
-    public final ru2 c;
+    public final su2 c;
     public final boolean d;
     public final boolean e;
 
-    public ted(int i, IBinder iBinder, ru2 ru2Var, boolean z, boolean z2) {
+    public ted(int i, IBinder iBinder, su2 su2Var, boolean z, boolean z2) {
         this.a = i;
         this.b = iBinder;
-        this.c = ru2Var;
+        this.c = su2Var;
         this.d = z;
         this.e = z2;
     }
@@ -45,13 +45,13 @@ public final class ted extends c4 {
         } else {
             int i = f5.b;
             IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-            rpfVar = queryLocalInterface instanceof qm5 ? (qm5) queryLocalInterface : new rpf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+            rpfVar = queryLocalInterface instanceof sm5 ? (sm5) queryLocalInterface : new rpf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
         }
         IBinder iBinder2 = tedVar.b;
         if (iBinder2 != null) {
             int i2 = f5.b;
             IInterface queryLocalInterface2 = iBinder2.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-            obj2 = queryLocalInterface2 instanceof qm5 ? (qm5) queryLocalInterface2 : new rpf(iBinder2, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+            obj2 = queryLocalInterface2 instanceof sm5 ? (sm5) queryLocalInterface2 : new rpf(iBinder2, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
         }
         return p1f.a(rpfVar, obj2);
     }

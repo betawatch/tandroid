@@ -1,170 +1,72 @@
 // default package
 
 import android.text.TextUtils;
-import java.io.Serializable;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wh2 implements RequestDelegate {
+public final /* synthetic */ class wh2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+    public final /* synthetic */ ci2 b;
 
-    public /* synthetic */ wh2(bi2 bi2Var, int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user) {
-        this.a = (byte) 0;
-        this.d = bi2Var;
-        this.e = iArr;
-        this.b = arrayList;
-        this.c = z;
-        this.f = user;
+    public /* synthetic */ wh2(ci2 ci2Var, byte b) {
+        this.a = b;
+        this.b = ci2Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int indexOf;
-        TL_iv.TL_inputRichMessage tL_inputRichMessage;
-        byte b = 1;
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ci2 ci2Var = this.b;
+        switch (b) {
             case 0:
-                bi2 bi2Var = (bi2) this.d;
-                int[] iArr = (int[]) this.e;
-                ArrayList arrayList = (ArrayList) this.b;
-                boolean z = this.c;
-                TLRPC.User user = (TLRPC.User) this.f;
-                bi2Var.getClass();
-                ol.d3(new nba(bi2Var, tL_error, tLObject, iArr, arrayList, z, user));
+                ci2Var.K.manage_stories = !r1.manage_stories;
+                ci2Var.c.g3.O(true);
+                ci2Var.a0(true);
                 break;
             case 1:
-                ix2 ix2Var = (ix2) this.d;
-                ArrayList arrayList2 = (ArrayList) this.b;
-                ArrayList arrayList3 = (ArrayList) this.e;
-                boolean z2 = this.c;
-                String str = (String) this.f;
-                if (tL_error == null) {
-                    ix2Var.getMessagesController().X3((TLRPC.Updates) tLObject, false);
-                    oj7 messagesStorage = ix2Var.getMessagesStorage();
-                    messagesStorage.getClass();
-                    if (!arrayList2.isEmpty()) {
-                        messagesStorage.a.c(new o51(messagesStorage, arrayList2, (byte) 20));
-                    }
-                    Utilities.h.c(new ww2(ix2Var, arrayList3, b));
-                    for (int i = 0; i < arrayList3.size(); i++) {
-                        TLRPC.User user2 = (TLRPC.User) arrayList3.get(i);
-                        if (!TextUtils.isEmpty(user2.phone)) {
-                            ix2Var.getMessagesStorage().e(user2.phone, "");
-                            fx2 fx2Var = (fx2) ix2Var.a0.get(user2.phone);
-                            if (fx2Var != null && (indexOf = fx2Var.g.indexOf(user2.phone)) != -1) {
-                                fx2Var.h.set(indexOf, 1);
-                            }
-                        }
-                    }
-                    ol.d3(new sg((Object) ix2Var, (Object) arrayList3, z2, (Object) str, (byte) 14));
-                    break;
-                }
+                TL_account.TL_businessBotRights tL_businessBotRights = ci2Var.K;
+                tL_businessBotRights.transfer_stars = true;
+                tL_businessBotRights.transfer_and_upgrade_gifts = true;
+                tL_businessBotRights.change_gift_settings = true;
+                tL_businessBotRights.sell_gifts = true;
+                tL_businessBotRights.view_gifts = true;
+                ci2Var.c.g3.O(true);
+                ci2Var.a0(true);
                 break;
             case 2:
-                b57 b57Var = (b57) this.d;
-                TLRPC.TL_chatInviteImporter tL_chatInviteImporter = (TLRPC.TL_chatInviteImporter) this.e;
-                boolean z3 = this.c;
-                TLRPC.User user3 = (TLRPC.User) this.f;
-                TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest = (TLRPC.TL_messages_hideChatJoinRequest) this.b;
-                if (tL_error == null) {
-                    yg7.s1(b57Var.k).X3((TLRPC.TL_updates) tLObject, false);
-                }
-                ol.d3(new nba(b57Var, tL_error, tLObject, tL_chatInviteImporter, z3, user3, tL_messages_hideChatJoinRequest));
+                TL_account.TL_businessBotRights tL_businessBotRights2 = ci2Var.K;
+                tL_businessBotRights2.edit_username = true;
+                tL_businessBotRights2.edit_profile_photo = true;
+                tL_businessBotRights2.edit_bio = true;
+                tL_businessBotRights2.edit_name = true;
+                ci2Var.c.g3.O(true);
+                ci2Var.a0(true);
                 break;
             case 3:
-                ol.d3(new ica(this.d, (Object) tLObject, this.e, this.b, (Serializable) this.f, this.c, (byte) 0));
+                ci2Var.c.g3.O(true);
+                ci2Var.a0(true);
                 break;
-            case 4:
-                cda cdaVar = (cda) this.d;
-                boolean z4 = this.c;
-                s87 s87Var = (s87) this.e;
-                TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) this.b;
-                e eVar = (e) this.f;
-                if (tL_error == null) {
-                    if (z4 && s87Var != null) {
-                        s87Var.A2 = true;
-                    }
-                    cdaVar.getMessagesController().X3((TLRPC.Updates) tLObject, false);
-                    ol.d3(new du1(cdaVar, s87Var));
-                    break;
-                } else {
-                    if (pf4.r(tL_error.text)) {
-                        String str2 = tL_error.text;
-                        ye7 ye7Var = new ye7(cdaVar, tL_messages_editMessage, s87Var, eVar, z4);
-                        if (s87Var != null && (tL_inputRichMessage = tL_messages_editMessage.rich_message) != null) {
-                            ArrayList arrayList4 = new ArrayList(tL_inputRichMessage.documents.size() + tL_inputRichMessage.photos.size());
-                            arrayList4.addAll(tL_inputRichMessage.photos);
-                            arrayList4.addAll(tL_inputRichMessage.documents);
-                            if (!arrayList4.isEmpty()) {
-                                int c = pf4.c(str2);
-                                if (c < 0 || c >= arrayList4.size()) {
-                                    c = 0;
-                                }
-                                cdaVar.getFileRefController().u(new Object[]{arrayList4.get(c), ye7Var}, s87Var);
-                                break;
-                            }
-                        }
-                    }
-                    ol.d3(new jca((Object) cdaVar, (Object) s87Var, (byte) (null == true ? 1 : 0)));
-                    if (eVar != null) {
-                        ol.d3(new kca(cdaVar, tL_error, eVar, tL_messages_editMessage, (byte) 0));
+            default:
+                String obj = ci2Var.f.getText().toString();
+                String str = ci2Var.E;
+                if (str == null || !TextUtils.equals(str, obj)) {
+                    ci2Var.y = false;
+                    if (!TextUtils.isEmpty(obj)) {
+                        c1a c1aVar = ci2Var.d;
+                        ci2Var.E = obj;
+                        int i = ci2Var.F;
+                        ci2Var.F = i + 1;
+                        c1aVar.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
+                        break;
+                    } else {
+                        ci2Var.E = null;
+                        ci2Var.d.b();
+                        ci2Var.c.g3.O(true);
                         break;
                     }
                 }
                 break;
-            default:
-                ol.d3(new nba((odc) this.d, tL_error, this.c, tLObject, (byte[]) this.e, (String) this.b, (TL_account.passwordInputSettings) this.f));
-                break;
         }
-    }
-
-    public /* synthetic */ wh2(ix2 ix2Var, ArrayList arrayList, ArrayList arrayList2, boolean z, String str) {
-        this.a = (byte) 1;
-        this.d = ix2Var;
-        this.b = arrayList;
-        this.e = arrayList2;
-        this.c = z;
-        this.f = str;
-    }
-
-    public /* synthetic */ wh2(b57 b57Var, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest) {
-        this.a = (byte) 2;
-        this.d = b57Var;
-        this.e = tL_chatInviteImporter;
-        this.c = z;
-        this.f = user;
-        this.b = tL_messages_hideChatJoinRequest;
-    }
-
-    public /* synthetic */ wh2(cda cdaVar, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, bw1 bw1Var, String str, boolean z) {
-        this.a = (byte) 3;
-        this.d = cdaVar;
-        this.e = tL_messages_requestUrlAuth;
-        this.b = bw1Var;
-        this.f = str;
-        this.c = z;
-    }
-
-    public /* synthetic */ wh2(Object obj, boolean z, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = z;
-        this.e = obj2;
-        this.b = obj3;
-        this.f = obj4;
     }
 }

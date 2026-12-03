@@ -4,29 +4,29 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class y8 extends p67 {
+public final class y8 extends r67 {
     public final /* synthetic */ byte l = 1;
     public final /* synthetic */ b9 m;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y8(b9 b9Var, Context context, vjb vjbVar, View view) {
-        super(context, vjbVar, view, false, R.attr.actionOverflowMenuStyle, 0);
+    public y8(b9 b9Var, Context context, wjb wjbVar, View view) {
+        super(context, wjbVar, view, false, R.attr.actionOverflowMenuStyle, 0);
         this.m = b9Var;
-        if ((vjbVar.A.x & 32) != 32) {
+        if ((wjbVar.A.x & 32) != 32) {
             View view2 = b9Var.r;
             this.e = view2 == null ? (View) b9Var.n : view2;
         }
-        ks9 ks9Var = b9Var.N;
-        this.h = ks9Var;
-        m67 m67Var = this.i;
-        if (m67Var != null) {
-            m67Var.g(ks9Var);
+        ls9 ls9Var = b9Var.N;
+        this.h = ls9Var;
+        o67 o67Var = this.i;
+        if (o67Var != null) {
+            o67Var.g(ls9Var);
         }
     }
 
-    @Override // p67
+    @Override // r67
     public final void c() {
         byte b = this.l;
         b9 b9Var = this.m;
@@ -36,9 +36,9 @@ public final class y8 extends p67 {
                 super.c();
                 break;
             default:
-                c67 c67Var = b9Var.c;
-                if (c67Var != null) {
-                    c67Var.c(true);
+                e67 e67Var = b9Var.c;
+                if (e67Var != null) {
+                    e67Var.c(true);
                 }
                 b9Var.J = null;
                 super.c();
@@ -47,15 +47,15 @@ public final class y8 extends p67 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y8(b9 b9Var, Context context, c67 c67Var, View view) {
-        super(context, c67Var, view, true, R.attr.actionOverflowMenuStyle, 0);
+    public y8(b9 b9Var, Context context, e67 e67Var, View view) {
+        super(context, e67Var, view, true, R.attr.actionOverflowMenuStyle, 0);
         this.m = b9Var;
         this.f = 8388613;
-        ks9 ks9Var = b9Var.N;
-        this.h = ks9Var;
-        m67 m67Var = this.i;
-        if (m67Var != null) {
-            m67Var.g(ks9Var);
+        ls9 ls9Var = b9Var.N;
+        this.h = ls9Var;
+        o67 o67Var = this.i;
+        if (o67Var != null) {
+            o67Var.g(ls9Var);
         }
     }
 }

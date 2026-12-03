@@ -1,42 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class um1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ bw1 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ s87 d;
+import android.content.DialogInterface;
 
-    public /* synthetic */ um1(bw1 bw1Var, int i, s87 s87Var) {
-        this.b = bw1Var;
-        this.c = i;
-        this.d = s87Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class um1 implements DialogInterface.OnShowListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cw1 b;
+
+    public /* synthetic */ um1(cw1 cw1Var, byte b) {
+        this.a = b;
+        this.b = cw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        s87 s87Var = this.d;
-        int i = this.c;
-        bw1 bw1Var = this.b;
+        cw1 cw1Var = this.b;
         switch (b) {
             case 0:
-                bw1Var.D4 = null;
-                s87Var.k.replies.read_max_id = i;
+                cw1Var.oc(false);
                 break;
             default:
-                b41.b0(bw1Var).c(of6.M0(2131754481, null)).j();
-                yg7.s1(i).n0(false);
-                bw1Var.ab(s87Var);
-                bw1Var.cb(s87Var);
+                cw1Var.oc(false);
                 break;
         }
-    }
-
-    public /* synthetic */ um1(bw1 bw1Var, s87 s87Var, int i) {
-        this.b = bw1Var;
-        this.d = s87Var;
-        this.c = i;
     }
 }

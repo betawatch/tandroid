@@ -1,11 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class pre {
     public static void a(String str, boolean z) {
         if (!z) {
-            throw f38.a(str, null);
+            throw g38.a(str, null);
         }
     }
 
@@ -30,7 +30,7 @@ public abstract class pre {
             case 10:
                 return 100000;
             case 11:
-                return od1.AUDIO_CONTENT_SAMPLING_RATE;
+                return pd1.AUDIO_CONTENT_SAMPLING_RATE;
             case 12:
                 return 7000;
             default:

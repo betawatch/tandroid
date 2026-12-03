@@ -1,6 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class sq0 extends mo2 {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class sq0 {
+    public final long a;
+    public final int b;
+
+    public sq0(long j, int i) {
+        this.a = j;
+        this.b = i;
+    }
 }

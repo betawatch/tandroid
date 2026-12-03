@@ -1,107 +1,80 @@
 // default package
 
 import android.os.Binder;
-import android.os.Bundle;
 import android.os.IBinder;
 import android.os.Parcel;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
-import android.support.v4.media.session.PlaybackStateCompat;
 import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ts6 extends Binder implements eo5 {
+public final class ts6 extends Binder implements fo5 {
     public final WeakReference a;
 
-    public ts6(uy6 uy6Var) {
+    public ts6() {
         attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(uy6Var);
+        this.a = new WeakReference(null);
     }
 
-    @Override // eo5
-    public final void N(PlaybackStateCompat playbackStateCompat) {
-        uy6 uy6Var = (uy6) this.a.get();
-        if (uy6Var != null) {
-            uy6Var.e(2, playbackStateCompat, null);
-        }
-    }
-
-    @Override // eo5
+    @Override // fo5
     public final void g(int i) {
-        uy6 uy6Var = (uy6) this.a.get();
-        if (uy6Var != null) {
-            uy6Var.e(9, Integer.valueOf(i), null);
+        if (this.a.get() == null) {
+            return;
         }
+        rkc.c();
     }
 
-    @Override // eo5
+    @Override // fo5
     public final void i(int i) {
-        uy6 uy6Var = (uy6) this.a.get();
-        if (uy6Var != null) {
-            uy6Var.e(12, Integer.valueOf(i), null);
+        if (this.a.get() == null) {
+            return;
         }
+        rkc.c();
+    }
+
+    @Override // fo5
+    public final void j(yk8 yk8Var) {
+        if (this.a.get() == null) {
+            return;
+        }
+        rkc.c();
     }
 
     @Override // android.os.Binder
     public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i >= 1 && i <= 16777215) {
+        if (i == 3) {
             parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+            j(parcel.readInt() != 0 ? yk8.CREATOR.createFromParcel(parcel) : null);
+            return true;
+        }
+        if (i == 9) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+            g(parcel.readInt());
+            return true;
         }
         if (i == 1598968902) {
+            parcel2.getClass();
             parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
             return true;
         }
+        WeakReference weakReference = this.a;
         switch (i) {
-            case 1:
-                String readString = parcel.readString();
-                Bundle bundle = (Bundle) nve.a(parcel, Bundle.CREATOR);
-                uy6 uy6Var = (uy6) this.a.get();
-                if (uy6Var != null) {
-                    uy6Var.e(1, readString, bundle);
-                }
-                return true;
-            case 2:
-                u95.g();
-                return false;
-            case 3:
-                N((PlaybackStateCompat) nve.a(parcel, PlaybackStateCompat.CREATOR));
-                return true;
-            case 4:
-                u95.g();
-                return false;
-            case 5:
-                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
-                u95.g();
-                return false;
-            case 6:
-                u95.g();
-                return false;
-            case 7:
-                u95.g();
-                return false;
-            case 8:
-                u95.g();
-                return false;
-            case 9:
-                g(parcel.readInt());
-                return true;
-            case 10:
-                parcel.readInt();
-                return true;
             case 11:
-                boolean z = parcel.readInt() != 0;
-                uy6 uy6Var2 = (uy6) this.a.get();
-                if (uy6Var2 != null) {
-                    uy6Var2.e(11, Boolean.valueOf(z), null);
+                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+                parcel.readInt();
+                if (weakReference.get() != null) {
+                    rkc.c();
+                    return false;
                 }
                 return true;
             case 12:
+                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
                 i(parcel.readInt());
                 return true;
             case 13:
-                uy6 uy6Var3 = (uy6) this.a.get();
-                if (uy6Var3 != null) {
-                    uy6Var3.e(13, null, null);
+                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+                if (weakReference.get() != null) {
+                    rkc.c();
+                    return false;
                 }
                 return true;
             default:

@@ -1,35 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class z9f {
-    public static final aea a(aea aeaVar, jqf jqfVar) {
-        aeaVar.getClass();
+    public static final bea a(bea beaVar, jqf jqfVar) {
+        beaVar.getClass();
         jqfVar.getClass();
-        if (!ov5.a(aeaVar.e(), cea.b)) {
-            return aeaVar.isInline() ? a(aeaVar.i(0), jqfVar) : aeaVar;
+        if (!qv5.a(beaVar.e(), dea.b)) {
+            return beaVar.isInline() ? a(beaVar.i(0), jqfVar) : beaVar;
         }
-        yae.a(aeaVar);
-        return aeaVar;
+        yae.a(beaVar);
+        return beaVar;
     }
 
-    public static final cad b(l06 l06Var, aea aeaVar) {
-        aeaVar.getClass();
-        h5f e = aeaVar.e();
-        if (e instanceof bo8) {
+    public static final cad b(n06 n06Var, bea beaVar) {
+        beaVar.getClass();
+        h5f e = beaVar.e();
+        if (e instanceof co8) {
             return cad.f;
         }
-        if (ov5.a(e, pjb.c)) {
+        if (qv5.a(e, qjb.c)) {
             return cad.d;
         }
-        if (!ov5.a(e, pjb.d)) {
+        if (!qv5.a(e, qjb.d)) {
             return cad.c;
         }
-        aea a = a(aeaVar.i(0), l06Var.b);
+        bea a = a(beaVar.i(0), n06Var.b);
         h5f e2 = a.e();
-        if ((e2 instanceof tr8) || ov5.a(e2, cea.c)) {
+        if ((e2 instanceof ur8) || qv5.a(e2, dea.c)) {
             return cad.e;
         }
-        throw new r06("Value of type '" + a.a() + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + a.e() + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
+        throw new t06("Value of type '" + a.a() + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + a.e() + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
     }
 }

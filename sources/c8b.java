@@ -1,27 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class c8b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d8b b;
+import android.net.Uri;
+import j$.util.Objects;
 
-    public /* synthetic */ c8b(d8b d8bVar, byte b) {
-        this.a = b;
-        this.b = d8bVar;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class c8b {
+    public final int a;
+    public final long b;
+    public final Uri c;
+    public final ks5 d;
+    public final ks5 e;
+
+    public c8b(int i, long j, Uri uri, te9 te9Var, te9 te9Var2) {
+        this.a = i;
+        this.b = j;
+        this.c = uri;
+        this.d = ks5.q(te9Var);
+        this.e = ks5.q(te9Var2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        d8b d8bVar = this.b;
-        switch (b) {
-            case 0:
-                d8bVar.b();
-                break;
-            default:
-                d8bVar.b();
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof c8b)) {
+            return false;
+        }
+        c8b c8bVar = (c8b) obj;
+        return this.a == c8bVar.a && this.b == c8bVar.b && Objects.equals(this.c, c8bVar.c) && Objects.equals(this.d, c8bVar.d) && Objects.equals(this.e, c8bVar.e);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
     }
 }

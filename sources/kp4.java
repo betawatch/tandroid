@@ -3,21 +3,20 @@
 import org.telegram.tgnet.TLObject;
 
 /* loaded from: classes.dex */
-public final class kp4 extends xy2 {
+public final class kp4 extends yy2 {
     public /* synthetic */ Object a;
     public int b;
-    public final /* synthetic */ dm4 c;
-    public dm4 d;
-    public fp4 e;
-    public px9 f;
+    public final /* synthetic */ lp4 c;
+    public Object d;
+    public hp4 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kp4(dm4 dm4Var, wy2 wy2Var) {
-        super(wy2Var);
-        this.c = dm4Var;
+    public kp4(lp4 lp4Var, xy2 xy2Var) {
+        super(xy2Var);
+        this.c = lp4Var;
     }
 
-    @Override // ng0
+    @Override // og0
     public final Object invokeSuspend(Object obj) {
         this.a = obj;
         this.b |= TLObject.FLAG_31;

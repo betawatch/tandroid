@@ -1,25 +1,18 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class w4c implements View.OnClickListener {
-    public final /* synthetic */ q5c a;
+public final class w4c extends jy5 {
+    public final /* synthetic */ r5c T;
 
-    public w4c(q5c q5cVar) {
-        this.a = q5cVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w4c(r5c r5cVar, q5c q5cVar) {
+        super(q5cVar);
+        this.T = r5cVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        q5c q5cVar = this.a;
-        if (q5cVar.N) {
-            qj.g0(q5cVar, -q5cVar.a, null, q5cVar.f(), null, false, q5cVar.K, new ag1(this, (byte) 7), q5cVar.getResourceProvider());
-            return;
-        }
-        q5cVar.getMessagesController().k(q5cVar.a, q5cVar.getUserConfig().f(), null, q5cVar, false, new hr4(q5cVar, (byte) 3), new r4c(q5cVar));
-        ds7.e().k(ds7.L4, new Object[0]);
-        q5cVar.S0(false);
+    @Override // jy5
+    public final boolean r() {
+        return this.T.y > 0;
     }
 }

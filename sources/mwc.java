@@ -2,39 +2,36 @@
 
 import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class mwc extends FrameLayout {
-    public View a;
-    public float b;
-    public int c;
-    public final et1 d;
-    public final /* synthetic */ xwc e;
+public final class mwc extends lxc {
+    public final /* synthetic */ ywc m0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mwc(xwc xwcVar, Context context) {
+    public mwc(ywc ywcVar, Context context) {
         super(context);
-        this.e = xwcVar;
-        this.d = new et1(this, (byte) 9);
+        this.m0 = ywcVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.d);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        ywc ywcVar = this.m0;
+        if (ywcVar.r <= 0 || getMeasuredHeight() <= ywcVar.r) {
+            return;
+        }
+        int paddingRight = getPaddingRight() + getPaddingLeft();
+        int paddingBottom = getPaddingBottom() + getPaddingTop();
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, ywcVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnPreDrawListener(this.d);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.b1();
+    @Override // lxc
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        ywc ywcVar = this.m0;
+        ywcVar.c1(ywcVar.F0);
+        ywcVar.d1(fArr);
     }
 }

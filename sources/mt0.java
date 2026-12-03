@@ -1,34 +1,61 @@
 // default package
 
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mt0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yt0 b;
-    public final /* synthetic */ TwoStepVerificationActivity c;
+public final /* synthetic */ class mt0 implements ta4, jqa, lqa, nd, oic {
+    public final /* synthetic */ zt0 a;
 
-    public /* synthetic */ mt0(yt0 yt0Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = yt0Var;
-        this.c = twoStepVerificationActivity;
+    public /* synthetic */ mt0(zt0 zt0Var) {
+        this.a = zt0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        yt0 yt0Var = this.b;
-        switch (b) {
-            case 0:
-                yt0Var.i0.setLoading(false);
-                yt0Var.presentFragment(twoStepVerificationActivity);
-                break;
-            default:
-                yt0Var.b0.setLoading(false);
-                yt0Var.presentFragment(twoStepVerificationActivity);
-                break;
+    @Override // ta4
+    public final void D(int i, float f, float f2, ua4 ua4Var) {
+        this.a.y0();
+    }
+
+    @Override // lqa
+    public final float b(RecyclerView recyclerView) {
+        return nqa.j(recyclerView);
+    }
+
+    @Override // jqa
+    public final int c() {
+        return this.a.n;
+    }
+
+    @Override // oic
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.v0((cec) obj);
+    }
+
+    @Override // lqa
+    public final RecyclerView i(View view) {
+        zt0 zt0Var = this.a;
+        if (zt0Var.a) {
+            return ((yt0) view).c;
         }
+        zt0Var.L.getClass();
+        return ((c5b) view).a;
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        zt0 zt0Var = this.a;
+        zt0Var.getClass();
+        zt0Var.presentFragment(new pdc(6, null));
+    }
+
+    @Override // lqa
+    public final /* synthetic */ void q(RecyclerView recyclerView) {
+        ep9.d(recyclerView);
+    }
+
+    @Override // ta4
+    public final void G(float f, int i) {
     }
 }

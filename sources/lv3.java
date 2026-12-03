@@ -1,30 +1,42 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class lv3 {
-    public static final lv3 a;
-    public static final lv3 b;
-    public static final lv3 c;
-    public static final /* synthetic */ lv3[] d;
+public final class lv3 extends wc9 {
+    public final kv3[] a = new kv3[4];
+    public final ArrayList b = new ArrayList();
 
-    static {
-        lv3 lv3Var = new lv3("NONE", 0);
-        a = lv3Var;
-        lv3 lv3Var2 = new lv3("VERTICAL", 1);
-        b = lv3Var2;
-        lv3 lv3Var3 = new lv3("FULL", 2);
-        c = lv3Var3;
-        d = new lv3[]{lv3Var, lv3Var2, lv3Var3};
+    @Override // wc9
+    public final EdgeEffect a(RecyclerView recyclerView, int i) {
+        kv3[] kv3VarArr = this.a;
+        kv3 kv3Var = kv3VarArr[i];
+        byte b = 0;
+        if (kv3Var != null) {
+            kv3Var.c.removeCallbacks(kv3Var.d);
+            if (kv3Var.e) {
+                kv3Var.e = false;
+                jv3 jv3Var = kv3Var.b;
+                if (jv3Var != null) {
+                    jv3Var.a(kv3Var.a, false);
+                }
+            }
+            kv3Var.f = true;
+        }
+        kv3 kv3Var2 = new kv3(recyclerView, i, new jv3(this, b));
+        kv3VarArr[i] = kv3Var2;
+        return kv3Var2;
     }
 
-    public static lv3 valueOf(String str) {
-        return (lv3) Enum.valueOf(lv3.class, str);
-    }
-
-    public static lv3[] values() {
-        return (lv3[]) d.clone();
+    public final float b(int i) {
+        kv3 kv3Var = this.a[i];
+        if (Build.VERSION.SDK_INT < 31 || kv3Var == null || kv3Var.isFinished()) {
+            return 0.0f;
+        }
+        return kv3Var.getDistance();
     }
 }

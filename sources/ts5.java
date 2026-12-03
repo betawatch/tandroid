@@ -1,37 +1,87 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ts5 extends as5 {
-    @Override // bs5
-    public final /* bridge */ /* synthetic */ bs5 a(Object obj) {
-        f(obj);
-        return this;
+public final class ts5 extends ws5 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ us5 e;
+
+    public /* synthetic */ ts5(us5 us5Var, byte b) {
+        this.d = b;
+        this.e = us5Var;
     }
 
-    public final void f(Object obj) {
-        obj.getClass();
-        c(obj);
+    @Override // es5, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        byte b = this.d;
+        us5 us5Var = this.e;
+        switch (b) {
+            case 0:
+                if (obj instanceof tv7) {
+                    tv7 tv7Var = (tv7) obj;
+                    if (tv7Var.a() > 0) {
+                        if (((ze9) us5Var).e.b(tv7Var.a) == tv7Var.a()) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            default:
+                return ((ze9) us5Var).contains(obj);
+        }
     }
 
-    public final us5 g() {
-        int i = this.b;
-        if (i == 0) {
-            int i2 = us5.c;
-            return ze9.s;
+    @Override // ws5, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        switch (this.d) {
+            case 0:
+                return this.e.hashCode();
+            default:
+                return super.hashCode();
         }
-        Object[] objArr = this.a;
-        if (i != 1) {
-            us5 p = us5.p(i, objArr);
-            this.b = p.size();
-            this.c = true;
-            return p;
+    }
+
+    @Override // es5
+    public final int i(int i, Object[] objArr) {
+        return h().i(i, objArr);
+    }
+
+    @Override // es5
+    public final boolean m() {
+        switch (this.d) {
+            case 0:
+                return false;
+            default:
+                return true;
         }
-        Object obj = objArr[0];
-        Objects.requireNonNull(obj);
-        int i3 = us5.c;
-        return new dsa(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n, reason: merged with bridge method [inline-methods] */
+    public final vfc iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override // ws5
+    public final ks5 r() {
+        return new it5(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.d;
+        us5 us5Var = this.e;
+        switch (b) {
+            case 0:
+                ze9 ze9Var = (ze9) us5Var;
+                ts5 ts5Var = ze9Var.h;
+                if (ts5Var == null) {
+                    ts5Var = new ts5(ze9Var, (byte) 1);
+                    ze9Var.h = ts5Var;
+                }
+                return ts5Var.size();
+            default:
+                return ((ze9) us5Var).e.c;
+        }
     }
 }

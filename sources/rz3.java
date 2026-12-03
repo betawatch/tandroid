@@ -1,50 +1,69 @@
 // default package
 
 import android.text.InputFilter;
-import android.text.Spanned;
+import android.text.Selection;
+import android.text.Spannable;
 import android.widget.TextView;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class rz3 implements InputFilter {
-    public final TextView a;
-    public qz3 b;
+public final class rz3 extends hz3 {
+    public final WeakReference a;
+    public final WeakReference b;
 
-    public rz3(TextView textView) {
-        this.a = textView;
+    public rz3(TextView textView, sz3 sz3Var) {
+        this.a = new WeakReference(textView);
+        this.b = new WeakReference(sz3Var);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0016, code lost:
-    
-        if (r1 != 3) goto L24;
-     */
-    @Override // android.text.InputFilter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        TextView textView = this.a;
-        if (!textView.isInEditMode()) {
-            int b = jz3.a().b();
-            if (b != 0) {
-                if (b == 1) {
-                    if ((i4 != 0 || i3 != 0 || spanned.length() != 0 || charSequence != textView.getText()) && charSequence != null) {
-                        if (i != 0 || i2 != charSequence.length()) {
-                            charSequence = charSequence.subSequence(i, i2);
-                        }
-                        return jz3.a().e(0, charSequence.length(), charSequence);
-                    }
-                }
-            }
-            jz3 a = jz3.a();
-            qz3 qz3Var = this.b;
-            if (qz3Var == null) {
-                qz3Var = new qz3(textView, this);
-                this.b = qz3Var;
-            }
-            a.f(qz3Var);
-            return charSequence;
+    @Override // hz3
+    public final void a() {
+        InputFilter[] filters;
+        int length;
+        TextView textView = (TextView) this.a.get();
+        InputFilter inputFilter = (InputFilter) this.b.get();
+        if (inputFilter == null || textView == null || (filters = textView.getFilters()) == null) {
+            return;
         }
-        return charSequence;
+        for (InputFilter inputFilter2 : filters) {
+            if (inputFilter2 == inputFilter) {
+                if (textView.isAttachedToWindow()) {
+                    CharSequence text = textView.getText();
+                    kz3 a = kz3.a();
+                    if (text == null) {
+                        length = 0;
+                    } else {
+                        a.getClass();
+                        length = text.length();
+                    }
+                    CharSequence e = a.e(0, length, text);
+                    if (text != e) {
+                        int selectionStart = Selection.getSelectionStart(e);
+                        int selectionEnd = Selection.getSelectionEnd(e);
+                        textView.setText(e);
+                        if (e instanceof Spannable) {
+                            Spannable spannable = (Spannable) e;
+                            if (selectionStart < 0) {
+                                if (selectionEnd >= 0) {
+                                    Selection.setSelection(spannable, selectionEnd);
+                                    return;
+                                }
+                                return;
+                            } else if (selectionEnd >= 0) {
+                                Selection.setSelection(spannable, selectionStart, selectionEnd);
+                                return;
+                            } else {
+                                Selection.setSelection(spannable, selectionStart);
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+        }
     }
 }

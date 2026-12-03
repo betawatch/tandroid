@@ -1,105 +1,401 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+import org.telegram.tgnet.tl.TL_forum;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final class uq0 extends Drawable {
-    public final long a;
-    public final Drawable b;
-    public final Paint c;
-    private final Path d;
-    public boolean e;
-    public final tm f;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class uq0 extends pg0 {
+    public static volatile uq0[] f = new uq0[4];
+    public final ls9 a;
+    public final ls9 b;
+    public final Set c;
+    public final LongSparseArray d;
+    public final SharedPreferences e;
 
-    public uq0(Context context) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Path path = new Path();
-        this.d = path;
-        this.e = false;
-        this.f = new tm(new e00(this, (byte) 24), 420L, j63.h, 0);
-        this.a = System.currentTimeMillis();
-        this.b = z00.e(context, R.drawable.ic_ab_other);
-        paint.setPathEffect(new CornerPathEffect(ol.M(1.0f)));
-        path.rewind();
-        path.moveTo(-ol.O(1.33f), ol.O(0.16f));
-        path.lineTo(-ol.O(1.33f), -ol.O(3.5f));
-        path.lineTo(ol.O(1.33f), -ol.O(3.5f));
-        path.lineTo(ol.O(1.33f), ol.O(0.16f));
-        path.lineTo(ol.O(3.5f), ol.O(0.16f));
-        path.lineTo(0.0f, ol.O(3.5f));
-        path.lineTo(-ol.O(3.5f), ol.O(0.16f));
-        path.close();
+    public uq0(int i) {
+        super(i);
+        this.a = new ls9((byte) 10);
+        this.b = new ls9((byte) 10);
+        this.c = DesugarCollections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
+        this.d = new LongSparseArray();
+        this.e = a.b.getSharedPreferences("bot_drafts" + i, 0);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        Drawable drawable = this.b;
-        drawable.setBounds(bounds);
-        drawable.draw(canvas);
-        float d = this.f.d(this.e);
-        if (d > 0.0f) {
-            canvas.save();
-            canvas.translate(getBounds().centerX(), getBounds().centerY());
-            canvas.translate(-ol.O(8.166f), ol.O(5.0f));
-            float f = (d * 0.5f) + 0.5f;
-            canvas.scale(f, f);
-            int p1 = wtb.p1(0.4f, -1);
-            Paint paint = this.c;
-            paint.setColor(p1);
-            canvas.drawPath(this.d, paint);
-            float currentTimeMillis = ((System.currentTimeMillis() - this.a) % 450) / 450.0f;
-            float f2 = 0.5f + currentTimeMillis;
-            canvas.save();
-            canvas.clipRect(-ol.M(5.0f), ol.S1(-ol.O(3.5f), ol.O(3.5f), currentTimeMillis), ol.M(5.0f), ol.S1(-ol.O(3.5f), ol.O(3.5f), f2));
-            paint.setColor(wtb.p1(1.0f, -1));
-            canvas.drawPath(this.d, paint);
-            canvas.restore();
-            if (f2 > 1.0f) {
-                canvas.save();
-                canvas.clipRect(-ol.M(5.0f), ol.S1(-ol.O(3.5f), ol.O(3.5f), 0.0f), ol.M(5.0f), ol.S1(-ol.O(3.5f), ol.O(3.5f), f2 - 1.0f));
-                paint.setColor(wtb.p1(1.0f, -1));
-                canvas.drawPath(this.d, paint);
-                canvas.restore();
+    public static uq0 b(int i) {
+        uq0 uq0Var;
+        uq0 uq0Var2 = f[i];
+        if (uq0Var2 != null) {
+            return uq0Var2;
+        }
+        synchronized (uq0.class) {
+            uq0Var = f[i];
+            if (uq0Var == null) {
+                uq0[] uq0VarArr = f;
+                uq0 uq0Var3 = new uq0(i);
+                uq0VarArr[i] = uq0Var3;
+                uq0Var = uq0Var3;
             }
-            canvas.restore();
-            invalidateSelf();
+        }
+        return uq0Var;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0111  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x014e  */
+    /* JADX WARN: Removed duplicated region for block: B:75:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x0117  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean a(final TLObject tLObject, List list, final Runnable runnable) {
+        TLRPC.InputPeer inputPeer;
+        TLRPC.InputPeer inputPeer2;
+        TLRPC.InputPeer inputPeer3;
+        long j;
+        long j2;
+        String str;
+        long D;
+        if (list == null || list.isEmpty() || this.c.remove(tLObject)) {
+            return true;
+        }
+        boolean z = tLObject instanceof TLRPC.TL_messages_sendMessage;
+        if (z) {
+            inputPeer2 = ((TLRPC.TL_messages_sendMessage) tLObject).peer;
+        } else if (tLObject instanceof TLRPC.TL_messages_sendMedia) {
+            inputPeer2 = ((TLRPC.TL_messages_sendMedia) tLObject).peer;
+        } else if (tLObject instanceof TL_ephemeral.TL_sendMessage) {
+            inputPeer2 = ((TL_ephemeral.TL_sendMessage) tLObject).peer;
+        } else if (tLObject instanceof TLRPC.TL_messages_sendInlineBotResult) {
+            inputPeer2 = ((TLRPC.TL_messages_sendInlineBotResult) tLObject).peer;
+        } else if (tLObject instanceof TLRPC.TL_messages_forwardMessages) {
+            inputPeer2 = ((TLRPC.TL_messages_forwardMessages) tLObject).to_peer;
+        } else if (tLObject instanceof TLRPC.TL_messages_sendMultiMedia) {
+            inputPeer2 = ((TLRPC.TL_messages_sendMultiMedia) tLObject).peer;
+        } else {
+            inputPeer = null;
+            final long m = vh3.m(inputPeer);
+            if (inputPeer != null || m <= 0 || !mhc.x(getMessagesController().X1(Long.valueOf(m)))) {
+                return true;
+            }
+            final long[] jArr = new long[list.size()];
+            byte b = 0;
+            for (int i = 0; i < list.size(); i++) {
+                jArr[i] = ((u87) list.get(i)).f1();
+            }
+            if (z) {
+                j2 = ((TLRPC.TL_messages_sendMessage) tLObject).random_id;
+            } else if (tLObject instanceof TLRPC.TL_messages_sendMedia) {
+                j2 = ((TLRPC.TL_messages_sendMedia) tLObject).random_id;
+            } else if (tLObject instanceof TL_ephemeral.TL_sendMessage) {
+                j2 = ((TL_ephemeral.TL_sendMessage) tLObject).random_id;
+            } else {
+                if (!(tLObject instanceof TLRPC.TL_messages_sendInlineBotResult)) {
+                    if (tLObject instanceof TLRPC.TL_messages_forwardMessages) {
+                        ArrayList<Long> arrayList = ((TLRPC.TL_messages_forwardMessages) tLObject).random_id;
+                        int size = arrayList.size();
+                        long j3 = 0;
+                        j = 0;
+                        int i2 = 0;
+                        while (i2 < size) {
+                            Long l = arrayList.get(i2);
+                            i2++;
+                            j3 = iw6.r(j3, l.longValue());
+                            inputPeer = inputPeer;
+                        }
+                        inputPeer3 = inputPeer;
+                        j2 = j3;
+                    } else {
+                        inputPeer3 = inputPeer;
+                        j = 0;
+                        if (tLObject instanceof TLRPC.TL_messages_sendMultiMedia) {
+                            ArrayList<TLRPC.TL_inputSingleMedia> arrayList2 = ((TLRPC.TL_messages_sendMultiMedia) tLObject).multi_media;
+                            int size2 = arrayList2.size();
+                            int i3 = 0;
+                            j2 = 0;
+                            while (i3 < size2) {
+                                TLRPC.TL_inputSingleMedia tL_inputSingleMedia = arrayList2.get(i3);
+                                i3++;
+                                j2 = iw6.r(j2, tL_inputSingleMedia.random_id);
+                            }
+                        } else {
+                            j2 = 0;
+                        }
+                    }
+                    if (!((!z ? ((TLRPC.TL_messages_sendMessage) tLObject).reply_to : tLObject instanceof TLRPC.TL_messages_sendMedia ? ((TLRPC.TL_messages_sendMedia) tLObject).reply_to : tLObject instanceof TL_ephemeral.TL_sendMessage ? ((TL_ephemeral.TL_sendMessage) tLObject).reply_to : tLObject instanceof TLRPC.TL_messages_sendInlineBotResult ? ((TLRPC.TL_messages_sendInlineBotResult) tLObject).reply_to : tLObject instanceof TLRPC.TL_messages_forwardMessages ? ((TLRPC.TL_messages_forwardMessages) tLObject).reply_to : tLObject instanceof TLRPC.TL_messages_sendMultiMedia ? ((TLRPC.TL_messages_sendMultiMedia) tLObject).reply_to : null) instanceof TLRPC.TL_inputReplyToMessage)) {
+                        return true;
+                    }
+                    if ((tLObject instanceof TLRPC.TL_messages_forwardMessages) && ((TLRPC.TL_messages_forwardMessages) tLObject).top_msg_id != 0) {
+                        return true;
+                    }
+                    if (z) {
+                        str = ((TLRPC.TL_messages_sendMessage) tLObject).message;
+                    } else if (tLObject instanceof TLRPC.TL_messages_sendMedia) {
+                        str = ((TLRPC.TL_messages_sendMedia) tLObject).message;
+                    } else if (tLObject instanceof TL_ephemeral.TL_sendMessage) {
+                        str = ((TL_ephemeral.TL_sendMessage) tLObject).message;
+                    } else {
+                        if (tLObject instanceof TLRPC.TL_messages_sendMultiMedia) {
+                            ArrayList<TLRPC.TL_inputSingleMedia> arrayList3 = ((TLRPC.TL_messages_sendMultiMedia) tLObject).multi_media;
+                            int size3 = arrayList3.size();
+                            int i4 = 0;
+                            while (i4 < size3) {
+                                TLRPC.TL_inputSingleMedia tL_inputSingleMedia2 = arrayList3.get(i4);
+                                i4++;
+                                TLRPC.TL_inputSingleMedia tL_inputSingleMedia3 = tL_inputSingleMedia2;
+                                if (!TextUtils.isEmpty(tL_inputSingleMedia3.message)) {
+                                    str = tL_inputSingleMedia3.message;
+                                    break;
+                                }
+                            }
+                        }
+                        str = null;
+                    }
+                    if (j2 != j) {
+                        D = ~j2;
+                    } else {
+                        getSendMessagesHelper().getClass();
+                        D = dda.D();
+                    }
+                    if (TextUtils.isEmpty(str)) {
+                        str = qf6.M0(2131743619, null);
+                    } else if (str.length() > 16) {
+                        str = str.substring(0, 16).concat("...");
+                    }
+                    final String str2 = str;
+                    ij7 ij7Var = new ij7() { // from class: lq0
+                        @Override // ij7
+                        public final void a(int i5) {
+                            uq0 uq0Var = uq0.this;
+                            TLObject tLObject2 = tLObject;
+                            Runnable runnable2 = runnable;
+                            if (i5 <= 0) {
+                                uq0Var.c.add(tLObject2);
+                                pl.e3(runnable2);
+                                return;
+                            }
+                            boolean z2 = tLObject2 instanceof TLRPC.TL_messages_forwardMessages;
+                            if (z2) {
+                                TLRPC.TL_messages_forwardMessages tL_messages_forwardMessages = (TLRPC.TL_messages_forwardMessages) tLObject2;
+                                tL_messages_forwardMessages.top_msg_id = i5;
+                                tL_messages_forwardMessages.flags |= 512;
+                            } else {
+                                TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
+                                tL_inputReplyToMessage.reply_to_msg_id = i5;
+                                if (tLObject2 instanceof TLRPC.TL_messages_sendMessage) {
+                                    TLRPC.TL_messages_sendMessage tL_messages_sendMessage = (TLRPC.TL_messages_sendMessage) tLObject2;
+                                    tL_messages_sendMessage.reply_to = tL_inputReplyToMessage;
+                                    tL_messages_sendMessage.flags |= 1;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_sendMedia) {
+                                    TLRPC.TL_messages_sendMedia tL_messages_sendMedia = (TLRPC.TL_messages_sendMedia) tLObject2;
+                                    tL_messages_sendMedia.reply_to = tL_inputReplyToMessage;
+                                    tL_messages_sendMedia.flags |= 1;
+                                } else if (tLObject2 instanceof TL_ephemeral.TL_sendMessage) {
+                                    TL_ephemeral.TL_sendMessage tL_sendMessage = (TL_ephemeral.TL_sendMessage) tLObject2;
+                                    tL_sendMessage.reply_to = tL_inputReplyToMessage;
+                                    tL_sendMessage.flags |= 32;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_sendInlineBotResult) {
+                                    TLRPC.TL_messages_sendInlineBotResult tL_messages_sendInlineBotResult = (TLRPC.TL_messages_sendInlineBotResult) tLObject2;
+                                    tL_messages_sendInlineBotResult.reply_to = tL_inputReplyToMessage;
+                                    tL_messages_sendInlineBotResult.flags |= 1;
+                                } else if (z2) {
+                                    TLRPC.TL_messages_forwardMessages tL_messages_forwardMessages2 = (TLRPC.TL_messages_forwardMessages) tLObject2;
+                                    tL_messages_forwardMessages2.reply_to = tL_inputReplyToMessage;
+                                    tL_messages_forwardMessages2.flags |= 1;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_sendMultiMedia) {
+                                    TLRPC.TL_messages_sendMultiMedia tL_messages_sendMultiMedia = (TLRPC.TL_messages_sendMultiMedia) tLObject2;
+                                    tL_messages_sendMultiMedia.reply_to = tL_inputReplyToMessage;
+                                    tL_messages_sendMultiMedia.flags |= 1;
+                                }
+                            }
+                            uq0Var.getMessagesStorage().a.b(new vz(uq0Var, jArr, m, i5, runnable2));
+                        }
+                    };
+                    final long m2 = vh3.m(inputPeer3);
+                    LongSparseArray longSparseArray = this.d;
+                    List list2 = (List) longSparseArray.get(m2);
+                    if (list2 != null) {
+                        list2.add(ij7Var);
+                        return false;
+                    }
+                    ArrayList arrayList4 = new ArrayList(1);
+                    arrayList4.add(ij7Var);
+                    longSparseArray.put(m2, arrayList4);
+                    TL_forum.TL_messages_createForumTopic tL_messages_createForumTopic = new TL_forum.TL_messages_createForumTopic();
+                    tL_messages_createForumTopic.title = TextUtils.isEmpty(str2) ? "#New Chat" : str2;
+                    tL_messages_createForumTopic.title_missing = true;
+                    tL_messages_createForumTopic.peer = inputPeer3;
+                    tL_messages_createForumTopic.random_id = D;
+                    final long j4 = D;
+                    getConnectionsManager().sendRequestTyped(tL_messages_createForumTopic, new qc(b), new jic() { // from class: oq0
+                        @Override // jic
+                        public final void a(Object obj, Object obj2) {
+                            ArrayList<TLRPC.Update> arrayList5;
+                            TLRPC.Updates updates = (TLRPC.Updates) obj;
+                            uq0 uq0Var = uq0.this;
+                            long j5 = m2;
+                            if (updates == null) {
+                                uq0Var.f(-1, j5);
+                                return;
+                            }
+                            ArrayList<TLRPC.Update> arrayList6 = updates.updates;
+                            int size4 = arrayList6.size();
+                            int i5 = 0;
+                            int i6 = 0;
+                            int i7 = 0;
+                            while (i7 < size4) {
+                                TLRPC.Update update = arrayList6.get(i7);
+                                i7++;
+                                TLRPC.Update update2 = update;
+                                if (update2 instanceof TL_update.TL_updateMessageID) {
+                                    TL_update.TL_updateMessageID tL_updateMessageID = (TL_update.TL_updateMessageID) update2;
+                                    arrayList5 = arrayList6;
+                                    if (tL_updateMessageID.random_id == j4) {
+                                        i5 = tL_updateMessageID.id;
+                                    }
+                                } else {
+                                    arrayList5 = arrayList6;
+                                    if (update2 instanceof TL_update.TL_updateNewMessage) {
+                                        TLRPC.Message message = ((TL_update.TL_updateNewMessage) update2).message;
+                                        if (i6 == 0 && message != null && (message.action instanceof TLRPC.TL_messageActionTopicCreate) && u87.B0(message) == j5) {
+                                            i6 = message.id;
+                                        }
+                                    }
+                                }
+                                arrayList6 = arrayList5;
+                            }
+                            if (i5 == 0) {
+                                i5 = i6;
+                            }
+                            uq0Var.getMessagesController().Z3(updates, false);
+                            if (i5 == 0) {
+                                uq0Var.f(-1, j5);
+                                return;
+                            }
+                            TLRPC.TL_forumTopic tL_forumTopic = new TLRPC.TL_forumTopic();
+                            TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
+                            TLRPC.TL_messageActionTopicCreate tL_messageActionTopicCreate = new TLRPC.TL_messageActionTopicCreate();
+                            String str3 = str2;
+                            tL_messageActionTopicCreate.title = str3;
+                            tL_messageService.action = tL_messageActionTopicCreate;
+                            tL_messageService.peer_id = uq0Var.getMessagesController().y1(j5);
+                            tL_messageService.dialog_id = j5;
+                            tL_messageService.id = i5;
+                            tL_messageService.date = (int) (System.currentTimeMillis() / 1000);
+                            tL_forumTopic.id = i5;
+                            tL_forumTopic.my = true;
+                            tL_forumTopic.flags |= 2;
+                            tL_forumTopic.topicStartMessage = tL_messageService;
+                            tL_forumTopic.title = str3;
+                            tL_forumTopic.top_message = i5;
+                            tL_forumTopic.topMessage = tL_messageService;
+                            tL_forumTopic.from_id = uq0Var.getMessagesController().y1(uq0Var.getUserConfig().n);
+                            tL_forumTopic.notify_settings = new TLRPC.TL_peerNotifySettings();
+                            tL_forumTopic.icon_color = 0;
+                            tL_forumTopic.title_missing = true;
+                            uq0Var.getMessagesController().j4.q(j5, tL_forumTopic, true);
+                            uq0Var.f(i5, j5);
+                            uq0Var.getNotificationCenter().k(es7.M5, new sq0(j5, i5));
+                        }
+                    });
+                    return false;
+                }
+                j2 = ((TLRPC.TL_messages_sendInlineBotResult) tLObject).random_id;
+            }
+            inputPeer3 = inputPeer;
+            j = 0;
+            if (!((!z ? ((TLRPC.TL_messages_sendMessage) tLObject).reply_to : tLObject instanceof TLRPC.TL_messages_sendMedia ? ((TLRPC.TL_messages_sendMedia) tLObject).reply_to : tLObject instanceof TL_ephemeral.TL_sendMessage ? ((TL_ephemeral.TL_sendMessage) tLObject).reply_to : tLObject instanceof TLRPC.TL_messages_sendInlineBotResult ? ((TLRPC.TL_messages_sendInlineBotResult) tLObject).reply_to : tLObject instanceof TLRPC.TL_messages_forwardMessages ? ((TLRPC.TL_messages_forwardMessages) tLObject).reply_to : tLObject instanceof TLRPC.TL_messages_sendMultiMedia ? ((TLRPC.TL_messages_sendMultiMedia) tLObject).reply_to : null) instanceof TLRPC.TL_inputReplyToMessage)) {
+            }
+        }
+        inputPeer = inputPeer2;
+        final long m3 = vh3.m(inputPeer);
+        return inputPeer != null ? true : true;
+    }
+
+    public final boolean c(int i, long j) {
+        LongSparseArray q = this.a.q(j, i);
+        if (q != null && q.size() > 0) {
+            int size = q.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                if (!((pq0) q.valueAt(i2)).e) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public final boolean d(long j, long j2) {
+        return this.e.getBoolean(j + "_" + j2, false);
+    }
+
+    public final void e(long j, int i, long j2) {
+        long j3 = i;
+        pq0 pq0Var = (pq0) this.a.I(j, j3, j2);
+        if (pq0Var == null) {
+            return;
+        }
+        getNotificationCenter().k(es7.O5, new qq0(j, pq0Var.b, j3));
+    }
+
+    public final void f(int i, long j) {
+        LongSparseArray longSparseArray = this.d;
+        List list = (List) longSparseArray.get(j);
+        if (list != null) {
+            longSparseArray.remove(j);
+            Iterator it = list.iterator();
+            while (it.hasNext()) {
+                ((ij7) it.next()).a(i);
+            }
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.b.getIntrinsicHeight();
+    public final void g(int i, long j) {
+        long j2;
+        ls9 ls9Var;
+        long j3 = i;
+        ls9 ls9Var2 = this.a;
+        long j4 = j;
+        LongSparseArray q = ls9Var2.q(j4, j3);
+        if (q != null) {
+            int size = q.size();
+            int i2 = 0;
+            while (i2 < size) {
+                pq0 pq0Var = (pq0) q.valueAt(i2);
+                if (pq0Var.e) {
+                    long j5 = j3;
+                    getNotificationCenter().k(es7.O5, new qq0(j4, pq0Var.b, j5));
+                    ls9Var = ls9Var2;
+                    ls9Var.I(j, j5, pq0Var.a);
+                    j2 = j5;
+                    i2--;
+                    size--;
+                } else {
+                    j2 = j3;
+                    ls9Var = ls9Var2;
+                }
+                i2++;
+                j4 = j;
+                ls9Var2 = ls9Var;
+                j3 = j2;
+            }
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.b.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
+    public final void h(long j, long j2, boolean z) {
+        this.e.edit().putBoolean(j + "_" + j2, z).apply();
     }
 }

@@ -1,155 +1,112 @@
 // default package
 
-import java.io.UnsupportedEncodingException;
+import java.net.URI;
 import java.security.SecureRandom;
+import java.util.TreeMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import javax.net.SocketFactory;
+import javax.net.ssl.SSLSocketFactory;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class l5d {
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public int e;
-    public boolean f;
-    public byte[] g;
+    public final khe a;
+    public short b;
 
-    public static l5d a(int i, String str) {
-        l5d l5dVar = new l5d();
-        l5dVar.a = true;
-        l5dVar.e = 8;
-        byte[] bArr = {3, (byte) (i & ds7.d4)};
-        if (str == null || str.length() == 0) {
-            l5dVar.c(bArr);
-            return l5dVar;
-        }
-        byte[] a = mk7.a(str);
-        byte[] bArr2 = new byte[a.length + 2];
-        System.arraycopy(bArr, 0, bArr2, 0, 2);
-        System.arraycopy(a, 0, bArr2, 2, a.length);
-        l5dVar.c(bArr2);
-        return l5dVar;
+    public l5d() {
+        khe kheVar = new khe();
+        new TreeMap(String.CASE_INSENSITIVE_ORDER).clear();
+        this.a = kheVar;
     }
 
-    public final int b() {
-        byte[] bArr = this.g;
-        if (bArr == null || bArr.length < 2) {
-            return 1005;
+    public final i5d a(String str) {
+        String str2;
+        boolean z;
+        String str3;
+        Matcher matcher;
+        Matcher matcher2;
+        short s = this.b;
+        if (str == null) {
+            pf6.i("The given URI is null.");
+            return null;
         }
-        return ((bArr[0] & 255) << 8) | (bArr[1] & 255);
-    }
-
-    public final void c(byte[] bArr) {
-        if (bArr != null && bArr.length == 0) {
-            bArr = null;
+        if (s < 0) {
+            pf6.i("The given timeout value is negative.");
+            return null;
         }
-        this.g = bArr;
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder r = ig4.r("WebSocketFrame(FIN=");
-        r.append(this.a ? "1" : "0");
-        r.append(",RSV1=");
-        r.append(this.b ? "1" : "0");
-        r.append(",RSV2=");
-        r.append(this.c ? "1" : "0");
-        r.append(",RSV3=");
-        r.append(this.d ? "1" : "0");
-        r.append(",Opcode=");
-        int i = this.e;
-        SecureRandom secureRandom = mk7.a;
-        if (i == 0) {
-            str = "CONTINUATION";
-        } else if (i == 1) {
-            str = "TEXT";
-        } else if (i != 2) {
-            switch (i) {
-                case 8:
-                    str = "CLOSE";
-                    break;
-                case 9:
-                    str = "PING";
-                    break;
-                case 10:
-                    str = "PONG";
-                    break;
-                default:
-                    if (1 <= i && i <= 7) {
-                        str = String.format("DATA(0x%X)", Integer.valueOf(i));
-                        break;
-                    } else if (8 <= i && i <= 15) {
-                        str = String.format("CONTROL(0x%X)", Integer.valueOf(i));
-                        break;
+        URI create = URI.create(str);
+        if (create == null) {
+            pf6.i("The given URI is null.");
+            return null;
+        }
+        if (s < 0) {
+            pf6.i("The given timeout value is negative.");
+            return null;
+        }
+        String scheme = create.getScheme();
+        String userInfo = create.getUserInfo();
+        SecureRandom secureRandom = nk7.a;
+        String host = create.getHost();
+        if (host == null) {
+            String rawAuthority = create.getRawAuthority();
+            host = (rawAuthority == null || (matcher2 = Pattern.compile("^(.*@)?([^:]+)(:\\d+)?$").matcher(rawAuthority)) == null || !matcher2.matches()) ? null : matcher2.group(2);
+            if (host == null) {
+                String uri = create.toString();
+                if (uri == null || (matcher = Pattern.compile("^\\w+://([^@/]*@)?([^:/]+)(:\\d+)?(/.*)?$").matcher(uri)) == null || !matcher.matches()) {
+                    str2 = null;
+                    int port = create.getPort();
+                    String rawPath = create.getRawPath();
+                    String rawQuery = create.getRawQuery();
+                    if (scheme != null || scheme.length() == 0) {
+                        pf6.i("The scheme part is empty.");
+                        return null;
+                    }
+                    if ("wss".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
+                        z = true;
                     } else {
-                        str = String.format("0x%X", Integer.valueOf(i));
-                        break;
+                        if (!"ws".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
+                            pf6.i("Bad scheme: ".concat(scheme));
+                            return null;
+                        }
+                        z = false;
                     }
-                    break;
-            }
-        } else {
-            str = "BINARY";
-        }
-        r.append(str);
-        r.append(",Length=");
-        byte[] bArr = this.g;
-        r.append(bArr == null ? 0 : bArr.length);
-        int i2 = this.e;
-        String str2 = null;
-        if (i2 == 1) {
-            r.append(",Payload=");
-            if (this.g == null) {
-                r.append("null");
-            } else if (this.b) {
-                r.append("compressed");
-            } else {
-                r.append("\"");
-                byte[] bArr2 = this.g;
-                if (bArr2 != null) {
-                    try {
-                        str2 = new String(bArr2, 0, bArr2.length, "UTF-8");
-                    } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused) {
+                    if (str2 == null || str2.length() == 0) {
+                        pf6.i("The host part is empty.");
+                        return null;
                     }
-                }
-                r.append(str2);
-                r.append("\"");
-            }
-        } else if (i2 == 2) {
-            r.append(",Payload=");
-            if (this.g == null) {
-                r.append("null");
-            } else if (this.b) {
-                r.append("compressed");
-            } else {
-                int i3 = 0;
-                while (true) {
-                    byte[] bArr3 = this.g;
-                    if (i3 < bArr3.length) {
-                        r.append(String.format("%02X ", Integer.valueOf(bArr3[i3] & 255)));
-                        i3++;
-                    } else if (bArr3.length != 0) {
-                        r.setLength(r.length() - 1);
+                    if (rawPath == null || rawPath.length() == 0) {
+                        str3 = "/";
+                    } else {
+                        if (!rawPath.startsWith("/")) {
+                            rawPath = "/".concat(rawPath);
+                        }
+                        str3 = rawPath;
                     }
+                    int i = port >= 0 ? port : z ? 443 : 80;
+                    this.a.getClass();
+                    qta qtaVar = new qta(z ? SSLSocketFactory.getDefault() : SocketFactory.getDefault(), new ra(str2, i), s, null, null);
+                    qtaVar.d = 1;
+                    qtaVar.e = (short) 250;
+                    qtaVar.f = true;
+                    if (port >= 0) {
+                        str2 = str2 + ":" + port;
+                    }
+                    if (rawQuery != null) {
+                        str3 = en4.x(str3, "?", rawQuery);
+                    }
+                    return new i5d(z, userInfo, str2, str3, qtaVar);
                 }
-            }
-        } else if (i2 == 8) {
-            r.append(",CloseCode=");
-            r.append(b());
-            r.append(",Reason=");
-            byte[] bArr4 = this.g;
-            if (bArr4 != null && bArr4.length >= 3) {
-                try {
-                    str2 = new String(bArr4, 2, bArr4.length - 2, "UTF-8");
-                } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused2) {
-                }
-            }
-            if (str2 == null) {
-                r.append("null");
-            } else {
-                np8.z("\"", str2, "\"", r);
+                host = matcher.group(2);
             }
         }
-        r.append(")");
-        return r.toString();
+        str2 = host;
+        int port2 = create.getPort();
+        String rawPath2 = create.getRawPath();
+        String rawQuery2 = create.getRawQuery();
+        if (scheme != null) {
+        }
+        pf6.i("The scheme part is empty.");
+        return null;
     }
 }

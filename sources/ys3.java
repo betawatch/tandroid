@@ -1,34 +1,74 @@
 // default package
 
+import java.io.File;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ys3 implements Runnable {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ys3 implements qic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pic b;
-    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ ct3 b;
 
-    public /* synthetic */ ys3(pic picVar, ArrayList arrayList, byte b) {
+    public /* synthetic */ ys3(ct3 ct3Var, byte b) {
         this.a = b;
-        this.b = picVar;
-        this.c = arrayList;
+        this.b = ct3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qic
+    public final void a(Object obj) {
+        File file;
+        File file2;
         byte b = this.a;
-        ArrayList arrayList = this.c;
-        pic picVar = this.b;
+        ct3 ct3Var = this.b;
         switch (b) {
             case 0:
-                picVar.a(arrayList);
+                ArrayList arrayList = (ArrayList) obj;
+                long currentTimeMillis = System.currentTimeMillis();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    wdb a = ((bt3) arrayList.get(i)).a();
+                    if ((a.v() || ((file = a.L) != null && file.exists())) && currentTimeMillis - a.d <= 604800000) {
+                        arrayList4.add(a);
+                        arrayList2.add(Long.valueOf(a.b));
+                    } else {
+                        arrayList3.add(a);
+                    }
+                }
+                ct3Var.c(arrayList3);
+                ct3Var.f = false;
+                ct3Var.e = true;
+                xbb O1 = ah7.s1(ct3Var.a).O1();
+                int size = arrayList4.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj2 = arrayList4.get(i2);
+                    i2++;
+                    wbb wbbVar = new wbb(O1, (wdb) obj2);
+                    O1.c(wbbVar.K, wbbVar, O1.b, false);
+                }
+                es7.f(O1.a).k(es7.y5, new Object[0]);
                 break;
             default:
-                if (picVar != null) {
-                    picVar.a(arrayList);
-                    break;
+                ArrayList arrayList5 = (ArrayList) obj;
+                ct3Var.getClass();
+                long currentTimeMillis2 = System.currentTimeMillis();
+                ArrayList arrayList6 = new ArrayList();
+                ArrayList arrayList7 = new ArrayList();
+                for (int i3 = 0; i3 < arrayList5.size(); i3++) {
+                    wdb a2 = ((bt3) arrayList5.get(i3)).a();
+                    if ((a2.v() || ((file2 = a2.L) != null && file2.exists())) && (!a2.g ? currentTimeMillis2 - a2.d <= 604800000 : currentTimeMillis2 <= a2.J)) {
+                        ct3Var.b.add(a2);
+                        arrayList6.add(Long.valueOf(a2.b));
+                    } else {
+                        arrayList7.add(a2);
+                    }
                 }
+                ct3Var.c(arrayList7);
+                ct3Var.d = false;
+                ct3Var.c = true;
+                es7.f(ct3Var.a).k(es7.B5, new Object[0]);
                 break;
         }
     }

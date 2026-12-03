@@ -1,40 +1,58 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ww0 implements pic {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ww0 implements osa {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ux0 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ ww0(ux0 ux0Var, byte b) {
+    public /* synthetic */ ww0(Object obj, byte b) {
         this.a = b;
-        this.b = ux0Var;
+        this.b = obj;
     }
 
-    @Override // pic
-    public final void a(Object obj) {
+    @Override // osa
+    public final void M(int i, boolean z) {
+        hl6 hl6Var;
+        l38 l38Var;
         byte b = this.a;
-        ux0 ux0Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                Boolean bool = (Boolean) obj;
-                mx0 mx0Var = ux0Var.E;
-                if (mx0Var != null) {
-                    if (!bool.booleanValue()) {
-                        mx0Var.Q = System.currentTimeMillis();
-                        mx0Var.v("secondary_button_pressed", null);
-                        break;
-                    } else {
-                        mx0Var.Q = System.currentTimeMillis();
-                        mx0Var.v("main_button_pressed", null);
-                        break;
-                    }
+                mx0 mx0Var = ((vx0) obj).x;
+                if (i > pl.M(20.0f)) {
+                    mx0Var.d(mx0Var.getTopActionBarOffsetY() + (-mx0Var.getOffsetY()));
+                    break;
+                }
+                break;
+            case 1:
+                tl6 tl6Var = (tl6) obj;
+                if (i > pl.M(20.0f) && tl6Var.s1()) {
+                    pl.v1(tl6Var.fragmentView);
+                }
+                if (i <= pl.M(20.0f) && (hl6Var = tl6Var.U) != null) {
+                    hl6Var.run();
+                    tl6Var.U = null;
+                    break;
+                }
+                break;
+            case 2:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                if (i >= pl.M(20.0f) && (l38Var = passcodeActivity.U) != null) {
+                    l38Var.run();
+                    passcodeActivity.U = null;
+                    break;
                 }
                 break;
             default:
-                ol.d3(new w30(ux0Var, (TLRPC.UserFull) obj, (byte) 20));
+                f1d f1dVar = (f1d) obj;
+                if (i <= pl.M(20.0f)) {
+                    i = 0;
+                }
+                f1dVar.n = i;
+                f1dVar.onInsets(f1dVar.r, f1dVar.s, f1dVar.w, f1dVar.x);
                 break;
         }
     }

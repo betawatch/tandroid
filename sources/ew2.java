@@ -1,36 +1,81 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.ui.ContactsActivity;
+import java.nio.charset.Charset;
+import org.webrtc.JniCommon;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class ew2 extends u0a {
-    public final /* synthetic */ ContactsActivity L;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ew2 implements nd, NativeLifecycleLock.NativeDisposer, w8c, ac6 {
+    public final /* synthetic */ byte a;
 
-    public ew2(ContactsActivity contactsActivity, Context context, zl6 zl6Var, boolean z, boolean z2, boolean z3) {
-        this.L = contactsActivity;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.I = new ArrayList();
-        this.c = context;
-        this.h = zl6Var;
-        this.r = z;
-        this.s = z2;
-        this.y = 0L;
-        this.w = z3;
-        this.x = true;
-        b1a b1aVar = new b1a(true);
-        this.f = b1aVar;
-        b1aVar.a = new s0a(this);
+    @Override // w8c
+    public final Object apply(Object obj) {
+        pa3.b.getClass();
+        return b23.a.P((z13) obj).getBytes(Charset.forName("UTF-8"));
     }
 
-    @Override // u0a
-    public final void F() {
-        if (this.E || this.f.e() || b() != 0) {
-            return;
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        JniCommon.nativeReleaseRef(j);
+    }
+
+    @Override // ac6
+    public final void invoke(Object obj) {
+        dk dkVar = (dk) obj;
+        switch (this.a) {
+            case 17:
+                dkVar.getClass();
+                break;
+            case 18:
+                dkVar.getClass();
+                break;
+            case 19:
+                dkVar.getClass();
+                break;
+            case 20:
+                dkVar.getClass();
+                break;
+            case 21:
+                dkVar.getClass();
+                break;
+            case 22:
+                dkVar.getClass();
+                break;
+            case 23:
+                dkVar.getClass();
+                break;
+            case 24:
+                dkVar.getClass();
+                break;
+            case 25:
+                dkVar.getClass();
+                break;
+            case 26:
+                dkVar.getClass();
+                break;
+            case 27:
+                dkVar.getClass();
+                break;
+            case 28:
+                dkVar.getClass();
+                break;
+            default:
+                dkVar.getClass();
+                break;
         }
-        this.L.c.e(false, true);
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        qdVar.dismiss();
+    }
+
+    public /* synthetic */ ew2(byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ ew2(ck ckVar, String str, long j, long j2) {
+        this.a = (byte) 23;
     }
 }

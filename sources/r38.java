@@ -1,41 +1,23 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r38 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d48 b;
+public final class r38 extends FrameLayout {
+    public final o79 a;
 
-    public /* synthetic */ r38(d48 d48Var, byte b) {
-        this.a = b;
-        this.b = d48Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        d48 d48Var = this.b;
-        switch (b) {
-            case 0:
-                EditTextBoldCursor editTextBoldCursor = d48Var.r;
-                if (!d48Var.Q && d48Var.isAttachedToWindow() && d48Var.y.getVisibility() != 0 && editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    ol.F3(editTextBoldCursor);
-                    break;
-                }
-                break;
-            default:
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(d48Var.b0, 0.0f);
-                d48Var.T = ofFloat;
-                ofFloat.addUpdateListener(new s38(d48Var, (byte) 0));
-                ofFloat.addListener(new zd5((Object) d48Var, (byte) 25));
-                ofFloat.setDuration(420L);
-                ofFloat.setInterpolator(j63.h);
-                ofFloat.start();
-                break;
-        }
+    public r38(Context context) {
+        super(context);
+        o79 o79Var = new o79(context);
+        this.a = o79Var;
+        o79Var.setOnClickListener(new ov7(this, (byte) 5));
+        int M = pl.M(120.0f);
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
+        layoutParams.gravity = 1;
+        addView(o79Var, layoutParams);
+        setPadding(0, pl.M(32.0f), 0, 0);
+        setLayoutParams(new bd9(-1, -2));
     }
 }

@@ -6,7 +6,7 @@ import android.os.HandlerThread;
 import android.os.Looper;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class rkf {
     public static final Object g = new Object();
@@ -14,18 +14,18 @@ public final class rkf {
     public static HandlerThread i;
     public final HashMap a = new HashMap();
     public final Context b;
-    public volatile ke9 c;
-    public final uu2 d;
+    public volatile le9 c;
+    public final vu2 d;
     public final short e;
     public final int f;
 
     public rkf(Context context, Looper looper) {
         ngf ngfVar = new ngf(this, (byte) 1);
         this.b = context.getApplicationContext();
-        ke9 ke9Var = new ke9(looper, ngfVar);
+        le9 le9Var = new le9(looper, ngfVar);
         Looper.getMainLooper();
-        this.c = ke9Var;
-        this.d = uu2.H();
+        this.c = le9Var;
+        this.d = vu2.H();
         this.e = (short) 5000;
         this.f = 300000;
     }
@@ -43,15 +43,15 @@ public final class rkf {
         }
     }
 
-    public final ru2 b(fef fefVar, v4e v4eVar, String str) {
-        ru2 ru2Var;
+    public final su2 b(fef fefVar, v4e v4eVar, String str) {
+        su2 su2Var;
         HashMap hashMap = this.a;
         synchronized (hashMap) {
             pgf pgfVar = (pgf) hashMap.get(fefVar);
             if (pgfVar == null) {
                 pgfVar = new pgf(this, fefVar);
                 pgfVar.a.put(v4eVar, v4eVar);
-                ru2Var = pgfVar.a(str);
+                su2Var = pgfVar.a(str);
                 hashMap.put(fefVar, pgfVar);
             } else {
                 this.c.removeMessages(0, fefVar);
@@ -67,17 +67,17 @@ public final class rkf {
                 if (b == 1) {
                     v4eVar.onServiceConnected(pgfVar.f, pgfVar.d);
                 } else if (b == 2) {
-                    ru2Var = pgfVar.a(str);
+                    su2Var = pgfVar.a(str);
                 }
-                ru2Var = null;
+                su2Var = null;
             }
             if (pgfVar.c) {
-                return ru2.f;
+                return su2.f;
             }
-            if (ru2Var == null) {
-                ru2Var = new ru2(-1, null, null);
+            if (su2Var == null) {
+                su2Var = new su2(-1, null, null);
             }
-            return ru2Var;
+            return su2Var;
         }
     }
 

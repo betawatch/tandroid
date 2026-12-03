@@ -1,30 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nhc implements pic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ shc b;
+import java.util.ArrayList;
 
-    public /* synthetic */ nhc(shc shcVar, byte b) {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nhc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ thc b;
+
+    public /* synthetic */ nhc(thc thcVar, byte b) {
         this.a = b;
-        this.b = shcVar;
+        this.b = thcVar;
     }
 
-    @Override // pic
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        shc shcVar = this.b;
+        thc thcVar = this.b;
         switch (b) {
             case 0:
-                ((Boolean) obj).getClass();
-                shcVar.dismiss();
+                thcVar.X0(true);
+                break;
+            case 1:
+                thcVar.U1.setVisibility(8);
+                break;
+            case 2:
+                thcVar.T0();
+                thcVar.b1(true, false);
+                break;
+            case 3:
+                om7 om7Var = thcVar.Q1;
+                om7Var.b.s(qf6.M0(2131745549, null), true);
+                break;
+            case 4:
+                om7 om7Var2 = thcVar.Q1;
+                om7Var2.b.s(qf6.M0(2131749431, null), true);
+                break;
+            case 5:
+                thcVar.T0();
+                thcVar.b1(true, false);
+                break;
+            case 6:
+                thcVar.U1.setVisibility(8);
+                break;
+            case 7:
+                ArrayList arrayList = thcVar.Z1;
+                if (arrayList.isEmpty()) {
+                    arrayList.addAll(iw6.d0(thcVar.a).j1);
+                    thcVar.a1(true, true);
+                    break;
+                }
+                break;
+            case 8:
+                thcVar.T0();
+                thcVar.b1(true, false);
+                break;
+            case 9:
+                thcVar.a1(true, true);
+                break;
+            case 10:
+                thcVar.dismiss();
                 break;
             default:
-                shcVar.e2 = (String) obj;
-                opa opaVar = shcVar.l2;
-                ol.r(opaVar);
-                ol.e3(opaVar, 350L);
+                thcVar.T0();
+                thcVar.b1(true, false);
                 break;
         }
     }

@@ -1,64 +1,112 @@
 // default package
 
 import android.content.Context;
-import android.text.Editable;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ImageView;
+import android.widget.ToggleButton;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class c51 extends bw3 {
-    public final /* synthetic */ byte F;
-    public final /* synthetic */ e51 G;
+public final class c51 extends ImageView {
+    public final /* synthetic */ byte a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c51(e51 e51Var, Context context, String str, int i, rtb rtbVar, byte b) {
-        super(context, str, false, false, i, rtbVar);
-        this.F = b;
-        switch (b) {
+    public c51(ow3 ow3Var, Context context) {
+        super(context);
+        this.a = (byte) 1;
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
             case 1:
-                this.G = e51Var;
-                super(context, str, true, false, i, rtbVar);
+                super.dispatchDraw(canvas);
                 break;
             default:
-                this.G = e51Var;
+                super.dispatchDraw(canvas);
                 break;
         }
     }
 
-    @Override // bw3
-    public final void a(boolean z) {
-        wa waVar;
-        wa waVar2;
-        byte b = this.F;
-        e51 e51Var = this.G;
-        switch (b) {
-            case 0:
-                if (z && (waVar = e51Var.a) != null) {
-                    waVar.C0(2);
-                    break;
-                }
+    @Override // android.widget.ImageView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 3:
+                super.onDraw(canvas);
+                invalidate();
                 break;
             default:
-                if (z && (waVar2 = e51Var.a) != null) {
-                    waVar2.C0(3);
-                    break;
-                }
+                super.onDraw(canvas);
                 break;
         }
     }
 
-    @Override // bw3
-    public final void b(Editable editable) {
-        byte b = this.F;
-        e51 e51Var = this.G;
-        switch (b) {
-            case 0:
-                e51Var.n.c(e51Var.s.getText().toString(), e51Var.w.getText().toString());
-                e51Var.g0(true);
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 5:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName(ToggleButton.class.getName());
+                accessibilityNodeInfo.setCheckable(true);
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    accessibilityNodeInfo.setChecked(sharedInstance.isSpeakerphoneOn());
+                    break;
+                }
                 break;
             default:
-                e51Var.n.c(e51Var.s.getText().toString(), e51Var.w.getText().toString());
-                e51Var.g0(true);
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 break;
         }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        float f;
+        float f2;
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                Matrix imageMatrix = getImageMatrix();
+                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+                int measuredHeight = (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom();
+                int intrinsicWidth = getDrawable().getIntrinsicWidth();
+                int intrinsicHeight = getDrawable().getIntrinsicHeight();
+                if (intrinsicWidth * measuredHeight > intrinsicHeight * measuredWidth) {
+                    f = measuredHeight;
+                    f2 = intrinsicHeight;
+                } else {
+                    f = measuredWidth;
+                    f2 = intrinsicWidth;
+                }
+                float f3 = f / f2;
+                imageMatrix.setScale(f3, f3);
+                setImageMatrix(imageMatrix);
+                break;
+            case 1:
+            case 3:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
+                break;
+            case 4:
+                int size = View.MeasureSpec.getSize(i);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ c51(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 }

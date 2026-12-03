@@ -4,42 +4,42 @@ import android.content.Context;
 import com.google.android.gms.tasks.TaskExecutors;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class jye {
-    public static void a(String str, a36 a36Var, z26 z26Var) {
-        b(str, a36Var, z26Var, false);
+    public static void a(String str, c36 c36Var, b36 b36Var) {
+        b(str, c36Var, b36Var, false);
     }
 
-    public static void b(String str, a36 a36Var, z26 z26Var, boolean z) {
+    public static void b(String str, c36 c36Var, b36 b36Var, boolean z) {
         if (z) {
             try {
                 Context context = a.b;
-                synchronized (ok7.b) {
+                synchronized (pk7.b) {
                     try {
-                        ok7.d(context, TaskExecutors.MAIN_THREAD);
+                        pk7.d(context, TaskExecutors.MAIN_THREAD);
                     } finally {
                     }
                 }
             } catch (IllegalStateException e) {
                 if (!z) {
-                    b(str, a36Var, z26Var, true);
+                    b(str, c36Var, b36Var, true);
                     return;
                 } else {
-                    z26Var.l(e);
-                    ue4.g(e, false);
+                    b36Var.l(e);
+                    ve4.g(e, false);
                     return;
                 }
             } catch (Exception e2) {
-                z26Var.l(e2);
-                ue4.g(e2, true);
+                b36Var.l(e2);
+                ve4.g(e2, true);
                 return;
             } catch (Throwable th) {
-                z26Var.l(null);
-                ue4.g(th, false);
+                b36Var.l(null);
+                ve4.g(th, false);
                 return;
             }
         }
-        kye.a().c(str).addOnSuccessListener(new n35((Object) a36Var, (byte) 20)).addOnFailureListener(new n35((Object) z26Var, (byte) 21));
+        kye.a().c(str).addOnSuccessListener(new p35((Object) c36Var, (byte) 20)).addOnFailureListener(new p35((Object) b36Var, (byte) 21));
     }
 }

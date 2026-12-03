@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class xaf {
     public static int a(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
@@ -43,7 +43,7 @@ public abstract class xaf {
         if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
             return i <= 256 ? new byte[i] : i <= 65536 ? new short[i] : new int[i];
         }
-        nf6.i(cn9.k(i, "must be power of 2 between 2^1 and 2^30: "));
+        pf6.i(ep9.j(i, "must be power of 2 between 2^1 and 2^30: "));
         return null;
     }
 

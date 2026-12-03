@@ -1,6 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.util.SparseArray;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface hd9 {
+public final class hd9 {
+    public final SparseArray a = new SparseArray();
+    public int b = 0;
+
+    public final void a() {
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.a;
+            if (i >= sparseArray.size()) {
+                return;
+            }
+            ((gd9) sparseArray.valueAt(i)).a.clear();
+            i++;
+        }
+    }
+
+    public final gd9 b(int i) {
+        SparseArray sparseArray = this.a;
+        gd9 gd9Var = (gd9) sparseArray.get(i);
+        if (gd9Var != null) {
+            return gd9Var;
+        }
+        gd9 gd9Var2 = new gd9();
+        sparseArray.put(i, gd9Var2);
+        return gd9Var2;
+    }
 }

@@ -5,28 +5,28 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class c5f {
-    public static xy9 a(Bundle bundle, Bundle bundle2) {
+    public static yy9 a(Bundle bundle, Bundle bundle2) {
         if (bundle == null) {
             if (bundle2 == null) {
-                return new xy9();
+                return new yy9();
             }
             HashMap hashMap = new HashMap();
             for (String str : bundle2.keySet()) {
                 str.getClass();
                 hashMap.put(str, bundle2.get(str));
             }
-            return new xy9(hashMap);
+            return new yy9(hashMap);
         }
-        ClassLoader classLoader = xy9.class.getClassLoader();
+        ClassLoader classLoader = yy9.class.getClassLoader();
         classLoader.getClass();
         bundle.setClassLoader(classLoader);
         ArrayList parcelableArrayList = bundle.getParcelableArrayList("keys");
         ArrayList parcelableArrayList2 = bundle.getParcelableArrayList("values");
         if (parcelableArrayList == null || parcelableArrayList2 == null || parcelableArrayList.size() != parcelableArrayList2.size()) {
-            jnb.g("Invalid bundle passed as restored state");
+            knb.g("Invalid bundle passed as restored state");
             return null;
         }
         LinkedHashMap linkedHashMap = new LinkedHashMap();
@@ -36,6 +36,6 @@ public abstract class c5f {
             obj.getClass();
             linkedHashMap.put((String) obj, parcelableArrayList2.get(i));
         }
-        return new xy9(linkedHashMap);
+        return new yy9(linkedHashMap);
     }
 }

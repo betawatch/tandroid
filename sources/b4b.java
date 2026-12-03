@@ -1,32 +1,42 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b4b implements lqa {
+public final /* synthetic */ class b4b implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ u45 b;
+    public final /* synthetic */ u4b b;
 
-    public /* synthetic */ b4b(u45 u45Var, byte b) {
+    public /* synthetic */ b4b(u4b u4bVar, byte b) {
         this.a = b;
-        this.b = u45Var;
+        this.b = u4bVar;
     }
 
-    @Override // lqa
-    public final void d(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        e Q;
+        e Q2;
         byte b = this.a;
-        u45 u45Var = this.b;
+        u4b u4bVar = this.b;
         switch (b) {
             case 0:
-                lc9 lc9Var = (lc9) recyclerView;
-                rl0.a(lc9Var, canvas, rectF, lc9Var, u45Var);
+                if (u4bVar.e > 0 && (Q = LaunchActivity.Q()) != null) {
+                    zg0 zg0Var = new zg0();
+                    zg0Var.a = true;
+                    Q.showAsSheet(new f5b(), zg0Var);
+                    break;
+                }
                 break;
             default:
-                lc9 lc9Var2 = (lc9) recyclerView;
-                rl0.a(lc9Var2, canvas, rectF, lc9Var2, u45Var);
+                if (u4bVar.e > 0 && (Q2 = LaunchActivity.Q()) != null) {
+                    zg0 zg0Var2 = new zg0();
+                    zg0Var2.a = true;
+                    Q2.showAsSheet(new f5b(), zg0Var2);
+                    break;
+                }
                 break;
         }
     }

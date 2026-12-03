@@ -1,77 +1,40 @@
 // default package
 
-import android.app.Activity;
-import android.app.Dialog;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class tgb extends e {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nhb b;
+public final class tgb extends du3 {
+    public final /* synthetic */ ohb c0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tgb(nhb nhbVar, byte b) {
-        super(null);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = nhbVar;
-                super(null);
-                this.currentAccount = nhbVar.c;
-                break;
-            default:
-                this.b = nhbVar;
-                break;
+    public tgb(ohb ohbVar, Context context, boolean z) {
+        super(context, z);
+        this.c0 = ohbVar;
+    }
+
+    @Override // du3
+    public final void k0(boolean z) {
+        ohb ohbVar = this.c0;
+        ohbVar.p1.b(ohbVar.d1.getText());
+        ohbVar.p1.a(false, z, ohbVar.l0);
+    }
+
+    @Override // org.telegram.messenger.camera.CameraView
+    public final void receivedAmplitude(double d) {
+        eb9 eb9Var = this.c0.P0;
+        if (eb9Var != null) {
+            eb9Var.h0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e, su5
-    public final Activity getParentActivity() {
-        byte b = this.a;
-        nhb nhbVar = this.b;
-        switch (b) {
-        }
-        return nhbVar.b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final rtb getResourceProvider() {
-        byte b = this.a;
-        nhb nhbVar = this.b;
-        switch (b) {
-            case 0:
-                return new nv0(nhbVar.a, (byte) 8);
-            default:
-                return new nv0(nhbVar.a, (byte) 9);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean presentFragment(e eVar) {
-        switch (this.a) {
-            case 0:
-                this.b.T();
-                return false;
-            default:
-                return super.presentFragment(eVar);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final Dialog showDialog(Dialog dialog) {
-        switch (this.a) {
-            case 1:
-                dialog.show();
-                return dialog;
-            default:
-                return super.showDialog(dialog);
-        }
+    @Override // du3, org.telegram.messenger.camera.CameraView
+    public final void toggleDual() {
+        super.toggleDual();
+        ohb ohbVar = this.c0;
+        ohbVar.G0.setValue(isDual());
+        ohbVar.G0.setContentDescription(qf6.M0(isDual() ? 2131754882 : 2131754883, null));
+        ohbVar.e0(ohbVar.B());
     }
 }

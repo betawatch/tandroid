@@ -1,27 +1,107 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class zl7 {
-    public final m7c a;
-    public final v7c b;
-    public final u7c c;
-    public final dcc d;
-    public final boolean e;
-    public final boolean f;
-    public int g;
-    public cr4 h;
+public final class zl7 implements k4a {
+    public final long a;
+    public final am7[] b;
+    public final int c;
 
-    public zl7(m7c m7cVar, v7c v7cVar, u7c u7cVar) {
-        this.a = m7cVar;
-        this.b = v7cVar;
-        this.c = u7cVar;
-        int i = m7cVar.b;
-        cr4 cr4Var = m7cVar.g;
-        this.e = i == 2;
-        this.f = Objects.equals(cr4Var.t, "application/x-itut-t35");
-        this.d = "audio/true-hd".equals(cr4Var.t) ? new dcc() : null;
+    public zl7(long j, am7[] am7VarArr, int i) {
+        this.a = j;
+        this.b = am7VarArr;
+        this.c = i;
+    }
+
+    @Override // k4a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // k4a
+    public final boolean d() {
+        return false;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:26:0x005f  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00a5  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x00ab  */
+    @Override // k4a
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final j4a e(long j) {
+        long j2;
+        long j3;
+        long j4;
+        long j5;
+        int i;
+        int b;
+        am7[] am7VarArr = this.b;
+        int length = am7VarArr.length;
+        m4a m4aVar = m4a.c;
+        if (length == 0) {
+            return new j4a(m4aVar, m4aVar);
+        }
+        int i2 = this.c;
+        if (i2 != -1) {
+            w7c w7cVar = am7VarArr[i2].b;
+            int a = w7cVar.a(j);
+            if (a == -1) {
+                a = w7cVar.b(j);
+            }
+            long[] jArr = w7cVar.c;
+            long[] jArr2 = w7cVar.f;
+            if (a == -1) {
+                return new j4a(m4aVar, m4aVar);
+            }
+            j3 = jArr2[a];
+            j2 = jArr[a];
+            if (j3 < j && a < w7cVar.b - 1 && (b = w7cVar.b(j)) != -1 && b != a) {
+                j5 = jArr2[b];
+                j4 = jArr[b];
+                long j6 = j2;
+                for (i = 0; i < am7VarArr.length; i++) {
+                    if (i != i2) {
+                        w7c w7cVar2 = am7VarArr[i].b;
+                        long[] jArr3 = w7cVar2.c;
+                        int a2 = w7cVar2.a(j3);
+                        if (a2 == -1) {
+                            a2 = w7cVar2.b(j3);
+                        }
+                        if (a2 != -1) {
+                            j6 = Math.min(jArr3[a2], j6);
+                        }
+                        if (j5 != -9223372036854775807L) {
+                            int a3 = w7cVar2.a(j5);
+                            if (a3 == -1) {
+                                a3 = w7cVar2.b(j5);
+                            }
+                            if (a3 != -1) {
+                                j4 = Math.min(jArr3[a3], j4);
+                            }
+                        }
+                    }
+                }
+                m4a m4aVar2 = new m4a(j3, j6);
+                return j5 != -9223372036854775807L ? new j4a(m4aVar2, m4aVar2) : new j4a(m4aVar2, new m4a(j5, j4));
+            }
+        } else {
+            j2 = Long.MAX_VALUE;
+            j3 = j;
+        }
+        j4 = -1;
+        j5 = -9223372036854775807L;
+        long j62 = j2;
+        while (i < am7VarArr.length) {
+        }
+        m4a m4aVar22 = new m4a(j3, j62);
+        if (j5 != -9223372036854775807L) {
+        }
+    }
+
+    @Override // k4a
+    public final long h() {
+        return this.a;
     }
 }

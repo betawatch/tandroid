@@ -1,79 +1,53 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.KeyEvent;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v47 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ KeyEvent.Callback g;
+public final /* synthetic */ class v47 implements RequestDelegate {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ v47(KeyEvent.Callback callback, float f, float f2, float f3, float f4, int i, byte b) {
-        this.a = b;
-        this.g = callback;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
-        this.f = i;
+    public /* synthetic */ v47(d57 d57Var, boolean z, u47 u47Var, String str, boolean z2) {
+        this.d = d57Var;
+        this.b = z;
+        this.e = u47Var;
+        this.f = str;
+        this.c = z2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        int i = this.f;
-        float f = this.e;
-        float f2 = this.d;
-        float f3 = this.c;
-        float f4 = this.b;
-        KeyEvent.Callback callback = this.g;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
         switch (b) {
             case 0:
-                a57 a57Var = (a57) callback;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a57Var.y = floatValue;
-                float A = ig4.A(1.0f, f4, floatValue, f4);
-                z47 z47Var = a57Var.E;
-                z47Var.setScaleX(A);
-                z47Var.setScaleY(A);
-                z47Var.setTranslationX((1.0f - a57Var.y) * f3);
-                z47Var.setTranslationY((1.0f - a57Var.y) * f2);
-                int i2 = (int) ((1.0f - a57Var.y) * f);
-                a57Var.h.N(i2, i2);
-                float a = yze.a((a57Var.y * 2.0f) - 1.0f, 0.0f, 1.0f);
-                a57Var.c.setAlpha((int) (a * 255.0f));
-                a57Var.d.setAlpha(a);
-                a57Var.e.setAlpha(a);
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = a57Var.f;
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((1.0f - a57Var.y) * i);
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(a);
-                BitmapDrawable bitmapDrawable = a57Var.x;
-                if (bitmapDrawable != null) {
-                    bitmapDrawable.setAlpha((int) (a57Var.y * 255.0f));
-                }
-                a57Var.n.setAlpha(a);
+                d57 d57Var = (d57) obj3;
+                d57Var.getClass();
+                pl.e3(new cv6(d57Var, this.b, (u47) obj2, (String) obj, tL_error, tLObject, this.c));
                 break;
             default:
-                i0d i0dVar = (i0d) callback;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                j63 j63Var = j63.h;
-                float interpolation = j63Var.getInterpolation(floatValue2);
-                float interpolation2 = j63Var.getInterpolation(Math.min(1.0f, (floatValue2 * 320.0f) / 120.0f));
-                i0dVar.d.setAlpha(((f3 - f4) * interpolation2) + f4);
-                i0dVar.f.setAlpha(((f - f2) * interpolation2) + f2);
-                FrameLayout frameLayout = i0dVar.e;
-                frameLayout.getLayoutParams().width = Math.round(((i0dVar.E - i) * interpolation) + i);
-                frameLayout.requestLayout();
+                q0b q0bVar = (q0b) obj3;
+                q0bVar.getClass();
+                pl.e3(new cv6(q0bVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (TL_stars.saveStarGift) obj));
                 break;
         }
+    }
+
+    public /* synthetic */ v47(q0b q0bVar, boolean z, TLRPC.Document document, boolean z2, TL_stars.saveStarGift savestargift) {
+        this.d = q0bVar;
+        this.b = z;
+        this.e = document;
+        this.c = z2;
+        this.f = savestargift;
     }
 }

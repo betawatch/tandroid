@@ -1,14 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public enum c2c extends p2c {
+public enum c2c extends q2c {
     public c2c() {
-        super("Rawtext", 4);
+        super("AfterDoctypePublicIdentifier", 58);
     }
 
-    @Override // p2c
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        p2c.d(zzbVar, jl1Var, this, p2c.y);
+    @Override // q2c
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        char d = kl1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            a0cVar.c = q2c.x0;
+            return;
+        }
+        if (d == '\"') {
+            a0cVar.m(this);
+            a0cVar.c = q2c.A0;
+            return;
+        }
+        if (d == '\'') {
+            a0cVar.m(this);
+            a0cVar.c = q2c.B0;
+            return;
+        }
+        l0c l0cVar = q2c.a;
+        if (d == '>') {
+            a0cVar.j();
+            a0cVar.c = l0cVar;
+        } else if (d != 65535) {
+            a0cVar.m(this);
+            a0cVar.c = q2c.D0;
+        } else {
+            a0cVar.l(this);
+            a0cVar.j();
+            a0cVar.c = l0cVar;
+        }
     }
 }

@@ -21,49 +21,49 @@ import javax.crypto.Mac;
 import javax.crypto.NoSuchPaddingException;
 import javax.crypto.SecretKey;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class sme {
-    public static fk0 a() {
+    public static gk0 a() {
         try {
             KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
             keyStore.load(null);
-            KeyGenParameterSpec.Builder b = g63.b("androidxBiometric", 3);
-            g63.d(b);
-            g63.e(b);
+            KeyGenParameterSpec.Builder b = h63.b("androidxBiometric", 3);
+            h63.d(b);
+            h63.e(b);
             KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
-            g63.c(keyGenerator, g63.a(b));
+            h63.c(keyGenerator, h63.a(b));
             keyGenerator.generateKey();
             SecretKey secretKey = (SecretKey) keyStore.getKey("androidxBiometric", null);
             Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
             cipher.init(1, secretKey);
-            return new fk0(cipher);
+            return new gk0(cipher);
         } catch (IOException | InvalidAlgorithmParameterException | InvalidKeyException | KeyStoreException | NoSuchAlgorithmException | NoSuchProviderException | UnrecoverableKeyException | CertificateException | NoSuchPaddingException e) {
             Log.w("CryptoObjectUtils", "Failed to create fake crypto object.", e);
             return null;
         }
     }
 
-    public static BiometricPrompt.CryptoObject b(fk0 fk0Var) {
+    public static BiometricPrompt.CryptoObject b(gk0 gk0Var) {
         IdentityCredential identityCredential;
-        if (fk0Var == null) {
+        if (gk0Var == null) {
             return null;
         }
-        Cipher cipher = fk0Var.b;
+        Cipher cipher = gk0Var.b;
         if (cipher != null) {
-            return h63.b(cipher);
+            return i63.b(cipher);
         }
-        Signature signature = fk0Var.a;
+        Signature signature = gk0Var.a;
         if (signature != null) {
-            return h63.a(signature);
+            return i63.a(signature);
         }
-        Mac mac = fk0Var.c;
+        Mac mac = gk0Var.c;
         if (mac != null) {
-            return h63.c(mac);
+            return i63.c(mac);
         }
-        if (Build.VERSION.SDK_INT < 30 || (identityCredential = fk0Var.d) == null) {
+        if (Build.VERSION.SDK_INT < 30 || (identityCredential = gk0Var.d) == null) {
             return null;
         }
-        return i63.a(identityCredential);
+        return j63.a(identityCredential);
     }
 }

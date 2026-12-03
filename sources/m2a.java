@@ -1,26 +1,57 @@
 // default package
 
 import android.app.Activity;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class m2a extends jm3 {
-    public final /* synthetic */ yk3 l0;
+public final class m2a extends t8b {
+    public final /* synthetic */ byte L;
+    public final /* synthetic */ zk3 M;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m2a(yk3 yk3Var, lc9 lc9Var, Activity activity, int i, int i2) {
-        super(lc9Var, activity, i, i2, false, null);
-        this.l0 = yk3Var;
+    public /* synthetic */ m2a(zk3 zk3Var, Activity activity, mn4 mn4Var, byte b) {
+        super(activity, mn4Var, 1, null);
+        this.L = b;
+        this.M = zk3Var;
     }
 
-    @Override // kfc
-    public final void O(boolean z) {
-        ArrayList arrayList;
-        super.O(z);
-        l2a l2aVar = this.l0.o0;
-        l2aVar.e(this.c0 || this.d0 || (arrayList = this.W) == null || !arrayList.isEmpty(), z);
-        l2aVar.d.setText(of6.M0(2131747885, null));
-        l2aVar.e.setVisibility(8);
+    @Override // t8b, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.L;
+        zk3 zk3Var = this.M;
+        switch (b) {
+            case 0:
+                if (zk3Var.P0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
+            case 1:
+                if (zk3Var.P0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
+            case 2:
+                if (zk3Var.P0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
+            default:
+                if (zk3Var.P0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
+        }
     }
 }

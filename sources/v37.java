@@ -1,19 +1,34 @@
 // default package
 
-import java.io.IOException;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class v37 implements lv2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xp b;
+    public final /* synthetic */ ke6 c;
+    public final /* synthetic */ hx6 d;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public interface v37 {
-    void O(int i, r37 r37Var, ie6 ie6Var, fx6 fx6Var, int i2);
+    public /* synthetic */ v37(xp xpVar, ke6 ke6Var, hx6 hx6Var, byte b) {
+        this.a = b;
+        this.b = xpVar;
+        this.c = ke6Var;
+        this.d = hx6Var;
+    }
 
-    void j(int i, r37 r37Var, fx6 fx6Var);
-
-    void k(int i, r37 r37Var, fx6 fx6Var);
-
-    void s(int i, r37 r37Var, ie6 ie6Var, fx6 fx6Var);
-
-    void u(int i, r37 r37Var, ie6 ie6Var, fx6 fx6Var);
-
-    void w(int i, r37 r37Var, ie6 ie6Var, fx6 fx6Var, IOException iOException, boolean z);
+    @Override // lv2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        hx6 hx6Var = this.d;
+        ke6 ke6Var = this.c;
+        xp xpVar = this.b;
+        x37 x37Var = (x37) obj;
+        switch (b) {
+            case 0:
+                x37Var.u(xpVar.b, (t37) xpVar.c, ke6Var, hx6Var);
+                break;
+            default:
+                x37Var.s(xpVar.b, (t37) xpVar.c, ke6Var, hx6Var);
+                break;
+        }
+    }
 }

@@ -1,26 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class po5 {
-    public final vtb a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
+    public final e a;
+    public boolean b;
+    public boolean c;
+    public boolean d = true;
     public boolean e;
-    public sg h;
-    public tv1 i;
-    public tv1 j;
-    public wv1 k;
-    public zv1 m;
-    public boolean f = true;
-    public boolean g = true;
-    public short l = 200;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public boolean g;
 
-    public po5(vtb vtbVar, int i, boolean z, boolean z2) {
-        this.a = vtbVar;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
+    public po5(e eVar) {
+        this.a = eVar;
     }
 }

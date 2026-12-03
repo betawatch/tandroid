@@ -17,19 +17,19 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ucd extends v35 implements gdd {
-    public lmb E;
-    public final bt F;
+public final class ucd extends x35 implements gdd {
+    public mmb E;
+    public final ct F;
     public Set G;
-    public final yf4 H;
-    public final bt I;
-    public final lv5 J;
-    public final zo3 K;
+    public final ag4 H;
+    public final ct I;
+    public final nv5 J;
+    public final ap3 K;
     public final ArrayList L;
     public Integer M;
-    public final m17 N;
+    public final o17 N;
     public final ReentrantLock b;
     public final led c;
     public hdd d;
@@ -41,66 +41,66 @@ public final class ucd extends v35 implements gdd {
     public final int s;
     public final short w;
     public final scd x;
-    public final r35 y;
+    public final t35 y;
 
-    public ucd(Context context, ReentrantLock reentrantLock, Looper looper, yf4 yf4Var, bt btVar, ArrayList arrayList, ArrayList arrayList2, bt btVar2, int i, ArrayList arrayList3) {
-        r35 r35Var = r35.e;
-        lv5 lv5Var = vdd.a;
+    public ucd(Context context, ReentrantLock reentrantLock, Looper looper, ag4 ag4Var, ct ctVar, ArrayList arrayList, ArrayList arrayList2, ct ctVar2, int i, ArrayList arrayList3) {
+        t35 t35Var = t35.e;
+        nv5 nv5Var = vdd.a;
         this.d = null;
         this.n = new LinkedList();
         this.s = 120000;
         this.w = (short) 5000;
         this.G = new HashSet();
-        this.K = new zo3((byte) 13);
+        this.K = new ap3((byte) 13);
         this.M = null;
-        xc9 xc9Var = new xc9((Object) this, (byte) 20);
+        yc9 yc9Var = new yc9((Object) this, (byte) 20);
         this.f = context;
         this.b = reentrantLock;
-        this.c = new led(looper, xc9Var);
+        this.c = new led(looper, yc9Var);
         this.h = looper;
         int i2 = 0;
         this.x = new scd(this, looper, (byte) 0);
-        this.y = r35Var;
+        this.y = t35Var;
         this.e = -1;
-        this.I = btVar;
-        this.F = btVar2;
+        this.I = ctVar;
+        this.F = ctVar2;
         this.L = arrayList3;
-        this.N = new m17((byte) 2);
+        this.N = new o17((byte) 2);
         int size = arrayList.size();
         int i3 = 0;
         while (i3 < size) {
             Object obj = arrayList.get(i3);
             i3++;
-            t35 t35Var = (t35) obj;
+            v35 v35Var = (v35) obj;
             led ledVar = this.c;
             ledVar.getClass();
-            u2f.h(t35Var);
+            u2f.h(v35Var);
             synchronized (ledVar.r) {
                 ArrayList arrayList4 = ledVar.b;
-                if (arrayList4.contains(t35Var)) {
-                    String valueOf = String.valueOf(t35Var);
+                if (arrayList4.contains(v35Var)) {
+                    String valueOf = String.valueOf(v35Var);
                     StringBuilder sb = new StringBuilder(valueOf.length() + 62);
                     sb.append("registerConnectionCallbacks(): listener ");
                     sb.append(valueOf);
                     sb.append(" is already registered");
                     Log.w("GmsClientEvents", sb.toString());
                 } else {
-                    arrayList4.add(t35Var);
+                    arrayList4.add(v35Var);
                 }
             }
             if (ledVar.a.p()) {
-                ke9 ke9Var = ledVar.n;
-                ke9Var.sendMessage(ke9Var.obtainMessage(1, t35Var));
+                le9 le9Var = ledVar.n;
+                le9Var.sendMessage(le9Var.obtainMessage(1, v35Var));
             }
         }
         int size2 = arrayList2.size();
         while (i2 < size2) {
             Object obj2 = arrayList2.get(i2);
             i2++;
-            this.c.a((u35) obj2);
+            this.c.a((w35) obj2);
         }
-        this.H = yf4Var;
-        this.J = lv5Var;
+        this.H = ag4Var;
+        this.J = nv5Var;
     }
 
     public static int g(Collection collection, boolean z) {
@@ -108,9 +108,9 @@ public final class ucd extends v35 implements gdd {
         boolean z2 = false;
         boolean z3 = false;
         while (it.hasNext()) {
-            m35 m35Var = (m35) it.next();
-            z2 |= m35Var.w();
-            z3 |= m35Var instanceof ifd;
+            o35 o35Var = (o35) it.next();
+            z2 |= o35Var.w();
+            z3 |= o35Var instanceof ifd;
         }
         if (z2) {
             return (z3 && z) ? 2 : 1;
@@ -118,13 +118,13 @@ public final class ucd extends v35 implements gdd {
         return 3;
     }
 
-    @Override // v35
+    @Override // x35
     public final boolean a(efd efdVar) {
         hdd hddVar = this.d;
         return hddVar != null && hddVar.b(efdVar);
     }
 
-    @Override // v35
+    @Override // x35
     public final void b() {
         hdd hddVar = this.d;
         if (hddVar != null) {
@@ -190,13 +190,13 @@ public final class ucd extends v35 implements gdd {
             Set set = (Set) this.K.b;
             Iterator it = set.iterator();
             while (it.hasNext()) {
-                ((xb6) it.next()).b = null;
+                ((zb6) it.next()).b = null;
             }
             set.clear();
-            LinkedList<hh0> linkedList = this.n;
-            for (hh0 hh0Var : linkedList) {
-                hh0Var.g.set(null);
-                hh0Var.c();
+            LinkedList<ih0> linkedList = this.n;
+            for (ih0 ih0Var : linkedList) {
+                ih0Var.g.set(null);
+                ih0Var.c();
             }
             linkedList.clear();
             if (this.d != null) {
@@ -220,34 +220,34 @@ public final class ucd extends v35 implements gdd {
         scd scdVar = this.x;
         scdVar.removeMessages(2);
         scdVar.removeMessages(1);
-        lmb lmbVar = this.E;
-        if (lmbVar != null) {
-            lmbVar.b();
+        mmb mmbVar = this.E;
+        if (mmbVar != null) {
+            mmbVar.b();
             this.E = null;
         }
         return true;
     }
 
     @Override // gdd
-    public final void f(ru2 ru2Var) {
-        r35 r35Var = this.y;
+    public final void f(su2 su2Var) {
+        t35 t35Var = this.y;
         Context context = this.f;
-        int i = ru2Var.b;
-        r35Var.getClass();
-        int i2 = l45.e;
-        if (!(i == 18 ? true : i == 1 ? l45.d(context) : false)) {
+        int i = su2Var.b;
+        t35Var.getClass();
+        int i2 = n45.e;
+        if (!(i == 18 ? true : i == 1 ? n45.d(context) : false)) {
             e();
         }
         if (this.r) {
             return;
         }
         led ledVar = this.c;
-        ke9 ke9Var = ledVar.n;
-        if (Looper.myLooper() != ke9Var.getLooper()) {
-            jnb.g("onConnectionFailure must only be called on the Handler thread");
+        le9 le9Var = ledVar.n;
+        if (Looper.myLooper() != le9Var.getLooper()) {
+            knb.g("onConnectionFailure must only be called on the Handler thread");
             return;
         }
-        ke9Var.removeMessages(1);
+        le9Var.removeMessages(1);
         synchronized (ledVar.r) {
             ArrayList arrayList = ledVar.d;
             ArrayList arrayList2 = new ArrayList(arrayList);
@@ -258,11 +258,11 @@ public final class ucd extends v35 implements gdd {
             while (i4 < size) {
                 Object obj = arrayList2.get(i4);
                 i4++;
-                u35 u35Var = (u35) obj;
+                w35 w35Var = (w35) obj;
                 if (!ledVar.e || atomicInteger.get() != i3) {
                     break;
-                } else if (arrayList.contains(u35Var)) {
-                    u35Var.onConnectionFailed(ru2Var);
+                } else if (arrayList.contains(w35Var)) {
+                    w35Var.onConnectionFailed(su2Var);
                 }
             }
         }
@@ -276,14 +276,14 @@ public final class ucd extends v35 implements gdd {
             LinkedList linkedList = this.n;
             if (linkedList.isEmpty()) {
                 led ledVar = this.c;
-                ke9 ke9Var = ledVar.n;
-                if (Looper.myLooper() != ke9Var.getLooper()) {
-                    jnb.g("onConnectionSuccess must only be called on the Handler thread");
+                le9 le9Var = ledVar.n;
+                if (Looper.myLooper() != le9Var.getLooper()) {
+                    knb.g("onConnectionSuccess must only be called on the Handler thread");
                     return;
                 }
                 synchronized (ledVar.r) {
                     u2f.k(!ledVar.h);
-                    ke9Var.removeMessages(1);
+                    le9Var.removeMessages(1);
                     ledVar.h = true;
                     ArrayList arrayList = ledVar.c;
                     u2f.k(arrayList.isEmpty());
@@ -295,11 +295,11 @@ public final class ucd extends v35 implements gdd {
                     while (i2 < size) {
                         Object obj = arrayList2.get(i2);
                         i2++;
-                        t35 t35Var = (t35) obj;
+                        v35 v35Var = (v35) obj;
                         if (!ledVar.e || !ledVar.a.p() || atomicInteger.get() != i) {
                             break;
-                        } else if (!arrayList.contains(t35Var)) {
-                            t35Var.onConnected(bundle);
+                        } else if (!arrayList.contains(v35Var)) {
+                            v35Var.onConnected(bundle);
                         }
                     }
                     arrayList.clear();
@@ -307,11 +307,11 @@ public final class ucd extends v35 implements gdd {
                 }
                 return;
             }
-            hh0 hh0Var = (hh0) linkedList.remove();
-            bt btVar = this.F;
-            mo moVar = hh0Var.p;
-            boolean containsKey = btVar.containsKey(hh0Var.o);
-            String str = moVar != null ? moVar.c : "the API";
+            ih0 ih0Var = (ih0) linkedList.remove();
+            ct ctVar = this.F;
+            no noVar = ih0Var.p;
+            boolean containsKey = ctVar.containsKey(ih0Var.o);
+            String str = noVar != null ? noVar.c : "the API";
             StringBuilder sb = new StringBuilder(str.length() + 65);
             sb.append("GoogleApiClient is not configured to use ");
             sb.append(str);
@@ -326,17 +326,17 @@ public final class ucd extends v35 implements gdd {
                 }
                 if (this.r) {
                     LinkedList linkedList2 = this.n;
-                    linkedList2.add(hh0Var);
+                    linkedList2.add(ih0Var);
                     while (!linkedList2.isEmpty()) {
-                        hh0 hh0Var2 = (hh0) linkedList2.remove();
-                        m17 m17Var = this.N;
-                        ((Set) m17Var.b).add(hh0Var2);
-                        hh0Var2.g.set((sdd) m17Var.c);
-                        hh0Var2.o(Status.h);
+                        ih0 ih0Var2 = (ih0) linkedList2.remove();
+                        o17 o17Var = this.N;
+                        ((Set) o17Var.b).add(ih0Var2);
+                        ih0Var2.g.set((sdd) o17Var.c);
+                        ih0Var2.o(Status.h);
                     }
                     reentrantLock.unlock();
                 } else {
-                    hddVar.c(hh0Var);
+                    hddVar.c(ih0Var);
                 }
             } finally {
                 this.b.unlock();
@@ -374,14 +374,14 @@ public final class ucd extends v35 implements gdd {
         if (this.d != null) {
             return;
         }
-        bt btVar = this.F;
-        Iterator it = ((vs) btVar.values()).iterator();
+        ct ctVar = this.F;
+        Iterator it = ((ws) ctVar.values()).iterator();
         boolean z = false;
         boolean z2 = false;
         while (it.hasNext()) {
-            m35 m35Var = (m35) it.next();
-            z |= m35Var.w();
-            z2 |= m35Var instanceof ifd;
+            o35 o35Var = (o35) it.next();
+            z |= o35Var.w();
+            z2 |= o35Var instanceof ifd;
         }
         int intValue2 = this.M.intValue();
         ArrayList arrayList = this.L;
@@ -389,51 +389,51 @@ public final class ucd extends v35 implements gdd {
         if (intValue2 == 1) {
             reentrantLock = reentrantLock2;
             if (!z) {
-                jnb.g("SIGN_IN_MODE_REQUIRED cannot be used on a GoogleApiClient that does not contain any authenticated APIs. Use connect() instead.");
+                knb.g("SIGN_IN_MODE_REQUIRED cannot be used on a GoogleApiClient that does not contain any authenticated APIs. Use connect() instead.");
                 return;
             } else {
                 if (z2) {
-                    jnb.g("Cannot use SIGN_IN_MODE_REQUIRED with GOOGLE_SIGN_IN_API. Use connect(SIGN_IN_MODE_OPTIONAL) instead.");
+                    knb.g("Cannot use SIGN_IN_MODE_REQUIRED with GOOGLE_SIGN_IN_API. Use connect(SIGN_IN_MODE_OPTIONAL) instead.");
                     return;
                 }
-                btVar = btVar;
+                ctVar = ctVar;
             }
         } else {
             if (intValue2 == 2 && z) {
-                bt btVar2 = new bt(0);
-                bt btVar3 = new bt(0);
-                Iterator it2 = ((xs) btVar.entrySet()).iterator();
-                m35 m35Var2 = null;
+                ct ctVar2 = new ct(0);
+                ct ctVar3 = new ct(0);
+                Iterator it2 = ((ys) ctVar.entrySet()).iterator();
+                o35 o35Var2 = null;
                 while (it2.hasNext()) {
                     Map.Entry entry = (Map.Entry) it2.next();
-                    m35 m35Var3 = (m35) entry.getValue();
-                    m35 m35Var4 = m35Var3;
-                    m35Var4.getClass();
-                    if (true == (m35Var4 instanceof ifd)) {
-                        m35Var2 = m35Var3;
+                    o35 o35Var3 = (o35) entry.getValue();
+                    o35 o35Var4 = o35Var3;
+                    o35Var4.getClass();
+                    if (true == (o35Var4 instanceof ifd)) {
+                        o35Var2 = o35Var3;
                     }
-                    if (m35Var3.w()) {
-                        btVar2.put((ko) entry.getKey(), m35Var3);
+                    if (o35Var3.w()) {
+                        ctVar2.put((lo) entry.getKey(), o35Var3);
                     } else {
-                        btVar3.put((ko) entry.getKey(), m35Var3);
+                        ctVar3.put((lo) entry.getKey(), o35Var3);
                     }
                 }
-                u2f.j("CompositeGoogleApiClient should not be used without any APIs that require sign-in.", !btVar2.isEmpty());
-                bt btVar4 = new bt(0);
-                bt btVar5 = new bt(0);
-                bt btVar6 = this.I;
-                Iterator it3 = ((zs) btVar6.keySet()).iterator();
+                u2f.j("CompositeGoogleApiClient should not be used without any APIs that require sign-in.", !ctVar2.isEmpty());
+                ct ctVar4 = new ct(0);
+                ct ctVar5 = new ct(0);
+                ct ctVar6 = this.I;
+                Iterator it3 = ((at) ctVar6.keySet()).iterator();
                 while (it3.hasNext()) {
-                    mo moVar = (mo) it3.next();
-                    ko koVar = moVar.b;
-                    if (btVar2.containsKey(koVar)) {
-                        btVar4.put(moVar, (Boolean) btVar6.get(moVar));
+                    no noVar = (no) it3.next();
+                    lo loVar = noVar.b;
+                    if (ctVar2.containsKey(loVar)) {
+                        ctVar4.put(noVar, (Boolean) ctVar6.get(noVar));
                     } else {
-                        if (!btVar3.containsKey(koVar)) {
-                            jnb.g("Each API in the isOptionalMap must have a corresponding client in the clients map.");
+                        if (!ctVar3.containsKey(loVar)) {
+                            knb.g("Each API in the isOptionalMap must have a corresponding client in the clients map.");
                             return;
                         }
-                        btVar5.put(moVar, (Boolean) btVar6.get(moVar));
+                        ctVar5.put(noVar, (Boolean) ctVar6.get(noVar));
                     }
                 }
                 ArrayList arrayList2 = new ArrayList();
@@ -441,23 +441,23 @@ public final class ucd extends v35 implements gdd {
                 int size = arrayList.size();
                 for (int i2 = 0; i2 < size; i2++) {
                     ped pedVar = (ped) arrayList.get(i2);
-                    mo moVar2 = pedVar.a;
-                    if (btVar4.containsKey(moVar2)) {
+                    no noVar2 = pedVar.a;
+                    if (ctVar4.containsKey(noVar2)) {
                         arrayList2.add(pedVar);
                     } else {
-                        if (!btVar5.containsKey(moVar2)) {
-                            jnb.g("Each ClientCallbacks must have a corresponding API in the isOptionalMap");
+                        if (!ctVar5.containsKey(noVar2)) {
+                            knb.g("Each ClientCallbacks must have a corresponding API in the isOptionalMap");
                             return;
                         }
                         arrayList3.add(pedVar);
                     }
                 }
-                this.d = new sed(this.f, this, reentrantLock2, this.h, this.y, btVar2, btVar3, this.H, this.J, m35Var2, arrayList2, arrayList3, btVar4, btVar5);
+                this.d = new sed(this.f, this, reentrantLock2, this.h, this.y, ctVar2, ctVar3, this.H, this.J, o35Var2, arrayList2, arrayList3, ctVar4, ctVar5);
                 return;
             }
             reentrantLock = reentrantLock2;
         }
-        this.d = new zcd(this.f, this, reentrantLock, this.h, this.y, btVar, this.H, this.I, this.J, arrayList, this);
+        this.d = new zcd(this.f, this, reentrantLock, this.h, this.y, ctVar, this.H, this.I, this.J, arrayList, this);
     }
 
     public final void j() {
@@ -474,21 +474,21 @@ public final class ucd extends v35 implements gdd {
                 this.r = true;
                 if (this.E == null) {
                     try {
-                        r35 r35Var = this.y;
+                        t35 t35Var = this.y;
                         Context applicationContext = this.f.getApplicationContext();
                         tcd tcdVar = new tcd(this);
-                        r35Var.getClass();
+                        t35Var.getClass();
                         IntentFilter intentFilter = new IntentFilter("android.intent.action.PACKAGE_ADDED");
                         intentFilter.addDataScheme("package");
-                        lmb lmbVar = new lmb(tcdVar);
-                        ds.n(applicationContext, lmbVar, intentFilter);
-                        lmbVar.b = applicationContext;
-                        if (!l45.d(applicationContext)) {
+                        mmb mmbVar = new mmb(tcdVar);
+                        es.n(applicationContext, mmbVar, intentFilter);
+                        mmbVar.b = applicationContext;
+                        if (!n45.d(applicationContext)) {
                             tcdVar.a();
-                            lmbVar.b();
-                            lmbVar = null;
+                            mmbVar.b();
+                            mmbVar = null;
                         }
-                        this.E = lmbVar;
+                        this.E = mmbVar;
                     } catch (SecurityException unused) {
                     }
                 }
@@ -499,15 +499,15 @@ public final class ucd extends v35 implements gdd {
             i = 1;
         }
         for (BasePendingResult basePendingResult : (BasePendingResult[]) ((Set) this.N.b).toArray(new BasePendingResult[0])) {
-            basePendingResult.e(m17.f);
+            basePendingResult.e(o17.f);
         }
         led ledVar = this.c;
-        ke9 ke9Var = ledVar.n;
-        if (Looper.myLooper() != ke9Var.getLooper()) {
-            jnb.g("onUnintentionalDisconnection must only be called on the Handler thread");
+        le9 le9Var = ledVar.n;
+        if (Looper.myLooper() != le9Var.getLooper()) {
+            knb.g("onUnintentionalDisconnection must only be called on the Handler thread");
             return;
         }
-        ke9Var.removeMessages(1);
+        le9Var.removeMessages(1);
         synchronized (ledVar.r) {
             ledVar.h = true;
             ArrayList arrayList = ledVar.b;
@@ -519,11 +519,11 @@ public final class ucd extends v35 implements gdd {
             while (i3 < size) {
                 Object obj = arrayList2.get(i3);
                 i3++;
-                t35 t35Var = (t35) obj;
+                v35 v35Var = (v35) obj;
                 if (!ledVar.e || atomicInteger.get() != i2) {
                     break;
-                } else if (arrayList.contains(t35Var)) {
-                    t35Var.onConnectionSuspended(i);
+                } else if (arrayList.contains(v35Var)) {
+                    v35Var.onConnectionSuspended(i);
                 }
             }
             ledVar.c.clear();

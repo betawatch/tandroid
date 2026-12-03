@@ -3,76 +3,76 @@
 import android.os.Bundle;
 import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class eod {
-    public static final wk7 a = new wk7((byte) 25);
+    public static final xk7 a = new xk7((byte) 25);
     public static final khe b = new khe();
-    public static final jj5 c = new jj5(25);
+    public static final lj5 c = new lj5(25);
 
-    public static final xy9 a(b43 b43Var) {
-        b43Var.getClass();
-        ez9 ez9Var = (ez9) b43Var.b(a);
-        if (ez9Var == null) {
-            nf6.i("CreationExtras must have a value by `SAVED_STATE_REGISTRY_OWNER_KEY`");
+    public static final yy9 a(c43 c43Var) {
+        c43Var.getClass();
+        fz9 fz9Var = (fz9) c43Var.b(a);
+        if (fz9Var == null) {
+            pf6.i("CreationExtras must have a value by `SAVED_STATE_REGISTRY_OWNER_KEY`");
             return null;
         }
-        tnc tncVar = (tnc) b43Var.b(b);
-        if (tncVar == null) {
-            nf6.i("CreationExtras must have a value by `VIEW_MODEL_STORE_OWNER_KEY`");
+        unc uncVar = (unc) c43Var.b(b);
+        if (uncVar == null) {
+            pf6.i("CreationExtras must have a value by `VIEW_MODEL_STORE_OWNER_KEY`");
             return null;
         }
-        Bundle bundle = (Bundle) b43Var.b(c);
-        String str = (String) b43Var.b(qaf.e);
+        Bundle bundle = (Bundle) c43Var.b(c);
+        String str = (String) c43Var.b(qaf.e);
         if (str == null) {
-            nf6.i("CreationExtras must have a value by `VIEW_MODEL_KEY`");
+            pf6.i("CreationExtras must have a value by `VIEW_MODEL_KEY`");
             return null;
         }
-        dz9 d = ez9Var.g().d();
-        zy9 zy9Var = d instanceof zy9 ? (zy9) d : null;
-        if (zy9Var == null) {
-            jnb.g("enableSavedStateHandles() wasn't called prior to createSavedStateHandle() call");
+        ez9 d = fz9Var.g().d();
+        az9 az9Var = d instanceof az9 ? (az9) d : null;
+        if (az9Var == null) {
+            knb.g("enableSavedStateHandles() wasn't called prior to createSavedStateHandle() call");
             return null;
         }
-        LinkedHashMap linkedHashMap = c(tncVar).b;
-        xy9 xy9Var = (xy9) linkedHashMap.get(str);
-        if (xy9Var != null) {
-            return xy9Var;
+        LinkedHashMap linkedHashMap = c(uncVar).b;
+        yy9 yy9Var = (yy9) linkedHashMap.get(str);
+        if (yy9Var != null) {
+            return yy9Var;
         }
-        Class[] clsArr = xy9.f;
-        zy9Var.a();
-        Bundle bundle2 = zy9Var.c;
+        Class[] clsArr = yy9.f;
+        az9Var.a();
+        Bundle bundle2 = az9Var.c;
         Bundle bundle3 = bundle2 != null ? bundle2.getBundle(str) : null;
-        Bundle bundle4 = zy9Var.c;
+        Bundle bundle4 = az9Var.c;
         if (bundle4 != null) {
             bundle4.remove(str);
         }
-        Bundle bundle5 = zy9Var.c;
+        Bundle bundle5 = az9Var.c;
         if (bundle5 != null && bundle5.isEmpty()) {
-            zy9Var.c = null;
+            az9Var.c = null;
         }
-        xy9 a2 = c5f.a(bundle3, bundle);
+        yy9 a2 = c5f.a(bundle3, bundle);
         linkedHashMap.put(str, a2);
         return a2;
     }
 
-    public static final void b(ez9 ez9Var) {
-        v66 v66Var = ez9Var.m().b;
-        if (v66Var != v66.b && v66Var != v66.c) {
-            nf6.i("Failed requirement.");
-        } else if (ez9Var.g().d() == null) {
-            zy9 zy9Var = new zy9(ez9Var.g(), (tnc) ez9Var);
-            ez9Var.g().f("androidx.lifecycle.internal.SavedStateHandlesProvider", zy9Var);
-            ez9Var.m().a(new hb9(zy9Var, (byte) 2));
+    public static final void b(fz9 fz9Var) {
+        x66 x66Var = fz9Var.m().b;
+        if (x66Var != x66.b && x66Var != x66.c) {
+            pf6.i("Failed requirement.");
+        } else if (fz9Var.g().d() == null) {
+            az9 az9Var = new az9(fz9Var.g(), (unc) fz9Var);
+            fz9Var.g().f("androidx.lifecycle.internal.SavedStateHandlesProvider", az9Var);
+            fz9Var.m().a(new ib9(az9Var, (byte) 2));
         }
     }
 
-    public static final az9 c(tnc tncVar) {
+    public static final bz9 c(unc uncVar) {
         qaf qafVar = new qaf((byte) 25);
-        snc f = tncVar.f();
-        b43 d = tncVar instanceof ii5 ? ((ii5) tncVar).d() : z33.b;
+        tnc f = uncVar.f();
+        c43 d = uncVar instanceof ki5 ? ((ki5) uncVar).d() : a43.b;
         f.getClass();
         d.getClass();
-        return (az9) new xs9(f, qafVar, d).t(be9.a(az9.class), "androidx.lifecycle.internal.SavedStateHandlesVM");
+        return (bz9) new ys9(f, qafVar, d).t(ce9.a(bz9.class), "androidx.lifecycle.internal.SavedStateHandlesVM");
     }
 }

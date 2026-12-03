@@ -1,65 +1,90 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-import org.webrtc.JniCommon;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class p37 extends wxb {
+    public final wxb e;
+    public final as5 f;
+    public final as5 g;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class p37 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-
-    public /* synthetic */ p37(byte b, long j) {
-        this.a = b;
-        this.b = j;
+    public p37(wxb wxbVar, as5 as5Var, as5 as5Var2) {
+        this.e = wxbVar;
+        this.f = as5Var;
+        this.g = as5Var2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                JniCommon.nativeReleaseRef(j);
-                break;
-            case 1:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(bw1.ga(j));
-                    break;
-                }
-                break;
-            case 2:
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    S2.presentFragment(bw1.ga(j));
-                    break;
-                }
-                break;
-            case 3:
-                ak8.d.remove(Long.valueOf(j));
-                break;
-            case 4:
-                e S3 = LaunchActivity.S();
-                if (S3 != null) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", j);
-                    bundle.putBoolean("my_profile", true);
-                    bundle.putBoolean("open_gifts", true);
-                    S3.presentFragment(new ProfileActivity(bundle, null));
-                    break;
-                }
-                break;
-            default:
-                e S4 = LaunchActivity.S();
-                if (S4 != null) {
-                    S4.presentFragment(bw1.ga(j));
-                    break;
-                }
-                break;
+    @Override // wxb
+    public final int a(boolean z) {
+        return this.e.a(z);
+    }
+
+    @Override // wxb
+    public final int b(Object obj) {
+        Object obj2;
+        boolean z = obj instanceof String;
+        wxb wxbVar = this.e;
+        return (!z || (obj2 = ((se9) this.g).n.get(obj)) == null) ? wxbVar.b(obj) : wxbVar.b(obj2);
+    }
+
+    @Override // wxb
+    public final int c(boolean z) {
+        return this.e.c(z);
+    }
+
+    @Override // wxb
+    public final int e(int i, int i2, boolean z) {
+        return this.e.e(i, i2, z);
+    }
+
+    @Override // wxb
+    public final txb f(int i, txb txbVar, boolean z) {
+        String str;
+        String str2;
+        this.e.f(i, txbVar, z);
+        if (z) {
+            Object obj = txbVar.a;
+            as5 as5Var = this.g;
+            if (obj != null && (str2 = (String) as5Var.get(obj)) != null) {
+                txbVar.a = str2;
+            }
+            Object obj2 = txbVar.b;
+            if (obj2 != null && (str = (String) as5Var.get(obj2)) != null) {
+                txbVar.b = str;
+            }
         }
+        return txbVar;
+    }
+
+    @Override // wxb
+    public final int h() {
+        return this.e.h();
+    }
+
+    @Override // wxb
+    public final int k(int i, int i2, boolean z) {
+        return this.e.k(i, i2, z);
+    }
+
+    @Override // wxb
+    public final Object l(int i) {
+        Object l = this.e.l(i);
+        String str = (String) this.g.get(l);
+        return str == null ? l : str;
+    }
+
+    @Override // wxb
+    public final vxb m(int i, vxb vxbVar, long j) {
+        String str;
+        this.e.m(i, vxbVar, j);
+        Object obj = vxbVar.a;
+        if (obj != null && (str = (String) this.f.get(obj)) != null) {
+            vxbVar.a = str;
+        }
+        return vxbVar;
+    }
+
+    @Override // wxb
+    public final int o() {
+        return this.e.o();
     }
 }

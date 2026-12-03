@@ -6,18 +6,18 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.util.Log;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class u8f {
     public static boolean a(Context context, int i) {
         if (b(i, context, "com.google.android.gms")) {
             try {
                 PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
-                p45 a = p45.a(context);
+                r45 a = r45.a(context);
                 if (packageInfo != null) {
-                    if (!p45.b(packageInfo, false)) {
-                        if (p45.b(packageInfo, true)) {
-                            if (!l45.b(a.a)) {
+                    if (!r45.b(packageInfo, false)) {
+                        if (r45.b(packageInfo, true)) {
+                            if (!n45.b(a.a)) {
                                 Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
                                 return false;
                             }

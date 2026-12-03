@@ -1,26 +1,38 @@
 // default package
 
-import java.io.OutputStream;
+import java.nio.ByteBuffer;
+import java.nio.channels.ByteChannel;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class f61 extends OutputStream {
-    public final String toString() {
-        return "ByteStreams.nullOutputStream()";
+public final class f61 implements ByteChannel {
+    public ByteBuffer a;
+
+    @Override // java.nio.channels.Channel
+    public final boolean isOpen() {
+        return true;
     }
 
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr, int i, int i2) {
-        bArr.getClass();
-        v2f.n(i, i2 + i, bArr.length);
+    @Override // java.nio.channels.ReadableByteChannel
+    public final int read(ByteBuffer byteBuffer) {
+        int remaining = byteBuffer.remaining();
+        ByteBuffer byteBuffer2 = this.a;
+        if (byteBuffer2.remaining() <= 0) {
+            return -1;
+        }
+        byteBuffer.put((ByteBuffer) byteBuffer2.duplicate().limit(byteBuffer.remaining() + byteBuffer2.position()));
+        byteBuffer2.position(byteBuffer2.position() + remaining);
+        return remaining;
     }
 
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr) {
-        bArr.getClass();
+    @Override // java.nio.channels.WritableByteChannel
+    public final int write(ByteBuffer byteBuffer) {
+        int remaining = byteBuffer.remaining();
+        this.a.put(byteBuffer);
+        return remaining;
     }
 
-    @Override // java.io.OutputStream
-    public final void write(int i) {
+    @Override // java.nio.channels.Channel, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

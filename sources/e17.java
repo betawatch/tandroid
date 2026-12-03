@@ -1,29 +1,61 @@
 // default package
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
+import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+import android.os.RemoteCallbackList;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public class e17 extends a17 {
-    @Override // a17
-    public final o27 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        o27 o27Var = new o27();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName == null) {
-            g7d.j("package shouldn't be null");
-            return null;
-        }
-        if (TextUtils.isEmpty(packageName)) {
-            nf6.i("packageName should be nonempty");
-            return null;
-        }
-        o27Var.a = new r27(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-        return o27Var;
+public class e17 {
+    public final MediaSession a;
+    public final d17 b;
+    public final n17 c;
+    public final Bundle e;
+    public yk8 g;
+    public ArrayList h;
+    public nx6 i;
+    public byte j;
+    public int k;
+    public b17 l;
+    public p27 m;
+    public final Object d = new Object();
+    public final RemoteCallbackList f = new RemoteCallbackList();
+
+    public e17(Context context, String str, Bundle bundle) {
+        MediaSession a = a(context, str, bundle);
+        this.a = a;
+        d17 d17Var = new d17(this);
+        this.b = d17Var;
+        this.c = new n17(a.getSessionToken(), d17Var);
+        this.e = bundle;
+        a.setFlags(3);
     }
 
-    @Override // a17
-    public final void e(o27 o27Var) {
+    public MediaSession a(Context context, String str, Bundle bundle) {
+        return new MediaSession(context, str);
+    }
+
+    public final b17 b() {
+        b17 b17Var;
+        synchronized (this.d) {
+            b17Var = this.l;
+        }
+        return b17Var;
+    }
+
+    public p27 c() {
+        p27 p27Var;
+        synchronized (this.d) {
+            p27Var = this.m;
+        }
+        return p27Var;
+    }
+
+    public void d(p27 p27Var) {
+        synchronized (this.d) {
+            this.m = p27Var;
+        }
     }
 }

@@ -8,9 +8,9 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.util.Log;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public class WearAuthListenerService extends Service implements ph1 {
+public class WearAuthListenerService extends Service implements qh1 {
     public static final /* synthetic */ int r = 0;
     public ComponentName a;
     public cef b;
@@ -119,19 +119,19 @@ public class WearAuthListenerService extends Service implements ph1 {
         super.onDestroy();
     }
 
-    @Override // ph1
+    @Override // qh1
     public final void a(ypd ypdVar) {
     }
 
-    @Override // ph1
+    @Override // qh1
     public final void b(ypd ypdVar) {
     }
 
-    @Override // ph1
+    @Override // qh1
     public final void c(ypd ypdVar) {
     }
 
-    @Override // ph1
+    @Override // qh1
     public final void d(ypd ypdVar) {
     }
 }

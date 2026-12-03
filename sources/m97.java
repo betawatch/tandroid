@@ -1,43 +1,60 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class m97 extends ld2 {
-    public final /* synthetic */ vr Pd;
+public final class m97 extends qc2 {
+    public int W;
+    public Runnable X;
+    public final /* synthetic */ q97 Y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m97(vr vrVar, Context context, int i, n17 n17Var, rtb rtbVar) {
-        super(context, i, false, n17Var, rtbVar);
-        this.Pd = vrVar;
+    public m97(q97 q97Var, su suVar, stb stbVar) {
+        super(null, suVar, stbVar);
+        this.Y = q97Var;
+        this.W = -1;
     }
 
-    @Override // ld2, gg0, android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        ((o97) this.Pd.d).f.invalidate();
+    @Override // qc2, zd3
+    public final void N() {
+        super.N();
+        Runnable runnable = this.X;
+        if (runnable != null) {
+            pl.r(runnable);
+        }
+        l97 l97Var = new l97(this, (byte) 0);
+        this.X = l97Var;
+        pl.e3(l97Var);
+        q97 q97Var = this.Y;
+        if (q97Var.W) {
+            q97Var.W = false;
+            pl.e3(new l97(this, (byte) 1));
+        }
     }
 
-    @Override // ld2, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        o97 o97Var = (o97) this.Pd.d;
-        int i5 = o97.e0;
-        o97Var.h(this);
+    @Override // qc2
+    public final void V() {
+        w97 w97Var = this.Y.d0;
+        pl.r(w97Var.E);
+        w97Var.E.run();
+        if (this.W == -1) {
+            this.W = es7.f(w97Var.x).p(null, this.W, false);
+        }
+        Runnable runnable = this.X;
+        if (runnable != null) {
+            pl.r(runnable);
+            this.X = null;
+        }
     }
 
-    @Override // ld2
-    public final void z3(s87 s87Var, n87 n87Var, boolean z, boolean z2, boolean z3, boolean z4) {
-        super.z3(s87Var, n87Var, z, z2, z3, z4);
-        o97 o97Var = (o97) this.Pd.d;
-        int i = o97.e0;
-        o97Var.h(this);
-    }
-
-    @Override // ld2, android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        super.invalidate(i, i2, i3, i4);
-        ((o97) this.Pd.d).f.invalidate();
+    @Override // qc2, zd3, xc9
+    public final void g() {
+        super.g();
+        Runnable runnable = this.X;
+        if (runnable != null) {
+            pl.r(runnable);
+        }
+        l97 l97Var = new l97(this, (byte) 2);
+        this.X = l97Var;
+        pl.e3(l97Var);
     }
 }

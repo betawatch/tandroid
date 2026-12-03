@@ -1,23 +1,26 @@
 // default package
 
 import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class xq1 extends em1 {
-    public final /* synthetic */ bw1 z2;
+public final class xq1 extends ob2 {
+    public final /* synthetic */ cw1 N;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xq1(bw1 bw1Var, rtb rtbVar, Activity activity) {
-        super(rtbVar, activity, false);
-        this.z2 = bw1Var;
+    public xq1(cw1 cw1Var, Activity activity, int i, TLRPC.Document document, stb stbVar) {
+        super(activity, i, document, stbVar);
+        this.N = cw1Var;
     }
 
-    @Override // em1, android.view.ViewGroup, android.view.View
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         float y = getY();
-        bw1 bw1Var = this.z2;
-        k0(bw1Var.g1.getY() + y, bw1Var.m1.getBackgroundSizeY());
+        cw1 cw1Var = this.N;
+        float y2 = cw1Var.g1.getY() + y;
+        this.K = cw1Var.m1.getBackgroundSizeY();
+        this.J = y2;
     }
 }

@@ -1,1007 +1,167 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.Build;
-import android.text.Editable;
-import android.text.style.CharacterStyle;
-import android.util.Log;
-import android.view.View;
-import android.webkit.WebView;
-import java.io.Serializable;
-import java.nio.ShortBuffer;
-import java.util.ArrayList;
-import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
-import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
-import org.json.JSONObject;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.tgnet.tl.TL_stories;
-import org.xml.sax.Attributes;
+import java.util.Locale;
+import java.util.Map;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class gl2 implements iz2, v5d, js2, zae, v8c, a40, zz1, f40, c29, fd2, nt5, vz8, yl0, kha, a43 {
-    public final /* synthetic */ byte a;
-    public static final /* synthetic */ gl2 b = new gl2(1);
-    public static final String[] c = new String[0];
-    public static final gl2 d = new gl2(3);
-    public static final /* synthetic */ gl2 e = new gl2(4);
-    public static final /* synthetic */ gl2 f = new gl2(5);
-    public static final gl2 h = new gl2(6);
-    public static final gl2 n = new gl2(7);
-    public static final gl2 r = new gl2(8);
-    public static final gl2 s = new gl2(9);
-    public static final gl2 w = new gl2(10);
-    public static final gl2 x = new gl2(11);
-    public static final gl2 y = new gl2(12);
-    public static final /* synthetic */ gl2 E = new gl2(13);
+public final class gl2 extends rt5 {
+    public static final Pattern e = gp6.n;
 
-    public gl2() {
-        this.a = (byte) 18;
-        if (Build.VERSION.SDK_INT >= 35) {
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00da  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x0177  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x01cf  */
+    @Override // rt5
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final zm6 b() {
+        boolean z;
+        String str;
+        String str2;
+        int i = this.d + 1;
+        this.d = i;
+        gp6 gp6Var = this.a;
+        zz0 zz0Var = gp6Var.i;
+        if (zz0Var == null) {
+            return e("]");
         }
-    }
-
-    public static dz2 X1(Editable editable, int i) {
-        dz2[] dz2VarArr = (dz2[]) editable.getSpans(0, editable.length(), dz2.class);
-        if (dz2VarArr.length == 0) {
-            return null;
+        oqb oqbVar = (oqb) zz0Var.e;
+        boolean z2 = zz0Var.a;
+        if (!zz0Var.c) {
+            gp6Var.i = (zz0) zz0Var.f;
+            return e("]");
         }
-        for (int length = dz2VarArr.length; length > 0; length--) {
-            int i2 = length - 1;
-            if (editable.getSpanFlags(dz2VarArr[i2]) == 17) {
-                dz2 dz2Var = dz2VarArr[i2];
-                if (dz2Var.a == i) {
-                    return dz2Var;
-                }
-            }
-        }
-        return null;
-    }
-
-    public static boolean Y1(boolean z, String str, Editable editable, Attributes attributes) {
-        byte b2;
-        Object obj = null;
-        boolean z2 = false;
-        if (str.startsWith("animated-emoji")) {
-            if (z) {
-                String a = cz2.a("data-document-id", attributes);
-                if (a != null) {
-                    editable.setSpan(new om(Long.parseLong(a), (Paint.FontMetricsInt) null), editable.length(), editable.length(), 17);
-                    return true;
-                }
+        gp6Var.g = i;
+        if (gp6Var.d() == '(') {
+            this.d++;
+            d();
+            gp6 gp6Var2 = this.a;
+            int i2 = this.d;
+            gp6Var2.g = i2;
+            int a = gze.a(i2, gp6Var2.f);
+            if (a == -1) {
+                str = null;
             } else {
-                Object[] spans = editable.getSpans(0, editable.length(), om.class);
-                if (spans.length != 0) {
-                    int length = spans.length;
-                    while (true) {
-                        if (length <= 0) {
-                            break;
+                char d = gp6Var2.d();
+                String str3 = gp6Var2.f;
+                int i3 = gp6Var2.g;
+                String substring = d == '<' ? str3.substring(i3 + 1, a - 1) : str3.substring(i3, a);
+                gp6Var2.g = a;
+                str = x64.a(substring);
+            }
+            this.d = this.a.g;
+            if (str != null) {
+                d();
+                String str4 = this.c;
+                int i4 = this.d;
+                if (e.matcher(str4.substring(i4 - 1, i4)).matches()) {
+                    gp6 gp6Var3 = this.a;
+                    int i5 = this.d;
+                    gp6Var3.g = i5;
+                    int c = gze.c(i5, gp6Var3.f);
+                    if (c == -1) {
+                        str2 = null;
+                    } else {
+                        String substring2 = gp6Var3.f.substring(gp6Var3.g + 1, c - 1);
+                        gp6Var3.g = c;
+                        str2 = x64.a(substring2);
+                    }
+                    this.d = this.a.g;
+                    d();
+                } else {
+                    str2 = null;
+                }
+                gp6 gp6Var4 = this.a;
+                gp6Var4.g = this.d;
+                if (gp6Var4.d() == ')') {
+                    this.d++;
+                    z = true;
+                } else {
+                    this.d = i;
+                    z = false;
+                }
+                if (!z) {
+                    int i6 = this.d;
+                    gp6 gp6Var5 = this.a;
+                    gp6Var5.g = i6;
+                    if (i6 < gp6Var5.f.length() && gp6Var5.f.charAt(gp6Var5.g) == '[') {
+                        int i7 = gp6Var5.g + 1;
+                        int b = gze.b(i7, gp6Var5.f);
+                        int i8 = b - i7;
+                        if (b != -1 && i8 <= 999 && b < gp6Var5.f.length() && gp6Var5.f.charAt(b) == ']') {
+                            gp6Var5.g = b + 1;
                         }
-                        int i = length - 1;
-                        if (editable.getSpanFlags(spans[i]) == 17) {
-                            obj = spans[i];
-                            break;
+                    }
+                    int i9 = this.a.g;
+                    this.d = i9;
+                    int i10 = i9 - i6;
+                    String substring3 = i10 > 2 ? this.c.substring(i6, i10 + i6) : !zz0Var.d ? this.c.substring(zz0Var.b, i) : null;
+                    if (substring3 != null) {
+                        Pattern pattern = x64.a;
+                        String replaceAll = x64.c.matcher(substring3.substring(1, substring3.length() - 1).trim().toLowerCase(Locale.ROOT)).replaceAll(" ");
+                        gp6 gp6Var6 = this.a;
+                        gp6Var6.getClass();
+                        ha6 ha6Var = (ha6) ((Map) gp6Var6.a.c).get(replaceAll);
+                        if (ha6Var != null) {
+                            str = ha6Var.h;
+                            str2 = ha6Var.i;
+                            z = true;
                         }
-                        length--;
                     }
                 }
-                Object obj2 = (om) obj;
-                if (obj2 != null) {
-                    int spanStart = editable.getSpanStart(obj2);
-                    editable.removeSpan(obj2);
-                    if (spanStart != editable.length()) {
-                        editable.setSpan(obj2, spanStart, editable.length(), 33);
-                        return true;
-                    }
-                    return true;
-                }
-            }
-            return false;
-        }
-        if (str.equals("spoiler")) {
-            if (z) {
-                editable.setSpan(new dz2(0), editable.length(), editable.length(), 17);
-                return true;
-            }
-            Object X1 = X1(editable, 0);
-            if (X1 != null) {
-                int spanStart2 = editable.getSpanStart(X1);
-                editable.removeSpan(X1);
-                if (spanStart2 != editable.length()) {
-                    editable.setSpan(X1, spanStart2, editable.length(), 33);
-                    return true;
-                }
-                return true;
-            }
-            return false;
-        }
-        if (str.equals("pre")) {
-            if (z) {
-                String a2 = cz2.a("language", attributes);
-                if (a2 == null) {
-                    a2 = cz2.a("lang", attributes);
-                }
-                if (a2 == null) {
-                    a2 = cz2.a("lng", attributes);
-                }
-                editable.setSpan(new dz2(a2), editable.length(), editable.length(), 17);
-                return true;
-            }
-            Object X12 = X1(editable, 1);
-            if (X12 != null) {
-                int spanStart3 = editable.getSpanStart(X12);
-                editable.removeSpan(X12);
-                if (spanStart3 != editable.length()) {
-                    editable.setSpan(X12, spanStart3, editable.length(), 33);
-                    return true;
-                }
-                return true;
-            }
-            return false;
-        }
-        if (!str.equals("blockquote")) {
-            if (str.equals("details")) {
                 if (z) {
-                    editable.setSpan(new dz2(3), editable.length(), editable.length(), 17);
-                    return true;
+                    this.d = i;
+                    gp6 gp6Var7 = this.a;
+                    gp6Var7.i = (zz0) gp6Var7.i.f;
+                    return e("]");
                 }
-                Object X13 = X1(editable, 3);
-                if (X13 != null) {
-                    int spanStart4 = editable.getSpanStart(X13);
-                    editable.removeSpan(X13);
-                    if (spanStart4 != editable.length()) {
-                        editable.setSpan(X13, spanStart4, editable.length(), 33);
+                zp5 zp5Var = z2 ? new zp5(str, str2, (byte) 0) : new zp5(str, str2, (byte) 1);
+                zm6 zm6Var = (zm6) oqbVar.f;
+                while (zm6Var != null) {
+                    zm6 zm6Var2 = (zm6) zm6Var.f;
+                    zp5Var.b(zm6Var);
+                    zm6Var = zm6Var2;
+                }
+                og3 og3Var = (og3) zz0Var.g;
+                gp6 gp6Var8 = this.a;
+                gp6Var8.g = this.d;
+                gp6Var8.e(og3Var);
+                this.d = this.a.g;
+                zm6 zm6Var3 = (zm6) zp5Var.c;
+                zm6 zm6Var4 = (zm6) zp5Var.d;
+                if (zm6Var3 != zm6Var4) {
+                    nwe.b(zm6Var3, zm6Var4);
+                }
+                oqbVar.g();
+                gp6 gp6Var9 = this.a;
+                zz0 zz0Var2 = (zz0) gp6Var9.i.f;
+                gp6Var9.i = zz0Var2;
+                if (!z2) {
+                    while (zz0Var2 != null) {
+                        if (!zz0Var2.a) {
+                            zz0Var2.c = false;
+                        }
+                        zz0Var2 = (zz0) zz0Var2.f;
                     }
-                    return true;
                 }
+                return zp5Var;
             }
-            return false;
+            z = false;
+        } else {
+            z = false;
+            str = null;
+        }
+        str2 = null;
+        if (!z) {
         }
         if (z) {
-            String a3 = cz2.a("class", attributes);
-            if (cz2.a("data-collapsed", attributes) != null || (a3 != null && a3.contains("telegram-collapsed-quote"))) {
-                z2 = true;
-            }
-            editable.setSpan(new dz2(z2 ? 3 : 2), editable.length(), editable.length(), 17);
-            return true;
-        }
-        dz2[] dz2VarArr = (dz2[]) editable.getSpans(0, editable.length(), dz2.class);
-        for (int length2 = dz2VarArr.length - 1; length2 >= 0; length2--) {
-            dz2 dz2Var = dz2VarArr[length2];
-            if (editable.getSpanFlags(dz2Var) == 17 && ((b2 = dz2Var.a) == 2 || b2 == 3)) {
-                obj = dz2Var;
-                break;
-            }
-        }
-        if (obj != null) {
-            int spanStart5 = editable.getSpanStart(obj);
-            editable.removeSpan(obj);
-            if (spanStart5 != editable.length()) {
-                editable.setSpan(obj, spanStart5, editable.length(), 33);
-                return true;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override // fd2
-    public final boolean A1(om omVar) {
-        return false;
-    }
-
-    @Override // yl0
-    public final float B0() {
-        return -1.0f;
-    }
-
-    @Override // vz8
-    public final void D() {
-        Log.d("ProfileInstaller", "DIAGNOSTIC_PROFILE_IS_COMPRESSED");
-    }
-
-    @Override // zz1
-    public final int D0() {
-        return 0;
-    }
-
-    @Override // fd2
-    public final boolean E(ld2 ld2Var, TLRPC.TodoItem todoItem) {
-        return false;
-    }
-
-    @Override // zz1
-    public final TL_stories.StoryItem E0() {
-        return null;
-    }
-
-    @Override // zz1
-    public final boolean F0(long j) {
-        return false;
-    }
-
-    @Override // fd2
-    public final boolean G0(ld2 ld2Var, TLRPC.TodoItem todoItem, boolean z) {
-        return false;
-    }
-
-    @Override // zz1
-    public final boolean H0() {
-        return false;
-    }
-
-    @Override // zz1
-    public final qv1 J() {
-        return null;
-    }
-
-    @Override // fd2
-    public final hj8 J1() {
-        return null;
-    }
-
-    @Override // fd2
-    public final boolean K() {
-        return false;
-    }
-
-    @Override // fd2
-    public final boolean L1(long j) {
-        return false;
-    }
-
-    @Override // fd2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // fd2
-    public final String M0(ld2 ld2Var) {
-        return null;
-    }
-
-    @Override // fd2
-    public final int N() {
-        return 0;
-    }
-
-    @Override // v5d
-    public final String[] O0() {
-        return c;
-    }
-
-    @Override // fd2
-    public final int P(ld2 ld2Var) {
-        return 0;
-    }
-
-    @Override // fd2
-    public final boolean P0(ld2 ld2Var, TL_iv.PageBlock pageBlock) {
-        return false;
-    }
-
-    @Override // yl0
-    public final int Q1() {
-        return 1711276032;
-    }
-
-    @Override // fd2
-    public final boolean R1(s87 s87Var) {
-        return true;
-    }
-
-    @Override // fd2
-    public final kw1 S() {
-        return null;
-    }
-
-    @Override // zz1
-    public final boolean S0() {
-        return false;
-    }
-
-    @Override // yl0
-    public final int V() {
-        return 872415231;
-    }
-
-    @Override // fd2
-    public final boolean V1(ld2 ld2Var, TLRPC.User user) {
-        return false;
-    }
-
-    @Override // fd2
-    public final boolean W1(ld2 ld2Var) {
-        return false;
-    }
-
-    @Override // js2
-    public final Object X(rn2 rn2Var) {
-        return new psd((t4e) rn2Var.b(t4e.class), (r74) rn2Var.b(r74.class));
-    }
-
-    @Override // fd2
-    public final boolean Z() {
-        return false;
-    }
-
-    @Override // fd2
-    public final CharacterStyle a0(ld2 ld2Var) {
-        return null;
-    }
-
-    @Override // v8c
-    public final Object apply(Object obj) {
-        return (byte[]) obj;
-    }
-
-    @Override // fd2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // zz1
-    public final boolean b0() {
-        return true;
-    }
-
-    @Override // fd2
-    public final boolean c0() {
-        return false;
-    }
-
-    @Override // v5d
-    public final WebViewProviderBoundaryInterface createWebView(WebView webView) {
-        throw new UnsupportedOperationException("This should never happen, if this method was called it means we're trying to reach into WebView APK code on an incompatible device. This most likely means the current method is being called too early, or is being called on start-up rather than lazily");
-    }
-
-    @Override // zz1
-    public final boolean d1() {
-        return false;
-    }
-
-    @Override // zz1
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // fd2
-    public final boolean g() {
-        return true;
-    }
-
-    @Override // nt5
-    public final mt5 g1(sp4 sp4Var) {
-        return new ot5(sp4Var);
-    }
-
-    @Override // d29
-    public final Object get() {
-        return vic.a;
-    }
-
-    @Override // v5d
-    public final StaticsBoundaryInterface getStatics() {
-        throw new UnsupportedOperationException("This should never happen, if this method was called it means we're trying to reach into WebView APK code on an incompatible device. This most likely means the current method is being called too early, or is being called on start-up rather than lazily");
-    }
-
-    @Override // vz8
-    public final void i(int i, Serializable serializable) {
-        String str;
-        switch (i) {
-            case 1:
-                str = "RESULT_INSTALL_SUCCESS";
-                break;
-            case 2:
-                str = "RESULT_ALREADY_INSTALLED";
-                break;
-            case 3:
-                str = "RESULT_UNSUPPORTED_ART_VERSION";
-                break;
-            case 4:
-                str = "RESULT_NOT_WRITABLE";
-                break;
-            case 5:
-                str = "RESULT_DESIRED_FORMAT_UNSUPPORTED";
-                break;
-            case 6:
-                str = "RESULT_BASELINE_PROFILE_NOT_FOUND";
-                break;
-            case 7:
-                str = "RESULT_IO_EXCEPTION";
-                break;
-            case 8:
-                str = "RESULT_PARSE_EXCEPTION";
-                break;
-            case 9:
-            default:
-                str = "";
-                break;
-            case 10:
-                str = "RESULT_INSTALL_SKIP_FILE_SUCCESS";
-                break;
-            case 11:
-                str = "RESULT_DELETE_SKIP_FILE_SUCCESS";
-                break;
-        }
-        if (i == 6 || i == 7 || i == 8) {
-            Log.e("ProfileInstaller", str, (Throwable) serializable);
-        } else {
-            Log.d("ProfileInstaller", str);
         }
     }
 
-    @Override // f40
-    public final void i0(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2) {
-        switch (this.a) {
-            case 17:
-                (i == 6 ? f40.l : i > i2 ? f40.i : i < i2 ? f40.j : f40.k).i0(shortBuffer, i, shortBuffer2, i2);
-                break;
-            default:
-                if (i2 != 1 && i2 != 2) {
-                    nf6.i("Output must be 2 or 1 channels");
-                    break;
-                } else {
-                    int min = Math.min(shortBuffer.remaining() / i, shortBuffer2.remaining() / i2);
-                    for (int i3 = 0; i3 < min; i3++) {
-                        short s2 = shortBuffer.get();
-                        short s3 = shortBuffer.get();
-                        shortBuffer.position(shortBuffer.position() + 4);
-                        if (i2 == 2) {
-                            shortBuffer2.put(s2);
-                            shortBuffer2.put(s3);
-                        } else if (i2 == 1) {
-                            shortBuffer2.put(qdf.z3(s2, s3));
-                        }
-                    }
-                    break;
-                }
-        }
-    }
-
-    @Override // fd2
-    public final boolean i1() {
-        return false;
-    }
-
-    @Override // fd2
-    public final boolean i2(int i) {
-        return false;
-    }
-
-    @Override // zz1
-    public final int j() {
-        return 0;
-    }
-
-    @Override // fd2
-    public final /* synthetic */ boolean j1(s87 s87Var) {
-        return cq1.a(s87Var);
-    }
-
-    @Override // fd2
-    public final boolean j2(ld2 ld2Var, s87 s87Var) {
-        return false;
-    }
-
-    @Override // zz1
-    public final TLRPC.Peer k() {
-        return null;
-    }
-
-    @Override // fd2
-    public final boolean k0(ld2 ld2Var, boolean z) {
-        return false;
-    }
-
-    @Override // fd2
-    public final boolean k1(ld2 ld2Var, int i) {
-        return false;
-    }
-
-    @Override // fd2
-    public final zrb l2() {
-        return null;
-    }
-
-    @Override // yl0
-    public final int m0() {
-        return 0;
-    }
-
-    @Override // yl0
-    public final float m1() {
-        return 0.0f;
-    }
-
-    @Override // fd2
-    public final boolean o0(ld2 ld2Var, TLRPC.Chat chat) {
-        return false;
-    }
-
-    @Override // yl0
-    public final int p1() {
-        return 0;
-    }
-
-    @Override // fd2
-    public final boolean s0(ld2 ld2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
-    }
-
-    @Override // f40
-    public final int s1(int i, int i2, int i3) {
-        switch (this.a) {
-            case 17:
-                return (i2 == 6 ? f40.l : i2 > i3 ? f40.i : i2 < i3 ? f40.j : f40.k).s1(i, i2, i3);
-            default:
-                return (i / i2) * i3;
-        }
-    }
-
-    @Override // kha
-    public final tga t0(qaf qafVar, JSONObject jSONObject) {
-        jSONObject.optInt("settings_version", 0);
-        int optInt = jSONObject.optInt("cache_duration", 3600);
-        double optDouble = jSONObject.optDouble("on_demand_upload_rate_per_minute", 10.0d);
-        double optDouble2 = jSONObject.optDouble("on_demand_backoff_base", 1.2d);
-        int optInt2 = jSONObject.optInt("on_demand_backoff_step_duration_seconds", 60);
-        d40 d40Var = jSONObject.has("session") ? new d40(jSONObject.getJSONObject("session").optInt("max_custom_exception_events", 8)) : new d40(new JSONObject().optInt("max_custom_exception_events", 8));
-        JSONObject jSONObject2 = jSONObject.getJSONObject("features");
-        return new tga(jSONObject.has("expires_at") ? jSONObject.optLong("expires_at") : (optInt * 1000) + System.currentTimeMillis(), d40Var, new h10(jSONObject2.optBoolean("collect_reports", true), jSONObject2.optBoolean("collect_anrs", false), jSONObject2.optBoolean("collect_build_ids", false)), optDouble, optDouble2, optInt2);
-    }
-
-    @Override // fd2
-    public final String u(long j) {
-        return null;
-    }
-
-    @Override // fd2
-    public final void u1(ld2 ld2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        k11.u(ld2Var.getContext(), str);
-    }
-
-    @Override // yl0
-    public final int v0() {
-        return 352321535;
-    }
-
-    @Override // fd2
-    public final boolean w0(ld2 ld2Var) {
-        return false;
-    }
-
-    @Override // fd2
-    public final boolean w1() {
-        return false;
-    }
-
-    @Override // zz1
-    public final TLRPC.TL_channels_sendAsPeers x() {
-        return null;
-    }
-
-    @Override // yl0
-    public final float x0() {
-        return -1.0f;
-    }
-
-    @Override // yl0
-    public final int x1() {
-        return 0;
-    }
-
-    @Override // fd2
-    public final boolean y0(long j) {
-        return false;
-    }
-
-    @Override // zae
-    public final Object zza() {
-        throw new IllegalStateException();
-    }
-
-    public /* synthetic */ gl2(byte b2) {
-        this.a = b2;
-    }
-
-    @Override // zz1
-    public final void B() {
-    }
-
-    @Override // zz1
-    public final void B1() {
-    }
-
-    @Override // zz1
-    public final void D1() {
-    }
-
-    @Override // zz1
-    public final void I() {
-    }
-
-    @Override // zz1
-    public final void O1() {
-    }
-
-    @Override // zz1
-    public final void P1() {
-    }
-
-    @Override // fd2
-    public final void Q0() {
-    }
-
-    @Override // zz1
-    public final void R() {
-    }
-
-    @Override // zz1
-    public final void R0() {
-    }
-
-    @Override // zz1
-    public final void S1() {
-    }
-
-    @Override // zz1
-    public final void V0() {
-    }
-
-    @Override // zz1
-    public final void W0() {
-    }
-
-    @Override // zz1
-    public final void Y0() {
-    }
-
-    @Override // zz1
-    public final void a() {
-    }
-
-    @Override // fd2
-    public final void d() {
-    }
-
-    @Override // fd2
-    public final void d2() {
-    }
-
-    @Override // zz1
-    public final void e() {
-    }
-
-    @Override // zz1
-    public final void e0() {
-    }
-
-    @Override // zz1
-    public final void e1() {
-    }
-
-    @Override // zz1
-    public final void f0() {
-    }
-
-    @Override // fd2
-    public final void h() {
-    }
-
-    @Override // fd2
-    public final void k2() {
-    }
-
-    @Override // zz1
-    public final void m() {
-    }
-
-    @Override // zz1
-    public final void o1() {
-    }
-
-    @Override // zz1
-    public final void p0() {
-    }
-
-    @Override // zz1
-    public final void q() {
-    }
-
-    @Override // fd2
-    public final void r() {
-    }
-
-    @Override // fd2
-    public final void r0() {
-    }
-
-    @Override // zz1
-    public final void t() {
-    }
-
-    @Override // fd2
-    public final void z1() {
-    }
-
-    @Override // fd2
-    public final void A(ld2 ld2Var) {
-    }
-
-    @Override // zz1
-    public final void C(boolean z) {
-    }
-
-    @Override // fd2
-    public final void C0(ld2 ld2Var) {
-    }
-
-    @Override // zz1
-    public final void C1(int i) {
-    }
-
-    @Override // zz1
-    public final void E1(boolean z) {
-    }
-
-    @Override // fd2
-    public final void G(ld2 ld2Var) {
-    }
-
-    @Override // fd2
-    public final void G1(ld2 ld2Var) {
-    }
-
-    @Override // fd2
-    public final void I1(ld2 ld2Var) {
-    }
-
-    @Override // fd2
-    public final void J0(ld2 ld2Var) {
-    }
-
-    @Override // fd2
-    public final void N0(ld2 ld2Var) {
-    }
-
-    @Override // fd2
-    public final void N1(ld2 ld2Var) {
-    }
-
-    @Override // fd2
-    public final void O(ld2 ld2Var) {
-    }
-
-    @Override // fd2
-    public final void Q(ld2 ld2Var) {
-    }
-
-    @Override // fd2
-    public final void T(s87 s87Var) {
-    }
-
-    @Override // fd2
-    public final void T0(ld2 ld2Var) {
-    }
-
-    @Override // fd2
-    public final void X0(ld2 ld2Var) {
-    }
-
-    @Override // fd2
-    public final void Y(int i) {
-    }
-
-    @Override // fd2
-    public final void Z0(ld2 ld2Var) {
-    }
-
-    @Override // a40
-    public final void c(String str) {
-    }
-
-    @Override // zz1
-    public final void c1(CharSequence charSequence) {
-    }
-
-    @Override // fd2
-    public final void d0(s87 s87Var) {
-    }
-
-    @Override // fd2
-    public final void e2(ld2 ld2Var) {
-    }
-
-    @Override // fd2
-    public final void g0(String str) {
-    }
-
-    @Override // fd2
-    public final void h1(ld2 ld2Var) {
-    }
-
-    @Override // fd2
-    public final void j0(ld2 ld2Var) {
-    }
-
-    @Override // fd2
-    public final void l(ld2 ld2Var) {
-    }
-
-    @Override // fd2
-    public final void m2(ld2 ld2Var) {
-    }
-
-    @Override // zz1
-    public final void n(float f2) {
-    }
-
-    @Override // fd2
-    public final void n1(p87 p87Var) {
-    }
-
-    @Override // zz1
-    public final void o(boolean z) {
-    }
-
-    @Override // fd2
-    public final void v1(ld2 ld2Var) {
-    }
-
-    @Override // zz1
-    public final void z0(int i) {
-    }
-
-    @Override // fd2
-    public final void A0(ld2 ld2Var, boolean z) {
-    }
-
-    @Override // fd2
-    public final void I0(ld2 ld2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // fd2
-    public final void K1(String str, String str2) {
-    }
-
-    @Override // fd2
-    public final void M1(ld2 ld2Var, q88 q88Var) {
-    }
-
-    @Override // fd2
-    public final void U(ld2 ld2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
-    }
-
-    @Override // fd2
-    public final void U1(ld2 ld2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-    }
-
-    @Override // fd2
-    public final void h0(ld2 ld2Var, int i) {
-    }
-
-    @Override // fd2
-    public final void l0(ld2 ld2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // fd2
-    public final void l1(ld2 ld2Var, boolean z) {
-    }
-
-    @Override // fd2
-    public final void q1(ld2 ld2Var, int i) {
-    }
-
-    @Override // a40
-    public final void s(String str, Throwable th) {
-    }
-
-    @Override // fd2
-    public final void u0(ld2 ld2Var, long j) {
-    }
-
-    @Override // zz1
-    public final void y(float f2, int i) {
-    }
-
-    @Override // fd2
-    public final void y1(ld2 ld2Var, fr0 fr0Var) {
-    }
-
-    @Override // fd2
-    public final void F(ld2 ld2Var, TLRPC.Document document, RectF rectF) {
-    }
-
-    @Override // fd2
-    public final void F1(ld2 ld2Var, TLObject tLObject, boolean z) {
-    }
-
-    @Override // fd2
-    public final void K0(ld2 ld2Var, float f2, float f3) {
-    }
-
-    @Override // fd2
-    public final void L(ld2 ld2Var, CharacterStyle characterStyle, boolean z) {
-    }
-
-    @Override // zz1
-    public final void L0(CharSequence charSequence, boolean z, boolean z2) {
-    }
-
-    @Override // zz1
-    public final void a1(View view, CharSequence charSequence, boolean z) {
-    }
-
-    @Override // fd2
-    public final void a2(ld2 ld2Var, float f2, float f3) {
-    }
-
-    @Override // fd2
-    public final void f1(ld2 ld2Var, float f2, float f3) {
-    }
-
-    @Override // fd2
-    public final void h2(ld2 ld2Var, boolean z, boolean z2) {
-    }
-
-    @Override // fd2
-    public final void n0(ld2 ld2Var, int i, int i2) {
-    }
-
-    @Override // fd2
-    public final void r1(ld2 ld2Var, boolean z, boolean z2) {
-    }
-
-    @Override // fd2
-    public final void v(ld2 ld2Var, float f2, float f3) {
-    }
-
-    @Override // fd2
-    public final void W(ld2 ld2Var, TLRPC.User user, float f2, float f3) {
-    }
-
-    @Override // fd2
-    public final void p(ld2 ld2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
-    }
-
-    @Override // fd2
-    public final void q0(ld2 ld2Var, float f2, float f3, boolean z) {
-    }
-
-    @Override // fd2
-    public final void z(ld2 ld2Var, TLRPC.User user, TLRPC.Document document, String str) {
-    }
-
-    @Override // fd2
-    public final void H(ld2 ld2Var, int i, float f2, float f3, boolean z) {
-    }
-
-    @Override // fd2
-    public final void U0(ld2 ld2Var, TLRPC.ReactionCount reactionCount, boolean z, float f2, float f3) {
-    }
-
-    @Override // fd2
-    public final void b1(ld2 ld2Var, ArrayList arrayList, int i, int i2, int i3) {
-    }
-
-    @Override // zz1
-    public final void w(CharSequence charSequence, boolean z, int i, int i2, long j) {
-    }
-
-    @Override // zz1
-    public final void H1(int i, int i2, int i3, long j, long j2, boolean z) {
-    }
-
-    @Override // fd2
-    public final void T1(ld2 ld2Var, TLRPC.Chat chat, int i, float f2, float f3, boolean z) {
-    }
-
-    @Override // fd2
-    public final void t1(s87 s87Var, String str, String str2, String str3, String str4, int i, int i2) {
+    @Override // rt5
+    public final char c() {
+        return ']';
     }
 }

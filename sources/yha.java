@@ -1,30 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class yha implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zha b;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-    public /* synthetic */ yha(zha zhaVar, byte b) {
-        this.a = b;
-        this.b = zhaVar;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class yha extends e {
+    @Override // org.telegram.ui.ActionBar.e
+    public final Context getContext() {
+        return pl.X(LaunchActivity.H1);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zha zhaVar = this.b;
-        switch (b) {
-            case 0:
-                if (zhaVar.x) {
-                    zhaVar.d();
-                    break;
-                }
-                break;
-            default:
-                zhaVar.invalidateSelf();
-                break;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final int getCurrentAccount() {
+        return this.currentAccount;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e, uu5
+    public final Activity getParentActivity() {
+        Activity X = pl.X(a.b);
+        return X == null ? LaunchActivity.H1 : X;
     }
 }

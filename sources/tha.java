@@ -1,33 +1,68 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class tha implements pic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wu0 b;
-    public final /* synthetic */ TLRPC.Document c;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public abstract class tha extends LinearLayout {
+    public TextView a;
+    public oa6 b;
+    public TextView c;
+    public TextView d;
+    public int e;
+    public int f;
 
-    public /* synthetic */ tha(wu0 wu0Var, TLRPC.Document document, byte b) {
-        this.a = b;
-        this.b = wu0Var;
-        this.c = document;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    @Override // pic
-    public final void a(Object obj) {
-        byte b = this.a;
-        TLRPC.Document document = this.c;
-        wu0 wu0Var = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                wu0Var.a(str, document);
-                break;
-            default:
-                wu0Var.a(str, document);
-                break;
+    public void setType(int i) {
+        int i2 = this.f;
+        TextView textView = this.c;
+        oa6 oa6Var = this.b;
+        TextView textView2 = this.a;
+        TextView textView3 = this.d;
+        this.e = i;
+        if (i != 0) {
+            if (i == 1) {
+                textView2.setText(qf6.M0(2131742345, null));
+                oa6Var.setText(qf6.M0(2131742344, null));
+                textView.setText(qf6.M0(2131742342, null));
+                textView3.setVisibility(0);
+                textView3.setText(qf6.M0(2131742343, null));
+                return;
+            }
+            if (i == 2) {
+                textView2.setText(qf6.M0(2131749289, null));
+                oa6Var.setText(qf6.M0(2131749290, null));
+                textView.setText(qf6.M0(2131749291, null));
+                textView3.setVisibility(8);
+                return;
+            }
+            return;
         }
+        textView2.setText(qf6.a0(null, null, 2131752113, zzb.k(new StringBuilder("+"), ah7.s1(i2).X1(Long.valueOf(ygc.h(i2).n)).phone, fc8.g())));
+        String M0 = qf6.M0(2131752112, null);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
+        int indexOf = M0.indexOf("**");
+        int lastIndexOf = M0.lastIndexOf("**");
+        if (indexOf >= 0 && lastIndexOf >= 0 && indexOf != lastIndexOf) {
+            spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 2, (CharSequence) "");
+            spannableStringBuilder.replace(indexOf, indexOf + 2, (CharSequence) "");
+            try {
+                spannableStringBuilder.setSpan(new gec(qf6.M0(2131752111, null), (psb) null), indexOf, lastIndexOf - 2, 33);
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
+        oa6Var.setText(spannableStringBuilder);
+        textView.setText(qf6.M0(2131752109, null));
+        textView3.setVisibility(0);
+        textView3.setText(qf6.M0(2131752110, null));
     }
 }

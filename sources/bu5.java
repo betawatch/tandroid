@@ -1,20 +1,9 @@
 // default package
 
-import android.content.ClipDescription;
-import android.net.Uri;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
 public interface bu5 {
-    Uri f();
-
-    ClipDescription getDescription();
-
-    void h();
-
-    Uri i();
-
-    Object l();
-
-    void n();
+    boolean a(do4 do4Var, int i, Bundle bundle);
 }

@@ -1,24 +1,80 @@
 // default package
 
-import android.view.ScrollFeedbackProvider;
-import androidx.core.widget.NestedScrollView;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class xz9 implements yz9 {
-    public final ScrollFeedbackProvider a;
+public final class xz9 extends c43 {
+    public long b;
+    public long[] c;
+    public long[] d;
 
-    public xz9(NestedScrollView nestedScrollView) {
-        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
+    public static Serializable h(int i, d38 d38Var) {
+        if (i == 0) {
+            return Double.valueOf(Double.longBitsToDouble(d38Var.u()));
+        }
+        if (i == 1) {
+            return Boolean.valueOf(d38Var.A() == 1);
+        }
+        if (i == 2) {
+            return j(d38Var);
+        }
+        if (i != 3) {
+            if (i == 8) {
+                return i(d38Var);
+            }
+            if (i != 10) {
+                if (i != 11) {
+                    return null;
+                }
+                Date date = new Date((long) Double.longBitsToDouble(d38Var.u()));
+                d38Var.O(2);
+                return date;
+            }
+            int E = d38Var.E();
+            ArrayList arrayList = new ArrayList(E);
+            for (int i2 = 0; i2 < E; i2++) {
+                Serializable h = h(d38Var.A(), d38Var);
+                if (h != null) {
+                    arrayList.add(h);
+                }
+            }
+            return arrayList;
+        }
+        HashMap hashMap = new HashMap();
+        while (true) {
+            String j = j(d38Var);
+            int A = d38Var.A();
+            if (A == 9) {
+                return hashMap;
+            }
+            Serializable h2 = h(A, d38Var);
+            if (h2 != null) {
+                hashMap.put(j, h2);
+            }
+        }
     }
 
-    @Override // yz9
-    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
-        this.a.onScrollLimit(i, i2, i3, z);
+    public static HashMap i(d38 d38Var) {
+        int E = d38Var.E();
+        HashMap hashMap = new HashMap(E);
+        for (int i = 0; i < E; i++) {
+            String j = j(d38Var);
+            Serializable h = h(d38Var.A(), d38Var);
+            if (h != null) {
+                hashMap.put(j, h);
+            }
+        }
+        return hashMap;
     }
 
-    @Override // yz9
-    public final void onScrollProgress(int i, int i2, int i3, int i4) {
-        this.a.onScrollProgress(i, i2, i3, i4);
+    public static String j(d38 d38Var) {
+        int H = d38Var.H();
+        int i = d38Var.b;
+        d38Var.O(H);
+        return new String(d38Var.a, i, H);
     }
 }

@@ -2,28 +2,30 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yp7 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wq7 b;
+public final /* synthetic */ class yp7 implements pb9, lw7 {
+    public final /* synthetic */ xq7 a;
 
-    public /* synthetic */ yp7(wq7 wq7Var, byte b) {
-        this.a = b;
-        this.b = wq7Var;
+    public /* synthetic */ yp7(xq7 xq7Var) {
+        this.a = xq7Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        wq7 wq7Var = this.b;
-        switch (b) {
-            case 0:
-                wq7Var.g1();
-                break;
-            default:
-                wq7Var.finishPreviewFragment();
-                break;
-        }
+    @Override // pb9
+    public final void e() {
+        this.a.x1();
+    }
+
+    @Override // lw7
+    public final d9d p0(View view, d9d d9dVar) {
+        gu5 I0 = pl.I0(d9dVar, false);
+        int i = I0.d;
+        xq7 xq7Var = this.a;
+        xq7Var.H = i;
+        xq7Var.Q = d9dVar.a.f(8).d;
+        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
+        xq7Var.s1(false);
+        view.post(new aq7(xq7Var, (byte) 2));
+        return d9d.b;
     }
 }

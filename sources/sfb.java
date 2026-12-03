@@ -1,251 +1,652 @@
 // default package
 
 import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
+import android.graphics.Bitmap;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Map;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class sfb extends View {
-    public int a;
-    public int b;
-    public final Matrix c;
-    public final Paint[] d;
-    public final tm e;
-    public boolean f;
-    public int h;
-    public final Drawable[] n;
-    public final float[] r;
-    public boolean s;
-    public final Paint w;
-    private final Path x;
-    public final t51 y;
+public final class sfb extends ly0 implements as7 {
+    public static final /* synthetic */ int T1 = 0;
+    public boolean A1;
+    public boolean B1;
+    public int C1;
+    public int D1;
+    public boolean E1;
+    public HashMap F1;
+    public int G1;
+    public final Paint H1;
+    public ArrayList I1;
+    public afb J1;
+    public qic K1;
+    public efb L1;
+    public qic M1;
+    public yfb N1;
+    public final boolean O1;
+    public boolean P1;
+    public boolean Q1;
+    public BitmapDrawable R1;
+    public xfb S1;
+    public js1 h1;
+    public TLRPC.InputPeer i1;
+    public final ArrayList j1;
+    public final HashMap k1;
+    public int l1;
+    public final ArrayList m1;
+    public final ArrayList n1;
+    public final HashMap o1;
+    public int p1;
+    public final HashSet q1;
+    public boolean r1;
+    public boolean s1;
+    public boolean t1;
+    public boolean u1;
+    public boolean v1;
+    public boolean w1;
+    public int x1;
+    public int y1;
+    public final ArrayList z1;
 
-    public sfb(Context context) {
-        super(context);
-        this.c = new Matrix();
-        this.d = new Paint[]{new Paint(1), new Paint(1)};
-        this.e = new tm(this, 0L, 260L, j63.h);
-        this.n = new Drawable[2];
-        this.r = new float[2];
-        Paint paint = new Paint(1);
-        this.w = paint;
-        this.x = new Path();
-        this.y = new t51(this, 0.6f, 5.0f);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setColor(-1);
-    }
-
-    public final void a(boolean z, vbb vbbVar, boolean z2) {
-        pfb pfbVar;
-        this.s = z;
-        this.f = true;
-        if (vbbVar == null || (pfbVar = vbbVar.c.E0) == null) {
-            this.f = false;
-        } else {
-            int i = pfbVar.a;
-            tm tmVar = this.e;
-            if (i == 1) {
-                c(15.0f, R.drawable.msg_stories_closefriends);
-                d(-7808710, -13781445);
-                tmVar.f(z2, !z2);
-            } else if (i == 2) {
-                c(17.33f, R.drawable.msg_folders_private);
-                d(-3905294, -6923014);
-                tmVar.f(z2, !z2);
-            } else if (i == 3) {
-                c(17.33f, R.drawable.msg_folders_groups);
-                d(-18621, -618956);
-                tmVar.f(z2, !z2);
-            } else if (z) {
-                c(17.33f, R.drawable.msg_folders_channels);
-                d(-15292942, -15630089);
-                tmVar.f(z2, !z2);
-            } else {
-                this.f = false;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r14v0 */
+    /* JADX WARN: Type inference failed for: r14v1, types: [int] */
+    /* JADX WARN: Type inference failed for: r14v6 */
+    /* JADX WARN: Type inference failed for: r23v1, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r2v20, types: [android.content.SharedPreferences] */
+    /* JADX WARN: Type inference failed for: r5v15 */
+    /* JADX WARN: Type inference failed for: r5v16, types: [int] */
+    /* JADX WARN: Type inference failed for: r5v20 */
+    public sfb(Context context, int i, x73 x73Var) {
+        super(1, (stb) x73Var, context, true);
+        boolean z;
+        char c;
+        boolean z2 = true;
+        ArrayList arrayList = new ArrayList();
+        this.j1 = arrayList;
+        HashMap hashMap = new HashMap();
+        this.k1 = hashMap;
+        char c2 = 0;
+        this.l1 = 0;
+        ArrayList arrayList2 = new ArrayList();
+        this.m1 = arrayList2;
+        ArrayList arrayList3 = new ArrayList();
+        this.n1 = arrayList3;
+        HashMap hashMap2 = new HashMap();
+        this.o1 = hashMap2;
+        this.p1 = 0;
+        this.q1 = new HashSet();
+        this.r1 = true;
+        this.s1 = true;
+        this.t1 = false;
+        this.u1 = true;
+        this.v1 = true;
+        this.w1 = false;
+        this.x1 = 0;
+        this.y1 = 1;
+        this.z1 = new ArrayList();
+        this.C1 = 1;
+        this.D1 = 4;
+        this.F1 = new HashMap();
+        this.G1 = 86400;
+        this.H1 = new Paint(1);
+        this.O1 = true;
+        this.P1 = false;
+        this.G1 = i;
+        String string = ah7.s1(this.a).a4.getString("story_prv_contacts", null);
+        if (string != null) {
+            String[] split = string.split(",");
+            arrayList3.clear();
+            for (String str : split) {
+                try {
+                    arrayList3.add(Long.valueOf(Long.parseLong(str)));
+                } catch (Exception unused) {
+                }
             }
         }
-        setVisibility(this.f ? 0 : 8);
-        invalidate();
-    }
-
-    public final void b(boolean z, TL_stories.StoryItem storyItem, boolean z2) {
-        this.s = z;
-        this.f = true;
-        if (storyItem == null) {
-            this.f = false;
-        } else {
-            boolean z3 = storyItem.close_friends;
-            tm tmVar = this.e;
-            if (z3) {
-                c(15.0f, R.drawable.msg_stories_closefriends);
-                d(-7808710, -13781445);
-                tmVar.f(z2, true);
-            } else if (storyItem.contacts) {
-                c(17.33f, R.drawable.msg_folders_private);
-                d(-3905294, -6923014);
-                tmVar.f(z2, true);
-            } else {
-                if (!storyItem.selected_contacts) {
-                    if (z) {
-                        ArrayList<TLRPC.PrivacyRule> arrayList = storyItem.privacy;
-                        if (arrayList != null && !arrayList.isEmpty()) {
-                            c(17.33f, R.drawable.msg_folders_channels);
-                            d(-15292942, -15630089);
-                            tmVar.f(z2, true);
+        String string2 = ah7.s1(this.a).a4.getString("story_prv_grpcontacts", null);
+        if (string2 != null) {
+            String[] split2 = string2.split(";");
+            hashMap2.clear();
+            int i2 = 0;
+            while (i2 < split2.length) {
+                String[] split3 = split2[i2].split(",");
+                if (split3.length > 0) {
+                    try {
+                        long parseLong = Long.parseLong(split3[c2]);
+                        z = z2;
+                        ArrayList arrayList4 = new ArrayList();
+                        c = c2;
+                        for (?? r5 = z; r5 < split3.length; r5++) {
+                            arrayList4.add(Long.valueOf(Long.parseLong(split3[r5])));
                         }
-                    } else {
-                        this.f = false;
+                        hashMap2.put(Long.valueOf(parseLong), arrayList4);
+                    } catch (Exception unused2) {
+                    }
+                    i2++;
+                    c2 = c;
+                    z2 = z;
+                }
+                z = z2;
+                c = c2;
+                i2++;
+                c2 = c;
+                z2 = z;
+            }
+        }
+        boolean z3 = z2;
+        ?? r23 = c2;
+        String string3 = ah7.s1(this.a).a4.getString("story_prv_everyoneexcept", null);
+        if (string3 != null) {
+            String[] split4 = string3.split(",");
+            arrayList.clear();
+            for (int i3 = r23 == true ? 1 : 0; i3 < split4.length; i3++) {
+                try {
+                    arrayList.add(Long.valueOf(Long.parseLong(split4[i3])));
+                } catch (Exception unused3) {
+                }
+            }
+        }
+        String string4 = ah7.s1(this.a).a4.getString("story_prv_grpeveryoneexcept", null);
+        if (string4 != null) {
+            String[] split5 = string4.split(";");
+            hashMap.clear();
+            for (int i4 = r23 == true ? 1 : 0; i4 < split5.length; i4++) {
+                String[] split6 = split5[i4].split(",");
+                if (split6.length > 0) {
+                    try {
+                        long parseLong2 = Long.parseLong(split6[r23 == true ? 1 : 0]);
+                        ArrayList arrayList5 = new ArrayList();
+                        for (?? r14 = z3; r14 < split6.length; r14++) {
+                            arrayList5.add(Long.valueOf(Long.parseLong(split6[r14])));
+                        }
+                        hashMap.put(Long.valueOf(parseLong2), arrayList5);
+                    } catch (Exception unused4) {
                     }
                 }
-                c(17.33f, R.drawable.msg_folders_groups);
-                d(-18621, -618956);
-                tmVar.f(z2, true);
             }
         }
-        setVisibility(this.f ? 0 : 8);
-        invalidate();
+        String string5 = ah7.s1(this.a).a4.getString("story_prv_excluded", null);
+        if (string5 != null) {
+            String[] split7 = string5.split(",");
+            arrayList2.clear();
+            for (int i5 = r23 == true ? 1 : 0; i5 < split7.length; i5++) {
+                try {
+                    arrayList2.add(Long.valueOf(Long.parseLong(split7[i5])));
+                } catch (Exception unused5) {
+                }
+            }
+        }
+        this.p1 = H0(arrayList3, hashMap2).size();
+        this.l1 = H0(arrayList, hashMap).size();
+        this.s1 = !ah7.s1(this.a).a4.getBoolean("story_noforwards", r23);
+        this.t1 = ah7.s1(this.a).a4.getBoolean("story_keep", z3);
+        F0(context);
+        this.h1.setAdapter(new teb(this, context, (byte) 0));
+        pj7 a0 = pj7.a0(this.a);
+        a0.a.b(new ieb((Object) this, (Object) a0, (byte) 2));
+        ah7.s1(this.a).O1().R();
+        ah7.s1(this.a).O1().T();
     }
 
-    public final void c(float f, int i) {
-        if (i == R.drawable.msg_stories_closefriends) {
-            setContentDescription(of6.M0(2131744172, null));
-        } else if (i == R.drawable.msg_folders_private) {
-            setContentDescription(of6.M0(2131744170, null));
-        } else if (i == R.drawable.msg_folders_groups) {
-            setContentDescription(of6.M0(2131744160, null));
-        } else if (i == R.drawable.msg_folders_channels) {
-            setContentDescription(of6.M0(2131744168, null));
+    public static HashSet H0(ArrayList arrayList, HashMap hashMap) {
+        HashSet hashSet = new HashSet();
+        if (arrayList != null) {
+            hashSet.addAll(arrayList);
         }
-        Drawable[] drawableArr = this.n;
-        Drawable drawable = drawableArr[0];
-        drawableArr[1] = drawable;
-        float[] fArr = this.r;
-        fArr[1] = fArr[0];
-        if (drawable == null || i != this.h) {
-            Resources resources = getContext().getResources();
-            this.h = i;
-            drawableArr[0] = resources.getDrawable(i).mutate();
-            drawableArr[0].setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            fArr[0] = ol.O(f);
-            invalidate();
+        if (hashMap != null) {
+            Iterator it = hashMap.values().iterator();
+            while (it.hasNext()) {
+                hashSet.addAll((ArrayList) it.next());
+            }
+        }
+        return hashSet;
+    }
+
+    public final void A0() {
+        gfb gfbVar;
+        for (View view : this.h1.getViewPages()) {
+            if ((view instanceof nfb) && (gfbVar = ((nfb) view).y) != null) {
+                pl.v1(gfbVar.b);
+            }
         }
     }
 
-    public final void d(int i, int i2) {
-        Paint[] paintArr = this.d;
-        paintArr[1].setShader(paintArr[0].getShader());
-        if (this.a == i && this.b == i2) {
+    public final void B0(qfb qfbVar, Runnable runnable, boolean z) {
+        ArrayList arrayList = new ArrayList();
+        if (this.I1 != null) {
+            ah7 s1 = ah7.s1(this.a);
+            for (int i = 0; i < this.I1.size(); i++) {
+                String str = (String) this.I1.get(i);
+                TLObject c2 = s1.c2(str);
+                if (c2 instanceof TLRPC.User) {
+                    TLRPC.User user = (TLRPC.User) c2;
+                    TLRPC.User X1 = s1.X1(Long.valueOf(user.id));
+                    if (X1 != null) {
+                        user = X1;
+                    }
+                    if (!user.bot && !qfbVar.b(user)) {
+                        arrayList.add(str);
+                    }
+                }
+            }
+        }
+        if (arrayList.isEmpty() || z) {
+            View view = this.h1.getViewPages()[0];
+            b61 b61Var = view instanceof nfb ? ((nfb) view).w : null;
+            if (b61Var != null) {
+                b61Var.setLoading(true);
+            }
+            afb afbVar = this.J1;
+            if (afbVar != null) {
+                afbVar.c(qfbVar, this.r1, this.s1, this.t1, this.w1, this.i1, this.x1, new ieb((Object) b61Var, (Object) runnable, (byte) 4), new jcb(b61Var, (byte) 6));
+                return;
+            } else {
+                runnable.run();
+                return;
+            }
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        for (int i2 = 0; i2 < Math.min(2, arrayList.size()); i2++) {
+            if (i2 > 0) {
+                spannableStringBuilder.append((CharSequence) ", ");
+            }
+            SpannableString spannableString = new SpannableString("@" + ((String) arrayList.get(i2)));
+            spannableString.setSpan(new zdc(pl.o()), 0, spannableString.length(), 33);
+            spannableStringBuilder.append((CharSequence) spannableString);
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.H0, getContext());
+        String M0 = qf6.M0(2131744127, null);
+        qd qdVar = alertDialog$Builder.a;
+        qdVar.S = M0;
+        qdVar.U = pl.I2(qf6.M0(2131744126, null), spannableStringBuilder, "%s");
+        alertDialog$Builder.j(qf6.M0(2131746459, null), new o98((Object) this, (Object) qfbVar, (Object) runnable, (byte) 16));
+        op8.y(null, 2131752562, alertDialog$Builder, null);
+    }
+
+    public final ArrayList C0() {
+        ArrayList D0 = D0();
+        int i = 0;
+        while (i < D0.size()) {
+            TLObject tLObject = (TLObject) D0.get(i);
+            if ((tLObject instanceof TLRPC.User) && !((TLRPC.User) tLObject).close_friend) {
+                D0.remove(i);
+                i--;
+            }
+            i++;
+        }
+        return D0;
+    }
+
+    public final ArrayList D0() {
+        TLRPC.User X1;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = jx2.r(this.a).f0;
+        if (arrayList2 == null || arrayList2.isEmpty()) {
+            jx2.r(this.a).A(0L, false);
+        }
+        ah7 s1 = ah7.s1(this.a);
+        if (arrayList2 != null) {
+            for (int i = 0; i < arrayList2.size(); i++) {
+                TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList2.get(i);
+                if (tL_contact != null && (X1 = s1.X1(Long.valueOf(tL_contact.user_id))) != null && !mhc.D(X1) && !X1.bot && X1.id != 777000) {
+                    arrayList.add(X1);
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    @Override // ly0
+    public final void E() {
+        es7.f(this.a).n(this, es7.N);
+        es7.f(this.a).n(this, es7.b3);
+        es7.f(this.a).n(this, es7.d3);
+        super.E();
+    }
+
+    public final int E0(TLRPC.Chat chat) {
+        Integer num;
+        int i;
+        TLRPC.ChatFull N0 = ah7.s1(this.a).N0(chat.id);
+        if (N0 != null && (i = N0.participants_count) > 0) {
+            return i;
+        }
+        HashMap hashMap = this.F1;
+        return (hashMap == null || (num = (Integer) hashMap.get(Long.valueOf(chat.id))) == null) ? chat.participants_count : num.intValue();
+    }
+
+    public final void F0(Context context) {
+        u31.a(this.c, new oz((byte) 14));
+        es7.f(this.a).b(this, es7.N);
+        es7.f(this.a).b(this, es7.b3);
+        es7.f(this.a).b(this, es7.d3);
+        int i = wtb.h5;
+        this.H1.setColor(wtb.v0(i, this.H0));
+        I(i);
+        this.b = new zeb(this, context);
+        js1 js1Var = new js1((byte) 8, context, this);
+        this.h1 = js1Var;
+        int i2 = this.s0;
+        js1Var.setPadding(i2, 0, i2, 0);
+        this.b.addView(this.h1, sye.e(-1, -1, es7.D1));
+    }
+
+    public final void G0(boolean z) {
+        this.P1 = z;
+        js1 js1Var = this.h1;
+        if (js1Var != null) {
+            for (View view : js1Var.getViewPages()) {
+                if (view instanceof nfb) {
+                    nfb nfbVar = (nfb) view;
+                    nfbVar.h(false);
+                    nfbVar.f(false);
+                }
+            }
+        }
+    }
+
+    public final void I0(int i) {
+        this.y1 = i;
+        js1 js1Var = this.h1;
+        if (js1Var != null) {
+            for (View view : js1Var.getViewPages()) {
+                if (view instanceof nfb) {
+                    ((nfb) view).f(false);
+                }
+            }
+        }
+    }
+
+    public final void J0(Bitmap bitmap) {
+        this.R1 = bitmap == null ? null : new BitmapDrawable(bitmap);
+        js1 js1Var = this.h1;
+        if (js1Var != null) {
+            for (View view : js1Var.getViewPages()) {
+                if (view instanceof nfb) {
+                    nfb nfbVar = (nfb) view;
+                    nfbVar.h(false);
+                    nfbVar.f(false);
+                }
+            }
+        }
+    }
+
+    public final void K0() {
+        this.A1 = true;
+        View[] viewPages = this.h1.getViewPages();
+        View view = viewPages[0];
+        if (view instanceof nfb) {
+            nfb nfbVar = (nfb) view;
+            nfbVar.b(nfbVar.a);
+        }
+        View view2 = viewPages[1];
+        if (view2 instanceof nfb) {
+            nfb nfbVar2 = (nfb) view2;
+            nfbVar2.b(nfbVar2.a);
+        }
+    }
+
+    public final void L0(TLRPC.InputPeer inputPeer) {
+        this.i1 = inputPeer;
+        this.q1.clear();
+        View[] viewPages = this.h1.getViewPages();
+        View view = viewPages[0];
+        if (view instanceof nfb) {
+            nfb nfbVar = (nfb) view;
+            nfbVar.b(nfbVar.a);
+        }
+        View view2 = viewPages[1];
+        if (view2 instanceof nfb) {
+            nfb nfbVar2 = (nfb) view2;
+            nfbVar2.b(nfbVar2.a);
+        }
+    }
+
+    public final void M0(qfb qfbVar) {
+        if (qfbVar != null) {
+            HashMap hashMap = qfbVar.d;
+            int i = qfbVar.a;
+            ArrayList arrayList = qfbVar.c;
+            this.D1 = i;
+            if (i == 2) {
+                ArrayList arrayList2 = this.m1;
+                arrayList2.clear();
+                arrayList2.addAll(arrayList);
+            } else if (i == 3) {
+                ArrayList arrayList3 = this.n1;
+                arrayList3.clear();
+                arrayList3.addAll(arrayList);
+                HashMap hashMap2 = this.o1;
+                hashMap2.clear();
+                hashMap2.putAll(hashMap);
+                this.p1 = H0(arrayList3, hashMap2).size();
+            } else if (i == 4) {
+                ArrayList arrayList4 = this.j1;
+                arrayList4.clear();
+                arrayList4.addAll(arrayList);
+                HashMap hashMap3 = this.k1;
+                hashMap3.clear();
+                hashMap3.putAll(hashMap);
+                this.l1 = H0(arrayList4, hashMap3).size();
+            }
+            if (i == 5) {
+                this.E1 = true;
+                this.C1 = 5;
+                ArrayList arrayList5 = this.z1;
+                arrayList5.clear();
+                arrayList5.addAll(qfbVar.f);
+                this.h1.setPosition(1);
+            }
+            View[] viewPages = this.h1.getViewPages();
+            View view = viewPages[0];
+            if (view instanceof nfb) {
+                nfb nfbVar = (nfb) view;
+                nfbVar.b(nfbVar.a);
+            }
+            View view2 = viewPages[1];
+            if (view2 instanceof nfb) {
+                nfb nfbVar2 = (nfb) view2;
+                nfbVar2.b(nfbVar2.a);
+            }
+        }
+    }
+
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        js1 js1Var = this.h1;
+        if (js1Var != null) {
+            int i3 = 0;
+            if (i == es7.N) {
+                View[] viewPages = js1Var.getViewPages();
+                View view = viewPages[0];
+                if (view instanceof nfb) {
+                    ((nfb) view).h(true);
+                }
+                View view2 = viewPages[1];
+                if (view2 instanceof nfb) {
+                    ((nfb) view2).h(true);
+                    return;
+                }
+                return;
+            }
+            if (i != es7.b3) {
+                if (i == es7.d3) {
+                    View[] viewPages2 = js1Var.getViewPages();
+                    while (i3 < viewPages2.length) {
+                        View view3 = viewPages2[i3];
+                        if (view3 instanceof nfb) {
+                            nfb nfbVar = (nfb) view3;
+                            if (nfbVar.a == 0) {
+                                nfbVar.h(true);
+                            }
+                        }
+                        i3++;
+                    }
+                    return;
+                }
+                return;
+            }
+            View[] viewPages3 = js1Var.getViewPages();
+            while (i3 < viewPages3.length) {
+                View view4 = viewPages3[i3];
+                if (view4 instanceof nfb) {
+                    nfb nfbVar2 = (nfb) view4;
+                    int i4 = nfbVar2.a;
+                    if (i4 == 6) {
+                        nfbVar2.a(true);
+                    } else if (i4 == 0) {
+                        nfbVar2.h(true);
+                    }
+                }
+                i3++;
+            }
+        }
+    }
+
+    @Override // ly0, android.app.Dialog, android.content.DialogInterface, yg0
+    public final void dismiss() {
+        qfb qfbVar;
+        qic qicVar = this.K1;
+        ArrayList arrayList = this.m1;
+        HashMap hashMap = this.k1;
+        ArrayList arrayList2 = this.j1;
+        HashMap hashMap2 = this.o1;
+        ArrayList arrayList3 = this.n1;
+        if (qicVar != null) {
+            int i = this.D1;
+            if (i == 3) {
+                qfbVar = new qfb(this.D1, this.a, new ArrayList(H0(arrayList3, hashMap2)));
+                ArrayList arrayList4 = qfbVar.c;
+                arrayList4.clear();
+                arrayList4.addAll(arrayList3);
+                HashMap hashMap3 = qfbVar.d;
+                hashMap3.clear();
+                hashMap3.putAll(hashMap2);
+            } else if (i == 4) {
+                qfbVar = new qfb(this.D1, this.a, new ArrayList(H0(arrayList2, hashMap)));
+                ArrayList arrayList5 = qfbVar.c;
+                arrayList5.clear();
+                arrayList5.addAll(arrayList2);
+                HashMap hashMap4 = qfbVar.d;
+                hashMap4.clear();
+                hashMap4.putAll(hashMap);
+            } else {
+                int i2 = this.a;
+                qfbVar = i == 2 ? new qfb(i, i2, arrayList) : new qfb(i, i2, (ArrayList) null);
+            }
+            this.K1.a(qfbVar);
+            this.K1 = null;
+        }
+        u31.h(this.c);
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry entry : hashMap2.entrySet()) {
+            if (sb.length() > 0) {
+                sb.append(";");
+            }
+            sb.append(entry.getKey());
+            sb.append(",");
+            sb.append(TextUtils.join(",", (Iterable) entry.getValue()));
+        }
+        StringBuilder sb2 = new StringBuilder();
+        for (Map.Entry entry2 : hashMap.entrySet()) {
+            if (sb2.length() > 0) {
+                sb2.append(";");
+            }
+            sb2.append(entry2.getKey());
+            sb2.append(",");
+            sb2.append(TextUtils.join(",", (Iterable) entry2.getValue()));
+        }
+        ah7.s1(this.a).a4.edit().putString("story_prv_everyoneexcept", TextUtils.join(",", arrayList2)).putString("story_prv_grpeveryoneexcept", sb2.toString()).putString("story_prv_contacts", TextUtils.join(",", arrayList3)).putString("story_prv_grpcontacts", sb.toString()).putString("story_prv_excluded", TextUtils.join(",", arrayList)).putBoolean("story_noforwards", !this.s1).putBoolean("story_keep", this.t1).apply();
+        super.dismiss();
+    }
+
+    @Override // ly0
+    public final void l0() {
+        super.l0();
+        try {
+            this.H1.setColor(wtb.v0(wtb.h5, this.H0));
+            ViewGroup viewGroup = this.b;
+            if (viewGroup != null) {
+                viewGroup.invalidate();
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override // ly0, android.app.Dialog
+    public final void onBackPressed() {
+        if (this.h1.getCurrentPosition() <= 0) {
+            super.onBackPressed();
             return;
         }
-        float M = ol.M(23.0f);
-        this.a = i;
-        this.b = i2;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, M, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        Matrix matrix = this.c;
-        matrix.reset();
-        matrix.postTranslate(0.0f, ol.M(8.0f));
-        linearGradient.setLocalMatrix(matrix);
-        paintArr[0].setShader(linearGradient);
-        invalidate();
+        A0();
+        this.h1.D(r1.getCurrentPosition() - 1);
     }
 
-    public float getCenterX() {
-        return (getWidth() / 2.0f) + getX() + (this.s ? 0 : ol.M(14.0f));
+    @Override // ly0
+    public final boolean z() {
+        View currentView = this.h1.getCurrentView();
+        if (currentView instanceof nfb) {
+            return ((nfb) currentView).T;
+        }
+        return true;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        char c;
-        float f2;
-        if (this.f) {
-            float O = this.s ? 0.0f : ol.O(7.0f);
-            float O2 = this.s ? ol.O(43.0f) : ol.O(23.66f);
-            float O3 = ol.O(23.66f);
-            RectF rectF = ol.P;
-            rectF.set(cq1.z(getWidth(), O2, 2.0f, O), (getHeight() - O3) / 2.0f, ig4.e(getWidth(), O2, 2.0f, O), (getHeight() + O3) / 2.0f);
-            float a = this.y.a(0.075f);
-            canvas.save();
-            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-            float e = this.e.e(false, 0.0f);
-            Paint[] paintArr = this.d;
-            if (e > 0.0f) {
-                paintArr[1].setAlpha(ds7.d4);
-                canvas.drawRoundRect(rectF, ol.M(12.0f), ol.M(12.0f), paintArr[1]);
+    public final void z0(boolean z) {
+        this.u1 = z;
+        js1 js1Var = this.h1;
+        if (js1Var != null) {
+            for (View view : js1Var.getViewPages()) {
+                if (view instanceof nfb) {
+                    ((nfb) view).f(false);
+                }
             }
-            if (e < 1.0f) {
-                paintArr[0].setAlpha((int) ((1.0f - e) * 255.0f));
-                canvas.drawRoundRect(rectF, ol.M(12.0f), ol.M(12.0f), paintArr[0]);
-            }
-            float abs = Math.abs(e - 0.5f) + 0.5f;
-            Drawable[] drawableArr = this.n;
-            Drawable drawable = drawableArr[1];
-            float[] fArr = this.r;
-            if (drawable == null || e <= 0.5f) {
-                f = 0.5f;
-                c = 0;
-                f2 = 12.0f;
-            } else {
-                float O4 = this.s ? ol.O(14.66f) + rectF.left : rectF.centerX();
-                Drawable drawable2 = drawableArr[1];
-                int x = (int) cn9.x(fArr[1], 2.0f, abs, O4);
-                float centerY = rectF.centerY();
-                float f3 = (fArr[1] / 2.0f) * abs;
-                f = 0.5f;
-                c = 0;
-                f2 = 12.0f;
-                drawable2.setBounds(x, (int) (centerY - f3), (int) (f3 + O4), (int) z00.B(fArr[1], 2.0f, abs, rectF.centerY()));
-                drawableArr[1].draw(canvas);
-            }
-            if (drawableArr[c] != null && e <= f) {
-                float O5 = this.s ? ol.O(14.66f) + rectF.left : rectF.centerX();
-                Drawable drawable3 = drawableArr[c];
-                int x2 = (int) cn9.x(fArr[c], 2.0f, abs, O5);
-                float centerY2 = rectF.centerY();
-                float f4 = (fArr[c] / 2.0f) * abs;
-                drawable3.setBounds(x2, (int) (centerY2 - f4), (int) (f4 + O5), (int) z00.B(fArr[c], 2.0f, abs, rectF.centerY()));
-                drawableArr[c].draw(canvas);
-            }
-            if (this.s) {
-                this.x.rewind();
-                this.x.moveTo(rectF.right - ol.O(15.66f), rectF.centerY() - ol.O(1.33f));
-                this.x.lineTo(rectF.right - ol.O(f2), ol.O(2.33f) + rectF.centerY());
-                this.x.lineTo(rectF.right - ol.O(8.16f), rectF.centerY() - ol.O(1.33f));
-                float O6 = ol.O(1.33f);
-                Paint paint = this.w;
-                paint.setStrokeWidth(O6);
-                canvas.drawPath(this.x, paint);
-            }
-            canvas.restore();
         }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.M(60.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(40.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        this.y.c(z);
+    public sfb(Context context, stb stbVar) {
+        super(1, stbVar, context, true);
+        this.j1 = new ArrayList();
+        this.k1 = new HashMap();
+        this.l1 = 0;
+        this.m1 = new ArrayList();
+        this.n1 = new ArrayList();
+        this.o1 = new HashMap();
+        this.p1 = 0;
+        this.q1 = new HashSet();
+        this.r1 = true;
+        this.s1 = true;
+        this.t1 = false;
+        this.u1 = true;
+        this.v1 = true;
+        this.w1 = false;
+        this.x1 = 0;
+        this.y1 = 1;
+        this.z1 = new ArrayList();
+        this.C1 = 1;
+        this.D1 = 4;
+        this.F1 = new HashMap();
+        this.G1 = 86400;
+        this.H1 = new Paint(1);
+        this.O1 = true;
+        this.P1 = false;
+        F0(context);
+        this.h1.setAdapter(new teb(this, context, (byte) 1));
     }
 }

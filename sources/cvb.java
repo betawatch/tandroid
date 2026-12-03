@@ -5,9 +5,9 @@ import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cvb implements hr5, ac9, c2d, md {
+public final /* synthetic */ class cvb implements jr5, bc9, d2d, nd {
     public final /* synthetic */ byte a;
     public final /* synthetic */ mwb b;
 
@@ -16,10 +16,10 @@ public final /* synthetic */ class cvb implements hr5, ac9, c2d, md {
         this.b = mwbVar;
     }
 
-    @Override // hr5
+    @Override // jr5
     public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         mwb mwbVar = this.b;
-        if (mwbVar.D1 instanceof n2d) {
+        if (mwbVar.D1 instanceof o2d) {
             return;
         }
         Drawable t = imageReceiver.t();
@@ -27,7 +27,7 @@ public final /* synthetic */ class cvb implements hr5, ac9, c2d, md {
             return;
         }
         nvb nvbVar = mwbVar.a;
-        ol.q(t);
+        pl.q(t);
         nvbVar.a(mwbVar.Q0(t), t, Float.valueOf(mwbVar.n1));
         if (!z2 && mwbVar.H1 && mwbVar.y1 == null) {
             mwbVar.z0.getImageReceiver().B0 = false;
@@ -37,7 +37,7 @@ public final /* synthetic */ class cvb implements hr5, ac9, c2d, md {
         mwbVar.X0();
     }
 
-    @Override // c2d
+    @Override // d2d
     public final void e(int i, int i2) {
         mwb mwbVar = this.b;
         if (mwbVar.G1) {
@@ -48,20 +48,20 @@ public final /* synthetic */ class cvb implements hr5, ac9, c2d, md {
         }
     }
 
-    @Override // ac9
+    @Override // bc9
     public final boolean f0(View view) {
         return false;
     }
 
-    @Override // ac9
+    @Override // bc9
     public final void h(float f, float f2, int i, View view) {
-        if (view instanceof ld2) {
-            ld2 ld2Var = (ld2) view;
-            boolean E2 = ld2Var.E2(f);
+        if (view instanceof md2) {
+            md2 md2Var = (md2) view;
+            boolean E2 = md2Var.E2(f);
             mwb mwbVar = this.b;
             if (!E2) {
                 mwbVar.d1(2, true);
-            } else if (ld2Var.getMessageObject().O3()) {
+            } else if (md2Var.getMessageObject().P3()) {
                 mwbVar.d1(3, true);
             } else {
                 mwbVar.d1(1, true);
@@ -69,8 +69,8 @@ public final /* synthetic */ class cvb implements hr5, ac9, c2d, md {
         }
     }
 
-    @Override // md
-    public final void n(pd pdVar, int i) {
+    @Override // nd
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
         mwb mwbVar = this.b;
         switch (b) {
@@ -97,15 +97,15 @@ public final /* synthetic */ class cvb implements hr5, ac9, c2d, md {
             case 6:
                 utb utbVar2 = mwbVar.w;
                 if (wtb.a1() && wtb.I.j0.d != 0) {
-                    qtb qtbVar = utbVar2.y;
-                    utbVar2.j = qtbVar.d;
-                    utbVar2.k = qtbVar.e;
-                    utbVar2.l = qtbVar.f;
-                    utbVar2.m = qtbVar.g;
-                    utbVar2.n = qtbVar.h;
-                    String str = qtbVar.c;
+                    rtb rtbVar = utbVar2.y;
+                    utbVar2.j = rtbVar.d;
+                    utbVar2.k = rtbVar.e;
+                    utbVar2.l = rtbVar.f;
+                    utbVar2.m = rtbVar.g;
+                    utbVar2.n = rtbVar.h;
+                    String str = rtbVar.c;
                     utbVar2.o = str;
-                    float f = qtbVar.k;
+                    float f = rtbVar.k;
                     utbVar2.p = f;
                     mwbVar.n1 = f;
                     if (str == null || "c".equals(str)) {
@@ -130,26 +130,26 @@ public final /* synthetic */ class cvb implements hr5, ac9, c2d, md {
                     wtb.r1(false, false);
                 }
                 Drawable background = mwbVar.z0.getBackground();
-                if (background instanceof ml7) {
-                    ml7 ml7Var = (ml7) background;
-                    ml7Var.u(100, null);
+                if (background instanceof nl7) {
+                    nl7 nl7Var = (nl7) background;
+                    nl7Var.u(100, null);
                     boolean o = wtb.I.o();
                     float f2 = mwbVar.n1;
                     if (o) {
                         if (f2 < 0.0f) {
-                            mwbVar.z0.getImageReceiver().W(ml7Var.h);
+                            mwbVar.z0.getImageReceiver().W(nl7Var.h);
                         }
-                        zz0 zz0Var = mwbVar.V0;
-                        if (zz0Var != null) {
-                            zz0Var.setTwoSided(true);
+                        a01 a01Var = mwbVar.V0;
+                        if (a01Var != null) {
+                            a01Var.setTwoSided(true);
                         }
                     } else if (f2 < 0.0f) {
                         mwbVar.n1 = -f2;
                     }
                 }
-                zz0 zz0Var2 = mwbVar.V0;
-                if (zz0Var2 != null) {
-                    zz0Var2.setProgress(mwbVar.n1);
+                a01 a01Var2 = mwbVar.V0;
+                if (a01Var2 != null) {
+                    a01Var2.setProgress(mwbVar.n1);
                 }
                 wtb.t1(true);
                 mwbVar.d1(2, false);
@@ -171,15 +171,15 @@ public final /* synthetic */ class cvb implements hr5, ac9, c2d, md {
         }
     }
 
-    @Override // hr5
+    @Override // jr5
     public final void w(ImageReceiver imageReceiver) {
     }
 
-    @Override // hr5
+    @Override // jr5
     public final void H(int i, Drawable drawable) {
     }
 
-    @Override // ac9
+    @Override // bc9
     public final void J(View view, float f, float f2) {
     }
 }

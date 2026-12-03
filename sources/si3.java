@@ -1,31 +1,39 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class si3 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class si3 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rl3 b;
+    public final /* synthetic */ sl3 b;
 
-    public /* synthetic */ si3(rl3 rl3Var, byte b) {
+    public /* synthetic */ si3(sl3 sl3Var, byte b) {
         this.a = b;
-        this.b = rl3Var;
+        this.b = sl3Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        rl3 rl3Var = this.b;
+        sl3 sl3Var = this.b;
         switch (b) {
             case 0:
-                rl3Var.T4(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                sl3Var.X3();
                 break;
             case 1:
-                rl3Var.Z4(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                if (sl3Var.Y3 != null) {
+                    sl3Var.getMessagesController().w4(0L, sl3Var.Y3);
+                    sl3Var.Y3 = null;
+                    sl3Var.g5();
+                    break;
+                }
+                break;
+            case 2:
+                sl3Var.A3(true);
                 break;
             default:
-                rl3Var.X4(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                sl3Var.A3(true);
                 break;
         }
     }

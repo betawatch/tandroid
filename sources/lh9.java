@@ -1,37 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lh9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xi9 b;
+public abstract class lh9 {
+    public static final long[] a;
 
-    public /* synthetic */ lh9(xi9 xi9Var, byte b) {
-        this.a = b;
-        this.b = xi9Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xi9 xi9Var = this.b;
-        switch (b) {
-            case 0:
-                oi9 oi9Var = xi9Var.e;
-                if (oi9Var != null) {
-                    oi9Var.s(xi9Var.K);
-                    break;
+    static {
+        try {
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
+            try {
+                int available = bufferedInputStream.available();
+                if (available % 8 != 0) {
+                    throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
                 }
-                break;
-            case 1:
-                xi9Var.e.t(ni9.a);
-                break;
-            case 2:
-                xi9Var.e.t(ni9.b);
-                break;
-            default:
-                xi9Var.e.t(ni9.c);
-                break;
+                int i = available / 8;
+                long[] jArr = new long[i];
+                SerializedData serializedData = new SerializedData(bufferedInputStream);
+                for (int i2 = 0; i2 < i; i2++) {
+                    jArr[i2] = serializedData.readInt64(true);
+                }
+                bufferedInputStream.close();
+                a = jArr;
+            } catch (Throwable th) {
+                try {
+                    bufferedInputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
+            }
+        } catch (IOException e) {
+            rkc.f("Unable to load lottie_meta.bin", e);
+        } catch (RuntimeException e2) {
+            if (e21.a) {
+                ve4.e("Unable to load lottie_meta.bin", e2);
+            }
+            throw e2;
         }
     }
 }

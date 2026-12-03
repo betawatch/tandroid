@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class uze {
-    public static int a(qk0 qk0Var, boolean z) {
-        int i = qk0Var.b;
-        int i2 = qk0Var.c;
+    public static int a(rk0 rk0Var, boolean z) {
+        int i = rk0Var.b;
+        int i2 = rk0Var.c;
         if (!z) {
             i2 = i;
             i = i2;
         }
-        byte[][] bArr = (byte[][]) qk0Var.d;
+        byte[][] bArr = (byte[][]) rk0Var.d;
         int i3 = 0;
         for (int i4 = 0; i4 < i2; i4++) {
             byte b = -1;

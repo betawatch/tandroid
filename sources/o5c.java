@@ -3,264 +3,252 @@
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
+import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public abstract class o5c extends pm0 {
-    public static final /* synthetic */ int o3 = 0;
-    public boolean k3;
-    public boolean l3;
-    public float m3;
-    public final /* synthetic */ q5c n3;
+public final class o5c extends nh3 {
+    public boolean b5;
+    public int c5;
+    public TLRPC.TL_forumTopic d5;
+    public em e5;
+    public Drawable f5;
+    public boolean g5;
+    public boolean h5;
+    public boolean i5;
+    public Boolean j5;
+    public float k5;
+    public ValueAnimator l5;
+    public final /* synthetic */ r5c m5;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o5c(q5c q5cVar, Context context) {
-        super(context, null);
-        this.n3 = q5cVar;
-        this.k3 = true;
-        this.g1 = true;
-        this.i3 = ol.M(200.0f);
+    public o5c(r5c r5cVar, Context context, boolean z) {
+        super(context, z);
+        this.m5 = r5cVar;
+        this.c5 = -1;
+        this.y = false;
+        this.J = r5cVar.isInPreviewMode() ? (byte) 11 : (byte) 50;
+        this.V = 24.0f;
+        this.K = (byte) 64;
+        this.L = (byte) 76;
+        this.o1 = true;
     }
 
-    public final void I1(boolean z, mh3 mh3Var) {
-        byte b;
-        q5c q5cVar = this.n3;
-        q5cVar.F = z;
+    @Override // nh3
+    public final boolean N() {
+        return this.i5;
+    }
+
+    public final void o0() {
+        Drawable drawable = this.f5;
+        boolean z = drawable instanceof kr4;
+        r5c r5cVar = this.m5;
         if (z) {
-            q5cVar.G.g1(0, 0);
-            b = q5cVar.F ? (byte) 0 : (byte) 2;
-            q5cVar.E = b;
-            vj3 vj3Var = q5cVar.x;
-            if (vj3Var != null) {
-                vj3Var.X = b != 0;
+            ((kr4) drawable).a(mo2.f(this.k5, r5cVar.getThemedColor(wtb.R9), r5cVar.getThemedColor(wtb.L7)));
+        }
+        Drawable[] drawableArr = this.i0;
+        if (drawableArr != null) {
+            Drawable drawable2 = drawableArr[0];
+            if (drawable2 instanceof kr4) {
+                ((kr4) drawable2).a(mo2.f(this.k5, r5cVar.getThemedColor(wtb.R9), r5cVar.getThemedColor(wtb.L7)));
             }
-            if (mh3Var != null) {
-                mh3Var.d0();
-                mh3Var.invalidate();
-            }
-        } else if (mh3Var != null) {
-            q5cVar.G.g1(1, 0);
-            b = q5cVar.F ? (byte) 0 : (byte) 2;
-            q5cVar.E = b;
-            vj3 vj3Var2 = q5cVar.x;
-            if (vj3Var2 != null) {
-                vj3Var2.X = b != 0;
-            }
-        }
-        g5c g5cVar = q5cVar.F0;
-        if (g5cVar != null) {
-            g5cVar.forceLayout();
-        }
-    }
-
-    @Override // lc9
-    public final boolean J0(View view) {
-        return !(view instanceof fj5) || view.isClickable();
-    }
-
-    @Override // android.view.ViewGroup
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        super.addView(view, i, layoutParams);
-        view.setTranslationY(this.m3);
-        view.setTranslationX(0.0f);
-        view.setAlpha(1.0f);
-    }
-
-    @Override // pm0, lc9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        q5c q5cVar = this.n3;
-        if (q5cVar.d1 != null) {
-            canvas.save();
-            canvas.translate(q5cVar.d1.getLeft(), q5cVar.d1.getY());
-            q5cVar.d1.draw(canvas);
-            canvas.restore();
-        }
-        super.dispatchDraw(canvas);
-        if (getItemAnimator() != null) {
-            getItemAnimator().k();
-        }
-    }
-
-    @Override // pm0, lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (getItemAnimator() != null) {
-            getItemAnimator().k();
-        }
-        if (this.n3.d1 == view) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        q5c q5cVar = this.n3;
-        if (q5cVar.x != null && this.m3 != 0.0f) {
-            int paddingTop = getPaddingTop();
-            if (paddingTop != 0) {
-                canvas.save();
-                canvas.translate(0.0f, paddingTop);
-            }
-            q5cVar.x.c(canvas, true);
-            if (paddingTop != 0) {
-                canvas.restore();
-            }
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (!this.W1) {
-            HashSet hashSet = q5c.s1;
-            q5c q5cVar = this.n3;
-            if (q5cVar.getParentLayout() == null || !((ActionBarLayout) q5cVar.getParentLayout()).w()) {
-                if (motionEvent.getAction() == 0) {
-                    aVar = ((e) q5cVar).actionBar;
-                    aVar.getClass();
-                    rc9 adapter = getAdapter();
-                    if (q5cVar.c != adapter.b()) {
-                        this.l3 = true;
-                        adapter.f();
-                        this.l3 = false;
-                    }
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            }
-        }
-        return false;
-    }
-
-    @Override // pm0, lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        a aVar;
-        if (this.k3) {
-            q5c q5cVar = this.n3;
-            if (q5cVar.getMessagesController().R1) {
-                if (q5cVar.y > 0) {
-                    this.l3 = true;
-                    u86 u86Var = (u86) getLayoutManager();
-                    aVar = ((e) q5cVar).actionBar;
-                    u86Var.g1(1, (int) aVar.getTranslationY());
-                    this.l3 = false;
-                }
-                this.k3 = false;
-            }
-        }
-        super.onMeasure(i, i2);
-    }
-
-    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        u86 u86Var;
-        int K0;
-        if (!this.W1) {
-            HashSet hashSet = q5c.s1;
-            q5c q5cVar = this.n3;
-            if (q5cVar.getParentLayout() == null || !((ActionBarLayout) q5cVar.getParentLayout()).w()) {
-                int action = motionEvent.getAction();
-                if (action == 0) {
-                    setOverScrollMode(0);
-                }
-                byte b = 4;
-                if (action == 1 || action == 3) {
-                    v4c v4cVar = q5cVar.P;
-                    if (v4cVar.E != 0 && q5cVar.Q.e && v4cVar.i(null, 4) != 0) {
-                        q5cVar.Q.getClass();
-                    }
-                }
-                boolean onTouchEvent = super.onTouchEvent(motionEvent);
-                if ((action == 1 || action == 3) && q5cVar.E == 2 && q5cVar.y > 0 && (K0 = (u86Var = (u86) getLayoutManager()).K0()) == 0) {
-                    int paddingTop = getPaddingTop();
-                    View m = u86Var.m(K0);
-                    int M = (int) (ol.M(lka.k1 ? 78.0f : 72.0f) * 0.85f);
-                    int measuredHeight = m.getMeasuredHeight() + (m.getTop() - paddingTop);
-                    long currentTimeMillis = System.currentTimeMillis() - q5cVar.Z;
-                    if (measuredHeight < M || currentTimeMillis < 200) {
-                        A0(0, measuredHeight, j63.h);
-                        q5cVar.E = (byte) 2;
-                    } else if (q5cVar.E != 1) {
-                        if (this.m3 == 0.0f) {
-                            A0(0, m.getTop() - paddingTop, j63.h);
-                        }
-                        if (!q5cVar.a0) {
-                            q5cVar.a0 = true;
-                            try {
-                                performHapticFeedback(3, 2);
-                            } catch (Exception unused) {
-                            }
-                            vj3 vj3Var = q5cVar.x;
-                            if (vj3Var != null) {
-                                vj3Var.a(true);
-                            }
-                        }
-                        ((mh3) m).j0();
-                        q5cVar.E = (byte) 1;
-                    }
-                    float f = this.m3;
-                    if (f != 0.0f) {
-                        ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                        ofFloat.addUpdateListener(new s2c(this, b));
-                        ofFloat.setDuration(Math.max(100L, (long) cn9.x(this.m3, ol.M(72.0f), 120.0f, 350.0f)));
-                        ofFloat.setInterpolator(j63.h);
-                        setScrollEnabled(false);
-                        ofFloat.addListener(new jfb(this, (byte) 7));
-                        ofFloat.start();
-                    }
-                }
-                return onTouchEvent;
-            }
-        }
-        return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewManager
-    public final void removeView(View view) {
-        super.removeView(view);
-        view.setTranslationY(0.0f);
-        view.setTranslationX(0.0f);
-        view.setAlpha(1.0f);
-    }
-
-    @Override // pm0, lc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.l3) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override // lc9, androidx.recyclerview.widget.RecyclerView
-    public final void setAdapter(rc9 rc9Var) {
-        super.setAdapter(rc9Var);
-        this.k3 = true;
-    }
-
-    public final void setViewsOffset(float f) {
-        View m;
-        this.m3 = f;
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            getChildAt(i).setTranslationY(f);
-        }
-        if (this.D1 != -1 && (m = getLayoutManager().m(this.D1)) != null) {
-            int left = m.getLeft();
-            int top = (int) (m.getTop() + f);
-            int right = m.getRight();
-            int bottom = (int) (m.getBottom() + f);
-            Rect rect = this.F1;
-            rect.set(left, top, right, bottom);
-            this.C1.setBounds(rect);
         }
         invalidate();
+    }
+
+    @Override // nh3, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.g5 = true;
+        em emVar = this.e5;
+        if (emVar != null) {
+            emVar.b(this);
+        }
+    }
+
+    @Override // nh3, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.g5 = false;
+        em emVar = this.e5;
+        if (emVar != null) {
+            emVar.o(this);
+        }
+    }
+
+    @Override // nh3, android.view.View
+    public final void onDraw(Canvas canvas) {
+        q39 q39Var;
+        za zaVar;
+        r5c r5cVar = this.m5;
+        if (r5cVar.getMessagesController().B2(-r5cVar.a)) {
+            super.onDraw(canvas);
+            return;
+        }
+        this.G3 = (!this.l0 || (zaVar = this.r2) == null) ? 0.0f : zaVar.getProgress() * pl.M(30.0f);
+        canvas.save();
+        float f = this.G3;
+        int i = -pl.M(4.0f);
+        this.F3 = i;
+        canvas.translate(f, i);
+        canvas.drawColor(r5cVar.getThemedColor(wtb.d6));
+        super.onDraw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.translate(this.x1, 0.0f);
+        if (this.b5) {
+            int M = this.u2 ? 0 : pl.M(this.J);
+            boolean z = qf6.a0;
+            float f2 = this.x1;
+            if (z) {
+                canvas.drawLine(0.0f - f2, getMeasuredHeight() - 1, getMeasuredWidth() - M, getMeasuredHeight() - 1, wtb.j0);
+            } else {
+                canvas.drawLine(M - f2, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, wtb.j0);
+            }
+        }
+        if ((!this.h5 || (q39Var = this.f2) == null || q39Var.C != 0.0f) && (this.e5 != null || this.f5 != null)) {
+            int M2 = pl.M(10.0f);
+            int M3 = pl.M(10.0f);
+            int M4 = pl.M(28.0f);
+            em emVar = this.e5;
+            boolean z2 = qf6.a0;
+            if (emVar != null) {
+                if (z2) {
+                    emVar.setBounds((getWidth() - M2) - M4, M3, getWidth() - M2, M4 + M3);
+                } else {
+                    emVar.setBounds(M2, M3, M2 + M4, M4 + M3);
+                }
+                this.e5.draw(canvas);
+            } else {
+                Drawable drawable = this.f5;
+                if (z2) {
+                    drawable.setBounds((getWidth() - M2) - M4, M3, getWidth() - M2, M4 + M3);
+                } else {
+                    drawable.setBounds(M2, M3, M2 + M4, M4 + M3);
+                }
+                this.f5.draw(canvas);
+            }
+        }
+        canvas.restore();
+    }
+
+    public final void p0(boolean z) {
+        boolean z2 = this.j5 != null;
+        ValueAnimator valueAnimator = this.l5;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.l5 = null;
+        }
+        this.j5 = Boolean.valueOf(z);
+        if (!z2) {
+            this.k5 = z ? 1.0f : 0.0f;
+            o0();
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.k5, z ? 1.0f : 0.0f);
+        this.l5 = ofFloat;
+        ofFloat.addUpdateListener(new t2c(this, (byte) 3));
+        this.l5.setInterpolator(k63.g);
+        this.l5.start();
+    }
+
+    public void setAnimatedEmojiDrawable(em emVar) {
+        em emVar2 = this.e5;
+        if (emVar2 != emVar) {
+            if (emVar2 != null && this.g5) {
+                emVar2.o(this);
+            }
+            if (emVar != null) {
+                emVar.setColorFilter(wtb.v3);
+            }
+            this.e5 = emVar;
+            if (emVar == null || !this.g5) {
+                return;
+            }
+            emVar.b(this);
+        }
+    }
+
+    public void setForumIcon(Drawable drawable) {
+        this.f5 = drawable;
+    }
+
+    public void setTopicIcon(TLRPC.TL_forumTopic tL_forumTopic) {
+        int i;
+        this.d5 = tL_forumTopic;
+        boolean z = false;
+        this.i5 = tL_forumTopic != null && tL_forumTopic.closed;
+        if (this.l0) {
+            p0(tL_forumTopic != null && tL_forumTopic.hidden);
+        }
+        this.h5 = tL_forumTopic != null && tL_forumTopic.id == 1;
+        r5c r5cVar = this.m5;
+        if (tL_forumTopic != null && this != r5cVar.d1) {
+            if (tL_forumTopic.hidden) {
+                this.M1 = true;
+                this.N1 = wtb.d9;
+                this.O1 = wtb.c9;
+                this.P1 = "Unhide";
+                this.Q1 = 2131743523;
+                this.R1 = wtb.y1;
+            } else {
+                this.M1 = true;
+                this.N1 = wtb.c9;
+                this.O1 = wtb.d9;
+                this.P1 = "Hide";
+                this.Q1 = 2131749071;
+                this.R1 = wtb.x1;
+            }
+            invalidate();
+        }
+        if (this.l0) {
+            return;
+        }
+        if (tL_forumTopic != null) {
+            if (tL_forumTopic.id == 1) {
+                setAnimatedEmojiDrawable(null);
+                setForumIcon(lr4.d(getContext(), 1.0f, r5cVar.getThemedColor(wtb.rd), false));
+            } else if (tL_forumTopic.icon_emoji_id != 0) {
+                setForumIcon(null);
+                em emVar = this.e5;
+                if (emVar == null || emVar.h() != tL_forumTopic.icon_emoji_id) {
+                    int i2 = r5cVar.v0 ? 13 : 10;
+                    i = ((e) r5cVar).currentAccount;
+                    setAnimatedEmojiDrawable(new em(i2, i, tL_forumTopic.icon_emoji_id));
+                }
+            }
+            if (tL_forumTopic != null && tL_forumTopic.hidden) {
+                z = true;
+            }
+            p0(z);
+            y();
+        }
+        setAnimatedEmojiDrawable(null);
+        setForumIcon(lr4.f(tL_forumTopic));
+        if (tL_forumTopic != null) {
+            z = true;
+        }
+        p0(z);
+        y();
+    }
+
+    @Override // nh3, ptb
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            if (this.j5 != null) {
+                o0();
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override // nh3
+    public final void y() {
+        super.y();
+        o0();
     }
 }

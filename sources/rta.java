@@ -1,66 +1,80 @@
 // default package
 
-import java.net.Inet4Address;
-import java.net.Inet6Address;
-import java.net.InetAddress;
+import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.Socket;
-import java.util.ArrayList;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import javax.net.SocketFactory;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class rta {
-    public final SocketFactory a;
-    public final ra b;
-    public final short c;
-    public final int d;
-    public final short e;
+public final class rta extends Thread {
+    public final hea a;
+    public final SocketFactory b;
+    public final InetSocketAddress c;
+    public final short d;
+    public final md e;
+    public final md f;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public rta(SocketFactory socketFactory, ra raVar, int i, int i2, int i3) {
-        this.a = socketFactory;
-        this.b = raVar;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
+    public rta(hea heaVar, SocketFactory socketFactory, InetSocketAddress inetSocketAddress, int i, md mdVar, md mdVar2) {
+        this.a = heaVar;
+        this.b = socketFactory;
+        this.c = inetSocketAddress;
+        this.d = i;
+        this.e = mdVar;
+        this.f = mdVar2;
     }
 
-    public final Socket a(InetAddress[] inetAddressArr) {
-        gea geaVar = new gea();
-        ArrayList arrayList = new ArrayList(inetAddressArr.length);
-        int i = 0;
-        ld ldVar = null;
-        int i2 = 0;
-        for (InetAddress inetAddress : inetAddressArr) {
-            int i3 = this.d;
-            if ((i3 != 2 || (inetAddress instanceof Inet4Address)) && (i3 != 3 || (inetAddress instanceof Inet6Address))) {
-                int i4 = i2 + this.e;
-                ld ldVar2 = new ld(i4, (byte) 16);
-                arrayList.add(new qta(geaVar, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, ldVar, ldVar2));
-                ldVar = ldVar2;
-                i2 = i4;
+    public final void a(Exception exc) {
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                return;
+            }
+            this.a.G(exc);
+            ((CountDownLatch) this.f.c).countDown();
+        }
+    }
+
+    public final void b(Socket socket) {
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                return;
+            }
+            this.a.I(this, socket);
+            ((CountDownLatch) this.f.c).countDown();
+        }
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        boolean z;
+        Socket socket = null;
+        try {
+            md mdVar = this.e;
+            if (mdVar != null) {
+                ((CountDownLatch) mdVar.c).await(mdVar.b, TimeUnit.MILLISECONDS);
+            }
+            hea heaVar = this.a;
+            synchronized (heaVar) {
+                z = ((Socket) heaVar.c) != null;
+            }
+            if (z) {
+                return;
+            }
+            Socket createSocket = this.b.createSocket();
+            int i = kx9.a;
+            createSocket.connect(this.c, this.d);
+            b(createSocket);
+        } catch (Exception e) {
+            a(e);
+            if (0 != 0) {
+                try {
+                    socket.close();
+                } catch (IOException unused) {
+                }
             }
         }
-        geaVar.b = arrayList;
-        geaVar.a = new CountDownLatch(((ArrayList) geaVar.b).size());
-        ArrayList arrayList2 = (ArrayList) geaVar.b;
-        int size = arrayList2.size();
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            ((qta) obj).start();
-        }
-        ((CountDownLatch) geaVar.a).await();
-        Socket socket = (Socket) geaVar.c;
-        if (socket != null) {
-            return socket;
-        }
-        Exception exc = (Exception) geaVar.d;
-        if (exc != null) {
-            throw exc;
-        }
-        throw new i5d(44, "No viable interface to connect");
     }
 }

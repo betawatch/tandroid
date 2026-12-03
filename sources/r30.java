@@ -1,103 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
 import java.io.File;
-import java.util.HashMap;
-import java.util.HashSet;
+import java.util.Set;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class r30 {
-    public final e40 b;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public final Handler a = new Handler(Looper.getMainLooper());
-    public final Object c = new Object();
-    public final HashMap d = new HashMap();
-    public final HashSet e = new HashSet();
-    public int f = 1;
+public final /* synthetic */ class r30 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bj2 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ sr6 d;
+    public final /* synthetic */ File e;
 
-    public r30(Context context, File file, qr6 qr6Var) {
-        boolean z = false;
-        z30 z30Var = new z30(context, (byte) 0);
-        z30Var.c = file;
-        b40 b40Var = (b40) kod.c.a();
-        if (b40Var == null) {
-            nf6.i("Noise suppression mode is required");
-            throw null;
-        }
-        z30Var.d = b40Var;
-        z30Var.a = false;
-        z30Var.e = new m17(this, qr6Var, (byte) 5);
-        z30Var.f = new aj2(this, qr6Var, z, (byte) 6);
-        z30Var.g = new jqf((byte) 13);
-        this.b = new e40(z30Var);
+    public /* synthetic */ r30(bj2 bj2Var, long j, sr6 sr6Var, File file, byte b) {
+        this.a = b;
+        this.b = bj2Var;
+        this.c = j;
+        this.d = sr6Var;
+        this.e = file;
     }
 
-    public final boolean a() {
-        e40 e40Var = this.b;
-        e40Var.getClass();
-        e40.q();
-        j30 j30Var = null;
-        j30Var = null;
-        j30Var = null;
-        j30Var = null;
-        j30Var = null;
-        if (e40Var.G == 5 && e40Var.z != null && e40Var.r == 0 && e40Var.s == e40Var.j()) {
-            e40Var.p();
-            c40 c40Var = e40Var.z;
-            long j = e40Var.j();
-            long length = c40Var.b.length();
-            e40Var.a(c40Var, length);
-            synchronized (e40Var.l) {
-                if (c40Var.d && !c40Var.e) {
-                    c40Var.e = true;
-                    e40Var.k.execute(new s30(e40Var, c40Var, length, j, (byte) 0));
-                    File file = c40Var.b;
-                    byte[] bArr = e40Var.B;
-                    e40Var.C = new j30(file, j, bArr != null ? (byte[]) bArr.clone() : null);
-                    e40Var.s(8);
-                    e40Var.c();
-                    e40Var.t();
-                    e40Var.l("detached_preview");
-                    j30Var = e40Var.C;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        File file = this.e;
+        sr6 sr6Var = this.d;
+        long j = this.c;
+        bj2 bj2Var = this.b;
+        switch (b) {
+            case 0:
+                if (((s30) bj2Var.c).e.remove(Long.valueOf(j))) {
+                    r70.b(file);
+                    MediaController mediaController = sr6Var.a;
+                    if (file.equals(mediaController.k1)) {
+                        mediaController.k1 = null;
+                        break;
+                    }
                 }
-            }
+                break;
+            default:
+                s30 s30Var = (s30) bj2Var.c;
+                if (!s30Var.h) {
+                    s30Var.e.add(Long.valueOf(j));
+                    Set set = r70.a;
+                    String absolutePath = file.getAbsolutePath();
+                    if (absolutePath != null) {
+                        r70.a.add(absolutePath);
+                    }
+                    sr6Var.a.k1 = file;
+                    break;
+                }
+                break;
         }
-        if (j30Var == null) {
-            return false;
-        }
-        this.b.o();
-        this.h = true;
-        return true;
-    }
-
-    public final boolean b() {
-        e40 e40Var = this.b;
-        e40Var.getClass();
-        e40.q();
-        return e40Var.e().a == 5;
-    }
-
-    public final boolean c() {
-        e40 e40Var = this.b;
-        e40Var.getClass();
-        e40.q();
-        if (e40Var.G != 1) {
-            return false;
-        }
-        File file = e40Var.b;
-        if ((!file.isDirectory() && !file.mkdirs()) || !file.canWrite()) {
-            e40Var.g(new IllegalStateException("Output directory is not writable: " + file));
-            return false;
-        }
-        e40Var.h.b("start requested");
-        e40Var.d();
-        e40Var.s(2);
-        e40Var.u(0L, -1L, null);
-        return true;
     }
 }

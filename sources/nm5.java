@@ -1,23 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public abstract class nm5 extends rcb {
-    @Override // android.view.View
-    public final void invalidate() {
-        if (mm5.c) {
-            mm5.b.add(this);
-        } else {
-            super.invalidate();
+import android.view.View;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.CountDownLatch;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public abstract class nm5 {
+    public static Runnable c;
+    public static Boolean h;
+    public static final HashSet a = new HashSet();
+    public static volatile boolean b = false;
+    public static boolean d = true;
+    public static boolean e = false;
+    public static boolean f = false;
+    public static boolean g = false;
+
+    public static void a() {
+        qy2 qy2Var = dr5.z().p;
+        CountDownLatch countDownLatch = (CountDownLatch) qy2Var.c;
+        if (countDownLatch != null) {
+            countDownLatch.countDown();
+            qy2Var.c = null;
         }
+        b = false;
+        e = false;
+        g = false;
+        c = null;
+        Iterator it = a.iterator();
+        while (it.hasNext()) {
+            ((View) it.next()).invalidate();
+        }
+        a.clear();
     }
 
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (mm5.c) {
-            mm5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
+    public static boolean b(View view) {
+        if (b) {
+            a.add(view);
         }
+        return b;
+    }
+
+    public static boolean c(View... viewArr) {
+        Boolean bool = h;
+        if (bool == null) {
+            bool = Boolean.valueOf(mka.o() != 2);
+            h = bool;
+        }
+        if (!bool.booleanValue()) {
+            return false;
+        }
+        if (b) {
+            a.addAll(Arrays.asList(viewArr));
+        }
+        return b;
+    }
+
+    public static boolean d() {
+        return b || e || g;
     }
 }

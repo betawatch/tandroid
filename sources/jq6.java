@@ -1,21 +1,53 @@
 // default package
 
+import android.media.MediaCodec;
+import android.media.MediaFormat;
 import android.os.Bundle;
+import android.os.Handler;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public interface jq6 {
-    void a(int i, f63 f63Var, long j, int i2);
+    void a(int i, g63 g63Var, long j, int i2);
 
     void b(int i, int i2, int i3, long j);
 
-    void c();
+    void c(int i);
+
+    void d();
+
+    void e(int i, long j);
+
+    int f();
 
     void flush();
 
+    int g(MediaCodec.BufferInfo bufferInfo);
+
+    ByteBuffer getInputBuffer(int i);
+
+    ByteBuffer getOutputBuffer(int i);
+
+    MediaFormat getOutputFormat();
+
+    void h(fxb fxbVar);
+
+    void i(int i);
+
+    boolean j(ap3 ap3Var);
+
+    void k(Surface surface);
+
+    void l(ArrayList arrayList);
+
+    void m(ar6 ar6Var, Handler handler);
+
+    void n(ArrayList arrayList);
+
+    void release();
+
     void setParameters(Bundle bundle);
-
-    void shutdown();
-
-    void start();
 }

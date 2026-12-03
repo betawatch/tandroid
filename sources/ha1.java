@@ -1,60 +1,32 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ha1 extends FrameLayout implements otb {
-    public final k09 a;
-    public final d19 b;
-    public TLRPC.Chat c;
+public final class ha1 extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    public ha1(Context context) {
-        super(context);
-        String M0 = of6.M0(2131743080, null);
-        d19 d19Var = new d19(context);
-        this.b = d19Var;
-        int ceil = (int) Math.ceil(d19Var.getPaint().measureText(M0));
-        k09 k09Var = new k09(context, null);
-        this.a = k09Var;
-        k09Var.O0 = true;
-        k09Var.G0 = true;
-        k09Var.setPadding(of6.a0 ? ol.M(44.0f) + ceil : 0, 0, of6.a0 ? 0 : ol.M(44.0f) + ceil, 0);
-        int i = -ol.M(4.0f);
-        k09Var.c0 = 0;
-        k09Var.d0 = i;
-        addView(k09Var, sye.c(-1.0f, -1));
-        d19Var.setText(M0);
-        d19Var.setTextSize(1, 14.0f);
-        uub.X(d19Var, wtb.Ji, null);
-        d19Var.setProgressColor(wtb.w0(null, wtb.Ei, false));
-        int i2 = wtb.Yl;
-        int w0 = wtb.w0(null, i2, false);
-        wtb.w0(null, wtb.Hi, false);
-        d19Var.setBackground(ntb.e(w0, 16.0f));
-        Drawable background = d19Var.getBackground();
-        qub M = uub.M(i2);
-        d19Var.setBackground(background);
-        uub.j(d19Var, background, M, null, null);
-        d19Var.setPadding(ol.M(14.0f), 0, ol.M(14.0f), 0);
-        addView(d19Var, sye.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
+    static {
+        bec.h(new ha1());
     }
 
-    @Override // otb
-    public final void updateColors() {
-        try {
-            this.b.setProgressColor(wtb.w0(null, wtb.Ei, false));
-            invalidate();
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        ia1 ia1Var = (ia1) view;
+        TLRPC.Chat chat = (TLRPC.Chat) cecVar.H;
+        View.OnClickListener onClickListener = cecVar.E;
+        ia1Var.c = chat;
+        e19 e19Var = ia1Var.b;
+        e19Var.setTag(Long.valueOf(chat.id));
+        ia1Var.a.y(chat, null, null, (!oe2.T(chat) || chat.megagroup) ? chat.has_geo ? qf6.M0(2131748385, null) : !oe2.t0(chat) ? qf6.M0(2131748384, null).toLowerCase() : qf6.M0(2131748381, null).toLowerCase() : !oe2.t0(chat) ? qf6.M0(2131752291, null).toLowerCase() : qf6.M0(2131752280, null).toLowerCase(), false, false);
+        e19Var.setOnClickListener(onClickListener);
     }
 
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new ia1(context);
     }
 }

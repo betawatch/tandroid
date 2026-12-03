@@ -1,54 +1,77 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class by0 extends iy0 {
-    public final /* synthetic */ ky0 I;
+public final /* synthetic */ class by0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public by0(ky0 ky0Var, Context context) {
-        super(ky0Var, context);
-        this.I = ky0Var;
+    public /* synthetic */ by0(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    @Override // iy0, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.I.T(canvas);
-    }
-
-    @Override // iy0, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        try {
-            return super.drawChild(canvas, view, j);
-        } catch (Exception e) {
-            ue4.g(e, true);
-            return true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int i;
+        byte b = this.a;
+        int i2 = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ((ly0) obj).s0(i2, intValue, intValue);
+                break;
+            case 1:
+                ow3 ow3Var = (ow3) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ow3Var.d.setTranslationY(floatValue);
+                float f = 1.0f - (floatValue / i2);
+                ow3Var.V = f;
+                if (i2 > 0 && ((i = ow3Var.L) == 2 || i == 3)) {
+                    ow3Var.d.setAlpha(f);
+                }
+                ow3Var.c();
+                break;
+            case 2:
+                r rVar = (r) obj;
+                if (i2 == rVar.v0) {
+                    float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                    if (floatValue2 >= 0.5f) {
+                        floatValue2 -= 1.0f;
+                    }
+                    rVar.y.setRotationY(floatValue2 * 180.0f);
+                    break;
+                }
+                break;
+            case 3:
+                Float f2 = (Float) valueAnimator.getAnimatedValue();
+                qb9 qb9Var = (qb9) ((a52) obj).d;
+                qb9Var.b.put(i2, f2);
+                qb9Var.d = true;
+                qb9Var.a.invalidate();
+                break;
+            case 4:
+                fva fvaVar = (fva) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fvaVar.n = floatValue3;
+                fvaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
+                fvaVar.p = true;
+                fvaVar.invalidateSelf();
+                break;
+            default:
+                md2 md2Var = (md2) obj;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (md2Var.getMessageObject() != null && md2Var.getMessageObject().f1() == i2) {
+                    md2Var.setSelectedBackgroundProgress(floatValue4);
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        setTag(R.id.bulletin_delegate_tag, new nz((byte) 3));
-    }
-
-    @Override // android.view.View
-    public final void onConfigurationChanged(Configuration configuration) {
-        ky0 ky0Var = this.I;
-        ky0Var.f = null;
-        ky0Var.c.requestApplyInsets();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        setTag(R.id.bulletin_delegate_tag, null);
     }
 }

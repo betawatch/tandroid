@@ -9,7 +9,7 @@ import java.util.logging.Logger;
 import org.telegram.tgnet.TLObject;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class srf implements asf {
     public static final int[] h = new int[0];
@@ -114,7 +114,7 @@ public final class srf implements asf {
         int i30;
         char charAt13;
         if (!(zrfVar instanceof zrf)) {
-            qkc.c();
+            rkc.c();
             return null;
         }
         String str2 = zrfVar.b;
@@ -351,7 +351,7 @@ public final class srf implements asf {
                 iArr[i59] = i60;
                 i59++;
             }
-            int i69 = charAt20 & ds7.d4;
+            int i69 = charAt20 & es7.d4;
             int i70 = length;
             int i71 = charAt20 & 2048;
             Unsafe unsafe = i;
@@ -614,7 +614,7 @@ public final class srf implements asf {
     }
 
     public static int l(int i2) {
-        return (i2 >>> 20) & ds7.d4;
+        return (i2 >>> 20) & es7.d4;
     }
 
     public static long n(long j, Object obj) {
@@ -633,7 +633,7 @@ public final class srf implements asf {
             }
             String name = cls.getName();
             String arrays = Arrays.toString(declaredFields);
-            StringBuilder l = ttb.l("Field ", str, " for ", name, " not found. Known fields are ");
+            StringBuilder l = zzb.l("Field ", str, " for ", name, " not found. Known fields are ");
             l.append(arrays);
             throw new RuntimeException(l.toString());
         }
@@ -689,7 +689,7 @@ public final class srf implements asf {
                         case 27:
                         case 28:
                         case 29:
-                        case ds7.S /* 30 */:
+                        case es7.S /* 30 */:
                         case 31:
                         case 32:
                         case 33:
@@ -715,7 +715,7 @@ public final class srf implements asf {
                             if (unsafe.getObject(obj, j) == null) {
                                 break;
                             } else {
-                                qkc.c();
+                                rkc.c();
                                 return;
                             }
                     }
@@ -745,8 +745,8 @@ public final class srf implements asf {
                         if (!t(cqfVar, cqfVar2, i2)) {
                             break;
                         } else {
-                            bgc bgcVar = nsf.c;
-                            if (Double.doubleToLongBits(bgcVar.k(cqfVar, j)) != Double.doubleToLongBits(bgcVar.k(cqfVar2, j))) {
+                            cgc cgcVar = nsf.c;
+                            if (Double.doubleToLongBits(cgcVar.k(cqfVar, j)) != Double.doubleToLongBits(cgcVar.k(cqfVar2, j))) {
                                 break;
                             } else {
                                 continue;
@@ -757,8 +757,8 @@ public final class srf implements asf {
                         if (!t(cqfVar, cqfVar2, i2)) {
                             break;
                         } else {
-                            bgc bgcVar2 = nsf.c;
-                            if (Float.floatToIntBits(bgcVar2.p(cqfVar, j)) != Float.floatToIntBits(bgcVar2.p(cqfVar2, j))) {
+                            cgc cgcVar2 = nsf.c;
+                            if (Float.floatToIntBits(cgcVar2.p(cqfVar, j)) != Float.floatToIntBits(cgcVar2.p(cqfVar2, j))) {
                                 break;
                             } else {
                                 continue;
@@ -799,8 +799,8 @@ public final class srf implements asf {
                         if (!t(cqfVar, cqfVar2, i2)) {
                             break;
                         } else {
-                            bgc bgcVar3 = nsf.c;
-                            if (bgcVar3.x(cqfVar, j) != bgcVar3.x(cqfVar2, j)) {
+                            cgc cgcVar3 = nsf.c;
+                            if (cgcVar3.x(cqfVar, j) != cgcVar3.x(cqfVar2, j)) {
                                 break;
                             } else {
                                 continue;
@@ -879,7 +879,7 @@ public final class srf implements asf {
                     case 27:
                     case 28:
                     case 29:
-                    case ds7.S /* 30 */:
+                    case es7.S /* 30 */:
                     case 31:
                     case 32:
                     case 33:
@@ -904,24 +904,24 @@ public final class srf implements asf {
                     case 50:
                         e = bsf.e(nsf.g(cqfVar, j), nsf.g(cqfVar2, j));
                         break;
-                    case ds7.n0 /* 51 */:
-                    case ds7.o0 /* 52 */:
-                    case ds7.p0 /* 53 */:
-                    case ds7.q0 /* 54 */:
-                    case ds7.r0 /* 55 */:
+                    case es7.n0 /* 51 */:
+                    case es7.o0 /* 52 */:
+                    case es7.p0 /* 53 */:
+                    case es7.q0 /* 54 */:
+                    case es7.r0 /* 55 */:
                     case 56:
-                    case ds7.t0 /* 57 */:
-                    case ds7.u0 /* 58 */:
-                    case ds7.v0 /* 59 */:
-                    case ds7.w0 /* 60 */:
-                    case ds7.x0 /* 61 */:
-                    case ds7.y0 /* 62 */:
-                    case ds7.z0 /* 63 */:
+                    case es7.t0 /* 57 */:
+                    case es7.u0 /* 58 */:
+                    case es7.v0 /* 59 */:
+                    case es7.w0 /* 60 */:
+                    case es7.x0 /* 61 */:
+                    case es7.y0 /* 62 */:
+                    case es7.z0 /* 63 */:
                     case 64:
                     case 65:
-                    case ds7.C0 /* 66 */:
-                    case ds7.D0 /* 67 */:
-                    case ds7.E0 /* 68 */:
+                    case es7.C0 /* 66 */:
+                    case es7.D0 /* 67 */:
+                    case es7.E0 /* 68 */:
                         long j2 = iArr[i2 + 2] & 1048575;
                         if (nsf.e(cqfVar, j2) == nsf.e(cqfVar2, j2) && bsf.e(nsf.g(cqfVar, j), nsf.g(cqfVar2, j))) {
                             continue;
@@ -948,7 +948,7 @@ public final class srf implements asf {
     public final void c(Object obj, Object obj2) {
         Object obj3;
         if (!h(obj)) {
-            nf6.i("Mutating immutable message: ".concat(String.valueOf(obj)));
+            pf6.i("Mutating immutable message: ".concat(String.valueOf(obj)));
             return;
         }
         obj2.getClass();
@@ -968,8 +968,8 @@ public final class srf implements asf {
                 case 0:
                     obj3 = obj;
                     if (u(i2, obj2)) {
-                        bgc bgcVar = nsf.c;
-                        bgcVar.v(obj3, j, bgcVar.k(obj2, j));
+                        cgc cgcVar = nsf.c;
+                        cgcVar.v(obj3, j, cgcVar.k(obj2, j));
                         s(i2, obj3);
                         continue;
                     }
@@ -978,8 +978,8 @@ public final class srf implements asf {
                 case 1:
                     obj3 = obj;
                     if (u(i2, obj2)) {
-                        bgc bgcVar2 = nsf.c;
-                        bgcVar2.w(obj3, j, bgcVar2.p(obj2, j));
+                        cgc cgcVar2 = nsf.c;
+                        cgcVar2.w(obj3, j, cgcVar2.p(obj2, j));
                         s(i2, obj3);
                     } else {
                         continue;
@@ -1039,8 +1039,8 @@ public final class srf implements asf {
                 case 7:
                     obj3 = obj;
                     if (u(i2, obj2)) {
-                        bgc bgcVar3 = nsf.c;
-                        bgcVar3.s(obj3, j, bgcVar3.x(obj2, j));
+                        cgc cgcVar3 = nsf.c;
+                        cgcVar3.s(obj3, j, cgcVar3.x(obj2, j));
                         s(i2, obj3);
                     } else {
                         continue;
@@ -1147,7 +1147,7 @@ public final class srf implements asf {
                 case 27:
                 case 28:
                 case 29:
-                case ds7.S /* 30 */:
+                case es7.S /* 30 */:
                 case 31:
                 case 32:
                 case 33:
@@ -1174,45 +1174,45 @@ public final class srf implements asf {
                     Object g = nsf.g(obj, j);
                     Object g2 = nsf.g(obj2, j);
                     if (g != null) {
-                        qkc.c();
+                        rkc.c();
                         return;
                     } else {
                         g2.getClass();
-                        qkc.c();
+                        rkc.c();
                         return;
                     }
-                case ds7.n0 /* 51 */:
-                case ds7.o0 /* 52 */:
-                case ds7.p0 /* 53 */:
-                case ds7.q0 /* 54 */:
-                case ds7.r0 /* 55 */:
+                case es7.n0 /* 51 */:
+                case es7.o0 /* 52 */:
+                case es7.p0 /* 53 */:
+                case es7.q0 /* 54 */:
+                case es7.r0 /* 55 */:
                 case 56:
-                case ds7.t0 /* 57 */:
-                case ds7.u0 /* 58 */:
-                case ds7.v0 /* 59 */:
+                case es7.t0 /* 57 */:
+                case es7.u0 /* 58 */:
+                case es7.v0 /* 59 */:
                     if (i(i4, i2, obj2)) {
                         nsf.i(obj, j, nsf.g(obj2, j));
                         nsf.h(obj, iArr[i2 + 2] & 1048575, i4);
                         break;
                     }
                     break;
-                case ds7.w0 /* 60 */:
+                case es7.w0 /* 60 */:
                     r(i2, obj, obj2);
                     break;
-                case ds7.x0 /* 61 */:
-                case ds7.y0 /* 62 */:
-                case ds7.z0 /* 63 */:
+                case es7.x0 /* 61 */:
+                case es7.y0 /* 62 */:
+                case es7.z0 /* 63 */:
                 case 64:
                 case 65:
-                case ds7.C0 /* 66 */:
-                case ds7.D0 /* 67 */:
+                case es7.C0 /* 66 */:
+                case es7.D0 /* 67 */:
                     if (i(i4, i2, obj2)) {
                         nsf.i(obj, j, nsf.g(obj2, j));
                         nsf.h(obj, iArr[i2 + 2] & 1048575, i4);
                         break;
                     }
                     break;
-                case ds7.E0 /* 68 */:
+                case es7.E0 /* 68 */:
                     r(i2, obj, obj2);
                     break;
             }
@@ -1228,7 +1228,7 @@ public final class srf implements asf {
      */
     /* JADX WARN: Code restructure failed: missing block: B:261:0x0655, code lost:
     
-        r8 = t5f.e(r12 << 3, 8, r8);
+        r8 = t5f.d(r12 << 3, 8, r8);
      */
     /* JADX WARN: Code restructure failed: missing block: B:263:0x05ab, code lost:
     
@@ -1236,7 +1236,7 @@ public final class srf implements asf {
      */
     /* JADX WARN: Code restructure failed: missing block: B:264:0x0698, code lost:
     
-        r8 = t5f.e(r12 << 3, 4, r8);
+        r8 = t5f.d(r12 << 3, 4, r8);
      */
     /* JADX WARN: Code restructure failed: missing block: B:290:0x064c, code lost:
     
@@ -1324,7 +1324,7 @@ public final class srf implements asf {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                    i11 = t5f.e(i13 << 3, 8, i11);
+                    i11 = t5f.d(i13 << 3, 8, i11);
                     i9 += 3;
                     i7 = 1048575;
                 case 1:
@@ -1333,7 +1333,7 @@ public final class srf implements asf {
                     if (srfVar.v(cqfVar2, i9, i8, i10, i3)) {
                         i4 = i13 << 3;
                         p = opf.p(unsafe.getLong(cqfVar2, j2));
-                        i11 = t5f.e(i4, p, i11);
+                        i11 = t5f.d(i4, p, i11);
                     }
                     srfVar = this;
                     i9 += 3;
@@ -1342,7 +1342,7 @@ public final class srf implements asf {
                     if (srfVar.v(cqfVar2, i9, i8, i10, i3)) {
                         i4 = i13 << 3;
                         p = opf.p(unsafe.getLong(cqfVar2, j2));
-                        i11 = t5f.e(i4, p, i11);
+                        i11 = t5f.d(i4, p, i11);
                     }
                     srfVar = this;
                     i9 += 3;
@@ -1351,7 +1351,7 @@ public final class srf implements asf {
                     if (srfVar.v(cqfVar2, i9, i8, i10, i3)) {
                         i4 = i13 << 3;
                         p = opf.m(unsafe.getInt(cqfVar2, j2));
-                        i11 = t5f.e(i4, p, i11);
+                        i11 = t5f.d(i4, p, i11);
                     }
                     srfVar = this;
                     i9 += 3;
@@ -1362,7 +1362,7 @@ public final class srf implements asf {
                     break;
                 case 7:
                     if (srfVar.v(cqfVar2, i9, i8, i10, i3)) {
-                        i11 = t5f.e(i13 << 3, 1, i11);
+                        i11 = t5f.d(i13 << 3, 1, i11);
                     }
                     srfVar = this;
                     cqfVar2 = cqfVar;
@@ -1376,10 +1376,10 @@ public final class srf implements asf {
                             Logger logger = opf.e;
                             j = ((epf) object).j();
                             o = opf.o(j);
-                            i11 = t5f.e(i4, o + j, i11);
+                            i11 = t5f.d(i4, o + j, i11);
                         } else {
                             p = opf.n((String) object);
-                            i11 = t5f.e(i4, p, i11);
+                            i11 = t5f.d(i4, p, i11);
                         }
                     }
                     srfVar = this;
@@ -1394,7 +1394,7 @@ public final class srf implements asf {
                         Logger logger2 = opf.e;
                         a = ((qof) object2).a(o9);
                         o2 = opf.o(a);
-                        i11 = t5f.e(i5, o2 + a, i11);
+                        i11 = t5f.d(i5, o2 + a, i11);
                         i9 += 3;
                         i7 = 1048575;
                     } else {
@@ -1408,7 +1408,7 @@ public final class srf implements asf {
                         Logger logger3 = opf.e;
                         j = epfVar.j();
                         o = opf.o(j);
-                        i11 = t5f.e(i4, o + j, i11);
+                        i11 = t5f.d(i4, o + j, i11);
                     }
                     srfVar = this;
                     i9 += 3;
@@ -1417,7 +1417,7 @@ public final class srf implements asf {
                     if (srfVar.v(cqfVar2, i9, i8, i10, i3)) {
                         i4 = i13 << 3;
                         p = opf.o(unsafe.getInt(cqfVar2, j2));
-                        i11 = t5f.e(i4, p, i11);
+                        i11 = t5f.d(i4, p, i11);
                     }
                     srfVar = this;
                     i9 += 3;
@@ -1426,7 +1426,7 @@ public final class srf implements asf {
                     if (srfVar.v(cqfVar2, i9, i8, i10, i3)) {
                         i4 = i13 << 3;
                         p = opf.m(unsafe.getInt(cqfVar2, j2));
-                        i11 = t5f.e(i4, p, i11);
+                        i11 = t5f.d(i4, p, i11);
                     }
                     srfVar = this;
                     i9 += 3;
@@ -1438,7 +1438,7 @@ public final class srf implements asf {
                 case 15:
                     if (srfVar.v(cqfVar2, i9, i8, i10, i3)) {
                         int i17 = unsafe.getInt(cqfVar2, j2);
-                        i11 = t5f.e((i17 << 1) ^ (i17 >> 31), opf.o(i13 << 3), i11);
+                        i11 = t5f.d((i17 << 1) ^ (i17 >> 31), opf.o(i13 << 3), i11);
                     }
                     srfVar = this;
                     i9 += 3;
@@ -1550,7 +1550,7 @@ public final class srf implements asf {
                                 Object b2 = zqfVar.b(i18);
                                 if (b2 instanceof epf) {
                                     int j4 = ((epf) b2).j();
-                                    o6 = t5f.e(j4, j4, o6);
+                                    o6 = t5f.d(j4, j4, o6);
                                 } else {
                                     o6 = opf.n((String) b2) + o6;
                                 }
@@ -1560,7 +1560,7 @@ public final class srf implements asf {
                                 Object obj = list5.get(i19);
                                 if (obj instanceof epf) {
                                     int j5 = ((epf) obj).j();
-                                    o6 = t5f.e(j5, j5, o6);
+                                    o6 = t5f.d(j5, j5, o6);
                                 } else {
                                     o6 = opf.n((String) obj) + o6;
                                 }
@@ -1583,7 +1583,7 @@ public final class srf implements asf {
                         o6 = opf.o(i13 << 3) * size5;
                         for (int i20 = 0; i20 < size5; i20++) {
                             int a3 = ((qof) list6.get(i20)).a(o11);
-                            o6 = t5f.e(a3, a3, o6);
+                            o6 = t5f.d(a3, a3, o6);
                         }
                         i11 += o6;
                         i9 += 3;
@@ -1601,7 +1601,7 @@ public final class srf implements asf {
                         o4 = opf.o(i13 << 3) * size6;
                         for (int i21 = 0; i21 < list7.size(); i21++) {
                             int j6 = ((epf) list7.get(i21)).j();
-                            o4 = t5f.e(j6, j6, o4);
+                            o4 = t5f.d(j6, j6, o4);
                         }
                         i11 += o4;
                         i9 += 3;
@@ -1627,7 +1627,7 @@ public final class srf implements asf {
                     i11 += o4;
                     i9 += 3;
                     i7 = 1048575;
-                case ds7.S /* 30 */:
+                case es7.S /* 30 */:
                     List list9 = (List) unsafe.getObject(cqfVar2, j2);
                     Class cls10 = bsf.a;
                     size = list9.size();
@@ -1890,55 +1890,55 @@ public final class srf implements asf {
                     Object obj2 = srfVar.b[(i9 / 3) << 1];
                     if (object3 == null) {
                         obj2.getClass();
-                        qkc.c();
+                        rkc.c();
                         break;
                     } else {
-                        qkc.c();
+                        rkc.c();
                         break;
                     }
-                case ds7.n0 /* 51 */:
+                case es7.n0 /* 51 */:
                     if (!srfVar.i(i13, i9, cqfVar2)) {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                    i11 = t5f.e(i13 << 3, 8, i11);
+                    i11 = t5f.d(i13 << 3, 8, i11);
                     i9 += 3;
                     i7 = 1048575;
-                case ds7.o0 /* 52 */:
+                case es7.o0 /* 52 */:
                     if (!srfVar.i(i13, i9, cqfVar2)) {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                    i11 = t5f.e(i13 << 3, 4, i11);
+                    i11 = t5f.d(i13 << 3, 4, i11);
                     i9 += 3;
                     i7 = 1048575;
-                case ds7.p0 /* 53 */:
+                case es7.p0 /* 53 */:
                     if (srfVar.i(i13, i9, cqfVar2)) {
                         i5 = i13 << 3;
                         p2 = opf.p(n(j2, cqfVar2));
-                        i11 = t5f.e(i5, p2, i11);
+                        i11 = t5f.d(i5, p2, i11);
                         i9 += 3;
                         i7 = 1048575;
                     } else {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                case ds7.q0 /* 54 */:
+                case es7.q0 /* 54 */:
                     if (srfVar.i(i13, i9, cqfVar2)) {
                         i5 = i13 << 3;
                         p2 = opf.p(n(j2, cqfVar2));
-                        i11 = t5f.e(i5, p2, i11);
+                        i11 = t5f.d(i5, p2, i11);
                         i9 += 3;
                         i7 = 1048575;
                     } else {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                case ds7.r0 /* 55 */:
+                case es7.r0 /* 55 */:
                     if (srfVar.i(i13, i9, cqfVar2)) {
                         i5 = i13 << 3;
                         p2 = opf.m(k(j2, cqfVar2));
-                        i11 = t5f.e(i5, p2, i11);
+                        i11 = t5f.d(i5, p2, i11);
                         i9 += 3;
                         i7 = 1048575;
                     } else {
@@ -1950,24 +1950,24 @@ public final class srf implements asf {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                    i11 = t5f.e(i13 << 3, 8, i11);
+                    i11 = t5f.d(i13 << 3, 8, i11);
                     i9 += 3;
                     i7 = 1048575;
-                case ds7.t0 /* 57 */:
+                case es7.t0 /* 57 */:
                     if (!srfVar.i(i13, i9, cqfVar2)) {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                    i11 = t5f.e(i13 << 3, 4, i11);
+                    i11 = t5f.d(i13 << 3, 4, i11);
                     i9 += 3;
                     i7 = 1048575;
-                case ds7.u0 /* 58 */:
+                case es7.u0 /* 58 */:
                     if (srfVar.i(i13, i9, cqfVar2)) {
-                        i11 = t5f.e(i13 << 3, 1, i11);
+                        i11 = t5f.d(i13 << 3, 1, i11);
                     }
                     i9 += 3;
                     i7 = 1048575;
-                case ds7.v0 /* 59 */:
+                case es7.v0 /* 59 */:
                     if (srfVar.i(i13, i9, cqfVar2)) {
                         i5 = i13 << 3;
                         Object object4 = unsafe.getObject(cqfVar2, j2);
@@ -1975,12 +1975,12 @@ public final class srf implements asf {
                             Logger logger6 = opf.e;
                             a = ((epf) object4).j();
                             o2 = opf.o(a);
-                            i11 = t5f.e(i5, o2 + a, i11);
+                            i11 = t5f.d(i5, o2 + a, i11);
                             i9 += 3;
                             i7 = 1048575;
                         } else {
                             p2 = opf.n((String) object4);
-                            i11 = t5f.e(i5, p2, i11);
+                            i11 = t5f.d(i5, p2, i11);
                             i9 += 3;
                             i7 = 1048575;
                         }
@@ -1988,7 +1988,7 @@ public final class srf implements asf {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                case ds7.w0 /* 60 */:
+                case es7.w0 /* 60 */:
                     if (srfVar.i(i13, i9, cqfVar2)) {
                         Object object5 = unsafe.getObject(cqfVar2, j2);
                         asf o13 = srfVar.o(i9);
@@ -1997,43 +1997,43 @@ public final class srf implements asf {
                         Logger logger7 = opf.e;
                         a = ((qof) object5).a(o13);
                         o2 = opf.o(a);
-                        i11 = t5f.e(i5, o2 + a, i11);
+                        i11 = t5f.d(i5, o2 + a, i11);
                         i9 += 3;
                         i7 = 1048575;
                     } else {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                case ds7.x0 /* 61 */:
+                case es7.x0 /* 61 */:
                     if (srfVar.i(i13, i9, cqfVar2)) {
                         i5 = i13 << 3;
                         epf epfVar2 = (epf) unsafe.getObject(cqfVar2, j2);
                         Logger logger8 = opf.e;
                         a = epfVar2.j();
                         o2 = opf.o(a);
-                        i11 = t5f.e(i5, o2 + a, i11);
+                        i11 = t5f.d(i5, o2 + a, i11);
                         i9 += 3;
                         i7 = 1048575;
                     } else {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                case ds7.y0 /* 62 */:
+                case es7.y0 /* 62 */:
                     if (srfVar.i(i13, i9, cqfVar2)) {
                         i5 = i13 << 3;
                         p2 = opf.o(k(j2, cqfVar2));
-                        i11 = t5f.e(i5, p2, i11);
+                        i11 = t5f.d(i5, p2, i11);
                         i9 += 3;
                         i7 = 1048575;
                     } else {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                case ds7.z0 /* 63 */:
+                case es7.z0 /* 63 */:
                     if (srfVar.i(i13, i9, cqfVar2)) {
                         i5 = i13 << 3;
                         p2 = opf.m(k(j2, cqfVar2));
-                        i11 = t5f.e(i5, p2, i11);
+                        i11 = t5f.d(i5, p2, i11);
                         i9 += 3;
                         i7 = 1048575;
                     } else {
@@ -2045,7 +2045,7 @@ public final class srf implements asf {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                    i11 = t5f.e(i13 << 3, 4, i11);
+                    i11 = t5f.d(i13 << 3, 4, i11);
                     i9 += 3;
                     i7 = 1048575;
                 case 65:
@@ -2053,17 +2053,17 @@ public final class srf implements asf {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                    i11 = t5f.e(i13 << 3, 8, i11);
+                    i11 = t5f.d(i13 << 3, 8, i11);
                     i9 += 3;
                     i7 = 1048575;
-                case ds7.C0 /* 66 */:
+                case es7.C0 /* 66 */:
                     if (srfVar.i(i13, i9, cqfVar2)) {
                         int k = k(j2, cqfVar2);
-                        i11 = t5f.e((k << 1) ^ (k >> 31), opf.o(i13 << 3), i11);
+                        i11 = t5f.d((k << 1) ^ (k >> 31), opf.o(i13 << 3), i11);
                     }
                     i9 += 3;
                     i7 = 1048575;
-                case ds7.D0 /* 67 */:
+                case es7.D0 /* 67 */:
                     if (srfVar.i(i13, i9, cqfVar2)) {
                         long n2 = n(j2, cqfVar2);
                         h2 = opf.p((n2 << 1) ^ (n2 >> 63)) + opf.o(i13 << 3);
@@ -2074,7 +2074,7 @@ public final class srf implements asf {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                case ds7.E0 /* 68 */:
+                case es7.E0 /* 68 */:
                     if (srfVar.i(i13, i9, cqfVar2)) {
                         qof qofVar3 = (qof) unsafe.getObject(cqfVar2, j2);
                         asf o14 = srfVar.o(i9);
@@ -2254,7 +2254,7 @@ public final class srf implements asf {
                 case 27:
                 case 28:
                 case 29:
-                case ds7.S /* 30 */:
+                case es7.S /* 30 */:
                 case 31:
                 case 32:
                 case 33:
@@ -2283,7 +2283,7 @@ public final class srf implements asf {
                     floatToIntBits = nsf.g(cqfVar, j).hashCode();
                     i7 = floatToIntBits + i3;
                     break;
-                case ds7.n0 /* 51 */:
+                case es7.n0 /* 51 */:
                     if (!i(i9, i6, cqfVar)) {
                         break;
                     } else {
@@ -2293,7 +2293,7 @@ public final class srf implements asf {
                         i7 = i2 + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
                         break;
                     }
-                case ds7.o0 /* 52 */:
+                case es7.o0 /* 52 */:
                     if (!i(i9, i6, cqfVar)) {
                         break;
                     } else {
@@ -2302,7 +2302,7 @@ public final class srf implements asf {
                         i7 = floatToIntBits + i3;
                         break;
                     }
-                case ds7.p0 /* 53 */:
+                case es7.p0 /* 53 */:
                     if (!i(i9, i6, cqfVar)) {
                         break;
                     } else {
@@ -2312,7 +2312,7 @@ public final class srf implements asf {
                         i7 = i2 + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
                         break;
                     }
-                case ds7.q0 /* 54 */:
+                case es7.q0 /* 54 */:
                     if (!i(i9, i6, cqfVar)) {
                         break;
                     } else {
@@ -2322,7 +2322,7 @@ public final class srf implements asf {
                         i7 = i2 + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
                         break;
                     }
-                case ds7.r0 /* 55 */:
+                case es7.r0 /* 55 */:
                     if (!i(i9, i6, cqfVar)) {
                         break;
                     } else {
@@ -2341,7 +2341,7 @@ public final class srf implements asf {
                         i7 = i2 + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
                         break;
                     }
-                case ds7.t0 /* 57 */:
+                case es7.t0 /* 57 */:
                     if (!i(i9, i6, cqfVar)) {
                         break;
                     } else {
@@ -2350,7 +2350,7 @@ public final class srf implements asf {
                         i7 = floatToIntBits + i3;
                         break;
                     }
-                case ds7.u0 /* 58 */:
+                case es7.u0 /* 58 */:
                     if (!i(i9, i6, cqfVar)) {
                         break;
                     } else {
@@ -2359,7 +2359,7 @@ public final class srf implements asf {
                         Charset charset12 = lqf.a;
                         break;
                     }
-                case ds7.v0 /* 59 */:
+                case es7.v0 /* 59 */:
                     if (!i(i9, i6, cqfVar)) {
                         break;
                     } else {
@@ -2368,7 +2368,7 @@ public final class srf implements asf {
                         i7 = floatToIntBits + i3;
                         break;
                     }
-                case ds7.w0 /* 60 */:
+                case es7.w0 /* 60 */:
                     if (!i(i9, i6, cqfVar)) {
                         break;
                     } else {
@@ -2377,7 +2377,7 @@ public final class srf implements asf {
                         i7 = floatToIntBits + i3;
                         break;
                     }
-                case ds7.x0 /* 61 */:
+                case es7.x0 /* 61 */:
                     if (!i(i9, i6, cqfVar)) {
                         break;
                     } else {
@@ -2386,7 +2386,7 @@ public final class srf implements asf {
                         i7 = floatToIntBits + i3;
                         break;
                     }
-                case ds7.y0 /* 62 */:
+                case es7.y0 /* 62 */:
                     if (!i(i9, i6, cqfVar)) {
                         break;
                     } else {
@@ -2395,7 +2395,7 @@ public final class srf implements asf {
                         i7 = floatToIntBits + i3;
                         break;
                     }
-                case ds7.z0 /* 63 */:
+                case es7.z0 /* 63 */:
                     if (!i(i9, i6, cqfVar)) {
                         break;
                     } else {
@@ -2423,7 +2423,7 @@ public final class srf implements asf {
                         i7 = i2 + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
                         break;
                     }
-                case ds7.C0 /* 66 */:
+                case es7.C0 /* 66 */:
                     if (!i(i9, i6, cqfVar)) {
                         break;
                     } else {
@@ -2432,7 +2432,7 @@ public final class srf implements asf {
                         i7 = floatToIntBits + i3;
                         break;
                     }
-                case ds7.D0 /* 67 */:
+                case es7.D0 /* 67 */:
                     if (!i(i9, i6, cqfVar)) {
                         break;
                     } else {
@@ -2442,7 +2442,7 @@ public final class srf implements asf {
                         i7 = i2 + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
                         break;
                     }
-                case ds7.E0 /* 68 */:
+                case es7.E0 /* 68 */:
                     if (!i(i9, i6, cqfVar)) {
                         break;
                     } else {
@@ -2501,7 +2501,7 @@ public final class srf implements asf {
                         } else if (l != 49) {
                             if (l == 50) {
                                 nsf.g(obj, m & 1048575).getClass();
-                                qkc.c();
+                                rkc.c();
                                 return false;
                             }
                         }
@@ -2806,7 +2806,7 @@ public final class srf implements asf {
                     continue;
                     i4 += 3;
                     i3 = 1048575;
-                case ds7.S /* 30 */:
+                case es7.S /* 30 */:
                     bsf.r(iArr[i4], (List) unsafe.getObject(obj, j), gxdVar, false);
                     continue;
                     i4 += 3;
@@ -2918,14 +2918,14 @@ public final class srf implements asf {
                 case 50:
                     if (unsafe.getObject(obj, j) != null) {
                         srfVar.b[(i4 / 3) << 1].getClass();
-                        qkc.c();
+                        rkc.c();
                         return;
                     } else {
                         continue;
                         i4 += 3;
                         i3 = 1048575;
                     }
-                case ds7.n0 /* 51 */:
+                case es7.n0 /* 51 */:
                     if (srfVar.i(i7, i4, obj)) {
                         ((opf) gxdVar.a).f(i7, Double.doubleToRawLongBits(((Double) nsf.g(obj, j)).doubleValue()));
                     } else {
@@ -2933,7 +2933,7 @@ public final class srf implements asf {
                     }
                     i4 += 3;
                     i3 = 1048575;
-                case ds7.o0 /* 52 */:
+                case es7.o0 /* 52 */:
                     if (srfVar.i(i7, i4, obj)) {
                         ((opf) gxdVar.a).d(i7, Float.floatToRawIntBits(((Float) nsf.g(obj, j)).floatValue()));
                     } else {
@@ -2941,7 +2941,7 @@ public final class srf implements asf {
                     }
                     i4 += 3;
                     i3 = 1048575;
-                case ds7.p0 /* 53 */:
+                case es7.p0 /* 53 */:
                     if (srfVar.i(i7, i4, obj)) {
                         ((opf) gxdVar.a).k(i7, n(j, obj));
                     } else {
@@ -2949,7 +2949,7 @@ public final class srf implements asf {
                     }
                     i4 += 3;
                     i3 = 1048575;
-                case ds7.q0 /* 54 */:
+                case es7.q0 /* 54 */:
                     if (srfVar.i(i7, i4, obj)) {
                         ((opf) gxdVar.a).k(i7, n(j, obj));
                     } else {
@@ -2957,7 +2957,7 @@ public final class srf implements asf {
                     }
                     i4 += 3;
                     i3 = 1048575;
-                case ds7.r0 /* 55 */:
+                case es7.r0 /* 55 */:
                     if (srfVar.i(i7, i4, obj)) {
                         int k = k(j, obj);
                         opf opfVar7 = (opf) gxdVar.a;
@@ -2980,7 +2980,7 @@ public final class srf implements asf {
                     }
                     i4 += 3;
                     i3 = 1048575;
-                case ds7.t0 /* 57 */:
+                case es7.t0 /* 57 */:
                     if (srfVar.i(i7, i4, obj)) {
                         ((opf) gxdVar.a).d(i7, k(j, obj));
                     } else {
@@ -2988,7 +2988,7 @@ public final class srf implements asf {
                     }
                     i4 += 3;
                     i3 = 1048575;
-                case ds7.u0 /* 58 */:
+                case es7.u0 /* 58 */:
                     if (srfVar.i(i7, i4, obj)) {
                         boolean booleanValue = ((Boolean) nsf.g(obj, j)).booleanValue();
                         opf opfVar8 = (opf) gxdVar.a;
@@ -2999,7 +2999,7 @@ public final class srf implements asf {
                     }
                     i4 += 3;
                     i3 = 1048575;
-                case ds7.v0 /* 59 */:
+                case es7.v0 /* 59 */:
                     if (srfVar.i(i7, i4, obj)) {
                         Object object2 = unsafe.getObject(obj, j);
                         if (object2 instanceof String) {
@@ -3012,7 +3012,7 @@ public final class srf implements asf {
                     }
                     i4 += 3;
                     i3 = 1048575;
-                case ds7.w0 /* 60 */:
+                case es7.w0 /* 60 */:
                     if (srfVar.i(i7, i4, obj)) {
                         gxdVar.f(i7, unsafe.getObject(obj, j), srfVar.o(i4));
                     } else {
@@ -3020,7 +3020,7 @@ public final class srf implements asf {
                     }
                     i4 += 3;
                     i3 = 1048575;
-                case ds7.x0 /* 61 */:
+                case es7.x0 /* 61 */:
                     if (srfVar.i(i7, i4, obj)) {
                         ((opf) gxdVar.a).c(i7, (epf) unsafe.getObject(obj, j));
                     } else {
@@ -3028,7 +3028,7 @@ public final class srf implements asf {
                     }
                     i4 += 3;
                     i3 = 1048575;
-                case ds7.y0 /* 62 */:
+                case es7.y0 /* 62 */:
                     if (srfVar.i(i7, i4, obj)) {
                         int k2 = k(j, obj);
                         opf opfVar9 = (opf) gxdVar.a;
@@ -3039,7 +3039,7 @@ public final class srf implements asf {
                     }
                     i4 += 3;
                     i3 = 1048575;
-                case ds7.z0 /* 63 */:
+                case es7.z0 /* 63 */:
                     if (srfVar.i(i7, i4, obj)) {
                         int k3 = k(j, obj);
                         opf opfVar10 = (opf) gxdVar.a;
@@ -3070,7 +3070,7 @@ public final class srf implements asf {
                     }
                     i4 += 3;
                     i3 = 1048575;
-                case ds7.C0 /* 66 */:
+                case es7.C0 /* 66 */:
                     if (srfVar.i(i7, i4, obj)) {
                         int k4 = k(j, obj);
                         int i24 = (k4 << 1) ^ (k4 >> 31);
@@ -3082,7 +3082,7 @@ public final class srf implements asf {
                     }
                     i4 += 3;
                     i3 = 1048575;
-                case ds7.D0 /* 67 */:
+                case es7.D0 /* 67 */:
                     if (srfVar.i(i7, i4, obj)) {
                         long n = n(j, obj);
                         ((opf) gxdVar.a).k(i7, (n << 1) ^ (n >> 63));
@@ -3091,7 +3091,7 @@ public final class srf implements asf {
                     }
                     i4 += 3;
                     i3 = 1048575;
-                case ds7.E0 /* 68 */:
+                case es7.E0 /* 68 */:
                     if (srfVar.i(i7, i4, obj)) {
                         gxdVar.d(i7, unsafe.getObject(obj, j), srfVar.o(i4));
                     } else {
@@ -3135,7 +3135,7 @@ public final class srf implements asf {
             Unsafe unsafe = i;
             Object object = unsafe.getObject(obj2, m);
             if (object == null) {
-                g7d.f(this.a[i2], obj2);
+                h7d.f(this.a[i2], obj2);
                 return;
             }
             asf o = o(i2);
@@ -3169,7 +3169,7 @@ public final class srf implements asf {
             Unsafe unsafe = i;
             Object object = unsafe.getObject(obj2, m);
             if (object == null) {
-                g7d.f(iArr[i2], obj2);
+                h7d.f(iArr[i2], obj2);
                 return;
             }
             asf o = o(i2);
@@ -3251,7 +3251,7 @@ public final class srf implements asf {
                 Object g = nsf.g(obj, j2);
                 if (!(g instanceof String)) {
                     if (!(g instanceof epf)) {
-                        yf8.d();
+                        zf8.d();
                         break;
                     } else if (!epf.c.equals(g)) {
                     }
@@ -3295,7 +3295,7 @@ public final class srf implements asf {
                 }
                 break;
             default:
-                yf8.d();
+                zf8.d();
                 break;
         }
         return false;

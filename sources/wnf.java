@@ -6,9 +6,9 @@ import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class wnf extends hdf implements ScheduledFuture, ub6, Future {
+public final class wnf extends hdf implements ScheduledFuture, wb6, Future {
     public final cnf c;
     public final ScheduledFuture d;
 
@@ -17,7 +17,7 @@ public final class wnf extends hdf implements ScheduledFuture, ub6, Future {
         this.d = scheduledFuture;
     }
 
-    @Override // ub6
+    @Override // wb6
     public final void b(Runnable runnable, Executor executor) {
         this.c.b(runnable, executor);
     }

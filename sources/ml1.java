@@ -1,19 +1,20 @@
 // default package
 
 import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class ml1 {
     public static final Charset a;
 
     static {
-        Charset charset = StandardCharsets.US_ASCII;
-        Charset charset2 = StandardCharsets.ISO_8859_1;
-        a = StandardCharsets.UTF_8;
-        Charset charset3 = StandardCharsets.UTF_16BE;
-        Charset charset4 = StandardCharsets.UTF_16LE;
-        Charset charset5 = StandardCharsets.UTF_16;
+        Charset forName = Charset.forName("UTF-8");
+        forName.getClass();
+        a = forName;
+        Charset.forName("UTF-16").getClass();
+        Charset.forName("UTF-16BE").getClass();
+        Charset.forName("UTF-16LE").getClass();
+        Charset.forName("US-ASCII").getClass();
+        Charset.forName("ISO-8859-1").getClass();
     }
 }

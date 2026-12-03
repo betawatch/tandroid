@@ -1,150 +1,30 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class w11 implements quc {
-    public Object a = z11.p;
-    public vb1 b;
-    public final /* synthetic */ x11 c;
+public final class w11 {
+    public static final w11 a;
+    public static final w11 b;
+    public static final w11 c;
+    public static final /* synthetic */ w11[] d;
 
-    public w11(x11 x11Var) {
-        this.c = x11Var;
+    static {
+        w11 w11Var = new w11("SUSPEND", 0);
+        a = w11Var;
+        w11 w11Var2 = new w11("DROP_OLDEST", 1);
+        b = w11Var2;
+        w11 w11Var3 = new w11("DROP_LATEST", 2);
+        c = w11Var3;
+        d = new w11[]{w11Var, w11Var2, w11Var3};
     }
 
-    @Override // quc
-    public final void a(r4a r4aVar, int i) {
-        vb1 vb1Var = this.b;
-        if (vb1Var != null) {
-            vb1Var.a(r4aVar, i);
-        }
+    public static w11 valueOf(String str) {
+        return (w11) Enum.valueOf(w11.class, str);
     }
 
-    public final Object b(gp4 gp4Var) {
-        rk1 rk1Var;
-        rk1 rk1Var2;
-        Object obj = this.a;
-        boolean z = true;
-        if (obj == z11.p || obj == z11.l) {
-            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = x11.f;
-            x11 x11Var = this.c;
-            rk1 rk1Var3 = (rk1) atomicReferenceFieldUpdater.get(x11Var);
-            while (true) {
-                if (x11Var.s()) {
-                    this.a = z11.l;
-                    Throwable k = x11Var.k();
-                    if (k != null) {
-                        int i = cwa.a;
-                        throw k;
-                    }
-                    z = false;
-                } else {
-                    long andIncrement = x11.c.getAndIncrement(x11Var);
-                    long j = z11.b;
-                    long j2 = andIncrement / j;
-                    int i2 = (int) (andIncrement % j);
-                    if (rk1Var3.d != j2) {
-                        rk1 h = x11Var.h(j2, rk1Var3);
-                        if (h != null) {
-                            rk1Var = h;
-                        } else {
-                            continue;
-                        }
-                    } else {
-                        rk1Var = rk1Var3;
-                    }
-                    Object C = x11Var.C(rk1Var, i2, andIncrement, null);
-                    hu5 hu5Var = z11.m;
-                    if (C == hu5Var) {
-                        jnb.g("unreachable");
-                        return null;
-                    }
-                    hu5 hu5Var2 = z11.o;
-                    if (C == hu5Var2) {
-                        if (andIncrement < x11Var.o()) {
-                            rk1Var.b();
-                        }
-                        rk1Var3 = rk1Var;
-                    } else {
-                        if (C == z11.n) {
-                            vb1 a = a2e.a(qwe.a(gp4Var));
-                            try {
-                                this.b = a;
-                                Object C2 = x11Var.C(rk1Var, i2, andIncrement, this);
-                                if (C2 == hu5Var) {
-                                    a(rk1Var, i2);
-                                } else {
-                                    if (C2 == hu5Var2) {
-                                        if (andIncrement < x11Var.o()) {
-                                            rk1Var.b();
-                                        }
-                                        rk1 rk1Var4 = (rk1) x11.f.get(x11Var);
-                                        while (true) {
-                                            if (x11Var.s()) {
-                                                vb1 vb1Var = this.b;
-                                                vb1Var.getClass();
-                                                this.b = null;
-                                                this.a = z11.l;
-                                                Throwable k2 = x11Var.k();
-                                                if (k2 == null) {
-                                                    vb1Var.resumeWith(Boolean.FALSE);
-                                                } else {
-                                                    vb1Var.resumeWith(new qj9(k2));
-                                                }
-                                            } else {
-                                                long andIncrement2 = x11.c.getAndIncrement(x11Var);
-                                                long j3 = z11.b;
-                                                long j4 = andIncrement2 / j3;
-                                                int i3 = (int) (andIncrement2 % j3);
-                                                if (rk1Var4.d != j4) {
-                                                    rk1 h2 = x11Var.h(j4, rk1Var4);
-                                                    if (h2 != null) {
-                                                        rk1Var2 = h2;
-                                                    } else {
-                                                        continue;
-                                                    }
-                                                } else {
-                                                    rk1Var2 = rk1Var4;
-                                                }
-                                                C2 = x11Var.C(rk1Var2, i3, andIncrement2, this);
-                                                rk1 rk1Var5 = rk1Var2;
-                                                if (C2 == z11.m) {
-                                                    a(rk1Var5, i3);
-                                                    break;
-                                                }
-                                                if (C2 == z11.o) {
-                                                    if (andIncrement2 < x11Var.o()) {
-                                                        rk1Var5.b();
-                                                    }
-                                                    rk1Var4 = rk1Var5;
-                                                } else {
-                                                    if (C2 == z11.n) {
-                                                        throw new IllegalStateException("unexpected");
-                                                    }
-                                                    rk1Var5.b();
-                                                }
-                                            }
-                                        }
-                                    } else {
-                                        rk1Var.b();
-                                    }
-                                    this.a = C2;
-                                    this.b = null;
-                                    a.A(Boolean.TRUE, null);
-                                }
-                                return a.q();
-                            } catch (Throwable th) {
-                                a.z();
-                                throw th;
-                            }
-                        }
-                        rk1Var.b();
-                        this.a = C;
-                    }
-                }
-            }
-        }
-        return Boolean.valueOf(z);
+    public static w11[] values() {
+        return (w11[]) d.clone();
     }
 }

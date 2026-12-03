@@ -1,22 +1,18 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class v90 extends i13 {
-    public final String a;
-    public final String b;
-    public final List c;
-    public final i13 d;
-    public final int e;
+    public final long a;
+    public final long b;
+    public final String c;
+    public final String d;
 
-    public v90(String str, String str2, List list, i13 i13Var, int i) {
-        this.a = str;
-        this.b = str2;
-        this.c = list;
-        this.d = i13Var;
-        this.e = i;
+    public v90(String str, String str2, long j, long j2) {
+        this.a = j;
+        this.b = j2;
+        this.c = str;
+        this.d = str2;
     }
 
     public final boolean equals(Object obj) {
@@ -25,19 +21,11 @@ public final class v90 extends i13 {
         }
         if (obj instanceof i13) {
             v90 v90Var = (v90) ((i13) obj);
-            if (this.a.equals(v90Var.a)) {
-                String str = v90Var.b;
-                String str2 = this.b;
+            if (this.a == v90Var.a && this.b == v90Var.b && this.c.equals(v90Var.c)) {
+                String str = v90Var.d;
+                String str2 = this.d;
                 if (str2 != null ? str2.equals(str) : str == null) {
-                    if (this.c.equals(v90Var.c)) {
-                        i13 i13Var = v90Var.d;
-                        i13 i13Var2 = this.d;
-                        if (i13Var2 != null ? i13Var2.equals(i13Var) : i13Var == null) {
-                            if (this.e == v90Var.e) {
-                                return true;
-                            }
-                        }
-                    }
+                    return true;
                 }
             }
         }
@@ -45,23 +33,21 @@ public final class v90 extends i13 {
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        int hashCode2 = (((hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003) ^ this.c.hashCode()) * 1000003;
-        i13 i13Var = this.d;
-        return ((hashCode2 ^ (i13Var != null ? i13Var.hashCode() : 0)) * 1000003) ^ this.e;
+        long j = this.a;
+        long j2 = this.b;
+        int hashCode = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
+        String str = this.d;
+        return hashCode ^ (str == null ? 0 : str.hashCode());
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Exception{type=");
+        StringBuilder sb = new StringBuilder("BinaryImage{baseAddress=");
         sb.append(this.a);
-        sb.append(", reason=");
+        sb.append(", size=");
         sb.append(this.b);
-        sb.append(", frames=");
+        sb.append(", name=");
         sb.append(this.c);
-        sb.append(", causedBy=");
-        sb.append(this.d);
-        sb.append(", overflowCount=");
-        return cn9.l(sb, this.e, "}");
+        sb.append(", uuid=");
+        return a10.k(sb, this.d, "}");
     }
 }

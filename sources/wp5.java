@@ -1,38 +1,85 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class wp5 {
-    public static final ep8 c = new ep8("|S||P|");
-    public static final ep8 d = new ep8("|S|id");
-    public static final String[] e = {"*", "FCM", "GCM", ""};
-    public final wy5 a;
-    public final String b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0041, code lost:
-    
-        if (r1.isEmpty() != false) goto L12;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public wp5(bl4 bl4Var) {
-        bl4Var.a();
-        this.a = new wy5(bl4Var.a, "com.google.android.gms.appid");
-        bl4Var.a();
-        ql4 ql4Var = bl4Var.c;
-        String str = ql4Var.e;
-        if (str == null) {
-            bl4Var.a();
-            str = ql4Var.b;
-            if (str.startsWith("1:") || str.startsWith("2:")) {
-                String[] split = str.split(":");
-                if (split.length == 4) {
-                    str = split[1];
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class wp5 extends Drawable {
+    public byte[] a;
+    public final Paint b = new Paint();
+    public final int[] c = {-1, -2758925, -13805707, -13657655};
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte[] bArr = this.a;
+        if (bArr != null) {
+            int length = bArr.length;
+            int[] iArr = this.c;
+            Paint paint = this.b;
+            if (length == 16) {
+                float floor = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 8.0f);
+                float f = 8.0f * floor;
+                float g = dq1.g(getBounds().width(), f, 2.0f, 0.0f);
+                float g2 = dq1.g(getBounds().height(), f, 2.0f, 0.0f);
+                int i = 0;
+                for (int i2 = 0; i2 < 8; i2++) {
+                    int i3 = 0;
+                    while (i3 < 8) {
+                        int i4 = i + 2;
+                        paint.setColor(iArr[Math.abs((this.a[i / 8] >> (i % 8)) & 3) % 4]);
+                        float f2 = (i3 * floor) + g;
+                        float f3 = i2 * floor;
+                        canvas.drawRect(f2, f3 + g2, f2 + floor, f3 + floor + g2, paint);
+                        i3++;
+                        i = i4;
+                    }
                 }
-                str = null;
+                return;
+            }
+            float floor2 = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 12.0f);
+            float f4 = 12.0f * floor2;
+            float g3 = dq1.g(getBounds().width(), f4, 2.0f, 0.0f);
+            float g4 = dq1.g(getBounds().height(), f4, 2.0f, 0.0f);
+            int i5 = 0;
+            int i6 = 0;
+            while (i6 < 12) {
+                int i7 = i5;
+                for (int i8 = 0; i8 < 12; i8++) {
+                    paint.setColor(iArr[Math.abs((this.a[i7 / 8] >> (i7 % 8)) & 3) % 4]);
+                    float f5 = (i8 * floor2) + g3;
+                    float f6 = i6 * floor2;
+                    canvas.drawRect(f5, f6 + g4, f5 + floor2, f6 + floor2 + g4, paint);
+                    i7 += 2;
+                }
+                i6++;
+                i5 = i7;
             }
         }
-        this.b = str;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return pl.M(32.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return pl.M(32.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

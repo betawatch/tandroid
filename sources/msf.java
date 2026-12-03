@@ -2,9 +2,9 @@
 
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class msf extends bgc {
+public final class msf extends cgc {
     public final /* synthetic */ byte b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -13,7 +13,7 @@ public final class msf extends bgc {
         this.b = b;
     }
 
-    @Override // bgc
+    @Override // cgc
     public final double k(Object obj, long j) {
         byte b = this.b;
         Unsafe unsafe = this.a;
@@ -22,7 +22,7 @@ public final class msf extends bgc {
         return Double.longBitsToDouble(unsafe.getLong(obj, j));
     }
 
-    @Override // bgc
+    @Override // cgc
     public final float p(Object obj, long j) {
         byte b = this.b;
         Unsafe unsafe = this.a;
@@ -31,7 +31,7 @@ public final class msf extends bgc {
         return Float.intBitsToFloat(unsafe.getInt(obj, j));
     }
 
-    @Override // bgc
+    @Override // cgc
     public final void s(Object obj, long j, boolean z) {
         switch (this.b) {
             case 0:
@@ -53,7 +53,7 @@ public final class msf extends bgc {
         }
     }
 
-    @Override // bgc
+    @Override // cgc
     public final void u(Object obj, long j, byte b) {
         switch (this.b) {
             case 0:
@@ -75,7 +75,7 @@ public final class msf extends bgc {
         }
     }
 
-    @Override // bgc
+    @Override // cgc
     public final void v(Object obj, long j, double d) {
         switch (this.b) {
             case 0:
@@ -87,7 +87,7 @@ public final class msf extends bgc {
         }
     }
 
-    @Override // bgc
+    @Override // cgc
     public final void w(Object obj, long j, float f) {
         byte b = this.b;
         Unsafe unsafe = this.a;
@@ -101,7 +101,7 @@ public final class msf extends bgc {
         }
     }
 
-    @Override // bgc
+    @Override // cgc
     public final boolean x(Object obj, long j) {
         switch (this.b) {
             case 0:

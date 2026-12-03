@@ -2,7 +2,7 @@
 
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class cad {
     public static final cad c;
@@ -10,7 +10,7 @@ public final class cad {
     public static final cad e;
     public static final cad f;
     public static final /* synthetic */ cad[] h;
-    public static final /* synthetic */ l64 n;
+    public static final /* synthetic */ m64 n;
     public final char a;
     public final char b;
 
@@ -25,7 +25,7 @@ public final class cad {
         f = cadVar4;
         cad[] cadVarArr = {cadVar, cadVar2, cadVar3, cadVar4};
         h = cadVarArr;
-        n = new l64(cadVarArr);
+        n = new m64(cadVarArr);
     }
 
     public cad(String str, int i, char c2, char c3) {

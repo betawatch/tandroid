@@ -1,72 +1,70 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.Build;
-import android.widget.FrameLayout;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class kb5 extends FrameLayout {
-    public final RectF a;
-    public final RectF b;
-    public final RectF c;
-    public final Paint d;
-    public final /* synthetic */ dd5 e;
+public final class kb5 extends ow3 {
+    public final /* synthetic */ fd5 d0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kb5(dd5 dd5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.e = dd5Var;
-        this.a = new RectF();
-        this.b = new RectF();
-        this.c = new RectF();
-        this.d = new Paint(1);
+    public kb5(fd5 fd5Var, LaunchActivity launchActivity, lc5 lc5Var, e eVar, stb stbVar) {
+        super(launchActivity, lc5Var, eVar, 5, true, stbVar);
+        this.d0 = fd5Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        dd5 dd5Var = this.e;
-        lb5 lb5Var = dd5Var.u1;
-        float y = lb5Var.getY() + lb5Var.getMeasuredHeight();
-        ta4 ta4Var = dd5Var.m5;
-        float f = y - ta4Var.f;
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.a;
-        rectF.set(0.0f, f, measuredWidth, measuredHeight);
-        float y2 = lb5Var.getY() + lb5Var.getMeasuredHeight();
-        float measuredWidth2 = getMeasuredWidth();
-        float measuredHeight2 = getMeasuredHeight();
-        RectF rectF2 = this.b;
-        rectF2.set(0.0f, y2, measuredWidth2, measuredHeight2);
-        float y3 = (lb5Var.getY() + lb5Var.getMeasuredHeight()) - ta4Var.f;
-        float measuredWidth3 = getMeasuredWidth();
-        float y4 = lb5Var.getY() + lb5Var.getMeasuredHeight();
-        RectF rectF3 = this.c;
-        rectF3.set(0.0f, y3, measuredWidth3, y4);
-        int i = Build.VERSION.SDK_INT;
-        Paint paint = this.d;
-        if (i < 29 || dd5Var.C4 == null || !canvas.isHardwareAccelerated()) {
-            paint.setColor(-14933463);
-            canvas.drawRect(rectF3, paint);
-            paint.setColor(lo2.k(234881023, -14933463));
-            canvas.drawRect(rectF2, paint);
-        } else {
-            paint.setColor(-14933463);
-            canvas.drawRect(rectF, paint);
-            canvas.save();
-            canvas.clipRect(rectF);
-            canvas.translate(-getX(), -getY());
-            float f2 = dd5Var.D4;
-            canvas.scale(f2, f2);
-            canvas.drawRenderNode(dd5Var.C4);
-            canvas.restore();
-            paint.setColor(234881023);
-            canvas.drawRect(rectF2, paint);
+    @Override // ow3
+    public final void C() {
+        this.d0.b.requestApplyInsets();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != getEditText()) {
+            return super.drawChild(canvas, view, j);
         }
-        super.dispatchDraw(canvas);
+        canvas.save();
+        fd5 fd5Var = this.d0;
+        fd5Var.w1.getEditText().setTranslationY(view.getMeasuredHeight() - fd5Var.m5.f);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // ow3
+    public final void g() {
+        super.g();
+        s44 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.d0.b.getPaddingBottom());
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ua4 ua4Var = this.d0.m5;
+        if (ua4Var.f == 0.0f) {
+            ua4Var.c(getMeasuredHeight());
+        } else {
+            ua4Var.a(getMeasuredHeight());
+        }
+    }
+
+    @Override // ow3
+    public final void r() {
+        int max = this.e ? Math.max(0, getEmojiPadding()) : this.N ? Math.max(0, getKeyboardHeight()) : 0;
+        n9d n9dVar = this.d0.s3;
+        if (max > 0) {
+            n9dVar.g(max);
+        } else {
+            n9dVar.i(false);
+        }
     }
 }

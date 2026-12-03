@@ -1,123 +1,182 @@
 // default package
 
-import java.util.Arrays;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class ds8 {
-    public static final HashMap b;
-    public final int[] a;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class ds8 implements AutoCloseable {
+    public long e;
+    public boolean f;
+    public ul2 h;
+    public Throwable n;
+    public volatile Set r;
+    public final Object a = new Object();
+    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
+    public final HashMap d = new HashMap();
+    public final ExecutorService b = Executors.newSingleThreadExecutor(new v30((byte) 4));
 
-    static {
-        HashMap hashMap = new HashMap();
-        a(hashMap, 1, "keyword");
-        a(hashMap, 2, "operator", "entity");
-        a(hashMap, 3, "constant", "boolean");
-        a(hashMap, 4, "string", "string-literal", "char", "template-string");
-        a(hashMap, 5, "number");
-        a(hashMap, 6, "comment", "block-comment", "comment-multiline", "prolog", "doctype", "cdata");
-        a(hashMap, 7, "function", "function-definition", "function-variable", "function-name");
-        a(hashMap, 8, "builtin", TeXSymbolParser.TYPE_ATTR);
-        a(hashMap, 9, "class-name");
-        a(hashMap, 10, "property");
-        a(hashMap, 11, "attr-name");
-        a(hashMap, 12, "attr-value");
-        a(hashMap, 13, "selector");
-        a(hashMap, 14, "tag");
-        a(hashMap, 15, "symbol");
-        a(hashMap, 16, "regex");
-        a(hashMap, 17, "url");
-        a(hashMap, 18, "atrule");
-        a(hashMap, 19, "inserted");
-        a(hashMap, 20, "deleted");
-        a(hashMap, 21, "punctuation");
-        a(hashMap, 256, "bold");
-        a(hashMap, 512, "italic");
-        a(hashMap, ds7.f4, "important");
-        b = hashMap;
+    public ds8(l32 l32Var, l32 l32Var2) {
     }
 
-    public ds8(String[] strArr) {
-        this.a = new int[strArr.length];
-        for (int i = 0; i < strArr.length; i++) {
-            int i2 = 0;
-            for (String str : strArr[i].split("\\s+")) {
-                Integer num = (Integer) b.get(str);
-                if (num != null) {
-                    i2 = ((i2 & ds7.d4) == 0 ? i2 | (num.intValue() & ds7.d4) : i2) | (num.intValue() & (-256));
-                }
+    public static String b(String str) {
+        String lowerCase;
+        if (str == null) {
+            return "";
+        }
+        lowerCase = str.trim().toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        switch (lowerCase) {
+            case "c#":
+                return "csharp";
+            case "fc":
+                return "func";
+            case "c++":
+                return "cpp";
+            case "fif":
+                return "fift";
+            case "tl-b":
+                return "tlb";
+            default:
+                return lowerCase;
+        }
+    }
+
+    public final boolean a() {
+        synchronized (this.a) {
+            if (this.f) {
+                return false;
             }
-            this.a[i] = i2;
-        }
-    }
-
-    public static void a(HashMap hashMap, int i, String... strArr) {
-        for (String str : strArr) {
-            hashMap.put(str, Integer.valueOf(i));
-        }
-    }
-
-    public final int[] b(f66 f66Var) {
-        int[] iArr = (int[]) f66Var.b;
-        int length = iArr.length / 5;
-        boolean z = false;
-        if (length == 0) {
-            return new int[0];
-        }
-        int[] iArr2 = new int[length];
-        int[] iArr3 = new int[length];
-        int[] iArr4 = new int[length];
-        ld ldVar = new ld((byte) 12, z);
-        ldVar.c = new int[48];
-        int i = -1;
-        int i2 = 0;
-        int i3 = 0;
-        while (i2 < length) {
-            int i4 = i2 * 5;
-            int i5 = iArr[i4];
-            int i6 = iArr[i4 + 1];
-            while (true) {
-                if (i >= 0) {
-                    int i7 = iArr3[i];
-                    if (i7 > i5) {
-                        ldVar.X(i3, i5, iArr4[i]);
-                        break;
+            if (this.h != null) {
+                return true;
+            }
+            if (this.n == null) {
+                try {
+                    try {
+                        ul2 a = l32.a();
+                        try {
+                            LinkedHashSet linkedHashSet = new LinkedHashSet();
+                            Collections.addAll(linkedHashSet, a.a.a());
+                            if (linkedHashSet.contains("func")) {
+                                linkedHashSet.add("fc");
+                            }
+                            if (linkedHashSet.contains("fift")) {
+                                linkedHashSet.add("fif");
+                            }
+                            if (linkedHashSet.contains("tlb")) {
+                                linkedHashSet.add("tl-b");
+                            }
+                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
+                            this.h = a;
+                            return true;
+                        } catch (Error | RuntimeException e) {
+                            a.close();
+                            throw e;
+                        }
+                    } catch (Exception e2) {
+                        e = e2;
+                        this.n = e;
+                        try {
+                            ve4.g(e, true);
+                        } catch (LinkageError | RuntimeException unused) {
+                        }
+                        return false;
                     }
-                    ldVar.X(i3, i7, iArr4[i]);
-                    i3 = iArr3[i];
-                    i--;
-                } else {
-                    break;
+                } catch (LinkageError e3) {
+                    e = e3;
+                    this.n = e;
+                    ve4.g(e, true);
+                    return false;
+                } catch (OutOfMemoryError e4) {
+                    e = e4;
+                    this.n = e;
+                    ve4.g(e, true);
+                    return false;
                 }
             }
-            int i8 = iArr[i4 + 4];
-            int i9 = i8 < 0 ? 0 : iArr2[i8];
-            int i10 = iArr[i4 + 2];
-            int[] iArr5 = this.a;
-            int i11 = iArr5[i10];
-            int i12 = iArr5[iArr[i4 + 3]];
-            int i13 = i12 & ds7.d4;
-            if (i13 == 0) {
-                i13 = i11 & ds7.d4;
-            }
-            if (i13 == 0) {
-                i13 = i9 & ds7.d4;
-            }
-            int i14 = i13 | ((i9 | i11 | i12) & (-256));
-            iArr2[i2] = i14;
-            i++;
-            iArr3[i] = i6;
-            iArr4[i] = i14;
-            i2++;
-            i3 = i5;
+            return false;
         }
-        while (i >= 0) {
-            ldVar.X(i3, iArr3[i], iArr4[i]);
-            i3 = iArr3[i];
-            i--;
+    }
+
+    public final void c(bs8 bs8Var, up4 up4Var) {
+        zr8 zr8Var = new zr8(bs8Var, up4Var);
+        long j = zr8Var.b;
+        if (j > 8388608) {
+            return;
         }
-        return Arrays.copyOf((int[]) ldVar.c, ldVar.b);
+        LinkedHashMap linkedHashMap = this.c;
+        linkedHashMap.put(bs8Var, zr8Var);
+        this.e += j;
+        while (true) {
+            if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
+                return;
+            }
+            Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
+            this.e -= ((zr8) entry.getValue()).b;
+            linkedHashMap.remove(entry.getKey());
+        }
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        synchronized (this.a) {
+            if (this.f) {
+                return;
+            }
+            this.f = true;
+            Iterator it = this.d.values().iterator();
+            while (true) {
+                int i = 0;
+                if (!it.hasNext()) {
+                    this.d.clear();
+                    this.c.clear();
+                    this.e = 0L;
+                    this.b.execute(new yr8(this, (byte) 0));
+                    this.b.shutdown();
+                    return;
+                }
+                ArrayList arrayList = (ArrayList) it.next();
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((cs8) obj).a = null;
+                }
+            }
+        }
+    }
+
+    public final cs8 d(String str, String str2, as8 as8Var) {
+        if (str == null) {
+            throw null;
+        }
+        bs8 bs8Var = new bs8(str, b(str2));
+        cs8 cs8Var = new cs8();
+        cs8Var.a = as8Var;
+        synchronized (this.a) {
+            if (this.f) {
+                throw new IllegalStateException("Service is closed");
+            }
+            ArrayList arrayList = (ArrayList) this.d.get(bs8Var);
+            if (arrayList != null) {
+                arrayList.add(cs8Var);
+                return cs8Var;
+            }
+            ArrayList arrayList2 = new ArrayList();
+            arrayList2.add(cs8Var);
+            this.d.put(bs8Var, arrayList2);
+            this.b.execute(new d78(this, bs8Var, (byte) 28));
+            return cs8Var;
+        }
     }
 }

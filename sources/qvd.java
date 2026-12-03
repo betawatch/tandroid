@@ -5,7 +5,7 @@ import android.os.Parcel;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class qvd extends lad {
     public final /* synthetic */ byte b;
@@ -42,12 +42,12 @@ public final class qvd extends lad {
                 break;
             default:
                 if (i == 1) {
-                    ph6 ph6Var = (ph6) asd.a(parcel, ph6.CREATOR);
+                    rh6 rh6Var = (rh6) asd.a(parcel, rh6.CREATOR);
                     asd.b(parcel);
-                    Status status2 = ph6Var.a;
-                    oh6 oh6Var = new oh6();
-                    oh6Var.a = ph6Var;
-                    p6f.a(status2, oh6Var, taskCompletionSource);
+                    Status status2 = rh6Var.a;
+                    qh6 qh6Var = new qh6();
+                    qh6Var.a = rh6Var;
+                    p6f.a(status2, qh6Var, taskCompletionSource);
                     break;
                 }
                 break;

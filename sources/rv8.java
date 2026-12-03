@@ -1,24 +1,31 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class rv8 extends ny8 {
-    public final /* synthetic */ ProfileActivity t1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rv8(ProfileActivity profileActivity, Context context, long j, a aVar, hv8 hv8Var, qv8 qv8Var, jy8 jy8Var, fy8 fy8Var) {
-        super(context, j, aVar, hv8Var, qv8Var, jy8Var, fy8Var);
-        this.t1 = profileActivity;
+public final class rv8 extends rw8 {
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        vl vlVar;
+        super.dispatchDraw(canvas);
+        em emVar = this.e;
+        if (emVar == null || (vlVar = emVar.k) == null) {
+            return;
+        }
+        vlVar.w0(false);
     }
 
-    @Override // ny8
-    public final void setCustomAvatarProgress(float f) {
-        ProfileActivity profileActivity = this.t1;
-        profileActivity.t5 = f;
-        profileActivity.I1();
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (!getImageReceiver().E()) {
+            accessibilityNodeInfo.setVisibleToUser(false);
+            return;
+        }
+        accessibilityNodeInfo.setText(qf6.M0(2131754793, null));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, qf6.M0(2131747531, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, qf6.M0(2131754813, null)));
     }
 }

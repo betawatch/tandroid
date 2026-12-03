@@ -1,40 +1,32 @@
 // default package
 
-import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.IdentityHashMap;
-import java.util.function.ToIntFunction;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lo1 implements ToIntFunction {
+public final /* synthetic */ class lo1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ cw1 b;
+    public final /* synthetic */ TLRPC.User c;
 
-    public /* synthetic */ lo1(Object obj, byte b) {
+    public /* synthetic */ lo1(cw1 cw1Var, TLRPC.User user, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = cw1Var;
+        this.c = user;
     }
 
-    @Override // java.util.function.ToIntFunction
-    public final int applyAsInt(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj2 = this.b;
+        TLRPC.User user = this.c;
+        cw1 cw1Var = this.b;
         switch (b) {
             case 0:
-                return ((Integer) ((HashMap) obj2).get((View) obj)).intValue();
-            case 1:
-                RectF rectF = ProfileActivity.Z6;
-                return ((Integer) ((ArrayList) obj2).get(((Integer) obj).intValue())).intValue();
-            case 2:
-                return ((SpannableStringBuilder) obj2).getSpanStart((nq9) obj);
+                cw1Var.presentFragment(cw1.ga(user.id));
+                break;
             default:
-                return ((int[]) ((IdentityHashMap) obj2).get((TL_iv.pageTableCell) obj))[1];
+                cw1Var.Ca(user);
+                break;
         }
     }
 }

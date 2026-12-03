@@ -1,130 +1,122 @@
 // default package
 
 import android.content.Context;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.view.ContextThemeWrapper;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.ImageButton;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class hz6 extends pp {
-    public f07 E;
-    public final long F;
-    public long G;
-    public final d1 H;
-    public final h07 f;
-    public final hy6 h;
-    public final Context n;
-    public zz6 r;
-    public ArrayList s;
-    public gz6 w;
-    public RecyclerView x;
-    public boolean y;
+public final class hz6 extends sc9 {
+    public final ArrayList c = new ArrayList();
+    public final LayoutInflater d;
+    public final Drawable e;
+    public final Drawable f;
+    public final Drawable h;
+    public final Drawable n;
+    public final /* synthetic */ iz6 r;
 
-    /* JADX WARN: Illegal instructions before constructor call */
+    public hz6(iz6 iz6Var) {
+        this.r = iz6Var;
+        Context context = iz6Var.n;
+        this.d = LayoutInflater.from(context);
+        this.e = i0f.d(context, R.attr.mediaRouteDefaultIconDrawable);
+        this.f = i0f.d(context, R.attr.mediaRouteTvIconDrawable);
+        this.h = i0f.d(context, R.attr.mediaRouteSpeakerIconDrawable);
+        this.n = i0f.d(context, R.attr.mediaRouteSpeakerGroupIconDrawable);
+        D();
+    }
+
+    public final void D() {
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        iz6 iz6Var = this.r;
+        arrayList.add(new fz6(iz6Var.n.getString(R.string.mr_chooser_title)));
+        ArrayList arrayList2 = iz6Var.s;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            arrayList.add(new fz6((g07) obj));
+        }
+        f();
+    }
+
+    @Override // sc9
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override // sc9
+    public final int d(int i) {
+        return ((fz6) this.c.get(i)).b;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0054, code lost:
+    
+        if (r1 != null) goto L25;
+     */
+    @Override // sc9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public hz6(Context context) {
-        super(r3, r0 == 0 ? i0f.e(r3) : r0);
-        ContextThemeWrapper a = i0f.a(context, false);
-        int g = i0f.g(a, R.attr.mediaRouteTheme);
-        this.r = zz6.c;
-        this.H = new d1(this, (byte) 8);
-        Context context2 = getContext();
-        this.f = h07.d(context2);
-        this.h = new hy6(this, (byte) 2);
-        this.n = context2;
-        this.F = context2.getResources().getInteger(R.integer.mr_update_routes_delay_ms);
-    }
-
-    public final void e() {
-        if (this.E == null && this.y) {
-            this.f.getClass();
-            h07.b();
-            ArrayList arrayList = new ArrayList(h07.c().j);
-            int size = arrayList.size();
-            while (true) {
-                int i = size - 1;
-                if (size <= 0) {
-                    break;
-                }
-                f07 f07Var = (f07) arrayList.get(i);
-                if (f07Var.d() || !f07Var.g || !f07Var.h(this.r)) {
-                    arrayList.remove(i);
-                }
-                size = i;
-            }
-            Collections.sort(arrayList, jy6.c);
-            long uptimeMillis = SystemClock.uptimeMillis() - this.G;
-            long j = this.F;
-            if (uptimeMillis < j) {
-                d1 d1Var = this.H;
-                d1Var.removeMessages(1);
-                d1Var.sendMessageAtTime(d1Var.obtainMessage(1, arrayList), this.G + j);
-            } else {
-                this.G = SystemClock.uptimeMillis();
-                this.s.clear();
-                this.s.addAll(arrayList);
-                this.w.D();
-            }
-        }
-    }
-
-    public final void f(zz6 zz6Var) {
-        if (zz6Var == null) {
-            nf6.i("selector must not be null");
+    public final void t(pd9 pd9Var, int i) {
+        Drawable createFromStream;
+        int d = d(i);
+        fz6 fz6Var = (fz6) this.c.get(i);
+        byte b = 1;
+        if (d == 1) {
+            ((ez6) pd9Var).v.setText(fz6Var.a.toString());
             return;
         }
-        if (this.r.equals(zz6Var)) {
+        if (d != 2) {
+            Log.w("RecyclerAdapter", "Cannot bind item to ViewHolder because of wrong view type");
             return;
         }
-        this.r = zz6Var;
-        if (this.y) {
-            h07 h07Var = this.f;
-            hy6 hy6Var = this.h;
-            h07Var.h(hy6Var);
-            h07Var.a(zz6Var, hy6Var, 1);
+        gz6 gz6Var = (gz6) pd9Var;
+        g07 g07Var = (g07) fz6Var.a;
+        View view = gz6Var.v;
+        view.setVisibility(0);
+        gz6Var.x.setVisibility(4);
+        view.setOnClickListener(new ye3(gz6Var, g07Var, b));
+        gz6Var.y.setText(g07Var.d);
+        ImageView imageView = gz6Var.w;
+        hz6 hz6Var = gz6Var.z;
+        Uri uri = g07Var.f;
+        if (uri != null) {
+            try {
+                createFromStream = Drawable.createFromStream(hz6Var.r.n.getContentResolver().openInputStream(uri), null);
+            } catch (IOException e) {
+                Log.w("RecyclerAdapter", "Failed to load " + uri, e);
+            }
         }
-        e();
+        int i2 = g07Var.n;
+        createFromStream = i2 != 1 ? i2 != 2 ? g07Var.e() ? hz6Var.n : hz6Var.e : hz6Var.h : hz6Var.f;
+        imageView.setImageDrawable(createFromStream);
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.y = true;
-        this.f.a(this.r, this.h, 1);
-        e();
-    }
-
-    @Override // pp, hs2, android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        setContentView(R.layout.mr_picker_dialog);
-        View decorView = getWindow().getDecorView();
-        Context context = this.n;
-        decorView.setBackgroundColor(context.getColor(i0f.h(context) ? R.color.mr_dynamic_dialog_background_light : R.color.mr_dynamic_dialog_background_dark));
-        this.s = new ArrayList();
-        ((ImageButton) findViewById(R.id.mr_picker_close_button)).setOnClickListener(new g6(this, (byte) 9));
-        this.w = new gz6(this);
-        RecyclerView recyclerView = (RecyclerView) findViewById(R.id.mr_picker_list);
-        this.x = recyclerView;
-        recyclerView.setAdapter(this.w);
-        this.x.setLayoutManager(new u86());
-        getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : h0f.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.y = false;
-        this.f.h(this.h);
-        this.H.removeMessages(1);
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        LayoutInflater layoutInflater = this.d;
+        if (i != 1) {
+            if (i == 2) {
+                return new gz6(this, layoutInflater.inflate(R.layout.mr_picker_route_item, viewGroup, false));
+            }
+            knb.c();
+            return null;
+        }
+        View inflate = layoutInflater.inflate(R.layout.mr_picker_header_item, viewGroup, false);
+        ez6 ez6Var = new ez6(inflate);
+        ez6Var.v = (TextView) inflate.findViewById(R.id.mr_picker_header_name);
+        return ez6Var;
     }
 }

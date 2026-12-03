@@ -1,55 +1,38 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class my9 extends h2 {
-    public static final /* synthetic */ fj4 f;
-    public static final /* synthetic */ fj4 h;
-    public static final /* synthetic */ fj4 n;
-    public List e;
+public final class my9 {
+    public final long a;
+    public final long b;
+    public final long c;
 
-    static {
-        ua4 ua4Var = new ua4(my9.class, "SampleToChunkBox.java");
-        f = ua4Var.e(ua4Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
-        h = ua4Var.e(ua4Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
-        n = ua4Var.e(ua4Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
-        ua4Var.e(ua4Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
+    public my9(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = e2e.a(uwe.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new ly9(uwe.g(byteBuffer), uwe.g(byteBuffer), uwe.g(byteBuffer)));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (ly9 ly9Var : this.e) {
-            byteBuffer.putInt((int) ly9Var.a);
-            byteBuffer.putInt((int) ly9Var.b);
-            byteBuffer.putInt((int) ly9Var.c);
+        if (obj == null || my9.class != obj.getClass()) {
+            return false;
         }
+        my9 my9Var = (my9) obj;
+        return this.a == my9Var.a && this.c == my9Var.c && this.b == my9Var.b;
     }
 
-    @Override // z1
-    public final long getContentSize() {
-        return (this.e.size() * 12) + 8;
+    public final int hashCode() {
+        long j = this.a;
+        long j2 = this.b;
+        int i = ((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31;
+        long j3 = this.c;
+        return i + ((int) (j3 ^ (j3 >>> 32)));
     }
 
     public final String toString() {
-        c5d b = ua4.b(n, this, this);
-        jh9.a().getClass();
-        jh9.b(b);
-        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
+        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
     }
 }

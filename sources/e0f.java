@@ -4,7 +4,7 @@ import android.media.MediaFormat;
 import java.nio.ByteBuffer;
 import java.util.List;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class e0f {
     public static void a(MediaFormat mediaFormat, String str, int i) {
@@ -15,7 +15,7 @@ public abstract class e0f {
 
     public static void b(MediaFormat mediaFormat, List list) {
         for (int i = 0; i < list.size(); i++) {
-            mediaFormat.setByteBuffer(cn9.k(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
+            mediaFormat.setByteBuffer(ep9.j(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
         }
     }
 }

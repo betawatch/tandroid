@@ -1,11 +1,63 @@
 // default package
 
-import android.webkit.ValueCallback;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class tv0 implements ValueCallback {
-    @Override // android.webkit.ValueCallback
-    public final void onReceiveValue(Object obj) {
-    }
+public interface tv0 {
+    vs0 A();
+
+    void a();
+
+    void b();
+
+    void c();
+
+    void d(TLRPC.Document document);
+
+    void e(String str);
+
+    void f(ArrayList arrayList);
+
+    String g(boolean z, boolean z2);
+
+    boolean h();
+
+    void i(boolean z);
+
+    void j();
+
+    void k(boolean z);
+
+    void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2);
+
+    void m(int i);
+
+    void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject);
+
+    void o(int i, boolean z);
+
+    void p(boolean z);
+
+    void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4);
+
+    void r(int i);
+
+    void s();
+
+    void t(boolean z);
+
+    void u(int i, int i2, boolean z);
+
+    void v(TLRPC.User user, String str, ArrayList arrayList);
+
+    void w(boolean z);
+
+    void x(int i);
+
+    void y(boolean z);
+
+    void z();
 }

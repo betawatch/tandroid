@@ -1,63 +1,120 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class z82 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j92 b;
+import android.graphics.Bitmap;
+import android.graphics.PorterDuff;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-    public /* synthetic */ z82(j92 j92Var, byte b) {
-        this.a = b;
-        this.b = j92Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class z82 implements jic {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ b61 c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ stb e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object i;
+    public final /* synthetic */ KeyEvent.Callback j;
+
+    public /* synthetic */ z82(String str, String[] strArr, ImageView imageView, stb stbVar, boolean z, int[] iArr, b61 b61Var, HorizontalScrollView horizontalScrollView, boolean[] zArr) {
+        this.f = str;
+        this.g = strArr;
+        this.h = imageView;
+        this.e = stbVar;
+        this.d = z;
+        this.i = iArr;
+        this.c = b61Var;
+        this.j = horizontalScrollView;
+        this.b = zArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // jic
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        j92 j92Var = this.b;
+        stb stbVar = this.e;
+        KeyEvent.Callback callback = this.j;
+        Object obj3 = this.i;
+        Object obj4 = this.h;
+        boolean z = this.d;
+        b61 b61Var = this.c;
+        Object obj5 = this.g;
+        Object obj6 = this.f;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                j92 j92Var2 = this.b;
-                j92Var2.W(true, 2147483646, 0, 0L, false);
-                sa7 sa7Var = j92Var2.l0;
-                if (sa7Var != null) {
-                    sa7Var.f(false);
-                    j92Var2.l0 = null;
-                    break;
-                }
-                break;
-            case 1:
-                j92 j92Var3 = this.b;
-                j92Var3.W(false, 0, 0, 0L, false);
-                sa7 sa7Var2 = j92Var3.l0;
-                if (sa7Var2 != null) {
-                    sa7Var2.f(true);
-                    j92Var3.l0 = null;
-                    break;
-                }
-                break;
-            case 2:
-                if (!xgc.h(j92Var.J).p()) {
-                    new cq8(j92Var.d.k1, j92Var.getContext(), j92Var.J, 43, true).show();
-                    break;
-                }
-                break;
-            case 3:
-                if (j92Var.a0 && j92Var.c0 == null && j92Var.d0 == 0) {
-                    j92Var.p0();
-                    break;
-                }
-                break;
-            case 4:
-                co9 co9Var = j92Var.L;
-                if (co9Var != null) {
-                    co9Var.setSendEnabled(j92Var.K.P3());
+                ImageView imageView = (ImageView) obj4;
+                int[] iArr = (int[]) obj3;
+                HorizontalScrollView horizontalScrollView = (HorizontalScrollView) callback;
+                Bitmap bitmap = (Bitmap) obj;
+                Boolean bool = (Boolean) obj2;
+                if (TextUtils.equals((String) obj6, ((String[]) obj5)[0])) {
+                    if (bool.booleanValue()) {
+                        uub.s(imageView, wtb.q7, stbVar, PorterDuff.Mode.SRC_IN);
+                        if (!z) {
+                            int i = -iArr[0];
+                            iArr[0] = i;
+                            pl.C3(i, imageView, null);
+                        }
+                    } else {
+                        uub.s(imageView, wtb.G6, stbVar, PorterDuff.Mode.SRC_IN);
+                    }
+                    if (bitmap != null) {
+                        imageView.setImageBitmap(bitmap);
+                    }
+                    b61Var.setEnabled(!bool.booleanValue());
+                    horizontalScrollView.setVisibility(bitmap != null ? 0 : 8);
+                    zArr[0] = bool.booleanValue();
                     break;
                 }
                 break;
             default:
-                j92Var.x0();
+                p85 p85Var = (p85) obj6;
+                boolean[] zArr2 = (boolean[]) obj5;
+                c cVar = (c) obj4;
+                TextView textView = (TextView) obj3;
+                vo7 vo7Var = (vo7) callback;
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                String str = (String) obj2;
+                if (!zArr[0] && !p85Var.m && !p85Var.n) {
+                    boolean z2 = p85Var.p;
+                    zArr2[0] = z2;
+                    b61Var.setEnabled(z2);
+                    if (!zArr2[0]) {
+                        if (str == null) {
+                            str = qf6.M0(2131742542, null);
+                            t85.m("preview", str);
+                        }
+                        c41.d0(str, vo7Var.E, stbVar);
+                        break;
+                    } else if (!z) {
+                        SpannableStringBuilder r = c.r(wallettransaction.fee, true);
+                        CharSequence q = cVar.q(wallettransaction.fee, true);
+                        textView.setText(TextUtils.isEmpty(q) ? qf6.V(null, null, 2131742754, r) : qf6.V(null, null, 2131742753, r, q));
+                        break;
+                    }
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ z82(boolean[] zArr, p85 p85Var, boolean[] zArr2, b61 b61Var, boolean z, c cVar, TextView textView, vo7 vo7Var, stb stbVar) {
+        this.b = zArr;
+        this.f = p85Var;
+        this.g = zArr2;
+        this.c = b61Var;
+        this.d = z;
+        this.h = cVar;
+        this.i = textView;
+        this.j = vo7Var;
+        this.e = stbVar;
     }
 }

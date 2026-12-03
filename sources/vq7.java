@@ -1,17 +1,47 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class vq7 {
-    public final s87 a;
-    public final TLRPC.PhotoSize b;
-    public final int c;
+    public float a;
+    public float b;
+    public nva c;
+    public boolean d;
+    public boolean e;
+    public final /* synthetic */ xq7 f;
 
-    public vq7(s87 s87Var, TLRPC.PhotoSize photoSize, int i) {
-        this.a = s87Var;
-        this.b = photoSize;
-        this.c = i;
+    public vq7(xq7 xq7Var, float f, float f2) {
+        this.f = xq7Var;
+        this.a = f;
+        this.b = f2;
+    }
+
+    public final void a(float f) {
+        this.b = f;
+        if (this.c == null) {
+            nva nvaVar = new nva(new qn4(this.a));
+            this.c = nvaVar;
+            nvaVar.m = dq1.k(f, 460.0f, 1.0f);
+            this.c.f(0.001f);
+            this.c.b(new g20(this, (byte) 7));
+            this.c.a(new gx0(this, (byte) 6));
+        }
+        nva nvaVar2 = this.c;
+        if (!nvaVar2.f) {
+            float f2 = this.a;
+            if (f2 == f) {
+                return;
+            }
+            nvaVar2.b = f2;
+            nvaVar2.c = true;
+        }
+        boolean z = f > this.a;
+        this.d = z;
+        nvaVar2.c(z ? f + 0.004f : f - 0.004f);
+    }
+
+    public final boolean b() {
+        nva nvaVar = this.c;
+        return nvaVar != null && nvaVar.f;
     }
 }

@@ -1,22 +1,36 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.webrtc.VideoFrame;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class jv9 extends VoIPService.ProxyVideoSink {
-    public final /* synthetic */ mv9 a;
+public final /* synthetic */ class jv9 implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
+    public final /* synthetic */ nv9 a;
 
-    public jv9(mv9 mv9Var) {
-        this.a = mv9Var;
+    public /* synthetic */ jv9(nv9 nv9Var) {
+        this.a = nv9Var;
     }
 
-    @Override // org.telegram.messenger.voip.VoIPService.ProxyVideoSink, org.webrtc.VideoSink
-    public final synchronized void onFrame(VideoFrame videoFrame) {
-        super.onFrame(videoFrame);
-        if (this.a.r) {
-            ol.d3(new ta9(this, (byte) 22));
+    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
+    public final void run(long j, int[] iArr) {
+        nv9 nv9Var = this.a;
+        if (nv9Var.P == null) {
+            return;
         }
+        TL_phone.getGroupParticipants getgroupparticipants = new TL_phone.getGroupParticipants();
+        getgroupparticipants.call = nv9Var.f;
+        getgroupparticipants.offset = "";
+        int i = 0;
+        while (i < iArr.length) {
+            i = en4.g(iArr[i], i, 1, getgroupparticipants.sources);
+        }
+        ConnectionsManager.getInstance(nv9Var.e).sendRequest(getgroupparticipants, new qc7((Object) nv9Var, (Object) iArr, j, (byte) 15));
+    }
+
+    @Override // org.telegram.messenger.voip.NativeInstance.PayloadCallback
+    public final void run(int i, String str) {
+        this.a.s(i, str);
     }
 }

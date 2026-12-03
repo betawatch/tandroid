@@ -1,53 +1,49 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.util.LongSparseArray;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t47 implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class t47 extends pg0 {
+    public static final t47[] b = new t47[4];
+    public final LongSparseArray a;
 
-    public /* synthetic */ t47(b57 b57Var, boolean z, s47 s47Var, String str, boolean z2) {
-        this.d = b57Var;
-        this.b = z;
-        this.e = s47Var;
-        this.f = str;
-        this.c = z2;
+    public t47(int i) {
+        super(i);
+        this.a = new LongSparseArray();
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                b57 b57Var = (b57) obj3;
-                b57Var.getClass();
-                ol.d3(new av6(b57Var, this.b, (s47) obj2, (String) obj, tL_error, tLObject, this.c));
-                break;
-            default:
-                p0b p0bVar = (p0b) obj3;
-                p0bVar.getClass();
-                ol.d3(new av6(p0bVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (TL_stars.saveStarGift) obj));
-                break;
+    public static t47 a(int i) {
+        t47 t47Var;
+        t47[] t47VarArr = b;
+        t47 t47Var2 = t47VarArr[i];
+        if (t47Var2 != null) {
+            return t47Var2;
         }
+        synchronized (t47.class) {
+            t47Var = t47VarArr[i];
+            if (t47Var == null) {
+                t47Var = new t47(i);
+                t47VarArr[i] = t47Var;
+            }
+        }
+        return t47Var;
     }
 
-    public /* synthetic */ t47(p0b p0bVar, boolean z, TLRPC.Document document, boolean z2, TL_stars.saveStarGift savestargift) {
-        this.d = p0bVar;
-        this.b = z;
-        this.e = document;
-        this.c = z2;
-        this.f = savestargift;
+    public final void b(TL_update.TL_updatePendingJoinRequests tL_updatePendingJoinRequests) {
+        long j = -u87.C1(tL_updatePendingJoinRequests.peer);
+        this.a.put(j, null);
+        TLRPC.ChatFull N0 = getMessagesController().N0(j);
+        if (N0 != null) {
+            N0.requests_pending = tL_updatePendingJoinRequests.requests_pending;
+            N0.recent_requesters = tL_updatePendingJoinRequests.recent_requesters;
+            N0.flags |= 131072;
+            getMessagesStorage().Q1(N0, false);
+            es7 notificationCenter = getNotificationCenter();
+            Boolean bool = Boolean.FALSE;
+            notificationCenter.k(es7.T, N0, 0, bool, bool);
+        }
     }
 }

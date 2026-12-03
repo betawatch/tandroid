@@ -1,104 +1,91 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import java.util.ArrayList;
+import java.io.File;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class hq5 extends uq {
-    public final /* synthetic */ byte e;
-    public final /* synthetic */ br5 f;
+public final /* synthetic */ class hq5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dr5 b;
+    public final /* synthetic */ String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hq5(br5 br5Var) {
-        super(10485760);
-        this.e = (byte) 2;
-        this.f = br5Var;
+    public /* synthetic */ hq5(dr5 dr5Var, String str, byte b) {
+        this.a = b;
+        this.b = dr5Var;
+        this.c = str;
     }
 
-    @Override // uq
-    public final void h(Object obj, Object obj2, String str) {
-        byte b = this.e;
-        br5 br5Var = this.f;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        dr5 dr5Var = this.b;
         switch (b) {
             case 0:
-                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
-                String str2 = br5Var.F;
-                if (str2 == null || !str2.equals(str)) {
-                    Integer num = (Integer) br5Var.a.get(str);
-                    if (num == null || num.intValue() == 0) {
-                        Bitmap bitmap = bitmapDrawable.getBitmap();
-                        if (!bitmap.isRecycled()) {
-                            ArrayList arrayList = new ArrayList();
-                            arrayList.add(bitmap);
-                            ol.y2(arrayList);
-                            break;
-                        }
+                rq5 rq5Var = (rq5) dr5Var.g.get(str);
+                if (rq5Var != null) {
+                    yq5 yq5Var = rq5Var.t;
+                    if (yq5Var != null) {
+                        yq5 yq5Var2 = new yq5(dr5Var, yq5Var.a, yq5Var.c);
+                        rq5Var.t = yq5Var2;
+                        dr5Var.n.add(yq5Var2);
                     }
+                    dr5Var.R(false);
+                    break;
                 }
                 break;
             case 1:
-                BitmapDrawable bitmapDrawable2 = (BitmapDrawable) obj;
-                String str3 = br5Var.F;
-                if (str3 == null || !str3.equals(str)) {
-                    Integer num2 = (Integer) br5Var.a.get(str);
-                    if (num2 == null || num2.intValue() == 0) {
-                        Bitmap bitmap2 = bitmapDrawable2.getBitmap();
-                        if (!bitmap2.isRecycled()) {
-                            ArrayList arrayList2 = new ArrayList();
-                            arrayList2.add(bitmap2);
-                            ol.y2(arrayList2);
-                            break;
-                        }
+                rq5 rq5Var2 = (rq5) dr5Var.g.get(str);
+                if (rq5Var2 != null) {
+                    qq5 qq5Var = rq5Var2.s;
+                    if (qq5Var != null) {
+                        qq5 qq5Var2 = new qq5(dr5Var, qq5Var.a);
+                        rq5Var2.s = qq5Var2;
+                        dr5Var.o.add(qq5Var2);
                     }
+                    dr5Var.Q(false);
+                    break;
                 }
                 break;
-            default:
-                BitmapDrawable bitmapDrawable3 = (BitmapDrawable) obj;
-                Integer num3 = (Integer) br5Var.a.get(str);
-                boolean z = bitmapDrawable3 instanceof sm;
-                if (z) {
-                    br5Var.f.remove((sm) bitmapDrawable3);
-                }
-                if (num3 == null || num3.intValue() == 0) {
-                    if (z) {
-                        ((sm) bitmapDrawable3).u();
-                    }
-                    if (bitmapDrawable3 instanceof k79) {
-                        ((k79) bitmapDrawable3).y(false);
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // uq
-    public final Object o(String str, Object obj) {
-        switch (this.e) {
             case 2:
-                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
-                if (bitmapDrawable instanceof sm) {
-                    this.f.f.add((sm) bitmapDrawable);
+                rq5 rq5Var3 = (rq5) dr5Var.g.get(str);
+                if (rq5Var3 != null) {
+                    rq5Var3.c(null, null);
+                    break;
                 }
-                return (BitmapDrawable) super.o(str, bitmapDrawable);
+                break;
+            case 3:
+                dr5Var.w.remove(str);
+                break;
             default:
-                return super.o(str, obj);
+                String x = dr5.x(str, "jpg");
+                String str2 = Utilities.a(str) + "." + x;
+                File file = new File(qe4.A(4), str2);
+                if (!file.exists()) {
+                    er5 g = er5.g(str);
+                    rq5 rq5Var4 = new rq5(dr5Var);
+                    rq5Var4.m = 1;
+                    rq5Var4.d = Utilities.a(str);
+                    rq5Var4.f = null;
+                    rq5Var4.i = g;
+                    rq5Var4.g = x;
+                    rq5Var4.j = null;
+                    byte b2 = g.p;
+                    if (b2 != 0) {
+                        rq5Var4.l = b2;
+                    }
+                    rq5Var4.e = str2;
+                    dr5Var.g.put(str2, rq5Var4);
+                    rq5Var4.q = new File(qe4.A(4), en4.o(Utilities.a(g.g), "_temp.jpg"));
+                    rq5Var4.p = file;
+                    qq5 qq5Var3 = new qq5(dr5Var, rq5Var4);
+                    rq5Var4.s = qq5Var3;
+                    dr5Var.o.add(qq5Var3);
+                    dr5Var.Q(false);
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // uq
-    public final int t(Object obj) {
-        switch (this.e) {
-        }
-        return br5.a0((BitmapDrawable) obj);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ hq5(br5 br5Var, int i, byte b) {
-        super(i);
-        this.e = b;
-        this.f = br5Var;
     }
 }

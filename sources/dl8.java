@@ -1,48 +1,51 @@
 // default package
 
-import android.util.SparseBooleanArray;
+import android.content.Context;
+import android.util.Pair;
+import android.util.SparseArray;
+import java.util.concurrent.CopyOnWriteArraySet;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class dl8 {
-    public static final cn4 b;
-    public static final cn4 c;
-    public final l41 a;
+    public static final qc q = new qc(2);
+    public final Context a;
+    public final bl8 b;
+    public final SparseArray c;
+    public final boolean d;
+    public final qf3 e;
+    public final rmb f;
+    public final CopyOnWriteArraySet g;
+    public final long h;
+    public final xkc i;
+    public vq j = new vq();
+    public tmb k;
+    public Pair l;
+    public int m;
+    public byte n;
+    public long o;
+    public int p;
 
-    static {
-        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
-        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
-            v2f.p(!false);
-            sparseBooleanArray.append(i, true);
-        }
-        v2f.p(!false);
-        b = new cn4(sparseBooleanArray);
-        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
-        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
-            v2f.p(!false);
-            sparseBooleanArray2.append(i2, true);
-        }
-        v2f.p(!false);
-        c = new cn4(sparseBooleanArray2);
-    }
-
-    public dl8(el8 el8Var) {
-        l41 l41Var = new l41();
-        this.a = l41Var;
-        l41Var.c(el8Var.a);
-    }
-
-    public final void a(int i, boolean z) {
-        if (z) {
-            this.a.b(i);
-        }
-    }
-
-    public final el8 b() {
-        return new el8(this.a.f());
-    }
-
-    public dl8() {
-        this.a = new l41();
+    public dl8(so3 so3Var) {
+        this.a = (Context) so3Var.d;
+        bl8 bl8Var = (bl8) so3Var.f;
+        bl8Var.getClass();
+        this.b = bl8Var;
+        this.c = new SparseArray();
+        is5 is5Var = ks5.b;
+        te9 te9Var = te9.e;
+        this.d = so3Var.a;
+        rmb rmbVar = (rmb) so3Var.g;
+        this.f = rmbVar;
+        long j = so3Var.c;
+        this.h = j != -9223372036854775807L ? -j : -9223372036854775807L;
+        xkc xkcVar = (xkc) so3Var.h;
+        this.i = xkcVar;
+        this.e = new qf3((wkc) so3Var.e, xkcVar, rmbVar);
+        this.g = new CopyOnWriteArraySet();
+        new er4(new dr4());
+        this.o = -9223372036854775807L;
+        this.p = -1;
+        this.n = (byte) 0;
     }
 }

@@ -8,7 +8,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class aa extends c4 {
     public static final Parcelable.Creator<aa> CREATOR = new ukd((byte) 19);
@@ -35,7 +35,7 @@ public final class aa extends c4 {
         try {
             jSONObject.put("id", this.b);
             long j = this.a;
-            Pattern pattern = qe1.a;
+            Pattern pattern = re1.a;
             jSONObject.put("position", j / 1000.0d);
             jSONObject.put("isWatched", this.d);
             jSONObject.put("isEmbedded", this.f);
@@ -62,7 +62,7 @@ public final class aa extends c4 {
             return false;
         }
         aa aaVar = (aa) obj;
-        return qe1.d(this.b, aaVar.b) && this.a == aaVar.a && this.c == aaVar.c && this.d == aaVar.d && Arrays.equals(this.e, aaVar.e) && this.f == aaVar.f && this.h == aaVar.h;
+        return re1.d(this.b, aaVar.b) && this.a == aaVar.a && this.c == aaVar.c && this.d == aaVar.d && Arrays.equals(this.e, aaVar.e) && this.f == aaVar.f && this.h == aaVar.h;
     }
 
     public final int hashCode() {

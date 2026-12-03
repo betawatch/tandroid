@@ -1,84 +1,66 @@
 // default package
 
-import android.util.SparseIntArray;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.os.SystemClock;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class jtb extends r77 {
-    public final /* synthetic */ byte U;
-    public final /* synthetic */ Object V;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jtb(boolean z, SparseIntArray sparseIntArray, byte b) {
-        super(2, z, false, null);
-        this.U = b;
-        this.V = sparseIntArray;
-    }
-
-    @Override // r77
-    public final int g(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) obj;
-                int indexOfKey = sparseIntArray.indexOfKey(i);
-                return indexOfKey > 0 ? sparseIntArray.valueAt(indexOfKey) : wtb.hm[i];
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.g(i);
+public final class jtb implements SensorEventListener {
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        float ceil;
+        float f = sensorEvent.values[0];
+        if (f <= 0.0f) {
+            f = 0.1f;
         }
-    }
-
-    @Override // r77
-    public final int i(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                return ((SparseIntArray) obj).get(i);
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.i(i);
+        if (a.x || !a.w) {
+            return;
         }
-    }
-
-    @Override // r77
-    public final void o(int i, int i2, int i3) {
-        switch (this.U) {
-            case 2:
-                if (!((mwb) this.V).f2) {
-                    super.o(i, i2, i3);
-                    break;
-                }
-                break;
-            default:
-                super.o(i, i2, i3);
-                break;
+        if (f > 500.0f) {
+            ceil = 1.0f;
+            wtb.h = 1.0f;
+        } else {
+            ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
+            wtb.h = ceil;
         }
-    }
-
-    @Override // r77
-    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
-        switch (this.U) {
-            case 2:
-                if (!((mwb) this.V).f2) {
-                    super.p(i, i2, i3, i4, i5, i6, z, z2);
-                    break;
-                }
-                break;
-            default:
-                super.p(i, i2, i3, i4, i5, i6, z, z2);
-                break;
+        if (ceil > wtb.q) {
+            if (wtb.k) {
+                wtb.k = false;
+                pl.r(wtb.m);
+            }
+            if (wtb.j) {
+                return;
+            }
+            wtb.j = true;
+            pl.f3(wtb.l, Math.abs(wtb.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+            return;
         }
+        MediaController z = MediaController.z();
+        if (z.J) {
+            if (z.I()) {
+                return;
+            }
+            u87 u87Var = z.v0;
+            if (u87Var != null && (u87.R4(u87Var.k) || z.v0.h4())) {
+                return;
+            }
+        }
+        if (wtb.j) {
+            wtb.j = false;
+            pl.r(wtb.l);
+        }
+        if (wtb.k) {
+            return;
+        }
+        wtb.k = true;
+        pl.f3(wtb.m, Math.abs(wtb.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jtb(mwb mwbVar, int i, boolean z) {
-        super(i, true, z, null);
-        this.U = (byte) 2;
-        this.V = mwbVar;
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

@@ -2,96 +2,54 @@
 
 import android.util.Pair;
 import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class z71 {
-    public final long a;
-    public HashMap b;
-    public HashMap c;
-    public HashMap d;
+public final /* synthetic */ class z71 implements nic {
+    public final /* synthetic */ a81 a;
+    public final /* synthetic */ Pair b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
 
-    public z71() {
-        this(240000);
+    public /* synthetic */ z71(a81 a81Var, Pair pair, Object obj, int i, Object obj2) {
+        this.a = a81Var;
+        this.b = pair;
+        this.c = obj;
+        this.d = i;
+        this.e = obj2;
     }
 
-    public final void a(Pair pair, Object obj) {
-        if (j(pair.second)) {
-            HashMap hashMap = this.b;
-            if (hashMap == null) {
-                hashMap = new HashMap();
-                this.b = hashMap;
+    @Override // nic
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        Boolean bool = (Boolean) obj;
+        Long l = (Long) obj3;
+        a81 a81Var = this.a;
+        a81Var.getClass();
+        boolean booleanValue = ((Boolean) obj4).booleanValue();
+        Pair pair = this.b;
+        if (booleanValue) {
+            if (a81Var.d == null) {
+                a81Var.d = new HashMap();
             }
-            hashMap.put(pair, obj);
+            long currentTimeMillis = System.currentTimeMillis();
+            a81Var.d.put(pair, Long.valueOf(currentTimeMillis));
+            if (a81Var instanceof ag7) {
+                a81Var.h(pair.hashCode(), currentTimeMillis);
+            }
         }
-    }
-
-    public boolean b(Object obj) {
-        return false;
-    }
-
-    public final void c(int i, Object obj, pic picVar) {
-        Pair pair = new Pair(Integer.valueOf(i), obj);
-        HashMap hashMap = this.c;
-        byte b = 10;
-        if (hashMap != null && hashMap.get(pair) != null) {
-            ol.d3(new rv0(this, pair, picVar, b));
-            return;
-        }
-        HashMap hashMap2 = this.b;
-        Object obj2 = hashMap2 == null ? null : hashMap2.get(pair);
-        if (obj2 != null && !i(pair)) {
-            picVar.a(obj2);
+        boolean z = true;
+        if (bool.booleanValue()) {
+            Object obj5 = this.c;
+            a81Var.a(pair, obj5);
+            pl.e3(new tg((Object) a81Var, (Object) pair, obj5, z, (byte) 2));
         } else {
-            ol.d3(new rv0(this, pair, picVar, b));
-            e(i, obj, new f((Object) this, (Object) pair, obj, i, (byte) 4));
-        }
-    }
-
-    public final void d(int i, Integer num) {
-        if (this.d != null) {
-            Pair pair = new Pair(Integer.valueOf(i), num);
-            this.d.remove(pair);
-            if (this instanceof yf7) {
-                h(pair.hashCode(), 0L);
+            if (obj2 != null) {
+                l.getClass();
+                a81Var.g(this.d, this.e, obj2);
+                a81Var.a(pair, obj2);
             }
+            pl.e3(new tg((Object) a81Var, (Object) pair, obj2, z, (byte) 2));
         }
-    }
-
-    public void e(int i, Object obj, iic iicVar) {
-        ((f) iicVar).a(0L, null);
-    }
-
-    public void f(int i, Object obj, long j, y71 y71Var) {
-        TLRPC.TL_messages_searchCustomEmoji tL_messages_searchCustomEmoji = new TLRPC.TL_messages_searchCustomEmoji();
-        tL_messages_searchCustomEmoji.emoticon = (String) obj;
-        tL_messages_searchCustomEmoji.hash = j;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_searchCustomEmoji, new vf7(y71Var, (byte) 3));
-    }
-
-    public final boolean i(Pair pair) {
-        HashMap hashMap = this.d;
-        Long l = hashMap != null ? (Long) hashMap.get(pair) : null;
-        if ((this instanceof yf7) && l == null) {
-            int hashCode = pair.hashCode();
-            l = Long.valueOf(((yf7) this).e.Y3.getLong("effects_last_" + hashCode, 0L));
-        }
-        return l == null || System.currentTimeMillis() - l.longValue() >= this.a;
-    }
-
-    public boolean j(Object obj) {
-        return true;
-    }
-
-    public z71(int i) {
-        this.a = i;
-    }
-
-    public void h(int i, long j) {
-    }
-
-    public void g(int i, Object obj, Object obj2) {
     }
 }

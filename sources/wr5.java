@@ -1,56 +1,135 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class wr5 implements ub6 {
-    public static final wr5 b = new wr5(null);
-    public static final f66 c = new f66(wr5.class, (byte) 0);
-    public final Object a;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class wr5 extends FrameLayout {
+    public final vr5 a;
+    public final bf0 b;
+    public AnimatorSet c;
+    public boolean d;
+    public boolean e;
+    public final boolean f;
 
-    public wr5(Object obj) {
-        this.a = obj;
+    public wr5(Activity activity) {
+        super(activity);
+        vr5 vr5Var = new vr5(pl.M(104.0f), pl.M(111.0f), pl.M(12.0f), 8);
+        this.a = vr5Var;
+        vr5Var.b(3.0d);
+        if (!vr5Var.e) {
+            invalidate();
+        }
+        vr5Var.e = true;
+        bf0 bf0Var = new bf0(activity);
+        this.b = bf0Var;
+        addView(bf0Var, sye.e(135, 135, 17));
+        setWillNotDraw(false);
+        AnimatorSet animatorSet = new AnimatorSet();
+        this.c = animatorSet;
+        animatorSet.playTogether(ObjectAnimator.ofFloat(this, (Property<wr5, Float>) View.SCALE_X, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f), ObjectAnimator.ofFloat(this, (Property<wr5, Float>) View.SCALE_Y, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f));
+        this.c.setInterpolator(k63.g);
+        this.c.setDuration(3000L);
+        boolean e = hc6.e(512);
+        this.f = e;
+        if (e) {
+            this.c.start();
+        }
+        setClipChildren(false);
     }
 
-    @Override // ub6
-    public final void b(Runnable runnable, Executor executor) {
-        try {
-            executor.execute(runnable);
-        } catch (Exception e) {
-            c.a().log(Level.SEVERE, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
+    public final void a() {
+        if (this.d) {
+            return;
+        }
+        AnimatorSet animatorSet = this.c;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        this.d = true;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.c = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, (Property<wr5, Float>) View.SCALE_X, getScaleX(), 1.05f, 1.0f), ObjectAnimator.ofFloat(this, (Property<wr5, Float>) View.SCALE_Y, getScaleY(), 1.05f, 1.0f));
+        this.c.setInterpolator(k63.g);
+        this.c.setDuration(400L);
+        this.c.start();
+    }
+
+    public final void b(boolean z, boolean z2) {
+        ValueAnimator ofFloat;
+        if (this.e != z) {
+            this.e = z;
+            vr5 vr5Var = this.a;
+            if (z) {
+                vr5Var.b(3.0d);
+            }
+            if (vr5Var.h != z) {
+                vr5Var.h = z;
+                ValueAnimator valueAnimator = vr5Var.j;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllUpdateListeners();
+                    vr5Var.j.cancel();
+                }
+                if (z) {
+                    ofFloat = ValueAnimator.ofFloat(vr5Var.i, 0.0f);
+                    vr5Var.j = ofFloat;
+                    vr5Var.k = (int) (2000.0f / pl.t);
+                } else {
+                    vr5Var.k = 0;
+                    ofFloat = ValueAnimator.ofFloat(vr5Var.i, 1.0f);
+                    vr5Var.j = ofFloat;
+                }
+                ofFloat.addUpdateListener(new yh4((Object) vr5Var, (byte) 15));
+                ValueAnimator valueAnimator2 = vr5Var.j;
+                if (z2) {
+                    valueAnimator2.setDuration(150L);
+                } else {
+                    valueAnimator2.setDuration(1000L);
+                }
+                vr5Var.j.start();
+                invalidate();
+            }
         }
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        return false;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.f) {
+            vr5 vr5Var = this.a;
+            vr5Var.c();
+            vr5Var.a(canvas, getWidth() / 2, getHeight() / 2, this);
+        }
+        super.onDraw(canvas);
     }
 
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
+    public void setAmplitude(double d) {
+        if (this.e) {
+            return;
+        }
+        vr5 vr5Var = this.a;
+        if (d > 1.5d) {
+            vr5Var.b(d);
+        } else {
+            vr5Var.b(0.0d);
+        }
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return false;
+    public void setRoundRadius(int i) {
+        this.b.setRoundRadius(i);
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.a;
+    public void setShowWaves(boolean z) {
+        vr5 vr5Var = this.a;
+        if (vr5Var.e != z) {
+            invalidate();
+        }
+        vr5Var.e = z;
     }
 }

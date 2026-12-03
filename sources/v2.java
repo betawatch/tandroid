@@ -2,9 +2,9 @@
 
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class v2 extends ufc implements ListIterator {
+public abstract class v2 extends vfc implements ListIterator {
     public final int b;
     public int c;
 
@@ -35,7 +35,7 @@ public abstract class v2 extends ufc implements ListIterator {
     @Override // java.util.Iterator, java.util.ListIterator
     public final Object next() {
         if (!hasNext()) {
-            u95.m();
+            w95.o();
             return null;
         }
         int i = this.c;
@@ -51,7 +51,7 @@ public abstract class v2 extends ufc implements ListIterator {
     @Override // java.util.ListIterator
     public final Object previous() {
         if (!hasPrevious()) {
-            u95.m();
+            w95.o();
             return null;
         }
         int i = this.c - 1;

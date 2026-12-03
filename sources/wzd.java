@@ -4,12 +4,12 @@ import android.graphics.Bitmap;
 import android.os.Parcel;
 import android.os.RemoteException;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class wzd {
     public static wse a;
 
-    public static ks9 a(Bitmap bitmap) {
+    public static ls9 a(Bitmap bitmap) {
         try {
             wse wseVar = a;
             u2f.i(wseVar, "IBitmapDescriptorFactory is not initialized");
@@ -17,16 +17,16 @@ public abstract class wzd {
             Parcel R = fheVar.R();
             bsd.b(R, bitmap);
             Parcel Q = fheVar.Q(R, 6);
-            uo5 T = yv7.T(Q.readStrongBinder());
+            wo5 T = zv7.T(Q.readStrongBinder());
             Q.recycle();
-            return new ks9(T);
+            return new ls9(T);
         } catch (RemoteException e) {
-            g7d.k(e);
+            h7d.k(e);
             return null;
         }
     }
 
-    public static ks9 b(int i) {
+    public static ls9 b(int i) {
         try {
             wse wseVar = a;
             u2f.i(wseVar, "IBitmapDescriptorFactory is not initialized");
@@ -34,11 +34,11 @@ public abstract class wzd {
             Parcel R = fheVar.R();
             R.writeInt(i);
             Parcel Q = fheVar.Q(R, 1);
-            uo5 T = yv7.T(Q.readStrongBinder());
+            wo5 T = zv7.T(Q.readStrongBinder());
             Q.recycle();
-            return new ks9(T);
+            return new ls9(T);
         } catch (RemoteException e) {
-            g7d.k(e);
+            h7d.k(e);
             return null;
         }
     }

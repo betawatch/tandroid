@@ -1,30 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ia6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ja6 b;
-    public final /* synthetic */ na6 c;
+import java.util.ArrayList;
 
-    public /* synthetic */ ia6(ja6 ja6Var, na6 na6Var, byte b) {
-        this.a = b;
-        this.b = ja6Var;
-        this.c = na6Var;
-    }
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class ia6 {
+    public StringBuilder d;
+    public String e;
+    public String f;
+    public char g;
+    public StringBuilder h;
+    public int a = 1;
+    public final StringBuilder b = new StringBuilder();
+    public final ArrayList c = new ArrayList();
+    public boolean i = false;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        na6 na6Var = this.c;
-        ja6 ja6Var = this.b;
-        switch (b) {
-            case 0:
-                ja6Var.l(na6Var, false);
-                break;
-            default:
-                ja6Var.l(na6Var, false);
-                break;
+    public final void a() {
+        if (this.i) {
+            String a = x64.a(this.f);
+            StringBuilder sb = this.h;
+            String a2 = sb != null ? x64.a(sb.toString()) : null;
+            String str = this.e;
+            ha6 ha6Var = new ha6();
+            ha6Var.g = str;
+            ha6Var.h = a;
+            ha6Var.i = a2;
+            this.c.add(ha6Var);
+            this.d = null;
+            this.i = false;
+            this.e = null;
+            this.f = null;
+            this.h = null;
         }
     }
 }

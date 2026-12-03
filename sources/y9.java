@@ -5,7 +5,7 @@ import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class y9 extends Drawable {
     public final /* synthetic */ byte a;
@@ -18,7 +18,7 @@ public final class y9 extends Drawable {
             case 2:
                 break;
             default:
-                this.b = ds7.d4;
+                this.b = es7.d4;
                 break;
         }
     }
@@ -98,7 +98,7 @@ public final class y9 extends Drawable {
             case 1:
                 if (this.b != i) {
                     this.b = i;
-                    ((ny) this.c).run();
+                    ((oy) this.c).run();
                     break;
                 }
                 break;
@@ -117,10 +117,10 @@ public final class y9 extends Drawable {
         }
     }
 
-    public y9(ny nyVar) {
+    public y9(oy oyVar) {
         this.a = (byte) 1;
-        this.b = ds7.d4;
-        this.c = nyVar;
+        this.b = es7.d4;
+        this.c = oyVar;
     }
 
     private final void a(Canvas canvas) {

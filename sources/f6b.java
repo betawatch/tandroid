@@ -1,77 +1,41 @@
 // default package
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public abstract class f6b {
-    public static final Layout.Alignment[] a = Layout.Alignment.values();
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class f6b extends jj2 {
+    public static final /* synthetic */ gj4 h;
+    public static final /* synthetic */ gj4 n;
+    public long[] f;
 
-    public static Layout.Alignment a() {
-        Layout.Alignment[] alignmentArr = a;
-        return alignmentArr.length >= 5 ? alignmentArr[4] : Layout.Alignment.ALIGN_OPPOSITE;
+    static {
+        va4 va4Var = new va4(f6b.class, "StaticChunkOffsetBox.java");
+        h = va4Var.e(va4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
+        n = va4Var.e(va4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
     }
 
-    public static StaticLayout b(CharSequence charSequence, TextPaint textPaint, int i, float f, int i2, int i3) {
-        return c(charSequence, textPaint, i, Layout.Alignment.ALIGN_NORMAL, f, TextUtils.TruncateAt.END, i2, i3, true);
-    }
-
-    public static StaticLayout c(CharSequence charSequence, TextPaint textPaint, int i, Layout.Alignment alignment, float f, TextUtils.TruncateAt truncateAt, int i2, int i3, boolean z) {
-        boolean z2;
-        CharSequence charSequence2 = charSequence;
-        if (i3 == 1) {
-            try {
-                int indexOf = TextUtils.indexOf(charSequence2, "\n") - 1;
-                if (indexOf > 0) {
-                    charSequence2 = SpannableStringBuilder.valueOf(charSequence2.subSequence(0, indexOf)).append((CharSequence) "…");
-                }
-                CharSequence ellipsize = TextUtils.ellipsize(charSequence2, textPaint, i2, TextUtils.TruncateAt.END);
-                return new StaticLayout(ellipsize, 0, ellipsize.length(), textPaint, i, alignment, 1.0f, f, false);
-            } catch (Exception e) {
-                e = e;
-                z2 = true;
-            }
-        } else {
-            try {
-                StaticLayout build = StaticLayout.Builder.obtain(charSequence2, 0, charSequence2.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(1).setHyphenationFrequency(0).build();
-                int i4 = 0;
-                while (true) {
-                    if (i4 >= build.getLineCount()) {
-                        break;
-                    }
-                    if (build.getLineRight(i4) > i) {
-                        build = StaticLayout.Builder.obtain(charSequence2, 0, charSequence2.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(0).setHyphenationFrequency(0).build();
-                        break;
-                    }
-                    i4++;
-                }
-                if (build.getLineCount() <= i3) {
-                    return build;
-                }
-                int i5 = i3 - 1;
-                float lineLeft = build.getLineLeft(i5);
-                float lineWidth = build.getLineWidth(i5);
-                int offsetForHorizontal = lineLeft != 0.0f ? build.getOffsetForHorizontal(i5, lineLeft) : build.getOffsetForHorizontal(i5, lineWidth);
-                if (lineWidth < i2 - ol.M(10.0f)) {
-                    offsetForHorizontal += 3;
-                }
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence2.subSequence(0, Math.max(0, offsetForHorizontal - 3)));
-                spannableStringBuilder.append((CharSequence) "…");
-                return StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(((om[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), om.class)).length > 0 ? null : truncateAt).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(z ? 1 : 0).setHyphenationFrequency(0).build();
-            } catch (Exception e2) {
-                e = e2;
-                z2 = true;
-            }
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = e2e.a(uwe.g(byteBuffer));
+        this.f = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.f[i] = uwe.g(byteBuffer);
         }
-        ue4.g(e, z2);
-        return null;
     }
 
-    public static StaticLayout d(CharSequence charSequence, TextPaint textPaint, boolean z, int i, int i2) {
-        return StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), textPaint, i).setAlignment(Layout.Alignment.ALIGN_CENTER).setLineSpacing(0.0f, 1.0f).setIncludePad(z).setEllipsize(TextUtils.TruncateAt.END).setEllipsizedWidth(i).setMaxLines(i2).setBreakStrategy(1).setHyphenationFrequency(0).build();
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.f.length);
+        for (long j : this.f) {
+            byteBuffer.putInt((int) j);
+        }
+    }
+
+    @Override // z1
+    public final long getContentSize() {
+        return (this.f.length << 2) + 8;
     }
 }

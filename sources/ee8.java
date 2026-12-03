@@ -1,205 +1,252 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ee8 extends osa {
-    public int q0;
-    public boolean r0;
-    public int s0;
-    public final /* synthetic */ je8 t0;
+public final class ee8 extends bi8 {
+    public final /* synthetic */ ke8 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ee8(je8 je8Var, Context context) {
-        super(context, null);
-        this.t0 = je8Var;
+    public ee8(ke8 ke8Var) {
+        this.a = ke8Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:36:0x009c  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00c8  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d4  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x00de  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x00b8  */
-    @Override // osa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        nw3 nw3Var;
-        int measuredHeight;
-        int measuredHeight2;
-        int i11 = this.q0;
-        int i12 = i3 - i;
-        je8 je8Var = this.t0;
-        if (i11 != i12) {
-            this.q0 = i12;
-            p30 p30Var = je8Var.M;
-            if (p30Var != null) {
-                p30Var.f();
-            }
-            m8 m8Var = je8Var.n0;
-            if (m8Var != null && m8Var.isShowing()) {
-                je8Var.n0.d(true);
-            }
-        }
-        int childCount = getChildCount();
-        int emojiPadding = (je8Var.e0 == null || je8Var.a0.getParent() != this || ol.M(20.0f) < 0 || ol.E || ol.P1()) ? 0 : je8Var.e0.getEmojiPadding();
-        setBottomClip(emojiPadding);
-        for (int i13 = 0; i13 < childCount; i13++) {
-            View childAt = getChildAt(i13);
-            if (childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int measuredWidth = childAt.getMeasuredWidth();
-                int measuredHeight3 = childAt.getMeasuredHeight();
-                int i14 = layoutParams.gravity;
-                if (i14 == -1) {
-                    i14 = 51;
-                }
-                int i15 = i14 & ds7.w1;
-                int i16 = i14 & 7;
-                if (i16 == 1) {
-                    i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;
-                    i6 = layoutParams.rightMargin;
-                } else if (i16 != 5) {
-                    i7 = getPaddingLeft() + layoutParams.leftMargin;
-                    if (i15 == 16) {
-                        if (i15 == 48) {
-                            i10 = layoutParams.topMargin + getPaddingTop();
-                        } else if (i15 != 80) {
-                            i10 = layoutParams.topMargin;
-                        } else {
-                            i8 = ig4.f(i4, emojiPadding, i2, measuredHeight3);
-                            i9 = layoutParams.bottomMargin;
-                        }
-                        nw3Var = je8Var.e0;
-                        if (nw3Var != null && nw3Var.n(childAt)) {
-                            if (ol.P1()) {
-                                measuredHeight = getMeasuredHeight();
-                                measuredHeight2 = childAt.getMeasuredHeight();
-                            } else {
-                                measuredHeight = getMeasuredHeight();
-                                measuredHeight2 = childAt.getMeasuredHeight();
-                            }
-                            i10 = measuredHeight - measuredHeight2;
-                        }
-                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-                    } else {
-                        i8 = ((((i4 - emojiPadding) - i2) - measuredHeight3) / 2) + layoutParams.topMargin;
-                        i9 = layoutParams.bottomMargin;
-                    }
-                    i10 = i8 - i9;
-                    nw3Var = je8Var.e0;
-                    if (nw3Var != null) {
-                        if (ol.P1()) {
-                        }
-                        i10 = measuredHeight - measuredHeight2;
-                    }
-                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+    @Override // bi8, hi8
+    public final int D(int i, pkc pkcVar) {
+        int b0;
+        boolean z;
+        ke8 ke8Var = this.a;
+        ArrayList arrayList = ke8Var.f;
+        ArrayList arrayList2 = ke8Var.c;
+        cs6 cs6Var = ke8Var.K;
+        if (cs6Var != null) {
+            if (i >= 0 && i < cs6Var.e.size()) {
+                ms6 ms6Var = (ms6) cs6Var.e.get(i);
+                b0 = ke8Var.b0(-1, ms6Var);
+                if (b0 == -1) {
+                    ms6Var.s = pkcVar;
+                    b0 = arrayList2.indexOf(Integer.valueOf(ms6Var.C));
+                    z = true;
                 } else {
-                    i5 = (i12 - measuredWidth) - layoutParams.rightMargin;
-                    i6 = getPaddingRight();
+                    ms6Var.s = null;
+                    z = false;
                 }
-                i7 = i5 - i6;
-                if (i15 == 16) {
-                }
-                i10 = i8 - i9;
-                nw3Var = je8Var.e0;
-                if (nw3Var != null) {
-                }
-                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
             }
+            return -1;
         }
-        S();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        nw3 nw3Var;
-        int size = View.MeasureSpec.getSize(i2);
-        int size2 = View.MeasureSpec.getSize(i);
-        boolean P1 = ol.P1();
-        je8 je8Var = this.t0;
-        if (P1) {
-            je8Var.h0 = (byte) 4;
-        } else {
-            Point point = ol.q;
-            if (point.x > point.y) {
-                je8Var.h0 = (byte) 4;
+        if (i >= 0 && i < arrayList.size()) {
+            qs6 qs6Var = (qs6) arrayList.get(i);
+            b0 = ke8Var.b0(-1, qs6Var);
+            if (b0 == -1) {
+                qs6Var.s = pkcVar;
+                b0 = arrayList2.indexOf(qs6Var.B);
+                z = true;
             } else {
-                je8Var.h0 = (byte) 3;
+                qs6Var.s = null;
+                z = false;
             }
         }
-        this.r0 = true;
-        int M = ((size2 - ol.M(4.0f)) - ol.M(4.0f)) / je8Var.h0;
-        je8Var.S = M;
-        if (this.s0 != M) {
-            this.s0 = M;
-            ol.d3(new u58(this, (byte) 13));
+        return -1;
+        int childCount = ke8Var.L.getChildCount();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= childCount) {
+                break;
+            }
+            View childAt = ke8Var.L.getChildAt(i2);
+            if (((Integer) childAt.getTag()).intValue() == i) {
+                ((dd8) childAt).c(ke8Var.e ? b0 : -1, z, false);
+            } else {
+                i2++;
+            }
         }
-        boolean z = je8Var.Z;
-        fe8 fe8Var = je8Var.N;
-        if (z) {
-            fe8Var.x1(1);
-        } else {
-            fe8Var.x1(Math.max(1, ((je8Var.h0 - 1) * ol.M(2.0f)) + (je8Var.S * je8Var.h0)));
+        ke8Var.n0(z ? 1 : 2);
+        ke8Var.t0.b();
+        return b0;
+    }
+
+    @Override // bi8, hi8
+    public final void F() {
+        ke8 ke8Var = this.a;
+        int childCount = ke8Var.L.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = ke8Var.L.getChildAt(i);
+            if (childAt instanceof dd8) {
+                ((dd8) childAt).h(true);
+            }
         }
-        this.r0 = false;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-        int size3 = View.MeasureSpec.getSize(i);
-        int size4 = View.MeasureSpec.getSize(makeMeasureSpec);
-        setMeasuredDimension(size3, size4);
-        int R = R();
-        if (ol.M(20.0f) >= 0 && !ol.E && je8Var.e0 != null && je8Var.a0.getParent() == this) {
-            size4 -= je8Var.e0.getEmojiPadding();
-            makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size4, TLObject.FLAG_30);
+    }
+
+    @Override // bi8, hi8
+    public final int G() {
+        return this.a.b.size();
+    }
+
+    @Override // bi8, hi8
+    public final void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
+        ke8 ke8Var = this.a;
+        ArrayList arrayList = ke8Var.f;
+        cs6 cs6Var = ke8Var.K;
+        if (ke8Var.b.isEmpty()) {
+            if (cs6Var != null) {
+                if (i < 0 || i >= cs6Var.e.size()) {
+                    return;
+                }
+                ms6 ms6Var = (ms6) cs6Var.e.get(i);
+                ms6Var.s = pkcVar;
+                ke8Var.b0(-1, ms6Var);
+            } else {
+                if (i < 0 || i >= arrayList.size()) {
+                    return;
+                }
+                qs6 qs6Var = (qs6) arrayList.get(i);
+                qs6Var.s = pkcVar;
+                ke8Var.b0(-1, qs6Var);
+            }
         }
-        int i3 = size4;
-        int i4 = makeMeasureSpec;
-        if (R > ol.M(20.0f) && (nw3Var = je8Var.e0) != null) {
-            this.r0 = true;
-            nw3Var.k();
-            this.r0 = false;
+        ke8Var.j0(i2, z);
+    }
+
+    @Override // bi8, hi8
+    public final ii8 M(u87 u87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ke8 ke8Var = this.a;
+        dd8 d0 = ke8Var.d0(i);
+        if (d0 == null) {
+            return null;
         }
-        nw3 nw3Var2 = je8Var.e0;
-        if (nw3Var2 != null && nw3Var2.e) {
-            je8Var.fragmentView.setTranslationY(0.0f);
-            je8Var.L.setTranslationY(0.0f);
-            je8Var.O.setTranslationY(0.0f);
+        bf0 imageView = d0.getImageView();
+        int[] iArr = new int[2];
+        imageView.getLocationInWindow(iArr);
+        ii8 ii8Var = new ii8();
+        ii8Var.b = iArr[0];
+        ii8Var.c = iArr[1];
+        ii8Var.d = ke8Var.L;
+        ImageReceiver imageReceiver = imageView.getImageReceiver();
+        ii8Var.a = imageReceiver;
+        ii8Var.e = imageReceiver.p();
+        ii8Var.k = d0.getScale();
+        d0.h(false);
+        return ii8Var;
+    }
+
+    @Override // bi8, hi8
+    public final int R(Object obj) {
+        ke8 ke8Var = this.a;
+        ArrayList arrayList = ke8Var.c;
+        HashMap hashMap = ke8Var.b;
+        Object valueOf = obj instanceof ms6 ? Integer.valueOf(((ms6) obj).C) : obj instanceof qs6 ? ((qs6) obj).B : null;
+        if (valueOf == null || !hashMap.containsKey(valueOf)) {
+            return -1;
         }
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                nw3 nw3Var3 = je8Var.e0;
-                if (nw3Var3 == null || !nw3Var3.n(childAt)) {
-                    measureChildWithMargins(childAt, i, 0, i4, 0);
-                } else if (!ol.E && !ol.P1()) {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
-                } else if (ol.P1()) {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(ol.P1() ? 200.0f : 320.0f), getPaddingTop() + (i3 - ol.m)), TLObject.FLAG_30));
-                } else {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (i3 - ol.m), TLObject.FLAG_30));
+        hashMap.remove(valueOf);
+        int indexOf = arrayList.indexOf(valueOf);
+        if (indexOf >= 0) {
+            arrayList.remove(indexOf);
+        }
+        if (ke8Var.e) {
+            ke8Var.m0();
+        }
+        return indexOf;
+    }
+
+    @Override // bi8, hi8
+    public final void X(int i) {
+        ke8 ke8Var = this.a;
+        cs6 cs6Var = ke8Var.K;
+        dd8 d0 = ke8Var.d0(i);
+        if (d0 != null) {
+            if (cs6Var == null) {
+                d0.f((qs6) ke8Var.f.get(i));
+                return;
+            }
+            bf0 imageView = d0.getImageView();
+            imageView.r();
+            ms6 ms6Var = (ms6) cs6Var.e.get(i);
+            String str = ms6Var.c;
+            int i2 = ms6Var.C;
+            if (str != null) {
+                imageView.p(str, null, wtb.R4);
+                return;
+            }
+            if (ms6Var.I == null) {
+                imageView.setImageDrawable(wtb.R4);
+                return;
+            }
+            imageView.s(ms6Var.J, ms6Var.K, true);
+            if (!ms6Var.b || ms6Var.d()) {
+                StringBuilder l = ep9.l(i2, "thumb://", ":");
+                l.append(ms6Var.I);
+                imageView.p(l.toString(), null, wtb.R4);
+            } else {
+                StringBuilder l2 = ep9.l(i2, "vthumb://", ":");
+                l2.append(ms6Var.I);
+                imageView.p(l2.toString(), null, wtb.R4);
+            }
+        }
+    }
+
+    @Override // bi8, hi8
+    public final void b0(int i) {
+        ke8 ke8Var = this.a;
+        int childCount = ke8Var.L.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = ke8Var.L.getChildAt(i2);
+            if (childAt.getTag() != null) {
+                dd8 dd8Var = (dd8) childAt;
+                int intValue = ((Integer) childAt.getTag()).intValue();
+                cs6 cs6Var = ke8Var.K;
+                if (cs6Var == null ? !(intValue < 0 || intValue >= ke8Var.f.size()) : !(intValue < 0 || intValue >= cs6Var.e.size())) {
+                    if (intValue == i) {
+                        dd8Var.h(true);
+                        return;
+                    }
                 }
             }
         }
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.r0) {
-            return;
+    @Override // bi8, hi8
+    public final ArrayList d() {
+        return this.a.c;
+    }
+
+    @Override // bi8, hi8
+    public final hr5 k(int i) {
+        dd8 d0 = this.a.d0(i);
+        if (d0 != null) {
+            return d0.getImageView().getImageReceiver().p();
         }
-        super.requestLayout();
+        return null;
+    }
+
+    @Override // bi8, hi8
+    public final boolean t() {
+        ke8 ke8Var = this.a;
+        ke8Var.t0.s(0, true, true);
+        ke8Var.finishFragment();
+        return true;
+    }
+
+    @Override // bi8, hi8
+    public final HashMap u() {
+        return this.a.b;
+    }
+
+    @Override // bi8, hi8
+    public final boolean w(int i) {
+        ke8 ke8Var = this.a;
+        ArrayList arrayList = ke8Var.f;
+        HashMap hashMap = ke8Var.b;
+        cs6 cs6Var = ke8Var.K;
+        return cs6Var != null ? i >= 0 && i < cs6Var.e.size() && hashMap.containsKey(Integer.valueOf(((ms6) cs6Var.e.get(i)).C)) : i >= 0 && i < arrayList.size() && hashMap.containsKey(((qs6) arrayList.get(i)).B);
+    }
+
+    @Override // bi8, hi8
+    public final boolean y() {
+        return this.a.F;
     }
 }

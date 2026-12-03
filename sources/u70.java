@@ -1,35 +1,276 @@
 // default package
 
+import android.animation.TimeInterpolator;
+import android.content.Context;
+import android.transition.ChangeBounds;
+import android.transition.Fade;
+import android.transition.TransitionManager;
+import android.transition.TransitionSet;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u70 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lo8 b;
+public final class u70 extends e implements as7 {
+    public t70 a;
+    public t70 b;
+    public t70 c;
+    public t70 d;
+    public t70 e;
+    public LinearLayout f;
+    public final ArrayList h;
+    public int n;
+    public y3a r;
 
-    public /* synthetic */ u70(lo8 lo8Var, byte b) {
-        this.a = b;
-        this.b = lo8Var;
+    public u70() {
+        super(null);
+        this.h = new ArrayList();
+        this.n = 0;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        lo8 lo8Var = this.b;
-        switch (b) {
-            case 0:
-                lo8Var.b(true);
-                break;
-            case 1:
-                lo8Var.b(true);
-                break;
-            case 2:
-                lo8Var.b(true);
-                break;
-            default:
-                lo8Var.b(true);
-                break;
+    public final int Z() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.h;
+            if (i >= arrayList.size()) {
+                return this.n;
+            }
+            if (((t70) arrayList.get(i)).b.f) {
+                return ((t70) arrayList.get(i)).e;
+            }
+            i++;
         }
+    }
+
+    public final void a0(int i, boolean z) {
+        TransitionSet transitionSet = new TransitionSet();
+        ChangeBounds changeBounds = new ChangeBounds();
+        changeBounds.setDuration(150L);
+        Fade fade = new Fade(1);
+        fade.setDuration(150L);
+        transitionSet.addTransition(new Fade(2).setDuration(150L)).addTransition(changeBounds).addTransition(fade);
+        transitionSet.setOrdering(0);
+        transitionSet.setInterpolator((TimeInterpolator) k63.f);
+        TransitionManager.beginDelayedTransition(this.f, transitionSet);
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.h;
+            if (i2 >= arrayList.size()) {
+                int i3 = 0;
+                while (i3 < arrayList.size()) {
+                    if (((t70) arrayList.get(i3)).d) {
+                        this.f.removeView((View) arrayList.get(i3));
+                        arrayList.remove(i3);
+                        i3--;
+                    }
+                    i3++;
+                }
+                int size = arrayList.size();
+                int i4 = 0;
+                while (true) {
+                    if (i4 >= arrayList.size()) {
+                        break;
+                    }
+                    if (i < ((t70) arrayList.get(i4)).e) {
+                        size = i4 + 1;
+                        break;
+                    }
+                    i4++;
+                }
+                t70 t70Var = new t70(getParentActivity(), null);
+                t70Var.d = true;
+                t70Var.e = i;
+                t70Var.c(qf6.a0("AutoDeleteAfterShort", null, 2131753857, qf6.c0(i * 60)), false, true);
+                arrayList.add(size, t70Var);
+                this.f.addView(t70Var, size);
+                c0();
+                b0(t70Var, z);
+                return;
+            }
+            if (((t70) arrayList.get(i2)).e == i) {
+                b0((View) arrayList.get(i2), z);
+                return;
+            }
+            i2++;
+        }
+    }
+
+    public final void b0(View view, boolean z) {
+        int i;
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.h;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            if (arrayList.get(i2) == view) {
+                ((t70) arrayList.get(i2)).a(true, this.fragmentBeginToShow);
+            } else {
+                ((t70) arrayList.get(i2)).a(false, this.fragmentBeginToShow);
+            }
+            i2++;
+        }
+        if (!z || (i = ((t70) view).e) <= 0) {
+            return;
+        }
+        a10.v(qf6.a0("AutoDeleteGlobalTimerEnabled", null, 2131753842, qf6.c0(i * 60)), c41.b0(this), R.raw.fire_on, 36);
+    }
+
+    public final void c0() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.h;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            View view = (View) arrayList.get(i);
+            int i2 = wtb.d6;
+            int w0 = wtb.w0(null, i2, false);
+            int i3 = wtb.i6;
+            uub.R(view, wtb.g0(w0, wtb.w0(null, i3, false)), uub.M(i2), uub.M(i3), null);
+            ((t70) arrayList.get(i)).setOnClickListener(new k1(this, (byte) 13));
+            i++;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(qf6.M0(2131753835, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 5));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        u1 u1Var = new u1(getParentActivity(), (byte) 9);
+        y3a y3aVar = new y3a(getParentActivity(), u1Var, this.resourceProvider, true);
+        this.r = y3aVar;
+        y3aVar.setDrawBackground(true);
+        this.r.setOverScrollMode(0);
+        u1Var.setOrientation(1);
+        this.r.addView(u1Var);
+        frameLayout.addView(this.r);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        u8b u8bVar = new u8b(context, this.currentAccount);
+        u8bVar.setStickerNum(10);
+        frameLayout2.addView(u8bVar, sye.e(es7.N1, es7.N1, 17));
+        frameLayout2.setTag(-33024);
+        u1Var.addView(frameLayout2, sye.o(-1, es7.z2));
+        LinearLayout linearLayout = new LinearLayout(getParentActivity());
+        this.f = linearLayout;
+        linearLayout.setOrientation(1);
+        uub.h(wtb.d6, null, this.f);
+        u1Var.addView(this.f, sye.o(-1, -2));
+        hj5 hj5Var = new hj5(getParentActivity());
+        hj5Var.setText(qf6.M0(2131748330, null));
+        this.f.addView(hj5Var);
+        t70 t70Var = new t70(getParentActivity(), null);
+        this.a = t70Var;
+        t70Var.c(qf6.M0(2131745074, null), false, true);
+        t70 t70Var2 = this.a;
+        t70Var2.e = 0;
+        this.f.addView(t70Var2);
+        t70 t70Var3 = new t70(getParentActivity(), null);
+        this.b = t70Var3;
+        t70Var3.c(qf6.M0(2131753860, null), false, true);
+        t70 t70Var4 = this.b;
+        t70Var4.e = 1440;
+        this.f.addView(t70Var4);
+        t70 t70Var5 = new t70(getParentActivity(), null);
+        this.c = t70Var5;
+        t70Var5.c(qf6.M0(2131753858, null), false, true);
+        t70 t70Var6 = this.c;
+        t70Var6.e = 10080;
+        this.f.addView(t70Var6);
+        t70 t70Var7 = new t70(getParentActivity(), null);
+        this.d = t70Var7;
+        t70Var7.c(qf6.M0(2131753859, null), false, true);
+        t70 t70Var8 = this.d;
+        t70Var8.e = 44640;
+        this.f.addView(t70Var8);
+        t70 t70Var9 = new t70(getParentActivity(), null);
+        this.e = t70Var9;
+        t70Var9.c(qf6.M0(2131745247, null), false, false);
+        this.e.b.setVisibility(8);
+        this.f.addView(this.e);
+        t70 t70Var10 = this.a;
+        ArrayList arrayList = this.h;
+        arrayList.add(t70Var10);
+        arrayList.add(this.b);
+        arrayList.add(this.c);
+        arrayList.add(this.d);
+        arrayList.add(this.e);
+        c0();
+        grb grbVar = new grb(12, this.resourceProvider, context);
+        grbVar.setText(pl.P2(qf6.M0(2131749299, null), -1, 0, new p1(this, (byte) 6), null));
+        u1Var.addView(grbVar, sye.o(-1, -2));
+        a0(this.n, false);
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final y3a getScrollViewForSimpleGlass() {
+        return this.r;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        int i = getUserConfig().q0;
+        this.n = i;
+        if (i < 0) {
+            this.n = 0;
+        }
+        getUserConfig().s();
+        getNotificationCenter().b(this, es7.v5);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        getNotificationCenter().n(this, es7.v5);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onPause() {
+        super.onPause();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.h;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            if (((t70) arrayList.get(i)).b.f) {
+                if (((t70) arrayList.get(i)).e != this.n) {
+                    this.n = ((t70) arrayList.get(i)).e;
+                    TLRPC.TL_messages_setDefaultHistoryTTL tL_messages_setDefaultHistoryTTL = new TLRPC.TL_messages_setDefaultHistoryTTL();
+                    tL_messages_setDefaultHistoryTTL.period = ((t70) arrayList.get(i)).e * 60;
+                    getConnectionsManager().sendRequest(tL_messages_setDefaultHistoryTTL, new s70());
+                    getUserConfig().q0 = this.n;
+                    es7.f(this.currentAccount).k(es7.v5, new Object[0]);
+                    return;
+                }
+                return;
+            }
+            i++;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
+    }
+
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
     }
 }

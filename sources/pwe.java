@@ -2,7 +2,7 @@
 
 import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class pwe {
     public static int a(int i, int i2) {
@@ -26,7 +26,7 @@ public abstract class pwe {
             return i3;
         }
         int i5 = ((i ^ i2) >> 31) | 1;
-        switch (av5.a[roundingMode.ordinal()]) {
+        switch (cv5.a[roundingMode.ordinal()]) {
             case 1:
                 vze.b(i4 == 0);
                 return i3;
@@ -59,7 +59,7 @@ public abstract class pwe {
                 }
                 break;
             default:
-                u95.g();
+                w95.h();
                 return 0;
         }
         return i3 + i5;

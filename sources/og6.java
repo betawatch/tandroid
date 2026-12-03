@@ -1,21 +1,58 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class og6 extends m8 {
-    public final /* synthetic */ ug6 o;
+public final class og6 implements jna {
+    public final /* synthetic */ wg6 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public og6(ug6 ug6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.o = ug6Var;
+    public og6(wg6 wg6Var) {
+        this.a = wg6Var;
     }
 
-    @Override // m8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        this.o.P0 = null;
+    @Override // jna
+    public final void W() {
+        wg6 wg6Var = this.a;
+        pg6 pg6Var = wg6Var.R0;
+        int Y = pg6Var == null ? 0 : pg6Var.Y(8);
+        wg6Var.S0.setText(qf6.G(Y, "LocationStories", new Object[0]));
+        mg6 mg6Var = wg6Var.Q;
+        boolean z = Y > 0;
+        if (mg6Var.a0 != z) {
+            mg6Var.a0 = z;
+            mg6Var.f();
+            wg6Var.R.A0(0, pl.M(200.0f), null);
+        }
+    }
+
+    @Override // jna
+    public final boolean Y() {
+        return false;
+    }
+
+    @Override // jna
+    public final mc9 e() {
+        return this.a.R;
+    }
+
+    @Override // jna
+    public final TLRPC.Chat f() {
+        return null;
+    }
+
+    @Override // jna
+    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override // jna
+    public final boolean u() {
+        return true;
+    }
+
+    @Override // jna
+    public final void K() {
     }
 }

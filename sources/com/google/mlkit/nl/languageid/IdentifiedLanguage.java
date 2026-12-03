@@ -2,7 +2,7 @@ package com.google.mlkit.nl.languageid;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class IdentifiedLanguage {
     public final String a;
@@ -40,14 +40,14 @@ public final class IdentifiedLanguage {
         myd mydVar = new myd("IdentifiedLanguage", (byte) 5);
         byte b = 29;
         boolean z = false;
-        xs9 xs9Var = new xs9(b, z);
-        ((xs9) mydVar.d).d = xs9Var;
-        mydVar.d = xs9Var;
-        xs9Var.c = this.a;
-        xs9Var.b = "languageTag";
+        ys9 ys9Var = new ys9(b, z);
+        ((ys9) mydVar.d).d = ys9Var;
+        mydVar.d = ys9Var;
+        ys9Var.c = this.a;
+        ys9Var.b = "languageTag";
         String valueOf = String.valueOf(this.b);
         dsd dsdVar = new dsd(b, z);
-        ((xs9) mydVar.d).d = dsdVar;
+        ((ys9) mydVar.d).d = dsdVar;
         mydVar.d = dsdVar;
         dsdVar.c = valueOf;
         dsdVar.b = "confidence";

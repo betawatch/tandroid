@@ -1,89 +1,134 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public abstract class ld5 extends FrameLayout implements otb {
-    public af0 a;
-    public tra b;
-    public tra c;
-    public ImageView d;
-    public oc0 e;
-    public TLRPC.User f;
-    public Paint h;
-    public int n;
-    public boolean r;
-    public int s;
+public final class ld5 extends lc9 {
+    public me2 c;
+    public final int d;
+    public ArrayList h;
+    public ab5 n;
+    public final fd5 r;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public boolean s = false;
 
-    public final void a(int i, int i2) {
-        this.n = i;
-        ImageView imageView = this.d;
-        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
-        this.c.setTextColor(i2);
-        wtb.F1(imageView.getDrawable(), i2 & 620756991, true);
+    public ld5(me2 me2Var, int i, fd5 fd5Var) {
+        this.c = me2Var;
+        this.d = i;
+        this.r = fd5Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.r) {
-            canvas2 = canvas;
-            canvas2.drawLine(of6.a0 ? 0.0f : ol.M(68.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (of6.a0 ? ol.M(68.0f) : 0), getMeasuredHeight() - 1, this.h);
-        } else {
-            canvas2 = canvas;
-        }
-        super.dispatchDraw(canvas2);
-    }
-
-    public CharSequence getName() {
-        return this.b.getText();
-    }
-
-    public TLRPC.User getUser() {
-        return this.f;
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
         return false;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(58.0f), TLObject.FLAG_30));
+    public final void E(ArrayList arrayList, ab5 ab5Var) {
+        this.h = arrayList;
+        this.n = ab5Var;
     }
 
-    public void setDrawDivider(boolean z) {
-        this.r = z;
-        invalidate();
-    }
-
-    @Override // otb
-    public final void updateColors() {
-        int w0;
-        try {
-            this.h.setColor(wtb.w0(null, wtb.Xg, false));
-            if (this.d != null && this.c != null && (w0 = wtb.w0(null, this.n, false)) != this.s) {
-                this.s = w0;
-                a(this.n, w0);
+    public final void F(wa5 wa5Var, boolean z) {
+        this.s = z;
+        for (int i = 0; i < wa5Var.getChildCount(); i++) {
+            View childAt = wa5Var.getChildAt(i);
+            if (childAt instanceof kd5) {
+                kd5 kd5Var = (kd5) childAt;
+                if (kd5Var.getVideoParticipant() != null) {
+                    kd5Var.b(z);
+                }
             }
-            invalidate();
-        } catch (Exception e) {
-            ue4.g(e, true);
         }
     }
 
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
+    public final void G(mc9 mc9Var, boolean z) {
+        if (this.c == null) {
+            return;
+        }
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.f;
+        if (!z) {
+            arrayList2.clear();
+            me2 me2Var = this.c;
+            if (!me2Var.b.rtmp_stream) {
+                arrayList2.addAll(me2Var.g);
+            }
+            arrayList.clear();
+            me2 me2Var2 = this.c;
+            if (!me2Var2.b.rtmp_stream) {
+                arrayList.addAll(me2Var2.f);
+            }
+            f();
+            return;
+        }
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        ArrayList arrayList4 = new ArrayList(arrayList);
+        arrayList2.clear();
+        me2 me2Var3 = this.c;
+        if (!me2Var3.b.rtmp_stream) {
+            arrayList2.addAll(me2Var3.g);
+        }
+        arrayList.clear();
+        me2 me2Var4 = this.c;
+        if (!me2Var4.b.rtmp_stream) {
+            arrayList.addAll(me2Var4.f);
+        }
+        b38.a(new id5(this, arrayList4, arrayList3), true).c(this);
+        pl.X3(mc9Var);
+    }
+
+    @Override // sc9
+    public final int b() {
+        return this.f.size() + this.e.size();
+    }
+
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        TLRPC.GroupCallParticipant groupCallParticipant;
+        ne2 ne2Var;
+        kd5 kd5Var = (kd5) pd9Var.a;
+        ne2 ne2Var2 = kd5Var.f;
+        ArrayList arrayList = this.e;
+        if (i < arrayList.size()) {
+            ne2Var = (ne2) arrayList.get(i);
+            groupCallParticipant = ((ne2) arrayList.get(i)).a;
+        } else {
+            int size = i - arrayList.size();
+            ArrayList arrayList2 = this.f;
+            if (size >= arrayList2.size()) {
+                return;
+            }
+            groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList2.get(i - arrayList.size());
+            ne2Var = null;
+        }
+        kd5Var.e(ne2Var, groupCallParticipant);
+        if (ne2Var2 != null && !ne2Var2.equals(ne2Var) && kd5Var.L && kd5Var.getRenderer() != null) {
+            kd5Var.b(false);
+            if (ne2Var != null) {
+                kd5Var.b(true);
+                return;
+            }
+            return;
+        }
+        if (kd5Var.L) {
+            if (kd5Var.getRenderer() == null && ne2Var != null && this.s) {
+                kd5Var.b(true);
+            } else {
+                if (kd5Var.getRenderer() == null || ne2Var != null) {
+                    return;
+                }
+                kd5Var.b(false);
+            }
+        }
+    }
+
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        return new wb9(new kd5(this, viewGroup.getContext()));
     }
 }

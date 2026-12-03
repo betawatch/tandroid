@@ -1,29 +1,52 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class xsc extends Drawable {
-    public final int a = -15130842;
+public final /* synthetic */ class xsc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zsc b;
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.drawColor(this.a);
+    public /* synthetic */ xsc(zsc zscVar, byte b) {
+        this.a = b;
+        this.b = zscVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        zsc zscVar = this.b;
+        switch (b) {
+            case 0:
+                zscVar.getClass();
+                zscVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zscVar.invalidate();
+                zscVar.U.c();
+                break;
+            case 1:
+                zscVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zscVar.invalidate();
+                zscVar.U.c();
+                break;
+            case 2:
+                zscVar.getClass();
+                zscVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zscVar.invalidate();
+                zscVar.U.c();
+                break;
+            case 3:
+                zscVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zscVar.invalidate();
+                break;
+            case 4:
+                zscVar.G = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zscVar.invalidate();
+                break;
+            default:
+                zscVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                zscVar.invalidate();
+                break;
+        }
     }
 }

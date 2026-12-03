@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class fad implements o4a {
+public final class fad implements p4a {
     public final long a;
     public final int b;
     public final long c;
@@ -21,38 +21,38 @@ public final class fad implements o4a {
         this.f = j3 != -1 ? j + j3 : -1L;
     }
 
-    @Override // o4a
+    @Override // p4a
     public final long a() {
         return this.f;
     }
 
-    @Override // o4a
+    @Override // p4a
     public final long b() {
         return this.a + this.b;
     }
 
-    @Override // j4a
+    @Override // k4a
     public final boolean c() {
         return this.g != null;
     }
 
-    @Override // j4a
+    @Override // k4a
     public final boolean d() {
         return false;
     }
 
-    @Override // j4a
-    public final i4a e(long j) {
+    @Override // k4a
+    public final j4a e(long j) {
         double d;
         double d2;
         boolean c = c();
         int i = this.b;
         long j2 = this.a;
         if (!c) {
-            l4a l4aVar = new l4a(0L, j2 + i);
-            return new i4a(l4aVar, l4aVar);
+            m4a m4aVar = new m4a(0L, j2 + i);
+            return new j4a(m4aVar, m4aVar);
         }
-        long j3 = gic.j(j, 0L, this.c);
+        long j3 = hic.j(j, 0L, this.c);
         double d3 = (j3 * 100.0d) / this.c;
         double d4 = 0.0d;
         if (d3 <= 0.0d) {
@@ -75,11 +75,11 @@ public final class fad implements o4a {
             d4 = ((d2 - d5) * (d3 - i2)) + d5;
         }
         long j4 = this.e;
-        l4a l4aVar2 = new l4a(j3, j2 + gic.j(Math.round((d4 / d) * j4), i, j4 - 1));
-        return new i4a(l4aVar2, l4aVar2);
+        m4a m4aVar2 = new m4a(j3, j2 + hic.j(Math.round((d4 / d) * j4), i, j4 - 1));
+        return new j4a(m4aVar2, m4aVar2);
     }
 
-    @Override // o4a
+    @Override // p4a
     public final long f(long j) {
         long j2 = j - this.a;
         if (!c() || j2 <= this.b) {
@@ -88,7 +88,7 @@ public final class fad implements o4a {
         long[] jArr = this.g;
         jArr.getClass();
         double d = (j2 * 256.0d) / this.e;
-        int f = gic.f(jArr, (long) d, true);
+        int f = hic.f(jArr, (long) d, true);
         long j3 = this.c;
         long j4 = (f * j3) / 100;
         long j5 = jArr[f];
@@ -97,12 +97,12 @@ public final class fad implements o4a {
         return Math.round((j5 == (f == 99 ? 256L : jArr[i]) ? 0.0d : (d - j5) / (r0 - j5)) * (j6 - j4)) + j4;
     }
 
-    @Override // o4a
+    @Override // p4a
     public final int g() {
         return this.d;
     }
 
-    @Override // j4a
+    @Override // k4a
     public final long h() {
         return this.c;
     }

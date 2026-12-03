@@ -1,52 +1,45 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.d;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uo3 implements dp3, gz4 {
+public final /* synthetic */ class uo3 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cp3 b;
+    public final /* synthetic */ dp3 b;
 
-    public /* synthetic */ uo3(cp3 cp3Var, byte b) {
+    public /* synthetic */ uo3(dp3 dp3Var, byte b) {
         this.a = b;
-        this.b = cp3Var;
+        this.b = dp3Var;
     }
 
-    @Override // gz4
-    public final void a(Canvas canvas) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        cp3 cp3Var = this.b;
+        dp3 dp3Var = this.b;
         switch (b) {
-            case 3:
-                d dVar = cp3Var.f;
-                dVar.a.b2.getLocationInWindow(new int[2]);
-                cp3Var.w.getLocationInWindow(new int[2]);
-                canvas.save();
-                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
-                dVar.a(canvas);
-                canvas.restore();
+            case 0:
+                d dVar = dp3Var.f;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ChatActivityEnterView chatActivityEnterView = dVar.a;
+                chatActivityEnterView.A1 = floatValue;
+                chatActivityEnterView.w2();
+                break;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dp3Var.c0 = floatValue2;
+                dp3Var.f.e(floatValue2);
                 break;
             default:
-                d dVar2 = cp3Var.f;
-                dVar2.a.b2.getLocationInWindow(new int[2]);
-                cp3Var.w.getLocationInWindow(new int[2]);
-                canvas.save();
-                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
-                dVar2.a(canvas);
-                canvas.restore();
+                dp3Var.G0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uu1 uu1Var = dp3Var.F0;
+                if (uu1Var != null && !uu1Var.e0()) {
+                    dp3Var.F0.c0();
+                    break;
+                }
                 break;
         }
-    }
-
-    public final int b(float f, float f2) {
-        cp3 cp3Var = this.b;
-        RectF rectF = cp3Var.y;
-        if (cp3Var.p(rectF)) {
-            return cp3Var.x.a(f, f2, rectF);
-        }
-        return 0;
     }
 }

@@ -2,89 +2,47 @@
 
 import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class o9a extends FrameLayout implements dp7 {
-    public final v59 a;
-    public final /* synthetic */ q9a b;
+public final class o9a extends tz7 {
+    public final /* synthetic */ hib c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ r9a e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o9a(q9a q9aVar, Context context) {
-        super(context);
-        this.b = q9aVar;
-        this.a = new v59((byte) 3);
+    public o9a(r9a r9aVar, hib hibVar, Context context) {
+        this.e = r9aVar;
+        this.c = hibVar;
+        this.d = context;
     }
 
-    @Override // cp7
-    public final void k(int i, View view) {
-        this.a.b = 0;
+    @Override // tz7
+    public final void a(goc gocVar, Object obj) {
+        gocVar.removeView((View) obj);
+        this.e.H.remove(obj);
     }
 
-    @Override // dp7
-    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
-        q9a q9aVar = this.b;
-        gib gibVar = q9aVar.r;
-        if (q9aVar.y > 0 || i4 == 0 || i2 != 0) {
-            return;
-        }
-        float f = gibVar.f0;
-        float f2 = i4 + f;
-        if (f2 <= f) {
-            f = f2;
-        }
-        q9aVar.setOffset(f);
-        gibVar.f0 = f;
-        nb8 currentPeerView = gibVar.o0.getCurrentPeerView();
-        if (currentPeerView != null) {
-            currentPeerView.invalidate();
-        }
-        vhb vhbVar = gibVar.w;
-        if (vhbVar != null) {
-            vhbVar.invalidate();
-        }
+    @Override // tz7
+    public final int b() {
+        return this.e.G.size();
     }
 
-    @Override // cp7
-    public final boolean n(View view, View view2, int i, int i2) {
-        return this.b.y <= 0 && i == 2;
+    @Override // tz7
+    public final Object e(goc gocVar, int i) {
+        r9a r9aVar = this.e;
+        n9a n9aVar = new n9a(this, this.c, this.d, r9aVar.I, new bn9(this, (byte) 5));
+        n9aVar.setTag(Integer.valueOf(i));
+        n9aVar.setShadowDrawable(r9aVar.s);
+        n9aVar.setPadding(0, pl.M(16.0f), 0, 0);
+        n9aVar.f(r9aVar.E, (q9a) r9aVar.G.get(i));
+        n9aVar.setListBottomPadding(r9aVar.d);
+        gocVar.addView(n9aVar);
+        r9aVar.H.add(n9aVar);
+        return n9aVar;
     }
 
-    @Override // cp7
-    public final void q(View view, View view2, int i, int i2) {
-        this.a.b = i;
-    }
-
-    @Override // cp7
-    public final void r(View view, int i, int i2, int[] iArr, int i3) {
-        q9a q9aVar = this.b;
-        gib gibVar = q9aVar.r;
-        if (q9aVar.y <= 0) {
-            float f = gibVar.f0;
-            float f2 = q9aVar.c;
-            if (f >= f2 || i2 <= 0) {
-                return;
-            }
-            float f3 = f + i2;
-            iArr[1] = i2;
-            if (f3 <= f2) {
-                f2 = f3;
-            }
-            q9aVar.setOffset(f2);
-            gibVar.f0 = f2;
-            nb8 currentPeerView = gibVar.o0.getCurrentPeerView();
-            if (currentPeerView != null) {
-                currentPeerView.invalidate();
-            }
-            vhb vhbVar = gibVar.w;
-            if (vhbVar != null) {
-                vhbVar.invalidate();
-            }
-        }
-    }
-
-    @Override // cp7
-    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
+    @Override // tz7
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

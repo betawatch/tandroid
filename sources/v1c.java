@@ -1,41 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public enum v1c extends p2c {
+public enum v1c extends q2c {
     public v1c() {
-        super("DoctypeName", 52);
+        super("BeforeDoctypeName", 51);
     }
 
-    @Override // p2c
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        qzb qzbVar = zzbVar.m;
-        if (jl1Var.o()) {
-            qzbVar.e.append(jl1Var.e());
+    @Override // q2c
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        qzb qzbVar = a0cVar.m;
+        boolean o = kl1Var.o();
+        w1c w1cVar = q2c.q0;
+        if (o) {
+            qzbVar.s();
+            a0cVar.c = w1cVar;
             return;
         }
-        char d = jl1Var.d();
+        char d = kl1Var.d();
         if (d == 0) {
-            zzbVar.m(this);
+            a0cVar.m(this);
+            qzbVar.s();
             qzbVar.e.append((char) 65533);
+            a0cVar.c = w1cVar;
             return;
         }
         if (d != ' ') {
-            k0c k0cVar = p2c.a;
-            if (d == '>') {
-                zzbVar.j();
-                zzbVar.c = k0cVar;
-                return;
-            } else if (d == 65535) {
-                zzbVar.l(this);
-                zzbVar.j();
-                zzbVar.c = k0cVar;
-                return;
-            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                qzbVar.e.append(d);
+            if (d == 65535) {
+                a0cVar.l(this);
+                qzbVar.s();
+                a0cVar.j();
+                a0cVar.c = q2c.a;
                 return;
             }
+            if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                return;
+            }
+            qzbVar.s();
+            qzbVar.e.append(d);
+            a0cVar.c = w1cVar;
         }
-        zzbVar.c = p2c.r0;
     }
 }

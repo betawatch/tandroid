@@ -2,29 +2,29 @@
 
 import android.os.Parcel;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class skf extends mad {
-    public final uo5 Z(yv7 yv7Var, String str, int i, yv7 yv7Var2) {
+    public final wo5 Z(zv7 zv7Var, String str, int i, zv7 zv7Var2) {
         Parcel R = R();
-        vrd.b(R, yv7Var);
+        vrd.b(R, zv7Var);
         R.writeString(str);
         R.writeInt(i);
-        vrd.b(R, yv7Var2);
+        vrd.b(R, zv7Var2);
         Parcel P = P(R, 2);
-        uo5 T = yv7.T(P.readStrongBinder());
+        wo5 T = zv7.T(P.readStrongBinder());
         P.recycle();
         return T;
     }
 
-    public final uo5 a0(yv7 yv7Var, String str, int i, yv7 yv7Var2) {
+    public final wo5 a0(zv7 zv7Var, String str, int i, zv7 zv7Var2) {
         Parcel R = R();
-        vrd.b(R, yv7Var);
+        vrd.b(R, zv7Var);
         R.writeString(str);
         R.writeInt(i);
-        vrd.b(R, yv7Var2);
+        vrd.b(R, zv7Var2);
         Parcel P = P(R, 3);
-        uo5 T = yv7.T(P.readStrongBinder());
+        wo5 T = zv7.T(P.readStrongBinder());
         P.recycle();
         return T;
     }

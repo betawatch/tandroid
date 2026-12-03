@@ -1,55 +1,48 @@
 // default package
 
-import android.util.Base64;
 import org.json.JSONObject;
-import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public final class p85 {
-    public final String a;
-    public final String b;
-    public final String c;
+    public final TL_wallet.tonConnectSession a;
+    public final int b;
+    public final int c;
     public final String d;
-    public final long e;
-    public final boolean f;
+    public final String e;
+    public final s85 f;
+    public final byte[] g;
+    public final String h;
+    public final String i;
+    public final String j;
+    public final String k;
+    public final int l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public Runnable r;
 
-    public p85(JSONObject jSONObject) {
-        String string = jSONObject.getString("address");
-        this.a = string;
-        if (string.contains(":") || !WalletEngine2.isValidAddress(string)) {
-            nf6.i("Expected a friendly destination address");
-            throw null;
+    public p85(TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, JSONObject jSONObject, String str, byte[] bArr) {
+        this.a = tonconnectpending.session;
+        this.b = tonconnectrequest.msg_id;
+        this.c = tonconnectrequest.expires;
+        tonconnectrequest.body.clone();
+        this.i = tonconnectrequest.trace_id;
+        this.d = jSONObject.getString("id");
+        this.e = jSONObject.optString("method");
+        int optInt = jSONObject.optInt("errorCode", -1);
+        this.l = optInt;
+        String str2 = null;
+        this.j = jSONObject.optString("errorMessage", null);
+        this.f = (optInt >= 0 || !jSONObject.has("transaction")) ? null : new s85(jSONObject.getJSONObject("transaction"));
+        if (optInt < 0 && jSONObject.has("data")) {
+            str2 = jSONObject.getJSONObject("data").toString();
         }
-        this.f = (Base64.decode(string.replace('-', '+').replace('_', '/'), 2)[0] & Byte.MAX_VALUE) == 17;
-        Object obj = jSONObject.get("amount");
-        if (obj instanceof String) {
-            String str = (String) obj;
-            if (str.matches("[0-9]+")) {
-                long parseLong = Long.parseLong(str);
-                this.e = parseLong;
-                if (jSONObject.has("extra_currency") && jSONObject.getJSONObject("extra_currency").length() != 0) {
-                    nf6.i("Extra currencies are not supported");
-                    throw null;
-                }
-                if (parseLong < 0) {
-                    nf6.i("Transfer amount must not be negative");
-                    throw null;
-                }
-                String string2 = jSONObject.has("payload") ? jSONObject.getString("payload") : null;
-                this.b = string2;
-                String string3 = jSONObject.has("stateInit") ? jSONObject.getString("stateInit") : null;
-                this.c = string3;
-                if ((string2 == null || WalletEngine2.isValidCellBoc(string2)) && (string3 == null || WalletEngine2.isValidCellBoc(string3))) {
-                    this.d = WalletEngine2.textCommentFromBody(string2);
-                    return;
-                } else {
-                    nf6.i("Invalid transaction cell");
-                    throw null;
-                }
-            }
-        }
-        nf6.i("Invalid transfer amount");
-        throw null;
+        this.k = str2;
+        this.h = str;
+        this.g = (byte[]) bArr.clone();
     }
 }

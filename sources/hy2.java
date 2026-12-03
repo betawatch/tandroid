@@ -1,38 +1,67 @@
 // default package
 
 import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class hy2 extends m8 {
-    public final /* synthetic */ ky2 o;
+public final class hy2 implements View.OnClickListener {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ ly2 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hy2(ky2 ky2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.o = ky2Var;
+    public hy2(ly2 ly2Var, ArrayList arrayList, boolean z) {
+        this.c = ly2Var;
+        this.a = arrayList;
+        this.b = z;
     }
 
-    @Override // m8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        oy2 oy2Var = this.o.a;
-        oy2Var.k = null;
-        oy2Var.K = false;
-        if (oy2Var.R) {
-            oy2Var.b();
-        }
-        View view = oy2Var.h;
-        if (view != null) {
-            if (view instanceof q8b) {
-                ((q8b) view).setScaled(false);
-            } else if (view instanceof n8b) {
-                ((n8b) view).setScaled(false);
-            } else if (view instanceof sy2) {
-                ((sy2) view).setScaled(false);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        py2 py2Var = this.c.a;
+        if (py2Var.w != null) {
+            int intValue = ((Integer) view.getTag()).intValue();
+            ArrayList arrayList = this.a;
+            if (((Integer) arrayList.get(intValue)).intValue() == 0 || ((Integer) arrayList.get(intValue)).intValue() == 6) {
+                ny2 ny2Var = py2Var.l;
+                if (ny2Var != null) {
+                    TLRPC.Document document = py2Var.W;
+                    String str = py2Var.Y;
+                    boolean z = true;
+                    Object obj = py2Var.b0;
+                    if (((Integer) arrayList.get(intValue)).intValue() != 0) {
+                        z = false;
+                    }
+                    ny2Var.k(document, str, obj, z, 0, 0);
+                }
+            } else if (((Integer) arrayList.get(intValue)).intValue() == 1) {
+                ny2 ny2Var2 = py2Var.l;
+                if (ny2Var2 != null) {
+                    ny2Var2.Q(py2Var.a0, py2Var.i);
+                }
+            } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
+                iw6.d0(py2Var.r).d(2, py2Var.b0, py2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
+            } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
+                TLRPC.Document document2 = py2Var.W;
+                Object obj2 = py2Var.b0;
+                String str2 = py2Var.Y;
+                ny2 ny2Var3 = py2Var.l;
+                if (ny2Var3 == null) {
+                    return;
+                } else {
+                    rj.J(py2Var.w, ny2Var3.a(), new bu((Object) ny2Var3, (Object) document2, obj2, str2, (byte) 8));
+                }
+            } else if (((Integer) arrayList.get(intValue)).intValue() == 4) {
+                iw6.d0(py2Var.r).d(0, py2Var.b0, py2Var.W, (int) (System.currentTimeMillis() / 1000), true);
+            } else if (((Integer) arrayList.get(intValue)).intValue() == 5) {
+                py2Var.l.K(py2Var.X);
+            } else if (((Integer) arrayList.get(intValue)).intValue() == 7) {
+                py2Var.l.m(py2Var.W);
+            } else if (((Integer) arrayList.get(intValue)).intValue() == 8) {
+                py2Var.l.C(py2Var.W);
             }
-            oy2Var.h = null;
+            py2Var.d();
         }
     }
 }

@@ -4,10 +4,10 @@ import android.content.Intent;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class q9 implements Parcelable {
-    public static final Parcelable.Creator<q9> CREATOR = new e41(2);
+    public static final Parcelable.Creator<q9> CREATOR = new f41(2);
     public final int a;
     public final Intent b;
 

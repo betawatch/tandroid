@@ -1,41 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.Date;
-import org.telegram.ui.Components.RadioButton;
+import j$.util.function.Predicate$-CC;
+import java.util.HashSet;
+import java.util.function.Predicate;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class ku0 extends FrameLayout {
-    public final String a;
-    public final RadioButton b;
-    public final boolean c;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ku0 implements Predicate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ HashSet b;
 
-    public ku0(lu0 lu0Var, boolean z, Context context) {
-        super(context);
-        this.a = lu0Var.a;
-        RadioButton radioButton = new RadioButton(context);
-        this.b = radioButton;
-        radioButton.setSize(ol.M(20.0f));
-        uub.O(radioButton, wtb.D5, wtb.E5, null);
-        addView(radioButton, sye.d(22, 22.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
-        TextView b = t6f.b(context, 16.0f, wtb.G6, true, null);
-        b.setText(lu0Var.c);
-        addView(b, sye.t(-1, -2, 7, 62, 9, 8, 0));
-        TextView b2 = t6f.b(context, 14.0f, wtb.y6, false, null);
-        b2.setText(of6.a0(null, null, 2131752966, of6.a0(null, null, 2131742327, of6.T(lu0Var.d / 1000), of6.D0().o0().format(new Date(lu0Var.d / 1000)))));
-        addView(b2, sye.t(-1, -2, 7, 62, 32, 8, 0));
-        this.c = z;
-        setWillNotDraw(!z);
+    public /* synthetic */ ku0(HashSet hashSet, byte b) {
+        this.a = b;
+        this.b = hashSet;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c) {
-            canvas.drawLine(ol.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, wtb.j0);
+    public final /* synthetic */ Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
+        boolean contains;
+        byte b = this.a;
+        HashSet hashSet = this.b;
+        mu0 mu0Var = (mu0) obj;
+        switch (b) {
+            case 0:
+                contains = hashSet.contains(Long.valueOf(mu0Var.b));
+                break;
+            default:
+                contains = hashSet.contains(Long.valueOf(mu0Var.b));
+                break;
         }
+        return !contains;
     }
 }

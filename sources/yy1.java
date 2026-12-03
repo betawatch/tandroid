@@ -1,137 +1,57 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.messenger.Utilities;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import androidx.appcompat.widget.SearchView;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class yy1 implements TextWatcher {
+public final class yy1 implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ View c;
+    public final /* synthetic */ Object b;
 
-    public yy1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = (byte) 0;
-        this.c = chatActivityEnterView;
-        this.b = true;
+    public /* synthetic */ yy1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        vy1 vy1Var;
-        bw1 bw1Var;
-        int j;
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        View view = this.c;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) view;
-                if (this.b && !chatActivityEnterView.G3 && chatActivityEnterView.H3 <= 0 && (vy1Var = chatActivityEnterView.F0) != null && vy1Var.hasFocus() && editable != null && !TextUtils.isEmpty(editable.toString().trim()) && (bw1Var = chatActivityEnterView.E3) != null && !bw1Var.y() && !chatActivityEnterView.l6 && chatActivityEnterView.l() != 0 && mc.b(chatActivityEnterView.R, chatActivityEnterView.l()) != null) {
-                    ol.e3(new ap1(this, (byte) 15), 250L);
-                    break;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                if (i == 4) {
+                    chatActivityEnterView.D1();
+                } else if (keyEvent != null && i == 0 && !keyEvent.isShiftPressed()) {
+                    if (chatActivityEnterView.q3) {
+                        if (keyEvent.isCtrlPressed()) {
+                        }
+                    } else if (!keyEvent.isCtrlPressed()) {
+                    }
+                    if (keyEvent.getAction() == 0 && chatActivityEnterView.O2 == null) {
+                        chatActivityEnterView.D1();
+                    }
                 }
                 break;
             case 1:
-                jj6 jj6Var = (jj6) view;
-                ImageView imageView = jj6Var.f;
-                if (this.b) {
-                    if (imageView.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        if (jj6Var.E) {
-                            imageView.callOnClick();
-                        }
-                        ol.U3(imageView, true, 0.1f, true, true);
-                        break;
-                    } else if (imageView.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
-                        ol.U3(imageView, false, 0.1f, true, true);
-                        break;
-                    }
+                if (i == 6) {
+                    ((cf3) obj).run();
+                    break;
                 }
                 break;
             case 2:
-                yy8 yy8Var = (yy8) view;
-                if (!this.b && editable.length() > 12) {
-                    this.b = true;
-                    editable.delete(12, editable.length());
-                    ol.A3(yy8Var);
-                    try {
-                        yy8Var.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                    this.b = false;
+                if (i == 6) {
+                    ((Runnable) obj).run();
                     break;
                 }
                 break;
             default:
-                prb prbVar = (prb) view;
-                nrb nrbVar = prbVar.s0;
-                if (this.b && prbVar.y0 > 0 && prbVar.z0 > 0 && !prbVar.B0 && nrbVar.getLayout() != null) {
-                    int height = nrbVar.getLayout().getHeight();
-                    float f = ol.q.y / 3.0f;
-                    float f2 = height;
-                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * prbVar.getBaseFontSize()), prbVar.z0, prbVar.y0)) != prbVar.getBaseFontSize()) {
-                        prbVar.setBaseFontSize(j);
-                        Runnable runnable = prbVar.A0;
-                        if (runnable != null) {
-                            runnable.run();
-                        }
-                    }
-                }
-                prbVar.t();
+                ((SearchView) obj).p();
                 break;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                this.b = charSequence == null || TextUtils.isEmpty(charSequence.toString().trim());
-                break;
-            case 1:
-            case 2:
-                break;
-            default:
-                this.b = i3 > 3;
-                break;
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public yy1(jj6 jj6Var, boolean z) {
-        this.a = (byte) 1;
-        this.c = jj6Var;
-        this.b = z;
-    }
-
-    public /* synthetic */ yy1(View view, byte b) {
-        this.a = b;
-        this.c = view;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+        return true;
     }
 }

@@ -3,35 +3,35 @@
 import android.util.Log;
 import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class sgf {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xx6 b;
+    public final /* synthetic */ zx6 b;
 
-    public /* synthetic */ sgf(xx6 xx6Var, byte b) {
+    public /* synthetic */ sgf(zx6 zx6Var, byte b) {
         this.a = b;
-        this.b = xx6Var;
+        this.b = zx6Var;
     }
 
-    public final void a(sj9 sj9Var) {
+    public final void a(tj9 tj9Var) {
         byte b = this.a;
-        xx6 xx6Var = this.b;
-        hod hodVar = (hod) sj9Var;
+        zx6 zx6Var = this.b;
+        hod hodVar = (hod) tj9Var;
         switch (b) {
             case 0:
                 Status a = hodVar.a();
                 int i = a.a;
                 if (i != 0) {
-                    ii6 ii6Var = xx6Var.a;
-                    Log.w(ii6Var.a, ii6Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + a.b, new Object[0]));
+                    ki6 ki6Var = zx6Var.a;
+                    Log.w(ki6Var.a, ki6Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + a.b, new Object[0]));
                 }
-                xx6Var.l = null;
-                if (!xx6Var.h.isEmpty()) {
-                    ke9 ke9Var = xx6Var.i;
-                    yy3 yy3Var = xx6Var.j;
-                    ke9Var.removeCallbacks(yy3Var);
-                    ke9Var.postDelayed(yy3Var, 500L);
+                zx6Var.l = null;
+                if (!zx6Var.h.isEmpty()) {
+                    le9 le9Var = zx6Var.i;
+                    zy3 zy3Var = zx6Var.j;
+                    le9Var.removeCallbacks(zy3Var);
+                    le9Var.postDelayed(zy3Var, 500L);
                     break;
                 }
                 break;
@@ -39,15 +39,15 @@ public final /* synthetic */ class sgf {
                 Status a2 = hodVar.a();
                 int i2 = a2.a;
                 if (i2 != 0) {
-                    ii6 ii6Var2 = xx6Var.a;
-                    Log.w(ii6Var2.a, ii6Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + a2.b, new Object[0]));
+                    ki6 ki6Var2 = zx6Var.a;
+                    Log.w(ki6Var2.a, ki6Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + a2.b, new Object[0]));
                 }
-                xx6Var.k = null;
-                if (!xx6Var.h.isEmpty()) {
-                    ke9 ke9Var2 = xx6Var.i;
-                    yy3 yy3Var2 = xx6Var.j;
-                    ke9Var2.removeCallbacks(yy3Var2);
-                    ke9Var2.postDelayed(yy3Var2, 500L);
+                zx6Var.k = null;
+                if (!zx6Var.h.isEmpty()) {
+                    le9 le9Var2 = zx6Var.i;
+                    zy3 zy3Var2 = zx6Var.j;
+                    le9Var2.removeCallbacks(zy3Var2);
+                    le9Var2.postDelayed(zy3Var2, 500L);
                     break;
                 }
                 break;

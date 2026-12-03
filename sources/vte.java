@@ -10,10 +10,10 @@ import java.util.Collections;
 import java.util.List;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class vte {
-    public static tq4 a(XmlResourceParser xmlResourceParser, Resources resources) {
+    public static vq4 a(XmlResourceParser xmlResourceParser, Resources resources) {
         int next;
         do {
             next = xmlResourceParser.next();
@@ -23,7 +23,7 @@ public abstract class vte {
                     c(xmlResourceParser);
                     return null;
                 }
-                TypedArray obtainAttributes = resources.obtainAttributes(Xml.asAttributeSet(xmlResourceParser), c79.b);
+                TypedArray obtainAttributes = resources.obtainAttributes(Xml.asAttributeSet(xmlResourceParser), d79.b);
                 String string = obtainAttributes.getString(0);
                 String string2 = obtainAttributes.getString(5);
                 String string3 = obtainAttributes.getString(6);
@@ -38,13 +38,13 @@ public abstract class vte {
                         c(xmlResourceParser);
                     }
                     List b = b(resources, resourceId);
-                    return new wq4(new mq4(string, string2, string3, b), string4 != null ? new mq4(string, string2, string4, b) : null, integer, integer2, string5);
+                    return new yq4(new oq4(string, string2, string3, b), string4 != null ? new oq4(string, string2, string4, b) : null, integer, integer2, string5);
                 }
                 ArrayList arrayList = new ArrayList();
                 while (xmlResourceParser.next() != 3) {
                     if (xmlResourceParser.getEventType() == 2) {
                         if (xmlResourceParser.getName().equals("font")) {
-                            TypedArray obtainAttributes2 = resources.obtainAttributes(Xml.asAttributeSet(xmlResourceParser), c79.c);
+                            TypedArray obtainAttributes2 = resources.obtainAttributes(Xml.asAttributeSet(xmlResourceParser), d79.c);
                             int i = obtainAttributes2.getInt(obtainAttributes2.hasValue(8) ? 8 : 1, 400);
                             boolean z = 1 == obtainAttributes2.getInt(obtainAttributes2.hasValue(6) ? 6 : 2, 0);
                             int i2 = obtainAttributes2.hasValue(9) ? 9 : 3;
@@ -57,7 +57,7 @@ public abstract class vte {
                             while (xmlResourceParser.next() != 3) {
                                 c(xmlResourceParser);
                             }
-                            arrayList.add(new vq4(string7, i, z, string6, i3, resourceId2));
+                            arrayList.add(new xq4(string7, i, z, string6, i3, resourceId2));
                         } else {
                             c(xmlResourceParser);
                         }
@@ -66,7 +66,7 @@ public abstract class vte {
                 if (arrayList.isEmpty()) {
                     return null;
                 }
-                return new uq4((vq4[]) arrayList.toArray(new vq4[0]));
+                return new wq4((xq4[]) arrayList.toArray(new xq4[0]));
             }
         } while (next != 1);
         throw new XmlPullParserException("No start tag found");

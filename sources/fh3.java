@@ -1,46 +1,68 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class fh3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mh3 b;
+public final class fh3 extends lcb {
+    public final /* synthetic */ nh3 S;
 
-    public /* synthetic */ fh3(mh3 mh3Var, byte b) {
-        this.a = b;
-        this.b = mh3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fh3(nh3 nh3Var) {
+        super(null, false);
+        this.S = nh3Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        mh3 mh3Var = this.b;
-        switch (b) {
-            case 0:
-                mh3Var.W3 = 1.0f;
-                mh3Var.Z3 = null;
-                mh3Var.a4 = null;
-                mh3Var.b4 = null;
-                mh3Var.invalidate();
-                break;
-            case 1:
-                mh3Var.X3 = 1.0f;
-                mh3Var.invalidate();
-                break;
-            default:
-                int i = (mh3Var.T2 ? 1 : 0) + (mh3Var.R2 ? 2 : 0) + (mh3Var.S2 ? 4 : 0);
-                int i2 = mh3Var.w4;
-                if (i2 != i) {
-                    mh3Var.J(i2, i);
-                } else {
-                    mh3Var.A4 = false;
-                    mh3Var.y4 = i2;
-                }
-                mh3Var.invalidate();
-                break;
+    @Override // lcb
+    public final boolean c(TLRPC.Chat chat, TLRPC.User user) {
+        return (((chat == null || chat.linked_community_id == 0) && (user == null || user.linked_community_id == 0)) || this.S.P0) ? false : true;
+    }
+
+    @Override // lcb
+    public final boolean d(long j) {
+        nh3 nh3Var = this.S;
+        sl3 sl3Var = nh3Var.E4;
+        if (sl3Var == null || nh3Var.P0) {
+            return false;
+        }
+        int i = nh3Var.G0;
+        if (j > 0) {
+            TLRPC.User X1 = ah7.s1(i).X1(Long.valueOf(j));
+            if (X1 == null || X1.linked_community_id == 0) {
+                return false;
+            }
+            sl3Var.showDialog(new oq2(sl3Var, X1.linked_community_id));
+            return true;
+        }
+        TLRPC.Chat M0 = ah7.s1(i).M0(Long.valueOf(-j));
+        if (M0 == null || M0.linked_community_id == 0) {
+            return false;
+        }
+        sl3Var.showDialog(new oq2(sl3Var, M0.linked_community_id));
+        return true;
+    }
+
+    @Override // lcb
+    public final void e() {
+        nh3 nh3Var = this.S;
+        jh3 jh3Var = nh3Var.e0;
+        if (jh3Var == null) {
+            return;
+        }
+        jh3Var.u(nh3Var);
+    }
+
+    @Override // lcb
+    public final void f(long j) {
+        nh3 nh3Var = this.S;
+        jh3 jh3Var = nh3Var.e0;
+        if (jh3Var == null) {
+            return;
+        }
+        if (nh3Var.K0 != 0) {
+            jh3Var.r();
+        } else {
+            jh3Var.k(nh3Var);
         }
     }
 }

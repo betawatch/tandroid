@@ -7,7 +7,7 @@ import android.os.WorkSource;
 import com.google.android.gms.location.LocationRequest;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class szd extends c4 {
     public static final Parcelable.Creator<szd> CREATOR = new rrd((byte) 28);
@@ -56,8 +56,8 @@ public final class szd extends c4 {
                 for (int size = arrayList.size(); i5 < size; size = size) {
                     Object obj = arrayList.get(i5);
                     i5++;
-                    uk2 uk2Var = (uk2) obj;
-                    y9d.a(workSource, uk2Var.a, uk2Var.b);
+                    vk2 vk2Var = (vk2) obj;
+                    y9d.a(workSource, vk2Var.a, vk2Var.b);
                 }
                 boolean z8 = true;
                 i3 = z ? 1 : i3;

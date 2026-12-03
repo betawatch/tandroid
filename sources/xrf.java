@@ -3,7 +3,7 @@
 import j$.util.concurrent.ConcurrentHashMap;
 import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class xrf {
     public static final xrf c = new xrf();
@@ -15,7 +15,7 @@ public final class xrf {
         Class cls2;
         Charset charset = lqf.a;
         if (cls == null) {
-            g7d.j("messageType");
+            h7d.j("messageType");
             return null;
         }
         ConcurrentHashMap concurrentHashMap = this.b;
@@ -25,7 +25,7 @@ public final class xrf {
         }
         Class cls3 = bsf.a;
         if (!cqf.class.isAssignableFrom(cls) && (cls2 = bsf.a) != null && !cls2.isAssignableFrom(cls)) {
-            nf6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+            pf6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
             return null;
         }
         zrf zzb = ((hrf) this.a.a).zzb(cls);
@@ -36,7 +36,7 @@ public final class xrf {
                 ksf ksfVar = bsf.b;
                 vpf vpfVar = wpf.b;
                 if (vpfVar == null) {
-                    jnb.g("Protobuf runtime is not correctly loaded.");
+                    knb.g("Protobuf runtime is not correctly loaded.");
                     return null;
                 }
                 j = new trf(ksfVar, vpfVar, zzb.a);
@@ -62,7 +62,7 @@ public final class xrf {
             ksf ksfVar4 = bsf.b;
             vpf vpfVar3 = wpf.b;
             if (vpfVar3 == null) {
-                jnb.g("Protobuf runtime is not correctly loaded.");
+                knb.g("Protobuf runtime is not correctly loaded.");
                 return null;
             }
             int i6 = jrf.a;

@@ -1,70 +1,69 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jd implements ViewTreeObserver.OnScrollChangedListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class jd extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
 
-    public /* synthetic */ jd(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public jd(Context context, stb stbVar) {
+        super(context);
+        int i = wtb.I5;
+        Drawable f0 = wtb.f0(wtb.v0(i, stbVar), 2, -1);
+        qub M = uub.M(i);
+        setBackground(f0);
+        uub.j(this, f0, null, M, stbVar);
+        setPadding(pl.M(23.0f), 0, pl.M(23.0f), 0);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        uub.s(imageView, wtb.J5, stbVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, sye.e(-2, 40, (qf6.a0 ? 5 : 3) | 16));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        uub.X(textView, wtb.j5, stbVar);
+        textView.setTextSize(1, 16.0f);
+        addView(textView, sye.e(-2, -2, (qf6.a0 ? 5 : 3) | 16));
     }
 
-    @Override // android.view.ViewTreeObserver.OnScrollChangedListener
-    public final void onScrollChanged() {
-        vx5 vx5Var;
-        byte b = this.a;
-        boolean z = false;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                pd pdVar = ((kd) obj).d;
-                pdVar.i(0, pdVar.f != null && pdVar.w.getScrollY() > pdVar.x.getTop());
-                if (pdVar.u0 != null) {
-                    if (pdVar.w.getHeight() + pdVar.w.getScrollY() < pdVar.x.getBottom()) {
-                        z = true;
-                    }
-                }
-                pdVar.i(1, z);
-                pdVar.w.invalidate();
-                break;
-            case 1:
-                ((oh4) obj).run();
-                break;
-            case 2:
-                by5 by5Var = (by5) obj;
-                if (by5Var.p0 != null && (vx5Var = by5Var.m) != null && vx5Var.isShowing()) {
-                    int[] iArr = new int[2];
-                    by5Var.p0.getLocationOnScreen(iArr);
-                    int i = iArr[0];
-                    int[] iArr2 = by5Var.s0;
-                    if (i != iArr2[0] || iArr[1] != iArr2[1]) {
-                        iArr2[0] = i;
-                        iArr2[1] = iArr[1];
-                        by5Var.R();
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                dzc dzcVar = (dzc) obj;
-                if (dzcVar.i1) {
-                    dzcVar.h0();
-                    break;
-                }
-                break;
-            default:
-                k1d k1dVar = (k1d) obj;
-                PopupWindow popupWindow = k1dVar.s;
-                if (popupWindow != null && popupWindow.isShowing()) {
-                    k1dVar.c();
-                    break;
-                }
-                break;
+    public final void a(int i, CharSequence charSequence) {
+        TextView textView = this.a;
+        textView.setText(charSequence);
+        ImageView imageView = this.b;
+        if (i == 0) {
+            imageView.setVisibility(4);
+            textView.setPadding(0, 0, 0, 0);
+        } else {
+            imageView.setImageResource(i);
+            imageView.setVisibility(0);
+            textView.setPadding(qf6.a0 ? 0 : pl.M(56.0f), 0, qf6.a0 ? pl.M(56.0f) : 0, 0);
         }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(48.0f), TLObject.FLAG_30));
+    }
+
+    public void setGravity(int i) {
+        this.a.setGravity(i);
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 }

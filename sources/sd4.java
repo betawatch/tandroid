@@ -1,32 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class sd4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zd4 b;
-    public final /* synthetic */ yd4 c;
+    public final /* synthetic */ ae4 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ sd4(zd4 zd4Var, yd4 yd4Var, byte b) {
+    public /* synthetic */ sd4(ae4 ae4Var, int i, byte b) {
         this.a = b;
-        this.b = zd4Var;
-        this.c = yd4Var;
+        this.b = ae4Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        yd4 yd4Var = this.c;
-        zd4 zd4Var = this.b;
+        int i = this.c;
+        ae4 ae4Var = this.b;
         switch (b) {
             case 0:
-                zd4Var.k(yd4Var, null);
-                yd4Var.f.freeResources();
+                oe4 oe4Var = ae4Var.g0;
+                if (oe4Var != null) {
+                    oe4Var.b(ae4Var, i);
+                }
+                ae4Var.g();
+                break;
+            case 1:
+                ae4Var.F0.add(Integer.valueOf(i));
+                break;
+            case 2:
+                ae4Var.F0.remove(Integer.valueOf(i));
                 break;
             default:
-                yd4Var.l = null;
-                zd4Var.H0.remove(yd4Var);
-                yd4Var.k = true;
+                ae4Var.F0.remove(Integer.valueOf(i));
                 break;
         }
     }

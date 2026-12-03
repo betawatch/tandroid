@@ -1,92 +1,149 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class ju extends Drawable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Bitmap b;
-    public final /* synthetic */ Paint c;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class ju extends u3d {
+    public final /* synthetic */ o C0;
 
-    public /* synthetic */ ju(Bitmap bitmap, Paint paint, byte b) {
-        this.a = b;
-        this.b = bitmap;
-        this.c = paint;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ju(o oVar, Activity activity) {
+        super(activity);
+        this.C0 = oVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Paint paint = this.c;
-        Bitmap bitmap = this.b;
-        switch (b) {
-            case 0:
-                if (bitmap != null) {
-                    canvas.save();
-                    canvas.translate(getBounds().left, getBounds().top);
-                    canvas.scale(getBounds().width() / bitmap.getWidth(), getBounds().height() / bitmap.getHeight());
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-                    canvas.restore();
-                    break;
+    @Override // u3d
+    public final h4d getInstantViewLoader() {
+        byte b = 0;
+        m mVar = this.C0.v0[0];
+        if (mVar.e()) {
+            lw0 webView = mVar.getWebView();
+            h4d h4dVar = mVar.F;
+            if (webView != null) {
+                if (h4dVar != null && (h4dVar.f != mVar.getWebView().b || mVar.F.e != mVar.getWebView().getProgress())) {
+                    mVar.F.d(mVar.getWebView());
+                    return mVar.F;
                 }
-                break;
-            default:
-                if (bitmap != null) {
-                    canvas.save();
-                    canvas.translate(getBounds().left, getBounds().top);
-                    canvas.scale(getBounds().width() / bitmap.getWidth(), getBounds().height() / bitmap.getHeight());
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-                    canvas.restore();
-                    break;
+                if (mVar.F != null && TextUtils.equals(mVar.getWebView().getUrl(), mVar.F.d)) {
+                    return mVar.F;
                 }
-                break;
+                h4d h4dVar2 = mVar.F;
+                if (h4dVar2 != null) {
+                    h4dVar2.a();
+                    h4d h4dVar3 = mVar.F;
+                    TLRPC.TL_webPage tL_webPage = h4dVar3.j;
+                    if (tL_webPage != null) {
+                        j4d.o(tL_webPage);
+                        h4dVar3.j = null;
+                    }
+                    mVar.F = null;
+                }
+                h4d h4dVar4 = new h4d(mVar.M.Y);
+                mVar.F = h4dVar4;
+                lw0 webView2 = mVar.getWebView();
+                if (!h4dVar4.b) {
+                    h4dVar4.b = true;
+                    h4dVar4.d = webView2.getUrl();
+                    h4dVar4.e = webView2.getProgress();
+                    h4dVar4.f = webView2.b;
+                    h4dVar4.l = j4d.e(webView2, new g4d(h4dVar4, b));
+                    TLRPC.TL_messages_getWebPage tL_messages_getWebPage = new TLRPC.TL_messages_getWebPage();
+                    tL_messages_getWebPage.url = h4dVar4.d;
+                    tL_messages_getWebPage.hash = 0;
+                    h4dVar4.k = ConnectionsManager.getInstance(h4dVar4.a).sendRequest(tL_messages_getWebPage, new iv9(h4dVar4, (byte) 27));
+                }
+                return mVar.F;
+            }
+            if (h4dVar != null) {
+                h4dVar.a();
+                h4d h4dVar5 = mVar.F;
+                TLRPC.TL_webPage tL_webPage2 = h4dVar5.j;
+                if (tL_webPage2 != null) {
+                    j4d.o(tL_webPage2);
+                    h4dVar5.j = null;
+                }
+                mVar.F = null;
+            }
+        } else {
+            h4d h4dVar6 = mVar.F;
+            if (h4dVar6 != null) {
+                h4dVar6.a();
+                h4d h4dVar7 = mVar.F;
+                TLRPC.TL_webPage tL_webPage3 = h4dVar7.j;
+                if (tL_webPage3 != null) {
+                    j4d.o(tL_webPage3);
+                    h4dVar7.j = null;
+                }
+                mVar.F = null;
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public final void j(float f) {
+        int f2 = mo2.f(this.b0, this.x, this.E);
+        ee0 ee0Var = this.N;
+        ee0Var.a(f2);
+        ee0Var.b(mo2.f(this.b0, this.x, this.E));
+        this.M.invalidate();
+        o oVar = this.C0;
+        fb fbVar = oVar.j0;
+        if (fbVar != null) {
+            fbVar.setOpenProgress(f);
+        }
+        fx fxVar = oVar.L;
+        if (fxVar != null) {
+            fxVar.u();
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
+    public final void k(boolean z) {
+        if (this.a0 != z) {
+            ValueAnimator valueAnimator = this.x0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.a0 = z;
+            byte b = 0;
+            wt0 wt0Var = this.c0;
+            if (z) {
+                int i = this.d0;
+                int i2 = mka.l0;
+                if (i != i2) {
+                    this.d0 = i2;
+                    wt0Var.setHint(qf6.a0(null, null, 2131754344, m1a.a().a));
+                }
+            }
+            wt0Var.setVisibility(0);
+            this.N.c(true, (this.v0 || z) ? 0.0f : 1.0f);
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b0, z ? 1.0f : 0.0f);
+            this.x0 = ofFloat;
+            ofFloat.addUpdateListener(new t2c(this, (byte) 25));
+            this.x0.addListener(new t6a((byte) 18, this, z));
+            this.x0.setInterpolator(k63.h);
+            this.x0.setDuration(360L);
+            this.x0.start();
+            pl.r(new n3d(this, b));
+            pl.f3(new n3d(this, b), this.a0 ? 100L : 0L);
         }
-        return ol.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
+        fb fbVar = this.C0.j0;
+        if (fbVar != null) {
+            fbVar.setOpened(z);
         }
-        return ol.M(24.0f);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        byte b = this.a;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
+    @Override // u3d, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ((ViewGroup.MarginLayoutParams) this.C0.j0.getLayoutParams()).topMargin = getMeasuredHeight();
     }
 }

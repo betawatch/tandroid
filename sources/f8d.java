@@ -4,9 +4,9 @@ import android.view.View;
 import androidx.appcompat.widget.ActionBarOverlayLayout;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class f8d extends epc {
+public final class f8d extends fpc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ h8d b;
 
@@ -15,7 +15,7 @@ public final class f8d extends epc {
         this.b = h8dVar;
     }
 
-    @Override // dpc
+    @Override // epc
     public final void c() {
         View view;
         byte b = this.a;
@@ -29,16 +29,16 @@ public final class f8d extends epc {
                 h8dVar.d.setVisibility(8);
                 h8dVar.d.setTransitioning(false);
                 h8dVar.s = null;
-                aj2 aj2Var = h8dVar.k;
-                if (aj2Var != null) {
-                    aj2Var.G(h8dVar.j);
+                bj2 bj2Var = h8dVar.k;
+                if (bj2Var != null) {
+                    bj2Var.G(h8dVar.j);
                     h8dVar.j = null;
                     h8dVar.k = null;
                 }
                 ActionBarOverlayLayout actionBarOverlayLayout = h8dVar.c;
                 if (actionBarOverlayLayout != null) {
-                    WeakHashMap weakHashMap = jnc.a;
-                    zmc.c(actionBarOverlayLayout);
+                    WeakHashMap weakHashMap = knc.a;
+                    anc.c(actionBarOverlayLayout);
                     break;
                 }
                 break;

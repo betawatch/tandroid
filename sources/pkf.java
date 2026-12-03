@@ -4,9 +4,9 @@ import android.os.Parcel;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class pkf extends tpb implements ih0 {
+public final class pkf extends upb implements jh0 {
     public TaskCompletionSource d;
     public final /* synthetic */ osd[] e;
 
@@ -16,10 +16,10 @@ public final class pkf extends tpb implements ih0 {
         this.e = osdVarArr;
     }
 
-    @Override // ih0
-    public final void a(sj9 sj9Var) {
-        Exception cl4Var;
-        Status status = (Status) sj9Var;
+    @Override // jh0
+    public final void a(tj9 tj9Var) {
+        Exception dl4Var;
+        Status status = (Status) tj9Var;
         boolean b = status.b();
         TaskCompletionSource taskCompletionSource = this.d;
         if (b) {
@@ -32,34 +32,34 @@ public final class pkf extends tpb implements ih0 {
         }
         switch (status.a) {
             case 17510:
-                cl4Var = new cl4(str);
+                dl4Var = new dl4(str);
                 break;
             case 17511:
-                cl4Var = new cl4(str);
+                dl4Var = new dl4(str);
                 break;
             case 17512:
             default:
-                cl4Var = new xk4(str);
+                dl4Var = new yk4(str);
                 break;
             case 17513:
-                cl4Var = new cl4(str);
+                dl4Var = new dl4(str);
                 break;
             case 17514:
-                cl4Var = new igd(str);
+                dl4Var = new igd(str);
                 break;
         }
-        taskCompletionSource.setException(cl4Var);
+        taskCompletionSource.setException(dl4Var);
     }
 
-    @Override // tpb
-    public final void c(m35 m35Var, TaskCompletionSource taskCompletionSource) {
+    @Override // upb
+    public final void c(o35 o35Var, TaskCompletionSource taskCompletionSource) {
         this.d = taskCompletionSource;
-        rgd rgdVar = (rgd) ((shd) m35Var).k();
-        o73 o73Var = new o73(this);
+        rgd rgdVar = (rgd) ((shd) o35Var).k();
+        p73 p73Var = new p73(this);
         Parcel obtain = Parcel.obtain();
         obtain.writeInterfaceToken("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
         int i = yrd.a;
-        obtain.writeStrongBinder(o73Var);
+        obtain.writeStrongBinder(p73Var);
         obtain.writeTypedArray(this.e, 0);
         Parcel obtain2 = Parcel.obtain();
         try {

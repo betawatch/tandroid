@@ -3,7 +3,7 @@
 import android.util.SparseArray;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public abstract class y6f {
     public static SparseArray a;
@@ -1673,8 +1673,8 @@ public abstract class y6f {
         iArr[wtb.Nk] = -1839878;
         iArr[wtb.Ok] = -15436801;
         iArr[wtb.Pk] = -4167942;
-        iArr[wtb.Lk] = lo2.o(-1, 90);
-        iArr[wtb.Qk] = lo2.o(-1, 90);
+        iArr[wtb.Lk] = mo2.o(-1, 90);
+        iArr[wtb.Qk] = mo2.o(-1, 90);
         iArr[wtb.Rk] = -10773017;
         iArr[wtb.Sk] = -5535779;
         iArr[wtb.Tk] = -1600322;

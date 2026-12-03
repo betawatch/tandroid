@@ -1,83 +1,281 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.view.WindowManager;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import j$.util.Objects;
+import org.telegram.ui.Components.FragmentContextView;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class dy0 extends AnimatorListenerAdapter {
+public final class dy0 extends TextView {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ky0 b;
+    public Object b;
 
-    public /* synthetic */ dy0(ky0 ky0Var, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dy0(Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = ky0Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        ky0 ky0Var = this.b;
         switch (b) {
-            case 0:
-                AnimatorSet animatorSet = ky0Var.y0;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    ky0Var.y0 = null;
-                    ky0Var.z0 = (byte) 0;
-                    break;
-                }
+            case 5:
+                super(context);
+                this.b = new lx2(this, (byte) 2);
                 break;
             default:
-                AnimatorSet animatorSet2 = ky0Var.y0;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    ky0Var.y0 = null;
-                    ky0Var.z0 = (byte) 0;
-                    break;
-                }
                 break;
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ky0 ky0Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = ky0Var.y0;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    ky0Var.y0 = null;
-                    ky0Var.z0 = (byte) 0;
-                    ky0Var.i0();
-                    fy0 fy0Var = ky0Var.x0;
-                    if (fy0Var != null) {
-                        fy0Var.a();
-                    }
-                    if (ky0Var.J) {
-                        ky0Var.c.setLayerType(0, null);
-                    }
-                    if (ky0Var.V) {
-                        WindowManager.LayoutParams attributes = ky0Var.getWindow().getAttributes();
-                        attributes.flags &= -1025;
-                        ky0Var.getWindow().setAttributes(attributes);
+    public final /* synthetic */ void a(Canvas canvas) {
+        super.onDraw(canvas);
+    }
+
+    public final void b(int i) {
+        FragmentContextView fragmentContextView = (FragmentContextView) this.b;
+        if (fragmentContextView.N != i) {
+            ms4 ms4Var = fragmentContextView.d;
+            ms4Var.setPadding(ms4Var.getPaddingLeft(), fragmentContextView.d.getPaddingTop(), (fragmentContextView.d.getPaddingRight() - fragmentContextView.N) + i, fragmentContextView.d.getPaddingBottom());
+            fragmentContextView.N = i;
+        }
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 3:
+                super.draw(canvas);
+                int M = pl.M(1.0f);
+                RectF rectF = pl.P;
+                float f = M;
+                rectF.set(f, f, getWidth() - M, getHeight() - M);
+                ((FragmentContextView) this.b).O.a(pl.M(16.0f), canvas, rectF, this);
+                break;
+            case 6:
+                super.draw(canvas);
+                lga lgaVar = (lga) this.b;
+                hf1 hf1Var = lgaVar.c;
+                if (hf1Var.g <= 1.0f) {
+                    SessionsActivity sessionsActivity = lgaVar.f;
+                    if (sessionsActivity.W && sessionsActivity.X) {
+                        RectF rectF2 = pl.P;
+                        rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+                        hf1Var.f = getMeasuredWidth();
+                        hf1Var.a(pl.M(8.0f), canvas, rectF2, null);
+                        invalidate();
+                        break;
                     }
                 }
-                if (ky0Var.J0) {
-                    ds7.e().k(100, 512);
-                }
-                ky0Var.K0.e();
                 break;
             default:
-                AnimatorSet animatorSet2 = ky0Var.y0;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    ky0Var.y0 = null;
-                    ky0Var.z0 = (byte) 0;
-                    ol.d3(new ss0(this, (byte) 7));
-                }
-                ds7.e().k(100, 512);
+                super.draw(canvas);
                 break;
         }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 5:
+                super.onAttachedToWindow();
+                es7.e().b((lx2) this.b, es7.l4);
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 5:
+                super.onDetachedFromWindow();
+                es7.e().n((lx2) this.b, es7.l4);
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.onDraw(canvas);
+                hf1 hf1Var = (hf1) this.b;
+                if (hf1Var == null) {
+                    hf1Var = new hf1();
+                    this.b = hf1Var;
+                    hf1Var.k = false;
+                    hf1Var.m = 2.0f;
+                }
+                hf1Var.f = getMeasuredWidth();
+                RectF rectF = pl.P;
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                ((hf1) this.b).a(pl.M(22.0f), canvas, rectF, null);
+                invalidate();
+                break;
+            case 7:
+                super.onDraw(canvas);
+                Paint paint = (Paint) this.b;
+                paint.setColor(getCurrentTextColor());
+                RectF rectF2 = pl.P;
+                rectF2.set(pl.M(1.0f), pl.M(1.0f), getMeasuredWidth() - pl.M(1.0f), getMeasuredHeight() - pl.M(1.0f));
+                canvas.drawRoundRect(rectF2, pl.M(4.0f), pl.M(4.0f), paint);
+                break;
+            case 10:
+                lxc lxcVar = (lxc) this.b;
+                float e = lxcVar.h0.e(false, lxcVar.f0);
+                TextPaint paint2 = getPaint();
+                Objects.requireNonNull(paint2);
+                lxcVar.c(e, new ed1(paint2, (byte) 2), new jmc(this, canvas, (byte) 20));
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 9:
+                super.onLayout(z, i, i2, i3, i4);
+                if (z) {
+                    ((qqc) this.b).y();
+                    break;
+                }
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                ly0 ly0Var = (ly0) this.b;
+                if (ly0Var.Q) {
+                    int measuredHeight = getMeasuredHeight();
+                    ViewGroup viewGroup = ly0Var.N;
+                    if (viewGroup != null) {
+                        ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).topMargin = measuredHeight;
+                        break;
+                    } else if (ly0Var.b != null) {
+                        for (int i3 = 1; i3 < ly0Var.b.getChildCount(); i3++) {
+                            View childAt = ly0Var.b.getChildAt(i3);
+                            if (childAt instanceof fy0) {
+                                ((ViewGroup.MarginLayoutParams) childAt.getLayoutParams()).topMargin = measuredHeight;
+                                measuredHeight = pl.M(48.0f) + measuredHeight;
+                            }
+                        }
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                super.onMeasure(i, i2);
+                b(getMeasuredWidth());
+                break;
+            case 8:
+                super.onMeasure(i, i2);
+                if (qf6.a0) {
+                    ((m9c) this.b).b.setPivotX(getMeasuredWidth());
+                    break;
+                }
+                break;
+            case 11:
+                super.onMeasure(i, i2);
+                setMeasuredDimension(getMeasuredWidth(), Math.round(getMeasuredHeight() * ((k0d) this.b).Y));
+                break;
+            case 12:
+                super.onMeasure(i, i2);
+                ((z3d) this.b).c.setPivotY(getMeasuredHeight() / 2.0f);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 3:
+                super.onSizeChanged(i, i2, i3, i4);
+                ((FragmentContextView) this.b).O.f = getWidth();
+                break;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 4:
+                if (Math.abs(((ge5) this.b).O.getAlpha() - 1.0f) <= 0.001f) {
+                    break;
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.a) {
+            case 2:
+                super.setText(charSequence, bufferType);
+                ((x22) this.b).E(true);
+                break;
+            default:
+                super.setText(charSequence, bufferType);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 3:
+                super.setVisibility(i);
+                if (i != 0) {
+                    b(0);
+                    ((FragmentContextView) this.b).N = 0;
+                    break;
+                }
+                break;
+            default:
+                super.setVisibility(i);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dy0(Activity activity, Paint paint) {
+        super(activity);
+        this.a = (byte) 7;
+        this.b = paint;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ dy0(byte b, Context context, Object obj) {
+        super(context);
+        this.a = b;
+        this.b = obj;
     }
 }

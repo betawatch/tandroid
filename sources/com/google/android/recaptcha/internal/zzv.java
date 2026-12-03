@@ -2,28 +2,28 @@ package com.google.android.recaptcha.internal;
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-final class zzv extends tlb implements zu4 {
+final class zzv extends ulb implements bv4 {
     final /* synthetic */ zzx zza;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzv(zzx zzxVar, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzv(zzx zzxVar, xy2 xy2Var) {
+        super(2, xy2Var);
         this.zza = zzxVar;
     }
 
-    @Override // ng0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        return new zzv(this.zza, wy2Var);
+    @Override // og0
+    public final xy2 create(Object obj, xy2 xy2Var) {
+        return new zzv(this.zza, xy2Var);
     }
 
-    @Override // zu4
+    @Override // bv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzv) create((zzhk) obj, (wy2) obj2)).invokeSuspend(ffc.a);
+        return ((zzv) create((zzhk) obj, (xy2) obj2)).invokeSuspend(gfc.a);
     }
 
-    @Override // ng0
+    @Override // og0
     public final Object invokeSuspend(Object obj) {
         j4f.b(obj);
         zzx zzxVar = this.zza;
@@ -37,7 +37,7 @@ final class zzv extends tlb implements zu4 {
         zzyu zzf = zzyx.zzf();
         zzyv zzf2 = zzyw.zzf();
         zzf2.zzw(zza);
-        zzf.zze(kn2.a(zzf2.zzk()));
+        zzf.zze(ln2.a(zzf2.zzk()));
         return zzas.zzb(zzxVar, (zzyx) zzf.zzk());
     }
 }

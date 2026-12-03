@@ -1,57 +1,54 @@
 // default package
 
-import android.media.MediaDataSource;
-import java.io.DataInputStream;
-import java.io.IOException;
+import android.os.Process;
+import android.util.Log;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class t74 extends MediaDataSource {
-    public long a;
-    public final /* synthetic */ y74 b;
+public final class t74 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public t74(y74 y74Var) {
-        this.b = y74Var;
+    public /* synthetic */ t74(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.media.MediaDataSource
-    public final long getSize() {
-        return -1L;
-    }
-
-    @Override // android.media.MediaDataSource
-    public final int readAt(long j, byte[] bArr, int i, int i2) {
-        y74 y74Var = this.b;
-        DataInputStream dataInputStream = y74Var.a;
-        if (i2 == 0) {
-            return 0;
-        }
-        if (j >= 0) {
-            try {
-                long j2 = this.a;
-                if (j2 != j) {
-                    if (j2 < 0 || j < j2 + dataInputStream.available()) {
-                        y74Var.b(j);
-                        this.a = j;
+    @Override // java.lang.Runnable
+    public final void run() {
+        Process.setThreadPriority(10);
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((Runnable) obj).run();
+                break;
+            default:
+                ExecutorService executorService = (ExecutorService) obj;
+                try {
+                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                        Log.d("FirebaseCrashlytics", "Executing shutdown hook for awaitEvenIfOnMainThread task continuation executor", null);
                     }
+                    executorService.shutdown();
+                    if (!executorService.awaitTermination(2L, TimeUnit.SECONDS)) {
+                        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                            Log.d("FirebaseCrashlytics", "awaitEvenIfOnMainThread task continuation executor did not shut down in the allocated time. Requesting immediate shutdown.", null);
+                        }
+                        executorService.shutdownNow();
+                        break;
+                    }
+                } catch (InterruptedException unused) {
+                    Locale locale = Locale.US;
+                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                        Log.d("FirebaseCrashlytics", "Interrupted while waiting for awaitEvenIfOnMainThread task continuation executor to shut down. Requesting immediate shutdown.", null);
+                    }
+                    executorService.shutdownNow();
+                    return;
                 }
-                if (i2 > dataInputStream.available()) {
-                    i2 = dataInputStream.available();
-                }
-                int read = y74Var.read(bArr, i, i2);
-                if (read >= 0) {
-                    this.a += read;
-                    return read;
-                }
-            } catch (IOException unused) {
-            }
-            this.a = -1L;
-            return -1;
+                break;
         }
-        return -1;
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
     }
 }

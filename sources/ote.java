@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class ote {
     public final i4f a;
@@ -8,10 +8,10 @@ public final class ote {
     public final cse c;
     public final oze d;
 
-    public /* synthetic */ ote(gea geaVar) {
-        this.a = (i4f) geaVar.a;
-        this.b = (qse) geaVar.b;
-        this.c = (cse) geaVar.c;
-        this.d = (oze) geaVar.d;
+    public /* synthetic */ ote(hea heaVar) {
+        this.a = (i4f) heaVar.a;
+        this.b = (qse) heaVar.b;
+        this.c = (cse) heaVar.c;
+        this.d = (oze) heaVar.d;
     }
 }

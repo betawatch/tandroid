@@ -4,7 +4,7 @@ import java.io.UnsupportedEncodingException;
 import java.nio.ByteBuffer;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class uwe {
     public static int a(byte b) {
@@ -17,7 +17,7 @@ public abstract class uwe {
         try {
             return new String(bArr, "ISO-8859-1");
         } catch (UnsupportedEncodingException e) {
-            jnb.h(e);
+            knb.h(e);
             return null;
         }
     }
@@ -51,7 +51,7 @@ public abstract class uwe {
         if (g >= 0) {
             return g(byteBuffer) + g;
         }
-        dl4.i("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
+        el4.i("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
         return 0L;
     }
 

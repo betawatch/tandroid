@@ -1,23 +1,31 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class pnc {
-    public final jj5 a = new jj5(27);
-    public final LinkedHashMap b = new LinkedHashMap();
-    public final LinkedHashSet c = new LinkedHashSet();
-    public volatile boolean d;
+public abstract class pnc {
+    public final qnc a = new qnc();
 
-    public static void a(AutoCloseable autoCloseable) {
-        if (autoCloseable != null) {
-            try {
-                ttb.w(autoCloseable);
-            } catch (Exception e) {
-                jnb.h(e);
+    public final void a() {
+        qnc qncVar = this.a;
+        if (!qncVar.d) {
+            qncVar.d = true;
+            synchronized (qncVar.a) {
+                Iterator it = qncVar.b.values().iterator();
+                while (it.hasNext()) {
+                    qnc.a((AutoCloseable) it.next());
+                }
+                Iterator it2 = qncVar.c.iterator();
+                while (it2.hasNext()) {
+                    qnc.a((AutoCloseable) it2.next());
+                }
+                qncVar.c.clear();
             }
         }
+        b();
+    }
+
+    public void b() {
     }
 }

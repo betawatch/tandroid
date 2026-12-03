@@ -5,16 +5,16 @@ import android.graphics.drawable.BitmapDrawable;
 import java.io.File;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class t implements f2d {
+public final class t implements g2d {
     public final /* synthetic */ ThemeEditorView a;
 
     public t(ThemeEditorView themeEditorView) {
         this.a = themeEditorView;
     }
 
-    @Override // f2d
+    @Override // g2d
     public final void a() {
         int i = 0;
         while (true) {
@@ -36,7 +36,7 @@ public final class t implements f2d {
         }
     }
 
-    @Override // f2d
+    @Override // g2d
     public final void b(File file, Bitmap bitmap, boolean z) {
         vtb vtbVar = this.a.o;
         wtb.lm.delete(wtb.Ee);
@@ -55,7 +55,7 @@ public final class t implements f2d {
         }
         wtb.e0 = new BitmapDrawable(bitmap);
         wtb.v1(vtbVar, false, false, false);
-        int[] q = ol.q(wtb.e0);
+        int[] q = pl.q(wtb.e0);
         int i = q[0];
         wtb.b0 = i;
         wtb.W = i;
@@ -64,6 +64,6 @@ public final class t implements f2d {
         wtb.a0 = i2;
         wtb.h();
         wtb.g(wtb.d0);
-        ds7.e().k(ds7.C4, new Object[0]);
+        es7.e().k(es7.C4, new Object[0]);
     }
 }

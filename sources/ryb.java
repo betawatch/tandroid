@@ -2,7 +2,7 @@
 
 import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class ryb {
     public long a;
@@ -38,16 +38,16 @@ public final class ryb {
         }
         long j2 = this.c;
         if (j2 != -9223372036854775807L) {
-            String str = gic.a;
-            long b0 = gic.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            String str = hic.a;
+            long b0 = hic.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
             long j3 = (4294967296L + b0) / 8589934592L;
             long j4 = ((j3 - 1) * 8589934592L) + j;
             long j5 = (j3 * 8589934592L) + j;
             j = Math.abs(j4 - b0) < Math.abs(j5 - b0) ? j4 : j5;
         }
         long j6 = j;
-        String str2 = gic.a;
-        return a(gic.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
+        String str2 = hic.a;
+        return a(hic.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
     }
 
     public final synchronized long c(long j) {
@@ -56,16 +56,16 @@ public final class ryb {
         }
         long j2 = this.c;
         if (j2 != -9223372036854775807L) {
-            String str = gic.a;
-            long b0 = gic.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            String str = hic.a;
+            long b0 = hic.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
             long j3 = b0 / 8589934592L;
             Long.signum(j3);
             long j4 = (j3 * 8589934592L) + j;
             j = j4 >= b0 ? j4 : ((j3 + 1) * 8589934592L) + j;
         }
         long j5 = j;
-        String str2 = gic.a;
-        return a(gic.b0(j5, 1000000L, 90000L, RoundingMode.DOWN));
+        String str2 = hic.a;
+        return a(hic.b0(j5, 1000000L, 90000L, RoundingMode.DOWN));
     }
 
     public final synchronized long d() {

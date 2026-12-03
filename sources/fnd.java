@@ -4,18 +4,18 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class fnd extends yod {
     public final /* synthetic */ byte r;
     public final /* synthetic */ double s;
-    public final /* synthetic */ ef9 t;
+    public final /* synthetic */ ff9 t;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fnd(ef9 ef9Var, double d, byte b) {
-        super(ef9Var, false);
+    public /* synthetic */ fnd(ff9 ff9Var, double d, byte b) {
+        super(ff9Var, false);
         this.r = b;
-        this.t = ef9Var;
+        this.t = ff9Var;
         this.s = d;
     }
 
@@ -23,10 +23,10 @@ public final class fnd extends yod {
     public final void n() {
         byte b = this.r;
         double d = this.s;
-        ef9 ef9Var = this.t;
+        ff9 ff9Var = this.t;
         switch (b) {
             case 0:
-                jkd jkdVar = ef9Var.c;
+                jkd jkdVar = ff9Var.c;
                 qkd o = o();
                 jkdVar.getClass();
                 if (Double.isInfinite(d) || Double.isNaN(d)) {
@@ -47,7 +47,7 @@ public final class fnd extends yod {
                 jkdVar.n.a(l, o);
                 return;
             default:
-                jkd jkdVar2 = ef9Var.c;
+                jkd jkdVar2 = ff9Var.c;
                 qkd o2 = o();
                 if (jkdVar2.f == null) {
                     throw new wjd();

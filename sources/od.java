@@ -1,65 +1,230 @@
 // default package
 
-import android.graphics.Canvas;
 import android.graphics.ColorFilter;
+import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import java.util.HashSet;
+import android.util.SparseIntArray;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class od extends Drawable implements otb {
-    public final n79 a;
-    public final GradientDrawable b;
-    public final int c;
-    public final int d;
-    public final rtb e;
+public final class od implements stb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public od(n79 n79Var, int i, int i2, int i3, rtb rtbVar) {
-        this.a = n79Var;
-        this.c = i2;
-        this.d = i3;
-        this.e = rtbVar;
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        this.b = gradientDrawable;
-        gradientDrawable.setColor(i);
-        gradientDrawable.setCornerRadius(ol.M(128.0f));
+    public /* synthetic */ od(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int width = this.a.getWidth();
-        int i = this.c;
-        GradientDrawable gradientDrawable = this.b;
-        gradientDrawable.setBounds((int) ((width - i) / 2.0f), (int) ((r0.getHeight() - i) / 2.0f), (int) ((r0.getWidth() + i) / 2.0f), (int) ((r0.getHeight() + i) / 2.0f));
-        gradientDrawable.draw(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return this.b.getOpacity();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
-    }
-
-    @Override // otb
-    public final void updateColors() {
-        int i = this.d;
-        if (i >= 0) {
-            this.b.setColor(wtb.v0(i, this.e));
-            invalidateSelf();
+    @Override // stb
+    public final boolean b() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+            case 1:
+            case 2:
+            default:
+                return wtb.I.o();
+            case 3:
+                return ((h98) obj).T;
+            case 4:
+                return ((iwb) obj).f.a.b();
         }
     }
 
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // stb
+    public final void c(float f, float f2, int i, int i2) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            default:
+                wtb.q(f, f2, i, i2);
+                break;
+            case 4:
+                nvb nvbVar = ((iwb) this.b).f.a;
+                if (nvbVar == null) {
+                    wtb.q(f, f2, i, i2);
+                    break;
+                } else {
+                    nvbVar.c(f, f2, i, i2);
+                    break;
+                }
+        }
+    }
+
+    @Override // stb
+    public final ColorFilter d() {
+        byte b = this.a;
+        return wtb.v3;
+    }
+
+    @Override // stb
+    public final Paint e(String str) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            default:
+                return wtb.T0(str);
+            case 3:
+                return wtb.T0(str);
+            case 4:
+                return ((iwb) this.b).f.a.e(str);
+        }
+    }
+
+    @Override // stb
+    public final boolean f() {
+        byte b = this.a;
+        return mka.C0;
+    }
+
+    @Override // stb
+    public final int g(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((qd) obj).e(i);
+            case 1:
+                return ((e) obj).getThemedColor(i);
+            case 2:
+                return ((cw1) obj).getThemedColor(i);
+            case 3:
+                return i(i);
+            case 4:
+                return ((iwb) obj).f.a.i(i);
+            default:
+                return ((lfc) obj).I(i);
+        }
+    }
+
+    @Override // stb
+    public final Drawable getDrawable(String str) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            case 3:
+                h98 h98Var = (h98) obj;
+                if (str.equals("drawableMsgIn")) {
+                    return h98Var.x;
+                }
+                if (str.equals("drawableMsgInSelected")) {
+                    return h98Var.y;
+                }
+                stb stbVar = h98Var.s;
+                return stbVar != null ? stbVar.getDrawable(str) : wtb.P0(str);
+            case 4:
+                mwb mwbVar = ((iwb) obj).f;
+                if (str.equals("drawableMsgOut")) {
+                    return mwbVar.T;
+                }
+                if (str.equals("drawableMsgOutSelected")) {
+                    return mwbVar.U;
+                }
+                if (str.equals("drawableMsgOutMedia")) {
+                    return mwbVar.V;
+                }
+                if (str.equals("drawableMsgOutMediaSelected")) {
+                    return mwbVar.W;
+                }
+                nvb nvbVar = mwbVar.a;
+                return nvbVar != null ? nvbVar.getDrawable(str) : wtb.P0(str);
+            default:
+                return null;
+        }
+    }
+
+    @Override // stb
+    public final boolean h() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                return false;
+            case 4:
+                return ((iwb) this.b).f.a.h();
+            default:
+                return false;
+        }
+    }
+
+    @Override // stb
+    public final int i(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((qd) obj).e(i);
+            case 1:
+                return ((e) obj).getThemedColor(i);
+            case 2:
+                return ((cw1) obj).getThemedColor(i);
+            case 3:
+                h98 h98Var = (h98) obj;
+                SparseIntArray sparseIntArray = h98Var.w;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                if (indexOfKey >= 0) {
+                    return sparseIntArray.valueAt(indexOfKey);
+                }
+                stb stbVar = h98Var.s;
+                return stbVar != null ? stbVar.i(i) : wtb.w0(null, i, false);
+            case 4:
+                return ((iwb) obj).f.a.i(i);
+            default:
+                return ((lfc) obj).I(i);
+        }
+    }
+
+    @Override // stb
+    public final void j(int i, int i2) {
+        byte b = this.a;
+    }
+
+    @Override // stb
+    public final int k(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((qd) obj).e(i);
+            case 1:
+                return ((e) obj).getThemedColor(i);
+            case 2:
+                return ((cw1) obj).getThemedColor(i);
+            case 3:
+                return i(i);
+            case 4:
+                return ((iwb) obj).f.a.k(i);
+            default:
+                return ((lfc) obj).I(i);
+        }
+    }
+
+    private final void a(int i, int i2) {
+    }
+
+    private final void l(int i, int i2) {
+    }
+
+    private final void m(int i, int i2) {
+    }
+
+    private final void n(int i, int i2) {
+    }
+
+    private final void o(int i, int i2) {
+    }
+
+    private final void p(int i, int i2) {
     }
 }

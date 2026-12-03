@@ -1,22 +1,106 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import android.net.Uri;
+import android.util.Log;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import org.json.JSONArray;
+import org.json.JSONTokener;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class e9c extends o9c {
-    public final /* synthetic */ Runnable P1;
+public final class e9c extends Thread {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ jic d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e9c(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
-        super(activity, str, str2, charSequence, inputPeer, i, z, null);
-        this.P1 = runnable;
+    public e9c(String str, String str2, String str3, jic jicVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = jicVar;
     }
 
-    @Override // o9c, ky0, android.app.Dialog, android.content.DialogInterface, xg0
-    public final void dismiss() {
-        super.dismiss();
-        this.P1.run();
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        HttpURLConnection httpURLConnection;
+        String str;
+        jic jicVar = this.d;
+        String str2 = this.c;
+        boolean z = false;
+        try {
+            httpURLConnection = (HttpURLConnection) new URI(("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + Uri.encode(this.a) + "&tl=" + Uri.encode(this.b) + "&dt=t&ie=UTF-8&oe=UTF-8&otf=1&ssel=0&tsel=0&kc=7&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&q=") + str2).toURL().openConnection();
+        } catch (Exception e) {
+            e = e;
+            httpURLConnection = null;
+        }
+        try {
+            httpURLConnection.setRequestMethod("GET");
+            httpURLConnection.setRequestProperty("User-Agent", p9c.N1[(int) Math.round(Math.random() * 5.0d)]);
+            httpURLConnection.setRequestProperty("Content-Type", "application/json");
+            StringBuilder sb = new StringBuilder();
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), nl1.a));
+            while (true) {
+                try {
+                    int read = bufferedReader.read();
+                    if (read == -1) {
+                        break;
+                    } else {
+                        sb.append((char) read);
+                    }
+                } finally {
+                }
+            }
+            bufferedReader.close();
+            JSONArray jSONArray = new JSONArray(new JSONTokener(sb.toString()));
+            JSONArray jSONArray2 = jSONArray.getJSONArray(0);
+            try {
+                str = jSONArray.getString(2);
+            } catch (Exception unused) {
+                str = null;
+            }
+            if (str != null && str.contains("-")) {
+                str.substring(0, str.indexOf("-"));
+            }
+            String str3 = "";
+            for (int i = 0; i < jSONArray2.length(); i++) {
+                String string = jSONArray2.getJSONArray(i).getString(0);
+                if (string != null && !string.equals("null")) {
+                    str3 = str3 + string;
+                }
+            }
+            if (str2.length() > 0 && str2.charAt(0) == '\n') {
+                str3 = "\n" + str3;
+            }
+            pl.e3(new d9c(jicVar, str3, (byte) 0));
+        } catch (Exception e2) {
+            e = e2;
+            try {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append("failed to translate a text ");
+                sb2.append(httpURLConnection != null ? Integer.valueOf(httpURLConnection.getResponseCode()) : null);
+                sb2.append(" ");
+                sb2.append(httpURLConnection != null ? httpURLConnection.getResponseMessage() : null);
+                Log.e("translate", sb2.toString());
+            } catch (IOException e3) {
+                e3.printStackTrace();
+            }
+            e.printStackTrace();
+            if (httpURLConnection != null) {
+                try {
+                    if (httpURLConnection.getResponseCode() == 429) {
+                        z = true;
+                    }
+                } catch (Exception unused2) {
+                    pl.e3(new r55(jicVar, (byte) 7));
+                    return;
+                }
+            }
+            pl.e3(new r88((byte) 20, (Object) jicVar, z));
+        }
     }
 }

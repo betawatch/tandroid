@@ -1,50 +1,67 @@
 // default package
 
-import java.io.Serializable;
+import android.graphics.Paint;
+import android.util.Pair;
 import java.util.Arrays;
-import java.util.Comparator;
+import java.util.List;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class ft2 extends bz7 implements Serializable {
-    public final Comparator[] a;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public abstract class ft2 {
+    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
+    public static final Paint b = new Paint(2);
 
-    public ft2(b61 b61Var, b61 b61Var2) {
-        this.a = new Comparator[]{b61Var, b61Var2};
+    public static dt2 a(String str, Integer num, Integer num2) {
+        Pair c;
+        if (str == null || (c = c(str)) == null) {
+            return null;
+        }
+        if (num == null) {
+            num = (Integer) c.first;
+        }
+        et2 et2Var = new et2(num.intValue(), 0);
+        if (num2 == null) {
+            num2 = (Integer) c.second;
+        }
+        et2 et2Var2 = new et2(num2.intValue(), 1);
+        dt2 dt2Var = new dt2();
+        dt2Var.c = et2Var;
+        dt2Var.d = et2Var2;
+        return dt2Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        int i = 0;
-        while (true) {
-            Comparator[] comparatorArr = this.a;
-            if (i >= comparatorArr.length) {
-                return 0;
+    public static int b(String str) {
+        if (str == null) {
+            return -1;
+        }
+        return a.indexOf(str.substring(str.length() - 2));
+    }
+
+    public static Pair c(String str) {
+        int i;
+        String[] split;
+        if (str.startsWith("🤝")) {
+            if (str.length() != 2) {
+                if (str.length() == 4) {
+                    i = b(str);
+                    r3 = i >= 0 ? i : -1;
+                    split = str.split("\u200d");
+                    if (split.length == 2 || !split[0].startsWith("🫱") || !split[1].startsWith("🫲")) {
+                        return null;
+                    }
+                    if (split[0].length() != 2 && (split[0].length() != 4 || (i = b(split[0])) < 0)) {
+                        return null;
+                    }
+                    if (split[1].length() == 2 || (split[1].length() == 4 && (r3 = b(split[1])) >= 0)) {
+                        return new Pair(Integer.valueOf(i), Integer.valueOf(r3));
+                    }
+                    return null;
+                }
             }
-            int compare = comparatorArr[i].compare(obj, obj2);
-            if (compare != 0) {
-                return compare;
-            }
-            i++;
+            return new Pair(Integer.valueOf(r3), Integer.valueOf(r3));
         }
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof ft2) {
-            return Arrays.equals(this.a, ((ft2) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.a);
-    }
-
-    public final String toString() {
-        return z00.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
+        i = -1;
+        split = str.split("\u200d");
+        return split.length == 2 ? null : null;
     }
 }

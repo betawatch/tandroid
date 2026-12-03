@@ -1,27 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wg implements av7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int[] b;
+import android.content.Context;
+import android.content.DialogInterface;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.p;
 
-    public /* synthetic */ wg(int[] iArr, byte b) {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wg implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+
+    public /* synthetic */ wg(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
-        this.b = iArr;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
-    @Override // av7
-    public final String c(int i) {
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
         byte b = this.a;
-        int[] iArr = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                int i2 = iArr[i];
-                return i2 == 0 ? of6.M0(2131753834, null) : i2 < 10080 ? of6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? of6.G(i2 / 10080, "Weeks", new Object[0]) : i2 < 525600 ? of6.G(i2 / 44640, "Months", new Object[0]) : of6.G(i2 / 525600, "Years", new Object[0]);
+                Context context = (Context) obj3;
+                x73 x73Var = (x73) obj2;
+                vg vgVar = (vg) obj;
+                int i2 = ((int[]) obj4)[i];
+                if (i2 != 100) {
+                    vgVar.a(Integer.valueOf(i2), "");
+                    break;
+                } else {
+                    new fj(context, i2, x73Var, vgVar).show();
+                    break;
+                }
             default:
-                int i3 = iArr[i];
-                return i3 == 0 ? of6.M0(2131748050, null) : i3 < 60 ? of6.G(i3, "Minutes", new Object[0]) : i3 < 1440 ? of6.G(i3 / 60, "Hours", new Object[0]) : i3 < 10080 ? of6.G(i3 / 1440, "Days", new Object[0]) : i3 < 44640 ? of6.G(i3 / 10080, "Weeks", new Object[0]) : i3 < 525600 ? of6.G(i3 / 44640, "Months", new Object[0]) : of6.G(i3 / 525600, "Years", new Object[0]);
+                p pVar = (p) obj4;
+                ArrayList arrayList = (ArrayList) obj2;
+                ArrayList arrayList2 = (ArrayList) obj;
+                q78 q78Var = new q78(pVar, (Runnable) obj3);
+                TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard = pVar.z0;
+                int i3 = (tL_paymentSavedCredentialsCard == null && pVar.y0 == null) ? 0 : 1;
+                if ((tL_paymentSavedCredentialsCard == null && pVar.y0 == null) || i != 0) {
+                    if (i >= i3 && i < arrayList.size() + i3) {
+                        TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard2 = (TLRPC.TL_paymentSavedCredentialsCard) arrayList.get(i - i3);
+                        pVar.z0 = tL_paymentSavedCredentialsCard2;
+                        q78Var.c(null, tL_paymentSavedCredentialsCard2.title, true, null, tL_paymentSavedCredentialsCard2);
+                        break;
+                    } else if (i >= arrayList2.size() - 1) {
+                        if (i == arrayList2.size() - 1) {
+                            p pVar2 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 2, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
+                            pVar2.d1 = pVar.d1;
+                            pVar2.e1 = pVar.e1;
+                            pVar2.U = q78Var;
+                            pVar.presentFragment(pVar2);
+                            break;
+                        }
+                    } else {
+                        TLRPC.TL_paymentFormMethod tL_paymentFormMethod = pVar.D0.additional_methods.get((i - arrayList.size()) - i3);
+                        p pVar3 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 2, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
+                        pVar3.d1 = pVar.d1;
+                        pVar3.e1 = pVar.e1;
+                        pVar3.G0 = tL_paymentFormMethod;
+                        pVar3.U = q78Var;
+                        pVar.presentFragment(pVar3);
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

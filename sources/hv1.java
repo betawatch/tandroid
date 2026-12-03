@@ -1,31 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class hv1 extends j11 {
-    public final /* synthetic */ ld2 d;
-    public final /* synthetic */ lv1 e;
+public final class hv1 implements pg7 {
+    public final /* synthetic */ fr1 a;
+    public final /* synthetic */ cw1 b;
+    public final /* synthetic */ mv1 c;
 
-    public hv1(lv1 lv1Var, ld2 ld2Var) {
-        this.e = lv1Var;
-        this.d = ld2Var;
+    public hv1(mv1 mv1Var, fr1 fr1Var, cw1 cw1Var) {
+        this.c = mv1Var;
+        this.a = fr1Var;
+        this.b = cw1Var;
     }
 
-    @Override // j11
-    public final void c(boolean z) {
-        if (z) {
-            return;
-        }
-        ol.e3(new aq1(this.e.a, (byte) 7), 250L);
+    @Override // pg7
+    public final void a() {
+        this.a.c(false);
+        this.c.a.presentFragment(this.b);
     }
 
-    @Override // j11
-    public final void d() {
-        bw1 bw1Var = this.e.a;
-        ld2 ld2Var = this.d;
-        bw1Var.pc = ld2Var.getMessageObject().e1();
-        bw1Var.qc = 2;
-        bw1Var.rc = null;
-        ld2Var.invalidate();
+    @Override // pg7
+    public final void m(boolean z) {
+        this.a.c(false);
+        this.c.a.presentFragment(this.b);
     }
 }

@@ -1,36 +1,40 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class v66 {
-    public static final v66 a;
-    public static final v66 b;
-    public static final v66 c;
-    public static final v66 d;
-    public static final v66 e;
-    public static final /* synthetic */ v66[] f;
+public abstract /* synthetic */ class v66 {
+    public static final /* synthetic */ int[] a;
 
     static {
-        v66 v66Var = new v66("DESTROYED", 0);
-        a = v66Var;
-        v66 v66Var2 = new v66("INITIALIZED", 1);
-        b = v66Var2;
-        v66 v66Var3 = new v66("CREATED", 2);
-        c = v66Var3;
-        v66 v66Var4 = new v66("STARTED", 3);
-        d = v66Var4;
-        v66 v66Var5 = new v66("RESUMED", 4);
-        e = v66Var5;
-        f = new v66[]{v66Var, v66Var2, v66Var3, v66Var4, v66Var5};
-    }
-
-    public static v66 valueOf(String str) {
-        return (v66) Enum.valueOf(v66.class, str);
-    }
-
-    public static v66[] values() {
-        return (v66[]) f.clone();
+        int[] iArr = new int[w66.values().length];
+        try {
+            iArr[w66.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[w66.ON_STOP.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[w66.ON_START.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[w66.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[w66.ON_RESUME.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[w66.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[w66.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

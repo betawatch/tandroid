@@ -12,10 +12,10 @@ import android.view.VelocityTracker;
 import android.view.ViewConfiguration;
 import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class u4 {
-    public static s23 a(Intent intent) {
+    public static t23 a(Intent intent) {
         CreateCredentialException createCredentialException = (CreateCredentialException) intent.getSerializableExtra("android.service.credentials.extra.CREATE_CREDENTIAL_EXCEPTION", CreateCredentialException.class);
         if (createCredentialException == null) {
             return null;
@@ -25,7 +25,7 @@ public abstract class u4 {
         return dke.a(createCredentialException.getMessage(), type);
     }
 
-    public static a33 b(String str, Intent intent) {
+    public static b33 b(String str, Intent intent) {
         CreateCredentialResponse createCredentialResponse = (CreateCredentialResponse) intent.getParcelableExtra("android.service.credentials.extra.CREATE_CREDENTIAL_RESPONSE", CreateCredentialResponse.class);
         if (createCredentialResponse == null) {
             return null;
@@ -35,7 +35,7 @@ public abstract class u4 {
         return sle.a(str, data);
     }
 
-    public static gy4 c(Intent intent) {
+    public static iy4 c(Intent intent) {
         intent.getClass();
         GetCredentialException getCredentialException = (GetCredentialException) intent.getSerializableExtra("android.service.credentials.extra.GET_CREDENTIAL_EXCEPTION", GetCredentialException.class);
         if (getCredentialException == null) {
@@ -46,7 +46,7 @@ public abstract class u4 {
         return dke.b(getCredentialException.getMessage(), type);
     }
 
-    public static jy4 d(Intent intent) {
+    public static ly4 d(Intent intent) {
         intent.getClass();
         GetCredentialResponse getCredentialResponse = (GetCredentialResponse) intent.getParcelableExtra("android.service.credentials.extra.GET_CREDENTIAL_RESPONSE", GetCredentialResponse.class);
         if (getCredentialResponse == null) {
@@ -58,7 +58,7 @@ public abstract class u4 {
         type.getClass();
         Bundle data = credential.getData();
         data.getClass();
-        return new jy4(jme.a(type, data));
+        return new ly4(jme.a(type, data));
     }
 
     public static AccessibilityNodeInfo.AccessibilityAction e() {

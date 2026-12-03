@@ -1,41 +1,90 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class yf0 {
-    public static final yf0 a;
-    public static final yf0 b;
-    public static final yf0 c;
-    public static final yf0 d;
-    public static final /* synthetic */ yf0[] e;
+public final class yf0 extends c43 {
+    public final umd b;
 
-    static {
-        yf0 yf0Var = new yf0("AZTEC", 0);
-        a = yf0Var;
-        yf0 yf0Var2 = new yf0("CODABAR", 1);
-        yf0 yf0Var3 = new yf0("CODE_39", 2);
-        yf0 yf0Var4 = new yf0("CODE_93", 3);
-        yf0 yf0Var5 = new yf0("CODE_128", 4);
-        b = yf0Var5;
-        yf0 yf0Var6 = new yf0("DATA_MATRIX", 5);
-        yf0 yf0Var7 = new yf0("EAN_8", 6);
-        yf0 yf0Var8 = new yf0("EAN_13", 7);
-        yf0 yf0Var9 = new yf0("ITF", 8);
-        yf0 yf0Var10 = new yf0("MAXICODE", 9);
-        yf0 yf0Var11 = new yf0("PDF_417", 10);
-        c = yf0Var11;
-        yf0 yf0Var12 = new yf0("QR_CODE", 11);
-        d = yf0Var12;
-        e = new yf0[]{yf0Var, yf0Var2, yf0Var3, yf0Var4, yf0Var5, yf0Var6, yf0Var7, yf0Var8, yf0Var9, yf0Var10, yf0Var11, yf0Var12, new yf0("RSS_14", 12), new yf0("RSS_EXPANDED", 13), new yf0("UPC_A", 14), new yf0("UPC_E", 15), new yf0("UPC_EAN_EXTENSION", 16)};
+    public yf0(umd umdVar) {
+        super((byte) 2);
+        this.b = umdVar;
     }
 
-    public static yf0 valueOf(String str) {
-        return (yf0) Enum.valueOf(yf0.class, str);
+    @Override // c43
+    public final void d() {
+        super.d();
+        this.b.l();
     }
 
-    public static yf0[] values() {
-        return (yf0[]) e.clone();
+    public final SparseArray h(oo3 oo3Var) {
+        xf0[] xf0VarArr;
+        if (oo3Var == null) {
+            pf6.i("No frame supplied.");
+            return null;
+        }
+        cof b = cof.b(oo3Var);
+        Bitmap bitmap = (Bitmap) oo3Var.d;
+        umd umdVar = this.b;
+        if (bitmap != null) {
+            if (umdVar.k()) {
+                try {
+                    zv7 zv7Var = new zv7(bitmap);
+                    hgf hgfVar = (hgf) umdVar.m();
+                    u2f.h(hgfVar);
+                    Parcel a = hgfVar.a();
+                    int i = nyd.a;
+                    a.writeStrongBinder(zv7Var);
+                    nyd.a(a, b);
+                    Parcel S = hgfVar.S(a, 2);
+                    xf0[] xf0VarArr2 = (xf0[]) S.createTypedArray(xf0.CREATOR);
+                    S.recycle();
+                    xf0VarArr = xf0VarArr2;
+                } catch (RemoteException e) {
+                    Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e);
+                    xf0VarArr = new xf0[0];
+                }
+            } else {
+                xf0VarArr = new xf0[0];
+            }
+            if (xf0VarArr == null) {
+                pf6.i("Internal barcode detector error; check logcat output.");
+                return null;
+            }
+        } else {
+            ByteBuffer v = oo3Var.v();
+            u2f.h(v);
+            if (umdVar.k()) {
+                try {
+                    zv7 zv7Var2 = new zv7(v);
+                    hgf hgfVar2 = (hgf) umdVar.m();
+                    u2f.h(hgfVar2);
+                    Parcel a2 = hgfVar2.a();
+                    int i2 = nyd.a;
+                    a2.writeStrongBinder(zv7Var2);
+                    nyd.a(a2, b);
+                    Parcel S2 = hgfVar2.S(a2, 1);
+                    xf0[] xf0VarArr3 = (xf0[]) S2.createTypedArray(xf0.CREATOR);
+                    S2.recycle();
+                    xf0VarArr = xf0VarArr3;
+                } catch (RemoteException e2) {
+                    Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e2);
+                    xf0VarArr = new xf0[0];
+                }
+            } else {
+                xf0VarArr = new xf0[0];
+            }
+        }
+        SparseArray sparseArray = new SparseArray(xf0VarArr.length);
+        for (xf0 xf0Var : xf0VarArr) {
+            sparseArray.append(xf0Var.b.hashCode(), xf0Var);
+        }
+        return sparseArray;
     }
 }

@@ -1,35 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bu3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cu3 b;
+public final class bu3 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final long e;
 
-    public /* synthetic */ bu3(cu3 cu3Var, byte b) {
-        this.a = b;
-        this.b = cu3Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        cu3 cu3Var = this.b;
-        switch (b) {
-            case 0:
-                if (cu3Var.L > 0) {
-                    cu3Var.dualToggleShape();
-                    try {
-                        cu3Var.performHapticFeedback(0, 1);
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                break;
-            default:
-                cu3Var.focusToPoint((int) cu3Var.J, (int) cu3Var.K);
-                break;
-        }
+    public bu3(String str, int i, int i2, int i3, long j) {
+        this.a = str;
+        this.c = i;
+        this.b = i2;
+        this.d = i3;
+        this.e = j;
     }
 }

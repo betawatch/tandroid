@@ -1,44 +1,11 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class kkb extends tb3 implements dkb {
-    public dkb a;
-    public long b;
+public class kkb extends sb3 {
+    public long r;
 
-    @Override // dkb
-    public final int a(long j) {
-        dkb dkbVar = this.a;
-        dkbVar.getClass();
-        return dkbVar.a(j - this.b);
-    }
-
-    @Override // tb3, u11
-    public final void clear() {
-        super.clear();
-        this.a = null;
-    }
-
-    @Override // dkb
-    public final long d(int i) {
-        dkb dkbVar = this.a;
-        dkbVar.getClass();
-        return dkbVar.d(i) + this.b;
-    }
-
-    @Override // dkb
-    public final List f(long j) {
-        dkb dkbVar = this.a;
-        dkbVar.getClass();
-        return dkbVar.f(j - this.b);
-    }
-
-    @Override // dkb
-    public final int g() {
-        dkb dkbVar = this.a;
-        dkbVar.getClass();
-        return dkbVar.g();
+    public kkb() {
+        super(1, 0);
     }
 }

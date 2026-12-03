@@ -2,20 +2,20 @@ package com.google.android.gms.vision.internal;
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class Flags {
-    private static final an4 zza;
+    private static final bn4 zza;
 
     static {
-        esa esaVar;
-        zm4 zm4Var = new zm4();
-        esa esaVar2 = esa.b;
-        synchronized (esa.class) {
-            esaVar = esa.b;
+        fsa fsaVar;
+        an4 an4Var = new an4();
+        fsa fsaVar2 = fsa.b;
+        synchronized (fsa.class) {
+            fsaVar = fsa.b;
         }
-        ((ArrayList) esaVar.a.b).add(zm4Var);
-        zza = zm4Var;
+        ((ArrayList) fsaVar.a.b).add(an4Var);
+        zza = an4Var;
     }
 
     private Flags() {

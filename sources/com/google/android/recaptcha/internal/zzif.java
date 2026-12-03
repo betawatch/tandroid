@@ -2,10 +2,10 @@ package com.google.android.recaptcha.internal;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class zzif {
-    private final d66 zza;
+    private final f66 zza;
 
     public zzif() {
         int i = zzby.zza;
@@ -21,11 +21,11 @@ public final class zzif {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static Object zzc(zzif zzifVar, zzcy zzcyVar, zzye zzyeVar, wy2 wy2Var) {
+    public static Object zzc(zzif zzifVar, zzcy zzcyVar, zzye zzyeVar, xy2 xy2Var) {
         zzic zzicVar;
         int i;
-        if (wy2Var instanceof zzic) {
-            zzicVar = (zzic) wy2Var;
+        if (xy2Var instanceof zzic) {
+            zzicVar = (zzic) xy2Var;
             int i2 = zzicVar.zzc;
             if ((i2 & TLObject.FLAG_31) != 0) {
                 zzicVar.zzc = i2 - TLObject.FLAG_31;
@@ -36,25 +36,25 @@ public final class zzif {
                         j4f.b(obj);
                         return obj;
                     }
-                    jnb.g("call to 'resume' before 'invoke' with coroutine");
+                    knb.g("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
                 j4f.b(obj);
                 zzid zzidVar = new zzid(zzifVar, zzcyVar, zzyeVar, null);
                 zzicVar.zzc = 1;
                 Object b = hle.b(zzidVar, zzicVar);
-                sz2 sz2Var = sz2.a;
-                return b == sz2Var ? sz2Var : b;
+                tz2 tz2Var = tz2.a;
+                return b == tz2Var ? tz2Var : b;
             }
         }
-        zzicVar = new zzic(zzifVar, wy2Var);
+        zzicVar = new zzic(zzifVar, xy2Var);
         Object obj2 = zzicVar.zza;
         i = zzicVar.zzc;
         if (i == 0) {
         }
     }
 
-    public final Object zzb(zzcy zzcyVar, zzye zzyeVar, wy2 wy2Var) {
-        return zzc(this, zzcyVar, zzyeVar, wy2Var);
+    public final Object zzb(zzcy zzcyVar, zzye zzyeVar, xy2 xy2Var) {
+        return zzc(this, zzcyVar, zzyeVar, xy2Var);
     }
 }

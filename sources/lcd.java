@@ -6,7 +6,7 @@ import android.os.RemoteException;
 import com.google.android.gms.common.api.Status;
 import java.util.Set;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class lcd implements xcd {
     public final zcd a;
@@ -23,34 +23,34 @@ public final class lcd implements xcd {
     }
 
     @Override // xcd
-    public final hh0 c(hh0 hh0Var) {
+    public final ih0 c(ih0 ih0Var) {
         zcd zcdVar = this.a;
         try {
             ucd ucdVar = zcdVar.o;
-            m17 m17Var = ucdVar.N;
-            ((Set) m17Var.b).add(hh0Var);
-            hh0Var.g.set((sdd) m17Var.c);
-            ko koVar = hh0Var.o;
-            m35 m35Var = (m35) ucdVar.F.get(koVar);
-            u2f.i(m35Var, "Appropriate Api was not requested.");
-            if (!m35Var.q() && zcdVar.i.containsKey(koVar)) {
-                hh0Var.o(new Status(17, null, null, null));
-                return hh0Var;
+            o17 o17Var = ucdVar.N;
+            ((Set) o17Var.b).add(ih0Var);
+            ih0Var.g.set((sdd) o17Var.c);
+            lo loVar = ih0Var.o;
+            o35 o35Var = (o35) ucdVar.F.get(loVar);
+            u2f.i(o35Var, "Appropriate Api was not requested.");
+            if (!o35Var.q() && zcdVar.i.containsKey(loVar)) {
+                ih0Var.o(new Status(17, null, null, null));
+                return ih0Var;
             }
             try {
-                hh0Var.n(m35Var);
+                ih0Var.n(o35Var);
             } catch (DeadObjectException e) {
-                hh0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                ih0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
                 throw e;
             } catch (RemoteException e2) {
-                hh0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+                ih0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
             }
-            return hh0Var;
+            return ih0Var;
         } catch (DeadObjectException unused) {
             kcd kcdVar = new kcd(this, this);
             scd scdVar = zcdVar.e;
             scdVar.sendMessage(scdVar.obtainMessage(1, kcdVar));
-            return hh0Var;
+            return ih0Var;
         }
     }
 
@@ -75,6 +75,6 @@ public final class lcd implements xcd {
     }
 
     @Override // xcd
-    public final void x1(ru2 ru2Var, mo moVar, boolean z) {
+    public final void x1(su2 su2Var, no noVar, boolean z) {
     }
 }

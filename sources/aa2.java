@@ -1,80 +1,49 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class aa2 implements pic {
+public final /* synthetic */ class aa2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ha2 b;
+    public final /* synthetic */ ia2 b;
 
-    public /* synthetic */ aa2(ha2 ha2Var, byte b) {
+    public /* synthetic */ aa2(ia2 ia2Var, byte b) {
         this.a = b;
-        this.b = ha2Var;
+        this.b = ia2Var;
     }
 
-    @Override // pic
-    public final void a(Object obj) {
-        tqb tqbVar;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ha2 ha2Var = this.b;
+        ia2 ia2Var = this.b;
         switch (b) {
             case 0:
-                ha2Var.X = (TL_stories.TL_premium_boostsStatus) obj;
-                if (!ha2Var.I.keySet().equals(ha2Var.K.keySet())) {
-                    ha2Var.e0(false);
-                    break;
-                }
+                ia2Var.h.requestFocus();
                 break;
             case 1:
-                Boolean bool = (Boolean) obj;
-                z92 z92Var = ha2Var.b0;
-                if (!ha2Var.g0()) {
-                    int editTextSelectionEnd = ha2Var.h.getEditTextSelectionEnd();
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ha2Var.h.getText());
-                    for (om omVar : (om[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), om.class)) {
-                        if (spannableStringBuilder.getSpanEnd(omVar) == editTextSelectionEnd) {
-                            ha2Var.I.remove(Long.valueOf(omVar.documentId));
-                            ha2Var.J.remove(Long.valueOf(omVar.documentId));
-                            ha2Var.b.A(Long.valueOf(omVar.documentId));
-                            if (omVar.documentId == -1 && (tqbVar = ha2Var.r) != null) {
-                                tqbVar.setChecked(false);
-                                ha2Var.h.setMaxLength(ha2Var.O);
-                            }
-                            if (bool.booleanValue()) {
-                                ha2Var.h.dispatchKeyEvent(new KeyEvent(0, 67));
-                                ol.r(z92Var);
-                                ol.e3(z92Var, 350L);
-                                break;
-                            } else {
-                                omVar.setRemoved(new ej7((Object) ha2Var, (Object) omVar, editTextSelectionEnd, (byte) 17));
-                                ha2Var.c0(omVar);
-                                ha2Var.e0(false);
-                                break;
-                            }
-                        }
-                    }
+                ia2Var.h.setFocusableInTouchMode(true);
+                break;
+            case 2:
+                ia2Var.finishFragment();
+                break;
+            case 3:
+                if (ia2Var.Q && !ia2Var.P) {
+                    ia2Var.P = true;
+                    es7.e().k(99, 512);
+                    ia2Var.c.setVisibility(0);
+                    ia2Var.c.setLayerType(2, null);
+                    ia2Var.j0(ia2Var.R.e);
+                    ia2Var.R.a(true, true);
                     break;
                 }
                 break;
-            case 2:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
-                if (!ha2Var.isFinishing()) {
-                    ha2Var.s.setLoading(false);
-                    if (tL_error.text.equals("CHAT_NOT_MODIFIED")) {
-                        ha2Var.finishFragment();
-                        break;
-                    } else {
-                        ol.e3(new fz1(ha2Var, tL_error, (byte) 22), ha2Var.X == null ? 200L : 0L);
-                        break;
-                    }
-                }
+            case 4:
+                l11.u(ia2Var.getParentActivity(), "https://t.me/stickers");
+                break;
+            case 5:
+                l11.u(ia2Var.getParentActivity(), qf6.M0(2131752373, null));
                 break;
             default:
-                ha2Var.V = ((Integer) obj).intValue();
+                ia2Var.e0(false);
                 break;
         }
     }

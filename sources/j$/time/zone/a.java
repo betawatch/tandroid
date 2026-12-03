@@ -10,7 +10,7 @@ import java.io.ObjectOutput;
 import java.io.StreamCorruptedException;
 import java.util.TimeZone;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes4.dex */
 public final class a implements Externalizable {
     private static final long serialVersionUID = -8885321777449118786L;
@@ -36,13 +36,13 @@ public final class a implements Externalizable {
 
     public static void c(long j, DataOutput dataOutput) {
         if (j < -4575744000L || j >= 10413792000L || j % 900 != 0) {
-            dataOutput.writeByte(ds7.d4);
+            dataOutput.writeByte(es7.d4);
             dataOutput.writeLong(j);
         } else {
             int i = (int) ((j + 4575744000L) / 900);
-            dataOutput.writeByte((i >>> 16) & ds7.d4);
-            dataOutput.writeByte((i >>> 8) & ds7.d4);
-            dataOutput.writeByte(i & ds7.d4);
+            dataOutput.writeByte((i >>> 16) & es7.d4);
+            dataOutput.writeByte((i >>> 8) & es7.d4);
+            dataOutput.writeByte(i & es7.d4);
         }
     }
 

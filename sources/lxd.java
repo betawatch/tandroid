@@ -19,7 +19,7 @@ import android.view.InflateException;
 import android.view.animation.AnimationUtils;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class lxd {
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0381, code lost:
@@ -125,7 +125,7 @@ public abstract class lxd {
                     Resources.Theme theme3 = theme;
                     if (name.equals("set")) {
                         AnimatorSet animatorSet2 = new AnimatorSet();
-                        TypedArray d = k8f.d(resources3, theme3, attributeSet, oe0.i);
+                        TypedArray d = k8f.d(resources3, theme3, attributeSet, pe0.i);
                         if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", "ordering") != null) {
                             theme2 = theme3;
                             i8 = d.getInt(0, 0);
@@ -153,7 +153,7 @@ public abstract class lxd {
                     } else {
                         String str3 = "propertyValuesHolder";
                         if (!name.equals("propertyValuesHolder")) {
-                            qkc.d(xmlResourceParser.getName(), "Unknown animator name: ");
+                            rkc.d(xmlResourceParser.getName(), "Unknown animator name: ");
                             return null;
                         }
                         AttributeSet asAttributeSet = Xml.asAttributeSet(xmlResourceParser);
@@ -167,7 +167,7 @@ public abstract class lxd {
                                 xmlResourceParser.next();
                             } else {
                                 if (xmlResourceParser.getName().equals(str3)) {
-                                    TypedArray d2 = k8f.d(resources3, theme3, asAttributeSet, oe0.j);
+                                    TypedArray d2 = k8f.d(resources3, theme3, asAttributeSet, pe0.j);
                                     String b = k8f.b(d2, xmlResourceParser, "propertyName", i9);
                                     int i13 = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", "valueType") != null ? d2.getInt(i12, 4) : 4;
                                     attributeSet2 = asAttributeSet;
@@ -181,7 +181,7 @@ public abstract class lxd {
                                             break;
                                         }
                                         if (xmlResourceParser.getName().equals("keyframe")) {
-                                            int[] iArr = oe0.k;
+                                            int[] iArr = pe0.k;
                                             str2 = str3;
                                             if (i14 == 4) {
                                                 TypedArray d3 = k8f.d(resources3, theme3, Xml.asAttributeSet(xmlResourceParser), iArr);
@@ -288,7 +288,7 @@ public abstract class lxd {
                                         propertyValuesHolder = PropertyValuesHolder.ofKeyframe(b, keyframeArr);
                                         i7 = 3;
                                         if (i14 == 3) {
-                                            propertyValuesHolder.setEvaluator(us.a);
+                                            propertyValuesHolder.setEvaluator(vs.a);
                                         }
                                     }
                                     i6 = 0;
@@ -373,24 +373,24 @@ public abstract class lxd {
         if (i == 2) {
             String string = typedArray.getString(i2);
             String string2 = typedArray.getString(i3);
-            p68[] c = d2f.c(string);
-            p68[] c2 = d2f.c(string2);
+            q68[] c = d2f.c(string);
+            q68[] c2 = d2f.c(string2);
             if (c == null) {
                 if (c2 != null) {
-                    return PropertyValuesHolder.ofObject(str, new go(), c2);
+                    return PropertyValuesHolder.ofObject(str, new ho(), c2);
                 }
                 return null;
             }
-            go goVar = new go();
+            ho hoVar = new ho();
             if (c2 == null) {
-                return PropertyValuesHolder.ofObject(str, goVar, c);
+                return PropertyValuesHolder.ofObject(str, hoVar, c);
             }
             if (d2f.a(c, c2)) {
-                return PropertyValuesHolder.ofObject(str, goVar, c, c2);
+                return PropertyValuesHolder.ofObject(str, hoVar, c, c2);
             }
-            throw new InflateException(ig4.q(" Can't morph from ", string, " to ", string2));
+            throw new InflateException(en4.q(" Can't morph from ", string, " to ", string2));
         }
-        us usVar = i == 3 ? us.a : null;
+        vs vsVar = i == 3 ? vs.a : null;
         if (z3) {
             if (z) {
                 float dimension = i4 == 5 ? typedArray.getDimension(i2, 0.0f) : typedArray.getFloat(i2, 0.0f);
@@ -413,8 +413,8 @@ public abstract class lxd {
         } else if (z2) {
             propertyValuesHolder = PropertyValuesHolder.ofInt(str, i5 == 5 ? (int) typedArray.getDimension(i3, 0.0f) : c(i5) ? typedArray.getColor(i3, 0) : typedArray.getInt(i3, 0));
         }
-        if (propertyValuesHolder != null && usVar != null) {
-            propertyValuesHolder.setEvaluator(usVar);
+        if (propertyValuesHolder != null && vsVar != null) {
+            propertyValuesHolder.setEvaluator(vsVar);
         }
         return propertyValuesHolder;
     }
@@ -427,13 +427,13 @@ public abstract class lxd {
         ValueAnimator valueAnimator;
         int i;
         ValueAnimator valueAnimator2;
-        TypedArray d = k8f.d(resources, theme, attributeSet, oe0.h);
-        TypedArray d2 = k8f.d(resources, theme, attributeSet, oe0.l);
+        TypedArray d = k8f.d(resources, theme, attributeSet, pe0.h);
+        TypedArray d2 = k8f.d(resources, theme, attributeSet, pe0.l);
         ValueAnimator valueAnimator3 = objectAnimator == null ? new ValueAnimator() : objectAnimator;
         boolean c = k8f.c(xmlResourceParser, "duration");
-        int i2 = ds7.W4;
+        int i2 = es7.W4;
         if (c) {
-            i2 = d.getInt(1, ds7.W4);
+            i2 = d.getInt(1, es7.W4);
         }
         long j = i2;
         long j2 = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", "startOffset") != null ? d.getInt(2, 0) : 0;

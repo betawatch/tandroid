@@ -1,59 +1,32 @@
 // default package
 
-import android.graphics.Typeface;
+import android.net.Uri;
 import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+import android.text.style.URLSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class eec extends MetricAffectingSpan {
-    public final CharSequence a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final osb e;
+public final class eec extends URLSpan {
+    public final psb a;
 
-    public eec(CharSequence charSequence, int i, int i2, byte b, osb osbVar) {
-        this.a = charSequence;
-        this.b = i;
-        this.c = i2;
-        this.d = b;
-        this.e = osbVar;
+    public eec(String str, psb psbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = psbVar;
     }
 
-    public final void a() {
-        ol.g(this.a.subSequence(this.b, this.c).toString());
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        l11.r(view.getContext(), Uri.parse(getURL()), true, true);
     }
 
-    @Override // android.text.style.CharacterStyle
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
     public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setTextSize(ol.M(lka.R0 - 1));
-        byte b = this.d;
-        if (b == 2) {
-            textPaint.setColor(-1);
-        } else if (b == 1) {
-            textPaint.setColor(wtb.w0(null, wtb.Wc, false));
-        } else {
-            textPaint.setColor(wtb.w0(null, wtb.Vc, false));
+        super.updateDrawState(textPaint);
+        psb psbVar = this.a;
+        if (psbVar != null) {
+            psbVar.a(textPaint);
         }
-        osb osbVar = this.e;
-        if (osbVar != null) {
-            osbVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
-            textPaint.setUnderlineText(false);
-        }
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(ol.M(lka.R0 - 1));
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        osb osbVar = this.e;
-        if (osbVar != null) {
-            osbVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
-        }
+        textPaint.setUnderlineText(true);
     }
 }

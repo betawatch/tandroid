@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class nxe {
-    public static onc a(Class cls) {
+    public static pnc a(Class cls) {
         try {
             Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
             newInstance.getClass();
-            return (onc) newInstance;
+            return (pnc) newInstance;
         } catch (IllegalAccessException e) {
-            cx9.f("Cannot create an instance of ", cls, e);
+            dx9.f("Cannot create an instance of ", cls, e);
             return null;
         } catch (InstantiationException e2) {
-            cx9.f("Cannot create an instance of ", cls, e2);
+            dx9.f("Cannot create an instance of ", cls, e2);
             return null;
         } catch (NoSuchMethodException e3) {
-            cx9.f("Cannot create an instance of ", cls, e3);
+            dx9.f("Cannot create an instance of ", cls, e3);
             return null;
         }
     }

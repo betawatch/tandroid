@@ -1,69 +1,66 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class qs1 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bw1 b;
+public final class qs1 extends nw1 {
+    public fg0 e;
+    public int f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ cw1 n;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qs1(bw1 bw1Var, Context context, byte b) {
+    public qs1(cw1 cw1Var, Context context, boolean z) {
         super(context);
-        this.a = b;
-        this.b = bw1Var;
+        this.n = cw1Var;
+        this.h = z;
     }
 
-    @Override // android.view.ViewGroup
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                bw1 bw1Var = this.b;
-                if (view == bw1Var.j3) {
-                    ImageView imageView = bw1Var.h3;
-                    int i5 = (imageView == null || imageView.getVisibility() == 8) ? 18 : 66;
-                    ImageView imageView2 = bw1Var.i3;
-                    if (imageView2 != null && imageView2.getVisibility() != 8) {
-                        i5 += 48;
+    @Override // nw1
+    public final void d() {
+        try {
+            int themedColor = this.n.getThemedColor(wtb.nf);
+            if (this.e != null) {
+                Drawable background = getBackground();
+                Drawable drawable = this.e;
+                if (background == drawable) {
+                    if (themedColor != this.f) {
+                        wtb.F1(drawable, 436207615 & themedColor, true);
                     }
-                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = ol.M(i5);
+                    if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
+                        getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+                    }
+                    this.f = themedColor;
+                    if (getTextView() != null || getTextView().getCurrentTextColor() == themedColor) {
+                    }
+                    getTextView().setTextColor(themedColor);
+                    return;
                 }
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                break;
-            default:
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                break;
+            }
+            fg0 W = wtb.W(pl.M(19.0f), themedColor & 436207615, this.h ? pl.M(4.0f) : 0, pl.M(3.0f), 0, pl.M(3.0f));
+            this.e = W;
+            setBackground(W);
+            if (getImageView() != null) {
+                getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+            }
+            this.f = themedColor;
+            if (getTextView() != null) {
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.a) {
-            case 2:
-                super.setTranslationY(f);
-                this.b.m1.invalidate();
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                this.b.Bd.s(2, i == 0, getMeasuredWidth() > 0);
-                break;
-            default:
-                super.setVisibility(i);
-                break;
+    @Override // nw1
+    public final void setEditButton(boolean z) {
+        super.setEditButton(z);
+        if (this.h) {
+            getTextView().setMaxWidth(z ? pl.M(116.0f) : ConnectionsManager.DEFAULT_DATACENTER_ID);
         }
     }
 }

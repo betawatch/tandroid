@@ -13,9 +13,9 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class f0 extends kc9 {
+public final class f0 extends lc9 {
     public final Context c;
     public boolean d = true;
     public final /* synthetic */ ThemeActivity e;
@@ -25,18 +25,18 @@ public final class f0 extends kc9 {
         this.c = context;
     }
 
-    @Override // kc9
-    public final boolean D(od9 od9Var) {
-        int i = od9Var.f;
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
+        int i = pd9Var.f;
         return i == 0 || i == 1 || i == 4 || i == 7 || i == 10 || i == 11 || i == 12 || i == 14 || i == 18 || i == 20 || i == 21;
     }
 
-    @Override // rc9
+    @Override // sc9
     public final int b() {
         return this.e.L0;
     }
 
-    @Override // rc9
+    @Override // sc9
     public final int d(int i) {
         int i2;
         int i3;
@@ -151,8 +151,8 @@ public final class f0 extends kc9 {
         return i == i15 ? 21 : 1;
     }
 
-    @Override // rc9
-    public final void t(od9 od9Var, int i) {
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
         int i2;
         int i3;
         int i4;
@@ -165,57 +165,57 @@ public final class f0 extends kc9 {
         int i11;
         int i12;
         int i13;
-        int i14 = od9Var.f;
-        View view = od9Var.a;
+        int i14 = pd9Var.f;
+        View view = pd9Var.a;
         ThemeActivity themeActivity = this.e;
         if (i14 == 1) {
-            nsb nsbVar = (nsb) view;
+            osb osbVar = (osb) view;
             i2 = themeActivity.nightThemeRow;
             if (i == i2) {
                 if (wtb.o == 0 || wtb.J == null) {
-                    nsbVar.c(of6.M0(2131753769, null), of6.M0(2131753768, null), false, false);
+                    osbVar.c(qf6.M0(2131753769, null), qf6.M0(2131753768, null), false, false);
                     return;
                 } else {
-                    nsbVar.c(of6.M0(2131753769, null), wtb.A0(), false, false);
+                    osbVar.c(qf6.M0(2131753769, null), wtb.A0(), false, false);
                     return;
                 }
             }
             if (i == themeActivity.b0) {
                 int i15 = wtb.r;
                 int i16 = i15 / 60;
-                nsbVar.c(of6.M0(2131753777, "AutoNightFrom"), String.format("%02d:%02d", Integer.valueOf(i16), Integer.valueOf(i15 - (i16 * 60))), false, true);
+                osbVar.c(qf6.M0(2131753777, "AutoNightFrom"), String.format("%02d:%02d", Integer.valueOf(i16), Integer.valueOf(i15 - (i16 * 60))), false, true);
                 return;
             }
             if (i == themeActivity.c0) {
                 int i17 = wtb.s;
                 int i18 = i17 / 60;
-                nsbVar.c(of6.M0(2131753767, "AutoNightTo"), String.format("%02d:%02d", Integer.valueOf(i18), Integer.valueOf(i17 - (i18 * 60))), false, false);
+                osbVar.c(qf6.M0(2131753767, "AutoNightTo"), String.format("%02d:%02d", Integer.valueOf(i18), Integer.valueOf(i17 - (i18 * 60))), false, false);
                 return;
             }
             if (i == themeActivity.Z) {
-                nsbVar.c(of6.M0(2131753766, "AutoNightUpdateLocation"), wtb.w, false, false);
+                osbVar.c(qf6.M0(2131753766, "AutoNightUpdateLocation"), wtb.w, false, false);
                 return;
             }
             if (i == themeActivity.R) {
-                int i19 = yg7.e1().getInt("sortContactsBy", 0);
-                nsbVar.c(of6.M0(2131745006, "SortBy"), i19 == 0 ? of6.M0(2131751557, "Default") : i19 == 1 ? of6.M0(2131745002, "FirstName") : of6.M0(2131745001, "LastName"), false, true);
+                int i19 = ah7.e1().getInt("sortContactsBy", 0);
+                osbVar.c(qf6.M0(2131745004, "SortBy"), i19 == 0 ? qf6.M0(2131751557, "Default") : i19 == 1 ? qf6.M0(2131745000, "FirstName") : qf6.M0(2131744999, "LastName"), false, true);
                 return;
             }
             if (i == themeActivity.Q) {
-                nsbVar.b(of6.M0(2131749010, "ImportContacts"), true);
+                osbVar.b(qf6.M0(2131749010, "ImportContacts"), true);
                 return;
             }
             if (i == themeActivity.L) {
-                int i20 = lka.n1;
-                nsbVar.c(of6.M0(2131751324, "DistanceUnits"), i20 == 0 ? of6.M0(2131751323, "DistanceUnitsAutomatic") : i20 == 1 ? of6.M0(2131751322, "DistanceUnitsKilometers") : of6.M0(2131751321, "DistanceUnitsMiles"), themeActivity.Q0, themeActivity.F0 >= 0);
+                int i20 = mka.n1;
+                osbVar.c(qf6.M0(2131751324, "DistanceUnits"), i20 == 0 ? qf6.M0(2131751323, "DistanceUnitsAutomatic") : i20 == 1 ? qf6.M0(2131751322, "DistanceUnitsKilometers") : qf6.M0(2131751321, "DistanceUnitsMiles"), themeActivity.Q0, themeActivity.F0 >= 0);
                 themeActivity.Q0 = false;
                 return;
             } else if (i == themeActivity.M) {
-                nsbVar.c(of6.M0(2131745514, null), l1a.a().a, themeActivity.R0, false);
+                osbVar.c(qf6.M0(2131745512, null), m1a.a().a, themeActivity.R0, false);
                 return;
             } else {
                 if (i == themeActivity.N) {
-                    nsbVar.c(of6.M0(2131748182, null), of6.M0(lka.q0 ? 2131748180 : 2131748181, null), themeActivity.P0, false);
+                    osbVar.c(qf6.M0(2131748182, null), qf6.M0(mka.q0 ? 2131748180 : 2131748181, null), themeActivity.P0, false);
                     themeActivity.P0 = false;
                     return;
                 }
@@ -223,161 +223,161 @@ public final class f0 extends kc9 {
             }
         }
         if (i14 == 2) {
-            frb frbVar = (frb) view;
-            frbVar.setFixedSize(0);
+            grb grbVar = (grb) view;
+            grbVar.setFixedSize(0);
             if (i == themeActivity.g0) {
-                frbVar.setText(of6.a0("AutoNightBrightnessInfo", null, 2131753779, Integer.valueOf((int) (wtb.q * 100.0f))));
+                grbVar.setText(qf6.a0("AutoNightBrightnessInfo", null, 2131753779, Integer.valueOf((int) (wtb.q * 100.0f))));
                 return;
             }
             if (i == themeActivity.a0) {
-                frbVar.setText(ThemeActivity.x0());
+                grbVar.setText(ThemeActivity.x0());
                 return;
             }
             if (i == themeActivity.w0) {
-                frbVar.setText(of6.M0(2131752178, "ChatListSwipeGestureInfo"));
+                grbVar.setText(qf6.M0(2131752178, "ChatListSwipeGestureInfo"));
                 return;
             } else if (i == themeActivity.I0) {
-                frbVar.setText(of6.M0(2131748608, "LiteModeInfo"));
+                grbVar.setText(qf6.M0(2131748608, "LiteModeInfo"));
                 return;
             } else {
-                frbVar.setFixedSize(12);
-                frbVar.setText("");
+                grbVar.setFixedSize(12);
+                grbVar.setText("");
                 return;
             }
         }
         if (i14 == 4) {
             xwb xwbVar = (xwb) view;
             if (i == themeActivity.S) {
-                xwbVar.a(of6.M0(2131753778, "AutoNightDisabled"), wtb.o == 0, true);
+                xwbVar.a(qf6.M0(2131753778, "AutoNightDisabled"), wtb.o == 0, true);
                 return;
             }
             if (i == themeActivity.T) {
-                xwbVar.a(of6.M0(2131753772, "AutoNightScheduled"), wtb.o == 1, true);
+                xwbVar.a(qf6.M0(2131753772, "AutoNightScheduled"), wtb.o == 1, true);
                 return;
             } else if (i == themeActivity.U) {
-                xwbVar.a(of6.M0(2131753781, "AutoNightAdaptive"), wtb.o == 2, themeActivity.V != -1);
+                xwbVar.a(qf6.M0(2131753781, "AutoNightAdaptive"), wtb.o == 2, themeActivity.V != -1);
                 return;
             } else {
                 if (i == themeActivity.V) {
-                    xwbVar.a(of6.M0(2131753771, "AutoNightSystemDefault"), wtb.o == 3, false);
+                    xwbVar.a(qf6.M0(2131753771, "AutoNightSystemDefault"), wtb.o == 3, false);
                     return;
                 }
                 return;
             }
         }
         if (i14 == 5) {
-            fj5 fj5Var = (fj5) view;
+            hj5 hj5Var = (hj5) view;
             if (i == themeActivity.X) {
-                fj5Var.setText(of6.M0(2131753773, "AutoNightSchedule"));
+                hj5Var.setText(qf6.M0(2131753773, "AutoNightSchedule"));
                 return;
             }
             if (i == themeActivity.e0) {
-                fj5Var.setText(of6.M0(2131753780, "AutoNightBrightness"));
+                hj5Var.setText(qf6.M0(2131753780, "AutoNightBrightness"));
                 return;
             }
             if (i == themeActivity.h0) {
-                fj5Var.setText(of6.M0(2131753774, "AutoNightPreferred"));
+                hj5Var.setText(qf6.M0(2131753774, "AutoNightPreferred"));
                 return;
             }
             if (i == themeActivity.y) {
-                fj5Var.setText(of6.M0(2131745698, "SETTINGS"));
+                hj5Var.setText(qf6.M0(2131745696, "SETTINGS"));
                 return;
             }
             if (i == themeActivity.j0) {
                 if (themeActivity.f == 3) {
-                    fj5Var.setText(of6.M0(2131752812, "BuildMyOwnTheme"));
+                    hj5Var.setText(qf6.M0(2131752812, "BuildMyOwnTheme"));
                     return;
                 } else {
-                    fj5Var.setText(of6.M0(2131751968, "ColorTheme"));
+                    hj5Var.setText(qf6.M0(2131751968, "ColorTheme"));
                     return;
                 }
             }
             if (i == themeActivity.x) {
-                fj5Var.setText(of6.M0(2131743830, "TextSizeHeader"));
+                hj5Var.setText(qf6.M0(2131743828, "TextSizeHeader"));
                 return;
             }
             if (i == themeActivity.m0) {
-                fj5Var.setText(of6.M0(2131752182, "ChatList"));
+                hj5Var.setText(qf6.M0(2131752182, "ChatList"));
                 return;
             }
             if (i == themeActivity.k0) {
-                fj5Var.setText(of6.M0(2131752813, "BubbleRadius"));
+                hj5Var.setText(qf6.M0(2131752813, "BubbleRadius"));
                 return;
             }
             if (i == themeActivity.u0) {
-                fj5Var.setText(of6.M0(2131752179, "ChatListSwipeGesture"));
+                hj5Var.setText(qf6.M0(2131752179, "ChatListSwipeGesture"));
                 return;
             }
             if (i == themeActivity.x0) {
-                fj5Var.setText(of6.M0(2131745366, "SelectTheme"));
+                hj5Var.setText(qf6.M0(2131745364, "SelectTheme"));
                 return;
             }
             if (i == themeActivity.J0) {
-                fj5Var.setText(of6.M0(2131754225, null));
+                hj5Var.setText(qf6.M0(2131754225, null));
                 return;
             } else if (i == themeActivity.H0) {
-                fj5Var.setText(of6.M0(2131747479, "OtherSettings"));
+                hj5Var.setText(qf6.M0(2131747479, "OtherSettings"));
                 return;
             } else {
                 if (i == themeActivity.G0) {
-                    fj5Var.setText(of6.M0(2131748403, "MediaAndSoundSettings"));
+                    hj5Var.setText(qf6.M0(2131748403, "MediaAndSoundSettings"));
                     return;
                 }
                 return;
             }
         }
         if (i14 == 6) {
-            ((a01) view).setProgress(wtb.q);
+            ((b01) view).setProgress(wtb.q);
             return;
         }
         if (i14 == 7) {
-            tqb tqbVar = (tqb) view;
+            uqb uqbVar = (uqb) view;
             if (i == themeActivity.Y) {
-                tqbVar.f(of6.M0(2131753776, "AutoNightLocation"), wtb.p, true);
+                uqbVar.f(qf6.M0(2131753776, "AutoNightLocation"), wtb.p, true);
                 return;
             }
             if (i == themeActivity.O) {
-                tqbVar.f(of6.M0(2131751114, "EnableAnimations"), yg7.e1().getBoolean("view_animations", true), true);
+                uqbVar.f(qf6.M0(2131751114, "EnableAnimations"), ah7.e1().getBoolean("view_animations", true), true);
                 return;
             }
             if (i == themeActivity.H) {
-                tqbVar.f(of6.M0(2131745347, "SendByEnter"), yg7.e1().getBoolean("send_by_enter", false), true);
+                uqbVar.f(qf6.M0(2131745345, "SendByEnter"), ah7.e1().getBoolean("send_by_enter", false), true);
                 return;
             }
             if (i == themeActivity.F) {
-                tqbVar.g(of6.M0(2131746139, "RaiseToSpeak"), of6.M0(2131746138, "RaiseToSpeakInfo"), lka.n0, true, true);
+                uqbVar.g(qf6.M0(2131746139, "RaiseToSpeak"), qf6.M0(2131746138, "RaiseToSpeakInfo"), mka.n0, true, true);
                 return;
             }
             i3 = themeActivity.raiseToListenRow;
             if (i == i3) {
-                tqbVar.g(of6.M0(2131746141, "RaiseToListen"), of6.M0(2131746140, "RaiseToListenInfo"), lka.o0, true, true);
+                uqbVar.g(qf6.M0(2131746141, "RaiseToListen"), qf6.M0(2131746140, "RaiseToListenInfo"), mka.o0, true, true);
                 return;
             }
             if (i == themeActivity.G) {
-                tqbVar.g(of6.M0(2131747967, "NextMediaTap"), of6.M0(2131747966, "NextMediaTapInfo"), lka.p0, true, true);
+                uqbVar.g(qf6.M0(2131747967, "NextMediaTap"), qf6.M0(2131747966, "NextMediaTapInfo"), mka.p0, true, true);
                 return;
             }
             i4 = themeActivity.pauseOnRecordRow;
             if (i == i4) {
-                tqbVar.g(of6.M0(2131747145, null), of6.M0(2131747144, "PauseMusicOnRecordInfo"), lka.A0, true, true);
+                uqbVar.g(qf6.M0(2131747145, null), qf6.M0(2131747144, "PauseMusicOnRecordInfo"), mka.A0, true, true);
                 return;
             }
             i5 = themeActivity.pauseOnMediaRow;
             if (i == i5) {
-                tqbVar.f(of6.M0(2131747146, null), lka.B0, true);
+                uqbVar.f(qf6.M0(2131747146, null), mka.B0, true);
                 return;
             }
             if (i == themeActivity.E) {
-                tqbVar.g(of6.M0(2131751395, "DirectShare"), of6.M0(2131751394, "DirectShareInfo"), lka.t0, false, true);
+                uqbVar.g(qf6.M0(2131751395, "DirectShare"), qf6.M0(2131751394, "DirectShareInfo"), mka.t0, false, true);
                 return;
             }
             i6 = themeActivity.sensitiveContentRow;
             if (i == i6) {
-                tqbVar.g(of6.M0(2131745045, null), of6.M0(2131745044, null), themeActivity.getMessagesController().f5(), true, true);
+                uqbVar.g(qf6.M0(2131745043, null), qf6.M0(2131745042, null), themeActivity.getMessagesController().h5(), true, true);
                 return;
             } else {
                 if (i == themeActivity.t0) {
-                    tqbVar.f(of6.M0(2131753660, "BlurInChat"), lka.f(), true);
+                    uqbVar.f(qf6.M0(2131753660, "BlurInChat"), mka.f(), true);
                     return;
                 }
                 return;
@@ -385,41 +385,41 @@ public final class f0 extends kc9 {
         }
         if (i14 != 14) {
             if (i14 == 17) {
-                ((ze3) view).a();
+                ((af3) view).a();
                 return;
             }
             if (i14 == 19) {
-                q79 q79Var = (q79) view;
+                r79 r79Var = (r79) view;
                 if (i == themeActivity.I) {
-                    q79Var.b("save media only from peer chats", "", true, false);
+                    r79Var.b("save media only from peer chats", "", true, false);
                     return;
                 } else {
-                    q79Var.b("save media from all chats", "", true, false);
+                    r79Var.b("save media from all chats", "", true, false);
                     return;
                 }
             }
             if (i14 == 21) {
-                ((j88) view).set(themeActivity.getUserConfig().f());
+                ((k88) view).set(themeActivity.getUserConfig().f());
                 return;
             }
             switch (i14) {
                 case 10:
-                    pt7 pt7Var = (pt7) view;
+                    qt7 qt7Var = (qt7) view;
                     i12 = themeActivity.nightThemeRow;
                     if (i != i12) {
                         i13 = themeActivity.browserRow;
                         if (i == i13) {
-                            pt7Var.b(of6.M0(2131748955, null), of6.M0(2131748954, null), R.drawable.msg2_language, themeActivity.getMessagesController().R2(), 0, false, true, false);
+                            qt7Var.b(qf6.M0(2131748955, null), qf6.M0(2131748954, null), R.drawable.msg2_language, themeActivity.getMessagesController().S2(), 0, false, true, false);
                             break;
                         }
                     } else {
                         boolean z = wtb.o != 0;
-                        String A0 = z ? wtb.A0() : of6.M0(2131753768, "AutoNightThemeOff");
+                        String A0 = z ? wtb.A0() : qf6.M0(2131753768, "AutoNightThemeOff");
                         if (z) {
                             int i21 = wtb.o;
-                            A0 = ig4.y(i21 == 1 ? of6.M0(2131753772, "AutoNightScheduled") : i21 == 3 ? of6.M0(2131753771, "AutoNightSystemDefault") : of6.M0(2131753781, "AutoNightAdaptive"), " ", A0);
+                            A0 = en4.x(i21 == 1 ? qf6.M0(2131753772, "AutoNightScheduled") : i21 == 3 ? qf6.M0(2131753771, "AutoNightSystemDefault") : qf6.M0(2131753781, "AutoNightAdaptive"), " ", A0);
                         }
-                        pt7Var.b(of6.M0(2131753769, "AutoNightTheme"), A0, R.drawable.menu_night_mode_24, z, 0, false, true, false);
+                        qt7Var.b(qf6.M0(2131753769, "AutoNightTheme"), A0, R.drawable.menu_night_mode_24, z, 0, false, true, false);
                         break;
                     }
                     break;
@@ -431,75 +431,75 @@ public final class f0 extends kc9 {
                     }
                     break;
                 case 12:
-                    lc9 lc9Var = (lc9) view;
-                    g0 g0Var = (g0) lc9Var.getAdapter();
+                    mc9 mc9Var = (mc9) view;
+                    g0 g0Var = (g0) mc9Var.getAdapter();
                     g0Var.f();
                     int indexOf = g0Var.e.indexOf(g0Var.d.i(false));
                     if (indexOf == -1) {
                         indexOf = g0Var.b() - 1;
                     }
                     if (indexOf != -1) {
-                        ((u86) lc9Var.getLayoutManager()).g1(indexOf, (themeActivity.b.getMeasuredWidth() / 2) - ol.M(42.0f));
+                        ((w86) mc9Var.getLayoutManager()).g1(indexOf, (themeActivity.b.getMeasuredWidth() / 2) - pl.M(42.0f));
                         break;
                     }
                     break;
             }
             return;
         }
-        pqb pqbVar = (pqb) view;
-        pqbVar.w = (byte) 48;
+        qqb qqbVar = (qqb) view;
+        qqbVar.w = (byte) 48;
         i7 = themeActivity.backgroundRow;
         if (i == i7) {
-            pqbVar.setSubtitle(null);
+            qqbVar.setSubtitle(null);
             int i22 = wtb.q6;
-            pqbVar.g(i22, i22);
-            String M0 = of6.M0(2131752523, null);
+            qqbVar.g(i22, i22);
+            String M0 = qf6.M0(2131752523, null);
             i11 = themeActivity.changeUserColor;
-            pqbVar.o(R.drawable.msg_background, M0, i11 >= 0);
+            qqbVar.o(R.drawable.msg_background, M0, i11 >= 0);
             return;
         }
         if (i == themeActivity.z0) {
-            pqbVar.setSubtitle(null);
+            qqbVar.setSubtitle(null);
             int i23 = wtb.q6;
-            pqbVar.g(i23, i23);
-            pqbVar.o(R.drawable.msg_theme, of6.M0(2131751238, null), true);
+            qqbVar.g(i23, i23);
+            qqbVar.o(R.drawable.msg_theme, qf6.M0(2131751238, null), true);
             return;
         }
         i8 = themeActivity.createNewThemeRow;
         if (i == i8) {
-            pqbVar.setSubtitle(null);
+            qqbVar.setSubtitle(null);
             int i24 = wtb.q6;
-            pqbVar.g(i24, i24);
-            pqbVar.o(R.drawable.msg_colors, of6.M0(2131751669, null), false);
+            qqbVar.g(i24, i24);
+            qqbVar.o(R.drawable.msg_colors, qf6.M0(2131751669, null), false);
             return;
         }
         i9 = themeActivity.liteModeRow;
         if (i == i9) {
-            pqbVar.g(wtb.J5, wtb.G6);
-            pqbVar.o(R.drawable.msg2_animations, of6.M0(2131748609, null), true);
-            pqbVar.setSubtitle(of6.M0(2131748608, null));
-            pqbVar.w = (byte) 60;
-            pqbVar.s = 64;
-            pqbVar.x = 20;
+            qqbVar.g(wtb.J5, wtb.G6);
+            qqbVar.o(R.drawable.msg2_animations, qf6.M0(2131748609, null), true);
+            qqbVar.setSubtitle(qf6.M0(2131748608, null));
+            qqbVar.w = (byte) 60;
+            qqbVar.s = 64;
+            qqbVar.x = 20;
             return;
         }
         i10 = themeActivity.stickersRow;
         if (i == i10) {
-            pqbVar.g(wtb.J5, wtb.G6);
-            pqbVar.o(R.drawable.msg2_sticker, of6.M0(2131744500, null), true);
-            pqbVar.setSubtitle(of6.M0(2131744499, null));
-            pqbVar.s = 64;
-            pqbVar.w = (byte) 60;
-            pqbVar.x = 20;
+            qqbVar.g(wtb.J5, wtb.G6);
+            qqbVar.o(R.drawable.msg2_sticker, qf6.M0(2131744498, null), true);
+            qqbVar.setSubtitle(qf6.M0(2131744497, null));
+            qqbVar.s = 64;
+            qqbVar.w = (byte) 60;
+            qqbVar.x = 20;
             return;
         }
         if (i == themeActivity.B0) {
-            pqbVar.g(wtb.J5, wtb.G6);
-            pqbVar.o(R.drawable.msg2_speech, of6.M0(2131744945, null), false);
-            pqbVar.setSubtitle(of6.M0(2131744971, null));
-            pqbVar.s = 64;
-            pqbVar.w = (byte) 60;
-            pqbVar.x = 20;
+            qqbVar.g(wtb.J5, wtb.G6);
+            qqbVar.o(R.drawable.msg2_speech, qf6.M0(2131744943, null), false);
+            qqbVar.setSubtitle(qf6.M0(2131744969, null));
+            qqbVar.s = 64;
+            qqbVar.w = (byte) 60;
+            qqbVar.x = 20;
         }
     }
 
@@ -507,27 +507,27 @@ public final class f0 extends kc9 {
     /* JADX WARN: Type inference failed for: r1v1, types: [android.view.View, android.view.ViewGroup, android.widget.FrameLayout, xwb] */
     /* JADX WARN: Type inference failed for: r1v2 */
     /* JADX WARN: Type inference failed for: r1v3, types: [android.view.View, android.view.ViewGroup, android.widget.LinearLayout, java.lang.Object, kub] */
-    @Override // rc9
-    public final od9 x(ViewGroup viewGroup, int i) {
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
         ?? xwbVar;
         View view;
         int i2;
-        qo5 qo5Var;
+        so5 so5Var;
         int i3;
         int i4;
-        rtb rtbVar = null;
+        stb stbVar = null;
         byte b = 0;
         ThemeActivity themeActivity = this.e;
         Context context = this.c;
         switch (i) {
             case 1:
-                view = new nsb(context);
+                view = new osb(context);
                 break;
             case 2:
-                view = new frb(context);
+                view = new grb(context);
                 break;
             case 3:
-                view = new eia(context, (cn9) null);
+                view = new fia(context, (ep9) null);
                 break;
             case 4:
                 xwbVar = new xwb(context);
@@ -535,66 +535,66 @@ public final class f0 extends kc9 {
                 TextView textView = new TextView(context);
                 xwbVar.a = textView;
                 uub.X(textView, wtb.G6, null);
-                np8.w(textView, 1, 16.0f, 1, 1);
+                op8.w(textView, 1, 16.0f, 1, 1);
                 textView.setSingleLine(true);
                 textView.setEllipsize(TextUtils.TruncateAt.END);
-                textView.setGravity((of6.a0 ? 5 : 3) | 16);
-                boolean z = of6.a0;
+                textView.setGravity((qf6.a0 ? 5 : 3) | 16);
+                boolean z = qf6.a0;
                 xwbVar.addView(textView, sye.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 71.0f : 21.0f, 0.0f, z ? 21.0f : 23.0f, 0.0f));
                 ImageView imageView = new ImageView(context);
                 xwbVar.b = imageView;
                 uub.s(imageView, wtb.Di, null, PorterDuff.Mode.MULTIPLY);
                 imageView.setImageResource(R.drawable.sticker_added);
-                xwbVar.addView(imageView, sye.d(19, 14.0f, (of6.a0 ? (byte) 3 : (byte) 5) | 16, 23.0f, 0.0f, 23.0f, 0.0f));
+                xwbVar.addView(imageView, sye.d(19, 14.0f, (qf6.a0 ? (byte) 3 : (byte) 5) | 16, 23.0f, 0.0f, 23.0f, 0.0f));
                 view = xwbVar;
                 break;
             case 5:
-                view = new fj5(context);
+                view = new hj5(context);
                 break;
             case 6:
                 view = new jub(this, context);
                 break;
             case 7:
-                view = new tqb(context);
+                view = new uqb(context);
                 break;
             case 8:
                 view = new nub(themeActivity, context);
                 break;
             case 9:
                 xwbVar = new kub(context, (byte) 0);
-                xwbVar.b = new ec2[2];
+                xwbVar.b = new fc2[2];
                 xwbVar.setOrientation(0);
-                xwbVar.setPadding(ol.M(21.0f), ol.M(10.0f), ol.M(21.0f), 0);
+                xwbVar.setPadding(pl.M(21.0f), pl.M(10.0f), pl.M(21.0f), 0);
                 int i5 = 0;
                 while (true) {
-                    ec2[] ec2VarArr = (ec2[]) xwbVar.b;
-                    if (i5 >= ec2VarArr.length) {
+                    fc2[] fc2VarArr = (fc2[]) xwbVar.b;
+                    if (i5 >= fc2VarArr.length) {
                         view = xwbVar;
                         break;
                     } else {
                         boolean z2 = i5 == 1;
-                        ec2 ec2Var = new ec2(context, (byte) 0);
-                        ec2Var.b = new RectF();
+                        fc2 fc2Var = new fc2(context, (byte) 0);
+                        fc2Var.b = new RectF();
                         TextPaint textPaint = new TextPaint(1);
-                        ec2Var.e = textPaint;
-                        ec2Var.setWillNotDraw(false);
-                        ec2Var.c = z2;
-                        ec2Var.setContentDescription(of6.M0(z2 ? 2131752180 : 2131752181, null));
-                        textPaint.setTextSize(ol.M(13.0f));
-                        dc2 dc2Var = new dc2(ec2Var, context);
-                        ec2Var.d = dc2Var;
-                        dc2Var.setSize(ol.M(20.0f));
-                        ec2Var.addView(dc2Var, sye.d(22, 22.0f, 53, 0.0f, 26.0f, 10.0f, 0.0f));
-                        boolean z3 = lka.k1;
-                        dc2Var.a(!z2 ? z3 : !z3, false);
-                        ec2VarArr[i5] = ec2Var;
-                        xwbVar.addView(((ec2[]) xwbVar.b)[i5], sye.m(0.5f, -1, -1, i5 == 1 ? 10 : 0, 0, 0));
-                        ((ec2[]) xwbVar.b)[i5].setOnClickListener(new v6(r0, xwbVar, z2));
+                        fc2Var.e = textPaint;
+                        fc2Var.setWillNotDraw(false);
+                        fc2Var.c = z2;
+                        fc2Var.setContentDescription(qf6.M0(z2 ? 2131752180 : 2131752181, null));
+                        textPaint.setTextSize(pl.M(13.0f));
+                        ec2 ec2Var = new ec2(fc2Var, context);
+                        fc2Var.d = ec2Var;
+                        ec2Var.setSize(pl.M(20.0f));
+                        fc2Var.addView(ec2Var, sye.d(22, 22.0f, 53, 0.0f, 26.0f, 10.0f, 0.0f));
+                        boolean z3 = mka.k1;
+                        ec2Var.a(!z2 ? z3 : !z3, false);
+                        fc2VarArr[i5] = fc2Var;
+                        xwbVar.addView(((fc2[]) xwbVar.b)[i5], sye.m(0.5f, -1, -1, i5 == 1 ? 10 : 0, 0, 0));
+                        ((fc2[]) xwbVar.b)[i5].setOnClickListener(new v6(r0, xwbVar, z2));
                         i5++;
                     }
                 }
             case 10:
-                view = new pt7(this.c, 21, 60, true, null);
+                view = new qt7(this.c, 21, 60, true, null);
                 break;
             case 11:
                 this.d = true;
@@ -603,23 +603,23 @@ public final class f0 extends kc9 {
                 lubVar.setDrawDivider(themeActivity.w);
                 themeActivity.c.setFocusable(false);
                 View view2 = themeActivity.c;
-                view2.setLayoutParams(new ad9(-1, ol.M(148.0f)));
+                view2.setLayoutParams(new bd9(-1, pl.M(148.0f)));
                 view = view2;
                 break;
             case 12:
-                final mub mubVar = new mub(context, rtbVar, b);
+                final mub mubVar = new mub(context, stbVar, b);
                 mubVar.setFocusable(false);
                 mubVar.setItemAnimator(null);
                 mubVar.setLayoutAnimation(null);
-                mubVar.setPadding(ol.M(11.0f), 0, ol.M(11.0f), 0);
+                mubVar.setPadding(pl.M(11.0f), 0, pl.M(11.0f), 0);
                 mubVar.setClipToPadding(false);
-                u86 u86Var = new u86();
-                u86Var.i1(0);
-                mubVar.setLayoutManager(u86Var);
+                w86 w86Var = new w86();
+                w86Var.i1(0);
+                mubVar.setLayoutManager(w86Var);
                 final g0 g0Var = new g0(themeActivity, context);
                 mubVar.setAdapter(g0Var);
-                mubVar.setOnItemClickListener(new zb9() { // from class: org.telegram.ui.e0
-                    @Override // zb9
+                mubVar.setOnItemClickListener(new ac9() { // from class: org.telegram.ui.e0
+                    @Override // ac9
                     public final void c(int i6, View view3) {
                         ThemeActivity themeActivity2 = f0.this.e;
                         byte b2 = themeActivity2.f;
@@ -633,7 +633,7 @@ public final class f0 extends kc9 {
                             int i8 = utbVar.a;
                             if (i7 != i8) {
                                 wtb.I1(B0, b2 == 1, i8, view3);
-                                h14.q(B0, utbVar.a);
+                                i14.q(B0, utbVar.a);
                                 wtb.K1(themeActivity2);
                             } else {
                                 themeActivity2.presentFragment(new mwb(B0, false, 1, i8 >= 100, b2 == 1));
@@ -641,7 +641,7 @@ public final class f0 extends kc9 {
                         }
                         int left = view3.getLeft();
                         int right = view3.getRight();
-                        int M = ol.M(52.0f);
+                        int M = pl.M(52.0f);
                         int i9 = left - M;
                         mub mubVar2 = mubVar;
                         if (i9 < 0) {
@@ -661,8 +661,8 @@ public final class f0 extends kc9 {
                         }
                     }
                 });
-                mubVar.setOnItemLongClickListener((bc9) new j2a(this, g0Var, (byte) 11));
-                mubVar.setLayoutParams(new ad9(-1, ol.M(62.0f)));
+                mubVar.setOnItemLongClickListener((cc9) new k2a(this, g0Var, (byte) 11));
+                mubVar.setLayoutParams(new bd9(-1, pl.M(62.0f)));
                 view = mubVar;
                 break;
             case 13:
@@ -671,57 +671,57 @@ public final class f0 extends kc9 {
             case 14:
             case 18:
             default:
-                view = new pqb(context);
+                view = new qqb(context);
                 break;
             case 15:
                 i2 = ((org.telegram.ui.ActionBar.e) themeActivity).currentAccount;
-                view = new gmb(context, i2);
+                view = new hmb(context, i2);
                 break;
             case 16:
-                qo5Var = ((org.telegram.ui.ActionBar.e) themeActivity).parentLayout;
-                View u88Var = new u88(context, qo5Var, 0);
-                u88Var.setImportantForAccessibility(4);
-                view = u88Var;
+                so5Var = ((org.telegram.ui.ActionBar.e) themeActivity).parentLayout;
+                View v88Var = new v88(context, so5Var, 0);
+                v88Var.setImportantForAccessibility(4);
+                view = v88Var;
                 break;
             case 17:
-                View ze3Var = new ze3(context, themeActivity, themeActivity.f);
-                ze3Var.setFocusable(false);
-                ze3Var.setLayoutParams(new ad9(-1, -2));
-                view = ze3Var;
+                View af3Var = new af3(context, themeActivity, themeActivity.f);
+                af3Var.setFocusable(false);
+                af3Var.setLayoutParams(new bd9(-1, -2));
+                view = af3Var;
                 break;
             case 19:
-                view = new q79(context, false);
+                view = new r79(context, false);
                 break;
             case 20:
                 i3 = ((org.telegram.ui.ActionBar.e) themeActivity).currentAccount;
-                as asVar = new as(context, null);
-                asVar.f3 = new ArrayList();
-                asVar.h3 = i3;
-                asVar.setPadding(0, ol.M(12.0f), 0, ol.M(12.0f));
-                asVar.setFocusable(false);
-                asVar.setItemAnimator(null);
-                asVar.setLayoutAnimation(null);
-                u86 u86Var2 = new u86(0, false);
-                asVar.g3 = u86Var2;
-                asVar.setLayoutManager(u86Var2);
-                asVar.setAdapter(new vr(asVar, b));
-                asVar.i(new wr(asVar, b));
-                asVar.setOnItemClickListener(new ur(asVar, themeActivity, context, b));
-                asVar.G1();
-                view = asVar;
+                bs bsVar = new bs(context, null);
+                bsVar.f3 = new ArrayList();
+                bsVar.h3 = i3;
+                bsVar.setPadding(0, pl.M(12.0f), 0, pl.M(12.0f));
+                bsVar.setFocusable(false);
+                bsVar.setItemAnimator(null);
+                bsVar.setLayoutAnimation(null);
+                w86 w86Var2 = new w86(0, false);
+                bsVar.g3 = w86Var2;
+                bsVar.setLayoutManager(w86Var2);
+                bsVar.setAdapter(new wr(bsVar, b));
+                bsVar.i(new xr(bsVar, b));
+                bsVar.setOnItemClickListener(new vr(bsVar, themeActivity, context, b));
+                bsVar.G1();
+                view = bsVar;
                 break;
             case 21:
                 i4 = ((org.telegram.ui.ActionBar.e) themeActivity).currentAccount;
-                view = new j88(i4, 0L, themeActivity.getResourceProvider(), this.c);
+                view = new k88(i4, 0L, themeActivity.getResourceProvider(), this.c);
                 break;
         }
-        return new vb9(view);
+        return new wb9(view);
     }
 
-    @Override // rc9
-    public final void y(od9 od9Var) {
-        if (od9Var.f == 4) {
-            ((xwb) od9Var.a).setTypeChecked(od9Var.b() == wtb.o);
+    @Override // sc9
+    public final void y(pd9 pd9Var) {
+        if (pd9Var.f == 4) {
+            ((xwb) pd9Var.a).setTypeChecked(pd9Var.b() == wtb.o);
         }
     }
 }

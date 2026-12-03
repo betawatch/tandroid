@@ -4,15 +4,15 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class uqf extends mad implements wqf {
-    public final sqf Z(yv7 yv7Var, crf crfVar) {
+    public final sqf Z(zv7 zv7Var, crf crfVar) {
         sqf sqfVar;
         Parcel obtain = Parcel.obtain();
         obtain.writeInterfaceToken(this.c);
         int i = fsd.a;
-        obtain.writeStrongBinder(yv7Var);
+        obtain.writeStrongBinder(zv7Var);
         obtain.writeInt(1);
         crfVar.writeToParcel(obtain, 0);
         Parcel T = T(obtain, 1);

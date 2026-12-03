@@ -1,27 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class lw1 extends LinearLayout {
-    public final mw1[] a;
+public final class lw1 {
+    public xr1 a;
+    public int b;
+    public long c;
+    public int d;
+    public boolean e;
 
-    public lw1(Context context) {
-        super(context);
-        this.a = new mw1[2];
-    }
-
-    public final void a(ps1 ps1Var, LinearLayout.LayoutParams layoutParams) {
-        int childCount = getChildCount();
-        if (childCount < 2) {
-            this.a[childCount] = ps1Var;
-            addView(ps1Var, layoutParams);
+    public final boolean a(u87 u87Var) {
+        if (u87Var == null) {
+            return false;
         }
+        if (u87Var.f1() != this.b) {
+            return this.c != 0 && u87Var.d1() == this.c;
+        }
+        return true;
     }
 
-    public mw1[] getButtons() {
-        return this.a;
+    public final boolean b(int i, long j) {
+        if (this.b == i && this.c == j) {
+            return false;
+        }
+        this.b = i;
+        this.c = j;
+        if (i != 0) {
+            return true;
+        }
+        this.e = false;
+        return true;
     }
 }

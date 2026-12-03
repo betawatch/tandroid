@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.TreeSet;
 import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class zpd {
     public static final void a(StringBuilder sb, int i, String str, Object obj) {
@@ -121,8 +121,8 @@ public abstract class zpd {
             boolean z = true;
             if (replaceFirst.endsWith("List") && !replaceFirst.endsWith("OrBuilderList") && !replaceFirst.equals("List")) {
                 String valueOf = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
-                String n = wt2.n(4, 1, replaceFirst);
-                String concat = n.length() != 0 ? valueOf.concat(n) : new String(valueOf);
+                String m = zt2.m(4, 1, replaceFirst);
+                String concat = m.length() != 0 ? valueOf.concat(m) : new String(valueOf);
                 Method method2 = (Method) hashMap.get(str);
                 if (method2 != null && method2.getReturnType().equals(List.class)) {
                     c = c(concat);
@@ -132,8 +132,8 @@ public abstract class zpd {
             }
             if (replaceFirst.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !replaceFirst.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL)) {
                 String valueOf2 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
-                String n2 = wt2.n(3, 1, replaceFirst);
-                String concat2 = n2.length() != 0 ? valueOf2.concat(n2) : new String(valueOf2);
+                String m2 = zt2.m(3, 1, replaceFirst);
+                String concat2 = m2.length() != 0 ? valueOf2.concat(m2) : new String(valueOf2);
                 Method method3 = (Method) hashMap.get(str);
                 if (method3 != null && method3.getReturnType().equals(Map.class) && !method3.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method3.getModifiers())) {
                     a(sb, i, c(concat2), eud.b(method3, eudVar, new Object[0]));
@@ -141,8 +141,8 @@ public abstract class zpd {
             }
             if (((Method) hashMap2.get(replaceFirst.length() != 0 ? "set".concat(replaceFirst) : new String("set"))) != null) {
                 if (replaceFirst.endsWith("Bytes")) {
-                    String n3 = wt2.n(5, 0, replaceFirst);
-                    if (!hashMap.containsKey(n3.length() != 0 ? "get".concat(n3) : new String("get"))) {
+                    String m3 = zt2.m(5, 0, replaceFirst);
+                    if (!hashMap.containsKey(m3.length() != 0 ? "get".concat(m3) : new String("get"))) {
                     }
                 }
                 String valueOf3 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());

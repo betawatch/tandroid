@@ -1,64 +1,115 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.util.Log;
 import java.util.List;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class zj7 {
-    public final xj7[] a;
-    public final long b;
+    public byte a;
+    public int b;
+    public String c;
+    public Object d;
+    public Object e;
 
-    public zj7(List list) {
-        this((xj7[]) list.toArray(new xj7[0]));
-    }
-
-    public final zj7 a(xj7... xj7VarArr) {
-        if (xj7VarArr.length == 0) {
-            return this;
+    public static String b(cl4 cl4Var) {
+        cl4Var.a();
+        rl4 rl4Var = cl4Var.c;
+        String str = rl4Var.e;
+        if (str != null) {
+            return str;
         }
-        String str = gic.a;
-        xj7[] xj7VarArr2 = this.a;
-        Object[] copyOf = Arrays.copyOf(xj7VarArr2, xj7VarArr2.length + xj7VarArr.length);
-        System.arraycopy(xj7VarArr, 0, copyOf, xj7VarArr2.length, xj7VarArr.length);
-        return new zj7(this.b, (xj7[]) copyOf);
-    }
-
-    public final zj7 b(zj7 zj7Var) {
-        return zj7Var == null ? this : a(zj7Var.a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        cl4Var.a();
+        String str2 = rl4Var.b;
+        if (!str2.startsWith("1:")) {
+            return str2;
         }
-        if (obj != null && zj7.class == obj.getClass()) {
-            zj7 zj7Var = (zj7) obj;
-            if (Arrays.equals(this.a, zj7Var.a) && this.b == zj7Var.b) {
-                return true;
+        String[] split = str2.split(":");
+        if (split.length < 2) {
+            return null;
+        }
+        String str3 = split[1];
+        if (str3.isEmpty()) {
+            return null;
+        }
+        return str3;
+    }
+
+    public final synchronized String a() {
+        if (this.c == null) {
+            f();
+        }
+        return this.c;
+    }
+
+    public final synchronized int c() {
+        PackageInfo d;
+        if (this.b == 0 && (d = d("com.google.android.gms")) != null) {
+            this.b = d.versionCode;
+        }
+        return this.b;
+    }
+
+    public final PackageInfo d(String str) {
+        try {
+            return ((Context) this.d).getPackageManager().getPackageInfo(str, 0);
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.w("FirebaseMessaging", "Failed to find package " + e);
+            return null;
+        }
+    }
+
+    public final boolean e() {
+        byte b;
+        synchronized (this) {
+            b = this.a;
+            if (b == 0) {
+                PackageManager packageManager = ((Context) this.d).getPackageManager();
+                if (packageManager.checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
+                    Log.e("FirebaseMessaging", "Google Play services missing or without correct permission.");
+                    b = 0;
+                } else {
+                    if (!n2f.a()) {
+                        Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
+                        intent.setPackage("com.google.android.gms");
+                        List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
+                        if (queryIntentServices != null && queryIntentServices.size() > 0) {
+                            this.a = (byte) 1;
+                            b = 1;
+                        }
+                    }
+                    Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
+                    intent2.setPackage("com.google.android.gms");
+                    List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
+                    if (queryBroadcastReceivers == null || queryBroadcastReceivers.size() <= 0) {
+                        Log.w("FirebaseMessaging", "Failed to resolve IID implementation package, falling back");
+                        if (n2f.a()) {
+                            this.a = (byte) 2;
+                            b = 2;
+                        } else {
+                            this.a = (byte) 1;
+                            b = 1;
+                        }
+                    } else {
+                        this.a = (byte) 2;
+                        b = 2;
+                    }
+                }
             }
         }
-        return false;
+        return b != 0;
     }
 
-    public final int hashCode() {
-        return qze.b(this.b) + (Arrays.hashCode(this.a) * 31);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("entries=");
-        sb.append(Arrays.toString(this.a));
-        long j = this.b;
-        sb.append(j == -9223372036854775807L ? "" : my6.n(j, ", presentationTimeUs="));
-        return sb.toString();
-    }
-
-    public zj7(long j, xj7... xj7VarArr) {
-        this.b = j;
-        this.a = xj7VarArr;
-    }
-
-    public zj7(xj7... xj7VarArr) {
-        this(-9223372036854775807L, xj7VarArr);
+    public final synchronized void f() {
+        PackageInfo d = d(((Context) this.d).getPackageName());
+        if (d != null) {
+            this.c = Integer.toString(d.versionCode);
+            this.e = d.versionName;
+        }
     }
 }

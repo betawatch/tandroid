@@ -1,11 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.app.Dialog;
+import android.view.View;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class yg0 {
-    public boolean a;
-    public Runnable b;
-    public Runnable c;
-    public Runnable d;
-    public boolean e;
+public interface yg0 {
+    void a(boolean z);
+
+    void b(boolean z);
+
+    View d();
+
+    void dismiss();
+
+    int e(int i);
+
+    boolean f();
+
+    void g(int i);
+
+    boolean i();
+
+    c41 j();
+
+    void n(Runnable runnable);
+
+    void p();
+
+    boolean s();
+
+    boolean t(Dialog dialog);
+
+    boolean w();
 }

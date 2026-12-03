@@ -6,12 +6,12 @@ import java.nio.charset.Charset;
 import org.telegram.tgnet.TLObject;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class qle {
     public static final qle c = new qle();
     public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final uu2 a = new uu2((byte) 1);
+    public final vu2 a = new vu2((byte) 1);
 
     /* JADX WARN: Removed duplicated region for block: B:114:0x03b8  */
     /* JADX WARN: Removed duplicated region for block: B:132:0x041a  */
@@ -86,7 +86,7 @@ public final class qle {
         char charAt16;
         Charset charset = pee.a;
         if (cls == null) {
-            g7d.j("messageType");
+            h7d.j("messageType");
             return null;
         }
         ConcurrentHashMap concurrentHashMap = this.b;
@@ -110,7 +110,7 @@ public final class qle {
             int i38 = jje.a;
             int[] iArr2 = ske.j;
             if (!(zzb instanceof cme)) {
-                qkc.c();
+                rkc.c();
                 return null;
             }
             String str = zzb.b;
@@ -382,7 +382,7 @@ public final class qle {
                     iArr[i80] = i81;
                     i80++;
                 }
-                int i91 = charAt24 & ds7.d4;
+                int i91 = charAt24 & es7.d4;
                 int i92 = i73;
                 int i93 = charAt24 & 2048;
                 if (i91 >= 51) {

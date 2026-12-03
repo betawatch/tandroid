@@ -15,16 +15,16 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class mzb extends View implements hn4 {
+public final class mzb extends View implements jn4 {
     public final Drawable a;
     public final int b;
     public Bitmap c;
     public final Paint d;
     public final Paint e;
     public float f;
-    public final tm h;
+    public final um h;
     private final Path n;
 
     public mzb(Activity activity) {
@@ -33,7 +33,7 @@ public final class mzb extends View implements hn4 {
         this.d = paint;
         Paint paint2 = new Paint(3);
         this.e = paint2;
-        this.h = new tm(this, 0L, 350L, j63.h);
+        this.h = new um(this, 0L, 350L, k63.h);
         this.n = new Path();
         this.a = activity.getResources().getDrawable(R.drawable.media_dual_camera2_shadow).mutate();
         this.b = R.drawable.media_dual_camera2;
@@ -66,7 +66,7 @@ public final class mzb extends View implements hn4 {
         Drawable drawable = this.a;
         int intrinsicWidth = drawable.getIntrinsicWidth();
         int intrinsicHeight = drawable.getIntrinsicHeight();
-        Rect rect = ol.Q;
+        Rect rect = pl.Q;
         rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
         if (e <= 0.0f) {
             drawable.setBounds(rect);
@@ -74,15 +74,15 @@ public final class mzb extends View implements hn4 {
         } else if (e < 1.0f) {
             canvas.save();
             this.n.rewind();
-            this.n.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, ol.M(16.0f) * e, Path.Direction.CW);
+            this.n.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, pl.M(16.0f) * e, Path.Direction.CW);
             canvas.clipPath(this.n, Region.Op.DIFFERENCE);
             drawable.setBounds(rect);
             drawable.draw(canvas);
             canvas.restore();
         }
         if (e > 0.0f) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ds7.d4, 31);
-            canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, ol.M(16.0f) * e, this.d);
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), es7.d4, 31);
+            canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, pl.M(16.0f) * e, this.d);
             canvas.save();
             Bitmap bitmap = this.c;
             if (bitmap != null) {
@@ -93,10 +93,10 @@ public final class mzb extends View implements hn4 {
         }
     }
 
-    @Override // hn4
+    @Override // jn4
     public void setInvert(float f) {
-        this.a.setColorFilter(new PorterDuffColorFilter(lo2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
-        this.d.setColor(lo2.f(f, -1, -16777216));
+        this.a.setColorFilter(new PorterDuffColorFilter(mo2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+        this.d.setColor(mo2.f(f, -1, -16777216));
     }
 
     public void setValue(boolean z) {

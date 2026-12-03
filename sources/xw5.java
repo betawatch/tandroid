@@ -1,33 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xw5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l7 b;
+import android.content.Context;
 
-    public /* synthetic */ xw5(l7 l7Var, byte b) {
-        this.a = b;
-        this.b = l7Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class xw5 extends grb {
+    public final /* synthetic */ yw5 E;
+    public final gw3 x;
+    public boolean y;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xw5(yw5 yw5Var, Context context) {
+        super(context);
+        this.E = yw5Var;
+        this.x = new gw3(this, (byte) 18);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        l7 l7Var = this.b;
-        switch (b) {
-            case 0:
-                ol.F3(l7Var);
-                break;
-            case 1:
-                ol.F3(l7Var);
-                break;
-            case 2:
-                ol.F3(l7Var);
-                break;
-            default:
-                ol.F3(l7Var);
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        gw3 gw3Var = this.x;
+        pl.r(gw3Var);
+        if (this.y) {
+            pl.f3(gw3Var, 500L);
         }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        pl.r(this.x);
     }
 }

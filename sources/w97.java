@@ -1,288 +1,215 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.Calendar;
-import java.util.Date;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class w97 extends FrameLayout {
-    public final int E;
-    public boolean F;
-    public float G;
-    public final int a;
+public abstract class w97 extends FrameLayout {
+    public final a97 E;
+    public final ArrayList F;
+    public final s97 G;
+    public final jm0 H;
+    public TLRPC.Peer a;
     public final boolean b;
-    public final rtb c;
-    public final LinearLayout d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public final long n;
-    public final int r;
-    public final int s;
-    public final int w;
+    public final cw1 c;
+    public final y87 d;
+    public final u97 e;
+    public final b97 f;
+    public ValueAnimator h;
+    public final TLRPC.User n;
+    public final TLRPC.Chat r;
+    public boolean s;
+    public boolean w;
     public final int x;
-    public final Runnable y;
+    public boolean y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public w97(Context context, int i, s87 s87Var, Runnable runnable, rtb rtbVar) {
+    public w97(Context context, cw1 cw1Var, jm0 jm0Var, y87 y87Var, TLRPC.User user, TLRPC.Chat chat, int i, s97 s97Var, int i2, final boolean z) {
         super(context);
-        TLRPC.MessageFwdHeader messageFwdHeader;
-        this.F = false;
-        this.G = -1.0f;
-        this.b = i;
-        int i2 = s87Var.K1;
-        this.a = i2;
-        this.c = rtbVar;
-        this.y = runnable;
-        int currentTime = ConnectionsManager.getInstance(i2).getCurrentTime();
-        TLRPC.Message message = s87Var.k;
-        this.E = currentTime - message.date;
-        this.n = s87.B0(message);
-        this.r = s87Var.e1();
-        TLRPC.Message message2 = s87Var.k;
-        this.s = message2 == null ? 0 : message2.date;
-        this.w = message2 == null ? 0 : message2.edit_date;
-        this.x = (message2 == null || (messageFwdHeader = message2.fwd_from) == null) ? 0 : messageFwdHeader.date;
-        ImageView imageView = new ImageView(context);
-        addView(imageView, sye.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
-        Drawable mutate = context.getDrawable(i == 1 ? yg7.s1(i2).l4.g0.f ? R.drawable.outline_message_time_24 : R.drawable.menu_edited_stamp : i == 2 ? R.drawable.menu_forward_stamp : s87.Q4(s87Var.k) ? R.drawable.msg_played : R.drawable.msg_seen).mutate();
-        uub.x(this, mutate, wtb.F8, rtbVar, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        TextView textView = new TextView(context);
-        this.h = textView;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("loading text ");
-        spannableStringBuilder.setSpan(new xe6(textView, ol.M(96.0f), ol.M(2.0f), rtbVar), 0, spannableStringBuilder.length() - 1, 17);
-        int i3 = wtb.j5;
-        uub.Y(textView, uub.K(0.7f, i3), rtbVar);
-        textView.setText(spannableStringBuilder);
-        textView.setTextSize(1, 13.0f);
-        addView(textView, sye.d(96, -2.0f, 19, 40.0f, -1.0f, 8.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.d = linearLayout;
-        linearLayout.setOrientation(0);
-        linearLayout.setAlpha(0.0f);
-        addView(linearLayout, sye.d(-1, -2.0f, 19, 38.0f, 0.0f, 8.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.e = textView2;
-        uub.X(textView2, i3, rtbVar);
-        textView2.setTextSize(1, 14.0f);
-        TextView m = np8.m(linearLayout, textView2, sye.t(-2, -2, 19, 0, -1, 0, 0), context);
-        this.f = m;
-        int M = ol.M(20.0f);
-        int i4 = wtb.d7;
-        ShapeDrawable b0 = wtb.b0(M, wtb.p1(0.75f, wtb.v0(i4, rtbVar)));
-        qub K = uub.K(0.75f, i4);
-        m.setBackground(b0);
-        uub.j(m, b0, K, null, rtbVar);
-        uub.X(m, i3, rtbVar);
-        m.setTextSize(1, 11.0f);
-        m.setPadding(ol.M(5.33f), ol.M(2.0f), ol.M(5.33f), ol.M(2.33f));
-        linearLayout.addView(m, sye.t(-2, -2, 19, 4, 0, 0, 0));
-        a();
-    }
-
-    public static void b(Context context, int i, long j, boolean z, Runnable runnable, Runnable runnable2, rtb rtbVar) {
-        byte b = 1;
-        o71 o71Var = new o71(b, rtbVar, context, false);
-        o71Var.H(wtb.v0(wtb.h5, rtbVar));
-        boolean L3 = yg7.s1(i).L3();
-        LinearLayout j2 = cn9.j(context, 1);
-        j2.setPadding(ol.M(16.0f), 0, ol.M(16.0f), 0);
-        n79 n79Var = new n79(context);
-        n79Var.setScaleType(ImageView.ScaleType.CENTER);
-        n79Var.f(z ? R.raw.large_lastseen : R.raw.large_readtime, 70, 70, null);
-        n79Var.d();
-        n79Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        int M = ol.M(80.0f);
-        int i2 = wtb.Fi;
-        ShapeDrawable K = wtb.K(M, wtb.v0(i2, rtbVar));
-        qub M2 = uub.M(i2);
-        n79Var.setBackground(K);
-        uub.j(n79Var, K, M2, null, rtbVar);
-        j2.addView(n79Var, sye.t(80, 80, 1, 0, 16, 0, 16));
-        TextView textView = new TextView(context);
-        textView.setTypeface(ol.o());
-        textView.setGravity(17);
-        int i3 = wtb.j5;
-        uub.X(textView, i3, rtbVar);
-        textView.setTextSize(1, 20.0f);
-        textView.setText(of6.M0(z ? 2131746761 : 2131746671, null));
-        j2.addView(textView, sye.t(-1, -2, 1, 12, 0, 12, 0));
-        TextView textView2 = new TextView(context);
-        textView2.setGravity(17);
-        uub.X(textView2, i3, rtbVar);
-        textView2.setTextSize(1, 14.0f);
-        String k = j > 0 ? lhc.k(yg7.s1(i).X1(Long.valueOf(j)), true) : "";
-        cn9.r(null, null, z ? L3 ? 2131746757 : 2131746758 : L3 ? 2131746667 : 2131746668, new Object[]{k}, textView2);
-        j2.addView(textView2, sye.t(-1, -2, 1, 32, 9, 32, 19));
-        a61 i4 = ttb.i(24, rtbVar, context, true);
-        i4.i(of6.M0(z ? 2131746763 : 2131746673, null), false, true);
-        j2.addView(i4, sye.r(-1, 48, 1));
-        i4.setOnClickListener(new xo3(i4, z, i, o71Var, runnable2, context, rtbVar));
-        if (!L3) {
-            v97 v97Var = new v97(context, rtbVar);
-            v97Var.setGravity(17);
-            v97Var.setAlignment(Layout.Alignment.ALIGN_CENTER);
-            uub.W(v97Var, wtb.z6, rtbVar);
-            v97Var.l(" " + of6.M0(2131746745, null) + " ", false);
-            v97Var.setTextSize(14);
-            j2.addView(v97Var, sye.t(ds7.s4, -2, 1, 12, 17, 12, 17));
-            TextView textView3 = new TextView(context);
-            textView3.setTypeface(ol.o());
-            textView3.setGravity(17);
-            uub.X(textView3, i3, rtbVar);
-            textView3.setTextSize(1, 20.0f);
-            textView3.setText(of6.M0(z ? 2131746760 : 2131746670, null));
-            j2.addView(textView3, sye.t(-1, -2, 1, 12, 0, 12, 0));
-            TextView textView4 = new TextView(context);
-            textView4.setGravity(17);
-            uub.X(textView4, i3, rtbVar);
-            textView4.setTextSize(1, 14.0f);
-            cn9.r(null, null, z ? 2131746756 : 2131746666, new Object[]{k}, textView4);
-            j2.addView(textView4, sye.t(-1, -2, 1, 32, 9, 32, 19));
-            tp8 tp8Var = new tp8(rtbVar, context, true);
-            tp8Var.setOnClickListener(new ey2(z, o71Var, runnable, b));
-            tp8Var.c(of6.M0(z ? 2131746762 : 2131746672, null), false, false);
-            j2.addView(tp8Var, sye.t(-1, 48, 1, 0, 0, 0, 4));
-        }
-        o71Var.N = j2;
-        o71Var.show();
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a() {
-        boolean z = this.b;
-        String str = "LOC_ERR";
-        if (z == 1) {
-            this.d.setAlpha(1.0f);
-            this.h.setAlpha(0.0f);
-            this.f.setVisibility(8);
-            TextView textView = this.e;
-            if (yg7.s1(this.a).l4.g0.f) {
-                long j = this.s * 1000;
-                try {
-                    Calendar calendar = Calendar.getInstance();
-                    int i = calendar.get(6);
-                    int i2 = calendar.get(1);
-                    calendar.setTimeInMillis(j);
-                    int i3 = calendar.get(6);
-                    int i4 = calendar.get(1);
-                    str = (i3 == i && i2 == i4) ? of6.a0(null, null, 2131746904, of6.D0().o0().format(new Date(j))) : (i3 + 1 == i && i2 == i4) ? of6.a0(null, null, 2131746903, of6.D0().o0().format(new Date(j))) : Math.abs(System.currentTimeMillis() - j) < 31536000000L ? of6.a0(null, null, 2131746905, of6.D0().p0().format(new Date(j)), of6.D0().o0().format(new Date(j))) : of6.a0(null, null, 2131746905, of6.D0().B0().format(new Date(j)), of6.D0().o0().format(new Date(j)));
-                } catch (Exception e) {
-                    ue4.g(e, true);
+        this.E = new a97(this, (byte) 0);
+        this.F = new ArrayList(10);
+        this.b = z;
+        this.c = cw1Var;
+        this.x = i;
+        this.H = jm0Var;
+        this.n = user;
+        this.r = chat;
+        this.d = y87Var;
+        this.G = s97Var;
+        this.f = new b97(this, context, s97Var);
+        u97 u97Var = new u97(context, s97Var);
+        this.e = u97Var;
+        hm0 c = jm0Var.c(u97Var, null, false);
+        c.q(h0e.k(s97Var));
+        c.S.e = true;
+        c.r(pl.M(8.0f));
+        c.s(pl.M(16.0f));
+        u97Var.setBackground(c);
+        int i3 = 0;
+        for (int i4 = 0; i4 < 3; i4++) {
+            if (i4 == 0 && y87Var.a != null) {
+                this.e.a(0, qf6.M0(2131748290, null));
+            } else if (i4 != 1 || y87Var.b == null || z) {
+                if (i4 == 2 && y87Var.c != null && !z) {
+                    this.e.a(2, qf6.M0(2131748293, null));
                 }
             } else {
-                str = of6.L(this.w);
+                this.e.a(1, qf6.M0(2131748294, null));
             }
-            textView.setText(str);
-            return;
+            if (i4 == i2) {
+                i3 = this.e.a.size() - 1;
+            }
         }
-        if (z != 2) {
-            setOnClickListener(null);
-            this.d.setAlpha(0.0f);
-            this.h.setAlpha(1.0f);
-            this.f.setVisibility(0);
-            TLRPC.TL_messages_getOutboxReadDate tL_messages_getOutboxReadDate = new TLRPC.TL_messages_getOutboxReadDate();
-            tL_messages_getOutboxReadDate.peer = yg7.s1(this.a).j1(this.n);
-            tL_messages_getOutboxReadDate.msg_id = this.r;
-            ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_getOutboxReadDate, new f55(this, (byte) 10));
-            return;
-        }
-        this.d.setAlpha(1.0f);
-        this.h.setAlpha(0.0f);
-        this.f.setVisibility(8);
-        TextView textView2 = this.e;
-        long j2 = this.x * 1000;
-        try {
-            Calendar calendar2 = Calendar.getInstance();
-            int i5 = calendar2.get(6);
-            int i6 = calendar2.get(1);
-            calendar2.setTimeInMillis(j2);
-            int i7 = calendar2.get(6);
-            int i8 = calendar2.get(1);
-            str = (i7 == i5 && i6 == i8) ? of6.a0(null, null, 2131746913, of6.D0().o0().format(new Date(j2))) : (i7 + 1 == i5 && i6 == i8) ? of6.a0(null, null, 2131746912, of6.D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? of6.a0(null, null, 2131746914, of6.D0().p0().format(new Date(j2)), of6.D0().o0().format(new Date(j2))) : of6.a0(null, null, 2131746914, of6.D0().B0().format(new Date(j2)), of6.D0().o0().format(new Date(j2)));
-        } catch (Exception e2) {
-            ue4.g(e2, true);
-        }
-        textView2.setText(str);
+        this.f.setAdapter(new c97(this, context));
+        this.f.setPosition(i3);
+        this.e.setSelectedTab(i3);
+        addView(this.e, sye.e(-1, 66, 87));
+        addView(this.f, sye.d(-1, -1.0f, es7.D1, 0.0f, 0.0f, 0.0f, 66.0f));
+        this.e.setOnTabClick(new xl3(this, (byte) 27));
+        setOnTouchListener(new View.OnTouchListener() { // from class: z87
+            @Override // android.view.View.OnTouchListener
+            public final boolean onTouch(View view, MotionEvent motionEvent) {
+                if (motionEvent.getAction() == 1 && !z) {
+                    w97.this.a(true);
+                }
+                return true;
+            }
+        });
+        this.s = true;
+        setAlpha(0.0f);
+        setScaleX(0.95f);
+        setScaleY(0.95f);
+        animate().alpha(1.0f).scaleX(1.0f).setDuration(250L).setInterpolator(qc2.V).scaleY(1.0f);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        x21 x21Var;
-        super.onDetachedFromWindow();
-        t31 t31Var = t31.x;
-        if (t31Var == null || (x21Var = t31Var.e) == null || x21Var.getParent() == null || !(t31Var.e.getParent().getParent() instanceof l21)) {
-            return;
-        }
-        t31Var.b();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        float f;
-        View view = (View) getParent();
-        int size = View.MeasureSpec.getSize(i);
-        int mode = View.MeasureSpec.getMode(i);
-        if (this.G < 0.0f) {
-            this.G = 0.0f;
-            boolean z = this.b;
-            TextView textView = this.e;
-            if (z) {
-                this.G = textView.getPaint().measureText(textView.getText().toString()) + ol.M(48.0f);
-            } else {
-                long currentTimeMillis = System.currentTimeMillis();
-                float max = Math.max(this.G, ol.M(144.0f));
-                this.G = max;
-                float max2 = Math.max(max, textView.getPaint().measureText(of6.M0(2131746907, null)) + ol.M(48.0f));
-                this.G = max2;
-                float max3 = Math.max(max2, textView.getPaint().measureText(of6.M0(2131746911, null) + this.f.getPaint().measureText(of6.M0(2131746909, null))) + ol.M(64.0f));
-                this.G = max3;
-                float max4 = Math.max(max3, textView.getPaint().measureText(of6.a0(null, null, 2131746908, of6.D0().o0().format(new Date(currentTimeMillis)))) + ((float) ol.M(48.0f)));
-                this.G = max4;
-                int i3 = this.E;
-                if (i3 > 86400) {
-                    f = 48.0f;
-                    max4 = Math.max(max4, textView.getPaint().measureText(of6.a0(null, null, 2131746906, of6.D0().o0().format(new Date(currentTimeMillis)))) + ol.M(48.0f));
-                    this.G = max4;
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x007e, code lost:
+    
+        if (r3.k != null) goto L40;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0089, code lost:
+    
+        r5 = false;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x0087, code lost:
+    
+        if (r3.l == null) goto L38;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(boolean z) {
+        int i;
+        if (this.s) {
+            byte b = 0;
+            this.s = false;
+            animate().alpha(0.0f).scaleX(0.95f).scaleY(0.95f).setDuration(250L).setInterpolator(qc2.V).setListener(new ai4((byte) 13, this, z));
+            int i2 = 0;
+            while (true) {
+                View[] viewArr = this.f.e;
+                if (i2 >= viewArr.length) {
+                    break;
+                }
+                View view = viewArr[i2];
+                if (view instanceof q97) {
+                    q97 q97Var = (q97) view;
+                    if (q97Var.a == 0) {
+                        q97Var.k();
+                        break;
+                    }
+                }
+                i2++;
+            }
+            mt1 mt1Var = (mt1) this;
+            cw1 cw1Var = mt1Var.I;
+            rv1 rv1Var = null;
+            cw1Var.eb = null;
+            cw1Var.p5();
+            y87 y87Var = cw1Var.x5;
+            if (y87Var != null) {
+                rv1 rv1Var2 = cw1Var.D5;
+                if (rv1Var2 == null) {
+                    rv1Var2 = y87Var.d;
+                    cw1Var.D5 = rv1Var2;
+                }
+                rv1 rv1Var3 = y87Var.d;
+                if (rv1Var3 == null) {
+                    cw1Var.D5 = null;
                 } else {
-                    f = 48.0f;
+                    rv1Var = rv1Var2;
                 }
-                if (i3 > 172800) {
-                    float max5 = Math.max(max4, textView.getPaint().measureText(of6.a0(null, null, 2131746910, of6.D0().p0().format(new Date(currentTimeMillis)), of6.D0().o0().format(new Date(currentTimeMillis)))) + ol.M(f));
-                    this.G = max5;
-                    this.G = Math.max(max5, textView.getPaint().measureText(of6.a0(null, null, 2131746910, of6.D0().B0().format(new Date(currentTimeMillis)), of6.D0().o0().format(new Date(currentTimeMillis)))) + ol.M(f));
+                if (rv1Var != null && rv1Var.m && rv1Var3 != null && rv1Var3.m) {
+                    boolean z2 = true;
+                    if (!rv1Var3.g) {
+                        if (!rv1Var3.h) {
+                            z2 = true ^ TextUtils.isEmpty(rv1Var3.i);
+                        }
+                        if (z2) {
+                            rv1 rv1Var4 = cw1Var.x5.d;
+                            cw1Var.D5 = rv1Var4;
+                            rv1Var4.f = false;
+                            if (cw1Var.hc == 2) {
+                                cw1Var.dc(cw1Var.F5, rv1Var4);
+                            }
+                        }
+                    }
+                }
+                rv1 rv1Var5 = cw1Var.D5;
+                if (rv1Var5 != null) {
+                    rv1Var5.f = false;
+                    y87 y87Var2 = cw1Var.x5;
+                    rv1Var5.b = y87Var2.e;
+                    rv1Var5.c = y87Var2.f;
+                    rv1Var5.f();
+                    if (cw1Var.hc == 2) {
+                        cw1Var.dc(cw1Var.F5, cw1Var.D5);
+                    }
+                } else {
+                    ArrayList arrayList = new ArrayList();
+                    w87 w87Var = cw1Var.x5.b;
+                    if (w87Var != null) {
+                        w87Var.b(arrayList);
+                    }
+                    cw1Var.D6();
                 }
             }
+            if (cw1Var.Tb && z) {
+                pl.f3(new lt1(mt1Var, b), 50L);
+                cw1Var.Tb = false;
+            }
+            Activity parentActivity = cw1Var.getParentActivity();
+            i = ((e) cw1Var).classGuid;
+            pl.X2(parentActivity, i);
         }
-        int i4 = TLObject.FLAG_30;
-        if (view != null && view.getWidth() > 0) {
-            size = view.getWidth();
-            mode = 1073741824;
+    }
+
+    public abstract void b();
+
+    public abstract void c(boolean z);
+
+    public void setSendAsPeer(TLRPC.Peer peer) {
+        this.a = peer;
+        int i = 0;
+        while (true) {
+            View[] viewArr = this.f.e;
+            if (i >= viewArr.length) {
+                return;
+            }
+            View view = viewArr[i];
+            if (view != null) {
+                q97 q97Var = (q97) view;
+                if (q97Var.a == 1) {
+                    q97Var.i();
+                }
+            }
+            i++;
         }
-        float f2 = size;
-        float f3 = this.G;
-        if (f2 < f3 || mode == Integer.MIN_VALUE) {
-            size = (int) f3;
-        } else {
-            i4 = mode;
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, i4), i2);
     }
 }

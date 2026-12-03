@@ -1,31 +1,29 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class qe7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kg7 b;
-    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ mv2 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ qe7(kg7 kg7Var, TLRPC.TL_error tL_error, byte b) {
+    public /* synthetic */ qe7(mv2 mv2Var, int i, byte b) {
         this.a = b;
-        this.b = kg7Var;
-        this.c = tL_error;
+        this.b = mv2Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        kg7 kg7Var = this.b;
+        int i = this.c;
+        mv2 mv2Var = this.b;
         switch (b) {
             case 0:
-                kg7Var.b(tL_error);
+                mv2Var.accept(Integer.valueOf(i));
                 break;
             default:
-                kg7Var.b(tL_error);
+                mv2Var.accept(Integer.valueOf(i));
                 break;
         }
     }

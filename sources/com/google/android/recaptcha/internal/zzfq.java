@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-final class zzfq extends tlb implements zu4 {
+final class zzfq extends ulb implements bv4 {
     Object zza;
     double zzb;
     int zzc;
@@ -15,24 +15,24 @@ final class zzfq extends tlb implements zu4 {
     private /* synthetic */ Object zzh;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfq(zzgb zzgbVar, long j, String str, RecaptchaAction recaptchaAction, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzfq(zzgb zzgbVar, long j, String str, RecaptchaAction recaptchaAction, xy2 xy2Var) {
+        super(2, xy2Var);
         this.zzd = zzgbVar;
         this.zze = j;
         this.zzf = str;
         this.zzg = recaptchaAction;
     }
 
-    @Override // ng0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        zzfq zzfqVar = new zzfq(this.zzd, this.zze, this.zzf, this.zzg, wy2Var);
+    @Override // og0
+    public final xy2 create(Object obj, xy2 xy2Var) {
+        zzfq zzfqVar = new zzfq(this.zzd, this.zze, this.zzf, this.zzg, xy2Var);
         zzfqVar.zzh = obj;
         return zzfqVar;
     }
 
-    @Override // zu4
+    @Override // bv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfq) create((zzhk) obj, (wy2) obj2)).invokeSuspend(ffc.a);
+        return ((zzfq) create((zzhk) obj, (xy2) obj2)).invokeSuspend(gfc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:20:0x011e, code lost:
@@ -45,7 +45,7 @@ final class zzfq extends tlb implements zu4 {
     /* JADX WARN: Removed duplicated region for block: B:38:0x00d2  */
     /* JADX WARN: Removed duplicated region for block: B:43:0x00c0  */
     /* JADX WARN: Removed duplicated region for block: B:48:0x0094  */
-    @Override // ng0
+    @Override // og0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -67,7 +67,7 @@ final class zzfq extends tlb implements zu4 {
         Object zzo;
         zzyg zzygVar2;
         int i = this.zzc;
-        sz2 sz2Var = sz2.a;
+        tz2 tz2Var = tz2.a;
         try {
             switch (i) {
                 case 0:
@@ -79,13 +79,13 @@ final class zzfq extends tlb implements zu4 {
                     this.zza = zzhkVar;
                     this.zzc = 1;
                     obj = new zzhg(new zzfu(zzgbVar, j, null));
-                    if (obj != sz2Var) {
+                    if (obj != tz2Var) {
                         zzhkVar2 = zzhkVar;
                         this.zzh = zzhkVar2;
                         this.zza = null;
                         this.zzc = 2;
                         obj = ((zzhg) obj).zza(zzhkVar, this);
-                        if (obj != sz2Var) {
+                        if (obj != tz2Var) {
                             zzhkVar3 = zzhkVar2;
                             double longValue = ((Number) obj).longValue();
                             zzfpVar = this.zzd.zza;
@@ -97,14 +97,14 @@ final class zzfq extends tlb implements zu4 {
                             this.zzb = d;
                             this.zzc = 3;
                             obj = zzfpVar.zzl(str, (long) d2, this);
-                            if (obj != sz2Var) {
+                            if (obj != tz2Var) {
                                 zzhkVar4 = zzhkVar3;
                                 this.zzh = zzhkVar4;
                                 this.zza = null;
                                 this.zzb = d;
                                 this.zzc = 4;
                                 obj = ((zzhf) obj).zza(zzhkVar3, this);
-                                if (obj != sz2Var) {
+                                if (obj != tz2Var) {
                                     zzhkVar5 = zzhkVar4;
                                     zzxx zzxxVar = (zzxx) obj;
                                     zzgb zzgbVar2 = this.zzd;
@@ -120,13 +120,13 @@ final class zzfq extends tlb implements zu4 {
                                     this.zza = zzhkVar5;
                                     this.zzc = 5;
                                     obj = zzfpVar3.zzm(zzk, (long) d, this);
-                                    if (obj != sz2Var) {
+                                    if (obj != tz2Var) {
                                         zzhkVar6 = zzhkVar5;
                                         this.zzh = zzhkVar6;
                                         this.zza = null;
                                         this.zzc = 6;
                                         obj = ((zzhf) obj).zza(zzhkVar5, this);
-                                        if (obj != sz2Var) {
+                                        if (obj != tz2Var) {
                                             zzhkVar7 = zzhkVar6;
                                             zzygVar = (zzyg) obj;
                                             zzfpVar4 = this.zzd.zza;
@@ -141,7 +141,7 @@ final class zzfq extends tlb implements zu4 {
                             }
                         }
                     }
-                    return sz2Var;
+                    return tz2Var;
                 case 1:
                     zzhkVar = (zzhk) this.zza;
                     zzhkVar2 = (zzhk) this.zzh;
@@ -150,9 +150,9 @@ final class zzfq extends tlb implements zu4 {
                     this.zza = null;
                     this.zzc = 2;
                     obj = ((zzhg) obj).zza(zzhkVar, this);
-                    if (obj != sz2Var) {
+                    if (obj != tz2Var) {
                     }
-                    return sz2Var;
+                    return tz2Var;
                 case 2:
                     zzhkVar3 = (zzhk) this.zzh;
                     j4f.b(obj);
@@ -166,9 +166,9 @@ final class zzfq extends tlb implements zu4 {
                     this.zzb = d;
                     this.zzc = 3;
                     obj = zzfpVar.zzl(str2, (long) d22, this);
-                    if (obj != sz2Var) {
+                    if (obj != tz2Var) {
                     }
-                    return sz2Var;
+                    return tz2Var;
                 case 3:
                     d = this.zzb;
                     zzhkVar3 = (zzhk) this.zza;
@@ -179,9 +179,9 @@ final class zzfq extends tlb implements zu4 {
                     this.zzb = d;
                     this.zzc = 4;
                     obj = ((zzhf) obj).zza(zzhkVar3, this);
-                    if (obj != sz2Var) {
+                    if (obj != tz2Var) {
                     }
-                    return sz2Var;
+                    return tz2Var;
                 case 4:
                     d = this.zzb;
                     zzhkVar5 = (zzhk) this.zzh;
@@ -199,9 +199,9 @@ final class zzfq extends tlb implements zu4 {
                     this.zza = zzhkVar5;
                     this.zzc = 5;
                     obj = zzfpVar3.zzm(zzk2, (long) d, this);
-                    if (obj != sz2Var) {
+                    if (obj != tz2Var) {
                     }
-                    return sz2Var;
+                    return tz2Var;
                 case 5:
                     zzhkVar5 = (zzhk) this.zza;
                     zzhkVar6 = (zzhk) this.zzh;
@@ -210,9 +210,9 @@ final class zzfq extends tlb implements zu4 {
                     this.zza = null;
                     this.zzc = 6;
                     obj = ((zzhf) obj).zza(zzhkVar5, this);
-                    if (obj != sz2Var) {
+                    if (obj != tz2Var) {
                     }
-                    return sz2Var;
+                    return tz2Var;
                 case 6:
                     zzhkVar7 = (zzhk) this.zzh;
                     j4f.b(obj);
@@ -232,11 +232,11 @@ final class zzfq extends tlb implements zu4 {
                     this.zzh = zzygVar;
                     this.zza = null;
                     this.zzc = 8;
-                    if (zzhj.zzb(zzhkVar7, (zzhf) zzo, this) != sz2Var) {
+                    if (zzhj.zzb(zzhkVar7, (zzhf) zzo, this) != tz2Var) {
                         zzygVar2 = zzygVar;
                         return zzygVar2.zzj();
                     }
-                    return sz2Var;
+                    return tz2Var;
                 default:
                     zzygVar2 = (zzyg) this.zzh;
                     j4f.b(obj);

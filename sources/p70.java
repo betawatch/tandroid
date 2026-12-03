@@ -1,15 +1,13 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.Utilities;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class p70 implements xv7 {
+    public static final p70 a = new p70();
+    public static final ld4 b = ld4.c("identifier");
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class p70 extends t61 {
-    public final long e;
-
-    public p70(File file) {
-        super(file);
-        this.e = Utilities.getLastUsageFileTime(file.getAbsolutePath());
+    @Override // p54
+    public final void a(Object obj, Object obj2) {
+        ((yv7) obj2).a(b, ((la0) ((x13) obj)).a);
     }
 }

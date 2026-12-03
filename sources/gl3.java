@@ -1,40 +1,39 @@
 // default package
 
-import org.telegram.ui.FiltersSetupActivity;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gl3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ il3 b;
-    public final /* synthetic */ eg7 c;
-    public final /* synthetic */ boolean d;
+public final class gl3 extends aj4 {
+    public final /* synthetic */ sl3 I0;
 
-    public /* synthetic */ gl3(il3 il3Var, eg7 eg7Var, boolean z) {
-        this.b = il3Var;
-        this.c = eg7Var;
-        this.d = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gl3(sl3 sl3Var, Context context, stb stbVar) {
+        super(context, stbVar);
+        this.I0 = sl3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        eg7 eg7Var = this.c;
-        il3 il3Var = this.b;
-        switch (b) {
-            case 0:
-                il3Var.b.presentFragment(z ? new FiltersSetupActivity() : new gi4(eg7Var, null));
-                break;
-            default:
-                il3Var.b.getMessagesController().V4(eg7Var, !z);
-                break;
+    @Override // aj4
+    public final void g() {
+        sl3 sl3Var = this.I0;
+        if (sl3Var.getMessagesController().N3()) {
+            return;
         }
+        try {
+            performHapticFeedback(3, 1);
+        } catch (Exception unused) {
+        }
+        u31 J = c41.b0(sl3Var).J(R.raw.filter_reorder, pl.U2(qf6.a0(null, null, 2131748687, qf6.M0(2131750764, null))), qf6.M0(2131746749, null), 5000, false, new cf3(this, (byte) 9));
+        J.k(true);
+        sl3Var.q3 = J;
     }
 
-    public /* synthetic */ gl3(il3 il3Var, boolean z, eg7 eg7Var) {
-        this.b = il3Var;
-        this.d = z;
-        this.c = eg7Var;
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        this.I0.p3 = false;
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

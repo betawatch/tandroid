@@ -1,177 +1,119 @@
 // default package
 
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class bq2 implements iic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nq2 b;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class bq2 extends LinearLayout implements ptb {
+    public final stb a;
+    public final r97 b;
+    public final FrameLayout c;
+    public final ImageView d;
+    public final TextView e;
+    public final TextView f;
+    public final boolean h;
+    public boolean n;
 
-    public /* synthetic */ bq2(nq2 nq2Var, byte b) {
-        this.a = b;
-        this.b = nq2Var;
+    public bq2(stb stbVar, Context context, boolean z) {
+        super(context);
+        this.a = stbVar;
+        this.h = z;
+        setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        r97 r97Var = new r97((byte) 1);
+        this.b = r97Var;
+        frameLayout.setBackground(r97Var);
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        frameLayout.addView(imageView, sye.e(24, 24, 17));
+        LinearLayout i = ep9.i(context, 1);
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView m = op8.m(i, textView, sye.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
+        this.f = m;
+        m.setGravity(17);
+        m.setMinWidth(pl.M(20.66f));
+        m.setPadding(pl.M(6.33f), 0, pl.M(6.33f), 0);
+        m.setTextSize(1, 16.0f);
+        if (qf6.a0) {
+            addView(m, sye.j(13.33f, 0.0f));
+            addView(i, sye.q(0, -2, 1.0f, 23, 20, 0, z ? 12 : 16, 0));
+            addView(frameLayout, sye.t(28, 28, 21, 0, 0, z ? 9 : 14, 0));
+        } else {
+            addView(frameLayout, sye.t(28, 28, 19, z ? 9 : 14, 0, 0, 0));
+            addView(i, sye.q(0, -2, 1.0f, 23, z ? 12 : 16, 0, 20, 0));
+            addView(m, sye.j(0.0f, 13.33f));
+        }
+        updateColors();
+        setUnreadMode(true);
     }
 
-    @Override // iic
-    public final void a(Object obj, Object obj2) {
-        boolean z;
-        byte b = this.a;
-        boolean z2 = true;
-        byte b2 = 2;
-        int i = 0;
-        nq2 nq2Var = this.b;
-        switch (b) {
-            case 0:
-                nq2Var.z0((ArrayList) obj, true);
-                break;
-            case 1:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    np8.u((FrameLayout) nq2Var.b, nq2Var.H0, tL_error, false);
-                    break;
-                }
-                break;
-            case 2:
-                ArrayList arrayList = (ArrayList) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                nq2Var.n1.setLoading(false);
-                if (tL_error2 == null) {
-                    if (arrayList != null) {
-                        nq2Var.G1 = arrayList;
-                        if (!arrayList.isEmpty()) {
-                            nq2Var.s1.d.g3.O(false);
-                            nq2Var.j1.D(2);
-                            break;
-                        } else {
-                            wt2.v(null, 2131751862, new b41((FrameLayout) nq2Var.b, nq2Var.H0), R.raw.info, 36);
-                            break;
-                        }
-                    }
-                } else {
-                    np8.u((FrameLayout) nq2Var.b, nq2Var.H0, tL_error2, false);
-                    break;
-                }
-                break;
-            case 3:
-                int i2 = nq2.L1;
-                nq2Var.z0((ArrayList) obj, false);
-                break;
-            case 4:
-                ArrayList arrayList2 = (ArrayList) obj;
-                int i3 = nq2.L1;
-                arrayList2.add(bec.F(99, Math.min(ol.M(176.0f) + ol.m, (int) (ol.q.y * 0.25f))));
-                arrayList2.add(bec.F(0, ol.M(56.0f)));
-                String M0 = of6.M0(2131751806, null);
-                bec becVar = new bec(39);
-                becVar.d = 101;
-                becVar.m = M0;
-                becVar.A = 0;
-                becVar.M(nq2Var.m1);
-                arrayList2.add(becVar);
-                arrayList2.add(bec.C(2, of6.M0(2131751805, null)));
-                vq2 vq2Var = nq2Var.C1;
-                if (vq2Var.n && vq2Var.l == 1 && vq2Var.j.size() == 1) {
-                    arrayList2.add(bec.u(3, of6.M0(2131751861, null)));
-                    vq2Var.c(arrayList2);
-                    arrayList2.add(bec.F(5, ol.M(14.33f)));
-                } else {
-                    int i4 = vq2Var.l;
-                    if (i4 > 0) {
-                        int i5 = vq2Var.p;
-                        String M02 = i4 == i5 ? of6.M0(2131751852, null) : of6.G(i4, "CommunityPendingRequestsRow", new Object[0]);
-                        String num = i5 > 0 ? Integer.toString(i5) : null;
-                        int i6 = zp2.b;
-                        bec L = bec.L(zp2.class);
-                        L.d = 100;
-                        L.k = R.drawable.filled_requests_24;
-                        L.m = M02;
-                        L.o = num;
-                        L.C = -66560164762966547L;
-                        L.r = true;
-                        arrayList2.add(L);
-                        arrayList2.add(bec.F(5, ol.M(14.33f)));
-                    }
-                }
-                c5d v = yg7.s1(nq2Var.a).v(nq2Var.k1);
-                ArrayList arrayList3 = (ArrayList) v.e;
-                ArrayList arrayList4 = (ArrayList) v.d;
-                ArrayList arrayList5 = (ArrayList) v.c;
-                ArrayList arrayList6 = (ArrayList) v.b;
-                if (arrayList6.isEmpty()) {
-                    z = false;
-                } else {
-                    arrayList2.add(bec.u(21, of6.M0(2131751835, null)));
-                    int size = arrayList6.size();
-                    int i7 = 0;
-                    while (i7 < size) {
-                        Object obj3 = arrayList6.get(i7);
-                        i7++;
-                        arrayList2.add(rq2.i((dg7) obj3, nq2Var));
-                    }
-                    z = true;
-                }
-                if (!arrayList5.isEmpty()) {
-                    if (z) {
-                        arrayList2.add(bec.F(22, ol.M(12.0f)));
-                    }
-                    arrayList2.add(bec.u(23, of6.M0(2131751832, null)));
-                    int size2 = arrayList5.size();
-                    int i8 = 0;
-                    while (i8 < size2) {
-                        Object obj4 = arrayList5.get(i8);
-                        i8++;
-                        arrayList2.add(rq2.i((dg7) obj4, nq2Var));
-                    }
-                    z = true;
-                }
-                if (arrayList4.isEmpty()) {
-                    z2 = z;
-                } else {
-                    if (z) {
-                        arrayList2.add(bec.F(24, ol.M(12.0f)));
-                    }
-                    arrayList2.add(bec.u(25, of6.M0(2131751833, null)));
-                    int size3 = arrayList4.size();
-                    int i9 = 0;
-                    while (i9 < size3) {
-                        Object obj5 = arrayList4.get(i9);
-                        i9++;
-                        arrayList2.add(rq2.i((dg7) obj5, nq2Var));
-                    }
-                }
-                if (!arrayList3.isEmpty()) {
-                    if (z2) {
-                        arrayList2.add(bec.F(26, ol.M(12.0f)));
-                    }
-                    arrayList2.add(bec.u(27, of6.M0(2131751830, null)));
-                    int size4 = arrayList3.size();
-                    while (i < size4) {
-                        Object obj6 = arrayList3.get(i);
-                        i++;
-                        arrayList2.add(rq2.i((dg7) obj6, nq2Var));
-                    }
-                    break;
-                }
-                break;
-            default:
-                ArrayList arrayList7 = (ArrayList) obj;
-                int i10 = nq2.L1;
-                vq2 vq2Var2 = nq2Var.C1;
-                arrayList7.add(bec.F(99, (int) (ol.q.y * 0.35f)));
-                arrayList7.add(bec.F(0, ol.M(48.0f)));
-                if (ne2.w(2, nq2Var.l1)) {
-                    arrayList7.add(bec.C(1, ol.E2(ol.O2(of6.M0(2131751851, null), -1, 0, new dq2(nq2Var, b2), null), true)));
-                } else {
-                    arrayList7.add(bec.C(1, of6.M0(2131751850, null)));
-                }
-                arrayList7.add(bec.j(2, nq2Var.B1));
-                arrayList7.add(bec.u(3, of6.G(vq2Var2.l, "CommunityPendingRequestsSuggestedHeader", new Object[0])));
-                vq2Var2.c(arrayList7);
-                break;
+    public final void a(int i, int i2, int i3, CharSequence charSequence, CharSequence charSequence2, boolean z) {
+        this.c.setVisibility(i3 != 0 ? 0 : 8);
+        this.e.setTranslationX(i3 == 0 ? pl.M(2.0f) : 0.0f);
+        this.b.b(i, i2);
+        this.d.setImageResource(i3);
+        setTitle(charSequence);
+        setValue(charSequence2);
+        setUnreadMode(z);
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.G6));
+        hashSet.add(Integer.valueOf(wtb.U8));
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(this.h ? 44.0f : 50.0f), TLObject.FLAG_30));
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.e.setText(charSequence);
+    }
+
+    public void setUnreadMode(boolean z) {
+        if (this.n != z) {
+            this.n = z;
+            float f = z ? 13.0f : 16.0f;
+            TextView textView = this.f;
+            textView.setTextSize(1, f);
+            textView.setTypeface(z ? pl.o() : null);
+            int i = z ? wtb.W8 : wtb.n6;
+            stb stbVar = this.a;
+            uub.X(textView, i, stbVar);
+            textView.setBackground(z ? wtb.b0(pl.M(10.33f), wtb.v0(wtb.U8, stbVar)) : null);
         }
+    }
+
+    public void setValue(CharSequence charSequence) {
+        int i = !TextUtils.isEmpty(charSequence) ? 0 : 8;
+        TextView textView = this.f;
+        textView.setVisibility(i);
+        textView.setText(charSequence);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        int i = wtb.G6;
+        stb stbVar = this.a;
+        this.e.setTextColor(wtb.v0(i, stbVar));
+        int v0 = wtb.v0(this.n ? wtb.W8 : wtb.n6, stbVar);
+        TextView textView = this.f;
+        textView.setTextColor(v0);
+        textView.setBackground(this.n ? wtb.b0(pl.M(10.33f), wtb.v0(wtb.U8, stbVar)) : null);
+        this.b.b = stbVar != null ? stbVar.b() : wtb.I.o();
     }
 }

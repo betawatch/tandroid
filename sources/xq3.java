@@ -1,35 +1,41 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.PriorityBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class xq3 extends ThreadPoolExecutor implements AutoCloseable {
-    public final /* synthetic */ py2 a;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class xq3 {
+    public static ArrayList j;
+    public static xq3 k;
+    public static final ArrayList l = new ArrayList();
+    public static final fw m = new fw(6);
+    public ArrayList a;
+    public SparseIntArray b;
+    public ArrayList c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public boolean h;
+    public p1 i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xq3(py2 py2Var, PriorityBlockingQueue priorityBlockingQueue) {
-        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
-        this.a = py2Var;
-    }
-
-    @Override // java.util.concurrent.ThreadPoolExecutor
-    public final void beforeExecute(Thread thread, Runnable runnable) {
-        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
-        if (countDownLatch != null) {
-            try {
-                countDownLatch.await();
-            } catch (InterruptedException e) {
-                ue4.g(e, true);
-            }
+    public static void a(Runnable runnable) {
+        if (Thread.currentThread() != a.d.getLooper().getThread()) {
+            boolean z = e21.a;
+            ve4.g(new RuntimeException("wrong thread"), true);
+            return;
         }
-    }
-
-    @Override // java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.d(this);
+        if (j == null) {
+            ArrayList arrayList = l;
+            if (arrayList.isEmpty()) {
+                j = new ArrayList(100);
+            } else {
+                j = (ArrayList) en4.l(1, arrayList);
+            }
+            pl.e3(m);
+        }
+        j.add(runnable);
     }
 }

@@ -1,20 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class ia5 extends kp {
-    public final /* synthetic */ dd5 c;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public ia5(dd5 dd5Var) {
-        this.c = dd5Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class ia5 extends zc9 {
+    public final /* synthetic */ fd5 a;
+
+    public ia5(fd5 fd5Var) {
+        this.a = fd5Var;
     }
 
-    @Override // kp
-    public final int i(int i) {
-        int size = this.c.c4.e.size();
-        if (size <= 1 || size == 2) {
-            return 6;
+    @Override // zc9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
+        int S = RecyclerView.S(view);
+        if (S >= 0) {
+            rect.setEmpty();
+            ad5 ad5Var = this.a.E1;
+            int i = ad5Var.H;
+            if (S < i || S >= ad5Var.I) {
+                return;
+            }
+            int i2 = S - i;
+            int i3 = fd5.q5 ? 6 : 2;
+            int i4 = i2 % i3;
+            if (i4 == 0) {
+                rect.right = pl.M(2.0f);
+            } else if (i4 == i3 - 1) {
+                rect.left = pl.M(2.0f);
+            } else {
+                rect.left = pl.M(1.0f);
+            }
         }
-        return (size != 3 || i == 0 || i == 1) ? 3 : 6;
     }
 }

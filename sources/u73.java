@@ -1,16 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class u73 extends pd {
-    @Override // pd
-    public final int e(int i) {
-        if (i == wtb.h5) {
-            return -14277082;
-        }
-        if (i == wtb.j5 || i == wtb.H5 || i == wtb.A5) {
-            return -1;
-        }
-        return wtb.v0(i, this.S0);
+import java.io.Closeable;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class u73 implements Closeable {
+    public e29 a;
+    public oz3 b;
+    public e29 c;
+    public yc9 d;
+    public e29 e;
+    public e29 f;
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        ((nx9) this.e.get()).close();
     }
 }

@@ -1,53 +1,96 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class o61 {
-    public static final String c;
-    public static final Set d;
-    public static final o61 e;
-    public static final o61 f;
-    public final String a;
-    public final String b;
+    public static int f;
+    public InputStream a;
+    public int b;
+    public int c;
+    public int d;
+    public yk1 e;
 
-    static {
-        String a = z5f.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
-        c = a;
-        String a2 = z5f.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
-        String a3 = z5f.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
-        d = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(new q54("proto"), new q54("json"))));
-        e = new o61(a, null);
-        f = new o61(a2, a3);
+    public final int a() {
+        int i = this.d;
+        if (i == 8) {
+            this.b = this.c;
+            this.c = this.a.read();
+            i = 0;
+            this.d = 0;
+            if (this.b == -1) {
+                return -1;
+            }
+        }
+        int i2 = (this.b >> (7 - i)) & 1;
+        this.d = i + 1;
+        yk1 yk1Var = this.e;
+        char c = i2 == 0 ? '0' : '1';
+        int i3 = yk1Var.c;
+        char[] cArr = yk1Var.b;
+        if (i3 < cArr.length - 1) {
+            cArr[i3] = c;
+            yk1Var.c = i3 + 1;
+        }
+        f++;
+        return i2;
     }
 
-    public o61(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public final boolean b(String str) {
+        boolean z = a() != 0;
+        f(str, z ? "1" : "0");
+        return z;
     }
 
-    public static o61 a(byte[] bArr) {
-        String str = new String(bArr, Charset.forName("UTF-8"));
-        if (!str.startsWith("1$")) {
-            nf6.i("Version marker missing from extras");
-            return null;
+    public final long c(int i) {
+        if (i > 64) {
+            pf6.i("Can not readByte more then 64 bit");
+            return 0L;
         }
-        String[] split = str.substring(2).split("\\Q\\\\E", 2);
-        if (split.length != 2) {
-            nf6.i("Extra is not a valid encoded LegacyFlgDestination");
-            return null;
+        long j = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            j = (j << 1) | a();
         }
-        String str2 = split[0];
-        if (str2.isEmpty()) {
-            nf6.i("Missing endpoint in CCTDestination extras");
-            return null;
+        return j;
+    }
+
+    public final long d(int i, String str) {
+        long c = c(i);
+        f(str, String.valueOf(c));
+        return c;
+    }
+
+    public final int e(String str) {
+        int i = 0;
+        int i2 = 0;
+        while (a() == 0) {
+            i2++;
         }
-        String str3 = split[1];
-        return new o61(str2, str3.isEmpty() ? null : str3);
+        if (i2 > 0) {
+            i = (int) (((1 << i2) - 1) + c(i2));
+        }
+        f(str, String.valueOf(i));
+        return i;
+    }
+
+    public final void f(String str, String str2) {
+        StringBuilder sb = new StringBuilder();
+        int i = f;
+        yk1 yk1Var = this.e;
+        String valueOf = String.valueOf(i - yk1Var.c);
+        int length = 8 - valueOf.length();
+        sb.append("@".concat(valueOf));
+        for (int i2 = 0; i2 < length; i2++) {
+            sb.append(' ');
+        }
+        sb.append(str);
+        int length2 = (100 - sb.length()) - yk1Var.c;
+        for (int i3 = 0; i3 < length2; i3++) {
+            sb.append(' ');
+        }
+        sb.append(yk1Var);
+        sb.append(" (" + str2 + ")");
+        yk1Var.c = 0;
     }
 }

@@ -1,150 +1,185 @@
 // default package
 
-import android.content.res.Resources;
+import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Outline;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PointF;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.Gravity;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class zu9 extends Drawable {
-    public final Bitmap a;
-    public final BitmapShader d;
-    public float f;
-    public final int j;
-    public final int k;
-    public final byte b = 119;
-    public final Paint c = new Paint(3);
-    public final Matrix e = new Matrix();
-    public final Rect g = new Rect();
-    public final RectF h = new RectF();
-    public boolean i = true;
+public final class zu9 extends k64 {
+    public float A0;
+    private final Path B0;
+    public boolean C0;
+    public boolean D0;
+    public final um E0;
+    public final int s0;
+    public boolean t0;
+    public final um u0;
+    public final gsa v0;
+    public final TextureView w0;
+    public final Bitmap x0;
+    public final Rect y0;
+    public final Rect z0;
 
-    public zu9(Resources resources, Bitmap bitmap) {
-        int i = resources != null ? resources.getDisplayMetrics().densityDpi : ds7.p2;
-        this.a = bitmap;
-        if (bitmap == null) {
-            this.k = -1;
-            this.j = -1;
-            this.d = null;
-        } else {
-            this.j = bitmap.getScaledWidth(i);
-            this.k = bitmap.getScaledHeight(i);
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            this.d = new BitmapShader(bitmap, tileMode, tileMode);
+    public zu9(Context context, PointF pointF, gsa gsaVar, String str) {
+        super(context, pointF);
+        this.s0 = -1;
+        this.t0 = false;
+        Rect rect = new Rect();
+        this.y0 = rect;
+        this.z0 = new Rect();
+        this.A0 = 1.0f;
+        this.B0 = new Path();
+        this.C0 = true;
+        this.D0 = true;
+        k63 k63Var = k63.h;
+        this.E0 = new um(this, 0L, 350L, k63Var);
+        new Paint(1).setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        setRotation(0.0f);
+        setScale(1.0f);
+        this.v0 = gsaVar;
+        Bitmap decodeFile = BitmapFactory.decodeFile(str);
+        this.x0 = decodeFile;
+        if (decodeFile != null) {
+            this.A0 = decodeFile.getWidth() / decodeFile.getHeight();
+            rect.set(0, 0, decodeFile.getWidth(), decodeFile.getHeight());
         }
+        TextureView textureView = new TextureView(context);
+        this.w0 = textureView;
+        addView(textureView, sye.c(-1.0f, -1));
+        this.u0 = new um(this, 0L, 500L, k63Var);
+        k();
+        setWillNotDraw(false);
     }
 
-    public final void a() {
-        if (this.i) {
-            Gravity.apply(this.b, this.j, this.k, getBounds(), this.g, 0);
-            Rect rect = this.g;
-            RectF rectF = this.h;
-            rectF.set(rect);
-            BitmapShader bitmapShader = this.d;
-            if (bitmapShader != null) {
-                float f = rectF.left;
-                float f2 = rectF.top;
-                Matrix matrix = this.e;
-                matrix.setTranslate(f, f2);
-                float width = rectF.width();
-                Bitmap bitmap = this.a;
-                matrix.preScale(width / bitmap.getWidth(), rectF.height() / bitmap.getHeight());
-                bitmapShader.setLocalMatrix(matrix);
-                this.c.setShader(bitmapShader);
-            }
-            this.i = false;
-        }
+    @Override // k64
+    public final j64 a() {
+        return new b99(this, getContext());
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Bitmap bitmap = this.a;
-        if (bitmap == null) {
-            return;
-        }
-        a();
-        Paint paint = this.c;
-        if (paint.getShader() == null) {
-            canvas.drawBitmap(bitmap, (Rect) null, this.g, paint);
-            return;
-        }
-        RectF rectF = this.h;
-        float f = this.f;
-        canvas.drawRoundRect(rectF, f, f, paint);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.c.getAlpha();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final ColorFilter getColorFilter() {
-        return this.c.getColorFilter();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.k;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.j;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        Rect rect;
         Bitmap bitmap;
-        return (this.b != 119 || (bitmap = this.a) == null || bitmap.hasAlpha() || this.c.getAlpha() < 255 || this.f > 0.05f) ? -3 : -1;
+        if (!this.C0) {
+            return false;
+        }
+        if (view != this.w0) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        float d = this.u0.d(this.t0);
+        canvas.scale(1.0f - (d * 2.0f), 1.0f, getMeasuredWidth() / 2.0f, 0.0f);
+        canvas.skew(0.0f, en4.y(1.0f, d, 4.0f * d, 0.25f));
+        float d2 = this.E0.d(this.D0);
+        float width = (view.getWidth() / 2.0f) + view.getX();
+        float height = (view.getHeight() / 2.0f) + view.getY();
+        float min = Math.min(view.getWidth() / 2.0f, view.getHeight() / 2.0f);
+        Rect rect2 = this.y0;
+        Rect rect3 = this.z0;
+        Bitmap bitmap2 = this.x0;
+        if (d2 < 1.0f) {
+            bitmap = bitmap2;
+            rect = rect3;
+            canvas.saveLayerAlpha(view.getX(), view.getY(), view.getX() + view.getWidth(), view.getY() + view.getHeight(), 128, 31);
+            this.B0.rewind();
+            this.B0.addCircle(width, height, min, Path.Direction.CW);
+            canvas.clipPath(this.B0);
+            if (bitmap != null) {
+                rect.set(0, 0, view.getWidth(), view.getHeight());
+                canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
+            }
+            super.drawChild(canvas, view, j);
+            canvas.restore();
+        } else {
+            rect = rect3;
+            bitmap = bitmap2;
+        }
+        canvas.save();
+        this.B0.rewind();
+        this.B0.addCircle(width, height, min * d2, Path.Direction.CW);
+        canvas.clipPath(this.B0);
+        if (bitmap != null) {
+            rect.set(0, 0, view.getWidth(), view.getHeight());
+            canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
+        }
+        boolean drawChild = ((getParent() instanceof d64) && ((d64) getParent()).a) ? true : super.drawChild(canvas, view, j);
+        canvas.restore();
+        canvas.restore();
+        return drawChild;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void getOutline(Outline outline) {
-        a();
-        outline.setRoundRect(this.g, this.f);
+    public int getAnchor() {
+        return this.s0;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.i = true;
+    public gsa getBaseSize() {
+        return this.v0;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        Paint paint = this.c;
-        if (i != paint.getAlpha()) {
-            paint.setAlpha(i);
-            invalidateSelf();
+    @Override // k64
+    public jb9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new jb9();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float M = (pl.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        float M2 = (pl.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float e = ep9.e(M, 2.0f, getPositionX(), scaleX);
+        return new jb9(e, ep9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+    }
+
+    @Override // k64
+    public final void k() {
+        gsa gsaVar = this.v0;
+        float f = gsaVar.a / 2.0f;
+        float f2 = gsaVar.b / 2.0f;
+        setX(getPositionX() - f);
+        setY(getPositionY() - f2);
+        m();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        TextureView textureView = this.w0;
+        if (textureView != null) {
+            int measuredHeight = ((i4 - i2) - textureView.getMeasuredHeight()) / 2;
+            int measuredWidth = ((i3 - i) - textureView.getMeasuredWidth()) / 2;
+            textureView.layout(measuredWidth, measuredHeight, textureView.getMeasuredWidth() + measuredWidth, textureView.getMeasuredHeight() + measuredHeight);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        invalidateSelf();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        gsa gsaVar = this.v0;
+        int i3 = (int) gsaVar.a;
+        int i4 = (int) gsaVar.b;
+        TextureView textureView = this.w0;
+        if (textureView != null) {
+            float f = this.A0;
+            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(f >= 1.0f ? (int) (f * i4) : i3, TLObject.FLAG_30);
+            float f2 = this.A0;
+            textureView.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(f2 >= 1.0f ? i4 : (int) (i3 / f2), TLObject.FLAG_30));
+        }
+        setMeasuredDimension(i3, i4);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setDither(boolean z) {
-        this.c.setDither(z);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setFilterBitmap(boolean z) {
-        this.c.setFilterBitmap(z);
-        invalidateSelf();
+    public void setDraw(boolean z) {
+        if (this.C0 != z) {
+            this.C0 = z;
+            invalidate();
+        }
     }
 }

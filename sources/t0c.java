@@ -1,14 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public enum t0c extends p2c {
+public enum t0c extends q2c {
     public t0c() {
-        super("ScriptDataDoubleEscapeStart", 27);
+        super("ScriptDataEscapedEndTagName", 26);
     }
 
-    @Override // p2c
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        p2c.a(zzbVar, jl1Var, p2c.S, p2c.L);
+    @Override // q2c
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        q2c.b(a0cVar, kl1Var, q2c.L);
     }
 }

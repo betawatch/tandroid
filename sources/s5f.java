@@ -2,15 +2,15 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class s5f {
-    public final zj7 a(bk7 bk7Var) {
-        ByteBuffer byteBuffer = bk7Var.c;
+    public final ak7 a(ck7 ck7Var) {
+        ByteBuffer byteBuffer = ck7Var.c;
         byteBuffer.getClass();
         v2f.f(byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0);
-        return b(bk7Var, byteBuffer);
+        return b(ck7Var, byteBuffer);
     }
 
-    public abstract zj7 b(bk7 bk7Var, ByteBuffer byteBuffer);
+    public abstract ak7 b(ck7 ck7Var, ByteBuffer byteBuffer);
 }

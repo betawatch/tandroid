@@ -1,116 +1,69 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.FrameLayout;
+import android.graphics.Rect;
+import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class xr0 extends l95 {
-    public final /* synthetic */ byte Q;
-    public final /* synthetic */ KeyEvent.Callback R;
+public final class xr0 extends zc9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ es0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xr0(mab mabVar) {
-        super(5);
-        this.Q = (byte) 4;
-        this.R = mabVar;
-    }
-
-    @Override // u86
-    public final boolean X0() {
-        switch (this.Q) {
-            case 4:
-                return ((mab) this.R).M1 != null && of6.a0;
-            default:
-                return super.X0();
-        }
-    }
-
-    @Override // l95, u86, zc9
-    public final void a0(dj2 dj2Var, ld9 ld9Var) {
-        switch (this.Q) {
-            case 3:
-                super.a0(dj2Var, ld9Var);
-                rw4 rw4Var = (rw4) this.R;
-                if (rw4Var.V) {
-                    rw4Var.V = false;
-                    rw4Var.a();
-                    break;
-                }
-                break;
-            default:
-                super.a0(dj2Var, ld9Var);
-                break;
-        }
-    }
-
-    @Override // u86, zc9
-    public final boolean e() {
-        switch (this.Q) {
-            case 2:
-                return !((ChatAttachAlertPhotoLayout) this.R).b1 && super.e();
-            default:
-                return super.e();
-        }
-    }
-
-    @Override // l95, u86, zc9
-    public final int n0(int i, dj2 dj2Var, ld9 ld9Var) {
-        switch (this.Q) {
-            case 0:
-                if (((ds0) this.R).b) {
-                    i = 0;
-                }
-                return super.n0(i, dj2Var, ld9Var);
-            default:
-                return super.n0(i, dj2Var, ld9Var);
-        }
+    public /* synthetic */ xr0(es0 es0Var, byte b) {
+        this.a = b;
+        this.b = es0Var;
     }
 
     @Override // zc9
-    public final void u0(RecyclerView recyclerView, ld9 ld9Var, int i) {
-        switch (this.Q) {
-            case 1:
-                s32 s32Var = new s32(this, recyclerView.getContext());
-                s32Var.a = i;
-                v0(s32Var);
-                break;
-            case 2:
-                z62 z62Var = new z62(this, recyclerView.getContext());
-                z62Var.a = i;
-                v0(z62Var);
-                break;
-            default:
-                super.u0(recyclerView, ld9Var, i);
-                break;
-        }
-    }
-
-    @Override // l95, u86, zc9
-    public final boolean x0() {
-        switch (this.Q) {
+    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
+        byte b = this.a;
+        es0 es0Var = this.b;
+        switch (b) {
             case 0:
-            case 1:
-            case 2:
-                return false;
+                if (!(view instanceof yoa)) {
+                    rect.left = 0;
+                    rect.top = 0;
+                    rect.bottom = 0;
+                    rect.right = 0;
+                    break;
+                } else {
+                    yoa yoaVar = (yoa) view;
+                    es0Var.f.getClass();
+                    int S = RecyclerView.S(yoaVar);
+                    int i = es0Var.h.J;
+                    yoaVar.b0 = S < i;
+                    int i2 = S % i;
+                    yoaVar.W = i2 == 0;
+                    yoaVar.a0 = i2 == i - 1;
+                    rect.left = 0;
+                    rect.top = 0;
+                    rect.bottom = 0;
+                    rect.right = 0;
+                    break;
+                }
             default:
-                return super.x0();
+                if (!(view instanceof yoa)) {
+                    rect.left = 0;
+                    rect.top = 0;
+                    rect.bottom = 0;
+                    rect.right = 0;
+                    break;
+                } else {
+                    yoa yoaVar2 = (yoa) view;
+                    es0Var.r.getClass();
+                    int S2 = RecyclerView.S(yoaVar2);
+                    int i3 = es0Var.s.J;
+                    yoaVar2.b0 = S2 < i3;
+                    int i4 = S2 % i3;
+                    yoaVar2.W = i4 == 0;
+                    yoaVar2.a0 = i4 == i3 - 1;
+                    rect.left = 0;
+                    rect.top = 0;
+                    rect.bottom = 0;
+                    rect.right = 0;
+                    break;
+                }
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xr0(FrameLayout frameLayout, byte b) {
-        super(3);
-        this.Q = b;
-        this.R = frameLayout;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xr0(k22 k22Var, int i, byte b) {
-        super(i);
-        this.Q = b;
-        this.R = k22Var;
     }
 }

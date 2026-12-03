@@ -1,23 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class x84 {
-    public final /* synthetic */ d94 a;
-
-    public x84(d94 d94Var) {
-        this.a = d94Var;
-    }
-
-    public final void a() {
-        d94 d94Var = this.a;
-        if (!d94Var.M) {
-            if (d94Var.U) {
-                d94Var.T.getClass();
-            } else if (!d94Var.k0) {
-                return;
-            }
-        }
-        d94Var.h.h(2);
-    }
+public final /* synthetic */ class x84 {
+    public final /* synthetic */ e94 a;
 }

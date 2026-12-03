@@ -5,7 +5,7 @@ import android.util.SparseIntArray;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class utb {
     public int a;
@@ -30,7 +30,7 @@ public final class utb {
     public String v;
     public TLRPC.InputFile w;
     public TLRPC.InputFile x;
-    public qtb y;
+    public rtb y;
     public boolean z;
     public int n = 45;
     public String o = "";
@@ -56,7 +56,7 @@ public final class utb {
         if (i == 0) {
             return 0;
         }
-        return Color.argb(ds7.d4, i2 / i, i3 / i, i4 / i);
+        return Color.argb(es7.d4, i2 / i, i3 / i, i4 / i);
     }
 
     public static int c(SparseIntArray sparseIntArray, int i) {
@@ -92,7 +92,7 @@ public final class utb {
         if (f2 <= 0.0f) {
             fArr[0] = f;
         }
-        fArr[1] = ttb.f(f2, 0.6f, 1.0f, 0.0f);
+        fArr[1] = ep9.y(f2, 0.6f, 1.0f, 0.0f);
         fArr[2] = Math.max(0.0f, Math.min(1.0f, fArr[2] - 0.05f));
         return Color.HSVToColor(30, fArr);
     }
@@ -171,9 +171,9 @@ public final class utb {
             if (i15 == 0) {
                 i15 = wtb.hm[i14];
             }
-            int F0 = ol.F0(i13, wtb.D(N0, N02, i15, o, i15));
+            int F0 = pl.F0(i13, wtb.D(N0, N02, i15, o, i15));
             i = 1;
-            int F02 = ol.F0(i13, this.f);
+            int F02 = pl.F0(i13, this.f);
             char c2 = 2;
             int i16 = this.g;
             f = 0.705f;
@@ -181,12 +181,12 @@ public final class utb {
             i2 = 0;
             int i18 = this.f;
             if (i16 != 0) {
-                int x0 = ol.x0(ol.x0(i17, i18), this.g);
+                int x0 = pl.x0(pl.x0(i17, i18), this.g);
                 int i19 = this.h;
                 if (i19 != 0) {
-                    x0 = ol.x0(x0, i19);
+                    x0 = pl.x0(x0, i19);
                 }
-                M1 = ol.B(x0) > 0.705f;
+                M1 = pl.B(x0) > 0.705f;
             } else {
                 M1 = wtb.M1(i17, i18);
             }
@@ -202,7 +202,7 @@ public final class utb {
             N03[2] = f2;
             c = c2;
             if (f2 >= 0.3f) {
-                i13 = Color.HSVToColor(ds7.d4, N03);
+                i13 = Color.HSVToColor(es7.d4, N03);
                 c = c2;
             }
         }
@@ -263,12 +263,12 @@ public final class utb {
             int i28 = this.g;
             int i29 = this.e;
             if (i28 != 0) {
-                int x02 = ol.x0(ol.x0(i29, i4), this.g);
+                int x02 = pl.x0(pl.x0(i29, i4), this.g);
                 int i30 = this.h;
                 if (i30 != 0) {
-                    x02 = ol.x0(x02, i30);
+                    x02 = pl.x0(x02, i30);
                 }
-                i5 = ol.B(x02) > f ? i : i2;
+                i5 = pl.B(x02) > f ? i : i2;
             } else {
                 i5 = wtb.M1(i29, i4);
             }
@@ -341,7 +341,7 @@ public final class utb {
         }
         if (i3 != 0) {
             int i31 = wtb.Ec;
-            if (ol.F0(-1, sparseIntArray2.indexOfKey(i31) >= 0 ? sparseIntArray2.get(i31) : i2) < 5000) {
+            if (pl.F0(-1, sparseIntArray2.indexOfKey(i31) >= 0 ? sparseIntArray2.get(i31) : i2) < 5000) {
                 i3 = i2;
             }
         }
@@ -448,16 +448,16 @@ public final class utb {
                 float f5 = fArr[i2];
                 if (f5 > 45.0f) {
                 }
-                fArr[i] = ttb.f(f4, 0.6f, 1.0f, 0.0f);
+                fArr[i] = ep9.y(f4, 0.6f, 1.0f, 0.0f);
                 float f6 = fArr[c];
                 fArr[c] = Math.max(0.0f, Math.min(1.0f, f6 - (f6 <= 0.7f ? 0.25f : 0.125f)));
-                sparseIntArray2.put(i44, wtb.v(i41, Color.HSVToColor(ds7.d4, fArr)));
+                sparseIntArray2.put(i44, wtb.v(i41, Color.HSVToColor(es7.d4, fArr)));
             }
             fArr[i2] = f3;
-            fArr[i] = ttb.f(f4, 0.6f, 1.0f, 0.0f);
+            fArr[i] = ep9.y(f4, 0.6f, 1.0f, 0.0f);
             float f62 = fArr[c];
             fArr[c] = Math.max(0.0f, Math.min(1.0f, f62 - (f62 <= 0.7f ? 0.25f : 0.125f)));
-            sparseIntArray2.put(i44, wtb.v(i41, Color.HSVToColor(ds7.d4, fArr)));
+            sparseIntArray2.put(i44, wtb.v(i41, Color.HSVToColor(es7.d4, fArr)));
         }
         Color.colorToHSV(wtb.x0(sparseIntArray2, wtb.n6, null), fArr);
         float f7 = fArr[i2];
@@ -505,12 +505,12 @@ public final class utb {
             if (f8 > 0.0f) {
                 float f9 = fArr[c];
                 if (f9 < 1.0f && f9 > 0.0f) {
-                    fArr[i] = ttb.f(f8, 0.28f, 1.0f, 0.0f);
-                    fArr[c] = ttb.f(fArr[c], -0.1f, 1.0f, 0.0f);
+                    fArr[i] = ep9.y(f8, 0.28f, 1.0f, 0.0f);
+                    fArr[c] = ep9.y(fArr[c], -0.1f, 1.0f, 0.0f);
                     i52 = 32;
                 }
             }
-            fArr[c] = ttb.f(fArr[c], -0.2f, 1.0f, 0.0f);
+            fArr[c] = ep9.y(fArr[c], -0.2f, 1.0f, 0.0f);
             i52 = 32;
         }
         sparseIntArray2.put(i54, Color.HSVToColor(i52, fArr));
@@ -520,11 +520,11 @@ public final class utb {
     }
 
     public final int e(int i, int i2, boolean z) {
-        int f = lo2.f(0.25f, i, i2);
+        int f = mo2.f(0.25f, i, i2);
         float[] fArr = this.A;
         Color.colorToHSV(f, fArr);
         fArr[1] = Math.max(0.0f, Math.min(1.0f, fArr[1] - 0.1f));
-        fArr[2] = ttb.f(fArr[2], z ? 0.1f : 0.0f, 1.0f, 0.0f);
+        fArr[2] = ep9.y(fArr[2], z ? 0.1f : 0.0f, 1.0f, 0.0f);
         return Color.HSVToColor(51, fArr);
     }
 
@@ -568,12 +568,12 @@ public final class utb {
             float f3 = fArr[0];
             if (f3 > 45.0f) {
             }
-            fArr[1] = ttb.f(f2, fArr[2] <= 0.85f ? 0.25f : 0.45f, 1.0f, 0.0f);
+            fArr[1] = ep9.y(f2, fArr[2] <= 0.85f ? 0.25f : 0.45f, 1.0f, 0.0f);
             fArr[2] = Math.max(0.0f, Math.min(1.0f, fArr[2] - 0.15f));
             return Color.HSVToColor(80, fArr);
         }
         fArr[0] = f;
-        fArr[1] = ttb.f(f2, fArr[2] <= 0.85f ? 0.25f : 0.45f, 1.0f, 0.0f);
+        fArr[1] = ep9.y(f2, fArr[2] <= 0.85f ? 0.25f : 0.45f, 1.0f, 0.0f);
         fArr[2] = Math.max(0.0f, Math.min(1.0f, fArr[2] - 0.15f));
         return Color.HSVToColor(80, fArr);
     }

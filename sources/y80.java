@@ -1,46 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class y80 {
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
-    public k90 j;
-    public f90 k;
-    public c90 l;
-    public byte m;
+public final class y80 extends sr2 {
+    public final ta0 a;
 
-    public final z80 a() {
-        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
-            return new z80(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
+    public y80(ta0 ta0Var) {
+        rr2 rr2Var = rr2.a;
+        this.a = ta0Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" sdkVersion");
+        if (!(obj instanceof sr2)) {
+            return false;
         }
-        if (this.b == null) {
-            sb.append(" gmpAppId");
+        if (!this.a.equals(((y80) ((sr2) obj)).a)) {
+            return false;
         }
-        if ((this.m & 1) == 0) {
-            sb.append(" platform");
-        }
-        if (this.d == null) {
-            sb.append(" installationUuid");
-        }
-        if (this.h == null) {
-            sb.append(" buildVersion");
-        }
-        if (this.i == null) {
-            sb.append(" displayVersion");
-        }
-        jnb.g(wt2.o("Missing required properties:", sb));
-        return null;
+        Object obj2 = rr2.a;
+        return obj2.equals(obj2);
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ rr2.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + rr2.a + "}";
     }
 }

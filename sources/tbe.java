@@ -26,7 +26,7 @@ public abstract class tbe {
             i3 = i6 << 8;
         } else {
             if (i5 != 2) {
-                u95.g();
+                w95.h();
                 return 0;
             }
             int i7 = bArr[i];

@@ -1,49 +1,59 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
-import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
+import android.content.Context;
+import java.nio.ByteBuffer;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class hlc implements g93 {
-    public final ExtendedDefaultDataSource a;
-    public final long b;
+public final class hlc extends oe3 {
+    public final /* synthetic */ mlc d;
 
-    public hlc(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
-        this.a = extendedDefaultDataSource;
-        this.b = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hlc(mlc mlcVar, Context context) {
+        super(context);
+        this.d = mlcVar;
     }
 
-    @Override // g93
-    public final void addTransferListener(s8c s8cVar) {
-        this.a.addTransferListener(s8cVar);
-    }
-
-    @Override // g93
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override // g93
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override // g93
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override // g93
-    public final long open(m93 m93Var) {
-        l93 a = m93Var.a();
-        a.e = m93Var.e + this.b;
-        return this.a.open(a.a());
-    }
-
-    @Override // y83
-    public final int read(byte[] bArr, int i, int i2) {
-        return this.a.read(bArr, i, i2);
+    /* JADX WARN: Type inference failed for: r11v3, types: [float[], java.io.Serializable] */
+    @Override // oe3
+    public final jc3 b(Context context) {
+        a40 a40Var = new a40(context, (byte) 2);
+        vr9 vr9Var = new vr9();
+        vr9Var.f = this.d;
+        wr4 wr4Var = new wr4();
+        wr4Var.d = new float[0];
+        wr4Var.e = (byte) 3;
+        wr4Var.c = new float[513];
+        wr4Var.a = new float[1024];
+        wr4Var.b = new float[1024];
+        int[] iArr = new int[1024];
+        wr4Var.f = iArr;
+        iArr[0] = 0;
+        int i = 512;
+        int i2 = 1;
+        while (i2 < 1024) {
+            for (int i3 = 0; i3 < i2; i3++) {
+                int[] iArr2 = wr4Var.f;
+                iArr2[i3 + i2] = iArr2[i3] + i;
+            }
+            i2 <<= 1;
+            i >>= 1;
+        }
+        wr4Var.g = new float[1024];
+        wr4Var.h = new float[1024];
+        for (int i4 = 0; i4 < 1024; i4++) {
+            double d = (-3.1415927f) / i4;
+            wr4Var.g[i4] = (float) Math.sin(d);
+            wr4Var.h[i4] = (float) Math.cos(d);
+        }
+        vr9Var.c = wr4Var;
+        vr9Var.d = new float[1024];
+        vr9Var.a = 0;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(TLObject.FLAG_13);
+        vr9Var.e = allocateDirect;
+        allocateDirect.position(0);
+        a40Var.d = new p17(new n30[]{new xpb(vr9Var)});
+        return a40Var.b();
     }
 }

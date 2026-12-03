@@ -1,119 +1,41 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class sd0 implements ea4 {
-    public final /* synthetic */ byte a;
-    public final c38 b;
-    public final asa c;
+public final class sd0 implements nd0 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    public sd0(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new c38(4);
-                this.c = new asa(-1, -1, "image/webp");
-                break;
-            default:
-                this.b = new c38(4);
-                this.c = new asa(-1, -1, "image/avif");
-                break;
+    public sd0(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+    }
+
+    public final int a() {
+        int i = this.a;
+        if (i == 1935960438) {
+            return 2;
         }
-    }
-
-    @Override // ea4
-    public final ea4 a() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override // ea4
-    public final int b(fa4 fa4Var, t21 t21Var) {
-        byte b = this.a;
-        asa asaVar = this.c;
-        switch (b) {
+        if (i == 1935963489) {
+            return 1;
         }
-        return asaVar.b(fa4Var, t21Var);
-    }
-
-    @Override // ea4
-    public final boolean c(fa4 fa4Var) {
-        byte b = this.a;
-        c38 c38Var = this.b;
-        switch (b) {
-            case 0:
-                bd3 bd3Var = (bd3) fa4Var;
-                bd3Var.a(4, false);
-                c38Var.K(4);
-                bd3Var.d(c38Var.a, 0, 4, false);
-                if (c38Var.C() == 1718909296) {
-                    c38Var.K(4);
-                    bd3Var.d(c38Var.a, 0, 4, false);
-                    if (c38Var.C() == 1635150182) {
-                    }
-                }
-                break;
-            default:
-                c38Var.K(4);
-                bd3 bd3Var2 = (bd3) fa4Var;
-                bd3Var2.d(c38Var.a, 0, 4, false);
-                if (c38Var.C() == 1380533830) {
-                    bd3Var2.a(4, false);
-                    c38Var.K(4);
-                    bd3Var2.d(c38Var.a, 0, 4, false);
-                    if (c38Var.C() == 1464156752) {
-                    }
-                }
-                break;
+        if (i == 1937012852) {
+            return 3;
         }
-        return false;
+        amd.f("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(i));
+        return -1;
     }
 
-    @Override // ea4
-    public final void d(long j, long j2) {
-        byte b = this.a;
-        asa asaVar = this.c;
-        switch (b) {
-            case 0:
-                asaVar.d(j, j2);
-                break;
-            default:
-                asaVar.d(j, j2);
-                break;
-        }
-    }
-
-    @Override // ea4
-    public final List e() {
-        byte b = this.a;
-        gs5 gs5Var = is5.b;
-        return se9.e;
-    }
-
-    @Override // ea4
-    public final void f(ga4 ga4Var) {
-        byte b = this.a;
-        asa asaVar = this.c;
-        switch (b) {
-            case 0:
-                asaVar.f(ga4Var);
-                break;
-            default:
-                asaVar.f(ga4Var);
-                break;
-        }
-    }
-
-    @Override // ea4
-    public final void release() {
-        byte b = this.a;
-    }
-
-    private final void g() {
-    }
-
-    private final void h() {
+    @Override // nd0
+    public final int getType() {
+        return 1752331379;
     }
 }

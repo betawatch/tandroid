@@ -1,6 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ct4 extends bt4 {
+public final class ct4 implements at4 {
+    public final /* synthetic */ dt4 a;
+
+    public ct4(dt4 dt4Var) {
+        this.a = dt4Var;
+    }
+
+    @Override // at4
+    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
+        boolean U;
+        dt4 dt4Var = this.a;
+        ArrayList arrayList3 = dt4Var.n;
+        if (dt4.K(2)) {
+            Log.v("FragmentManager", "FragmentManager has the following pending actions inside of prepareBackStackState: " + dt4Var.a);
+        }
+        if (dt4Var.d.isEmpty()) {
+            Log.i("FragmentManager", "Ignoring call to start back stack pop because the back stack is empty.");
+            U = false;
+        } else {
+            ie0 ie0Var = (ie0) a10.g(1, dt4Var.d);
+            dt4Var.h = ie0Var;
+            ArrayList arrayList4 = ie0Var.a;
+            int size = arrayList4.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList4.get(i);
+                i++;
+                as4 as4Var = ((tt4) obj).b;
+                if (as4Var != null) {
+                    as4Var.y = true;
+                }
+            }
+            U = dt4Var.U(arrayList, arrayList2, -1, 0);
+        }
+        if (!arrayList3.isEmpty() && arrayList.size() > 0) {
+            ((Boolean) arrayList2.get(arrayList.size() - 1)).getClass();
+            LinkedHashSet linkedHashSet = new LinkedHashSet();
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                linkedHashSet.addAll(dt4.F((ie0) obj2));
+            }
+            int size3 = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size3) {
+                Object obj3 = arrayList3.get(i3);
+                i3++;
+                if (obj3 != null) {
+                    rkc.c();
+                    return false;
+                }
+                Iterator it = linkedHashSet.iterator();
+                if (it.hasNext()) {
+                    throw null;
+                }
+            }
+        }
+        return U;
+    }
 }

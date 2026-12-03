@@ -1,19 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.io.Serializable;
+import java.util.List;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public enum wo8 extends ap8 {
-    public wo8() {
-        super("ALWAYS_TRUE", 0);
+public final class wo8 implements vo8, Serializable {
+    public final List a;
+
+    public wo8(List list) {
+        this.a = list;
     }
 
-    @Override // uo8
+    @Override // vo8
     public final boolean apply(Object obj) {
-        return true;
+        int i = 0;
+        while (true) {
+            List list = this.a;
+            if (i >= list.size()) {
+                return true;
+            }
+            if (!((vo8) list.get(i)).apply(obj)) {
+                return false;
+            }
+            i++;
+        }
     }
 
-    @Override // java.lang.Enum
+    public final boolean equals(Object obj) {
+        if (obj instanceof wo8) {
+            return this.a.equals(((wo8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 306654252;
+    }
+
     public final String toString() {
-        return "Predicates.alwaysTrue()";
+        StringBuilder sb = new StringBuilder("Predicates.and(");
+        boolean z = true;
+        for (Object obj : this.a) {
+            if (!z) {
+                sb.append(',');
+            }
+            sb.append(obj);
+            z = false;
+        }
+        sb.append(')');
+        return sb.toString();
     }
 }

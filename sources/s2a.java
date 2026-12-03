@@ -1,16 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class s2a extends yd3 {
-    public final /* synthetic */ yk3 F;
+import android.app.Activity;
 
-    public s2a(yk3 yk3Var) {
-        this.F = yk3Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class s2a extends rn3 {
+    public final /* synthetic */ sl3 J0;
+    public final /* synthetic */ Activity K0;
+    public final /* synthetic */ zk3 L0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s2a(zk3 zk3Var, Activity activity, sl3 sl3Var, int i, int i2, zd3 zd3Var, boolean z, sl3 sl3Var2, Activity activity2) {
+        super(activity, sl3Var, i, i2, zd3Var, z);
+        this.L0 = zk3Var;
+        this.J0 = sl3Var2;
+        this.K0 = activity2;
     }
 
-    @Override // yd3
-    public final void P(od9 od9Var) {
-        this.F.invalidate();
+    @Override // sc9
+    public final void f() {
+        s1a s1aVar;
+        int i = this.C0;
+        super.f();
+        zk3 zk3Var = this.L0;
+        if (!zk3Var.L0 && (s1aVar = zk3Var.b0) != null) {
+            s1aVar.z0(0);
+            zk3Var.L0 = true;
+        }
+        if (b() != 0 || i == 0 || this.E0 > 0) {
+            return;
+        }
+        zk3Var.c0.e(false, false);
     }
 }

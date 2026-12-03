@@ -1,98 +1,116 @@
 // default package
 
-import android.util.Log;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.utils.twidget.x;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class z6d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class z6d {
+    public long A;
+    public boolean B;
+    public boolean C;
+    public int D;
+    public int E;
+    public int F;
+    public int G;
+    public double H;
+    public double I;
+    public double J;
+    public long K;
+    public boolean L;
+    public int M;
+    public boolean N;
+    public final Runnable O;
+    public final String a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
+    public final boolean i;
+    public final boolean j;
+    public final boolean k;
+    public final long l;
+    public final String m;
+    public final long n;
+    public final boolean o;
+    public qs0 p;
+    public String q;
+    public String r;
+    public long s;
+    public TLRPC.TL_messageMediaWidget t;
+    public String u;
+    public j7d v;
+    public xr9 w;
+    public final ArrayList x;
+    public xr9 y;
+    public int z;
 
-    public /* synthetic */ z6d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public z6d(String str, int i, long j, int i2, long j2, TLRPC.TL_messageMediaWidget tL_messageMediaWidget, boolean z) {
+        this.x = new ArrayList();
+        this.O = new y6d(this, (byte) 0);
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
+        this.n = j2;
+        this.e = Math.max(0, tL_messageMediaWidget.width);
+        this.f = Math.max(0, tL_messageMediaWidget.height);
+        this.g = tL_messageMediaWidget.payload;
+        this.k = z;
+        boolean z2 = !z && tL_messageMediaWidget.is_copy;
+        this.h = z2;
+        this.i = !z && tL_messageMediaWidget.can_query && i2 > 0;
+        this.j = !z && tL_messageMediaWidget.background_query && i2 > 0;
+        this.l = tL_messageMediaWidget.widget_id;
+        String str2 = null;
+        if (!z && !z2) {
+            if (vh3.D(j)) {
+                str2 = "private";
+            } else {
+                TLRPC.Chat M0 = ah7.s1(i).M0(Long.valueOf(-j));
+                if (M0 != null) {
+                    str2 = !oe2.T(M0) ? "group" : M0.megagroup ? "supergroup" : "channel";
+                }
+            }
+        }
+        this.m = str2;
+        this.t = tL_messageMediaWidget;
+        this.q = c7d.D(tL_messageMediaWidget.chat_data);
+        this.r = c7d.D(tL_messageMediaWidget.public_data);
+        this.s = tL_messageMediaWidget.public_data_hash;
+        this.o = false;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x005f, code lost:
-    
-        if (r1.l != false) goto L23;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x00bb  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x00bf  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        x6d x6dVar;
-        TLRPC.TL_messages_getWidgetPublicData tL_messages_getWidgetPublicData;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                a7d a7dVar = (a7d) obj;
-                int i = a7dVar.a;
-                long j = a7dVar.c;
-                for (x6d x6dVar2 : b7d.a.values()) {
-                    if (x6dVar2.b == i && !x6dVar2.k && x6dVar2.z != 0) {
-                        if (j != 0) {
-                            x6dVar = (x6dVar2.o && x6dVar2.n == j) ? x6dVar2 : null;
-                        } else if (x6dVar2.l == a7dVar.b && x6dVar2.d > 0) {
-                        }
-                        if (x6dVar != null) {
-                            b7d.F();
-                            return;
-                        }
-                        int i2 = x6dVar.b;
-                        if (j != 0) {
-                            TL_bots.getProfileWidgetPublicData getprofilewidgetpublicdata = new TL_bots.getProfileWidgetPublicData();
-                            getprofilewidgetpublicdata.bot = yg7.s1(i2).o1(j);
-                            getprofilewidgetpublicdata.hash = a7dVar.d;
-                            tL_messages_getWidgetPublicData = getprofilewidgetpublicdata;
-                        } else {
-                            TLRPC.TL_messages_getWidgetPublicData tL_messages_getWidgetPublicData2 = new TLRPC.TL_messages_getWidgetPublicData();
-                            tL_messages_getWidgetPublicData2.peer = yg7.s1(i2).j1(x6dVar.c);
-                            tL_messages_getWidgetPublicData2.msg_id = x6dVar.d;
-                            tL_messages_getWidgetPublicData2.hash = a7dVar.d;
-                            tL_messages_getWidgetPublicData = tL_messages_getWidgetPublicData2;
-                        }
-                        a7dVar.f = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getWidgetPublicData, new hv9(a7dVar, (byte) 28));
-                        return;
-                    }
-                }
-                if (x6dVar != null) {
-                }
-                break;
-            case 1:
-                e7d e7dVar = (e7d) obj;
-                synchronized (e7dVar.E.a) {
-                    if (!e7dVar.n && e7dVar.e <= 0) {
-                        if (e7dVar.E.r() <= 1) {
-                            x xVar = e7dVar.E;
-                            if (xVar.k) {
-                                break;
-                            }
-                        }
-                        e7dVar.E.o(e7dVar);
-                        e7dVar.E.u();
-                        return;
-                    }
-                    return;
-                }
-            case 2:
-                v9d v9dVar = (v9d) obj;
-                Log.w("FirebaseMessaging", "Service took too long to process intent: " + v9dVar.a.getAction() + " finishing.");
-                v9dVar.b.trySetResult(null);
-                return;
-            default:
-                gea geaVar = (gea) obj;
-                ((mx9) geaVar.d).f(new dzb(geaVar, (byte) 27));
-                return;
-        }
+    public final String a() {
+        long j = this.c;
+        return c7d.C(this.b, this.d, j);
+    }
+
+    public z6d(String str, int i, long j, TL_bots.TL_botProfileWidget tL_botProfileWidget) {
+        this.x = new ArrayList();
+        this.O = new y6d(this, (byte) 0);
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = 0;
+        this.n = j;
+        this.e = 0;
+        this.f = 0;
+        this.g = tL_botProfileWidget.payload;
+        this.k = false;
+        this.h = false;
+        this.i = tL_botProfileWidget.can_query;
+        this.j = tL_botProfileWidget.background_query;
+        this.l = 0L;
+        this.m = null;
+        this.t = null;
+        this.q = c7d.D(tL_botProfileWidget.chat_data);
+        this.r = c7d.D(tL_botProfileWidget.public_data);
+        this.s = tL_botProfileWidget.public_data_hash;
+        this.o = true;
     }
 }

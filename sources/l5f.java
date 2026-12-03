@@ -5,7 +5,7 @@ import java.util.Iterator;
 import java.util.Set;
 import java.util.SortedSet;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class l5f {
     public static boolean a(Set set, Object obj) {
@@ -26,25 +26,25 @@ public abstract class l5f {
         }
     }
 
-    public static pga b(Set set, uo8 uo8Var) {
+    public static qga b(Set set, vo8 vo8Var) {
         if (set instanceof SortedSet) {
             Set set2 = (SortedSet) set;
-            if (!(set2 instanceof pga)) {
-                return new qga(set2, uo8Var);
+            if (!(set2 instanceof qga)) {
+                return new rga(set2, vo8Var);
             }
-            pga pgaVar = (pga) set2;
-            uo8 uo8Var2 = pgaVar.b;
-            uo8Var2.getClass();
-            return new qga((SortedSet) pgaVar.a, new vo8(Arrays.asList(uo8Var2, uo8Var)));
+            qga qgaVar = (qga) set2;
+            vo8 vo8Var2 = qgaVar.b;
+            vo8Var2.getClass();
+            return new rga((SortedSet) qgaVar.a, new wo8(Arrays.asList(vo8Var2, vo8Var)));
         }
-        if (!(set instanceof pga)) {
+        if (!(set instanceof qga)) {
             set.getClass();
-            return new pga(set, uo8Var);
+            return new qga(set, vo8Var);
         }
-        pga pgaVar2 = (pga) set;
-        uo8 uo8Var3 = pgaVar2.b;
-        uo8Var3.getClass();
-        return new pga(pgaVar2.a, new vo8(Arrays.asList(uo8Var3, uo8Var)));
+        qga qgaVar2 = (qga) set;
+        vo8 vo8Var3 = qgaVar2.b;
+        vo8Var3.getClass();
+        return new qga(qgaVar2.a, new wo8(Arrays.asList(vo8Var3, vo8Var)));
     }
 
     public static int c(Set set) {
@@ -57,9 +57,9 @@ public abstract class l5f {
         return i;
     }
 
-    public static oga d(us5 us5Var, us5 us5Var2) {
-        v2f.l(us5Var, "set1");
-        v2f.l(us5Var2, "set2");
-        return new oga(us5Var, us5Var2);
+    public static pga d(ws5 ws5Var, ws5 ws5Var2) {
+        v2f.l(ws5Var, "set1");
+        v2f.l(ws5Var2, "set2");
+        return new pga(ws5Var, ws5Var2);
     }
 }

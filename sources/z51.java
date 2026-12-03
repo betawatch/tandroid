@@ -1,31 +1,44 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class z51 extends AnimatorListenerAdapter {
+public final /* synthetic */ class z51 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ a61 b;
+    public final /* synthetic */ b61 b;
 
-    public /* synthetic */ z51(a61 a61Var, byte b) {
+    public /* synthetic */ z51(b61 b61Var, byte b) {
         this.a = b;
-        this.b = a61Var;
+        this.b = b61Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        a61 a61Var = this.b;
+        b61 b61Var = this.b;
         switch (b) {
             case 0:
-                a61Var.N = false;
-                a61Var.e.t(null, false, true);
+                b61Var.U = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                b61Var.invalidate();
+                break;
+            case 1:
+                b61Var.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b61Var.invalidate();
+                break;
+            case 2:
+                b61Var.Q = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b61Var.invalidate();
+                break;
+            case 3:
+                b61Var.getClass();
+                b61Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b61Var.invalidate();
                 break;
             default:
-                a61Var.U = 1.0f;
-                a61Var.invalidate();
+                b61Var.getClass();
+                b61Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b61Var.invalidate();
                 break;
         }
     }

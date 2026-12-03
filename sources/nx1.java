@@ -1,41 +1,58 @@
 // default package
 
-import android.content.DialogInterface;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nx1 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class nx1 implements nic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ zr7 c;
+    public final /* synthetic */ ChatActivityEnterView b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ nx1(zr7 zr7Var, boolean z, byte b) {
+    public /* synthetic */ nx1(ChatActivityEnterView chatActivityEnterView, long j, byte b) {
         this.a = b;
-        this.c = zr7Var;
-        this.b = z;
+        this.b = chatActivityEnterView;
+        this.c = j;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // nic
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
-        boolean z = this.b;
-        zr7 zr7Var = this.c;
+        long j = this.c;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) zr7Var;
+                Integer num = (Integer) obj2;
+                Integer num2 = (Integer) obj3;
+                Boolean bool = (Boolean) obj4;
                 int i = ChatActivityEnterView.Y7;
-                boolean z2 = mc.b(chatActivityEnterView.R, chatActivityEnterView.l()) != null;
-                if (z2 || z) {
-                    ol.e3(new xw1(chatActivityEnterView, z2, (byte) 0), 180L);
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                chatActivityEnterView.B1((TL_iv.RichMessage) obj);
+                if (!chatActivityEnterView.c() || num.intValue() != 0) {
+                    chatActivityEnterView.E1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
+                    break;
+                } else {
+                    rj.I(chatActivityEnterView.D3, j, new ky1(chatActivityEnterView), chatActivityEnterView.K4);
                     break;
                 }
+                break;
             default:
-                nhb nhbVar = (nhb) zr7Var;
-                nhbVar.B2 = false;
-                nhbVar.Y0.x(7, true);
-                if (z) {
-                    nhbVar.p(true);
+                Integer num3 = (Integer) obj2;
+                Integer num4 = (Integer) obj3;
+                Boolean bool2 = (Boolean) obj4;
+                int i2 = ChatActivityEnterView.Y7;
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                chatActivityEnterView2.F0.setText((CharSequence) obj);
+                if (chatActivityEnterView2.O2 == null) {
+                    if (!chatActivityEnterView2.c() || num3.intValue() != 0) {
+                        chatActivityEnterView2.E1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
+                        break;
+                    } else {
+                        rj.I(chatActivityEnterView2.D3, j, new hy1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
+                        break;
+                    }
+                } else {
+                    chatActivityEnterView2.v0();
                     break;
                 }
                 break;

@@ -1,78 +1,188 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.content.Context;
+import android.os.Looper;
+import java.nio.ByteBuffer;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.PhotoViewer;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class et5 implements j4a {
-    public final ld a;
-    public final ld b;
-    public long c;
+public final class et5 implements nta, pfa {
+    public static final et5 c;
+    public static final et5 d;
+    public final /* synthetic */ byte a;
+    public boolean b;
 
-    public et5(long j, long[] jArr, long[] jArr2) {
-        ld ldVar;
-        ld ldVar2;
-        v2f.f(jArr.length == jArr2.length);
-        int length = jArr2.length;
-        if (length <= 0 || jArr2[0] <= 0) {
-            ldVar = new ld(length, (byte) 9);
-            this.a = ldVar;
-            ldVar2 = new ld(length, (byte) 9);
-            this.b = ldVar2;
-        } else {
-            int i = length + 1;
-            ldVar = new ld(i, (byte) 9);
-            this.a = ldVar;
-            ldVar2 = new ld(i, (byte) 9);
-            this.b = ldVar2;
-            ldVar.Y(0L);
-            ldVar2.Y(0L);
+    static {
+        byte b = 0;
+        c = new et5(b, true);
+        d = new et5(b, false);
+    }
+
+    public et5(dw7 dw7Var, cw7 cw7Var) {
+        this.a = (byte) 3;
+        byte b = cw7Var.a;
+        ByteBuffer byteBuffer = cw7Var.b;
+        v2f.f(b == 6 || b == 3);
+        int min = Math.min(4, byteBuffer.remaining());
+        byte[] bArr = new byte[min];
+        byteBuffer.asReadOnlyBuffer().get(bArr);
+        af1 af1Var = new af1(min, bArr);
+        if (dw7Var.a) {
+            throw new bw7();
         }
-        ldVar.Z(jArr);
-        ldVar2.Z(jArr2);
-        this.c = j;
-    }
-
-    @Override // j4a
-    public final boolean c() {
-        return this.b.b > 0;
-    }
-
-    @Override // j4a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // j4a
-    public final i4a e(long j) {
-        ld ldVar = this.b;
-        if (ldVar.b == 0) {
-            l4a l4aVar = l4a.c;
-            return new i4a(l4aVar, l4aVar);
+        if (af1Var.e()) {
+            this.b = false;
+            return;
         }
-        int c = gic.c(ldVar, j);
-        long i0 = ldVar.i0(c);
-        ld ldVar2 = this.a;
-        l4a l4aVar2 = new l4a(i0, ldVar2.i0(c));
-        if (i0 == j || c == ldVar.b - 1) {
-            return new i4a(l4aVar2, l4aVar2);
+        int f = af1Var.f(2);
+        boolean e = af1Var.e();
+        if (dw7Var.b) {
+            throw new bw7();
         }
-        int i = c + 1;
-        return new i4a(l4aVar2, new l4a(ldVar.i0(i), ldVar2.i0(i)));
+        if (!e) {
+            this.b = true;
+            return;
+        }
+        boolean e2 = (f == 3 || f == 0) ? true : af1Var.e();
+        af1Var.m();
+        if (!dw7Var.d) {
+            throw new bw7();
+        }
+        if (af1Var.e()) {
+            if (!dw7Var.e) {
+                throw new bw7();
+            }
+            af1Var.m();
+        }
+        if (dw7Var.c) {
+            throw new bw7();
+        }
+        if (f != 3) {
+            af1Var.m();
+        }
+        af1Var.n(dw7Var.f);
+        if (f != 2 && f != 0 && !e2) {
+            af1Var.n(3);
+        }
+        this.b = ((f == 3 || f == 0) ? es7.d4 : af1Var.f(8)) != 0;
     }
 
-    @Override // j4a
-    public final long h() {
-        return this.c;
+    @Override // pfa
+    public final void a(iea ieaVar, int i) {
+        to.d(false);
+        to.E();
     }
 
-    public final void i(long j, long j2) {
-        ld ldVar = this.b;
-        int i = ldVar.b;
-        ld ldVar2 = this.a;
-        if (i == 0 && j > 0) {
-            ldVar2.Y(0L);
-            ldVar.Y(0L);
+    @Override // pfa
+    public final void b(iea ieaVar) {
+    }
+
+    @Override // pfa
+    public final void c(iea ieaVar, int i) {
+    }
+
+    @Override // pfa
+    public final void d(iea ieaVar) {
+        to.d(false);
+        to.E();
+    }
+
+    public final void e(boolean z) {
+        if (this.b == z) {
+            return;
         }
-        ldVar2.Y(j2);
-        ldVar.Y(j);
+        this.b = z;
+    }
+
+    @Override // pfa
+    public final void f(iea ieaVar, boolean z) {
+    }
+
+    @Override // pfa
+    public final void j(iea ieaVar, int i) {
+    }
+
+    @Override // pfa
+    public final void k(iea ieaVar, int i) {
+    }
+
+    @Override // pfa
+    public final void m(iea ieaVar, String str) {
+    }
+
+    @Override // pfa
+    public final void o(iea ieaVar, String str) {
+        MediaController z;
+        u87 u87Var;
+        ne1 ne1Var = (ne1) ieaVar;
+        if (ne1Var != null) {
+            u2f.e("Must be called from the main thread.");
+            ff9 ff9Var = ne1Var.j;
+            if (ff9Var == null) {
+                return;
+            }
+            AtomicInteger atomicInteger = to.b;
+            if (atomicInteger != null) {
+                atomicInteger.set(0);
+            }
+            ff9Var.p(new pe1());
+            u2f.e("Must be called from the main thread.");
+            if (ff9Var.w()) {
+                ff9.x(new hhd(ff9Var, (byte) 3));
+            } else {
+                ff9.t();
+            }
+            boolean z2 = this.b;
+            long j = -1;
+            if (!z2) {
+                mlc mlcVar = PhotoViewer.r0().G2;
+                if (mlcVar != null) {
+                    j = mlcVar.S();
+                }
+            } else if (z2 && (u87Var = (z = MediaController.z()).v0) != null) {
+                j = z.B(u87Var);
+            }
+            if (j >= 0) {
+                to.x(j);
+            }
+            to.d(true);
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("IncorrectFragmentation{expected=");
+                sb.append(!this.b);
+                sb.append("}");
+                return sb.toString();
+            default:
+                return super.toString();
+        }
+    }
+
+    public /* synthetic */ et5(byte b, boolean z) {
+        this.a = b;
+        this.b = z;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public et5(int i) {
+        this.a = (byte) 2;
+        this.b = i;
+    }
+
+    public et5(Context context, Looper looper, rmb rmbVar) {
+        this.a = (byte) 5;
+        new qdf(context.getApplicationContext());
+        rmbVar.a(looper, null);
+        rmbVar.a(Looper.getMainLooper(), null);
+    }
+
+    public /* synthetic */ et5() {
+        this.a = (byte) 1;
     }
 }

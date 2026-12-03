@@ -1,64 +1,29 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class la0 extends x33 {
-    public final Context a;
-    public final el2 b;
-    public final el2 c;
-    public final String d;
+public final class la0 extends x13 {
+    public final String a;
 
-    public la0(Context context, el2 el2Var, el2 el2Var2, String str) {
-        if (context == null) {
-            g7d.j("Null applicationContext");
-            throw null;
-        }
-        this.a = context;
-        if (el2Var == null) {
-            g7d.j("Null wallClock");
-            throw null;
-        }
-        this.b = el2Var;
-        if (el2Var2 == null) {
-            g7d.j("Null monotonicClock");
-            throw null;
-        }
-        this.c = el2Var2;
-        if (str != null) {
-            this.d = str;
-        } else {
-            g7d.j("Null backendName");
-            throw null;
-        }
+    public la0(String str) {
+        this.a = str;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof x33) {
-            la0 la0Var = (la0) ((x33) obj);
-            if (this.a.equals(la0Var.a) && this.b.equals(la0Var.b) && this.c.equals(la0Var.c) && this.d.equals(la0Var.d)) {
-                return true;
-            }
+        if (!(obj instanceof x13)) {
+            return false;
         }
-        return false;
+        return this.a.equals(((la0) ((x13) obj)).a);
     }
 
     public final int hashCode() {
-        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode();
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("CreationContext{applicationContext=");
-        sb.append(this.a);
-        sb.append(", wallClock=");
-        sb.append(this.b);
-        sb.append(", monotonicClock=");
-        sb.append(this.c);
-        sb.append(", backendName=");
-        return z00.k(sb, this.d, "}");
+        return a10.k(new StringBuilder("User{identifier="), this.a, "}");
     }
 }

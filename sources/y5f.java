@@ -11,7 +11,7 @@ import java.util.logging.Level;
 import org.telegram.tgnet.TLObject;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class y5f implements e8f {
     public static final int[] n = new int[0];
@@ -88,7 +88,7 @@ public final class y5f implements e8f {
             sb.append(str);
             sb.append(" for ");
             sb.append(name);
-            dl4.i(z00.k(sb, " not found. Known fields are ", arrays));
+            el4.i(a10.k(sb, " not found. Known fields are ", arrays));
             return null;
         }
     }
@@ -157,7 +157,7 @@ public final class y5f implements e8f {
         int i32;
         char charAt16;
         if (!(z7fVar instanceof z7f)) {
-            qkc.c();
+            rkc.c();
             return null;
         }
         boolean z = (z7fVar.d & 1) != 1;
@@ -414,7 +414,7 @@ public final class y5f implements e8f {
                 i15 = i72;
             }
             int i76 = length;
-            int i77 = charAt24 & ds7.d4;
+            int i77 = charAt24 & es7.d4;
             int i78 = charAt23;
             if ((charAt24 & 1024) != 0) {
                 iArr[i65] = i66;
@@ -592,13 +592,13 @@ public final class y5f implements e8f {
         return new y5f(iArr3, objArr3, i3, i4, z7fVar.a, z, iArr, charAt3, i62, a7fVar, g2fVar, uafVar, dweVar, p4fVar);
     }
 
-    public static void n(int i, Object obj, xc9 xc9Var) {
+    public static void n(int i, Object obj, yc9 yc9Var) {
         if (!(obj instanceof String)) {
-            xc9Var.s(i, (zte) obj);
+            yc9Var.s(i, (zte) obj);
             return;
         }
         String str = (String) obj;
-        sue sueVar = (sue) xc9Var.b;
+        sue sueVar = (sue) yc9Var.b;
         sueVar.c(i, 2);
         byte[] bArr = sueVar.b;
         int i2 = sueVar.d;
@@ -697,7 +697,7 @@ public final class y5f implements e8f {
                                 if (t(i4) == null) {
                                     throw new NoSuchMethodError();
                                 }
-                                qkc.c();
+                                rkc.c();
                                 return false;
                             }
                         } else {
@@ -1224,13 +1224,13 @@ public final class y5f implements e8f {
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     /* JADX WARN: Multi-variable type inference failed */
     @Override // e8f
-    public final void d(Object obj, xc9 xc9Var) {
+    public final void d(Object obj, yc9 yc9Var) {
         int i;
         int i2;
         int i3;
         int i4;
-        xc9Var.getClass();
-        sue sueVar = (sue) xc9Var.b;
+        yc9Var.getClass();
+        sue sueVar = (sue) yc9Var.b;
         boolean z = this.f;
         uaf uafVar = this.l;
         p4f p4fVar = this.m;
@@ -1317,21 +1317,21 @@ public final class y5f implements e8f {
                         }
                     case 8:
                         if (r(i7, obj)) {
-                            n(i8, rbf.l(obj, y & 1048575), xc9Var);
+                            n(i8, rbf.l(obj, y & 1048575), yc9Var);
                             break;
                         } else {
                             break;
                         }
                     case 9:
                         if (r(i7, obj)) {
-                            xc9Var.r(i8, rbf.l(obj, y & 1048575), m(i7));
+                            yc9Var.r(i8, rbf.l(obj, y & 1048575), m(i7));
                             break;
                         } else {
                             break;
                         }
                     case 10:
                         if (r(i7, obj)) {
-                            xc9Var.s(i8, (zte) rbf.l(obj, y & 1048575));
+                            yc9Var.s(i8, (zte) rbf.l(obj, y & 1048575));
                             break;
                         } else {
                             break;
@@ -1392,106 +1392,106 @@ public final class y5f implements e8f {
                         }
                     case 17:
                         if (r(i7, obj)) {
-                            xc9Var.t(i8, rbf.l(obj, y & 1048575), m(i7));
+                            yc9Var.t(i8, rbf.l(obj, y & 1048575), m(i7));
                             break;
                         } else {
                             break;
                         }
                     case 18:
-                        n8f.g(i8, (List) rbf.l(obj, y & 1048575), xc9Var, false);
+                        n8f.g(i8, (List) rbf.l(obj, y & 1048575), yc9Var, false);
                         break;
                     case 19:
-                        n8f.n(i8, (List) rbf.l(obj, y & 1048575), xc9Var, false);
+                        n8f.n(i8, (List) rbf.l(obj, y & 1048575), yc9Var, false);
                         break;
                     case 20:
-                        n8f.q(i8, (List) rbf.l(obj, y & 1048575), xc9Var, false);
+                        n8f.q(i8, (List) rbf.l(obj, y & 1048575), yc9Var, false);
                         break;
                     case 21:
-                        n8f.s(i8, (List) rbf.l(obj, y & 1048575), xc9Var, false);
+                        n8f.s(i8, (List) rbf.l(obj, y & 1048575), yc9Var, false);
                         break;
                     case 22:
-                        n8f.B(i8, (List) rbf.l(obj, y & 1048575), xc9Var, false);
+                        n8f.B(i8, (List) rbf.l(obj, y & 1048575), yc9Var, false);
                         break;
                     case 23:
-                        n8f.w(i8, (List) rbf.l(obj, y & 1048575), xc9Var, false);
+                        n8f.w(i8, (List) rbf.l(obj, y & 1048575), yc9Var, false);
                         break;
                     case 24:
-                        n8f.G(i8, (List) rbf.l(obj, y & 1048575), xc9Var, false);
+                        n8f.G(i8, (List) rbf.l(obj, y & 1048575), yc9Var, false);
                         break;
                     case 25:
-                        n8f.J(i8, (List) rbf.l(obj, y & 1048575), xc9Var, false);
+                        n8f.J(i8, (List) rbf.l(obj, y & 1048575), yc9Var, false);
                         break;
                     case 26:
-                        n8f.e(i8, (List) rbf.l(obj, y & 1048575), xc9Var);
+                        n8f.e(i8, (List) rbf.l(obj, y & 1048575), yc9Var);
                         break;
                     case 27:
-                        n8f.f(i8, (List) rbf.l(obj, y & 1048575), xc9Var, m(i7));
+                        n8f.f(i8, (List) rbf.l(obj, y & 1048575), yc9Var, m(i7));
                         break;
                     case 28:
-                        n8f.l(i8, (List) rbf.l(obj, y & 1048575), xc9Var);
+                        n8f.l(i8, (List) rbf.l(obj, y & 1048575), yc9Var);
                         break;
                     case 29:
-                        n8f.E(i8, (List) rbf.l(obj, y & 1048575), xc9Var, false);
+                        n8f.E(i8, (List) rbf.l(obj, y & 1048575), yc9Var, false);
                         break;
-                    case ds7.S /* 30 */:
-                        n8f.I(i8, (List) rbf.l(obj, y & 1048575), xc9Var, false);
+                    case es7.S /* 30 */:
+                        n8f.I(i8, (List) rbf.l(obj, y & 1048575), yc9Var, false);
                         break;
                     case 31:
-                        n8f.H(i8, (List) rbf.l(obj, y & 1048575), xc9Var, false);
+                        n8f.H(i8, (List) rbf.l(obj, y & 1048575), yc9Var, false);
                         break;
                     case 32:
-                        n8f.y(i8, (List) rbf.l(obj, y & 1048575), xc9Var, false);
+                        n8f.y(i8, (List) rbf.l(obj, y & 1048575), yc9Var, false);
                         break;
                     case 33:
-                        n8f.F(i8, (List) rbf.l(obj, y & 1048575), xc9Var, false);
+                        n8f.F(i8, (List) rbf.l(obj, y & 1048575), yc9Var, false);
                         break;
                     case 34:
-                        n8f.u(i8, (List) rbf.l(obj, y & 1048575), xc9Var, false);
+                        n8f.u(i8, (List) rbf.l(obj, y & 1048575), yc9Var, false);
                         break;
                     case 35:
-                        n8f.g(i8, (List) rbf.l(obj, y & 1048575), xc9Var, true);
+                        n8f.g(i8, (List) rbf.l(obj, y & 1048575), yc9Var, true);
                         break;
                     case 36:
-                        n8f.n(i8, (List) rbf.l(obj, y & 1048575), xc9Var, true);
+                        n8f.n(i8, (List) rbf.l(obj, y & 1048575), yc9Var, true);
                         break;
                     case 37:
-                        n8f.q(i8, (List) rbf.l(obj, y & 1048575), xc9Var, true);
+                        n8f.q(i8, (List) rbf.l(obj, y & 1048575), yc9Var, true);
                         break;
                     case 38:
-                        n8f.s(i8, (List) rbf.l(obj, y & 1048575), xc9Var, true);
+                        n8f.s(i8, (List) rbf.l(obj, y & 1048575), yc9Var, true);
                         break;
                     case 39:
-                        n8f.B(i8, (List) rbf.l(obj, y & 1048575), xc9Var, true);
+                        n8f.B(i8, (List) rbf.l(obj, y & 1048575), yc9Var, true);
                         break;
                     case 40:
-                        n8f.w(i8, (List) rbf.l(obj, y & 1048575), xc9Var, true);
+                        n8f.w(i8, (List) rbf.l(obj, y & 1048575), yc9Var, true);
                         break;
                     case 41:
-                        n8f.G(i8, (List) rbf.l(obj, y & 1048575), xc9Var, true);
+                        n8f.G(i8, (List) rbf.l(obj, y & 1048575), yc9Var, true);
                         break;
                     case 42:
-                        n8f.J(i8, (List) rbf.l(obj, y & 1048575), xc9Var, true);
+                        n8f.J(i8, (List) rbf.l(obj, y & 1048575), yc9Var, true);
                         break;
                     case 43:
-                        n8f.E(i8, (List) rbf.l(obj, y & 1048575), xc9Var, true);
+                        n8f.E(i8, (List) rbf.l(obj, y & 1048575), yc9Var, true);
                         break;
                     case 44:
-                        n8f.I(i8, (List) rbf.l(obj, y & 1048575), xc9Var, true);
+                        n8f.I(i8, (List) rbf.l(obj, y & 1048575), yc9Var, true);
                         break;
                     case 45:
-                        n8f.H(i8, (List) rbf.l(obj, y & 1048575), xc9Var, true);
+                        n8f.H(i8, (List) rbf.l(obj, y & 1048575), yc9Var, true);
                         break;
                     case 46:
-                        n8f.y(i8, (List) rbf.l(obj, y & 1048575), xc9Var, true);
+                        n8f.y(i8, (List) rbf.l(obj, y & 1048575), yc9Var, true);
                         break;
                     case 47:
-                        n8f.F(i8, (List) rbf.l(obj, y & 1048575), xc9Var, true);
+                        n8f.F(i8, (List) rbf.l(obj, y & 1048575), yc9Var, true);
                         break;
                     case 48:
-                        n8f.u(i8, (List) rbf.l(obj, y & 1048575), xc9Var, true);
+                        n8f.u(i8, (List) rbf.l(obj, y & 1048575), yc9Var, true);
                         break;
                     case 49:
-                        n8f.m(i8, (List) rbf.l(obj, y & 1048575), xc9Var, m(i7));
+                        n8f.m(i8, (List) rbf.l(obj, y & 1048575), yc9Var, m(i7));
                         break;
                     case 50:
                         if (rbf.l(obj, y & 1048575) != null) {
@@ -1500,11 +1500,11 @@ public final class y5f implements e8f {
                             if (t == null) {
                                 throw new NoSuchMethodError();
                             }
-                            qkc.c();
+                            rkc.c();
                             return;
                         }
                         break;
-                    case ds7.n0 /* 51 */:
+                    case es7.n0 /* 51 */:
                         if (q(i8, i7, obj)) {
                             long doubleToRawLongBits2 = Double.doubleToRawLongBits(((Double) rbf.l(obj, y & 1048575)).doubleValue());
                             sueVar.c(i8, 1);
@@ -1513,7 +1513,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.o0 /* 52 */:
+                    case es7.o0 /* 52 */:
                         if (q(i8, i7, obj)) {
                             int floatToRawIntBits2 = Float.floatToRawIntBits(((Float) rbf.l(obj, y & 1048575)).floatValue());
                             sueVar.c(i8, 5);
@@ -1522,7 +1522,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.p0 /* 53 */:
+                    case es7.p0 /* 53 */:
                         if (q(i8, i7, obj)) {
                             long A = A(y & 1048575, obj);
                             sueVar.c(i8, 0);
@@ -1531,7 +1531,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.q0 /* 54 */:
+                    case es7.q0 /* 54 */:
                         if (q(i8, i7, obj)) {
                             long A2 = A(y & 1048575, obj);
                             sueVar.c(i8, 0);
@@ -1540,7 +1540,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.r0 /* 55 */:
+                    case es7.r0 /* 55 */:
                         if (q(i8, i7, obj)) {
                             int z2 = z(y & 1048575, obj);
                             sueVar.c(i8, 0);
@@ -1558,7 +1558,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.t0 /* 57 */:
+                    case es7.t0 /* 57 */:
                         if (q(i8, i7, obj)) {
                             int z3 = z(y & 1048575, obj);
                             sueVar.c(i8, 5);
@@ -1567,7 +1567,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.u0 /* 58 */:
+                    case es7.u0 /* 58 */:
                         if (q(i8, i7, obj)) {
                             boolean booleanValue = ((Boolean) rbf.l(obj, y & 1048575)).booleanValue();
                             sueVar.c(i8, 0);
@@ -1576,28 +1576,28 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.v0 /* 59 */:
+                    case es7.v0 /* 59 */:
                         if (q(i8, i7, obj)) {
-                            n(i8, rbf.l(obj, y & 1048575), xc9Var);
+                            n(i8, rbf.l(obj, y & 1048575), yc9Var);
                             break;
                         } else {
                             break;
                         }
-                    case ds7.w0 /* 60 */:
+                    case es7.w0 /* 60 */:
                         if (q(i8, i7, obj)) {
-                            xc9Var.r(i8, rbf.l(obj, y & 1048575), m(i7));
+                            yc9Var.r(i8, rbf.l(obj, y & 1048575), m(i7));
                             break;
                         } else {
                             break;
                         }
-                    case ds7.x0 /* 61 */:
+                    case es7.x0 /* 61 */:
                         if (q(i8, i7, obj)) {
-                            xc9Var.s(i8, (zte) rbf.l(obj, y & 1048575));
+                            yc9Var.s(i8, (zte) rbf.l(obj, y & 1048575));
                             break;
                         } else {
                             break;
                         }
-                    case ds7.y0 /* 62 */:
+                    case es7.y0 /* 62 */:
                         if (q(i8, i7, obj)) {
                             int z4 = z(y & 1048575, obj);
                             sueVar.c(i8, 0);
@@ -1606,7 +1606,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.z0 /* 63 */:
+                    case es7.z0 /* 63 */:
                         if (q(i8, i7, obj)) {
                             int z5 = z(y & 1048575, obj);
                             sueVar.c(i8, 0);
@@ -1633,7 +1633,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.C0 /* 66 */:
+                    case es7.C0 /* 66 */:
                         if (q(i8, i7, obj)) {
                             int z7 = z(y & 1048575, obj);
                             sueVar.c(i8, 0);
@@ -1642,7 +1642,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.D0 /* 67 */:
+                    case es7.D0 /* 67 */:
                         if (q(i8, i7, obj)) {
                             long A5 = A(y & 1048575, obj);
                             sueVar.c(i8, 0);
@@ -1651,9 +1651,9 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.E0 /* 68 */:
+                    case es7.E0 /* 68 */:
                         if (q(i8, i7, obj)) {
-                            xc9Var.t(i8, rbf.l(obj, y & 1048575), m(i7));
+                            yc9Var.t(i8, rbf.l(obj, y & 1048575), m(i7));
                             break;
                         } else {
                             break;
@@ -1661,7 +1661,7 @@ public final class y5f implements e8f {
                 }
             }
             uafVar.getClass();
-            ((uye) obj).zzb.c(xc9Var);
+            ((uye) obj).zzb.c(yc9Var);
             return;
         }
         int length2 = iArr.length;
@@ -1796,7 +1796,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 8:
                     if ((i10 & i18) != 0) {
-                        n(i12, unsafe.getObject(obj, j), xc9Var);
+                        n(i12, unsafe.getObject(obj, j), yc9Var);
                     }
                     i3 = 1;
                     i9 += 3;
@@ -1806,7 +1806,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 9:
                     if ((i10 & i18) != 0) {
-                        xc9Var.r(i12, unsafe.getObject(obj, j), m(i9));
+                        yc9Var.r(i12, unsafe.getObject(obj, j), m(i9));
                     }
                     i3 = 1;
                     i9 += 3;
@@ -1816,7 +1816,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 10:
                     if ((i10 & i18) != 0) {
-                        xc9Var.s(i12, (zte) unsafe.getObject(obj, j));
+                        yc9Var.s(i12, (zte) unsafe.getObject(obj, j));
                     }
                     i3 = 1;
                     i9 += 3;
@@ -1898,7 +1898,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 17:
                     if ((i10 & i18) != 0) {
-                        xc9Var.t(i12, unsafe.getObject(obj, j), m(i9));
+                        yc9Var.t(i12, unsafe.getObject(obj, j), m(i9));
                     }
                     i3 = 1;
                     i9 += 3;
@@ -1907,7 +1907,7 @@ public final class y5f implements e8f {
                     i6 = i13;
                     length2 = i;
                 case 18:
-                    n8f.g(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, false);
+                    n8f.g(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, false);
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -1915,7 +1915,7 @@ public final class y5f implements e8f {
                     i6 = i13;
                     length2 = i;
                 case 19:
-                    n8f.n(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, false);
+                    n8f.n(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, false);
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -1923,7 +1923,7 @@ public final class y5f implements e8f {
                     i6 = i13;
                     length2 = i;
                 case 20:
-                    n8f.q(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, false);
+                    n8f.q(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, false);
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -1931,7 +1931,7 @@ public final class y5f implements e8f {
                     i6 = i13;
                     length2 = i;
                 case 21:
-                    n8f.s(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, false);
+                    n8f.s(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, false);
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -1939,7 +1939,7 @@ public final class y5f implements e8f {
                     i6 = i13;
                     length2 = i;
                 case 22:
-                    n8f.B(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, false);
+                    n8f.B(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, false);
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -1947,7 +1947,7 @@ public final class y5f implements e8f {
                     i6 = i13;
                     length2 = i;
                 case 23:
-                    n8f.w(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, false);
+                    n8f.w(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, false);
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -1955,7 +1955,7 @@ public final class y5f implements e8f {
                     i6 = i13;
                     length2 = i;
                 case 24:
-                    n8f.G(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, false);
+                    n8f.G(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, false);
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -1963,7 +1963,7 @@ public final class y5f implements e8f {
                     i6 = i13;
                     length2 = i;
                 case 25:
-                    n8f.J(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, false);
+                    n8f.J(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, false);
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -1971,7 +1971,7 @@ public final class y5f implements e8f {
                     i6 = i13;
                     length2 = i;
                 case 26:
-                    n8f.e(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var);
+                    n8f.e(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var);
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -1979,7 +1979,7 @@ public final class y5f implements e8f {
                     i6 = i13;
                     length2 = i;
                 case 27:
-                    n8f.f(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, m(i9));
+                    n8f.f(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, m(i9));
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -1987,7 +1987,7 @@ public final class y5f implements e8f {
                     i6 = i13;
                     length2 = i;
                 case 28:
-                    n8f.l(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var);
+                    n8f.l(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var);
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -1995,15 +1995,15 @@ public final class y5f implements e8f {
                     i6 = i13;
                     length2 = i;
                 case 29:
-                    n8f.E(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, false);
+                    n8f.E(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, false);
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
                     i5 = i3;
                     i6 = i13;
                     length2 = i;
-                case ds7.S /* 30 */:
-                    n8f.I(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, false);
+                case es7.S /* 30 */:
+                    n8f.I(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, false);
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -2011,7 +2011,7 @@ public final class y5f implements e8f {
                     i6 = i13;
                     length2 = i;
                 case 31:
-                    n8f.H(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, false);
+                    n8f.H(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, false);
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -2019,7 +2019,7 @@ public final class y5f implements e8f {
                     i6 = i13;
                     length2 = i;
                 case 32:
-                    n8f.y(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, false);
+                    n8f.y(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, false);
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -2027,7 +2027,7 @@ public final class y5f implements e8f {
                     i6 = i13;
                     length2 = i;
                 case 33:
-                    n8f.F(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, false);
+                    n8f.F(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, false);
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -2035,7 +2035,7 @@ public final class y5f implements e8f {
                     i6 = i13;
                     length2 = i;
                 case 34:
-                    n8f.u(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, false);
+                    n8f.u(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, false);
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -2044,7 +2044,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 35:
                     boolean z8 = i15;
-                    n8f.g(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, z8);
+                    n8f.g(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, z8);
                     i4 = z8;
                     i3 = i4;
                     i9 += 3;
@@ -2054,7 +2054,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 36:
                     boolean z9 = i15;
-                    n8f.n(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, z9);
+                    n8f.n(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, z9);
                     i4 = z9;
                     i3 = i4;
                     i9 += 3;
@@ -2064,7 +2064,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 37:
                     boolean z10 = i15;
-                    n8f.q(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, z10);
+                    n8f.q(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, z10);
                     i4 = z10;
                     i3 = i4;
                     i9 += 3;
@@ -2074,7 +2074,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 38:
                     boolean z11 = i15;
-                    n8f.s(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, z11);
+                    n8f.s(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, z11);
                     i4 = z11;
                     i3 = i4;
                     i9 += 3;
@@ -2084,7 +2084,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 39:
                     boolean z12 = i15;
-                    n8f.B(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, z12);
+                    n8f.B(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, z12);
                     i4 = z12;
                     i3 = i4;
                     i9 += 3;
@@ -2094,7 +2094,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 40:
                     boolean z13 = i15;
-                    n8f.w(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, z13);
+                    n8f.w(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, z13);
                     i4 = z13;
                     i3 = i4;
                     i9 += 3;
@@ -2104,7 +2104,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 41:
                     boolean z14 = i15;
-                    n8f.G(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, z14);
+                    n8f.G(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, z14);
                     i4 = z14;
                     i3 = i4;
                     i9 += 3;
@@ -2114,7 +2114,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 42:
                     boolean z15 = i15;
-                    n8f.J(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, z15);
+                    n8f.J(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, z15);
                     i4 = z15;
                     i3 = i4;
                     i9 += 3;
@@ -2124,7 +2124,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 43:
                     boolean z16 = i15;
-                    n8f.E(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, z16);
+                    n8f.E(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, z16);
                     i4 = z16;
                     i3 = i4;
                     i9 += 3;
@@ -2134,7 +2134,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 44:
                     boolean z17 = i15;
-                    n8f.I(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, z17);
+                    n8f.I(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, z17);
                     i4 = z17;
                     i3 = i4;
                     i9 += 3;
@@ -2144,7 +2144,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 45:
                     boolean z18 = i15;
-                    n8f.H(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, z18);
+                    n8f.H(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, z18);
                     i4 = z18;
                     i3 = i4;
                     i9 += 3;
@@ -2154,7 +2154,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 46:
                     boolean z19 = i15;
-                    n8f.y(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, z19);
+                    n8f.y(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, z19);
                     i4 = z19;
                     i3 = i4;
                     i9 += 3;
@@ -2164,7 +2164,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 47:
                     boolean z20 = i15;
-                    n8f.F(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, z20);
+                    n8f.F(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, z20);
                     i4 = z20;
                     i3 = i4;
                     i9 += 3;
@@ -2174,7 +2174,7 @@ public final class y5f implements e8f {
                     length2 = i;
                 case 48:
                     i4 = 1;
-                    n8f.u(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, true);
+                    n8f.u(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, true);
                     i3 = i4;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -2182,7 +2182,7 @@ public final class y5f implements e8f {
                     i6 = i13;
                     length2 = i;
                 case 49:
-                    n8f.m(iArr[i9], (List) unsafe.getObject(obj, j), xc9Var, m(i9));
+                    n8f.m(iArr[i9], (List) unsafe.getObject(obj, j), yc9Var, m(i9));
                     i3 = 1;
                     i9 += 3;
                     uafVar = uafVar2;
@@ -2196,7 +2196,7 @@ public final class y5f implements e8f {
                         if (t2 == null) {
                             throw new NoSuchMethodError();
                         }
-                        qkc.c();
+                        rkc.c();
                         return;
                     }
                     i3 = 1;
@@ -2205,7 +2205,7 @@ public final class y5f implements e8f {
                     i5 = i3;
                     i6 = i13;
                     length2 = i;
-                case ds7.n0 /* 51 */:
+                case es7.n0 /* 51 */:
                     if (q(i12, i9, obj)) {
                         long doubleToRawLongBits4 = Double.doubleToRawLongBits(((Double) rbf.l(obj, j)).doubleValue());
                         sueVar.c(i12, 1);
@@ -2217,7 +2217,7 @@ public final class y5f implements e8f {
                     i5 = i3;
                     i6 = i13;
                     length2 = i;
-                case ds7.o0 /* 52 */:
+                case es7.o0 /* 52 */:
                     if (q(i12, i9, obj)) {
                         int floatToRawIntBits4 = Float.floatToRawIntBits(((Float) rbf.l(obj, j)).floatValue());
                         sueVar.c(i12, 5);
@@ -2229,7 +2229,7 @@ public final class y5f implements e8f {
                     i5 = i3;
                     i6 = i13;
                     length2 = i;
-                case ds7.p0 /* 53 */:
+                case es7.p0 /* 53 */:
                     if (q(i12, i9, obj)) {
                         long A6 = A(j, obj);
                         sueVar.c(i12, 0);
@@ -2241,7 +2241,7 @@ public final class y5f implements e8f {
                     i5 = i3;
                     i6 = i13;
                     length2 = i;
-                case ds7.q0 /* 54 */:
+                case es7.q0 /* 54 */:
                     if (q(i12, i9, obj)) {
                         long A7 = A(j, obj);
                         sueVar.c(i12, 0);
@@ -2253,7 +2253,7 @@ public final class y5f implements e8f {
                     i5 = i3;
                     i6 = i13;
                     length2 = i;
-                case ds7.r0 /* 55 */:
+                case es7.r0 /* 55 */:
                     if (q(i12, i9, obj)) {
                         int z21 = z(j, obj);
                         sueVar.c(i12, 0);
@@ -2277,7 +2277,7 @@ public final class y5f implements e8f {
                     i5 = i3;
                     i6 = i13;
                     length2 = i;
-                case ds7.t0 /* 57 */:
+                case es7.t0 /* 57 */:
                     if (q(i12, i9, obj)) {
                         int z22 = z(j, obj);
                         sueVar.c(i12, 5);
@@ -2289,7 +2289,7 @@ public final class y5f implements e8f {
                     i5 = i3;
                     i6 = i13;
                     length2 = i;
-                case ds7.u0 /* 58 */:
+                case es7.u0 /* 58 */:
                     if (q(i12, i9, obj)) {
                         boolean booleanValue2 = ((Boolean) rbf.l(obj, j)).booleanValue();
                         sueVar.c(i12, 0);
@@ -2301,9 +2301,9 @@ public final class y5f implements e8f {
                     i5 = i3;
                     i6 = i13;
                     length2 = i;
-                case ds7.v0 /* 59 */:
+                case es7.v0 /* 59 */:
                     if (q(i12, i9, obj)) {
-                        n(i12, unsafe.getObject(obj, j), xc9Var);
+                        n(i12, unsafe.getObject(obj, j), yc9Var);
                     }
                     i3 = 1;
                     i9 += 3;
@@ -2311,9 +2311,9 @@ public final class y5f implements e8f {
                     i5 = i3;
                     i6 = i13;
                     length2 = i;
-                case ds7.w0 /* 60 */:
+                case es7.w0 /* 60 */:
                     if (q(i12, i9, obj)) {
-                        xc9Var.r(i12, unsafe.getObject(obj, j), m(i9));
+                        yc9Var.r(i12, unsafe.getObject(obj, j), m(i9));
                     }
                     i3 = 1;
                     i9 += 3;
@@ -2321,9 +2321,9 @@ public final class y5f implements e8f {
                     i5 = i3;
                     i6 = i13;
                     length2 = i;
-                case ds7.x0 /* 61 */:
+                case es7.x0 /* 61 */:
                     if (q(i12, i9, obj)) {
-                        xc9Var.s(i12, (zte) unsafe.getObject(obj, j));
+                        yc9Var.s(i12, (zte) unsafe.getObject(obj, j));
                     }
                     i3 = 1;
                     i9 += 3;
@@ -2331,7 +2331,7 @@ public final class y5f implements e8f {
                     i5 = i3;
                     i6 = i13;
                     length2 = i;
-                case ds7.y0 /* 62 */:
+                case es7.y0 /* 62 */:
                     if (q(i12, i9, obj)) {
                         int z23 = z(j, obj);
                         sueVar.c(i12, 0);
@@ -2343,7 +2343,7 @@ public final class y5f implements e8f {
                     i5 = i3;
                     i6 = i13;
                     length2 = i;
-                case ds7.z0 /* 63 */:
+                case es7.z0 /* 63 */:
                     if (q(i12, i9, obj)) {
                         int z24 = z(j, obj);
                         sueVar.c(i12, 0);
@@ -2379,7 +2379,7 @@ public final class y5f implements e8f {
                     i5 = i3;
                     i6 = i13;
                     length2 = i;
-                case ds7.C0 /* 66 */:
+                case es7.C0 /* 66 */:
                     if (q(i12, i9, obj)) {
                         int z26 = z(j, obj);
                         sueVar.c(i12, 0);
@@ -2391,7 +2391,7 @@ public final class y5f implements e8f {
                     i5 = i3;
                     i6 = i13;
                     length2 = i;
-                case ds7.D0 /* 67 */:
+                case es7.D0 /* 67 */:
                     if (q(i12, i9, obj)) {
                         long A10 = A(j, obj);
                         sueVar.c(i12, 0);
@@ -2403,9 +2403,9 @@ public final class y5f implements e8f {
                     i5 = i3;
                     i6 = i13;
                     length2 = i;
-                case ds7.E0 /* 68 */:
+                case es7.E0 /* 68 */:
                     if (q(i12, i9, obj)) {
-                        xc9Var.t(i12, unsafe.getObject(obj, j), m(i9));
+                        yc9Var.t(i12, unsafe.getObject(obj, j), m(i9));
                     }
                     i3 = i15;
                     i9 += 3;
@@ -2423,7 +2423,7 @@ public final class y5f implements e8f {
             }
         }
         uafVar.getClass();
-        ((uye) obj).zzb.c(xc9Var);
+        ((uye) obj).zzb.c(yc9Var);
     }
 
     @Override // e8f
@@ -2446,16 +2446,16 @@ public final class y5f implements e8f {
                     if (!r(i, uyeVar2)) {
                         break;
                     } else {
-                        bgc bgcVar = rbf.c;
-                        bgcVar.m(uyeVar3, j, bgcVar.t(j, uyeVar2));
+                        cgc cgcVar = rbf.c;
+                        cgcVar.m(uyeVar3, j, cgcVar.t(j, uyeVar2));
                         u(uyeVar3, i);
                         continue;
                     }
                 case 1:
                     uyeVar3 = uyeVar;
                     if (r(i, uyeVar2)) {
-                        bgc bgcVar2 = rbf.c;
-                        bgcVar2.n(uyeVar3, j, bgcVar2.r(j, uyeVar2));
+                        cgc cgcVar2 = rbf.c;
+                        cgcVar2.n(uyeVar3, j, cgcVar2.r(j, uyeVar2));
                         u(uyeVar3, i);
                         break;
                     } else {
@@ -2509,8 +2509,8 @@ public final class y5f implements e8f {
                 case 7:
                     uyeVar3 = uyeVar;
                     if (r(i, uyeVar2)) {
-                        bgc bgcVar3 = rbf.c;
-                        bgcVar3.o(uyeVar3, j, bgcVar3.q(j, uyeVar2));
+                        cgc cgcVar3 = rbf.c;
+                        cgcVar3.o(uyeVar3, j, cgcVar3.q(j, uyeVar2));
                         u(uyeVar3, i);
                         break;
                     } else {
@@ -2606,7 +2606,7 @@ public final class y5f implements e8f {
                 case 27:
                 case 28:
                 case 29:
-                case ds7.S /* 30 */:
+                case es7.S /* 30 */:
                 case 31:
                 case 32:
                 case 33:
@@ -2635,38 +2635,38 @@ public final class y5f implements e8f {
                     this.m.getClass();
                     rbf.d(j, uyeVar, p4f.a(l, l2));
                     break;
-                case ds7.n0 /* 51 */:
-                case ds7.o0 /* 52 */:
-                case ds7.p0 /* 53 */:
-                case ds7.q0 /* 54 */:
-                case ds7.r0 /* 55 */:
+                case es7.n0 /* 51 */:
+                case es7.o0 /* 52 */:
+                case es7.p0 /* 53 */:
+                case es7.q0 /* 54 */:
+                case es7.r0 /* 55 */:
                 case 56:
-                case ds7.t0 /* 57 */:
-                case ds7.u0 /* 58 */:
-                case ds7.v0 /* 59 */:
+                case es7.t0 /* 57 */:
+                case es7.u0 /* 58 */:
+                case es7.v0 /* 59 */:
                     if (q(i2, i, uyeVar2)) {
                         rbf.d(j, uyeVar, rbf.l(uyeVar2, j));
                         rbf.c(iArr[i + 2] & 1048575, uyeVar, i2);
                         break;
                     }
                     break;
-                case ds7.w0 /* 60 */:
+                case es7.w0 /* 60 */:
                     v(uyeVar, uyeVar2, i);
                     break;
-                case ds7.x0 /* 61 */:
-                case ds7.y0 /* 62 */:
-                case ds7.z0 /* 63 */:
+                case es7.x0 /* 61 */:
+                case es7.y0 /* 62 */:
+                case es7.z0 /* 63 */:
                 case 64:
                 case 65:
-                case ds7.C0 /* 66 */:
-                case ds7.D0 /* 67 */:
+                case es7.C0 /* 66 */:
+                case es7.D0 /* 67 */:
                     if (q(i2, i, uyeVar2)) {
                         rbf.d(j, uyeVar, rbf.l(uyeVar2, j));
                         rbf.c(iArr[i + 2] & 1048575, uyeVar, i2);
                         break;
                     }
                     break;
-                case ds7.E0 /* 68 */:
+                case es7.E0 /* 68 */:
                     v(uyeVar, uyeVar2, i);
                     break;
             }
@@ -2768,14 +2768,14 @@ public final class y5f implements e8f {
                 switch ((y & 267386880) >>> 20) {
                     case 0:
                         if (x(uyeVar, uyeVar2, i)) {
-                            bgc bgcVar = rbf.c;
+                            cgc cgcVar = rbf.c;
                             break;
                         }
                         z = false;
                         break;
                     case 1:
                         if (x(uyeVar, uyeVar2, i)) {
-                            bgc bgcVar2 = rbf.c;
+                            cgc cgcVar2 = rbf.c;
                             break;
                         }
                         z = false;
@@ -2812,7 +2812,7 @@ public final class y5f implements e8f {
                         break;
                     case 7:
                         if (x(uyeVar, uyeVar2, i)) {
-                            bgc bgcVar3 = rbf.c;
+                            cgc cgcVar3 = rbf.c;
                             break;
                         }
                         z = false;
@@ -2889,7 +2889,7 @@ public final class y5f implements e8f {
                     case 27:
                     case 28:
                     case 29:
-                    case ds7.S /* 30 */:
+                    case es7.S /* 30 */:
                     case 31:
                     case 32:
                     case 33:
@@ -2914,24 +2914,24 @@ public final class y5f implements e8f {
                     case 50:
                         z = n8f.i(rbf.l(uyeVar, j), rbf.l(uyeVar2, j));
                         break;
-                    case ds7.n0 /* 51 */:
-                    case ds7.o0 /* 52 */:
-                    case ds7.p0 /* 53 */:
-                    case ds7.q0 /* 54 */:
-                    case ds7.r0 /* 55 */:
+                    case es7.n0 /* 51 */:
+                    case es7.o0 /* 52 */:
+                    case es7.p0 /* 53 */:
+                    case es7.q0 /* 54 */:
+                    case es7.r0 /* 55 */:
                     case 56:
-                    case ds7.t0 /* 57 */:
-                    case ds7.u0 /* 58 */:
-                    case ds7.v0 /* 59 */:
-                    case ds7.w0 /* 60 */:
-                    case ds7.x0 /* 61 */:
-                    case ds7.y0 /* 62 */:
-                    case ds7.z0 /* 63 */:
+                    case es7.t0 /* 57 */:
+                    case es7.u0 /* 58 */:
+                    case es7.v0 /* 59 */:
+                    case es7.w0 /* 60 */:
+                    case es7.x0 /* 61 */:
+                    case es7.y0 /* 62 */:
+                    case es7.z0 /* 63 */:
                     case 64:
                     case 65:
-                    case ds7.C0 /* 66 */:
-                    case ds7.D0 /* 67 */:
-                    case ds7.E0 /* 68 */:
+                    case es7.C0 /* 66 */:
+                    case es7.D0 /* 67 */:
+                    case es7.E0 /* 68 */:
                         long j2 = iArr[i + 2] & 1048575;
                         if (rbf.b(j2, uyeVar) == rbf.b(j2, uyeVar2)) {
                             break;
@@ -3092,7 +3092,7 @@ public final class y5f implements e8f {
                 case 27:
                 case 28:
                 case 29:
-                case ds7.S /* 30 */:
+                case es7.S /* 30 */:
                 case 31:
                 case 32:
                 case 33:
@@ -3121,7 +3121,7 @@ public final class y5f implements e8f {
                     a = rbf.l(uyeVar, j).hashCode();
                     i3 = a + i;
                     break;
-                case ds7.n0 /* 51 */:
+                case es7.n0 /* 51 */:
                     if (q(i5, i4, uyeVar)) {
                         i = i3 * 53;
                         a = nze.a(Double.doubleToLongBits(((Double) rbf.l(uyeVar, j)).doubleValue()));
@@ -3130,7 +3130,7 @@ public final class y5f implements e8f {
                     } else {
                         break;
                     }
-                case ds7.o0 /* 52 */:
+                case es7.o0 /* 52 */:
                     if (q(i5, i4, uyeVar)) {
                         i = i3 * 53;
                         a = Float.floatToIntBits(((Float) rbf.l(uyeVar, j)).floatValue());
@@ -3139,7 +3139,7 @@ public final class y5f implements e8f {
                     } else {
                         break;
                     }
-                case ds7.p0 /* 53 */:
+                case es7.p0 /* 53 */:
                     if (q(i5, i4, uyeVar)) {
                         i = i3 * 53;
                         a = nze.a(A(j, uyeVar));
@@ -3148,7 +3148,7 @@ public final class y5f implements e8f {
                     } else {
                         break;
                     }
-                case ds7.q0 /* 54 */:
+                case es7.q0 /* 54 */:
                     if (q(i5, i4, uyeVar)) {
                         i = i3 * 53;
                         a = nze.a(A(j, uyeVar));
@@ -3157,7 +3157,7 @@ public final class y5f implements e8f {
                     } else {
                         break;
                     }
-                case ds7.r0 /* 55 */:
+                case es7.r0 /* 55 */:
                     if (q(i5, i4, uyeVar)) {
                         i = i3 * 53;
                         a = z(j, uyeVar);
@@ -3175,7 +3175,7 @@ public final class y5f implements e8f {
                     } else {
                         break;
                     }
-                case ds7.t0 /* 57 */:
+                case es7.t0 /* 57 */:
                     if (q(i5, i4, uyeVar)) {
                         i = i3 * 53;
                         a = z(j, uyeVar);
@@ -3184,7 +3184,7 @@ public final class y5f implements e8f {
                     } else {
                         break;
                     }
-                case ds7.u0 /* 58 */:
+                case es7.u0 /* 58 */:
                     if (q(i5, i4, uyeVar)) {
                         i2 = i3 * 53;
                         boolean booleanValue = ((Boolean) rbf.l(uyeVar, j)).booleanValue();
@@ -3193,7 +3193,7 @@ public final class y5f implements e8f {
                     } else {
                         break;
                     }
-                case ds7.v0 /* 59 */:
+                case es7.v0 /* 59 */:
                     if (q(i5, i4, uyeVar)) {
                         i = i3 * 53;
                         a = ((String) rbf.l(uyeVar, j)).hashCode();
@@ -3202,7 +3202,7 @@ public final class y5f implements e8f {
                     } else {
                         break;
                     }
-                case ds7.w0 /* 60 */:
+                case es7.w0 /* 60 */:
                     if (q(i5, i4, uyeVar)) {
                         i = i3 * 53;
                         a = rbf.l(uyeVar, j).hashCode();
@@ -3211,7 +3211,7 @@ public final class y5f implements e8f {
                     } else {
                         break;
                     }
-                case ds7.x0 /* 61 */:
+                case es7.x0 /* 61 */:
                     if (q(i5, i4, uyeVar)) {
                         i = i3 * 53;
                         a = rbf.l(uyeVar, j).hashCode();
@@ -3220,7 +3220,7 @@ public final class y5f implements e8f {
                     } else {
                         break;
                     }
-                case ds7.y0 /* 62 */:
+                case es7.y0 /* 62 */:
                     if (q(i5, i4, uyeVar)) {
                         i = i3 * 53;
                         a = z(j, uyeVar);
@@ -3229,7 +3229,7 @@ public final class y5f implements e8f {
                     } else {
                         break;
                     }
-                case ds7.z0 /* 63 */:
+                case es7.z0 /* 63 */:
                     if (q(i5, i4, uyeVar)) {
                         i = i3 * 53;
                         a = z(j, uyeVar);
@@ -3256,7 +3256,7 @@ public final class y5f implements e8f {
                     } else {
                         break;
                     }
-                case ds7.C0 /* 66 */:
+                case es7.C0 /* 66 */:
                     if (q(i5, i4, uyeVar)) {
                         i = i3 * 53;
                         a = z(j, uyeVar);
@@ -3265,7 +3265,7 @@ public final class y5f implements e8f {
                     } else {
                         break;
                     }
-                case ds7.D0 /* 67 */:
+                case es7.D0 /* 67 */:
                     if (q(i5, i4, uyeVar)) {
                         i = i3 * 53;
                         a = nze.a(A(j, uyeVar));
@@ -3274,7 +3274,7 @@ public final class y5f implements e8f {
                     } else {
                         break;
                     }
-                case ds7.E0 /* 68 */:
+                case es7.E0 /* 68 */:
                     if (q(i5, i4, uyeVar)) {
                         i = i3 * 53;
                         a = rbf.l(uyeVar, j).hashCode();
@@ -3297,7 +3297,7 @@ public final class y5f implements e8f {
         long j2 = this.a[i8 + 2] & 1048575;
         Unsafe unsafe = o;
         switch (i7) {
-            case ds7.n0 /* 51 */:
+            case es7.n0 /* 51 */:
                 i9 = i;
                 if (i5 != 1) {
                     return i9;
@@ -3306,7 +3306,7 @@ public final class y5f implements e8f {
                 i11 = i9 + 8;
                 unsafe.putInt(obj, j2, i4);
                 return i11;
-            case ds7.o0 /* 52 */:
+            case es7.o0 /* 52 */:
                 i10 = i;
                 if (i5 != 5) {
                     return i10;
@@ -3315,8 +3315,8 @@ public final class y5f implements e8f {
                 i11 = i10 + 4;
                 unsafe.putInt(obj, j2, i4);
                 return i11;
-            case ds7.p0 /* 53 */:
-            case ds7.q0 /* 54 */:
+            case es7.p0 /* 53 */:
+            case es7.q0 /* 54 */:
                 if (i5 != 0) {
                     return i;
                 }
@@ -3324,8 +3324,8 @@ public final class y5f implements e8f {
                 unsafe.putObject(obj, j, Long.valueOf(dmdVar.b));
                 unsafe.putInt(obj, j2, i4);
                 return i11;
-            case ds7.r0 /* 55 */:
-            case ds7.y0 /* 62 */:
+            case es7.r0 /* 55 */:
+            case es7.y0 /* 62 */:
                 if (i5 != 0) {
                     return i;
                 }
@@ -3343,7 +3343,7 @@ public final class y5f implements e8f {
                 i11 = i9 + 8;
                 unsafe.putInt(obj, j2, i4);
                 return i11;
-            case ds7.t0 /* 57 */:
+            case es7.t0 /* 57 */:
             case 64:
                 i10 = i;
                 if (i5 != 5) {
@@ -3353,7 +3353,7 @@ public final class y5f implements e8f {
                 i11 = i10 + 4;
                 unsafe.putInt(obj, j2, i4);
                 return i11;
-            case ds7.u0 /* 58 */:
+            case es7.u0 /* 58 */:
                 if (i5 != 0) {
                     return i;
                 }
@@ -3361,7 +3361,7 @@ public final class y5f implements e8f {
                 unsafe.putObject(obj, j, Boolean.valueOf(dmdVar.b != 0));
                 unsafe.putInt(obj, j2, i4);
                 return i11;
-            case ds7.v0 /* 59 */:
+            case es7.v0 /* 59 */:
                 if (i5 != 2) {
                     return i;
                 }
@@ -3380,7 +3380,7 @@ public final class y5f implements e8f {
                 }
                 unsafe.putInt(obj, j2, i4);
                 return h;
-            case ds7.w0 /* 60 */:
+            case es7.w0 /* 60 */:
                 if (i5 != 2) {
                     return i;
                 }
@@ -3394,7 +3394,7 @@ public final class y5f implements e8f {
                 }
                 unsafe.putInt(obj, j2, i4);
                 return g;
-            case ds7.x0 /* 61 */:
+            case es7.x0 /* 61 */:
                 if (i5 != 2) {
                     return i;
                 }
@@ -3402,7 +3402,7 @@ public final class y5f implements e8f {
                 unsafe.putObject(obj, j, dmdVar.c);
                 unsafe.putInt(obj, j2, i4);
                 return i11;
-            case ds7.z0 /* 63 */:
+            case es7.z0 /* 63 */:
                 if (i5 != 0) {
                     return i;
                 }
@@ -3417,7 +3417,7 @@ public final class y5f implements e8f {
                 i11 = h2;
                 unsafe.putInt(obj, j2, i4);
                 return i11;
-            case ds7.C0 /* 66 */:
+            case es7.C0 /* 66 */:
                 if (i5 != 0) {
                     return i;
                 }
@@ -3425,7 +3425,7 @@ public final class y5f implements e8f {
                 unsafe.putObject(obj, j, Integer.valueOf(ief.a(dmdVar.a)));
                 unsafe.putInt(obj, j2, i4);
                 return i11;
-            case ds7.D0 /* 67 */:
+            case es7.D0 /* 67 */:
                 if (i5 != 0) {
                     return i;
                 }
@@ -3434,7 +3434,7 @@ public final class y5f implements e8f {
                 unsafe.putObject(obj, j, Long.valueOf((j3 >>> 1) ^ (-(j3 & 1))));
                 unsafe.putInt(obj, j2, i4);
                 return i11;
-            case ds7.E0 /* 68 */:
+            case es7.E0 /* 68 */:
                 if (i5 == 3) {
                     i11 = udf.f(m(i8), bArr, i, i2, (i3 & (-8)) | 4, dmdVar);
                     object = unsafe.getInt(obj, j2) == i4 ? unsafe.getObject(obj, j) : null;
@@ -3732,7 +3732,7 @@ public final class y5f implements e8f {
                     return h13;
                 }
                 return i;
-            case ds7.S /* 30 */:
+            case es7.S /* 30 */:
             case 44:
                 if (i5 != 2) {
                     if (i5 == 0) {
@@ -4626,7 +4626,7 @@ public final class y5f implements e8f {
                 if (y5fVar.t(i53) == null) {
                     throw new NoSuchMethodError();
                 }
-                qkc.c();
+                rkc.c();
                 return i5;
             }
         }
@@ -4738,7 +4738,7 @@ public final class y5f implements e8f {
                 Object l = rbf.l(obj, j2);
                 if (!(l instanceof String)) {
                     if (!(l instanceof zte)) {
-                        yf8.d();
+                        zf8.d();
                         break;
                     } else if (!zte.c.equals(l)) {
                     }
@@ -4782,7 +4782,7 @@ public final class y5f implements e8f {
                 }
                 break;
             default:
-                yf8.d();
+                zf8.d();
                 break;
         }
         return false;
@@ -4898,14 +4898,14 @@ public final class y5f implements e8f {
                 switch (i12) {
                     case 0:
                         if (r(i10, obj)) {
-                            i11 = ttb.A(i14 << 3, 8, i11);
+                            i11 = zzb.A(i14 << 3, 8, i11);
                             break;
                         } else {
                             break;
                         }
                     case 1:
                         if (r(i10, obj)) {
-                            i11 = ttb.A(i14 << 3, 4, i11);
+                            i11 = zzb.A(i14 << 3, 4, i11);
                             break;
                         } else {
                             break;
@@ -4956,7 +4956,7 @@ public final class y5f implements e8f {
                         }
                     case 7:
                         if (r(i10, obj)) {
-                            i11 = ttb.A(i14 << 3, 1, i11);
+                            i11 = zzb.A(i14 << 3, 1, i11);
                             break;
                         } else {
                             break;
@@ -5013,14 +5013,14 @@ public final class y5f implements e8f {
                         }
                     case 13:
                         if (r(i10, obj)) {
-                            i11 = ttb.A(i14 << 3, 4, i11);
+                            i11 = zzb.A(i14 << 3, 4, i11);
                             break;
                         } else {
                             break;
                         }
                     case 14:
                         if (r(i10, obj)) {
-                            i11 = ttb.A(i14 << 3, 8, i11);
+                            i11 = zzb.A(i14 << 3, 8, i11);
                             break;
                         } else {
                             break;
@@ -5061,7 +5061,7 @@ public final class y5f implements e8f {
                         List list = (List) rbf.l(obj, j);
                         Class cls = n8f.a;
                         if (list.size() != 0) {
-                            n2 = t5f.a(i14, list.size(), n8f.c(list));
+                            n2 = zzb.C(i14, list.size(), n8f.c(list));
                             i11 += n2;
                             break;
                         }
@@ -5072,7 +5072,7 @@ public final class y5f implements e8f {
                         Class cls2 = n8f.a;
                         int size = list2.size();
                         if (size != 0) {
-                            n2 = t5f.a(i14, size, n8f.k(list2));
+                            n2 = zzb.C(i14, size, n8f.k(list2));
                             i11 += n2;
                             break;
                         }
@@ -5083,7 +5083,7 @@ public final class y5f implements e8f {
                         Class cls3 = n8f.a;
                         int size2 = list3.size();
                         if (size2 != 0) {
-                            n2 = t5f.a(i14, size2, n8f.t(list3));
+                            n2 = zzb.C(i14, size2, n8f.t(list3));
                             i11 += n2;
                             break;
                         }
@@ -5125,18 +5125,18 @@ public final class y5f implements e8f {
                         Class cls5 = n8f.a;
                         int size4 = list5.size();
                         if (size4 != 0) {
-                            n2 = t5f.a(i14, size4, n8f.v(list5));
+                            n2 = zzb.C(i14, size4, n8f.v(list5));
                             i11 += n2;
                             break;
                         }
                         n2 = 0;
                         i11 += n2;
-                    case ds7.S /* 30 */:
+                    case es7.S /* 30 */:
                         List list6 = (List) rbf.l(obj, j);
                         Class cls6 = n8f.a;
                         int size5 = list6.size();
                         if (size5 != 0) {
-                            n2 = t5f.a(i14, size5, n8f.r(list6));
+                            n2 = zzb.C(i14, size5, n8f.r(list6));
                             i11 += n2;
                             break;
                         }
@@ -5155,7 +5155,7 @@ public final class y5f implements e8f {
                         Class cls7 = n8f.a;
                         int size6 = list7.size();
                         if (size6 != 0) {
-                            n2 = t5f.a(i14, size6, n8f.x(list7));
+                            n2 = zzb.C(i14, size6, n8f.x(list7));
                             i11 += n2;
                             break;
                         }
@@ -5166,7 +5166,7 @@ public final class y5f implements e8f {
                         Class cls8 = n8f.a;
                         int size7 = list8.size();
                         if (size7 != 0) {
-                            n2 = t5f.a(i14, size7, n8f.p(list8));
+                            n2 = zzb.C(i14, size7, n8f.p(list8));
                             i11 += n2;
                             break;
                         }
@@ -5307,21 +5307,21 @@ public final class y5f implements e8f {
                         p4fVar.getClass();
                         p4f.b(l2, t5);
                         break;
-                    case ds7.n0 /* 51 */:
+                    case es7.n0 /* 51 */:
                         if (q(i14, i10, obj)) {
-                            i11 = ttb.A(i14 << 3, 8, i11);
+                            i11 = zzb.A(i14 << 3, 8, i11);
                             break;
                         } else {
                             break;
                         }
-                    case ds7.o0 /* 52 */:
+                    case es7.o0 /* 52 */:
                         if (q(i14, i10, obj)) {
-                            i11 = ttb.A(i14 << 3, 4, i11);
+                            i11 = zzb.A(i14 << 3, 4, i11);
                             break;
                         } else {
                             break;
                         }
-                    case ds7.p0 /* 53 */:
+                    case es7.p0 /* 53 */:
                         if (q(i14, i10, obj)) {
                             long A4 = A(j, obj);
                             t3 = sue.t(i14 << 3);
@@ -5331,7 +5331,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.q0 /* 54 */:
+                    case es7.q0 /* 54 */:
                         if (q(i14, i10, obj)) {
                             n2 = sue.n(i14, A(j, obj));
                             i11 += n2;
@@ -5339,7 +5339,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.r0 /* 55 */:
+                    case es7.r0 /* 55 */:
                         if (q(i14, i10, obj)) {
                             int z2 = z(j, obj);
                             t3 = sue.t(i14 << 3);
@@ -5357,7 +5357,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.t0 /* 57 */:
+                    case es7.t0 /* 57 */:
                         if (q(i14, i10, obj)) {
                             n2 = sue.v(i14);
                             i11 += n2;
@@ -5365,14 +5365,14 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.u0 /* 58 */:
+                    case es7.u0 /* 58 */:
                         if (q(i14, i10, obj)) {
-                            i11 = ttb.A(i14 << 3, 1, i11);
+                            i11 = zzb.A(i14 << 3, 1, i11);
                             break;
                         } else {
                             break;
                         }
-                    case ds7.v0 /* 59 */:
+                    case es7.v0 /* 59 */:
                         if (q(i14, i10, obj)) {
                             Object l3 = rbf.l(obj, j);
                             if (l3 instanceof zte) {
@@ -5388,7 +5388,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.w0 /* 60 */:
+                    case es7.w0 /* 60 */:
                         if (q(i14, i10, obj)) {
                             n2 = n8f.a(i14, rbf.l(obj, j), m(i10));
                             i11 += n2;
@@ -5396,7 +5396,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.x0 /* 61 */:
+                    case es7.x0 /* 61 */:
                         if (q(i14, i10, obj)) {
                             n2 = sue.i(i14, (zte) rbf.l(obj, j));
                             i11 += n2;
@@ -5404,7 +5404,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.y0 /* 62 */:
+                    case es7.y0 /* 62 */:
                         if (q(i14, i10, obj)) {
                             n2 = sue.s(i14, z(j, obj));
                             i11 += n2;
@@ -5412,7 +5412,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.z0 /* 63 */:
+                    case es7.z0 /* 63 */:
                         if (q(i14, i10, obj)) {
                             int z3 = z(j, obj);
                             t3 = sue.t(i14 << 3);
@@ -5424,19 +5424,19 @@ public final class y5f implements e8f {
                         }
                     case 64:
                         if (q(i14, i10, obj)) {
-                            i11 = ttb.A(i14 << 3, 4, i11);
+                            i11 = zzb.A(i14 << 3, 4, i11);
                             break;
                         } else {
                             break;
                         }
                     case 65:
                         if (q(i14, i10, obj)) {
-                            i11 = ttb.A(i14 << 3, 8, i11);
+                            i11 = zzb.A(i14 << 3, 8, i11);
                             break;
                         } else {
                             break;
                         }
-                    case ds7.C0 /* 66 */:
+                    case es7.C0 /* 66 */:
                         if (q(i14, i10, obj)) {
                             n2 = sue.u(i14, z(j, obj));
                             i11 += n2;
@@ -5444,7 +5444,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.D0 /* 67 */:
+                    case es7.D0 /* 67 */:
                         if (q(i14, i10, obj)) {
                             n2 = sue.q(i14, A(j, obj));
                             i11 += n2;
@@ -5452,7 +5452,7 @@ public final class y5f implements e8f {
                         } else {
                             break;
                         }
-                    case ds7.E0 /* 68 */:
+                    case es7.E0 /* 68 */:
                         if (q(i14, i10, obj)) {
                             n2 = sue.h(i14, (xoe) rbf.l(obj, j), m(i10));
                             i11 += n2;
@@ -5496,7 +5496,7 @@ public final class y5f implements e8f {
                 case 0:
                     i2 = i24;
                     if ((i & i21) != 0) {
-                        i20 = ttb.A(i22 << 3, 8, i20);
+                        i20 = zzb.A(i22 << 3, 8, i20);
                         break;
                     } else {
                         break;
@@ -5504,7 +5504,7 @@ public final class y5f implements e8f {
                 case 1:
                     i2 = i24;
                     if ((i & i21) != 0) {
-                        i20 = ttb.A(i22 << 3, 4, i20);
+                        i20 = zzb.A(i22 << 3, 4, i20);
                         break;
                     } else {
                         break;
@@ -5557,7 +5557,7 @@ public final class y5f implements e8f {
                 case 7:
                     if ((i & i21) != 0) {
                         i2 = 1;
-                        i20 = ttb.A(i22 << 3, 1, i20);
+                        i20 = zzb.A(i22 << 3, 1, i20);
                         break;
                     }
                     i2 = 1;
@@ -5610,13 +5610,13 @@ public final class y5f implements e8f {
                     break;
                 case 13:
                     if ((i & i21) != 0) {
-                        i20 = ttb.A(i22 << 3, 4, i20);
+                        i20 = zzb.A(i22 << 3, 4, i20);
                     }
                     i2 = 1;
                     break;
                 case 14:
                     if ((i & i21) != 0) {
-                        i20 = ttb.A(i22 << 3, 8, i20);
+                        i20 = zzb.A(i22 << 3, 8, i20);
                     }
                     i2 = 1;
                     break;
@@ -5655,7 +5655,7 @@ public final class y5f implements e8f {
                     List list11 = (List) unsafe.getObject(obj, j2);
                     Class cls11 = n8f.a;
                     if (list11.size() != 0) {
-                        i3 = t5f.a(i22, list11.size(), n8f.c(list11));
+                        i3 = zzb.C(i22, list11.size(), n8f.c(list11));
                         i20 += i3;
                         i2 = 1;
                         break;
@@ -5668,7 +5668,7 @@ public final class y5f implements e8f {
                     Class cls12 = n8f.a;
                     int size10 = list12.size();
                     if (size10 != 0) {
-                        i3 = t5f.a(i22, size10, n8f.k(list12));
+                        i3 = zzb.C(i22, size10, n8f.k(list12));
                         i20 += i3;
                         i2 = 1;
                         break;
@@ -5681,7 +5681,7 @@ public final class y5f implements e8f {
                     Class cls13 = n8f.a;
                     int size11 = list13.size();
                     if (size11 != 0) {
-                        i3 = t5f.a(i22, size11, n8f.t(list13));
+                        i3 = zzb.C(i22, size11, n8f.t(list13));
                         i20 += i3;
                         i2 = 1;
                         break;
@@ -5726,7 +5726,7 @@ public final class y5f implements e8f {
                     Class cls15 = n8f.a;
                     int size13 = list15.size();
                     if (size13 != 0) {
-                        i3 = t5f.a(i22, size13, n8f.v(list15));
+                        i3 = zzb.C(i22, size13, n8f.v(list15));
                         i20 += i3;
                         i2 = 1;
                         break;
@@ -5734,12 +5734,12 @@ public final class y5f implements e8f {
                     i3 = 0;
                     i20 += i3;
                     i2 = 1;
-                case ds7.S /* 30 */:
+                case es7.S /* 30 */:
                     List list16 = (List) unsafe.getObject(obj, j2);
                     Class cls16 = n8f.a;
                     int size14 = list16.size();
                     if (size14 != 0) {
-                        i3 = t5f.a(i22, size14, n8f.r(list16));
+                        i3 = zzb.C(i22, size14, n8f.r(list16));
                         i20 += i3;
                         i2 = 1;
                         break;
@@ -5762,7 +5762,7 @@ public final class y5f implements e8f {
                     Class cls17 = n8f.a;
                     int size15 = list17.size();
                     if (size15 != 0) {
-                        i3 = t5f.a(i22, size15, n8f.x(list17));
+                        i3 = zzb.C(i22, size15, n8f.x(list17));
                         i20 += i3;
                         i2 = 1;
                         break;
@@ -5775,7 +5775,7 @@ public final class y5f implements e8f {
                     Class cls18 = n8f.a;
                     int size16 = list18.size();
                     if (size16 != 0) {
-                        i3 = t5f.a(i22, size16, n8f.p(list18));
+                        i3 = zzb.C(i22, size16, n8f.p(list18));
                         i20 += i3;
                         i2 = 1;
                         break;
@@ -5906,33 +5906,33 @@ public final class y5f implements e8f {
                     p4f.b(object2, t7);
                     i2 = 1;
                     break;
-                case ds7.n0 /* 51 */:
+                case es7.n0 /* 51 */:
                     if (q(i22, i19, obj)) {
-                        i20 = ttb.A(i22 << 3, 8, i20);
+                        i20 = zzb.A(i22 << 3, 8, i20);
                     }
                     i2 = 1;
                     break;
-                case ds7.o0 /* 52 */:
+                case es7.o0 /* 52 */:
                     if (q(i22, i19, obj)) {
-                        i20 = ttb.A(i22 << 3, 4, i20);
+                        i20 = zzb.A(i22 << 3, 4, i20);
                     }
                     i2 = 1;
                     break;
-                case ds7.p0 /* 53 */:
+                case es7.p0 /* 53 */:
                     if (q(i22, i19, obj)) {
                         i3 = sue.o(A(j2, obj)) + sue.t(i22 << 3);
                         i20 += i3;
                     }
                     i2 = 1;
                     break;
-                case ds7.q0 /* 54 */:
+                case es7.q0 /* 54 */:
                     if (q(i22, i19, obj)) {
                         i3 = sue.n(i22, A(j2, obj));
                         i20 += i3;
                     }
                     i2 = 1;
                     break;
-                case ds7.r0 /* 55 */:
+                case es7.r0 /* 55 */:
                     if (q(i22, i19, obj)) {
                         int z4 = z(j2, obj);
                         t = sue.t(i22 << 3);
@@ -5949,22 +5949,22 @@ public final class y5f implements e8f {
                     }
                     i2 = 1;
                     break;
-                case ds7.t0 /* 57 */:
+                case es7.t0 /* 57 */:
                     if (q(i22, i19, obj)) {
                         i3 = sue.v(i22);
                         i20 += i3;
                     }
                     i2 = 1;
                     break;
-                case ds7.u0 /* 58 */:
+                case es7.u0 /* 58 */:
                     if (q(i22, i19, obj)) {
-                        i20 = ttb.A(i22 << 3, i24, i20);
+                        i20 = zzb.A(i22 << 3, i24, i20);
                         i2 = i24;
                         break;
                     }
                     i2 = 1;
                     break;
-                case ds7.v0 /* 59 */:
+                case es7.v0 /* 59 */:
                     if (q(i22, i19, obj)) {
                         Object object3 = unsafe.getObject(obj, j2);
                         if (object3 instanceof zte) {
@@ -5979,28 +5979,28 @@ public final class y5f implements e8f {
                     }
                     i2 = i24;
                     break;
-                case ds7.w0 /* 60 */:
+                case es7.w0 /* 60 */:
                     if (q(i22, i19, obj)) {
                         i5 = n8f.a(i22, unsafe.getObject(obj, j2), m(i19));
                         i20 += i5;
                     }
                     i2 = i24;
                     break;
-                case ds7.x0 /* 61 */:
+                case es7.x0 /* 61 */:
                     if (q(i22, i19, obj)) {
                         i5 = sue.i(i22, (zte) unsafe.getObject(obj, j2));
                         i20 += i5;
                     }
                     i2 = i24;
                     break;
-                case ds7.y0 /* 62 */:
+                case es7.y0 /* 62 */:
                     if (q(i22, i19, obj)) {
                         i5 = sue.s(i22, z(j2, obj));
                         i20 += i5;
                     }
                     i2 = i24;
                     break;
-                case ds7.z0 /* 63 */:
+                case es7.z0 /* 63 */:
                     if (q(i22, i19, obj)) {
                         int z5 = z(j2, obj);
                         t2 = sue.t(i22 << 3);
@@ -6012,31 +6012,31 @@ public final class y5f implements e8f {
                     break;
                 case 64:
                     if (q(i22, i19, obj)) {
-                        i20 = ttb.A(i22 << 3, 4, i20);
+                        i20 = zzb.A(i22 << 3, 4, i20);
                     }
                     i2 = i24;
                     break;
                 case 65:
                     if (q(i22, i19, obj)) {
-                        i20 = ttb.A(i22 << 3, 8, i20);
+                        i20 = zzb.A(i22 << 3, 8, i20);
                     }
                     i2 = i24;
                     break;
-                case ds7.C0 /* 66 */:
+                case es7.C0 /* 66 */:
                     if (q(i22, i19, obj)) {
                         i5 = sue.u(i22, z(j2, obj));
                         i20 += i5;
                     }
                     i2 = i24;
                     break;
-                case ds7.D0 /* 67 */:
+                case es7.D0 /* 67 */:
                     if (q(i22, i19, obj)) {
                         i5 = sue.q(i22, A(j2, obj));
                         i20 += i5;
                     }
                     i2 = i24;
                     break;
-                case ds7.E0 /* 68 */:
+                case es7.E0 /* 68 */:
                     if (q(i22, i19, obj)) {
                         i5 = sue.h(i22, (xoe) unsafe.getObject(obj, j2), m(i19));
                         i20 += i5;

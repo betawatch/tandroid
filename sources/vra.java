@@ -1,103 +1,24 @@
 // default package
 
-import android.net.Uri;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class vra extends wxb {
-    public static final Object r = new Object();
-    public final long e;
-    public final long f;
-    public final long g = -9223372036854775807L;
-    public final long h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final boolean l;
-    public final boolean m;
-    public final boolean n;
-    public final qdf o;
-    public final bx6 p;
-    public final vw6 q;
+public final class vra extends vzb {
+    public final short c;
+    public final short d;
 
-    static {
-        ow6 ow6Var = new ow6();
-        ow6Var.a = "SinglePeriodTimeline";
-        ow6Var.b = Uri.EMPTY;
-        ow6Var.a();
+    public vra(vzb vzbVar, int i, int i2) {
+        super(vzbVar);
+        this.c = (short) i;
+        this.d = (short) i2;
     }
 
-    public vra(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, qdf qdfVar, bx6 bx6Var, vw6 vw6Var) {
-        this.e = j;
-        this.f = j2;
-        this.h = j3;
-        this.i = j4;
-        this.j = j5;
-        this.k = j6;
-        this.l = z;
-        this.m = z2;
-        this.n = z3;
-        this.o = qdfVar;
-        bx6Var.getClass();
-        this.p = bx6Var;
-        this.q = vw6Var;
+    @Override // vzb
+    public final void a(pk0 pk0Var, byte[] bArr) {
+        pk0Var.b(this.c, this.d);
     }
 
-    @Override // wxb
-    public final int b(Object obj) {
-        return r != obj ? -1 : 0;
-    }
-
-    @Override // wxb
-    public final txb f(int i, txb txbVar, boolean z) {
-        v2f.j(i, 1);
-        Object obj = z ? r : null;
-        long j = -this.j;
-        ea eaVar = ea.c;
-        txbVar.h(null, obj, 0, this.h, j, false);
-        return txbVar;
-    }
-
-    @Override // wxb
-    public final int h() {
-        return 1;
-    }
-
-    @Override // wxb
-    public final Object l(int i) {
-        v2f.j(i, 1);
-        return r;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0027, code lost:
-    
-        if (r1 > r3) goto L12;
-     */
-    @Override // wxb
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final vxb m(int i, vxb vxbVar, long j) {
-        long j2;
-        v2f.j(i, 1);
-        long j3 = this.k;
-        boolean z = this.m;
-        if (z && !this.n && j != 0) {
-            long j4 = this.i;
-            if (j4 != -9223372036854775807L) {
-                j3 += j;
-            }
-            j2 = -9223372036854775807L;
-            vxbVar.b(vxb.p, this.p, this.o, this.e, this.f, this.g, this.l, z, this.q, j2, this.i, 0, 0, this.j);
-            return vxbVar;
-        }
-        j2 = j3;
-        vxbVar.b(vxb.p, this.p, this.o, this.e, this.f, this.g, this.l, z, this.q, j2, this.i, 0, 0, this.j);
-        return vxbVar;
-    }
-
-    @Override // wxb
-    public final int o() {
-        return 1;
+    public final String toString() {
+        short s = this.d;
+        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
     }
 }

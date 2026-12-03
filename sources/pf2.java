@@ -1,95 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.WallpapersListActivity;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pf2 implements View.OnClickListener {
+public final /* synthetic */ class pf2 implements qic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ eg2 b;
+    public final /* synthetic */ fg2 b;
 
-    public /* synthetic */ pf2(eg2 eg2Var, byte b) {
+    public /* synthetic */ pf2(fg2 fg2Var, byte b) {
         this.a = b;
-        this.b = eg2Var;
+        this.b = fg2Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // qic
+    public final void a(Object obj) {
         byte b = this.a;
-        byte b2 = 1;
-        eg2 eg2Var = this.b;
+        fg2 fg2Var = this.b;
         switch (b) {
             case 0:
-                w22 w22Var = eg2Var.N1;
-                k22 k22Var = w22Var.H1;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = w22Var.p1;
-                un unVar = eg2Var.P1;
-                if (k22Var != chatAttachAlertPhotoLayout) {
-                    unVar.setText(of6.M0(2131745252, null));
-                    w22 w22Var2 = eg2Var.N1;
-                    w22Var2.d1(w22Var2.p1);
-                    break;
-                } else {
-                    unVar.setText(of6.M0(2131752095, null));
-                    w22 w22Var3 = eg2Var.N1;
-                    if (w22Var3.x1 == null) {
-                        k22[] k22VarArr = w22Var3.F1;
-                        Context context = w22Var3.getContext();
-                        rtb rtbVar = w22Var3.a;
-                        u32 u32Var = new u32(w22Var3, rtbVar, context);
-                        u32Var.K = ol.M(80.0f);
-                        u32Var.N = (byte) 3;
-                        ru ruVar = new ru(u32Var, context, rtbVar, (byte) 7);
-                        u32Var.J = ruVar;
-                        jz0 jz0Var = new jz0(u32Var, context);
-                        u32Var.M = jz0Var;
-                        ruVar.setAdapter(jz0Var);
-                        ruVar.setClipToPadding(false);
-                        ruVar.setItemAnimator(null);
-                        ruVar.setLayoutAnimation(null);
-                        ruVar.setVerticalScrollBarEnabled(false);
-                        uub.l(ruVar, 21, wtb.A5, rtbVar);
-                        u32Var.addView(ruVar, sye.c(-1.0f, -1));
-                        u32Var.a(ruVar);
-                        ruVar.setOnScrollListener(new y(u32Var, (byte) 18));
-                        xr0 xr0Var = new xr0(u32Var, u32Var.K, b2);
-                        u32Var.L = xr0Var;
-                        xr0Var.O = new as1(u32Var, b2);
-                        ruVar.setLayoutManager(xr0Var);
-                        w22Var3.x1 = u32Var;
-                        k22VarArr[13] = u32Var;
-                        u32Var.setDelegate(new sw(w22Var3, (byte) 4));
-                    }
-                    w22Var3.d1(w22Var3.x1);
-                    u32 u32Var2 = eg2Var.N1.x1;
-                    boolean z = eg2Var.C1;
-                    jz0 jz0Var2 = u32Var2.M;
-                    ((ArrayList) jz0Var2.e).clear();
-                    WallpapersListActivity.A0((ArrayList) jz0Var2.e, z);
-                    jz0Var2.f();
-                    break;
-                }
-            case 1:
-                if (!eg2Var.E0()) {
-                    eg2Var.dismiss();
-                    break;
-                } else {
-                    eg2Var.I0(true);
-                    eg2Var.P0(true);
-                    break;
-                }
-            case 2:
-                if (eg2Var.I1 == null) {
-                    eg2Var.K0(!eg2Var.C1);
-                    break;
-                }
+                fg2Var.U1 = (TL_stories.TL_premium_boostsStatus) obj;
+                fg2Var.T1 = true;
+                fg2Var.P0(true);
+                fg2Var.S1 = false;
                 break;
             default:
-                eg2Var.z0(false);
+                yh1 yh1Var = (yh1) obj;
+                if (fg2Var.getContext() != null) {
+                    cw1 cw1Var = fg2Var.q1;
+                    k86 k86Var = new k86(22, fg2Var.a, fg2Var.H0, fg2Var.getContext(), cw1Var);
+                    k86Var.m1(yh1Var);
+                    k86Var.l1(fg2Var.U1, true);
+                    k86Var.n1(fg2Var.q1.a());
+                    k86Var.H2 = new of2(fg2Var, (byte) 2);
+                    k86Var.show();
+                    break;
+                }
                 break;
         }
     }

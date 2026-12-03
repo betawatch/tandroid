@@ -1,73 +1,72 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.os.Build;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class tr4 extends FrameLayout implements otb {
-    public final rtb a;
-    public final ImageView b;
-    public final TextView c;
-    public int d;
-    public boolean e;
+public final class tr4 extends b61 implements ta4 {
+    public final dn0 m0;
+    public final stb n0;
+    public boolean o0;
 
-    public tr4(Context context, rtb rtbVar) {
-        super(context);
-        this.a = rtbVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.msg_arrow_back);
-        addView(imageView, sye.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setText(of6.M0(2131751123, null));
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(ol.o());
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, sye.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
-        updateColors();
+    public tr4(Context context, stb stbVar) {
+        super(stbVar, context, true);
+        this.m0 = new dn0(0, this, k63.h, 320L, true);
+        this.n0 = stbVar;
+        f();
+        setOutlineProvider(aoc.b);
     }
 
-    public final int a(float f) {
-        return lo2.o(wtb.v0(wtb.Nl, this.a), (int) (f * 255.0f));
+    @Override // ta4
+    public final void D(int i, float f, float f2, ua4 ua4Var) {
+        this.o0 = true;
+        stb stbVar = this.n0;
+        boolean b = stbVar != null ? stbVar.b() : wtb.I.o();
+        float f3 = this.m0.e;
+        setElevation((1.0f - f3) * pl.M(1.0f));
+        setColor(mo2.f(f3, m(wtb.d6), m(wtb.Fi)));
+        setTextColor(mo2.f(f3, m(wtb.q7), m(wtb.Ji)));
+        if (Build.VERSION.SDK_INT >= 28) {
+            if (b) {
+                setOutlineAmbientShadowColor(553648127);
+                setOutlineSpotShadowColor(553648127);
+            } else {
+                setOutlineAmbientShadowColor(1610612736);
+                setOutlineSpotShadowColor(1610612736);
+            }
+        }
     }
 
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.Nl));
+    public final int m(int i) {
+        stb stbVar = this.n0;
+        return stbVar != null ? stbVar.i(i) : wtb.w0(null, i, false);
     }
 
-    public void setOnBackClickListener(View.OnClickListener onClickListener) {
-        this.b.setOnClickListener(onClickListener);
-    }
-
-    @Override // otb
+    @Override // b61, ptb
     public final void updateColors() {
-        this.c.setTextColor(a(0.6f));
-        int a = a(1.0f);
-        if (this.e && a == this.d) {
+        super.updateColors();
+        dn0 dn0Var = this.m0;
+        if (dn0Var == null || !this.o0) {
             return;
         }
-        this.e = true;
-        this.d = a;
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(a(0.6f), PorterDuff.Mode.MULTIPLY);
-        ImageView imageView = this.b;
-        imageView.setColorFilter(porterDuffColorFilter);
-        if (imageView.getBackground() != null) {
-            wtb.F1(imageView.getBackground(), a(0.1f), true);
-        } else {
-            imageView.setBackground(wtb.f0(a(0.1f), 1, -1));
+        try {
+            float f = dn0Var.e;
+            int f2 = mo2.f(f, m(wtb.d6), m(wtb.Fi));
+            Drawable background = getBackground();
+            if ((background instanceof ShapeDrawable) && ((ShapeDrawable) background).getPaint().getColor() != f2) {
+                ((ShapeDrawable) background).getPaint().setColor(f2);
+                background.invalidateSelf();
+            }
+            setTextColor(mo2.f(f, m(wtb.q7), m(wtb.Ji)));
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
+    }
+
+    @Override // ta4
+    public final void G(float f, int i) {
     }
 }

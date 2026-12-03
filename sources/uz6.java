@@ -1,19 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class uz6 {
-    public final az6 a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
+import java.util.ArrayList;
 
-    public uz6(az6 az6Var, int i, boolean z, boolean z2, boolean z3) {
-        this.a = az6Var;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class uz6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ap3 b;
+    public final /* synthetic */ bz6 c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ wz6 e;
+
+    public /* synthetic */ uz6(wz6 wz6Var, ap3 ap3Var, bz6 bz6Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.e = wz6Var;
+        this.b = ap3Var;
+        this.c = bz6Var;
+        this.d = arrayList;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        bz6 bz6Var = this.c;
+        wz6 wz6Var = this.e;
+        ap3 ap3Var = this.b;
+        switch (b) {
+            case 0:
+                ap3Var.V(wz6Var, bz6Var, arrayList);
+                break;
+            default:
+                ap3Var.V(wz6Var, bz6Var, arrayList);
+                break;
+        }
     }
 }

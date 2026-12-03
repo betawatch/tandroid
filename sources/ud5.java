@@ -1,33 +1,30 @@
 // default package
 
-import android.graphics.RenderNode;
-import android.view.View;
-import android.view.ViewGroup;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class ud5 extends qd5 {
-    public final /* synthetic */ xd5 h;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ud5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ GroupCallMessage b;
 
-    public ud5(xd5 xd5Var) {
-        this.h = xd5Var;
-        this.e = -1;
+    public /* synthetic */ ud5(GroupCallMessage groupCallMessage, byte b) {
+        this.a = b;
+        this.b = groupCallMessage;
     }
 
-    @Override // rc9
-    public final od9 x(ViewGroup viewGroup, int i) {
-        pd5 pd5Var = new pd5(viewGroup.getContext());
-        pd5Var.setPadding(ol.M(22.0f), 0, ol.M(22.0f), 0);
-        od5 od5Var = new od5(pd5Var);
-        xd5 xd5Var = this.h;
-        View view = xd5Var.X0;
-        RenderNode renderNode = xd5Var.V0;
-        float f = xd5Var.W0;
-        pd5 pd5Var2 = od5Var.v;
-        pd5Var2.H = view;
-        pd5Var2.F = renderNode;
-        pd5Var2.G = f;
-        pd5Var2.setDelegate(xd5Var.Z0);
-        return od5Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        GroupCallMessage groupCallMessage = this.b;
+        switch (b) {
+            case 0:
+                groupCallMessage.notifyStateUpdate();
+                break;
+            default:
+                GroupCallMessagesController.lambda$sendCallMessage$4(groupCallMessage);
+                break;
+        }
     }
 }

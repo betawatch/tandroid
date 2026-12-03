@@ -3,7 +3,7 @@ package com.google.android.play.core.integrity;
 import android.os.Bundle;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 final class bl extends bi {
     final /* synthetic */ bn c;
@@ -22,7 +22,7 @@ final class bl extends bi {
         super.e(bundle);
         this.d.b("onWarmUpExpressIntegrityToken", new Object[0]);
         kVar = this.c.f;
-        no a = kVar.a(bundle);
+        oo a = kVar.a(bundle);
         TaskCompletionSource taskCompletionSource = this.a;
         if (a != null) {
             taskCompletionSource.trySetException(a);

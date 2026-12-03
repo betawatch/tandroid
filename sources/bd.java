@@ -1,73 +1,108 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.os.Message;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.view.ViewStub;
+import android.view.Window;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.ListAdapter;
+import android.widget.TextView;
+import androidx.appcompat.app.AlertController$RecycleListView;
+import androidx.core.widget.NestedScrollView;
+import java.lang.ref.WeakReference;
 import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pd b;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class bd {
+    public final Context a;
+    public final rd b;
+    public final Window c;
+    public CharSequence d;
+    public AlertController$RecycleListView e;
+    public View f;
+    public Button h;
+    public Button i;
+    public CharSequence j;
+    public Message k;
+    public Button l;
+    public NestedScrollView m;
+    public Drawable n;
+    public ImageView o;
+    public TextView p;
+    public TextView q;
+    public View r;
+    public ListAdapter s;
+    public final int u;
+    public final int v;
+    public final int w;
+    public final int x;
+    public final boolean y;
+    public final zc z;
+    public boolean g = false;
+    public int t = -1;
+    public final g6 A = new g6(this, 1);
 
-    public /* synthetic */ bd(pd pdVar, byte b) {
-        this.a = b;
-        this.b = pdVar;
+    public bd(Context context, rd rdVar, Window window) {
+        this.a = context;
+        this.b = rdVar;
+        this.c = window;
+        zc zcVar = new zc();
+        zcVar.b = new WeakReference(rdVar);
+        this.z = zcVar;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, g79.e, R.attr.alertDialogStyle, 0);
+        this.u = obtainStyledAttributes.getResourceId(0, 0);
+        obtainStyledAttributes.getResourceId(2, 0);
+        this.v = obtainStyledAttributes.getResourceId(4, 0);
+        obtainStyledAttributes.getResourceId(5, 0);
+        this.w = obtainStyledAttributes.getResourceId(7, 0);
+        this.x = obtainStyledAttributes.getResourceId(3, 0);
+        this.y = obtainStyledAttributes.getBoolean(6, true);
+        obtainStyledAttributes.getDimensionPixelSize(1, 0);
+        obtainStyledAttributes.recycle();
+        rdVar.c().c(1);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        pd pdVar = this.b;
-        switch (b) {
-            case 0:
-                pdVar.dismiss();
-                break;
-            case 1:
-                if (!pdVar.isShowing()) {
-                    try {
-                        pdVar.show();
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                break;
-            case 2:
-                try {
-                    pdVar.dismiss();
-                    break;
-                } catch (Exception e) {
-                    ue4.g(e, true);
-                    return;
-                }
-            case 3:
-                pdVar.dismiss();
-                break;
-            case 4:
-                pdVar.dismiss();
-                break;
-            case 5:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                try {
-                    pdVar.dismiss();
-                    break;
-                } catch (Exception e2) {
-                    ue4.g(e2, true);
-                    return;
-                }
-            default:
-                pdVar.dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    t31 Q = b41.b0(S).Q(R.raw.error, 36, of6.M0(2131748295, null));
-                    Q.u = true;
-                    Q.j();
-                    break;
-                }
-                break;
+    public static boolean a(View view) {
+        if (view.onCheckIsTextEditor()) {
+            return true;
         }
+        if (!(view instanceof ViewGroup)) {
+            return false;
+        }
+        ViewGroup viewGroup = (ViewGroup) view;
+        int childCount = viewGroup.getChildCount();
+        while (childCount > 0) {
+            childCount--;
+            if (a(viewGroup.getChildAt(childCount))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static ViewGroup b(View view, View view2) {
+        if (view == null) {
+            if (view2 instanceof ViewStub) {
+                view2 = ((ViewStub) view2).inflate();
+            }
+            return (ViewGroup) view2;
+        }
+        if (view2 != null) {
+            ViewParent parent = view2.getParent();
+            if (parent instanceof ViewGroup) {
+                ((ViewGroup) parent).removeView(view2);
+            }
+        }
+        if (view instanceof ViewStub) {
+            view = ((ViewStub) view).inflate();
+        }
+        return (ViewGroup) view;
     }
 }

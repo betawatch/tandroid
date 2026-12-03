@@ -1,39 +1,35 @@
 // default package
 
-import android.content.DialogInterface;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hb3 implements DialogInterface.OnClickListener {
+public final /* synthetic */ class hb3 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+    public final /* synthetic */ kb3 b;
 
-    public /* synthetic */ hb3(int i, byte b) {
+    public /* synthetic */ hb3(kb3 kb3Var, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = kb3Var;
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        switch (this.a) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        byte b2 = 1;
+        kb3 kb3Var = this.b;
+        switch (b) {
             case 0:
-                int i2 = 2 - i;
-                if (i2 != this.b) {
-                    lka.v(i2);
-                    break;
-                } else {
-                    lka.v(-1);
-                    break;
-                }
+                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
+                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                kb3Var.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new hb3(kb3Var, b2));
+                break;
             default:
-                int i3 = 2 - i;
-                if (i3 != this.b) {
-                    lka.v(i3);
-                    break;
-                } else {
-                    lka.v(-1);
-                    break;
-                }
+                kb3Var.getMessagesController().a3(true);
+                break;
         }
     }
 }

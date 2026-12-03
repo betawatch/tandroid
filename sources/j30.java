@@ -1,87 +1,39 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.util.Log;
-import java.io.File;
-import org.json.JSONException;
-import org.json.JSONObject;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class j30 implements xpf {
-    public long a;
-    public Object b;
-    public Object c;
+public final class j30 {
+    public static final j30 e = new j30(-1, -1, -1);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public j30(File file, long j, byte[] bArr) {
-        this.b = file;
-        this.a = j;
-        this.c = bArr == null ? null : (byte[]) bArr.clone();
+    public j30(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = hic.N(i3) ? hic.u(i3) * i2 : -1;
     }
 
-    public static String b(long j, String str, String str2) {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("token", str);
-            jSONObject.put("appVersion", str2);
-            jSONObject.put("timestamp", j);
-            return jSONObject.toString();
-        } catch (JSONException e) {
-            Log.w("FirebaseMessaging", "Failed to encode token: " + e);
-            return null;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    public static j30 c(String str) {
-        Object obj = null;
-        if (TextUtils.isEmpty(str)) {
-            return null;
+        if (!(obj instanceof j30)) {
+            return false;
         }
-        if (!str.startsWith("{")) {
-            return new j30(0L, str, obj);
-        }
-        try {
-            JSONObject jSONObject = new JSONObject(str);
-            return new j30(jSONObject.getLong("timestamp"), jSONObject.getString("token"), jSONObject.getString("appVersion"));
-        } catch (JSONException e) {
-            Log.w("FirebaseMessaging", "Failed to parse token: " + e);
-            return null;
-        }
+        j30 j30Var = (j30) obj;
+        return this.a == j30Var.a && this.b == j30Var.b && this.c == j30Var.c;
     }
 
-    public final k30 a() {
-        Object obj;
-        if (!((wxb) this.b).p() && (obj = this.c) != null) {
-            v2f.f(((wxb) this.b).b(obj) != -1);
-        }
-        return new k30(this);
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c));
     }
 
-    @Override // xpf
-    public final dy zza() {
-        cye cyeVar = (cye) this.b;
-        ugf ugfVar = (ugf) this.c;
-        long j = this.a;
-        yf4 yf4Var = new yf4();
-        yf4Var.c = dgf.b;
-        myd mydVar = new myd((byte) 11);
-        mydVar.d = cyeVar.e.a();
-        mydVar.b = ugfVar;
-        mydVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        yf4Var.e = new tmf(mydVar);
-        return new dy(yf4Var, 0);
-    }
-
-    public j30() {
-        this.a = 0L;
-        this.b = wxb.a;
-        this.c = null;
-    }
-
-    public /* synthetic */ j30(long j, Object obj, Object obj2) {
-        this.b = obj;
-        this.c = obj2;
-        this.a = j;
+    public final String toString() {
+        return "AudioFormat[sampleRate=" + this.a + ", channelCount=" + this.b + ", encoding=" + this.c + ']';
     }
 }

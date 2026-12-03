@@ -1,87 +1,76 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
 import android.webkit.PermissionRequest;
-import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class aw0 implements lv2 {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class aw0 implements mv2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ iw0 b;
+    public final /* synthetic */ PermissionRequest c;
+    public final /* synthetic */ String d;
 
-    public /* synthetic */ aw0(Object obj, Object obj2, Object obj3, byte b) {
+    public /* synthetic */ aw0(iw0 iw0Var, PermissionRequest permissionRequest, String str, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.b = iw0Var;
+        this.c = permissionRequest;
+        this.d = str;
     }
 
-    @Override // lv2
+    @Override // mv2
     public final void accept(Object obj) {
         byte b = this.a;
-        byte b2 = 1;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
-        Object obj4 = this.b;
+        String str = this.d;
+        PermissionRequest permissionRequest = this.c;
+        iw0 iw0Var = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                hw0 hw0Var = (hw0) obj4;
-                PermissionRequest permissionRequest = (PermissionRequest) obj3;
-                String[] strArr = (String[]) obj2;
-                Boolean bool = (Boolean) obj;
-                if (hw0Var.a != null) {
-                    hw0Var.a = null;
+                if (iw0Var.a != null) {
+                    iw0Var.a = null;
                     if (!bool.booleanValue()) {
                         permissionRequest.deny();
                         break;
                     } else {
-                        aw0 aw0Var = new aw0(hw0Var, permissionRequest, strArr, b2);
-                        boolean z = ow0.R0;
-                        hw0Var.e.R.R(new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"}, aw0Var);
+                        aw0 aw0Var = new aw0(iw0Var, permissionRequest, str, (byte) 2);
+                        boolean z = pw0.R0;
+                        iw0Var.e.R.R(new String[]{"android.permission.RECORD_AUDIO"}, aw0Var);
                         break;
                     }
                 }
                 break;
             case 1:
-                hw0 hw0Var2 = (hw0) obj4;
-                PermissionRequest permissionRequest2 = (PermissionRequest) obj3;
-                String[] strArr2 = (String[]) obj2;
-                if (!((Boolean) obj).booleanValue()) {
-                    permissionRequest2.deny();
+                if (iw0Var.a != null) {
+                    iw0Var.a = null;
+                    if (!bool.booleanValue()) {
+                        permissionRequest.deny();
+                        break;
+                    } else {
+                        aw0 aw0Var2 = new aw0(iw0Var, permissionRequest, str, (byte) 3);
+                        boolean z2 = pw0.R0;
+                        iw0Var.e.R.R(new String[]{"android.permission.CAMERA"}, aw0Var2);
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                if (!bool.booleanValue()) {
+                    permissionRequest.deny();
                     break;
                 } else {
-                    permissionRequest2.grant(new String[]{strArr2[0], strArr2[1]});
-                    hw0Var2.e.R.U = true;
+                    permissionRequest.grant(new String[]{str});
+                    iw0Var.e.R.U = true;
                     break;
                 }
             default:
-                Path path = (Path) obj3;
-                float[] fArr = (float[]) obj2;
-                Canvas canvas = (Canvas) obj;
-                uq8 uq8Var = ((xq8) obj4).e;
-                View pressedChildView = uq8Var.getPressedChildView();
-                int b3 = pressedChildView == null ? -1 : uq8Var.U(pressedChildView).b();
-                path.rewind();
-                Rect selectorRect = uq8Var.getSelectorRect();
-                RectF rectF = ol.P;
-                rectF.set(selectorRect.left, selectorRect.top, selectorRect.right, selectorRect.bottom);
-                Arrays.fill(fArr, 0.0f);
-                if (b3 == 0) {
-                    Arrays.fill(fArr, 0, 4, ol.M(12.0f));
+                if (!bool.booleanValue()) {
+                    permissionRequest.deny();
+                    break;
+                } else {
+                    permissionRequest.grant(new String[]{str});
+                    iw0Var.e.R.U = true;
+                    break;
                 }
-                if (b3 == uq8Var.getAdapter().b() - 1) {
-                    Arrays.fill(fArr, 4, 8, ol.M(12.0f));
-                }
-                path.addRoundRect(rectF, fArr, Path.Direction.CW);
-                canvas.clipPath(path);
-                break;
         }
     }
 }

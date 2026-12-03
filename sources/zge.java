@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class zge implements wv7 {
+public final class zge implements xv7 {
     public static final zge a = new zge();
-    public static final kd4 b = new kd4("imageFormat", z00.n(ttb.q(tvd.class, new lud(1))));
-    public static final kd4 c = new kd4("originalImageSize", z00.n(ttb.q(tvd.class, new lud(2))));
-    public static final kd4 d = new kd4("compressedImageSize", z00.n(ttb.q(tvd.class, new lud(3))));
-    public static final kd4 e = new kd4("isOdmlImage", z00.n(ttb.q(tvd.class, new lud(4))));
+    public static final ld4 b = new ld4("imageFormat", a10.n(zzb.q(tvd.class, new lud(1))));
+    public static final ld4 c = new ld4("originalImageSize", a10.n(zzb.q(tvd.class, new lud(2))));
+    public static final ld4 d = new ld4("compressedImageSize", a10.n(zzb.q(tvd.class, new lud(3))));
+    public static final ld4 e = new ld4("isOdmlImage", a10.n(zzb.q(tvd.class, new lud(4))));
 
-    @Override // o54
+    @Override // p54
     public final void a(Object obj, Object obj2) {
         a2f a2fVar = (a2f) obj;
-        xv7 xv7Var = (xv7) obj2;
-        xv7Var.a(b, a2fVar.a);
-        xv7Var.a(c, a2fVar.b);
-        xv7Var.a(d, null);
-        xv7Var.a(e, null);
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, a2fVar.a);
+        yv7Var.a(c, a2fVar.b);
+        yv7Var.a(d, null);
+        yv7Var.a(e, null);
     }
 }

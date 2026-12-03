@@ -1,78 +1,43 @@
 // default package
 
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.l;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mo1 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ bw1 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ long d;
+public final /* synthetic */ class mo1 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Long d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ mo1(bw1 bw1Var, long j, boolean z) {
-        this.b = bw1Var;
-        this.d = j;
-        this.c = z;
+    public /* synthetic */ mo1(Object obj, long j, long j2, Long l, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = j;
+        this.c = j2;
+        this.d = l;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qic
+    public final void a(Object obj) {
+        int i;
         byte b = this.a;
-        long j = this.d;
-        boolean z = this.c;
-        bw1 bw1Var = this.b;
+        Object obj2 = this.e;
         switch (b) {
             case 0:
-                bw1Var.p9(j, z);
+                ((cw1) obj2).S9(this.b, this.c, this.d, (Boolean) obj);
                 break;
             default:
-                ns1 ns1Var = bw1Var.a0;
-                if (ns1Var != null) {
-                    MediaController y = MediaController.y();
-                    if (!ns1Var.N2 && !ns1Var.u3 && y.H() && !y.I() && y.h1 == ns1Var.v3) {
-                        ns1Var.d1 = false;
-                        by1 by1Var = ns1Var.c1;
-                        if (by1Var != null) {
-                            by1Var.j(h02.a, false);
-                        }
-                        ns1Var.x4 = true;
-                        ns1Var.u3 = true;
-                        zz1 zz1Var = ns1Var.O3;
-                        if (zz1Var != null) {
-                            zz1Var.z0(1);
-                        }
-                        ns1Var.D2(0, true);
-                        if (z) {
-                            ns1Var.P = true;
-                            l lVar = ns1Var.D2;
-                            if (lVar != null) {
-                                lVar.E.f(1, true, false);
-                            }
-                            gw6 d0 = gw6.d0(ns1Var.R);
-                            long j2 = ns1Var.F3;
-                            bw1 bw1Var2 = ns1Var.E3;
-                            d0.h2(j2, (bw1Var2 == null || !bw1Var2.x4) ? 0L : bw1Var2.c(), true);
-                        }
-                        long currentTimeMillis = j > 0 ? System.currentTimeMillis() - j : y.l1;
-                        ns1Var.X1 = currentTimeMillis;
-                        f02 f02Var = ns1Var.Z0;
-                        if (f02Var != null) {
-                            f02Var.a(currentTimeMillis);
-                        }
-                        ns1Var.j5 = true;
-                        ns1Var.o2();
-                        break;
-                    }
+                Boolean bool = (Boolean) obj;
+                i = ((e) ((qr1) obj2).b).currentAccount;
+                boolean z = false;
+                c3b v = c3b.v(i, false);
+                if (this.d.longValue() > 0 && bool.booleanValue()) {
+                    z = true;
                 }
+                v.h0(this.b, this.c, z, true);
                 break;
         }
-    }
-
-    public /* synthetic */ mo1(bw1 bw1Var, boolean z, long j) {
-        this.b = bw1Var;
-        this.c = z;
-        this.d = j;
     }
 }

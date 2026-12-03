@@ -1,53 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import j$.util.function.BiConsumer$-CC;
+import java.util.List;
+import java.util.function.BiConsumer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class l03 implements zb9 {
-    public final /* synthetic */ rtb a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ o03 c;
+public final /* synthetic */ class l03 implements BiConsumer {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mz0 b;
 
-    public l03(o03 o03Var, rtb rtbVar, Context context) {
-        this.c = o03Var;
-        this.a = rtbVar;
-        this.b = context;
+    public /* synthetic */ l03(mz0 mz0Var, byte b) {
+        this.a = b;
+        this.b = mz0Var;
     }
 
-    @Override // zb9
-    public final void c(int i, View view) {
-        TLRPC.TL_help_country tL_help_country;
-        o03 o03Var = this.c;
-        mt4 mt4Var = o03Var.Y1;
-        HashMap hashMap = o03Var.a2;
-        if (i == 0 || (tL_help_country = (TLRPC.TL_help_country) o03Var.U1.G(i - 1).H) == null) {
-            return;
+    @Override // java.util.function.BiConsumer
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        mz0 mz0Var = this.b;
+        switch (b) {
+            case 0:
+                ((p03) mz0Var).S1.addAll((List) obj2);
+                break;
+            default:
+                ((e8a) mz0Var).b2.addAll((List) obj2);
+                break;
         }
-        boolean z = false;
-        if (hashMap.containsKey(tL_help_country.iso2)) {
-            mt4Var.c((tg5) hashMap.remove(tL_help_country.iso2));
-        } else {
-            int size = hashMap.size();
-            int i2 = o03Var.d2;
-            if (size >= i2) {
-                z00.v(of6.a0(null, null, 2131746826, Integer.valueOf(i2)), new b41(o03Var.e2, this.a), R.raw.info, 36);
-                return;
-            }
-            tg5 tg5Var = new tg5(this.b, tL_help_country);
-            tg5Var.setOnClickListener(new i03(o03Var, (byte) 4));
-            mt4Var.a(tg5Var);
-            hashMap.put(tL_help_country.iso2, tg5Var);
-            z = true;
-        }
-        if (view instanceof f8a) {
-            ((f8a) view).c(z, true);
-        }
-        o03Var.U1.O(true);
-        o03Var.V1.c(hashMap.size(), true);
+    }
+
+    public final /* synthetic */ BiConsumer andThen(BiConsumer biConsumer) {
+        byte b = this.a;
+        return BiConsumer$-CC.$default$andThen(this, biConsumer);
     }
 }

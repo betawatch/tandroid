@@ -1,44 +1,46 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class it8 extends AnimatorListenerAdapter {
+public final /* synthetic */ class it8 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mt8 b;
+    public final /* synthetic */ nt8 b;
 
-    public /* synthetic */ it8(mt8 mt8Var, byte b) {
+    public /* synthetic */ it8(nt8 nt8Var, byte b) {
         this.a = b;
-        this.b = mt8Var;
+        this.b = nt8Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        mt8 mt8Var = this.b;
+        nt8 nt8Var = this.b;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                if (mt8Var.getParent() != null) {
-                    ((ViewGroup) mt8Var.getParent()).removeView(mt8Var);
-                    break;
-                }
+                nt8Var.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nt8Var.invalidate();
                 break;
             case 1:
-                if (mt8Var.getParent() != null) {
-                    ((ViewGroup) mt8Var.getParent()).removeView(mt8Var);
-                    break;
-                }
+                nt8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float M = nt8Var.J + pl.M(28.0f);
+                float M2 = nt8Var.K + pl.M(52.0f);
+                float f = nt8Var.E;
+                nt8Var.H = M - (M * f);
+                nt8Var.I = M2 - (f * M2);
+                nt8Var.invalidate();
+                break;
+            case 2:
+                nt8Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int M3 = (pl.q.x - pl.M(36.0f)) - pl.M(52.0f);
+                lt8 lt8Var = nt8Var.c;
+                lt8Var.getLayoutParams().width = pl.M(52.0f) + ((int) (M3 * nt8Var.F));
+                lt8Var.requestLayout();
                 break;
             default:
-                super.onAnimationEnd(animator);
-                if (mt8Var.getParent() != null) {
-                    ((ViewGroup) mt8Var.getParent()).removeView(mt8Var);
-                    break;
-                }
+                nt8Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nt8Var.e();
                 break;
         }
     }

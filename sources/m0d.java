@@ -1,70 +1,131 @@
 // default package
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.text.TextUtils;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.Random;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class m0d implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r0d b;
+public final class m0d {
+    public static final int[] f = {-16106272, -16754689, -14779393, -13326081, -10235137, -6559233};
+    public final ArrayList a = new ArrayList();
+    public final Random b = new Random();
+    public final Paint c = new Paint(1);
+    private final Path d;
+    public long e;
 
-    public /* synthetic */ m0d(r0d r0dVar, byte b) {
-        this.a = b;
-        this.b = r0dVar;
+    public m0d() {
+        Path path = new Path();
+        this.d = path;
+        path.moveTo(0.0f, -1.0f);
+        path.quadTo(0.12f, -0.12f, 1.0f, 0.0f);
+        path.quadTo(0.12f, 0.12f, 0.0f, 1.0f);
+        path.quadTo(-0.12f, 0.12f, -1.0f, 0.0f);
+        path.quadTo(-0.12f, -0.12f, 0.0f, -1.0f);
+        path.close();
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        r0d r0dVar = this.b;
-        switch (b) {
-            case 0:
-                if (r0dVar.y != null) {
-                    ol.u1(r0dVar.O);
-                    r0dVar.m0(r0dVar.y, null);
-                    break;
-                }
-                break;
-            case 1:
-                if (r0dVar.y != null) {
-                    ol.u1(r0dVar.O);
-                    r0dVar.m0(r0dVar.y, null);
-                    break;
-                }
-                break;
-            case 2:
-                ClipboardManager clipboardManager = (ClipboardManager) r0dVar.getParentActivity().getSystemService("clipboard");
-                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
-                    ClipData primaryClip = clipboardManager.getPrimaryClip();
-                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
-                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(r0dVar.getParentActivity());
-                        if (!TextUtils.isEmpty(coerceToText)) {
-                            r0dVar.O.setText(coerceToText.toString().trim());
-                            l7 l7Var = r0dVar.O;
-                            l7Var.setSelection(l7Var.length());
-                            break;
-                        } else {
-                            r0dVar.T = false;
-                            r0dVar.p0(true);
-                            break;
-                        }
-                    } else {
-                        r0dVar.T = false;
-                        r0dVar.p0(true);
-                        break;
-                    }
-                } else {
-                    r0dVar.T = false;
-                    r0dVar.p0(true);
-                    break;
-                }
-                break;
-            default:
-                r0dVar.i0();
-                break;
+    public final l0d a(float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            this.e = SystemClock.uptimeMillis();
         }
+        l0d l0dVar = new l0d();
+        l0dVar.l = 1.0f;
+        l0dVar.a = f2;
+        l0dVar.b = f3;
+        double d = f4;
+        l0dVar.c = ((float) Math.cos(d)) * f5;
+        l0dVar.d = ((float) Math.sin(d)) * f5;
+        l0dVar.e = f6;
+        l0dVar.f = f7;
+        l0dVar.g = f8;
+        l0dVar.k = f[this.b.nextInt(6)];
+        l0dVar.h = e(0.0f, 90.0f);
+        l0dVar.i = e(-180.0f, 180.0f);
+        arrayList.add(l0dVar);
+        return l0dVar;
+    }
+
+    public final void b(float f2, float f3) {
+        float f4 = pl.p;
+        for (int i = 0; i < 28; i++) {
+            a(f2, f3, e(0.0f, 6.2831855f), e(60.0f, 300.0f) * f4, e(2.5f, 6.0f) * f4, e(0.5f, 0.9f), 3.0f);
+        }
+    }
+
+    public final void c(Canvas canvas) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        float min = Math.min(0.033f, (uptimeMillis - this.e) / 1000.0f);
+        this.e = uptimeMillis;
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            l0d l0dVar = (l0d) arrayList.get(size);
+            float f2 = l0dVar.j + min;
+            l0dVar.j = f2;
+            if (f2 >= 0.0f) {
+                if (f2 >= l0dVar.f) {
+                    arrayList.remove(size);
+                } else {
+                    float exp = (float) Math.exp((-l0dVar.g) * min);
+                    float f3 = l0dVar.c * exp;
+                    l0dVar.c = f3;
+                    float f4 = l0dVar.d * exp;
+                    l0dVar.d = f4;
+                    l0dVar.a = (f3 * min) + l0dVar.a;
+                    l0dVar.b = (f4 * min) + l0dVar.b;
+                    l0dVar.h = (l0dVar.i * min) + l0dVar.h;
+                    float f5 = l0dVar.j / l0dVar.f;
+                    float max = Math.max(0.0f, Math.min(1.0f, (f5 - 0.35f) / 0.65f));
+                    float min2 = (1.0f - ((3.0f - (max * 2.0f)) * (max * max))) * Math.min(1.0f, 8.0f * f5) * l0dVar.l;
+                    float z = zzb.z(f5, 0.5f, 1.0f, l0dVar.e);
+                    int save = canvas.save();
+                    canvas.translate(l0dVar.a, l0dVar.b);
+                    canvas.rotate(l0dVar.h);
+                    canvas.scale(z, z);
+                    int i = l0dVar.k;
+                    Paint paint = this.c;
+                    paint.setColor(i);
+                    paint.setAlpha(Math.round(20.4f * min2));
+                    canvas.drawCircle(0.0f, 0.0f, 1.4f, paint);
+                    paint.setAlpha(Math.round(min2 * 255.0f));
+                    canvas.drawPath(this.d, paint);
+                    canvas.restoreToCount(save);
+                }
+            }
+        }
+    }
+
+    public final boolean d() {
+        return !this.a.isEmpty();
+    }
+
+    public final float e(float f2, float f3) {
+        return en4.z(f3, f2, this.b.nextFloat(), f2);
+    }
+
+    public final void f() {
+        this.a.clear();
+        float f2 = pl.p;
+        for (int i = 0; i < 48; i++) {
+            int i2 = -1;
+            while (i2 <= 1) {
+                m0d m0dVar = this;
+                l0d a = m0dVar.a(0.0f, (this.e(-3.0f, 3.0f) * f2) + 0.0f, this.e(-0.6f, 0.6f) + (i2 < 0 ? 3.1415927f : 0.0f), this.e(150.0f, 310.0f) * f2, this.e(1.3f, 3.2f) * f2, this.e(0.65f, 1.05f), 1.8f);
+                a.k = -6562049;
+                a.l = m0dVar.e(0.3f, 1.0f);
+                a.j = (-i) * 0.006f;
+                i2 += 2;
+                this = m0dVar;
+            }
+        }
+    }
+
+    public final void g(float f2, float f3) {
+        float f4 = pl.p;
+        a(f2, f3, e(0.0f, 6.2831855f), e(0.0f, 28.0f) * f4, e(1.5f, 3.5f) * f4, e(0.35f, 0.6f), 2.0f);
     }
 }

@@ -1,67 +1,40 @@
 // default package
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.HashMap;
-import java.util.List;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ae3 implements b76 {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final Object c;
+public abstract /* synthetic */ class ae3 {
+    public static final /* synthetic */ int[] a;
 
-    public ae3(Object obj) {
-        this.a = (byte) 2;
-        this.b = obj;
-        ck2 ck2Var = ck2.c;
-        Class<?> cls = obj.getClass();
-        ak2 ak2Var = (ak2) ck2Var.a.get(cls);
-        this.c = ak2Var == null ? ck2Var.a(cls, null) : ak2Var;
-    }
-
-    @Override // b76
-    public final void b(e76 e76Var, u66 u66Var) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                kz3 kz3Var = (kz3) obj;
-                int i = zd3.a[u66Var.ordinal()];
-                if (i == 3) {
-                    (Build.VERSION.SDK_INT >= 28 ? ht2.a(Looper.getMainLooper()) : new Handler(Looper.getMainLooper())).postDelayed(new ew((byte) 7), 500L);
-                    kz3Var.a.b(kz3Var);
-                } else if (i == 7) {
-                    nf6.i("ON_ANY must not been send by anybody");
-                    break;
-                }
-                b76 b76Var = (b76) obj2;
-                if (b76Var != null) {
-                    b76Var.b(e76Var, u66Var);
-                    break;
-                }
-                break;
-            case 1:
-                if (u66Var == u66.ON_START) {
-                    ((w66) obj).b(this);
-                    ((ap) obj2).g();
-                    break;
-                }
-                break;
-            default:
-                HashMap hashMap = ((ak2) obj2).a;
-                ak2.a((List) hashMap.get(u66Var), e76Var, u66Var, obj);
-                ak2.a((List) hashMap.get(u66.ON_ANY), e76Var, u66Var, obj);
-                break;
+    static {
+        int[] iArr = new int[w66.values().length];
+        try {
+            iArr[w66.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-    }
-
-    public /* synthetic */ ae3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        try {
+            iArr[w66.ON_START.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[w66.ON_RESUME.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[w66.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[w66.ON_STOP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[w66.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[w66.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

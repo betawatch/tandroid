@@ -11,12 +11,12 @@ import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public abstract class f extends lc9 implements zr7 {
+public abstract class f extends mc9 implements as7 {
     public static final byte[] q3 = new byte[1024];
     public boolean f3;
-    public final ls g3;
+    public final ms g3;
     public final HashMap h3;
     public final HashMap i3;
     public vtb j3;
@@ -43,17 +43,17 @@ public abstract class f extends lc9 implements zr7 {
         }
         setItemAnimator(null);
         setLayoutAnimation(null);
-        ls lsVar = new ls((byte) 18);
-        this.g3 = lsVar;
+        ms msVar = new ms((byte) 18);
+        this.g3 = msVar;
         setPadding(0, 0, 0, 0);
         setClipToPadding(false);
-        lsVar.i1(0);
-        setLayoutManager(lsVar);
+        msVar.i1(0);
+        setLayoutManager(msVar);
         e eVar2 = new e(this, context);
         this.k3 = eVar2;
         setAdapter(eVar2);
-        setOnItemClickListener(new zb9() { // from class: org.telegram.ui.Cells.a
-            @Override // zb9
+        setOnItemClickListener(new ac9() { // from class: org.telegram.ui.Cells.a
+            @Override // ac9
             public final void c(int i2, View view) {
                 vtb vtbVar = ((ThemesHorizontalListCell$InnerThemeView) view).b;
                 f fVar = f.this;
@@ -61,14 +61,14 @@ public abstract class f extends lc9 implements zr7 {
                 int left = view.getLeft();
                 int right = view.getRight();
                 if (left < 0) {
-                    fVar.A0(left - ol.M(8.0f), 0, null);
+                    fVar.A0(left - pl.M(8.0f), 0, null);
                 } else if (right > fVar.getMeasuredWidth()) {
                     fVar.A0(right - fVar.getMeasuredWidth(), 0, null);
                 }
             }
         });
-        setOnItemLongClickListener(new bc9() { // from class: org.telegram.ui.Cells.b
-            @Override // bc9
+        setOnItemLongClickListener(new cc9() { // from class: org.telegram.ui.Cells.b
+            @Override // cc9
             public final boolean c(int i2, View view) {
                 f.this.J1(((ThemesHorizontalListCell$InnerThemeView) view).b);
                 return true;
@@ -101,7 +101,7 @@ public abstract class f extends lc9 implements zr7 {
             ArrayList arrayList = this.m3;
             int indexOf = arrayList.indexOf(B0);
             if (indexOf >= 0 || (indexOf = this.l3.indexOf(this.j3) + arrayList.size()) >= 0) {
-                this.g3.g1(indexOf, (i - ol.M(76.0f)) / 2);
+                this.g3.g1(indexOf, (i - pl.M(76.0f)) / 2);
             }
         }
     }
@@ -147,7 +147,7 @@ public abstract class f extends lc9 implements zr7 {
                 themesHorizontalListCell$InnerThemeView.a.a(themesHorizontalListCell$InnerThemeView.b == (themesHorizontalListCell$InnerThemeView.b0.n3 == 1 ? wtb.J : wtb.B0()), true);
             }
         }
-        h14.q(vtbVar, vtbVar.Z);
+        i14.q(vtbVar, vtbVar.Z);
         if (this.n3 != 1) {
             wtb.K1(this.p3);
         }
@@ -155,10 +155,10 @@ public abstract class f extends lc9 implements zr7 {
 
     public abstract void K1();
 
-    @Override // zr7
+    @Override // as7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != ds7.Y1) {
-            if (i == ds7.Z1) {
+        if (i != es7.Y1) {
+            if (i == es7.Z1) {
                 this.h3.remove((String) objArr[0]);
                 return;
             }
@@ -170,28 +170,28 @@ public abstract class f extends lc9 implements zr7 {
         if (vtbVar != null) {
             this.h3.remove(str);
             if (this.i3.remove(vtbVar) != null) {
-                Utilities.e.c(new iya((Object) this, (Object) vtbVar, (Object) file, (byte) 29));
+                Utilities.e.b(new jya((Object) this, (Object) vtbVar, (Object) file, (byte) 29));
             } else {
                 G1(vtbVar);
             }
         }
     }
 
-    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         for (int i = 0; i < 4; i++) {
-            ds7.f(i).b(this, ds7.Y1);
-            ds7.f(i).b(this, ds7.Z1);
+            es7.f(i).b(this, es7.Y1);
+            es7.f(i).b(this, es7.Z1);
         }
     }
 
-    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         for (int i = 0; i < 4; i++) {
-            ds7.f(i).n(this, ds7.Y1);
-            ds7.f(i).n(this, ds7.Z1);
+            es7.f(i).n(this, es7.Y1);
+            es7.f(i).n(this, es7.Z1);
         }
     }
 
@@ -199,11 +199,11 @@ public abstract class f extends lc9 implements zr7 {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.f3) {
-            canvas.drawLine(of6.a0 ? 0.0f : ol.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (of6.a0 ? ol.M(20.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
+            canvas.drawLine(qf6.a0 ? 0.0f : pl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qf6.a0 ? pl.M(20.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
         }
     }
 
-    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         if (getParent() != null && getParent().getParent() != null) {
             getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));

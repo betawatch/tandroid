@@ -1,39 +1,33 @@
 // default package
 
 import android.app.Activity;
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Intent;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class yqc extends zz5 {
-    public final /* synthetic */ TLRPC.User i1;
-    public final /* synthetic */ TLRPC.Chat j1;
-    public final /* synthetic */ String k1;
-    public final /* synthetic */ TLRPC.InputPeer l1;
-    public final /* synthetic */ boolean m1;
-    public final /* synthetic */ boolean n1;
-    public final /* synthetic */ Activity o1;
-    public final /* synthetic */ e p1;
-    public final /* synthetic */ k5 q1;
+public final /* synthetic */ class yqc implements nd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Activity b;
+    public final /* synthetic */ Intent c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yqc(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, Activity activity, e eVar, k5 k5Var) {
-        super(context, chat);
-        this.i1 = user;
-        this.j1 = chat2;
-        this.k1 = str;
-        this.l1 = inputPeer;
-        this.m1 = z;
-        this.n1 = z2;
-        this.o1 = activity;
-        this.p1 = eVar;
-        this.q1 = k5Var;
+    public /* synthetic */ yqc(Activity activity, Intent intent, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = intent;
     }
 
-    @Override // zz5
-    public final void y0() {
-        arc.b(this.i1, this.j1, this.k1, this.l1, true, this.m1, this.n1, false, this.o1, this.p1, this.q1, false, false, false);
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        byte b = this.a;
+        Intent intent = this.c;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                activity.startActivity(intent);
+                break;
+            default:
+                activity.startActivity(intent);
+                break;
+        }
     }
 }

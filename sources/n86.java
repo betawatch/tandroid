@@ -1,286 +1,78 @@
 // default package
 
-import android.graphics.Canvas;
+import android.animation.ValueAnimator;
 import android.graphics.Paint;
 import android.graphics.Path;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class n86 extends mg0 {
-    @Override // mg0
-    public final l86 h(ol1 ol1Var) {
-        return new l86(ol1Var, false, null);
+public class n86 {
+    public final pl1 a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final Path e;
+    public final Path f;
+    public final Path g;
+    public ValueAnimator h;
+    public ValueAnimator i;
+    public int j;
+    public final float[] k;
+    public final float[] l;
+    public int m;
+    public boolean n;
+    public float o;
+    public final stb p;
+
+    public n86(pl1 pl1Var, boolean z, stb stbVar) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.e = new Path();
+        this.f = new Path();
+        this.g = new Path();
+        this.n = true;
+        this.o = 1.0f;
+        this.p = stbVar;
+        this.a = pl1Var;
+        paint2.setStrokeWidth(pl.O(2.0f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        if (!ng0.B1) {
+            paint2.setStrokeJoin(Paint.Join.ROUND);
+        }
+        paint2.setColor(pl1Var.h);
+        paint.setStrokeWidth(pl.O(1.0f));
+        paint.setStyle(style);
+        paint.setColor(pl1Var.h);
+        paint3.setStrokeWidth(pl.O(10.0f));
+        paint3.setStyle(style);
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        paint3.setColor(pl1Var.h);
+        long[] jArr = pl1Var.a;
+        int length = jArr.length;
+        this.k = new float[z ? length << 3 : length << 2];
+        int length2 = jArr.length;
+        this.l = new float[z ? length2 << 3 : length2 << 2];
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0157  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0164  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x016b  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x015d  */
-    @Override // mg0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void k(Canvas canvas) {
-        boolean z;
-        float f;
-        float f2;
-        float f3;
-        float f4;
+    public void a() {
         int i;
-        float f5;
-        float f6;
-        float f7;
-        if (this.i0 == null) {
-            return;
+        pl1 pl1Var = this.a;
+        int i2 = pl1Var.g;
+        stb stbVar = this.p;
+        if (i2 < 0 || !wtb.d1(i2)) {
+            i = mo2.h(wtb.v0(wtb.d6, stbVar)) < 0.5d ? pl1Var.i : pl1Var.h;
+            this.m = i;
+        } else {
+            i = wtb.v0(pl1Var.g, stbVar);
+            this.m = i;
         }
-        float f8 = this.G0;
-        vl1 vl1Var = this.h0;
-        float f9 = vl1Var.l;
-        float f10 = vl1Var.k;
-        float f11 = f8 / (f9 - f10);
-        float f12 = mg0.l1;
-        float f13 = (f10 * f11) - f12;
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i3 >= arrayList.size()) {
-                return;
-            }
-            l86 l86Var = (l86) arrayList.get(i3);
-            boolean z2 = l86Var.n;
-            float[] fArr = l86Var.k;
-            Paint paint = l86Var.c;
-            if (z2 || l86Var.o != 0.0f) {
-                float[] fArr2 = this.i0.b;
-                float f14 = fArr2.length < 2 ? 0.0f : fArr2[1] * f11;
-                long[] jArr = l86Var.a.a;
-                int i4 = ((int) (f12 / f14)) + 1;
-                l86Var.f.reset();
-                int max = Math.max(i2, this.G - i4);
-                int min = Math.min(this.i0.b.length - 1, this.H + i4);
-                boolean z3 = true;
-                int i5 = 0;
-                while (true) {
-                    z = mg0.B1;
-                    if (max > min) {
-                        break;
-                    }
-                    int i6 = max;
-                    long j = jArr[i6];
-                    if (j < 0) {
-                        f5 = f11;
-                        f6 = f13;
-                        f7 = f12;
-                    } else {
-                        float f15 = (this.i0.b[i6] * f11) - f13;
-                        float f16 = this.x;
-                        f5 = f11;
-                        float f17 = (j - f16) / (this.w - f16);
-                        float strokeWidth = paint.getStrokeWidth() / 2.0f;
-                        f6 = f13;
-                        f7 = f12;
-                        float B = my6.B((getMeasuredHeight() - this.s) - mg0.o1, strokeWidth, f17, (getMeasuredHeight() - this.s) - strokeWidth);
-                        if (z) {
-                            int i7 = i5 + 1;
-                            if (i5 == 0) {
-                                fArr[i5] = f15;
-                                i5 += 2;
-                                fArr[i7] = B;
-                            } else {
-                                fArr[i5] = f15;
-                                fArr[i7] = B;
-                                int i8 = i5 + 3;
-                                fArr[i5 + 2] = f15;
-                                i5 += 4;
-                                fArr[i8] = B;
-                            }
-                        } else {
-                            Path path = l86Var.f;
-                            if (z3) {
-                                path.moveTo(f15, B);
-                                z3 = false;
-                            } else {
-                                path.lineTo(f15, B);
-                            }
-                        }
-                    }
-                    max = i6 + 1;
-                    f11 = f5;
-                    f13 = f6;
-                    f12 = f7;
-                }
-                f = f11;
-                f2 = f13;
-                f3 = f12;
-                canvas.save();
-                byte b = this.z0;
-                float f18 = 1.0f;
-                if (b == 2) {
-                    w8c w8cVar = this.A0;
-                    float f19 = w8cVar.f;
-                    f4 = f19 > 0.5f ? 0.0f : 1.0f - (f19 * 2.0f);
-                    canvas.scale((f19 * 2.0f) + 1.0f, 1.0f, w8cVar.d, w8cVar.e);
-                } else if (b == 1) {
-                    float f20 = this.A0.f;
-                    f4 = f20 < 0.3f ? 0.0f : f20;
-                    canvas.save();
-                    w8c w8cVar2 = this.A0;
-                    float f21 = w8cVar2.f;
-                    canvas.scale(f21, f21, w8cVar2.d, w8cVar2.e);
-                } else {
-                    if (b == 3) {
-                        f18 = this.A0.f;
-                    }
-                    paint.setAlpha((int) (l86Var.o * 255.0f * f18));
-                    if (this.H - this.G <= 100) {
-                        paint.setStrokeCap(Paint.Cap.SQUARE);
-                    } else {
-                        paint.setStrokeCap(Paint.Cap.ROUND);
-                    }
-                    if (z) {
-                        canvas.drawPath(l86Var.f, paint);
-                        i = 0;
-                    } else {
-                        i = 0;
-                        canvas.drawLines(fArr, 0, i5, paint);
-                    }
-                    canvas.restore();
-                }
-                f18 = f4;
-                paint.setAlpha((int) (l86Var.o * 255.0f * f18));
-                if (this.H - this.G <= 100) {
-                }
-                if (z) {
-                }
-                canvas.restore();
-            } else {
-                f = f11;
-                f2 = f13;
-                f3 = f12;
-                i = i2;
-            }
-            i3++;
-            i2 = i;
-            f11 = f;
-            f13 = f2;
-            f12 = f3;
-        }
-    }
-
-    @Override // mg0
-    public final void n(Canvas canvas) {
-        boolean z;
-        ArrayList arrayList;
-        int i;
-        float f;
-        ArrayList arrayList2;
-        int i2;
-        float f2;
-        float f3;
-        getMeasuredHeight();
-        getMeasuredHeight();
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        if (this.i0 != null) {
-            int i3 = 0;
-            while (i3 < size) {
-                l86 l86Var = (l86) arrayList3.get(i3);
-                boolean z2 = l86Var.n;
-                float[] fArr = l86Var.l;
-                Paint paint = l86Var.b;
-                float f4 = 0.0f;
-                if (z2 || l86Var.o != 0.0f) {
-                    l86Var.e.reset();
-                    int length = this.i0.b.length;
-                    long[] jArr = l86Var.a.a;
-                    l86Var.f.reset();
-                    int i4 = 0;
-                    int i5 = 0;
-                    while (true) {
-                        z = mg0.B1;
-                        if (i4 >= length) {
-                            break;
-                        }
-                        float f5 = f4;
-                        long[] jArr2 = jArr;
-                        long j = jArr2[i4];
-                        if (j < 0) {
-                            arrayList2 = arrayList3;
-                            i2 = size;
-                            f = f5;
-                        } else {
-                            f = f5;
-                            pl1 pl1Var = this.i0;
-                            arrayList2 = arrayList3;
-                            float f6 = pl1Var.b[i4] * this.D0;
-                            if (mg0.C1) {
-                                f3 = this.k0;
-                                f2 = this.l0;
-                                i2 = size;
-                            } else {
-                                i2 = size;
-                                float f7 = pl1Var.e;
-                                f2 = pl1Var.f;
-                                f3 = f7;
-                            }
-                            float f8 = (1.0f - ((j - f2) / (f3 - f2))) * this.C0;
-                            if (z) {
-                                int i6 = i5 + 1;
-                                if (i5 == 0) {
-                                    fArr[i5] = f6;
-                                    i5 += 2;
-                                    fArr[i6] = f8;
-                                } else {
-                                    fArr[i5] = f6;
-                                    fArr[i6] = f8;
-                                    int i7 = i5 + 3;
-                                    fArr[i5 + 2] = f6;
-                                    i5 += 4;
-                                    fArr[i7] = f8;
-                                }
-                            } else {
-                                Path path = l86Var.e;
-                                if (i4 == 0) {
-                                    path.moveTo(f6, f8);
-                                } else {
-                                    path.lineTo(f6, f8);
-                                }
-                            }
-                        }
-                        i4++;
-                        jArr = jArr2;
-                        f4 = f;
-                        arrayList3 = arrayList2;
-                        size = i2;
-                    }
-                    arrayList = arrayList3;
-                    i = size;
-                    float f9 = f4;
-                    l86Var.j = i5;
-                    if (l86Var.n || l86Var.o != f9) {
-                        paint.setAlpha((int) (l86Var.o * 255.0f));
-                        if (z) {
-                            canvas.drawLines(fArr, 0, l86Var.j, paint);
-                        } else {
-                            canvas.drawPath(l86Var.e, paint);
-                        }
-                    }
-                } else {
-                    arrayList = arrayList3;
-                    i = size;
-                }
-                i3++;
-                arrayList3 = arrayList;
-                size = i;
-            }
-        }
-    }
-
-    @Override // mg0
-    public final void t() {
-        this.Q0 = true;
-        super.t();
+        this.c.setColor(i);
+        this.b.setColor(this.m);
+        this.d.setColor(this.m);
     }
 }

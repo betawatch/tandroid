@@ -1,30 +1,46 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z7a implements View.OnClickListener {
+public final /* synthetic */ class z7a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d8a b;
+    public final /* synthetic */ e8a b;
 
-    public /* synthetic */ z7a(d8a d8aVar, byte b) {
+    public /* synthetic */ z7a(e8a e8aVar, byte b) {
         this.a = b;
-        this.b = d8aVar;
+        this.b = e8aVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        d8a d8aVar = this.b;
+        e8a e8aVar = this.b;
         switch (b) {
             case 0:
-                d8aVar.V1.clear();
-                d8aVar.P1.d.b(true);
-                d8aVar.d1(true, false);
+                e8aVar.Y0(true);
+                break;
+            case 1:
+                e8aVar.d1(true, false);
+                break;
+            case 2:
+                e8aVar.T0();
+                break;
+            case 3:
+                e8aVar.d1(true, false);
+                break;
+            case 4:
+                e8aVar.d1(true, false);
+                break;
+            case 5:
+                e8aVar.d1(true, false);
+                break;
+            case 6:
+                e8aVar.V1.clear();
+                e8aVar.W1.clear();
+                e8aVar.dismiss();
                 break;
             default:
-                d8aVar.Y0(false);
+                e8aVar.dismiss();
                 break;
         }
     }

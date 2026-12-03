@@ -9,15 +9,15 @@ import android.os.Bundle;
 import com.android.billingclient.api.Purchase;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class omf extends BroadcastReceiver {
     public boolean a;
     public final boolean b;
-    public final /* synthetic */ dj0 c;
+    public final /* synthetic */ ej0 c;
 
-    public omf(dj0 dj0Var, boolean z) {
-        this.c = dj0Var;
+    public omf(ej0 ej0Var, boolean z) {
+        this.c = ej0Var;
         this.b = z;
     }
 
@@ -57,16 +57,16 @@ public final class omf extends BroadcastReceiver {
         }
     }
 
-    public final void c(Bundle bundle, ej0 ej0Var, int i, kve kveVar, long j, boolean z) {
+    public final void c(Bundle bundle, fj0 fj0Var, int i, kve kveVar, long j, boolean z) {
         v8e b;
         try {
             byte[] byteArray = bundle.getByteArray("FAILURE_LOGGING_PAYLOAD");
-            dj0 dj0Var = this.c;
+            ej0 ej0Var = this.c;
             if (byteArray == null) {
-                ((pib) dj0Var.d).A(hud.b(23, i, ej0Var, null, kveVar), j, z);
+                ((qib) ej0Var.d).A(hud.b(23, i, fj0Var, null, kveVar), j, z);
                 return;
             }
-            pib pibVar = (pib) dj0Var.d;
+            qib qibVar = (qib) ej0Var.d;
             byte[] byteArray2 = bundle.getByteArray("FAILURE_LOGGING_PAYLOAD");
             int i2 = v8e.a;
             synchronized (v8e.class) {
@@ -79,7 +79,7 @@ public final class omf extends BroadcastReceiver {
                     throw th;
                 }
             }
-            pibVar.A(mse.n(byteArray2, b), j, z);
+            qibVar.A(mse.n(byteArray2, b), j, z);
         } catch (Throwable unused) {
             gsd.h("BillingBroadcastManager", "Failed parsing Api failure.");
         }
@@ -93,10 +93,10 @@ public final class omf extends BroadcastReceiver {
     */
     public final void onReceive(Context context, Intent intent) {
         kve kveVar;
-        ej0 e;
+        fj0 e;
         long j;
         ArrayList arrayList;
-        ej0 ej0Var;
+        fj0 fj0Var;
         int intValue;
         String action = intent.getAction();
         int hashCode = action.hashCode();
@@ -121,22 +121,22 @@ public final class omf extends BroadcastReceiver {
         }
         int i = (kveVar.equals(kveVar2) || kveVar.equals(kveVar4)) ? 2 : kveVar.equals(kveVar3) ? 32 : 1;
         Bundle extras = intent.getExtras();
-        dj0 dj0Var = this.c;
+        ej0 ej0Var = this.c;
         if (extras == null) {
             gsd.h("BillingBroadcastManager", "Bundle is null.");
-            pib pibVar = (pib) dj0Var.d;
-            ej0 ej0Var2 = zud.f;
-            pibVar.y(hud.b(11, i, ej0Var2, null, kveVar));
-            aj0 aj0Var = (aj0) dj0Var.c;
-            if (aj0Var != null) {
-                aj0Var.m(ej0Var2, null, null);
+            qib qibVar = (qib) ej0Var.d;
+            fj0 fj0Var2 = zud.f;
+            qibVar.y(hud.b(11, i, fj0Var2, null, kveVar));
+            bj0 bj0Var = (bj0) ej0Var.c;
+            if (bj0Var != null) {
+                bj0Var.m(fj0Var2, null, null);
                 return;
             }
             return;
         }
         if (i == 2) {
             int i2 = gsd.a;
-            h1 a = ej0.a();
+            h1 a = fj0.a();
             a.a = gsd.a("BillingBroadcastManager", intent.getExtras());
             Bundle extras2 = intent.getExtras();
             if (extras2 == null) {
@@ -167,19 +167,19 @@ public final class omf extends BroadcastReceiver {
             if (kveVar.equals(kveVar4)) {
                 if (e.a != 0) {
                     c(extras, e, i, kveVar, j2, z);
-                    aj0 aj0Var2 = (aj0) dj0Var.c;
+                    bj0 bj0Var2 = (bj0) ej0Var.c;
                     cqd cqdVar = oqd.b;
-                    aj0Var2.m(e, wsd.e, null);
+                    bj0Var2.m(e, wsd.e, null);
                     return;
                 }
-                dj0Var.getClass();
+                ej0Var.getClass();
                 gsd.h("BillingBroadcastManager", "AlternativeBillingListener and UserChoiceBillingListener is null.");
-                pib pibVar2 = (pib) dj0Var.d;
-                ej0 ej0Var3 = zud.f;
-                pibVar2.A(hud.b(77, i, ej0Var3, null, kveVar), j2, z);
-                aj0 aj0Var3 = (aj0) dj0Var.c;
+                qib qibVar2 = (qib) ej0Var.d;
+                fj0 fj0Var3 = zud.f;
+                qibVar2.A(hud.b(77, i, fj0Var3, null, kveVar), j2, z);
+                bj0 bj0Var3 = (bj0) ej0Var.c;
                 cqd cqdVar2 = oqd.b;
-                aj0Var3.m(ej0Var3, wsd.e, null);
+                bj0Var3.m(fj0Var3, wsd.e, null);
                 return;
             }
             return;
@@ -194,9 +194,9 @@ public final class omf extends BroadcastReceiver {
                 gsd.g("BillingHelper", "Couldn't find single purchase data as well.");
                 arrayList = null;
                 if (e.a != 0) {
-                    pib pibVar3 = (pib) dj0Var.d;
+                    qib qibVar3 = (qib) ej0Var.d;
                     mte c = hud.c(i, kveVar);
-                    pibVar3.getClass();
+                    qibVar3.getClass();
                     try {
                         use useVar = (use) c.g();
                         mye myeVar = (mye) c.n().g();
@@ -205,23 +205,23 @@ public final class omf extends BroadcastReceiver {
                         useVar.b();
                         mte.p((mte) useVar.b, (mze) myeVar.a());
                         mte mteVar = (mte) useVar.a();
-                        swe sweVar = (swe) pibVar3.b;
+                        swe sweVar = (swe) qibVar3.b;
                         if (j2 != j) {
                             hwe hweVar = (hwe) sweVar.g();
                             hweVar.b();
                             swe.r((swe) hweVar.b, j2);
                             sweVar = (swe) hweVar.a();
                         }
-                        pibVar3.J(mteVar, sweVar);
+                        qibVar3.J(mteVar, sweVar);
                     } catch (Throwable th) {
                         gsd.i("BillingLogger", "Unable to log.", th);
                     }
-                    ej0Var = e;
+                    fj0Var = e;
                 } else {
-                    ej0Var = e;
-                    c(extras, ej0Var, i, kveVar, j2, z);
+                    fj0Var = e;
+                    c(extras, fj0Var, i, kveVar, j2, z);
                 }
-                ((aj0) dj0Var.c).m(ej0Var, arrayList, null);
+                ((bj0) ej0Var.c).m(fj0Var, arrayList, null);
             }
             arrayList2.add(j3);
         } else {
@@ -237,6 +237,6 @@ public final class omf extends BroadcastReceiver {
         arrayList = arrayList2;
         if (e.a != 0) {
         }
-        ((aj0) dj0Var.c).m(ej0Var, arrayList, null);
+        ((bj0) ej0Var.c).m(fj0Var, arrayList, null);
     }
 }

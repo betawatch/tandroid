@@ -8,12 +8,12 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class rbf {
     public static final Unsafe a;
     public static final Class b;
-    public static final bgc c;
+    public static final cgc c;
     public static final boolean d;
     public static final boolean e;
     public static final long f;
@@ -35,8 +35,8 @@ public abstract class rbf {
         boolean z3;
         Class<?> cls4;
         Field m;
-        bgc bgcVar;
-        bgc bgcVar2 = null;
+        cgc cgcVar;
+        cgc cgcVar2 = null;
         try {
             unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 5));
         } catch (Throwable unused) {
@@ -50,14 +50,14 @@ public abstract class rbf {
         boolean k2 = k(cls6);
         if (unsafe != null) {
             if (!qpe.a()) {
-                bgcVar2 = new obf(unsafe);
+                cgcVar2 = new obf(unsafe);
             } else if (k) {
-                bgcVar2 = new nbf(unsafe, (byte) 1);
+                cgcVar2 = new nbf(unsafe, (byte) 1);
             } else if (k2) {
-                bgcVar2 = new nbf(unsafe, (byte) 0);
+                cgcVar2 = new nbf(unsafe, (byte) 0);
             }
         }
-        c = bgcVar2;
+        c = cgcVar2;
         Class<?> cls7 = Byte.TYPE;
         if (unsafe == null) {
             cls = cls5;
@@ -237,8 +237,8 @@ public abstract class rbf {
                         f(Object[].class);
                         i(Object[].class);
                         m = m();
-                        if (m != null && (bgcVar = c) != null) {
-                            bgcVar.a.objectFieldOffset(m);
+                        if (m != null && (cgcVar = c) != null) {
+                            cgcVar.a.objectFieldOffset(m);
                         }
                         g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z2 : false;
                     }
@@ -261,7 +261,7 @@ public abstract class rbf {
                 i(Object[].class);
                 m = m();
                 if (m != null) {
-                    bgcVar.a.objectFieldOffset(m);
+                    cgcVar.a.objectFieldOffset(m);
                 }
                 g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z2 : false;
             }
@@ -328,7 +328,7 @@ public abstract class rbf {
         long j2 = (-4) & j;
         int b3 = b(j2, obj);
         int i = ((~((int) j)) & 3) << 3;
-        c(j2, obj, (b3 & (~(ds7.d4 << i))) | ((b2 & 255) << i));
+        c(j2, obj, (b3 & (~(es7.d4 << i))) | ((b2 & 255) << i));
     }
 
     public static void i(Class cls) {
@@ -340,7 +340,7 @@ public abstract class rbf {
     public static void j(Object obj, long j, byte b2) {
         long j2 = (-4) & j;
         int i = (((int) j) & 3) << 3;
-        c(j2, obj, (b(j2, obj) & (~(ds7.d4 << i))) | ((b2 & 255) << i));
+        c(j2, obj, (b(j2, obj) & (~(es7.d4 << i))) | ((b2 & 255) << i));
     }
 
     /* JADX WARN: Multi-variable type inference failed */

@@ -20,7 +20,7 @@ import java.util.regex.Pattern;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class rrd implements Parcelable.Creator {
     public final /* synthetic */ byte a;
@@ -84,7 +84,7 @@ public final class rrd implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z2);
-                return new ex6(j2, j3, z3, z4);
+                return new gx6(j2, j3, z3, z4);
             case 2:
                 int z5 = u4f.z(parcel);
                 float f2 = 0.0f;
@@ -120,7 +120,7 @@ public final class rrd implements Parcelable.Creator {
                             z7 = u4f.n(parcel, readInt3);
                             break;
                         case '\n':
-                            arrayList2 = u4f.l(parcel, readInt3, r68.CREATOR);
+                            arrayList2 = u4f.l(parcel, readInt3, s68.CREATOR);
                             break;
                         default:
                             u4f.y(parcel, readInt3);
@@ -128,17 +128,17 @@ public final class rrd implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z5);
-                oj2 oj2Var = new oj2();
-                oj2Var.a = latLng;
-                oj2Var.b = d;
-                oj2Var.c = f;
-                oj2Var.d = i;
-                oj2Var.e = i2;
-                oj2Var.f = f2;
-                oj2Var.h = z6;
-                oj2Var.n = z7;
-                oj2Var.r = arrayList2;
-                return oj2Var;
+                pj2 pj2Var = new pj2();
+                pj2Var.a = latLng;
+                pj2Var.b = d;
+                pj2Var.c = f;
+                pj2Var.d = i;
+                pj2Var.e = i2;
+                pj2Var.f = f2;
+                pj2Var.h = z6;
+                pj2Var.n = z7;
+                pj2Var.r = arrayList2;
+                return pj2Var;
             case 3:
                 int z8 = u4f.z(parcel);
                 byte[] bArr = null;
@@ -156,7 +156,7 @@ public final class rrd implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z8);
-                return new hi5(i, str9, bArr);
+                return new ji5(i, str9, bArr);
             case 4:
                 int z9 = u4f.z(parcel);
                 while (parcel.dataPosition() < z9) {
@@ -224,7 +224,7 @@ public final class rrd implements Parcelable.Creator {
                             i = u4f.u(parcel, readInt6);
                             break;
                         case 11:
-                            arrayList3 = u4f.l(parcel, readInt6, nzc.CREATOR);
+                            arrayList3 = u4f.l(parcel, readInt6, ozc.CREATOR);
                             break;
                         case '\f':
                             lxbVar = (lxb) u4f.g(parcel, readInt6, lxb.CREATOR);
@@ -239,19 +239,19 @@ public final class rrd implements Parcelable.Creator {
                             str18 = u4f.h(parcel, readInt6);
                             break;
                         case 16:
-                            arrayList6 = u4f.l(parcel, readInt6, v26.CREATOR);
+                            arrayList6 = u4f.l(parcel, readInt6, x26.CREATOR);
                             break;
                         case 17:
                             z11 = u4f.n(parcel, readInt6);
                             break;
                         case 18:
-                            arrayList7 = u4f.l(parcel, readInt6, qgc.CREATOR);
+                            arrayList7 = u4f.l(parcel, readInt6, rgc.CREATOR);
                             break;
                         case 19:
-                            arrayList8 = u4f.l(parcel, readInt6, irb.CREATOR);
+                            arrayList8 = u4f.l(parcel, readInt6, jrb.CREATOR);
                             break;
                         case 20:
-                            arrayList9 = u4f.l(parcel, readInt6, qgc.CREATOR);
+                            arrayList9 = u4f.l(parcel, readInt6, rgc.CREATOR);
                             break;
                         default:
                             u4f.y(parcel, readInt6);
@@ -302,23 +302,23 @@ public final class rrd implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z12);
-                return new sr2(i, i3, i4, z13);
+                return new tr2(i, i3, i4, z13);
             case 7:
                 int z14 = u4f.z(parcel);
-                wic wicVar = null;
+                xic xicVar = null;
                 eae eaeVar = null;
-                w50 w50Var = null;
+                x50 x50Var = null;
                 sne sneVar = null;
                 String str20 = null;
                 while (parcel.dataPosition() < z14) {
                     int readInt8 = parcel.readInt();
                     char c5 = (char) readInt8;
                     if (c5 == 1) {
-                        wicVar = (wic) u4f.g(parcel, readInt8, wic.CREATOR);
+                        xicVar = (xic) u4f.g(parcel, readInt8, xic.CREATOR);
                     } else if (c5 == 2) {
                         eaeVar = (eae) u4f.g(parcel, readInt8, eae.CREATOR);
                     } else if (c5 == 3) {
-                        w50Var = (w50) u4f.g(parcel, readInt8, w50.CREATOR);
+                        x50Var = (x50) u4f.g(parcel, readInt8, x50.CREATOR);
                     } else if (c5 == 4) {
                         sneVar = (sne) u4f.g(parcel, readInt8, sne.CREATOR);
                     } else if (c5 != 5) {
@@ -328,7 +328,7 @@ public final class rrd implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z14);
-                return new v50(wicVar, eaeVar, w50Var, sneVar, str20);
+                return new w50(xicVar, eaeVar, x50Var, sneVar, str20);
             case 8:
                 int z15 = u4f.z(parcel);
                 long j4 = 0;
@@ -362,7 +362,7 @@ public final class rrd implements Parcelable.Creator {
                 long j8 = 0;
                 String str23 = null;
                 MediaInfo mediaInfo = null;
-                zx6 zx6Var = null;
+                by6 by6Var = null;
                 Boolean bool = null;
                 long[] jArr = null;
                 String str24 = null;
@@ -376,7 +376,7 @@ public final class rrd implements Parcelable.Creator {
                             mediaInfo = (MediaInfo) u4f.g(parcel, readInt10, MediaInfo.CREATOR);
                             break;
                         case 3:
-                            zx6Var = (zx6) u4f.g(parcel, readInt10, zx6.CREATOR);
+                            by6Var = (by6) u4f.g(parcel, readInt10, by6.CREATOR);
                             break;
                         case 4:
                             bool = u4f.o(parcel, readInt10);
@@ -414,16 +414,16 @@ public final class rrd implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z16);
-                Pattern pattern = qe1.a;
+                Pattern pattern = re1.a;
                 if (str23 != null) {
                     try {
                         jSONObject = new JSONObject(str23);
                     } catch (JSONException unused) {
                     }
-                    return new gx6(mediaInfo, zx6Var, bool, j7, d2, jArr, jSONObject, str24, str25, str26, str27, j8);
+                    return new ix6(mediaInfo, by6Var, bool, j7, d2, jArr, jSONObject, str24, str25, str26, str27, j8);
                 }
                 jSONObject = null;
-                return new gx6(mediaInfo, zx6Var, bool, j7, d2, jArr, jSONObject, str24, str25, str26, str27, j8);
+                return new ix6(mediaInfo, by6Var, bool, j7, d2, jArr, jSONObject, str24, str25, str26, str27, j8);
             case 10:
                 int z17 = u4f.z(parcel);
                 while (parcel.dataPosition() < z17) {
@@ -443,7 +443,7 @@ public final class rrd implements Parcelable.Creator {
                     int readInt12 = parcel.readInt();
                     char c7 = (char) readInt12;
                     if (c7 == 2) {
-                        arrayList = u4f.l(parcel, readInt12, b4d.CREATOR);
+                        arrayList = u4f.l(parcel, readInt12, c4d.CREATOR);
                     } else if (c7 == 3) {
                         bundle = u4f.a(parcel, readInt12);
                     } else if (c7 != 4) {
@@ -453,7 +453,7 @@ public final class rrd implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z18);
-                return new ix6(arrayList, bundle, i);
+                return new kx6(arrayList, bundle, i);
             case 12:
                 int z19 = u4f.z(parcel);
                 ArrayList arrayList10 = null;
@@ -466,9 +466,9 @@ public final class rrd implements Parcelable.Creator {
                     } else if (c8 == 3) {
                         str7 = u4f.h(parcel, readInt13);
                     } else if (c8 == 4) {
-                        arrayList10 = u4f.l(parcel, readInt13, ix6.CREATOR);
+                        arrayList10 = u4f.l(parcel, readInt13, kx6.CREATOR);
                     } else if (c8 == 5) {
-                        arrayList11 = u4f.l(parcel, readInt13, b4d.CREATOR);
+                        arrayList11 = u4f.l(parcel, readInt13, c4d.CREATOR);
                     } else if (c8 != 6) {
                         u4f.y(parcel, readInt13);
                     } else {
@@ -476,13 +476,13 @@ public final class rrd implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z19);
-                yx6 yx6Var = new yx6();
-                yx6Var.a = i;
-                yx6Var.b = str7;
-                yx6Var.c = arrayList10;
-                yx6Var.d = arrayList11;
-                yx6Var.e = d;
-                return yx6Var;
+                ay6 ay6Var = new ay6();
+                ay6Var.a = i;
+                ay6Var.b = str7;
+                ay6Var.c = arrayList10;
+                ay6Var.d = arrayList11;
+                ay6Var.e = d;
+                return ay6Var;
             case 13:
                 int z20 = u4f.z(parcel);
                 int i5 = 0;
@@ -516,7 +516,7 @@ public final class rrd implements Parcelable.Creator {
                 boolean z26 = false;
                 String str28 = null;
                 String str29 = null;
-                yx6 yx6Var2 = null;
+                ay6 ay6Var2 = null;
                 ArrayList arrayList12 = null;
                 while (parcel.dataPosition() < z25) {
                     int readInt15 = parcel.readInt();
@@ -534,13 +534,13 @@ public final class rrd implements Parcelable.Creator {
                             str29 = u4f.h(parcel, readInt15);
                             break;
                         case 6:
-                            yx6Var2 = (yx6) u4f.g(parcel, readInt15, yx6.CREATOR);
+                            ay6Var2 = (ay6) u4f.g(parcel, readInt15, ay6.CREATOR);
                             break;
                         case 7:
                             i6 = u4f.u(parcel, readInt15);
                             break;
                         case '\b':
-                            arrayList12 = u4f.l(parcel, readInt15, ay6.CREATOR);
+                            arrayList12 = u4f.l(parcel, readInt15, cy6.CREATOR);
                             break;
                         case '\t':
                             i7 = u4f.u(parcel, readInt15);
@@ -557,18 +557,18 @@ public final class rrd implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z25);
-                zx6 zx6Var2 = new zx6();
-                zx6Var2.a = str6;
-                zx6Var2.b = str28;
-                zx6Var2.c = i;
-                zx6Var2.d = str29;
-                zx6Var2.e = yx6Var2;
-                zx6Var2.f = i6;
-                zx6Var2.h = arrayList12;
-                zx6Var2.n = i7;
-                zx6Var2.r = j;
-                zx6Var2.s = z26;
-                return zx6Var2;
+                by6 by6Var2 = new by6();
+                by6Var2.a = str6;
+                by6Var2.b = str28;
+                by6Var2.c = i;
+                by6Var2.d = str29;
+                by6Var2.e = ay6Var2;
+                by6Var2.f = i6;
+                by6Var2.h = arrayList12;
+                by6Var2.n = i7;
+                by6Var2.r = j;
+                by6Var2.s = z26;
+                return by6Var2;
             case 15:
                 int z27 = u4f.z(parcel);
                 double d3 = 0.0d;
@@ -612,7 +612,7 @@ public final class rrd implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z27);
-                return new ay6(mediaInfo2, i8, z28, d3, d4, d5, jArr2, str30);
+                return new cy6(mediaInfo2, i8, z28, d3, d4, d5, jArr2, str30);
             case 16:
                 int z29 = u4f.z(parcel);
                 double d6 = 0.0d;
@@ -633,9 +633,9 @@ public final class rrd implements Parcelable.Creator {
                 String str31 = null;
                 ArrayList arrayList13 = null;
                 ba baVar = null;
-                clc clcVar = null;
-                ex6 ex6Var = null;
-                zx6 zx6Var3 = null;
+                dlc dlcVar = null;
+                gx6 gx6Var = null;
+                by6 by6Var3 = null;
                 while (parcel.dataPosition() < z29) {
                     int readInt17 = parcel.readInt();
                     switch ((char) readInt17) {
@@ -685,7 +685,7 @@ public final class rrd implements Parcelable.Creator {
                             i14 = u4f.u(parcel, readInt17);
                             break;
                         case 17:
-                            arrayList13 = u4f.l(parcel, readInt17, ay6.CREATOR);
+                            arrayList13 = u4f.l(parcel, readInt17, cy6.CREATOR);
                             break;
                         case 18:
                             z31 = u4f.n(parcel, readInt17);
@@ -694,13 +694,13 @@ public final class rrd implements Parcelable.Creator {
                             baVar = (ba) u4f.g(parcel, readInt17, ba.CREATOR);
                             break;
                         case 20:
-                            clcVar = (clc) u4f.g(parcel, readInt17, clc.CREATOR);
+                            dlcVar = (dlc) u4f.g(parcel, readInt17, dlc.CREATOR);
                             break;
                         case 21:
-                            ex6Var = (ex6) u4f.g(parcel, readInt17, ex6.CREATOR);
+                            gx6Var = (gx6) u4f.g(parcel, readInt17, gx6.CREATOR);
                             break;
                         case 22:
-                            zx6Var3 = (zx6) u4f.g(parcel, readInt17, zx6.CREATOR);
+                            by6Var3 = (by6) u4f.g(parcel, readInt17, by6.CREATOR);
                             break;
                         default:
                             u4f.y(parcel, readInt17);
@@ -708,7 +708,7 @@ public final class rrd implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z29);
-                return new f47(mediaInfo3, j9, i9, d6, i10, i11, j10, j11, d7, z30, jArr3, i12, i13, str31, i14, arrayList13, z31, baVar, clcVar, ex6Var, zx6Var3);
+                return new h47(mediaInfo3, j9, i9, d6, i10, i11, j10, j11, d7, z30, jArr3, i12, i13, str31, i14, arrayList13, z31, baVar, dlcVar, gx6Var, by6Var3);
             case 17:
                 int z32 = u4f.z(parcel);
                 long j12 = 0;
@@ -756,7 +756,7 @@ public final class rrd implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z32);
-                Pattern pattern2 = qe1.a;
+                Pattern pattern2 = re1.a;
                 if (str32 != null) {
                     try {
                         jSONObject2 = new JSONObject(str32);
@@ -797,9 +797,9 @@ public final class rrd implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z35);
-                o74 o74Var = new o74();
-                o74Var.a = str5;
-                return o74Var;
+                p74 p74Var = new p74();
+                p74Var.a = str5;
+                return p74Var;
             case 20:
                 int z36 = u4f.z(parcel);
                 int i17 = 0;
@@ -841,16 +841,16 @@ public final class rrd implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z36);
-                lf0 lf0Var = new lf0();
-                lf0Var.a = i;
-                lf0Var.b = i17;
-                lf0Var.c = i18;
-                lf0Var.d = i19;
-                lf0Var.e = i20;
-                lf0Var.f = i21;
-                lf0Var.h = z37;
-                lf0Var.n = str4;
-                return lf0Var;
+                mf0 mf0Var = new mf0();
+                mf0Var.a = i;
+                mf0Var.b = i17;
+                mf0Var.c = i18;
+                mf0Var.d = i19;
+                mf0Var.e = i20;
+                mf0Var.f = i21;
+                mf0Var.h = z37;
+                mf0Var.n = str4;
+                return mf0Var;
             case 21:
                 int z38 = u4f.z(parcel);
                 float f3 = Float.MAX_VALUE;
@@ -938,10 +938,10 @@ public final class rrd implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z39);
-                u26 u26Var = new u26();
-                u26Var.a = str3;
-                u26Var.b = str37;
-                return u26Var;
+                w26 w26Var = new w26();
+                w26Var.a = str3;
+                w26Var.b = str37;
+                return w26Var;
             case 23:
                 int z40 = u4f.z(parcel);
                 int i24 = 0;
@@ -1059,15 +1059,15 @@ public final class rrd implements Parcelable.Creator {
                 return new Scope(i, str2);
             case 26:
                 int z46 = u4f.z(parcel);
-                jd4 jd4Var = null;
+                kd4 kd4Var = null;
                 fof fofVar = null;
-                thc thcVar = null;
+                uhc uhcVar = null;
                 dtf dtfVar = null;
                 xgd xgdVar = null;
                 jhd jhdVar = null;
                 oqf oqfVar = null;
                 cid cidVar = null;
-                q45 q45Var = null;
+                s45 s45Var = null;
                 gjd gjdVar = null;
                 sld sldVar = null;
                 nid nidVar = null;
@@ -1075,13 +1075,13 @@ public final class rrd implements Parcelable.Creator {
                     int readInt27 = parcel.readInt();
                     switch ((char) readInt27) {
                         case 2:
-                            jd4Var = (jd4) u4f.g(parcel, readInt27, jd4.CREATOR);
+                            kd4Var = (kd4) u4f.g(parcel, readInt27, kd4.CREATOR);
                             break;
                         case 3:
                             fofVar = (fof) u4f.g(parcel, readInt27, fof.CREATOR);
                             break;
                         case 4:
-                            thcVar = (thc) u4f.g(parcel, readInt27, thc.CREATOR);
+                            uhcVar = (uhc) u4f.g(parcel, readInt27, uhc.CREATOR);
                             break;
                         case 5:
                             dtfVar = (dtf) u4f.g(parcel, readInt27, dtf.CREATOR);
@@ -1099,7 +1099,7 @@ public final class rrd implements Parcelable.Creator {
                             cidVar = (cid) u4f.g(parcel, readInt27, cid.CREATOR);
                             break;
                         case '\n':
-                            q45Var = (q45) u4f.g(parcel, readInt27, q45.CREATOR);
+                            s45Var = (s45) u4f.g(parcel, readInt27, s45.CREATOR);
                             break;
                         case 11:
                             gjdVar = (gjd) u4f.g(parcel, readInt27, gjd.CREATOR);
@@ -1116,7 +1116,7 @@ public final class rrd implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z46);
-                return new u50(jd4Var, fofVar, thcVar, dtfVar, xgdVar, jhdVar, oqfVar, cidVar, q45Var, gjdVar, sldVar, nidVar);
+                return new v50(kd4Var, fofVar, uhcVar, dtfVar, xgdVar, jhdVar, oqfVar, cidVar, s45Var, gjdVar, sldVar, nidVar);
             case 27:
                 int z47 = u4f.z(parcel);
                 String str48 = null;
@@ -1138,7 +1138,7 @@ public final class rrd implements Parcelable.Creator {
                             str49 = u4f.h(parcel, readInt28);
                             break;
                         case 4:
-                            u4f.l(parcel, readInt28, b4d.CREATOR);
+                            u4f.l(parcel, readInt28, c4d.CREATOR);
                             break;
                         case 5:
                             arrayList16 = u4f.j(parcel, readInt28);
@@ -1167,7 +1167,7 @@ public final class rrd implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z47);
-                return new is(str48, str49, arrayList16, str50, uri, str51, str52, bool2, bool3);
+                return new js(str48, str49, arrayList16, str50, uri, str51, str52, bool2, bool3);
             case 28:
                 int z48 = u4f.z(parcel);
                 long j15 = Long.MAX_VALUE;
@@ -1212,7 +1212,7 @@ public final class rrd implements Parcelable.Creator {
                                 break;
                         }
                     } else {
-                        arrayList17 = u4f.l(parcel, readInt29, uk2.CREATOR);
+                        arrayList17 = u4f.l(parcel, readInt29, vk2.CREATOR);
                     }
                 }
                 u4f.m(parcel, z48);
@@ -1242,49 +1242,49 @@ public final class rrd implements Parcelable.Creator {
             case 0:
                 return new lrd[i];
             case 1:
-                return new ex6[i];
+                return new gx6[i];
             case 2:
-                return new oj2[i];
+                return new pj2[i];
             case 3:
-                return new hi5[i];
+                return new ji5[i];
             case 4:
                 return new egd[i];
             case 5:
                 return new CommonWalletObject[i];
             case 6:
-                return new sr2[i];
+                return new tr2[i];
             case 7:
-                return new v50[i];
+                return new w50[i];
             case 8:
                 return new ba[i];
             case 9:
-                return new gx6[i];
+                return new ix6[i];
             case 10:
                 return new ltd[i];
             case 11:
-                return new ix6[i];
+                return new kx6[i];
             case 12:
-                return new yx6[i];
+                return new ay6[i];
             case 13:
                 return new aud[i];
             case 14:
-                return new zx6[i];
+                return new by6[i];
             case 15:
-                return new ay6[i];
+                return new cy6[i];
             case 16:
-                return new f47[i];
+                return new h47[i];
             case 17:
                 return new MediaTrack[i];
             case 18:
                 return new csd[i];
             case 19:
-                return new o74[i];
+                return new p74[i];
             case 20:
-                return new lf0[i];
+                return new mf0[i];
             case 21:
                 return new FaceParcel[i];
             case 22:
-                return new u26[i];
+                return new w26[i];
             case 23:
                 return new ConnectionConfiguration[i];
             case 24:
@@ -1292,9 +1292,9 @@ public final class rrd implements Parcelable.Creator {
             case 25:
                 return new Scope[i];
             case 26:
-                return new u50[i];
+                return new v50[i];
             case 27:
-                return new is[i];
+                return new js[i];
             case 28:
                 return new szd[i];
             default:

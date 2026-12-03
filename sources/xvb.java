@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class xvb implements ewb {
     public boolean a;
-    public final /* synthetic */ bw1 b;
+    public final /* synthetic */ cw1 b;
 
-    public xvb(bw1 bw1Var, boolean z) {
-        this.b = bw1Var;
+    public xvb(cw1 cw1Var, boolean z) {
+        this.b = cw1Var;
         this.a = z;
     }
 
@@ -15,8 +15,8 @@ public final class xvb implements ewb {
     public final void E(boolean z) {
         boolean z2 = !this.a;
         this.a = z2;
-        zv1 zv1Var = this.b.Da;
-        zv1Var.q(zv1Var.f, zv1Var.g, z, Boolean.valueOf(z2), false);
+        aw1 aw1Var = this.b.Da;
+        aw1Var.q(aw1Var.f, aw1Var.g, z, Boolean.valueOf(z2), false);
     }
 
     @Override // ewb

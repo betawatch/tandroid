@@ -1,40 +1,40 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class z91 extends TextView {
-    public final Paint a;
-    public final /* synthetic */ rtb b;
+public final class z91 extends FragmentContextView {
+    public final /* synthetic */ byte X0 = 0;
+    public final /* synthetic */ e Y0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z91(Context context, rtb rtbVar) {
-        super(context);
-        this.b = rtbVar;
-        this.a = new Paint(1);
+    public z91(r5c r5cVar, Context context, r5c r5cVar2) {
+        super(context, r5cVar2, null, false, null);
+        this.Y0 = r5cVar;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int p1 = wtb.p1(0.8f, wtb.v0(wtb.z6, this.b));
-        Paint paint = this.a;
-        paint.setColor(p1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(1.0f);
-        float height = getHeight() / 2.0f;
-        Layout layout = getLayout();
-        int i = 0;
-        for (int i2 = 0; i2 < layout.getLineCount(); i2++) {
-            i = Math.max(i, (int) layout.getLineWidth(i2));
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.X0;
+        e eVar = this.Y0;
+        switch (b) {
+            case 0:
+                ja1 ja1Var = (ja1) eVar;
+                ja1Var.I.j(ja1Var.J, i == 0, true);
+                break;
+            default:
+                r5c r5cVar = (r5c) eVar;
+                r5cVar.V0.j(r5cVar.G0, i == 0, true);
+                break;
         }
-        float f = i / 2.0f;
-        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f) - ol.M(8.0f), height, paint);
-        canvas.drawLine((getWidth() / 2.0f) + f + ol.M(8.0f), height, getWidth(), height, paint);
-        super.dispatchDraw(canvas);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z91(ja1 ja1Var, Context context, ja1 ja1Var2, x91 x91Var, stb stbVar) {
+        super(context, ja1Var2, x91Var, false, stbVar);
+        this.Y0 = ja1Var;
     }
 }

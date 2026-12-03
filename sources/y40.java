@@ -1,48 +1,20 @@
 // default package
 
+import android.media.AudioTimestamp;
 import android.media.AudioTrack;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class y40 {
-    public final x40 a;
-    public final int b;
-    public final uu2 c;
-    public byte d;
+    public final AudioTrack a;
+    public final AudioTimestamp b = new AudioTimestamp();
+    public long c;
+    public long d;
     public long e;
-    public int f;
+    public boolean f;
     public long g;
-    public long h;
-    public long i;
 
-    public y40(AudioTrack audioTrack, uu2 uu2Var) {
-        this.a = new x40(audioTrack);
-        this.b = audioTrack.getSampleRate();
-        this.c = uu2Var;
-        a(0);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(int i) {
-        this.d = i;
-        if (i == 0) {
-            this.g = 0L;
-            this.h = -1L;
-            this.i = -9223372036854775807L;
-            this.e = System.nanoTime() / 1000;
-            this.f = 10000;
-            return;
-        }
-        if (i == 1) {
-            this.f = 10000;
-            return;
-        }
-        if (i == 2 || i == 3) {
-            this.f = 10000000;
-        } else if (i == 4) {
-            this.f = 500000;
-        } else {
-            jnb.c();
-        }
+    public y40(AudioTrack audioTrack) {
+        this.a = audioTrack;
     }
 }

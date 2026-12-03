@@ -1,46 +1,22 @@
 // default package
 
+import android.content.Context;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class c04 extends kp {
-    public final /* synthetic */ o04 c;
+public final class c04 extends p04 {
+    public final /* synthetic */ p04 M1;
 
-    public c04(o04 o04Var) {
-        this.c = o04Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c04(p04 p04Var, e eVar, Context context, stb stbVar, ArrayList arrayList) {
+        super(eVar, context, stbVar, arrayList);
+        this.M1 = p04Var;
     }
 
-    @Override // kp
-    public final int i(int i) {
-        TLRPC.StickerSet stickerSet;
-        o04 o04Var = this.c;
-        l95 l95Var = o04Var.t1;
-        a04 a04Var = o04Var.k1;
-        tw twVar = o04Var.m1;
-        if (twVar.getAdapter() == null || twVar.getAdapter().d(i) != 1) {
-            return l95Var.J;
-        }
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList[] arrayListArr = a04Var.c;
-            if (i2 >= arrayListArr.length) {
-                break;
-            }
-            int size = arrayListArr[i2].size();
-            if (a04Var.c.length > 1) {
-                size = Math.min(l95Var.J << 1, size);
-            }
-            i3 += size + 2;
-            if (i < i3) {
-                break;
-            }
-            i2++;
-        }
-        ArrayList arrayList = a04Var.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (arrayList == null || i2 >= arrayList.size()) ? null : (TLRPC.TL_messages_stickerSet) a04Var.b.get(i2);
-        return (tL_messages_stickerSet == null || (stickerSet = tL_messages_stickerSet.set) == null || stickerSet.emojis) ? 5 : 8;
+    @Override // p04
+    public final void B0() {
+        this.M1.dismiss();
     }
 }

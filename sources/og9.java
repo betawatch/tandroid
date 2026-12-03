@@ -1,44 +1,47 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class og9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ rtb d;
-    public final /* synthetic */ zo9 e;
+    public final /* synthetic */ cw1 b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ stb d;
+    public final /* synthetic */ u87 e;
 
-    public /* synthetic */ og9(e eVar, Context context, rtb rtbVar, zo9 zo9Var, byte b) {
+    public /* synthetic */ og9(cw1 cw1Var, Activity activity, stb stbVar, u87 u87Var, byte b) {
         this.a = b;
-        this.b = eVar;
-        this.c = context;
-        this.d = rtbVar;
-        this.e = zo9Var;
+        this.b = cw1Var;
+        this.c = activity;
+        this.d = stbVar;
+        this.e = u87Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        zo9 zo9Var = this.e;
-        rtb rtbVar = this.d;
-        Context context = this.c;
-        e eVar = this.b;
+        u87 u87Var = this.e;
+        stb stbVar = this.d;
+        Activity activity = this.c;
+        cw1 cw1Var = this.b;
+        byte b2 = 2;
         switch (b) {
             case 0:
-                b41.b0(eVar).c(ol.O2(of6.M0(2131754480, null), -1, 2, new yg1(context, (byte) 11), rtbVar)).j();
-                ol.d3(zo9Var);
+                c41.b0(cw1Var).c(pl.P2(qf6.M0(2131754480, null), -1, 2, new m9(activity, (byte) 3), stbVar)).j();
+                cw1Var.ab(u87Var);
+                cw1Var.cb(u87Var);
                 break;
             case 1:
-                b41.b0(eVar).c(ol.O2(of6.M0(2131754480, null), -1, 2, new yg1(context, (byte) 9), rtbVar)).j();
-                ol.d3(zo9Var);
+                c41.b0(cw1Var).c(pl.P2(qf6.M0(2131754480, null), -1, 2, new m9(activity, b2), stbVar)).j();
+                cw1Var.ab(u87Var);
+                cw1Var.cb(u87Var);
                 break;
             default:
-                b41.b0(eVar).c(ol.O2(of6.M0(2131754480, null), -1, 2, new yg1(context, (byte) 14), rtbVar)).j();
-                ol.d3(zo9Var);
+                c41.b0(cw1Var).c(pl.P2(qf6.M0(2131754480, null), -1, 2, new m9(activity, (byte) 4), stbVar)).j();
+                cw1Var.ab(u87Var);
+                cw1Var.cb(u87Var);
                 break;
         }
     }

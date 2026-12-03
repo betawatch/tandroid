@@ -1,87 +1,103 @@
 // default package
 
+import android.os.Bundle;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class j3b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ky0[] b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ ly0[] b;
+    public final /* synthetic */ TL_stars.StarsTransaction c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ j3b(ky0[] ky0VarArr, long j, byte b) {
-        this.a = b;
-        this.b = ky0VarArr;
-        this.c = j;
+    public /* synthetic */ j3b(ly0[] ly0VarArr, long j, TL_stars.StarsTransaction starsTransaction) {
+        this.a = (byte) 3;
+        this.b = ly0VarArr;
+        this.d = j;
+        this.c = starsTransaction;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        long j = this.c;
-        ky0[] ky0VarArr = this.b;
+        long j = this.d;
+        TL_stars.StarsTransaction starsTransaction = this.c;
+        ly0[] ly0VarArr = this.b;
         switch (b) {
             case 0:
-                ky0VarArr[0].dismiss();
+                ly0VarArr[0].dismiss();
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    S.presentFragment(bw1.ga(j));
-                    break;
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        S.presentFragment(cw1.ga(j));
+                        break;
+                    } else {
+                        S.presentFragment(cw1.fa(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
                 }
                 break;
             case 1:
-                ky0VarArr[0].dismiss();
+                ly0VarArr[0].dismiss();
                 e S2 = LaunchActivity.S();
                 if (S2 != null) {
-                    S2.presentFragment(new cc(j));
-                    break;
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        S2.presentFragment(cw1.ga(j));
+                        break;
+                    } else {
+                        S2.presentFragment(cw1.fa(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
                 }
                 break;
             case 2:
-                ky0VarArr[0].dismiss();
+                ly0VarArr[0].dismiss();
                 e S3 = LaunchActivity.S();
                 if (S3 != null) {
-                    S3.presentFragment(ProfileActivity.Q2(j));
-                    break;
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        S3.presentFragment(cw1.ga(j));
+                        break;
+                    } else {
+                        S3.presentFragment(cw1.fa(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
                 }
                 break;
             case 3:
-                ky0VarArr[0].dismiss();
+                ly0VarArr[0].dismiss();
                 e S4 = LaunchActivity.S();
                 if (S4 != null) {
-                    S4.presentFragment(ProfileActivity.Q2(j));
-                    break;
-                }
-                break;
-            case 4:
-                ky0VarArr[0].dismiss();
-                e S5 = LaunchActivity.S();
-                if (S5 != null) {
-                    S5.presentFragment(ProfileActivity.Q2(j));
-                    break;
-                }
-                break;
-            case 5:
-                ky0VarArr[0].dismiss();
-                e S6 = LaunchActivity.S();
-                if (S6 != null) {
-                    S6.presentFragment(bw1.ga(j));
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", -j);
+                    bundle.putInt("message_id", starsTransaction.msg_id);
+                    S4.presentFragment(new cw1(bundle));
                     break;
                 }
                 break;
             default:
-                ky0 ky0Var = ky0VarArr[0];
-                if (ky0Var != null) {
-                    ky0Var.dismiss();
-                }
-                e S7 = LaunchActivity.S();
-                if (S7 != null) {
-                    S7.presentFragment(bw1.ga(j));
-                    break;
+                ly0VarArr[0].dismiss();
+                e S5 = LaunchActivity.S();
+                if (S5 != null) {
+                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
+                        S5.presentFragment(cw1.ga(j));
+                        break;
+                    } else {
+                        S5.presentFragment(cw1.fa(starsTransaction.giveaway_post_id, j));
+                        break;
+                    }
                 }
                 break;
         }
+    }
+
+    public /* synthetic */ j3b(ly0[] ly0VarArr, TL_stars.StarsTransaction starsTransaction, long j, byte b) {
+        this.a = b;
+        this.b = ly0VarArr;
+        this.c = starsTransaction;
+        this.d = j;
     }
 }

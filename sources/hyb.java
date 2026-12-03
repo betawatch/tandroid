@@ -29,7 +29,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public final class hyb extends View {
     public final Paint A0;
@@ -75,9 +75,9 @@ public final class hyb extends View {
     public final Matrix V0;
     public float W;
     public final Paint W0;
-    public final m0a X0;
+    public final n0a X0;
     public boolean Y0;
-    public final l2b Z0;
+    public final m2b Z0;
     public ayb a;
     public boolean a0;
     public long a1;
@@ -86,42 +86,42 @@ public final class hyb extends View {
     public long b1;
     public int c;
     public int c0;
-    public final tm c1;
+    public final um c1;
     public Runnable d;
-    public final tm d0;
+    public final um d0;
     public long d1;
     public long e;
-    public final tm e0;
-    public gwa e1;
+    public final um e0;
+    public hwa e1;
     public long f;
-    public final tm f0;
+    public final um f0;
     public long f1;
-    public final tm g0;
+    public final um g0;
     public long g1;
-    public byb h;
-    public final tm h0;
+    public cyb h;
+    public final um h0;
     public float h1;
-    public final tm i0;
+    public final um i0;
     public int i1;
-    public final tm j0;
+    public final um j0;
     public int j1;
     public boolean k0;
     public int k1;
-    public final qm0 l0;
+    public final rm0 l0;
     public int l1;
-    public final um0 m0;
+    public final vm0 m0;
     public boolean m1;
     public int n;
-    public final um0 n0;
+    public final vm0 n0;
     public boolean n1;
-    public final um0 o0;
+    public final vm0 o0;
     public float o1;
     public final RectF p0;
     public boolean p1;
     private final Path q0;
     public VelocityTracker q1;
     public final ArrayList r;
-    public final mqb r0;
+    public final nqb r0;
     public boolean r1;
     public final ArrayList s;
     public final Drawable s0;
@@ -132,7 +132,7 @@ public final class hyb extends View {
     public final float[] u1;
     public final Paint v0;
     public int v1;
-    public byb w;
+    public cyb w;
     private final Path w0;
     public int w1;
     public final Paint x;
@@ -144,7 +144,7 @@ public final class hyb extends View {
     private final Path z0;
     public int z1;
 
-    public hyb(Context context, ViewGroup viewGroup, ahb ahbVar, rtb rtbVar, qm0 qm0Var) {
+    public hyb(Context context, ViewGroup viewGroup, bhb bhbVar, stb stbVar, rm0 rm0Var) {
         super(context);
         this.n = 0;
         this.r = new ArrayList();
@@ -153,14 +153,14 @@ public final class hyb extends View {
         this.y = new Path();
         this.E = new Path();
         this.c0 = 1;
-        j63 j63Var = j63.h;
-        this.d0 = new tm(this, 0L, 360L, j63Var);
-        this.e0 = new tm(360L, this, j63Var);
-        this.f0 = new tm(this, 0L, 360L, j63Var);
-        this.g0 = new tm(360L, this, j63Var);
-        this.h0 = new tm(this, 0L, 360L, j63Var);
-        this.i0 = new tm(this, 0L, 360L, j63Var);
-        this.j0 = new tm(this, 0L, 320L, j63Var);
+        k63 k63Var = k63.h;
+        this.d0 = new um(this, 0L, 360L, k63Var);
+        this.e0 = new um(360L, this, k63Var);
+        this.f0 = new um(this, 0L, 360L, k63Var);
+        this.g0 = new um(360L, this, k63Var);
+        this.h0 = new um(this, 0L, 360L, k63Var);
+        this.i0 = new um(this, 0L, 360L, k63Var);
+        this.j0 = new um(this, 0L, 320L, k63Var);
         this.k0 = true;
         this.p0 = new RectF();
         this.q0 = new Path();
@@ -199,10 +199,10 @@ public final class hyb extends View {
         this.V0 = new Matrix();
         Paint paint8 = new Paint(1);
         this.W0 = paint8;
-        this.X0 = new m0a(getContext(), null);
+        this.X0 = new n0a(getContext(), null);
         this.a1 = -1L;
         this.b1 = -1L;
-        this.c1 = new tm(0.0f, this, 0L, 340L, j63Var);
+        this.c1 = new um(0.0f, this, 0L, 340L, k63Var);
         this.d1 = -1L;
         this.i1 = -1;
         this.j1 = -1;
@@ -213,25 +213,25 @@ public final class hyb extends View {
         this.s1 = false;
         this.u1 = new float[8];
         paint7.setColor(ConnectionsManager.DEFAULT_DATACENTER_ID);
-        textPaint2.setTextSize(ol.M(12.0f));
-        textPaint2.setTypeface(ol.o());
+        textPaint2.setTextSize(pl.M(12.0f));
+        textPaint2.setTypeface(pl.o());
         textPaint2.setColor(-1);
-        textPaint3.setTextSize(ol.M(12.0f));
+        textPaint3.setTextSize(pl.M(12.0f));
         textPaint3.setColor(-1);
         paint6.setColor(1090519039);
         paint8.setShader(linearGradient);
         paint8.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
         paint.setColor(-1);
-        paint.setShadowLayer(ol.M(1.0f), 0.0f, ol.M(1.0f), 436207616);
-        textPaint.setTextSize(ol.M(12.0f));
+        paint.setShadowLayer(pl.M(1.0f), 0.0f, pl.M(1.0f), 436207616);
+        textPaint.setTextSize(pl.M(12.0f));
         textPaint.setColor(-1);
-        textPaint.setShadowLayer(ol.M(2.0f), 0.0f, ol.M(2.0f), TLObject.FLAG_30);
-        textPaint.setTypeface(ol.o());
+        textPaint.setShadowLayer(pl.M(2.0f), 0.0f, pl.M(2.0f), TLObject.FLAG_30);
+        textPaint.setTypeface(pl.o());
         paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
         paint3.setColor(-16777216);
         paint5.setColor(-1);
         paint4.setColor(637534208);
-        this.r0 = new mqb(of6.M0(2131744096, null), 12.0f, ol.o());
+        this.r0 = new nqb(qf6.M0(2131744094, null), 12.0f, pl.o());
         Drawable mutate = getContext().getResources().getDrawable(R.drawable.timeline).mutate();
         this.s0 = mutate;
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
@@ -239,25 +239,25 @@ public final class hyb extends View {
         Drawable mutate2 = getContext().getResources().getDrawable(R.drawable.filled_widget_music).mutate();
         this.L0 = mutate2;
         mutate2.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        this.l0 = qm0Var;
-        this.m0 = new um0(qm0Var, this, 0, false);
-        this.n0 = new um0(qm0Var, this, 3, false);
-        this.o0 = new um0(qm0Var, this, 4, false);
-        this.Z0 = new l2b(this, viewGroup, rtbVar, qm0Var, ahbVar, (byte) 6);
+        this.l0 = rm0Var;
+        this.m0 = new vm0(rm0Var, this, 0, false);
+        this.n0 = new vm0(rm0Var, this, 3, false);
+        this.o0 = new vm0(rm0Var, this, 4, false);
+        this.Z0 = new m2b(this, viewGroup, stbVar, rm0Var, bhbVar, (byte) 6);
     }
 
     private float getAudioHeight() {
-        return ol.V1(this.g0.d(this.Q), ol.M(28.0f), ol.M(38.0f));
+        return pl.W1(this.g0.d(this.Q), pl.M(28.0f), pl.M(38.0f));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public long getBaseDuration() {
-        byb bybVar = this.h;
-        if (bybVar != null) {
-            return Math.max(1L, bybVar.e);
+        cyb cybVar = this.h;
+        if (cybVar != null) {
+            return Math.max(1L, cybVar.e);
         }
-        byb bybVar2 = this.w;
-        return bybVar2 != null ? Math.max(1L, bybVar2.e) : this.F ? Math.max(1L, this.I) : Math.max(1L, this.S);
+        cyb cybVar2 = this.w;
+        return cybVar2 != null ? Math.max(1L, cybVar2.e) : this.F ? Math.max(1L, this.I) : Math.max(1L, this.S);
     }
 
     private float getCollageHeight() {
@@ -268,16 +268,16 @@ public final class hyb extends View {
         float f = 0.0f;
         for (int i = 0; i < arrayList.size(); i++) {
             if (f > 0.0f) {
-                f += ol.M(4.0f);
+                f += pl.M(4.0f);
             }
-            f += ol.V1(((byb) arrayList.get(i)).k.c, ol.M(28.0f), ol.M(38.0f));
+            f += pl.W1(((cyb) arrayList.get(i)).k.c, pl.M(28.0f), pl.M(38.0f));
         }
         return f;
     }
 
     private float getRoundHeight() {
         if (this.F) {
-            return ol.V1(this.e0.d(this.H), ol.M(28.0f), ol.M(38.0f));
+            return pl.W1(this.e0.d(this.H), pl.M(28.0f), pl.M(38.0f));
         }
         return 0.0f;
     }
@@ -286,7 +286,7 @@ public final class hyb extends View {
         if (this.h == null) {
             return 0.0f;
         }
-        return ol.V1(r2.k.c, ol.M(28.0f), ol.M(38.0f));
+        return pl.W1(r2.k.c, pl.M(28.0f), pl.M(38.0f));
     }
 
     /* JADX WARN: Removed duplicated region for block: B:38:0x013c A[LOOP:0: B:38:0x013c->B:42:0x01e9, LOOP_START, PHI: r5
@@ -300,53 +300,53 @@ public final class hyb extends View {
     public final int b(MotionEvent motionEvent) {
         boolean z;
         int i;
-        byb bybVar;
+        cyb cybVar;
         float x = motionEvent.getX();
         float y = motionEvent.getY();
         long min = Math.min(getBaseDuration(), getMaxScrollDuration());
         float k = Utilities.k(this.e, getBaseDuration(), 0L);
-        byb bybVar2 = this.w;
+        cyb cybVar2 = this.w;
         float f = min;
-        float f2 = (this.v1 * (((k + (bybVar2 != null ? (bybVar2.g * bybVar2.e) + bybVar2.f : this.h == null ? this.R : 0L)) - this.f) / f)) + this.z1 + this.y1;
-        if (!this.Y0 && x >= f2 - ol.M(12.0f) && x <= f2 + ol.M(12.0f)) {
+        float f2 = (this.v1 * (((k + (cybVar2 != null ? (cybVar2.g * cybVar2.e) + cybVar2.f : this.h == null ? this.R : 0L)) - this.f) / f)) + this.z1 + this.y1;
+        if (!this.Y0 && x >= f2 - pl.M(12.0f) && x <= f2 + pl.M(12.0f)) {
             return 0;
         }
-        boolean z2 = this.h != null && y > (((float) (this.x1 - this.A1)) - getVideoHeight()) - ((float) ol.M(2.0f));
+        boolean z2 = this.h != null && y > (((float) (this.x1 - this.A1)) - getVideoHeight()) - ((float) pl.M(2.0f));
         ArrayList arrayList = this.s;
-        boolean z3 = !arrayList.isEmpty() && y > ((((((float) (this.x1 - this.A1)) - getVideoHeight()) - ((float) ol.M(4.0f))) - getCollageHeight()) - ((float) ol.M(4.0f))) - ((float) ol.M(2.0f)) && y < (((float) (this.x1 - this.A1)) - getVideoHeight()) - ((float) ol.M(2.0f));
+        boolean z3 = !arrayList.isEmpty() && y > ((((((float) (this.x1 - this.A1)) - getVideoHeight()) - ((float) pl.M(4.0f))) - getCollageHeight()) - ((float) pl.M(4.0f))) - ((float) pl.M(2.0f)) && y < (((float) (this.x1 - this.A1)) - getVideoHeight()) - ((float) pl.M(2.0f));
         if (this.F) {
-            if (y > (((((((this.x1 - this.A1) - getVideoHeight()) - ol.M(4.0f)) - getCollageHeight()) - ol.M(arrayList.isEmpty() ? 0.0f : 4.0f)) - getRoundHeight()) - ol.M(4.0f)) - ol.M(2.0f)) {
-                if (y < ((((this.x1 - this.A1) - getVideoHeight()) - ol.M(2.0f)) - getCollageHeight()) - ol.M(arrayList.isEmpty() ? 0.0f : 4.0f)) {
+            if (y > (((((((this.x1 - this.A1) - getVideoHeight()) - pl.M(4.0f)) - getCollageHeight()) - pl.M(arrayList.isEmpty() ? 0.0f : 4.0f)) - getRoundHeight()) - pl.M(4.0f)) - pl.M(2.0f)) {
+                if (y < ((((this.x1 - this.A1) - getVideoHeight()) - pl.M(2.0f)) - getCollageHeight()) - pl.M(arrayList.isEmpty() ? 0.0f : 4.0f)) {
                     z = true;
                     if (z3) {
                         i = 1;
                         if (z2) {
                             float f3 = this.z1 + this.y1;
-                            byb bybVar3 = this.h;
-                            float f4 = bybVar3.g;
-                            float f5 = bybVar3.e;
+                            cyb cybVar3 = this.h;
+                            float f4 = cybVar3.g;
+                            float f5 = cybVar3.e;
                             float f6 = this.f;
                             float f7 = this.v1;
                             float f8 = ((((f4 * f5) - f6) / f) * f7) + f3;
-                            float f9 = ((((bybVar3.h * f5) - f6) / f) * f7) + f3;
+                            float f9 = ((((cybVar3.h * f5) - f6) / f) * f7) + f3;
                             if (this.Y0) {
                                 if (getBaseDuration() < getMaxScrollDuration()) {
                                     return 4;
                                 }
-                                if (x < f8 - ol.M(15.0f) || x > f9 + ol.M(15.0f)) {
+                                if (x < f8 - pl.M(15.0f) || x > f9 + pl.M(15.0f)) {
                                     return i;
                                 }
                                 return 4;
                             }
-                            if (x >= f8 - ol.M(15.0f) && x <= ol.M(5.0f) + f8) {
+                            if (x >= f8 - pl.M(15.0f) && x <= pl.M(5.0f) + f8) {
                                 return 2;
                             }
-                            if (x >= f9 - ol.M(5.0f) && x <= ol.M(15.0f) + f9) {
+                            if (x >= f9 - pl.M(5.0f) && x <= pl.M(15.0f) + f9) {
                                 return 3;
                             }
                             if (x >= f8 && x <= f9) {
-                                byb bybVar4 = this.h;
-                                if (bybVar4.g > 0.01f || bybVar4.h < 0.99f) {
+                                cyb cybVar4 = this.h;
+                                if (cybVar4.g > 0.01f || cybVar4.h < 0.99f) {
                                     return 4;
                                 }
                             }
@@ -360,10 +360,10 @@ public final class hyb extends View {
                             float f16 = (((((f12 * f13) + f11) - f14) / f) * f15) + f10;
                             float f17 = (((((this.L * f13) + f11) - f14) / f) * f15) + f10;
                             if (this.H || this.h == null) {
-                                if (x >= f16 - ol.M(15.0f) && x <= ol.M(5.0f) + f16) {
+                                if (x >= f16 - pl.M(15.0f) && x <= pl.M(5.0f) + f16) {
                                     return 10;
                                 }
-                                if (x >= f17 - ol.M(5.0f) && x <= ol.M(15.0f) + f17) {
+                                if (x >= f17 - pl.M(5.0f) && x <= pl.M(15.0f) + f17) {
                                     return 11;
                                 }
                                 if (x >= f16 && x <= f17) {
@@ -374,7 +374,7 @@ public final class hyb extends View {
                                 long j2 = this.f;
                                 float f19 = this.v1;
                                 float f20 = (((j - j2) / f) * f19) + f18;
-                                f17 = z00.B((j + this.I) - j2, f, f19, f18);
+                                f17 = a10.B((j + this.I) - j2, f, f19, f18);
                                 f16 = f20;
                             }
                             if (x >= f16 && x <= f17) {
@@ -390,10 +390,10 @@ public final class hyb extends View {
                             float f27 = (((((f23 * f24) + f22) - f25) / f) * f26) + f21;
                             float f28 = (((((this.U * f24) + f22) - f25) / f) * f26) + f21;
                             if (this.Q || (this.h == null && !this.F)) {
-                                if (x >= f27 - ol.M(15.0f) && x <= ol.M(5.0f) + f27) {
+                                if (x >= f27 - pl.M(15.0f) && x <= pl.M(5.0f) + f27) {
                                     return 6;
                                 }
-                                if (x >= f28 - ol.M(5.0f) && x <= ol.M(15.0f) + f28) {
+                                if (x >= f28 - pl.M(5.0f) && x <= pl.M(15.0f) + f28) {
                                     return 7;
                                 }
                                 if (x >= f27 && x <= f28) {
@@ -404,7 +404,7 @@ public final class hyb extends View {
                                 long j4 = this.f;
                                 float f30 = this.v1;
                                 float f31 = (((j3 - j4) / f) * f30) + f29;
-                                f28 = z00.B((j3 + this.S) - j4, f, f30, f29);
+                                f28 = a10.B((j3 + this.S) - j4, f, f30, f29);
                                 f27 = f31;
                             }
                             if (x >= f27 && x <= f28) {
@@ -413,28 +413,28 @@ public final class hyb extends View {
                         }
                     } else {
                         for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                            byb bybVar5 = (byb) arrayList.get(i2);
-                            RectF rectF = ol.P;
-                            rectF.set(bybVar5.j);
-                            rectF.inset(-ol.M(2.0f), -ol.M(2.0f));
+                            cyb cybVar5 = (cyb) arrayList.get(i2);
+                            RectF rectF = pl.P;
+                            rectF.set(cybVar5.j);
+                            rectF.inset(-pl.M(2.0f), -pl.M(2.0f));
                             if (rectF.contains(x, y)) {
                                 float f32 = this.z1 + this.y1;
-                                float f33 = bybVar5.f;
+                                float f33 = cybVar5.f;
                                 float f34 = this.v1;
                                 float f35 = ((f33 / f) * f34) + f32;
-                                float f36 = bybVar5.g;
-                                float f37 = bybVar5.e;
+                                float f36 = cybVar5.g;
+                                float f37 = cybVar5.e;
                                 float f38 = ((((f36 * f37) + f33) / f) * f34) + f32;
-                                float f39 = ((((bybVar5.h * f37) + f33) / f) * f34) + f32;
-                                float B = z00.B(r6 + r11, f, f34, f32);
+                                float f39 = ((((cybVar5.h * f37) + f33) / f) * f34) + f32;
+                                float B = a10.B(r6 + r11, f, f34, f32);
                                 this.j1 = i2;
-                                if (x >= f38 - ol.M(15.0f) && x <= ol.M(5.0f) + f38) {
+                                if (x >= f38 - pl.M(15.0f) && x <= pl.M(5.0f) + f38) {
                                     return 13;
                                 }
-                                if (x >= f39 - ol.M(5.0f) && x <= ol.M(15.0f) + f39) {
+                                if (x >= f39 - pl.M(5.0f) && x <= pl.M(15.0f) + f39) {
                                     return 14;
                                 }
-                                if (x < f38 || x > f39 || (bybVar5.g <= 0.01f && bybVar5.h >= 0.99f)) {
+                                if (x < f38 || x > f39 || (cybVar5.g <= 0.01f && cybVar5.h >= 0.99f)) {
                                     return (x < f35 || x > B) ? -1 : 16;
                                 }
                                 return 15;
@@ -442,8 +442,8 @@ public final class hyb extends View {
                         }
                         i = 1;
                     }
-                    bybVar = this.h;
-                    if (bybVar != null || bybVar.e <= getMaxScrollDuration() || !z2) {
+                    cybVar = this.h;
+                    if (cybVar != null || cybVar.e <= getMaxScrollDuration() || !z2) {
                         return -1;
                     }
                 }
@@ -452,8 +452,8 @@ public final class hyb extends View {
         z = false;
         if (z3) {
         }
-        bybVar = this.h;
-        return bybVar != null ? -1 : -1;
+        cybVar = this.h;
+        return cybVar != null ? -1 : -1;
     }
 
     public final void c(float f, float f2, float f3, long j, Canvas canvas) {
@@ -463,9 +463,9 @@ public final class hyb extends View {
         }
         long min = Math.min(getBaseDuration(), getMaxScrollDuration());
         float k = Utilities.k(j, getBaseDuration(), 0L);
-        byb bybVar = this.w;
-        if (bybVar != null) {
-            f4 = (bybVar.g * bybVar.e) + bybVar.f;
+        cyb cybVar = this.w;
+        if (cybVar != null) {
+            f4 = (cybVar.g * cybVar.e) + cybVar.f;
         } else {
             f4 = this.h == null ? this.R : 0L;
         }
@@ -477,18 +477,18 @@ public final class hyb extends View {
         paint.setAlpha((int) (38.0f * f3));
         Paint paint2 = this.E0;
         paint2.setAlpha((int) (f3 * 255.0f));
-        RectF rectF = ol.P;
-        rectF.set(f5 - ol.O(1.5f), f7, ol.O(1.5f) + f5, f8);
-        rectF.inset(-ol.O(0.66f), -ol.O(0.66f));
-        canvas.drawRoundRect(rectF, ol.M(6.0f), ol.M(6.0f), paint);
-        rectF.set(f5 - ol.O(1.5f), f7, ol.O(1.5f) + f5, f8);
-        canvas.drawRoundRect(rectF, ol.M(6.0f), ol.M(6.0f), paint2);
+        RectF rectF = pl.P;
+        rectF.set(f5 - pl.O(1.5f), f7, pl.O(1.5f) + f5, f8);
+        rectF.inset(-pl.O(0.66f), -pl.O(0.66f));
+        canvas.drawRoundRect(rectF, pl.M(6.0f), pl.M(6.0f), paint);
+        rectF.set(f5 - pl.O(1.5f), f7, pl.O(1.5f) + f5, f8);
+        canvas.drawRoundRect(rectF, pl.M(6.0f), pl.M(6.0f), paint2);
     }
 
     @Override // android.view.View
     public final void computeScroll() {
-        m0a m0aVar = this.X0;
-        if (!m0aVar.b()) {
+        n0a n0aVar = this.X0;
+        if (!n0aVar.b()) {
             if (this.s1) {
                 this.s1 = false;
                 ayb aybVar = this.a;
@@ -500,13 +500,13 @@ public final class hyb extends View {
             }
             return;
         }
-        int i = m0aVar.j;
+        int i = n0aVar.j;
         long min = Math.min(getBaseDuration(), getMaxScrollDuration());
         if (this.r1) {
             this.f = (long) Math.max(0.0f, (((i - this.z1) - this.y1) / this.v1) * min);
         } else {
             if (!this.Q) {
-                m0aVar.a();
+                n0aVar.a();
                 return;
             }
             int i2 = this.z1;
@@ -523,44 +523,44 @@ public final class hyb extends View {
         if (f5 <= 0.0f) {
             return;
         }
-        RectF rectF = ol.P;
-        rectF.set(f3 - ol.M(10.0f), f, ol.M(10.0f) + f4, f2);
-        canvas.saveLayerAlpha(0.0f, 0.0f, this.w1, this.x1, ds7.d4, 31);
+        RectF rectF = pl.P;
+        rectF.set(f3 - pl.M(10.0f), f, pl.M(10.0f) + f4, f2);
+        canvas.saveLayerAlpha(0.0f, 0.0f, this.w1, this.x1, es7.d4, 31);
         int i = (int) (255.0f * f5);
         Paint paint2 = this.A0;
         paint2.setAlpha(i);
-        canvas.drawRoundRect(rectF, ol.M(6.0f), ol.M(6.0f), paint2);
-        rectF.inset(ol.M(this.Y0 ? 2.5f : 10.0f), ol.M(2.0f));
+        canvas.drawRoundRect(rectF, pl.M(6.0f), pl.M(6.0f), paint2);
+        rectF.inset(pl.M(this.Y0 ? 2.5f : 10.0f), pl.M(2.0f));
         boolean z = this.Y0;
         Paint paint3 = this.B0;
         if (z) {
-            canvas.drawRoundRect(rectF, ol.M(3.0f), ol.M(3.0f), paint3);
+            canvas.drawRoundRect(rectF, pl.M(3.0f), pl.M(3.0f), paint3);
         } else {
             canvas.drawRect(rectF, paint3);
         }
-        float M = ol.M(2.0f);
-        float M2 = ol.M(10.0f);
+        float M = pl.M(2.0f);
+        float M2 = pl.M(10.0f);
         Paint paint4 = this.C0;
         Paint paint5 = paint != null ? paint : paint4;
-        paint4.setAlpha(ds7.d4);
+        paint4.setAlpha(es7.d4);
         paint5.setAlpha(i);
         float f6 = f + f2;
         float f7 = (f6 - M2) / 2.0f;
         float f8 = (f6 + M2) / 2.0f;
-        rectF.set(ig4.x(ol.M(this.Y0 ? 2.0f : 10.0f), M, 2.0f, f3), f7, wt2.B(ol.M(this.Y0 ? 2.0f : 10.0f), M, 2.0f, f3), f8);
+        rectF.set(en4.w(pl.M(this.Y0 ? 2.0f : 10.0f), M, 2.0f, f3), f7, zt2.B(pl.M(this.Y0 ? 2.0f : 10.0f), M, 2.0f, f3), f8);
         if (!this.Y0) {
-            canvas.drawRoundRect(rectF, ol.M(1.0f), ol.M(1.0f), paint5);
+            canvas.drawRoundRect(rectF, pl.M(1.0f), pl.M(1.0f), paint5);
             if (paint != null && !this.Y0) {
                 paint4.setAlpha((int) (f5 * 48.0f));
-                canvas.drawRoundRect(rectF, ol.M(1.0f), ol.M(1.0f), paint4);
+                canvas.drawRoundRect(rectF, pl.M(1.0f), pl.M(1.0f), paint4);
             }
         }
-        rectF.set(cq1.z(ol.M(this.Y0 ? 2.5f : 10.0f), M, 2.0f, f4), f7, ig4.e(ol.M(this.Y0 ? 2.5f : 10.0f), M, 2.0f, f4), f8);
+        rectF.set(dq1.z(pl.M(this.Y0 ? 2.5f : 10.0f), M, 2.0f, f4), f7, en4.e(pl.M(this.Y0 ? 2.5f : 10.0f), M, 2.0f, f4), f8);
         if (!this.Y0) {
-            canvas.drawRoundRect(rectF, ol.M(1.0f), ol.M(1.0f), paint5);
+            canvas.drawRoundRect(rectF, pl.M(1.0f), pl.M(1.0f), paint5);
             if (paint != null) {
                 paint4.setAlpha((int) (f5 * 48.0f));
-                canvas.drawRoundRect(rectF, ol.M(1.0f), ol.M(1.0f), paint4);
+                canvas.drawRoundRect(rectF, pl.M(1.0f), pl.M(1.0f), paint4);
             }
         }
         canvas.restore();
@@ -584,8 +584,8 @@ public final class hyb extends View {
         int i;
         int i2;
         long k;
-        byb bybVar;
-        byb bybVar2;
+        cyb cybVar;
+        cyb cybVar2;
         int i3;
         float f3;
         float max;
@@ -625,16 +625,16 @@ public final class hyb extends View {
         float f29;
         float f30;
         float f31;
-        byb bybVar3;
+        cyb cybVar3;
         long j;
         float f32;
-        float S1;
+        float T1;
         float z3;
         long j2;
         float f33;
         boolean z4;
         float f34;
-        qm0 qm0Var;
+        rm0 rm0Var;
         float B;
         float f35;
         float f36;
@@ -671,16 +671,16 @@ public final class hyb extends View {
         int i14;
         float f50;
         float f51;
-        qm0 qm0Var2;
+        rm0 rm0Var2;
         hyb hybVar2 = this;
         Paint c = hybVar2.m0.c(1.0f);
         float d2 = hybVar2.j0.d(hybVar2.k0);
         long min = Math.min(hybVar2.getBaseDuration(), hybVar2.getMaxScrollDuration());
         if (d2 < 1.0f) {
             f2 = 1.0f;
-            hybVar2.p0.set(hybVar2.z1, (hybVar2.x1 - hybVar2.A1) - ol.M(28.0f), hybVar2.w1 - hybVar2.z1, hybVar2.x1 - hybVar2.A1);
+            hybVar2.p0.set(hybVar2.z1, (hybVar2.x1 - hybVar2.A1) - pl.M(28.0f), hybVar2.w1 - hybVar2.z1, hybVar2.x1 - hybVar2.A1);
             hybVar2.q0.rewind();
-            hybVar2.q0.addRoundRect(hybVar2.p0, ol.M(8.0f), ol.M(8.0f), Path.Direction.CW);
+            hybVar2.q0.addRoundRect(hybVar2.p0, pl.M(8.0f), pl.M(8.0f), Path.Direction.CW);
             canvas.saveLayerAlpha(hybVar2.p0, (int) ((1.0f - d2) * 255.0f), 31);
             canvas.clipPath(hybVar2.q0);
             if (hybVar2.l0.c()) {
@@ -692,12 +692,12 @@ public final class hyb extends View {
                 canvas.drawRect(hybVar2.p0, c);
                 canvas.drawColor(855638016);
             }
-            if (!hybVar2.r.isEmpty() && (qm0Var2 = hybVar2.l0) != null && qm0Var2.c()) {
+            if (!hybVar2.r.isEmpty() && (rm0Var2 = hybVar2.l0) != null && rm0Var2.c()) {
                 float e2 = hybVar2.i0.e(false, gyb.c(hybVar2.r));
                 gyb gybVar = hybVar2.t0;
                 RectF rectF = hybVar2.p0;
-                gybVar.a((((hybVar2.R - hybVar2.f) / min) * hybVar2.v1) + hybVar2.z1 + hybVar2.y1, rectF.left, rectF.right, ol.M(28.0f), e2, hybVar2.p0.bottom, hybVar2.r);
-                canvas.saveLayerAlpha(hybVar2.p0, ds7.m1, 31);
+                gybVar.a((((hybVar2.R - hybVar2.f) / min) * hybVar2.v1) + hybVar2.z1 + hybVar2.y1, rectF.left, rectF.right, pl.M(28.0f), e2, hybVar2.p0.bottom, hybVar2.r);
+                canvas.saveLayerAlpha(hybVar2.p0, es7.m1, 31);
                 canvas.clipPath(hybVar2.t0);
                 hybVar2.o0.a(canvas);
                 canvas.restore();
@@ -711,29 +711,29 @@ public final class hyb extends View {
                 f = d2;
                 gyb gybVar2 = hybVar2.t0;
                 RectF rectF2 = hybVar2.p0;
-                gybVar2.a((((hybVar2.R - hybVar2.f) / min) * hybVar2.v1) + hybVar2.z1 + hybVar2.y1, rectF2.left, rectF2.right, ol.M(28.0f), e3, hybVar2.p0.bottom, hybVar2.r);
+                gybVar2.a((((hybVar2.R - hybVar2.f) / min) * hybVar2.v1) + hybVar2.z1 + hybVar2.y1, rectF2.left, rectF2.right, pl.M(28.0f), e3, hybVar2.p0.bottom, hybVar2.r);
                 canvas.drawPath(hybVar2.t0, c2);
-                float M = ((hybVar2.r0.c + ol.M(3.66f)) + hybVar2.s0.getIntrinsicWidth()) / 2.0f;
+                float M = ((hybVar2.r0.c + pl.M(3.66f)) + hybVar2.s0.getIntrinsicWidth()) / 2.0f;
                 int centerX = (int) (hybVar2.p0.centerX() - M);
                 int centerY = (int) hybVar2.p0.centerY();
                 Drawable drawable = hybVar2.s0;
-                drawable.setBounds(centerX, cq1.y(2, centerY, drawable), hybVar2.s0.getIntrinsicWidth() + centerX, cq1.i(2, centerY, hybVar2.s0));
-                hybVar2.s0.setAlpha(ds7.U2);
+                drawable.setBounds(centerX, dq1.y(2, centerY, drawable), hybVar2.s0.getIntrinsicWidth() + centerX, dq1.j(2, centerY, hybVar2.s0));
+                hybVar2.s0.setAlpha(es7.U2);
                 hybVar2.s0.draw(canvas);
                 z = false;
-                hybVar2.r0.c(ol.M(3.66f) + (hybVar2.p0.centerX() - M) + hybVar2.s0.getIntrinsicWidth(), centerY, 0.75f, -1, canvas);
+                hybVar2.r0.c(pl.M(3.66f) + (hybVar2.p0.centerX() - M) + hybVar2.s0.getIntrinsicWidth(), centerY, 0.75f, -1, canvas);
                 canvas.restore();
             }
             f = d2;
-            float M2 = ((hybVar2.r0.c + ol.M(3.66f)) + hybVar2.s0.getIntrinsicWidth()) / 2.0f;
+            float M2 = ((hybVar2.r0.c + pl.M(3.66f)) + hybVar2.s0.getIntrinsicWidth()) / 2.0f;
             int centerX2 = (int) (hybVar2.p0.centerX() - M2);
             int centerY2 = (int) hybVar2.p0.centerY();
             Drawable drawable2 = hybVar2.s0;
-            drawable2.setBounds(centerX2, cq1.y(2, centerY2, drawable2), hybVar2.s0.getIntrinsicWidth() + centerX2, cq1.i(2, centerY2, hybVar2.s0));
-            hybVar2.s0.setAlpha(ds7.U2);
+            drawable2.setBounds(centerX2, dq1.y(2, centerY2, drawable2), hybVar2.s0.getIntrinsicWidth() + centerX2, dq1.j(2, centerY2, hybVar2.s0));
+            hybVar2.s0.setAlpha(es7.U2);
             hybVar2.s0.draw(canvas);
             z = false;
-            hybVar2.r0.c(ol.M(3.66f) + (hybVar2.p0.centerX() - M2) + hybVar2.s0.getIntrinsicWidth(), centerY2, 0.75f, -1, canvas);
+            hybVar2.r0.c(pl.M(3.66f) + (hybVar2.p0.centerX() - M2) + hybVar2.s0.getIntrinsicWidth(), centerY2, 0.75f, -1, canvas);
             canvas.restore();
         } else {
             f = d2;
@@ -751,20 +751,20 @@ public final class hyb extends View {
                 canvas2 = canvas;
                 z2 = z;
             }
-            byb bybVar4 = hybVar2.h;
-            float f52 = bybVar4 != null ? f2 : f4;
-            float d3 = bybVar4 != null ? bybVar4.k.d((hybVar2.Q || hybVar2.H) ? z : true) : f4;
+            cyb cybVar4 = hybVar2.h;
+            float f52 = cybVar4 != null ? f2 : f4;
+            float d3 = cybVar4 != null ? cybVar4.k.d((hybVar2.Q || hybVar2.H) ? z : true) : f4;
             float f53 = hybVar2.x1 - hybVar2.A1;
-            float M3 = ol.M(4.0f);
+            float M3 = pl.M(4.0f);
             if (hybVar2.h != null) {
                 canvas2.save();
                 float videoHeight = hybVar2.getVideoHeight();
-                byb bybVar5 = hybVar2.h;
-                float f54 = bybVar5.g;
-                long j4 = bybVar5.e;
+                cyb cybVar5 = hybVar2.h;
+                float f54 = cybVar5.g;
+                long j4 = cybVar5.e;
                 float f55 = j4;
-                f10 = z00.x(f54, f55, d3, f4);
-                float x = z00.x(bybVar5.h, f55, d3, f4);
+                f10 = a10.x(f54, f55, d3, f4);
+                float x = a10.x(cybVar5.h, f55, d3, f4);
                 if (j4 <= 0) {
                     f5 = d3;
                     f6 = f52;
@@ -793,7 +793,7 @@ public final class hyb extends View {
                 float f59 = (rectF3.top * f5) + f8;
                 float f60 = (rectF3.bottom * f5) + f8;
                 hybVar2.w0.rewind();
-                hybVar2.w0.addRoundRect(hybVar2.u0, ol.M(8.0f), ol.M(8.0f), Path.Direction.CW);
+                hybVar2.w0.addRoundRect(hybVar2.u0, pl.M(8.0f), pl.M(8.0f), Path.Direction.CW);
                 canvas2.clipPath(hybVar2.w0);
                 fyb fybVar = hybVar2.h.c;
                 if (fybVar != null) {
@@ -868,13 +868,13 @@ public final class hyb extends View {
                 }
                 hybVar2.x0.rewind();
                 if (!hybVar2.Y0) {
-                    RectF rectF4 = ol.P;
+                    RectF rectF4 = pl.P;
                     int i20 = hybVar2.z1;
                     int i21 = hybVar2.y1;
                     float f63 = i20 + i21;
-                    byb bybVar6 = hybVar2.h;
-                    float f64 = bybVar6.g;
-                    float f65 = bybVar6.e;
+                    cyb cybVar6 = hybVar2.h;
+                    float f64 = cybVar6.g;
+                    float f65 = cybVar6.e;
                     int i22 = i21;
                     float f66 = hybVar2.f;
                     float f67 = (f64 * f65) - f66;
@@ -891,7 +891,7 @@ public final class hyb extends View {
                     float f71 = f70 - i13;
                     float f72 = hybVar2.x1 - hybVar2.A1;
                     float f73 = f72 - videoHeight;
-                    float f74 = bybVar6.h;
+                    float f74 = cybVar6.h;
                     float f75 = ((((f65 * f74) - f66) / f68) * f49) + f63;
                     if (f74 < 1.0f) {
                         i22 = 0;
@@ -923,51 +923,51 @@ public final class hyb extends View {
                 hybVar2.getCollageHeight();
                 int i23 = 0;
                 while (i23 < hybVar2.s.size()) {
-                    byb bybVar7 = (byb) hybVar2.s.get(i23);
-                    float d4 = bybVar7.k.d((hybVar2.Q || hybVar2.H || hybVar2.n != i23) ? false : true);
-                    byb bybVar8 = hybVar2.w;
+                    cyb cybVar7 = (cyb) hybVar2.s.get(i23);
+                    float d4 = cybVar7.k.d((hybVar2.Q || hybVar2.H || hybVar2.n != i23) ? false : true);
+                    cyb cybVar8 = hybVar2.w;
                     int i24 = hybVar2.z1;
                     int i25 = hybVar2.y1;
-                    if (bybVar7 != bybVar8) {
+                    if (cybVar7 != cybVar8) {
                         i8 = i23;
                         float f76 = min;
-                        float S12 = ((((ol.S1(bybVar7.g, f8, d4) * bybVar7.e) + (bybVar7.f - hybVar2.f)) / f76) * hybVar2.v1) + i24 + i25;
+                        float T12 = ((((pl.T1(cybVar7.g, f8, d4) * cybVar7.e) + (cybVar7.f - hybVar2.f)) / f76) * hybVar2.v1) + i24 + i25;
                         paint2 = c;
-                        B2 = (z00.z(ol.S1(bybVar7.h, 1.0f, d4), bybVar7.e, bybVar7.f - hybVar2.f, f76) * hybVar2.v1) + hybVar2.z1 + hybVar2.y1;
+                        B2 = (a10.z(pl.T1(cybVar7.h, 1.0f, d4), cybVar7.e, cybVar7.f - hybVar2.f, f76) * hybVar2.v1) + hybVar2.z1 + hybVar2.y1;
                         f39 = f7;
-                        f40 = S12;
+                        f40 = T12;
                     } else {
                         i8 = i23;
                         float f77 = f7;
                         paint2 = c;
                         float f78 = i24 + i25;
-                        long j5 = bybVar7.f - hybVar2.f;
+                        long j5 = cybVar7.f - hybVar2.f;
                         float f79 = min;
                         f39 = f77;
                         float f80 = hybVar2.v1;
                         float f81 = ((j5 / f79) * f80) + f78;
-                        B2 = z00.B(j5 + bybVar7.e, f79, f80, f78);
+                        B2 = a10.B(j5 + cybVar7.e, f79, f80, f78);
                         f40 = f81;
                     }
                     canvas2.save();
-                    float V1 = ol.V1(d4, ol.M(28.0f), ol.M(38.0f));
-                    RectF rectF5 = bybVar7.j;
+                    float W1 = pl.W1(d4, pl.M(28.0f), pl.M(38.0f));
+                    RectF rectF5 = cybVar7.j;
                     float f82 = hybVar2.y1;
-                    rectF5.set(f40 - f82, f53 - V1, B2 + f82, f53);
-                    RectF rectF6 = bybVar7.j;
+                    rectF5.set(f40 - f82, f53 - W1, B2 + f82, f53);
+                    RectF rectF6 = cybVar7.j;
                     f14 = (rectF6.top * d4) + f14;
                     f13 = (rectF6.bottom * d4) + f13;
-                    float f83 = bybVar7.f;
-                    float f84 = bybVar7.g;
-                    float f85 = bybVar7.e;
-                    float g = cq1.g(f84, f85, f83, d4, f10);
-                    f11 = cq1.g(bybVar7.h, f85, f83, d4, f11);
+                    float f83 = cybVar7.f;
+                    float f84 = cybVar7.g;
+                    float f85 = cybVar7.e;
+                    float h = dq1.h(f84, f85, f83, d4, f10);
+                    f11 = dq1.h(cybVar7.h, f85, f83, d4, f11);
                     hybVar2.y.rewind();
-                    hybVar2.y.addRoundRect(bybVar7.j, ol.M(8.0f), ol.M(8.0f), Path.Direction.CW);
+                    hybVar2.y.addRoundRect(cybVar7.j, pl.M(8.0f), pl.M(8.0f), Path.Direction.CW);
                     canvas2.clipPath(hybVar2.y);
-                    fyb fybVar2 = bybVar7.c;
+                    fyb fybVar2 = cybVar7.c;
                     if (fybVar2 != null) {
-                        long j6 = bybVar7.e;
+                        long j6 = cybVar7.e;
                         if (j6 <= 0) {
                             f41 = f53;
                             j3 = j6;
@@ -975,7 +975,7 @@ public final class hyb extends View {
                         } else {
                             f41 = f53;
                             j3 = j6;
-                            f43 = (((bybVar7.f - hybVar2.f) / min) * hybVar2.v1) + hybVar2.z1 + hybVar2.y1;
+                            f43 = (((cybVar7.f - hybVar2.f) / min) * hybVar2.v1) + hybVar2.z1 + hybVar2.y1;
                         }
                         float f86 = f43 - hybVar2.y1;
                         if (j6 <= 0) {
@@ -983,20 +983,20 @@ public final class hyb extends View {
                             f45 = 0.0f;
                         } else {
                             f44 = f86;
-                            f45 = ((((bybVar7.f + j3) - hybVar2.f) / min) * hybVar2.v1) + hybVar2.z1 + r5;
+                            f45 = ((((cybVar7.f + j3) - hybVar2.f) / min) * hybVar2.v1) + hybVar2.z1 + r5;
                         }
                         int i26 = fybVar2.f;
                         float f87 = i26;
-                        int max3 = (int) Math.max(0.0d, Math.floor((f44 - ((((bybVar7.f - hybVar2.f) / min) * hybVar2.v1) + (hybVar2.z1 + hybVar2.y1))) / f87));
-                        f42 = g;
-                        int min3 = (int) Math.min(bybVar7.c.c, Math.ceil(((f45 + r6) - f44) / f87) + 1.0d);
-                        int i27 = (int) bybVar7.j.top;
-                        boolean z11 = bybVar7.c.d.size() >= min3;
+                        int max3 = (int) Math.max(0.0d, Math.floor((f44 - ((((cybVar7.f - hybVar2.f) / min) * hybVar2.v1) + (hybVar2.z1 + hybVar2.y1))) / f87));
+                        f42 = h;
+                        int min3 = (int) Math.min(cybVar7.c.c, Math.ceil(((f45 + r6) - f44) / f87) + 1.0d);
+                        int i27 = (int) cybVar7.j.top;
+                        boolean z11 = cybVar7.c.d.size() >= min3;
                         if (z11) {
                             int i28 = max3;
                             i9 = i28;
-                            while (i28 < Math.min(bybVar7.c.d.size(), min3)) {
-                                if (((eyb) bybVar7.c.d.get(i28)).a == null) {
+                            while (i28 < Math.min(cybVar7.c.d.size(), min3)) {
+                                if (((eyb) cybVar7.c.d.get(i28)).a == null) {
                                     z7 = false;
                                     break;
                                 }
@@ -1015,18 +1015,18 @@ public final class hyb extends View {
                             } else {
                                 z8 = z11;
                                 paint3 = paint2;
-                                canvas2.drawRect(bybVar7.j, paint3);
+                                canvas2.drawRect(cybVar7.j, paint3);
                                 canvas2.drawColor(855638016);
                                 if (i26 != 0) {
                                     int i29 = i9;
-                                    while (i29 < Math.min(bybVar7.c.d.size(), min3)) {
-                                        eyb eybVar2 = (eyb) bybVar7.c.d.get(i29);
+                                    while (i29 < Math.min(cybVar7.c.d.size(), min3)) {
+                                        eyb eybVar2 = (eyb) cybVar7.c.d.get(i29);
                                         if (eybVar2.a != null) {
                                             i10 = i29;
                                             i11 = min3;
                                             i12 = i27;
                                             hybVar2.x.setAlpha((int) (eybVar2.b.e(false, 1.0f) * 255.0f));
-                                            canvas2.drawBitmap(eybVar2.a, f44, i12 - ((int) ((r3.getHeight() - V1) / f9)), hybVar2.x);
+                                            canvas2.drawBitmap(eybVar2.a, f44, i12 - ((int) ((r3.getHeight() - W1) / f9)), hybVar2.x);
                                         } else {
                                             i10 = i29;
                                             i11 = min3;
@@ -1039,7 +1039,7 @@ public final class hyb extends View {
                                     }
                                 }
                                 if (!z8) {
-                                    bybVar7.c.b();
+                                    cybVar7.c.b();
                                 }
                             }
                         }
@@ -1051,30 +1051,30 @@ public final class hyb extends View {
                         }
                     } else {
                         f41 = f53;
-                        f42 = g;
+                        f42 = h;
                         paint3 = paint2;
                     }
                     hybVar2.E.rewind();
                     if (!hybVar2.Y0) {
-                        RectF rectF7 = ol.P;
+                        RectF rectF7 = pl.P;
                         int i30 = hybVar2.z1;
                         int i31 = hybVar2.y1;
                         float f88 = i30 + i31;
-                        float f89 = bybVar7.g;
+                        float f89 = cybVar7.g;
                         int i32 = i31;
-                        float f90 = bybVar7.e;
+                        float f90 = cybVar7.e;
                         float f91 = f89 * f90;
                         float f92 = hybVar2.f;
                         float f93 = f91 - f92;
-                        float f94 = bybVar7.f;
+                        float f94 = cybVar7.f;
                         float f95 = f93 + f94;
                         float f96 = min;
                         float f97 = f95 / f96;
                         float f98 = hybVar2.v1;
                         float f99 = ((f97 * f98) + f88) - (f89 <= 0.0f ? i32 : 0);
-                        RectF rectF8 = bybVar7.j;
+                        RectF rectF8 = cybVar7.j;
                         float f100 = rectF8.top;
-                        float f101 = bybVar7.h;
+                        float f101 = cybVar7.h;
                         float f102 = (((((f90 * f101) - f92) + f94) / f96) * f98) + f88;
                         if (f101 < 1.0f) {
                             i32 = 0;
@@ -1085,7 +1085,7 @@ public final class hyb extends View {
                         canvas2.drawColor(1342177280);
                     }
                     canvas2.restore();
-                    f53 = f41 - ((f39 * 1.0f) + V1);
+                    f53 = f41 - ((f39 * 1.0f) + W1);
                     i23 = i8 + 1;
                     c = paint3;
                     f7 = f39;
@@ -1106,17 +1106,17 @@ public final class hyb extends View {
                 float f105 = hybVar2.K;
                 f18 = f16;
                 float f106 = hybVar2.I;
-                float g2 = cq1.g(f105, f106, f104, f103, f10);
-                f11 = cq1.g(hybVar2.L, f106, f104, f103, f11);
-                byb bybVar9 = hybVar2.h;
+                float h2 = dq1.h(f105, f106, f104, f103, f10);
+                f11 = dq1.h(hybVar2.L, f106, f104, f103, f11);
+                cyb cybVar9 = hybVar2.h;
                 int i33 = hybVar2.z1;
                 int i34 = hybVar2.y1;
-                if (bybVar9 != null) {
+                if (cybVar9 != null) {
                     float f107 = min;
-                    float S13 = ((((ol.S1(f105, 0.0f, d6) * hybVar2.I) + (j7 - hybVar2.f)) / f107) * hybVar2.v1) + i33 + i34;
+                    float T13 = ((((pl.T1(f105, 0.0f, d6) * hybVar2.I) + (j7 - hybVar2.f)) / f107) * hybVar2.v1) + i33 + i34;
                     f17 = d6;
-                    B = (z00.z(ol.S1(hybVar2.L, 1.0f, d6), hybVar2.I, hybVar2.J - hybVar2.f, f107) * hybVar2.v1) + hybVar2.z1 + hybVar2.y1;
-                    f35 = S13;
+                    B = (a10.z(pl.T1(hybVar2.L, 1.0f, d6), hybVar2.I, hybVar2.J - hybVar2.f, f107) * hybVar2.v1) + hybVar2.z1 + hybVar2.y1;
+                    f35 = T13;
                 } else {
                     f17 = d6;
                     float f108 = i33 + i34;
@@ -1124,7 +1124,7 @@ public final class hyb extends View {
                     float f109 = min;
                     float f110 = hybVar2.v1;
                     float f111 = ((j8 / f109) * f110) + f108;
-                    B = z00.B(j8 + r12, f109, f110, f108);
+                    B = a10.B(j8 + r12, f109, f110, f108);
                     f35 = f111;
                 }
                 RectF rectF9 = hybVar2.y0;
@@ -1135,7 +1135,7 @@ public final class hyb extends View {
                 f14 = (rectF10.top * f103) + f14;
                 f13 = (rectF10.bottom * f103) + f13;
                 hybVar2.z0.rewind();
-                hybVar2.z0.addRoundRect(hybVar2.y0, ol.M(8.0f), ol.M(8.0f), Path.Direction.CW);
+                hybVar2.z0.addRoundRect(hybVar2.y0, pl.M(8.0f), pl.M(8.0f), Path.Direction.CW);
                 canvas2.save();
                 canvas2.clipPath(hybVar2.z0);
                 fyb fybVar3 = hybVar2.N;
@@ -1206,7 +1206,7 @@ public final class hyb extends View {
                     f36 = f113;
                 }
                 hybVar2.x0.rewind();
-                RectF rectF11 = ol.P;
+                RectF rectF11 = pl.P;
                 int i39 = hybVar2.z1;
                 int i40 = hybVar2.y1;
                 float f120 = i39 + i40;
@@ -1236,7 +1236,7 @@ public final class hyb extends View {
                 canvas2.drawColor(1342177280);
                 canvas2.restore();
                 f53 = f36;
-                f10 = g2;
+                f10 = h2;
             } else {
                 f17 = d6;
                 f18 = f16;
@@ -1249,8 +1249,8 @@ public final class hyb extends View {
                 float f134 = hybVar2.R;
                 float f135 = hybVar2.T;
                 float f136 = hybVar2.S;
-                float g3 = cq1.g(f135, f136, f134, f133, f10);
-                float g4 = cq1.g(hybVar2.U, f136, f134, f133, f11);
+                float h3 = dq1.h(f135, f136, f134, f133, f10);
+                float h4 = dq1.h(hybVar2.U, f136, f134, f133, f11);
                 Paint c3 = hybVar2.n0.c(d7);
                 canvas2.save();
                 if (hybVar2.h == null && !hybVar2.F && hybVar2.s.isEmpty()) {
@@ -1259,27 +1259,27 @@ public final class hyb extends View {
                     long j9 = hybVar2.R - hybVar2.f;
                     float f138 = min;
                     float f139 = hybVar2.v1;
-                    z3 = z00.B(j9 + hybVar2.S, f138, f139, f137);
-                    S1 = ((j9 / f138) * f139) + f137;
+                    z3 = a10.B(j9 + hybVar2.S, f138, f139, f137);
+                    T1 = ((j9 / f138) * f139) + f137;
                     f32 = d8;
                 } else {
                     paint = paint4;
                     float f140 = min;
                     f32 = d8;
-                    S1 = hybVar2.z1 + hybVar2.y1 + ((((ol.S1(hybVar2.T, 0.0f, d8) * hybVar2.S) + (hybVar2.R - hybVar2.f)) / f140) * hybVar2.v1);
-                    z3 = (z00.z(ol.S1(hybVar2.U, 1.0f, d8), hybVar2.S, hybVar2.R - hybVar2.f, f140) * hybVar2.v1) + hybVar2.z1 + hybVar2.y1;
+                    T1 = hybVar2.z1 + hybVar2.y1 + ((((pl.T1(hybVar2.T, 0.0f, d8) * hybVar2.S) + (hybVar2.R - hybVar2.f)) / f140) * hybVar2.v1);
+                    z3 = (a10.z(pl.T1(hybVar2.U, 1.0f, d8), hybVar2.S, hybVar2.R - hybVar2.f, f140) * hybVar2.v1) + hybVar2.z1 + hybVar2.y1;
                 }
                 RectF rectF13 = hybVar2.G0;
                 float f141 = hybVar2.y1;
-                rectF13.set(S1 - f141, f53 - audioHeight, f141 + z3, f53);
+                rectF13.set(T1 - f141, f53 - audioHeight, f141 + z3, f53);
                 RectF rectF14 = hybVar2.G0;
                 f14 = (rectF14.top * f133) + f14;
                 f13 = (rectF14.bottom * f133) + f13;
                 hybVar2.H0.rewind();
-                hybVar2.H0.addRoundRect(hybVar2.G0, ol.M(8.0f), ol.M(8.0f), Path.Direction.CW);
+                hybVar2.H0.addRoundRect(hybVar2.G0, pl.M(8.0f), pl.M(8.0f), Path.Direction.CW);
                 canvas2.clipPath(hybVar2.H0);
-                qm0 qm0Var3 = hybVar2.l0;
-                if (qm0Var3 != null && qm0Var3.c()) {
+                rm0 rm0Var3 = hybVar2.l0;
+                if (rm0Var3 != null && rm0Var3.c()) {
                     hybVar2.m0.a(canvas2);
                     canvas2.drawColor(wtb.p1(d7, 855638016));
                 } else if (c3 == null) {
@@ -1288,7 +1288,7 @@ public final class hyb extends View {
                     canvas2.drawRect(hybVar2.G0, c3);
                     canvas2.drawColor(wtb.p1(d7, 855638016));
                 }
-                if (hybVar2.b0 == null || (qm0Var = hybVar2.l0) == null || !qm0Var.c()) {
+                if (hybVar2.b0 == null || (rm0Var = hybVar2.l0) == null || !rm0Var.c()) {
                     j2 = min;
                     f33 = f32;
                     z4 = true;
@@ -1301,7 +1301,7 @@ public final class hyb extends View {
                         float e4 = hybVar2.h0.e(!hybVar2.V, hybVar2.b0.e);
                         zxb zxbVar = hybVar2.b0;
                         hybVar2.V = zxbVar.c > 0;
-                        hybVar2.J0.b((((hybVar2.R - hybVar2.f) / j2) * hybVar2.v1) + hybVar2.z1 + hybVar2.y1, S1, z3, f33, j2, audioHeight, e4, hybVar2.G0.bottom, zxbVar);
+                        hybVar2.J0.b((((hybVar2.R - hybVar2.f) / j2) * hybVar2.v1) + hybVar2.z1 + hybVar2.y1, T1, z3, f33, j2, audioHeight, e4, hybVar2.G0.bottom, zxbVar);
                         min = j2;
                         canvas2.drawPath(hybVar2.J0, c4);
                         if (f33 >= 1.0f) {
@@ -1316,16 +1316,16 @@ public final class hyb extends View {
                             float f149 = ((((hybVar2.U * f145) + f143) / f146) * f147) + f142;
                             float min5 = (Math.min(hybVar2.w1 - hybVar2.z1, f149) + Math.max(i41, f148)) / f9;
                             float centerY3 = hybVar2.G0.centerY();
-                            float max5 = Math.max(0.0f, (Math.min(hybVar2.w1 - hybVar2.z1, f149) - Math.max(hybVar2.z1, f148)) - ol.M(24.0f));
-                            float O = ol.O(13.0f) + ((hybVar2.N0 == null && hybVar2.R0 == null) ? 0.0f : hybVar2.S0 + ol.O(9.66f) + ol.O(3.11f) + hybVar2.O0);
+                            float max5 = Math.max(0.0f, (Math.min(hybVar2.w1 - hybVar2.z1, f149) - Math.max(hybVar2.z1, f148)) - pl.M(24.0f));
+                            float O = pl.O(13.0f) + ((hybVar2.N0 == null && hybVar2.R0 == null) ? 0.0f : hybVar2.S0 + pl.O(9.66f) + pl.O(3.11f) + hybVar2.O0);
                             boolean z13 = O < max5 ? z4 : false;
                             float min6 = min5 - (Math.min(O, max5) / f9);
-                            hybVar2.L0.setBounds((int) min6, (int) (centerY3 - (ol.M(13.0f) / f9)), (int) (ol.M(13.0f) + min6), (int) ((ol.M(13.0f) / f9) + centerY3));
+                            hybVar2.L0.setBounds((int) min6, (int) (centerY3 - (pl.M(13.0f) / f9)), (int) (pl.M(13.0f) + min6), (int) ((pl.M(13.0f) / f9) + centerY3));
                             float f150 = 1.0f - f33;
                             float f151 = f150 * 255.0f;
                             hybVar2.L0.setAlpha((int) f151);
                             hybVar2.L0.draw(canvas2);
-                            float O2 = ol.O(16.11f) + min6;
+                            float O2 = pl.O(16.11f) + min6;
                             f19 = d7;
                             boolean z14 = z13;
                             f22 = f5;
@@ -1333,12 +1333,12 @@ public final class hyb extends View {
                             d = 0.0d;
                             f20 = f33;
                             f21 = f6;
-                            canvas2.saveLayerAlpha(0.0f, 0.0f, hybVar2.w1, hybVar2.x1, ds7.d4, 31);
-                            float min7 = Math.min(f149, hybVar2.w1) - ol.M(12.0f);
+                            canvas2.saveLayerAlpha(0.0f, 0.0f, hybVar2.w1, hybVar2.x1, es7.d4, 31);
+                            float min7 = Math.min(f149, hybVar2.w1) - pl.M(12.0f);
                             canvas2.clipRect(O2, 0.0f, min7, hybVar2.x1);
                             if (hybVar2.N0 != null) {
                                 canvas2.save();
-                                cn9.n(hybVar2.N0.getHeight(), 2.0f, centerY3, O2 - hybVar2.P0, canvas2);
+                                ep9.m(hybVar2.N0.getHeight(), 2.0f, centerY3, O2 - hybVar2.P0, canvas2);
                                 hybVar2.M0.setAlpha((int) (f151 * f19));
                                 hybVar2.N0.draw(canvas2);
                                 canvas2.restore();
@@ -1347,27 +1347,27 @@ public final class hyb extends View {
                                 f34 = O2;
                             }
                             if (hybVar2.N0 != null && hybVar2.R0 != null) {
-                                float O3 = ol.O(3.66f) + f34;
+                                float O3 = pl.O(3.66f) + f34;
                                 int alpha = hybVar2.K0.getAlpha();
                                 hybVar2.K0.setAlpha((int) (alpha * f150));
-                                canvas2.drawCircle(ol.M(1.0f) + O3, centerY3, ol.M(1.0f), hybVar2.K0);
+                                canvas2.drawCircle(pl.M(1.0f) + O3, centerY3, pl.M(1.0f), hybVar2.K0);
                                 hybVar2.K0.setAlpha(alpha);
-                                f34 = ol.O(2.0f) + O3 + ol.O(4.0f);
+                                f34 = pl.O(2.0f) + O3 + pl.O(4.0f);
                             }
                             if (hybVar2.R0 != null) {
                                 canvas2.save();
-                                cn9.n(hybVar2.R0.getHeight(), 2.0f, centerY3, f34 - hybVar2.T0, canvas2);
+                                ep9.m(hybVar2.R0.getHeight(), 2.0f, centerY3, f34 - hybVar2.T0, canvas2);
                                 hybVar2.Q0.setAlpha((int) (f151 * f19));
                                 hybVar2.R0.draw(canvas2);
                                 canvas2.restore();
                             }
                             if (!z14) {
                                 hybVar2.V0.reset();
-                                hybVar2.V0.postScale(ol.O(8.0f) / 16.0f, 1.0f);
-                                hybVar2.V0.postTranslate(min7 - ol.M(8.0f), 0.0f);
+                                hybVar2.V0.postScale(pl.O(8.0f) / 16.0f, 1.0f);
+                                hybVar2.V0.postTranslate(min7 - pl.M(8.0f), 0.0f);
                                 hybVar2.U0.setLocalMatrix(hybVar2.V0);
                                 RectF rectF15 = hybVar2.G0;
-                                canvas2.drawRect(min7 - ol.M(8.0f), rectF15.top, min7, rectF15.bottom, hybVar2.W0);
+                                canvas2.drawRect(min7 - pl.M(8.0f), rectF15.top, min7, rectF15.bottom, hybVar2.W0);
                             }
                             canvas.restore();
                         } else {
@@ -1379,8 +1379,8 @@ public final class hyb extends View {
                             d = 0.0d;
                         }
                         canvas.restore();
-                        f10 = g3;
-                        f11 = g4;
+                        f10 = h3;
+                        f11 = h4;
                     }
                 } else {
                     z4 = true;
@@ -1388,9 +1388,9 @@ public final class hyb extends View {
                     zxb zxbVar2 = hybVar2.b0;
                     hybVar2.V = zxbVar2.c > 0;
                     f33 = f32;
-                    hybVar2.J0.b((((hybVar2.R - hybVar2.f) / min) * hybVar2.v1) + hybVar2.z1 + hybVar2.y1, S1, z3, f33, min, audioHeight, e5, hybVar2.G0.bottom, zxbVar2);
+                    hybVar2.J0.b((((hybVar2.R - hybVar2.f) / min) * hybVar2.v1) + hybVar2.z1 + hybVar2.y1, T1, z3, f33, min, audioHeight, e5, hybVar2.G0.bottom, zxbVar2);
                     j2 = min;
-                    canvas2.saveLayerAlpha(hybVar2.G0, ds7.m1, 31);
+                    canvas2.saveLayerAlpha(hybVar2.G0, es7.m1, 31);
                     canvas2.clipPath(hybVar2.J0);
                     hybVar2.o0.a(canvas2);
                     canvas2.restore();
@@ -1399,8 +1399,8 @@ public final class hyb extends View {
                 if (f33 >= 1.0f) {
                 }
                 canvas.restore();
-                f10 = g3;
-                f11 = g4;
+                f10 = h3;
+                f11 = h4;
             } else {
                 paint = paint4;
                 f19 = d7;
@@ -1437,49 +1437,49 @@ public final class hyb extends View {
             if (f24 > d || f26 > d || f21 > d || f18 > d) {
                 if (hybVar2.h == null && !hybVar2.F && hybVar2.s.isEmpty()) {
                     f27 = f20;
-                    f28 = f24 * ol.S1(0.6f, 1.0f, f27);
+                    f28 = f24 * pl.T1(0.6f, 1.0f, f27);
                 } else {
                     f27 = f20;
                     f28 = 1.0f;
                 }
                 Paint paint5 = paint;
                 hybVar2.d(canvas, paint5, f153, f152, f158, f159, f28 * f19);
-                byb bybVar10 = hybVar2.h;
-                if (bybVar10 != null && ((hybVar2.O || hybVar2.F) && (f27 > f25 || f17 > f25))) {
+                cyb cybVar10 = hybVar2.h;
+                if (cybVar10 != null && ((hybVar2.O || hybVar2.F) && (f27 > f25 || f17 > f25))) {
                     float f161 = hybVar2.x1 - hybVar2.A1;
                     float f162 = hybVar2.y1 + hybVar2.z1;
-                    float f163 = bybVar10.g;
-                    float f164 = bybVar10.e;
+                    float f163 = cybVar10.g;
+                    float f164 = cybVar10.e;
                     float f165 = hybVar2.f;
                     float f166 = hybVar2.v1;
-                    float f167 = ((((bybVar10.h * f164) - f165) / f156) * f166) + f162;
+                    float f167 = ((((cybVar10.h * f164) - f165) / f156) * f166) + f162;
                     canvas3 = canvas;
                     hybVar2.d(canvas3, paint5, f161 - f12, f161, ((((f163 * f164) - f165) / f156) * f166) + f162, f167, 0.8f);
                 } else if (hybVar2.w != null) {
                     i4 = 1;
                     if (hybVar2.s.size() > 1) {
-                        byb bybVar11 = hybVar2.w;
-                        RectF rectF16 = bybVar11.j;
+                        cyb cybVar11 = hybVar2.w;
+                        RectF rectF16 = cybVar11.j;
                         float f168 = rectF16.top;
                         float f169 = rectF16.bottom;
                         float f170 = hybVar2.y1 + hybVar2.z1;
-                        float f171 = bybVar11.f;
-                        float f172 = bybVar11.g;
-                        float f173 = bybVar11.e;
+                        float f171 = cybVar11.f;
+                        float f172 = cybVar11.g;
+                        float f173 = cybVar11.e;
                         float f174 = hybVar2.f;
                         float f175 = hybVar2.v1;
                         float f176 = (((((f172 * f173) + f171) - f174) / f156) * f175) + f170;
-                        float f177 = (((((bybVar11.h * f173) + f171) - f174) / f156) * f175) + f170;
+                        float f177 = (((((cybVar11.h * f173) + f171) - f174) / f156) * f175) + f170;
                         canvas3 = canvas;
                         hybVar2.d(canvas3, paint5, f168, f169, f176, f177, 0.8f);
                     } else {
                         canvas3 = canvas;
                     }
                     hybVar = hybVar2;
-                    if (hybVar.c0 > i4 && (bybVar3 = hybVar.h) != null) {
-                        float f178 = bybVar3.e;
-                        float f179 = bybVar3.h;
-                        float f180 = bybVar3.g;
+                    if (hybVar.c0 > i4 && (cybVar3 = hybVar.h) != null) {
+                        float f178 = cybVar3.e;
+                        float f179 = cybVar3.h;
+                        float f180 = cybVar3.g;
                         j = (long) ((f179 - f180) * f178);
                         if (j > 68999) {
                             float f181 = hybVar.z1 + hybVar.y1;
@@ -1491,7 +1491,7 @@ public final class hyb extends View {
                             canvas3.save();
                             float f186 = hybVar.x1 - hybVar.A1;
                             canvas3.clipRect(f184, f186 - f12, f185, f186);
-                            hybVar.A0.setAlpha((int) (ol.S1(0.8f, 1.0f, f22) * 255.0f));
+                            hybVar.A0.setAlpha((int) (pl.T1(0.8f, 1.0f, f22) * 255.0f));
                             long j10 = 59000;
                             int min8 = (int) Math.min(hybVar.c0 - 1, j / 59000);
                             int i42 = i;
@@ -1500,31 +1500,31 @@ public final class hyb extends View {
                                     break;
                                 }
                                 float f187 = hybVar.z1 + hybVar.y1;
-                                byb bybVar12 = hybVar.h;
-                                float f188 = ((((((long) (bybVar12.e * bybVar12.g)) + r2) - hybVar.f) / f156) * hybVar.v1) + f187;
+                                cyb cybVar12 = hybVar.h;
+                                float f188 = ((((((long) (cybVar12.e * cybVar12.g)) + r2) - hybVar.f) / f156) * hybVar.v1) + f187;
                                 Canvas canvas4 = canvas3;
-                                canvas4.drawRect(f188, (hybVar.x1 - hybVar.A1) - f12, ol.M(1.0f) + f188, hybVar.x1 - hybVar.A1, hybVar.A0);
+                                canvas4.drawRect(f188, (hybVar.x1 - hybVar.A1) - f12, pl.M(1.0f) + f188, hybVar.x1 - hybVar.A1, hybVar.A0);
                                 canvas3 = canvas4;
                                 StringBuilder sb = new StringBuilder("#");
                                 i42++;
                                 sb.append(i42);
-                                canvas3.drawText(sb.toString(), f188 + ol.M(2.0f), ((hybVar.x1 - hybVar.A1) - f12) + ol.M(14.0f), hybVar.F0);
+                                canvas3.drawText(sb.toString(), f188 + pl.M(2.0f), ((hybVar.x1 - hybVar.A1) - f12) + pl.M(14.0f), hybVar.F0);
                                 j10 = 59000;
                             }
                             canvas3.restore();
                             e = hybVar.c1.e(false, f25);
-                            float contentHeight = ((hybVar.x1 - hybVar.getContentHeight()) + hybVar.A1) - ol.O(2.3f);
-                            float O4 = (hybVar.x1 - hybVar.A1) + ol.O(4.3f);
+                            float contentHeight = ((hybVar.x1 - hybVar.getContentHeight()) + hybVar.A1) - pl.O(2.3f);
+                            float O4 = (hybVar.x1 - hybVar.A1) + pl.O(4.3f);
                             if (e > 0.0f) {
                                 long j11 = hybVar.d1;
                                 if (j11 == -1) {
-                                    byb bybVar13 = hybVar.h;
-                                    if (bybVar13 != null) {
-                                        j11 = (long) (bybVar13.e * bybVar13.h);
+                                    cyb cybVar13 = hybVar.h;
+                                    if (cybVar13 != null) {
+                                        j11 = (long) (cybVar13.e * cybVar13.h);
                                     } else {
-                                        byb bybVar14 = hybVar.w;
-                                        if (bybVar14 != null) {
-                                            j11 = (long) ((bybVar14.h - bybVar14.g) * bybVar14.e);
+                                        cyb cybVar14 = hybVar.w;
+                                        if (cybVar14 != null) {
+                                            j11 = (long) ((cybVar14.h - cybVar14.g) * cybVar14.e);
                                         } else {
                                             if (hybVar.F) {
                                                 f30 = hybVar.I;
@@ -1550,8 +1550,8 @@ public final class hyb extends View {
                     }
                     i = i4;
                     e = hybVar.c1.e(false, f25);
-                    float contentHeight2 = ((hybVar.x1 - hybVar.getContentHeight()) + hybVar.A1) - ol.O(2.3f);
-                    float O42 = (hybVar.x1 - hybVar.A1) + ol.O(4.3f);
+                    float contentHeight2 = ((hybVar.x1 - hybVar.getContentHeight()) + hybVar.A1) - pl.O(2.3f);
+                    float O42 = (hybVar.x1 - hybVar.A1) + pl.O(4.3f);
                     if (e > 0.0f) {
                     }
                     hybVar2.c(f29, O42, (1.0f - e) * f19, hybVar2.e, canvas);
@@ -1561,17 +1561,17 @@ public final class hyb extends View {
                 hybVar = hybVar2;
                 i4 = 1;
                 if (hybVar.c0 > i4) {
-                    float f1782 = bybVar3.e;
-                    float f1792 = bybVar3.h;
-                    float f1802 = bybVar3.g;
+                    float f1782 = cybVar3.e;
+                    float f1792 = cybVar3.h;
+                    float f1802 = cybVar3.g;
                     j = (long) ((f1792 - f1802) * f1782);
                     if (j > 68999) {
                     }
                 }
                 i = i4;
                 e = hybVar.c1.e(false, f25);
-                float contentHeight22 = ((hybVar.x1 - hybVar.getContentHeight()) + hybVar.A1) - ol.O(2.3f);
-                float O422 = (hybVar.x1 - hybVar.A1) + ol.O(4.3f);
+                float contentHeight22 = ((hybVar.x1 - hybVar.getContentHeight()) + hybVar.A1) - pl.O(2.3f);
+                float O422 = (hybVar.x1 - hybVar.A1) + pl.O(4.3f);
                 if (e > 0.0f) {
                 }
                 hybVar2.c(f29, O422, (1.0f - e) * f19, hybVar2.e, canvas);
@@ -1585,21 +1585,21 @@ public final class hyb extends View {
             i = 1;
         }
         if (hybVar2.n1) {
-            float f189 = 1.0f / (1000.0f / ol.r);
+            float f189 = 1.0f / (1000.0f / pl.r);
             float f190 = hybVar2.o1;
-            long M4 = (long) ((ol.M(32.0f) / hybVar2.v1) * min * f189 * f190);
+            long M4 = (long) ((pl.M(32.0f) / hybVar2.v1) * min * f189 * f190);
             if (hybVar2.Y0) {
                 hybVar2.o1 = (f189 * 0.25f) + f190;
             }
             int i43 = hybVar2.i1;
-            if (i43 == 4 && (bybVar2 = hybVar2.h) != null) {
-                float f191 = bybVar2.g;
+            if (i43 == 4 && (cybVar2 = hybVar2.h) != null) {
+                float f191 = cybVar2.g;
                 long j12 = hybVar2.f;
-                long j13 = bybVar2.e;
+                long j13 = cybVar2.e;
                 float f192 = j13;
                 if (f191 < j12 / f192) {
                     i3 = -1;
-                } else if (bybVar2.h > (j12 + min) / f192) {
+                } else if (cybVar2.h > (j12 + min) / f192) {
                     i3 = i;
                 } else {
                     hybVar2.o1 = 1.0f;
@@ -1608,19 +1608,19 @@ public final class hyb extends View {
                 long j14 = i3 * M4;
                 hybVar2.f = Utilities.k(j12 + j14, j13 - min, 0L);
                 hybVar2.e += j14;
-                byb bybVar15 = hybVar2.h;
-                float f193 = (r3 - j12) / bybVar15.e;
+                cyb cybVar15 = hybVar2.h;
+                float f193 = (r3 - j12) / cybVar15.e;
                 if (f193 > 0.0f) {
                     f3 = 1.0f;
-                    max = Math.min(1.0f - bybVar15.h, f193);
+                    max = Math.min(1.0f - cybVar15.h, f193);
                 } else {
                     f3 = 1.0f;
-                    max = Math.max(0.0f - bybVar15.g, f193);
+                    max = Math.max(0.0f - cybVar15.g, f193);
                 }
-                byb bybVar16 = hybVar2.h;
-                bybVar16.g = Utilities.i(bybVar16.g + max, f3, 0.0f);
-                byb bybVar17 = hybVar2.h;
-                bybVar17.h = Utilities.i(bybVar17.h + max, f3, 0.0f);
+                cyb cybVar16 = hybVar2.h;
+                cybVar16.g = Utilities.i(cybVar16.g + max, f3, 0.0f);
+                cyb cybVar17 = hybVar2.h;
+                cybVar17.h = Utilities.i(cybVar17.h + max, f3, 0.0f);
                 ayb aybVar = hybVar2.a;
                 if (aybVar != null) {
                     aybVar.X(false, hybVar2.h.g);
@@ -1642,11 +1642,11 @@ public final class hyb extends View {
                     i2 = 0;
                 }
                 if (i2 != 0) {
-                    if (hybVar2.Q && (bybVar = hybVar2.h) != null) {
+                    if (hybVar2.Q && (cybVar = hybVar2.h) != null) {
                         long j17 = j15 - (i2 * M4);
-                        float f197 = bybVar.h;
-                        float f198 = bybVar.e;
-                        k = Utilities.k(j17, (long) ((f197 * f198) - (f194 * f196)), (long) ((bybVar.g * f198) - (hybVar2.U * f196)));
+                        float f197 = cybVar.h;
+                        float f198 = cybVar.e;
+                        k = Utilities.k(j17, (long) ((f197 * f198) - (f194 * f196)), (long) ((cybVar.g * f198) - (hybVar2.U * f196)));
                         hybVar2.R = k;
                     } else if (hybVar2.H && hybVar2.F) {
                         long j18 = j15 - (i2 * M4);
@@ -1693,25 +1693,25 @@ public final class hyb extends View {
         }
     }
 
-    public final void e(ViewGroup viewGroup, rtb rtbVar, qm0 qm0Var, ahb ahbVar) {
+    public final void e(ViewGroup viewGroup, stb stbVar, rm0 rm0Var, bhb bhbVar) {
         int i;
         int i2 = this.k1;
         final byte b = 0;
         final byte b2 = 2;
         try {
             if (i2 == 2 && this.O) {
-                wsa wsaVar = new wsa(getContext(), 0);
-                wsaVar.b = 0.0f;
-                wsaVar.c = 1.5f;
-                wsaVar.c(this.W);
-                wsaVar.h = new pic(this) { // from class: yxb
+                xsa xsaVar = new xsa(getContext(), 0);
+                xsaVar.b = 0.0f;
+                xsaVar.c = 1.5f;
+                xsaVar.c(this.W);
+                xsaVar.h = new qic(this) { // from class: yxb
                     public final /* synthetic */ hyb b;
 
                     {
                         this.b = this;
                     }
 
-                    @Override // pic
+                    @Override // qic
                     public final void a(Object obj) {
                         byte b3 = b;
                         hyb hybVar = this.b;
@@ -1750,32 +1750,32 @@ public final class hyb extends View {
                 int i3 = this.w1;
                 int i4 = this.z1;
                 int i5 = this.y1;
-                float min2 = Math.min((i3 - i4) - i5, ((((ol.S1(this.U, 1.0f, this.g0.c) * this.S) + (this.R - this.f)) / min) * this.v1) + i4 + i5);
-                by5 I = by5.I(viewGroup, rtbVar, this);
-                I.q(wsaVar);
+                float min2 = Math.min((i3 - i4) - i5, ((((pl.T1(this.U, 1.0f, this.g0.c) * this.S) + (this.R - this.f)) / min) * this.v1) + i4 + i5);
+                dy5 I = dy5.I(viewGroup, stbVar, this);
+                I.q(xsaVar);
                 I.o(true);
-                I.b(R.drawable.msg_delete, of6.M0(2131744363, null), new xxb(this, (byte) 1), false);
+                I.b(R.drawable.msg_delete, qf6.M0(2131744361, null), new xxb(this, (byte) 1), false);
                 I.Y(5);
                 I.f0 = true;
-                I.d0((-(this.w1 - min2)) + ol.M(18.0f), this.G0.top);
+                I.d0((-(this.w1 - min2)) + pl.M(18.0f), this.G0.top);
                 I.c0();
-                I.U(qm0Var, -ahbVar.getX(), -ahbVar.getY());
+                I.U(rm0Var, -bhbVar.getX(), -bhbVar.getY());
                 performHapticFeedback(0, 1);
             } else {
                 final byte b3 = 1;
                 if (i2 == 1 && this.F) {
-                    wsa wsaVar2 = new wsa(getContext(), 0);
-                    wsaVar2.b = 0.0f;
-                    wsaVar2.c = 1.5f;
-                    wsaVar2.c(this.M);
-                    wsaVar2.h = new pic(this) { // from class: yxb
+                    xsa xsaVar2 = new xsa(getContext(), 0);
+                    xsaVar2.b = 0.0f;
+                    xsaVar2.c = 1.5f;
+                    xsaVar2.c(this.M);
+                    xsaVar2.h = new qic(this) { // from class: yxb
                         public final /* synthetic */ hyb b;
 
                         {
                             this.b = this;
                         }
 
-                        @Override // pic
+                        @Override // qic
                         public final void a(Object obj) {
                             byte b32 = b3;
                             hyb hybVar = this.b;
@@ -1814,30 +1814,30 @@ public final class hyb extends View {
                     int i6 = this.w1;
                     int i7 = this.z1;
                     int i8 = this.y1;
-                    float min4 = Math.min((i6 - i7) - i8, ((((ol.S1(this.L, 1.0f, this.e0.c) * this.I) + (this.J - this.f)) / min3) * this.v1) + i7 + i8);
-                    by5 I2 = by5.I(viewGroup, rtbVar, this);
-                    I2.q(wsaVar2);
+                    float min4 = Math.min((i6 - i7) - i8, ((((pl.T1(this.L, 1.0f, this.e0.c) * this.I) + (this.J - this.f)) / min3) * this.v1) + i7 + i8);
+                    dy5 I2 = dy5.I(viewGroup, stbVar, this);
+                    I2.q(xsaVar2);
                     I2.o(true);
-                    I2.b(R.drawable.msg_delete, of6.M0(2131744127, null), new xxb(this, b2), false);
+                    I2.b(R.drawable.msg_delete, qf6.M0(2131744125, null), new xxb(this, b2), false);
                     I2.Y(5);
                     I2.f0 = true;
-                    I2.d0((-(this.w1 - min4)) + ol.M(18.0f), this.y0.top);
+                    I2.d0((-(this.w1 - min4)) + pl.M(18.0f), this.y0.top);
                     I2.c0();
-                    I2.U(qm0Var, -ahbVar.getX(), -ahbVar.getY());
+                    I2.U(rm0Var, -bhbVar.getX(), -bhbVar.getY());
                     performHapticFeedback(0, 1);
                 } else if (i2 == 0 && this.h != null) {
-                    wsa wsaVar3 = new wsa(getContext(), 0);
-                    wsaVar3.b = 0.0f;
-                    wsaVar3.c = 1.5f;
-                    wsaVar3.c(this.h.i);
-                    wsaVar3.h = new pic(this) { // from class: yxb
+                    xsa xsaVar3 = new xsa(getContext(), 0);
+                    xsaVar3.b = 0.0f;
+                    xsaVar3.c = 1.5f;
+                    xsaVar3.c(this.h.i);
+                    xsaVar3.h = new qic(this) { // from class: yxb
                         public final /* synthetic */ hyb b;
 
                         {
                             this.b = this;
                         }
 
-                        @Override // pic
+                        @Override // qic
                         public final void a(Object obj) {
                             byte b32 = b2;
                             hyb hybVar = this.b;
@@ -1872,13 +1872,13 @@ public final class hyb extends View {
                             }
                         }
                     };
-                    by5 I3 = by5.I(viewGroup, rtbVar, this);
-                    I3.q(wsaVar3);
+                    dy5 I3 = dy5.I(viewGroup, stbVar, this);
+                    I3.q(xsaVar3);
                     I3.Y(5);
                     I3.f0 = true;
-                    I3.d0(ol.M(18.0f), this.u0.top);
+                    I3.d0(pl.M(18.0f), this.u0.top);
                     I3.c0();
-                    I3.U(qm0Var, -ahbVar.getX(), -ahbVar.getY());
+                    I3.U(rm0Var, -bhbVar.getX(), -bhbVar.getY());
                     performHapticFeedback(0, 1);
                 } else {
                     if (i2 != 3 || (i = this.l1) < 0) {
@@ -1888,19 +1888,19 @@ public final class hyb extends View {
                     if (i >= arrayList.size()) {
                         return;
                     }
-                    byb bybVar = (byb) arrayList.get(this.l1);
-                    wsa wsaVar4 = new wsa(getContext(), 0);
-                    wsaVar4.b = 0.0f;
-                    wsaVar4.c = 1.5f;
-                    wsaVar4.c(bybVar.i);
-                    wsaVar4.h = new ow9(this, bybVar, (byte) 19);
-                    by5 I4 = by5.I(viewGroup, rtbVar, this);
-                    I4.q(wsaVar4);
+                    cyb cybVar = (cyb) arrayList.get(this.l1);
+                    xsa xsaVar4 = new xsa(getContext(), 0);
+                    xsaVar4.b = 0.0f;
+                    xsaVar4.c = 1.5f;
+                    xsaVar4.c(cybVar.i);
+                    xsaVar4.h = new pw9(this, cybVar, (byte) 19);
+                    dy5 I4 = dy5.I(viewGroup, stbVar, this);
+                    I4.q(xsaVar4);
                     I4.Y(5);
                     I4.f0 = true;
-                    I4.d0(ol.M(18.0f), bybVar.j.top);
+                    I4.d0(pl.M(18.0f), cybVar.j.top);
                     I4.c0();
-                    I4.U(qm0Var, -ahbVar.getX(), -ahbVar.getY());
+                    I4.U(rm0Var, -bhbVar.getX(), -bhbVar.getY());
                     performHapticFeedback(0, 1);
                 }
             }
@@ -1917,7 +1917,7 @@ public final class hyb extends View {
     }
 
     public int getContentHeight() {
-        return (int) (this.A1 + (this.h != null ? getVideoHeight() + ol.M(4.0f) : 0.0f) + (this.s.isEmpty() ? 0.0f : getCollageHeight() + ol.M(4.0f)) + (this.F ? getRoundHeight() + ol.M(4.0f) : 0.0f) + (this.O ? ol.M(4.0f) + getAudioHeight() : 0.0f) + this.A1);
+        return (int) (this.A1 + (this.h != null ? getVideoHeight() + pl.M(4.0f) : 0.0f) + (this.s.isEmpty() ? 0.0f : getCollageHeight() + pl.M(4.0f)) + (this.F ? getRoundHeight() + pl.M(4.0f) : 0.0f) + (this.O ? pl.M(4.0f) + getAudioHeight() : 0.0f) + this.A1);
     }
 
     public int getMaxCount() {
@@ -1932,7 +1932,7 @@ public final class hyb extends View {
     }
 
     public int getTimelineHeight() {
-        return ol.V1(this.j0.c, ol.M(28.0f) + this.A1 + this.A1, getContentHeight());
+        return pl.W1(this.j0.c, pl.M(28.0f) + this.A1 + this.A1, getContentHeight());
     }
 
     public final void h(float f) {
@@ -1945,8 +1945,8 @@ public final class hyb extends View {
         long j4;
         long k;
         long k2;
-        byb bybVar = this.h;
-        if (bybVar == null && !this.F) {
+        cyb cybVar = this.h;
+        if (cybVar == null && !this.F) {
             long j5 = this.R;
             long k3 = Utilities.k(j5 + ((long) f), 0L, -(this.S - Math.min(getBaseDuration(), getMaxScrollDuration())));
             this.R = k3;
@@ -1959,11 +1959,11 @@ public final class hyb extends View {
                 this.a.s1(this.U);
             }
         } else if (this.Q) {
-            if (bybVar != null) {
-                float f6 = bybVar.g;
-                long j6 = bybVar.e;
+            if (cybVar != null) {
+                float f6 = cybVar.g;
+                long j6 = cybVar.e;
                 f2 = j6 * f6;
-                float f7 = bybVar.h;
+                float f7 = cybVar.h;
                 f3 = j6 * f7;
                 f4 = (f7 - f6) * j6;
             } else {
@@ -2044,12 +2044,12 @@ public final class hyb extends View {
             ayb aybVar5 = this.a;
             if (aybVar5 != null) {
                 aybVar5.v0(true);
-                byb bybVar2 = this.h;
-                if (bybVar2 != null) {
+                cyb cybVar2 = this.h;
+                if (cybVar2 != null) {
                     long j18 = this.R + ((long) (this.T * this.S));
-                    float f17 = bybVar2.h;
-                    float f18 = bybVar2.e;
-                    k2 = Utilities.k(j18, (long) (f17 * f18), (long) (bybVar2.g * f18));
+                    float f17 = cybVar2.h;
+                    float f18 = cybVar2.e;
+                    k2 = Utilities.k(j18, (long) (f17 * f18), (long) (cybVar2.g * f18));
                 } else if (this.F) {
                     long j19 = this.R + ((long) (this.T * this.S));
                     float f19 = this.L;
@@ -2073,14 +2073,14 @@ public final class hyb extends View {
                 return;
             }
         }
-        byb bybVar3 = this.h;
-        if (bybVar3 != null) {
+        cyb cybVar3 = this.h;
+        if (cybVar3 != null) {
             long j21 = this.R + ((long) (this.T * this.S));
-            float f22 = bybVar3.h;
-            float f23 = bybVar3.e;
-            k = Utilities.k(j21, (long) (f22 * f23), (long) (bybVar3.g * f23));
+            float f22 = cybVar3.h;
+            float f23 = cybVar3.e;
+            k = Utilities.k(j21, (long) (f22 * f23), (long) (cybVar3.g * f23));
             this.e = k;
-        } else if (!this.F || bybVar3 == null) {
+        } else if (!this.F || cybVar3 == null) {
             float f24 = this.T;
             long j22 = this.S;
             k = Utilities.k((long) (f24 * j22), j22, 0L);
@@ -2088,7 +2088,7 @@ public final class hyb extends View {
         } else {
             long j23 = this.R + ((long) (this.T * this.S));
             float f25 = this.L;
-            float f26 = bybVar3.e;
+            float f26 = cybVar3.e;
             k = Utilities.k(j23, (long) (f25 * f26), (long) (this.K * f26));
             this.e = k;
         }
@@ -2098,40 +2098,40 @@ public final class hyb extends View {
         }
     }
 
-    public final void i(byb bybVar, float f) {
+    public final void i(cyb cybVar, float f) {
         long k;
         long k2;
         long j;
         long j2;
         long j3;
         long j4;
-        if (bybVar != null) {
-            byb bybVar2 = this.w;
-            if (bybVar2 != bybVar && bybVar2 != null) {
-                if (this.n == this.s.indexOf(bybVar)) {
-                    byb bybVar3 = this.w;
-                    float f2 = bybVar3.e;
-                    float f3 = bybVar.h;
-                    float f4 = bybVar.e;
+        if (cybVar != null) {
+            cyb cybVar2 = this.w;
+            if (cybVar2 != cybVar && cybVar2 != null) {
+                if (this.n == this.s.indexOf(cybVar)) {
+                    cyb cybVar3 = this.w;
+                    float f2 = cybVar3.e;
+                    float f3 = cybVar.h;
+                    float f4 = cybVar.e;
                     long j5 = (long) ((f2 * 1.0f) - (f3 * f4));
-                    float f5 = bybVar.g;
+                    float f5 = cybVar.g;
                     long j6 = (long) ((f2 * 0.0f) - (f5 * f4));
-                    float min = Math.min(f3 - f5, ((bybVar3.h - bybVar3.g) * f2) / f4);
-                    long j7 = bybVar.f;
+                    float min = Math.min(f3 - f5, ((cybVar3.h - cybVar3.g) * f2) / f4);
+                    long j7 = cybVar.f;
                     long j8 = (long) f;
                     long j9 = j7 + j8;
                     if (j9 > j5) {
-                        float i = Utilities.i((((this.w.h * r2.e) - j7) - j8) / bybVar.e, 1.0f, min);
-                        bybVar.h = i;
+                        float i = Utilities.i((((this.w.h * r2.e) - j7) - j8) / cybVar.e, 1.0f, min);
+                        cybVar.h = i;
                         float i2 = Utilities.i(i - min, 1.0f, 0.0f);
-                        bybVar.g = i2;
-                        byb bybVar4 = this.w;
-                        float f6 = bybVar4.h;
-                        float f7 = bybVar4.e;
-                        float f8 = bybVar.h;
-                        float f9 = bybVar.e;
+                        cybVar.g = i2;
+                        cyb cybVar4 = this.w;
+                        float f6 = cybVar4.h;
+                        float f7 = cybVar4.e;
+                        float f8 = cybVar.h;
+                        float f9 = cybVar.e;
                         long j10 = (long) ((f6 * f7) - (f8 * f9));
-                        long j11 = (long) ((bybVar4.g * f7) - (i2 * f9));
+                        long j11 = (long) ((cybVar4.g * f7) - (i2 * f9));
                         if (j10 < j11) {
                             j4 = j11;
                             j3 = j10;
@@ -2139,23 +2139,23 @@ public final class hyb extends View {
                             j3 = j11;
                             j4 = j10;
                         }
-                        bybVar.f = Utilities.k(bybVar.f + j8, j4, j3);
+                        cybVar.f = Utilities.k(cybVar.f + j8, j4, j3);
                         ayb aybVar = this.a;
                         if (aybVar != null) {
-                            aybVar.p1(bybVar.g, bybVar.a);
-                            this.a.O1(bybVar.h, bybVar.a);
+                            aybVar.p1(cybVar.g, cybVar.a);
+                            this.a.O1(cybVar.h, cybVar.a);
                         }
                     } else if (j9 < j6) {
-                        float i3 = Utilities.i((((this.w.g * r2.e) - j7) - j8) / bybVar.e, 1.0f - min, 0.0f);
-                        bybVar.g = i3;
+                        float i3 = Utilities.i((((this.w.g * r2.e) - j7) - j8) / cybVar.e, 1.0f - min, 0.0f);
+                        cybVar.g = i3;
                         float i4 = Utilities.i(i3 + min, 1.0f, 0.0f);
-                        bybVar.h = i4;
-                        byb bybVar5 = this.w;
-                        float f10 = bybVar5.h;
-                        float f11 = bybVar5.e;
-                        float f12 = bybVar.e;
+                        cybVar.h = i4;
+                        cyb cybVar5 = this.w;
+                        float f10 = cybVar5.h;
+                        float f11 = cybVar5.e;
+                        float f12 = cybVar.e;
                         long j12 = (long) ((f10 * f11) - (i4 * f12));
-                        long j13 = (long) ((bybVar5.g * f11) - (bybVar.g * f12));
+                        long j13 = (long) ((cybVar5.g * f11) - (cybVar.g * f12));
                         if (j12 < j13) {
                             j2 = j13;
                             j = j12;
@@ -2163,44 +2163,44 @@ public final class hyb extends View {
                             j = j13;
                             j2 = j12;
                         }
-                        bybVar.f = Utilities.k(bybVar.f + j8, j2, j);
+                        cybVar.f = Utilities.k(cybVar.f + j8, j2, j);
                         ayb aybVar2 = this.a;
                         if (aybVar2 != null) {
-                            aybVar2.p1(bybVar.g, bybVar.a);
-                            this.a.O1(bybVar.h, bybVar.a);
+                            aybVar2.p1(cybVar.g, cybVar.a);
+                            this.a.O1(cybVar.h, cybVar.a);
                         }
                     } else {
-                        bybVar.f = j9;
+                        cybVar.f = j9;
                     }
                 } else {
-                    long j14 = bybVar.f + ((long) f);
+                    long j14 = cybVar.f + ((long) f);
                     float baseDuration = getBaseDuration();
-                    float f13 = bybVar.e;
-                    bybVar.f = Utilities.k(j14, (long) (baseDuration - (bybVar.h * f13)), (long) ((-bybVar.g) * f13));
+                    float f13 = cybVar.e;
+                    cybVar.f = Utilities.k(j14, (long) (baseDuration - (cybVar.h * f13)), (long) ((-cybVar.g) * f13));
                 }
             }
             invalidate();
             ayb aybVar3 = this.a;
             if (aybVar3 != null) {
-                aybVar3.b2(bybVar.a, bybVar.f);
+                aybVar3.b2(cybVar.a, cybVar.f);
             }
             if (!this.n1) {
                 ayb aybVar4 = this.a;
                 if (aybVar4 != null) {
                     aybVar4.v0(true);
-                    byb bybVar6 = this.w;
-                    if (bybVar6 == bybVar || bybVar6 == null) {
-                        float f14 = bybVar.g;
-                        long j15 = bybVar.e;
+                    cyb cybVar6 = this.w;
+                    if (cybVar6 == cybVar || cybVar6 == null) {
+                        float f14 = cybVar.g;
+                        long j15 = cybVar.e;
                         k2 = Utilities.k((long) (f14 * j15), j15, 0L);
                     } else {
-                        long j16 = bybVar.f + ((long) (bybVar.g * bybVar.e));
-                        float f15 = bybVar6.h;
-                        float f16 = bybVar6.e;
-                        k2 = Utilities.k(j16, (long) (f15 * f16), (long) (bybVar6.g * f16));
+                        long j16 = cybVar.f + ((long) (cybVar.g * cybVar.e));
+                        float f15 = cybVar6.h;
+                        float f16 = cybVar6.e;
+                        k2 = Utilities.k(j16, (long) (f15 * f16), (long) (cybVar6.g * f16));
                     }
-                    byb bybVar7 = this.w;
-                    if (bybVar7 != bybVar && bybVar7 != null && Math.abs(this.e - k2) > 400) {
+                    cyb cybVar7 = this.w;
+                    if (cybVar7 != cybVar && cybVar7 != null && Math.abs(this.e - k2) > 400) {
                         this.d1 = this.e;
                         this.c1.e(true, 1.0f);
                     }
@@ -2213,17 +2213,17 @@ public final class hyb extends View {
                     return;
                 }
             }
-            byb bybVar8 = this.w;
-            if (bybVar8 == bybVar || bybVar8 == null) {
-                float f17 = bybVar.g;
-                long j17 = bybVar.e;
+            cyb cybVar8 = this.w;
+            if (cybVar8 == cybVar || cybVar8 == null) {
+                float f17 = cybVar.g;
+                long j17 = cybVar.e;
                 k = Utilities.k((long) (f17 * j17), j17, 0L);
                 this.e = k;
             } else {
-                long j18 = bybVar.f + ((long) (bybVar.g * bybVar.e));
-                float f18 = bybVar8.h;
-                float f19 = bybVar8.e;
-                k = Utilities.k(j18, (long) (f18 * f19), (long) (bybVar8.g * f19));
+                long j18 = cybVar.f + ((long) (cybVar.g * cybVar.e));
+                float f18 = cybVar8.h;
+                float f19 = cybVar8.e;
+                k = Utilities.k(j18, (long) (f18 * f19), (long) (cybVar8.g * f19));
                 this.e = k;
             }
             ayb aybVar6 = this.a;
@@ -2240,8 +2240,8 @@ public final class hyb extends View {
         long j4;
         long k;
         long k2;
-        byb bybVar = this.h;
-        if (bybVar == null) {
+        cyb cybVar = this.h;
+        if (cybVar == null) {
             long j5 = this.J;
             long k3 = Utilities.k(j5 + ((long) f), 0L, -(this.I - Math.min(getBaseDuration(), getMaxScrollDuration())));
             this.J = k3;
@@ -2254,12 +2254,12 @@ public final class hyb extends View {
                 this.a.Z1(this.L);
             }
         } else if (this.H) {
-            float f3 = bybVar.h;
-            float f4 = bybVar.e;
+            float f3 = cybVar.h;
+            float f4 = cybVar.e;
             float f5 = this.L;
             float f6 = this.I;
             long j6 = (long) ((f3 * f4) - (f5 * f6));
-            float f7 = bybVar.g;
+            float f7 = cybVar.g;
             float f8 = this.K;
             long j7 = (long) ((f7 * f4) - (f8 * f6));
             float min = Math.min(f5 - f8, ((f3 - f7) * f4) / f6);
@@ -2271,13 +2271,13 @@ public final class hyb extends View {
                 this.L = i;
                 float i2 = Utilities.i(i - min, 1.0f, 0.0f);
                 this.K = i2;
-                byb bybVar2 = this.h;
-                float f9 = bybVar2.h;
-                float f10 = bybVar2.e;
+                cyb cybVar2 = this.h;
+                float f9 = cybVar2.h;
+                float f10 = cybVar2.e;
                 float f11 = this.L;
                 float f12 = this.I;
                 long j11 = (long) ((f9 * f10) - (f11 * f12));
-                long j12 = (long) ((bybVar2.g * f10) - (i2 * f12));
+                long j12 = (long) ((cybVar2.g * f10) - (i2 * f12));
                 if (j11 < j12) {
                     j4 = j12;
                     j3 = j11;
@@ -2296,12 +2296,12 @@ public final class hyb extends View {
                 this.K = i3;
                 float i4 = Utilities.i(i3 + min, 1.0f, 0.0f);
                 this.L = i4;
-                byb bybVar3 = this.h;
-                float f13 = bybVar3.h;
-                float f14 = bybVar3.e;
+                cyb cybVar3 = this.h;
+                float f13 = cybVar3.h;
+                float f14 = cybVar3.e;
                 float f15 = this.I;
                 long j13 = (long) ((f13 * f14) - (i4 * f15));
-                long j14 = (long) ((bybVar3.g * f14) - (this.K * f15));
+                long j14 = (long) ((cybVar3.g * f14) - (this.K * f15));
                 if (j13 < j14) {
                     j2 = j14;
                     j = j13;
@@ -2333,12 +2333,12 @@ public final class hyb extends View {
             ayb aybVar5 = this.a;
             if (aybVar5 != null) {
                 aybVar5.v0(true);
-                byb bybVar4 = this.h;
-                if (bybVar4 != null) {
+                cyb cybVar4 = this.h;
+                if (cybVar4 != null) {
                     long j16 = this.J + ((long) (this.K * this.I));
-                    float f17 = bybVar4.h;
-                    float f18 = bybVar4.e;
-                    k2 = Utilities.k(j16, (long) (f17 * f18), (long) (bybVar4.g * f18));
+                    float f17 = cybVar4.h;
+                    float f18 = cybVar4.e;
+                    k2 = Utilities.k(j16, (long) (f17 * f18), (long) (cybVar4.g * f18));
                 } else {
                     float f19 = this.K;
                     long j17 = this.I;
@@ -2357,12 +2357,12 @@ public final class hyb extends View {
                 return;
             }
         }
-        byb bybVar5 = this.h;
-        if (bybVar5 != null) {
+        cyb cybVar5 = this.h;
+        if (cybVar5 != null) {
             long j18 = this.J + ((long) (this.K * this.I));
-            float f20 = bybVar5.h;
-            float f21 = bybVar5.e;
-            k = Utilities.k(j18, (long) (f20 * f21), (long) (bybVar5.g * f21));
+            float f20 = cybVar5.h;
+            float f21 = cybVar5.e;
+            k = Utilities.k(j18, (long) (f20 * f21), (long) (cybVar5.g * f21));
             this.e = k;
         } else {
             float f22 = this.K;
@@ -2378,9 +2378,9 @@ public final class hyb extends View {
 
     public final void k() {
         long min = Math.min(getBaseDuration(), getMaxScrollDuration());
-        byb bybVar = this.h;
-        float f = (bybVar.h + bybVar.g) / 2.0f;
-        long j = bybVar.e;
+        cyb cybVar = this.h;
+        float f = (cybVar.h + cybVar.g) / 2.0f;
+        long j = cybVar.e;
         this.f = Utilities.k((long) ((f * j) - (min / 2.0f)), j - min, 0L);
         invalidate();
     }
@@ -2397,32 +2397,32 @@ public final class hyb extends View {
     }
 
     public final boolean m(boolean z, float f) {
-        byb bybVar = this.h;
+        cyb cybVar = this.h;
         ArrayList arrayList = this.s;
-        if (bybVar == null && !this.O && arrayList.isEmpty()) {
+        if (cybVar == null && !this.O && arrayList.isEmpty()) {
             return false;
         }
         long min = Math.min(getBaseDuration(), getMaxScrollDuration());
         float f2 = ((f - this.z1) - this.y1) / this.v1;
-        byb bybVar2 = this.w;
-        long j = bybVar2 != null ? (long) ((bybVar2.g * bybVar2.e) + bybVar2.f) : 0L;
+        cyb cybVar2 = this.w;
+        long j = cybVar2 != null ? (long) ((cybVar2.g * cybVar2.e) + cybVar2.f) : 0L;
         float f3 = f2 * min;
-        if (bybVar2 == null) {
+        if (cybVar2 == null) {
             j = this.h == null ? this.R : 0L;
         }
         long i = (long) Utilities.i((f3 - j) + this.f, getBaseDuration(), 0.0f);
-        byb bybVar3 = this.h;
-        if (bybVar3 != null) {
-            float f4 = i / bybVar3.e;
-            if (f4 < bybVar3.g || f4 > bybVar3.h) {
+        cyb cybVar3 = this.h;
+        if (cybVar3 != null) {
+            float f4 = i / cybVar3.e;
+            if (f4 < cybVar3.g || f4 > cybVar3.h) {
                 return false;
             }
         }
-        byb bybVar4 = this.w;
-        if (bybVar4 != null && (i < 0 || i >= ((long) ((bybVar4.h - bybVar4.g) * bybVar4.e)))) {
+        cyb cybVar4 = this.w;
+        if (cybVar4 != null && (i < 0 || i >= ((long) ((cybVar4.h - cybVar4.g) * cybVar4.e)))) {
             return false;
         }
-        if (this.O && bybVar3 == null && arrayList.isEmpty()) {
+        if (this.O && cybVar3 == null && arrayList.isEmpty()) {
             float f5 = i / this.S;
             if (f5 < this.T || f5 > this.U) {
                 return false;
@@ -2434,17 +2434,17 @@ public final class hyb extends View {
         if (aybVar != null) {
             aybVar.C(i, z);
         }
-        gwa gwaVar = this.e1;
-        if (gwaVar != null) {
-            ol.r(gwaVar);
+        hwa hwaVar = this.e1;
+        if (hwaVar != null) {
+            pl.r(hwaVar);
             this.e1 = null;
         }
         if (!z) {
             return true;
         }
-        gwa gwaVar2 = new gwa(this, i, (byte) 7);
-        this.e1 = gwaVar2;
-        ol.e3(gwaVar2, 150L);
+        hwa hwaVar2 = new hwa(this, i, (byte) 7);
+        this.e1 = hwaVar2;
+        pl.f3(hwaVar2, 150L);
         return true;
     }
 
@@ -2452,7 +2452,7 @@ public final class hyb extends View {
         boolean z2;
         long j3;
         boolean z3;
-        byb bybVar;
+        cyb cybVar;
         if (TextUtils.equals(this.G, str)) {
             return;
         }
@@ -2470,7 +2470,7 @@ public final class hyb extends View {
             this.K = f;
             this.L = f2;
             this.M = f3;
-            if (getMeasuredWidth() <= 0 || this.N != null || ((bybVar = this.h) != null && bybVar.e < 1)) {
+            if (getMeasuredWidth() <= 0 || this.N != null || ((cybVar = this.h) != null && cybVar.e < 1)) {
                 z2 = false;
                 j3 = j4;
                 z3 = true;
@@ -2479,14 +2479,14 @@ public final class hyb extends View {
                 int i = this.w1;
                 int i2 = this.z1;
                 int i3 = (i - i2) - i2;
-                int M = ol.M(38.0f);
+                int M = pl.M(38.0f);
                 long j5 = this.I;
                 Long valueOf = j5 > 2 ? Long.valueOf(j5) : null;
-                byb bybVar2 = this.h;
+                cyb cybVar2 = this.h;
                 j3 = j4;
                 z2 = false;
                 z3 = true;
-                this.N = new fyb(this, false, str2, i3, M, valueOf, bybVar2 != null ? bybVar2.e : getMaxScrollDuration(), -1L, -1L, new xxb(this, b));
+                this.N = new fyb(this, false, str2, i3, M, valueOf, cybVar2 != null ? cybVar2.e : getMaxScrollDuration(), -1L, -1L, new xxb(this, b));
             }
             if (this.h == null) {
                 this.Q = z2;
@@ -2518,13 +2518,13 @@ public final class hyb extends View {
     }
 
     public final void o(boolean z, String str, long j, float f) {
-        byb bybVar = this.h;
-        if (TextUtils.equals(bybVar == null ? null : bybVar.d, str)) {
+        cyb cybVar = this.h;
+        if (TextUtils.equals(cybVar == null ? null : cybVar.d, str)) {
             return;
         }
-        byb bybVar2 = this.h;
-        if (bybVar2 != null) {
-            fyb fybVar = bybVar2.c;
+        cyb cybVar2 = this.h;
+        if (cybVar2 != null) {
+            fyb fybVar = cybVar2.c;
             if (fybVar != null) {
                 fybVar.a();
                 this.h.c = null;
@@ -2533,13 +2533,13 @@ public final class hyb extends View {
         }
         if (str != null) {
             this.f = 0L;
-            byb bybVar3 = new byb(this);
-            this.h = bybVar3;
-            bybVar3.b = z;
-            bybVar3.d = str;
-            bybVar3.e = j;
-            bybVar3.i = f;
-            bybVar3.a(false);
+            cyb cybVar3 = new cyb(this);
+            this.h = cybVar3;
+            cybVar3.b = z;
+            cybVar3.d = str;
+            cybVar3.e = j;
+            cybVar3.i = f;
+            cybVar3.a(false);
         } else {
             this.h = null;
             this.f = 0L;
@@ -2553,24 +2553,24 @@ public final class hyb extends View {
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        this.M0.setTextSize(ol.M(12.0f));
-        this.Q0.setTextSize(ol.M(12.0f));
-        int M = ol.M(12.0f);
+        this.M0.setTextSize(pl.M(12.0f));
+        this.Q0.setTextSize(pl.M(12.0f));
+        int M = pl.M(12.0f);
         this.z1 = M;
-        int M2 = ol.M(5.0f);
+        int M2 = pl.M(5.0f);
         this.A1 = M2;
-        setPadding(M, M2, ol.M(12.0f), ol.M(5.0f));
+        setPadding(M, M2, pl.M(12.0f), pl.M(5.0f));
         int size = View.MeasureSpec.getSize(i);
         this.w1 = size;
-        int M3 = ol.M(388.0f);
+        int M3 = pl.M(388.0f);
         this.x1 = M3;
         setMeasuredDimension(size, M3);
-        int M4 = ol.M(10.0f);
+        int M4 = pl.M(10.0f);
         this.y1 = M4;
         this.v1 = (this.w1 - (M4 << 1)) - (this.z1 << 1);
-        byb bybVar = this.h;
-        if (bybVar != null && bybVar.d != null && bybVar.c == null) {
-            bybVar.a(false);
+        cyb cybVar = this.h;
+        if (cybVar != null && cybVar.d != null && cybVar.c == null) {
+            cybVar.a(false);
         }
         ArrayList arrayList = this.s;
         if (!arrayList.isEmpty()) {
@@ -2579,10 +2579,10 @@ public final class hyb extends View {
             while (i3 < size2) {
                 Object obj = arrayList.get(i3);
                 i3++;
-                byb bybVar2 = (byb) obj;
-                if (bybVar2.d != null && bybVar2.c == null) {
-                    bybVar2.a(false);
-                    bybVar2.b();
+                cyb cybVar2 = (cyb) obj;
+                if (cybVar2.d != null && cybVar2.c == null) {
+                    cybVar2.a(false);
+                    cybVar2.b();
                 }
             }
         }
@@ -2605,7 +2605,7 @@ public final class hyb extends View {
     */
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         boolean z;
-        gwa gwaVar;
+        hwa hwaVar;
         boolean z2;
         VelocityTracker velocityTracker;
         ayb aybVar;
@@ -2619,39 +2619,39 @@ public final class hyb extends View {
         VelocityTracker velocityTracker5;
         Runnable runnable;
         VelocityTracker velocityTracker6;
-        float z3;
+        float w;
         float x;
-        float z4;
-        boolean z5;
+        float w2;
+        boolean z3;
         float x2;
-        boolean z6;
+        boolean z4;
         ayb aybVar2;
         int i;
         float f;
         float f2;
-        boolean z7;
+        boolean z5;
         float f3;
         float i2;
         ayb aybVar3;
         ayb aybVar4;
         float f4;
         float f5;
-        byb bybVar = this.h;
+        cyb cybVar = this.h;
         ArrayList arrayList = this.s;
-        if (bybVar != null || !arrayList.isEmpty() || this.O || this.F) {
+        if (cybVar != null || !arrayList.isEmpty() || this.O || this.F) {
             float timelineHeight = this.x1 - getTimelineHeight();
             if (motionEvent.getAction() != 0 || motionEvent.getY() >= timelineHeight) {
                 long currentTimeMillis = System.currentTimeMillis();
                 int action = motionEvent.getAction();
-                m0a m0aVar = this.X0;
-                l2b l2bVar = this.Z0;
+                n0a n0aVar = this.X0;
+                m2b m2bVar = this.Z0;
                 if (action == 0) {
-                    gwa gwaVar2 = this.e1;
-                    if (gwaVar2 != null) {
-                        ol.r(gwaVar2);
+                    hwa hwaVar2 = this.e1;
+                    if (hwaVar2 != null) {
+                        pl.r(hwaVar2);
                         this.e1 = null;
                     }
-                    m0aVar.a();
+                    n0aVar.a();
                     this.j1 = -1;
                     this.i1 = b(motionEvent);
                     this.k1 = -1;
@@ -2670,26 +2670,26 @@ public final class hyb extends View {
                         float f7 = i3;
                         if (motionEvent.getY() < f7) {
                             f4 = 4.0f;
-                            if (motionEvent.getY() > (f7 - getVideoHeight()) - ol.M(2.0f)) {
+                            if (motionEvent.getY() > (f7 - getVideoHeight()) - pl.M(2.0f)) {
                                 this.k1 = 0;
                             }
                         } else {
                             f4 = 4.0f;
                         }
-                        i3 = (int) (f7 - (getVideoHeight() + ol.M(f4)));
+                        i3 = (int) (f7 - (getVideoHeight() + pl.M(f4)));
                     }
                     if (this.k1 == -1 && !arrayList.isEmpty()) {
                         int i4 = 0;
                         while (i4 < arrayList.size()) {
                             f5 = f6;
-                            float V1 = ol.V1(((byb) arrayList.get(i4)).k.c, ol.M(28.0f), ol.M(38.0f));
+                            float W1 = pl.W1(((cyb) arrayList.get(i4)).k.c, pl.M(28.0f), pl.M(38.0f));
                             float f8 = i3;
-                            if (motionEvent.getY() < f8 && motionEvent.getY() > (f8 - V1) - ol.M(f5)) {
+                            if (motionEvent.getY() < f8 && motionEvent.getY() > (f8 - W1) - pl.M(f5)) {
                                 this.k1 = 3;
                                 this.l1 = i4;
                                 break;
                             }
-                            i3 = (int) (f8 - (V1 + ol.M(f4)));
+                            i3 = (int) (f8 - (W1 + pl.M(f4)));
                             i4++;
                             f6 = f5;
                         }
@@ -2697,18 +2697,18 @@ public final class hyb extends View {
                     f5 = f6;
                     if (this.k1 == -1 && this.F) {
                         float f9 = i3;
-                        if (motionEvent.getY() < f9 && motionEvent.getY() > (f9 - getRoundHeight()) - ol.M(f5)) {
+                        if (motionEvent.getY() < f9 && motionEvent.getY() > (f9 - getRoundHeight()) - pl.M(f5)) {
                             this.k1 = 1;
                         }
-                        i3 = (int) (f9 - (getRoundHeight() + ol.M(f4)));
+                        i3 = (int) (f9 - (getRoundHeight() + pl.M(f4)));
                     }
                     if (this.k1 == -1 && this.O) {
                         float f10 = i3;
-                        if (motionEvent.getY() < f10 && motionEvent.getY() > (f10 - getAudioHeight()) - ol.M(f5)) {
+                        if (motionEvent.getY() < f10 && motionEvent.getY() > (f10 - getAudioHeight()) - pl.M(f5)) {
                             this.k1 = 2;
                         }
                         getAudioHeight();
-                        Typeface typeface = ol.a;
+                        Typeface typeface = pl.a;
                     }
                     this.g1 = System.currentTimeMillis();
                     int i5 = this.i1;
@@ -2727,18 +2727,18 @@ public final class hyb extends View {
                     this.n1 = false;
                     this.h1 = motionEvent.getX();
                     if (!this.Y0) {
-                        ol.r(l2bVar);
-                        ol.e3(l2bVar, ViewConfiguration.getLongPressTimeout());
+                        pl.r(m2bVar);
+                        pl.f3(m2bVar, ViewConfiguration.getLongPressTimeout());
                     }
                 } else if (motionEvent.getAction() == 2) {
                     float x3 = motionEvent.getX() - this.h1;
-                    if (this.k0 && (this.n1 || Math.abs(x3) > ol.e)) {
+                    if (this.k0 && (this.n1 || Math.abs(x3) > pl.e)) {
                         long min = Math.min(getBaseDuration(), getMaxScrollDuration());
-                        byb bybVar2 = this.h;
-                        if (bybVar2 != null) {
+                        cyb cybVar2 = this.h;
+                        if (cybVar2 != null) {
                             int i6 = this.i1;
                             if (i6 == 1) {
-                                this.f = (long) Utilities.i(this.f - ((x3 / this.v1) * min), bybVar2.e - min, 0.0f);
+                                this.f = (long) Utilities.i(this.f - ((x3 / this.v1) * min), cybVar2.e - min, 0.0f);
                                 invalidate();
                                 if (!this.n1) {
                                     this.o1 = 1.0f;
@@ -2746,48 +2746,48 @@ public final class hyb extends View {
                                 this.n1 = true;
                                 this.m1 = false;
                             } else if (i6 == 2 || i6 == 3 || i6 == 4) {
-                                float f11 = bybVar2.e;
+                                float f11 = cybVar2.e;
                                 float f12 = (min / f11) * (x3 / this.v1);
                                 if (i6 == 2) {
-                                    bybVar2.g = Utilities.i(bybVar2.g + f12, bybVar2.h - (1000.0f / f11), 0.0f);
+                                    cybVar2.g = Utilities.i(cybVar2.g + f12, cybVar2.h - (1000.0f / f11), 0.0f);
                                     ayb aybVar5 = this.a;
                                     if (aybVar5 != null) {
                                         aybVar5.X(false, this.h.g);
                                     }
-                                    byb bybVar3 = this.h;
-                                    float f13 = bybVar3.h - bybVar3.g;
+                                    cyb cybVar3 = this.h;
+                                    float f13 = cybVar3.h - cybVar3.g;
                                     float f14 = f();
-                                    byb bybVar4 = this.h;
-                                    if (f13 > f14 / bybVar4.e) {
-                                        bybVar4.h = my6.z(f(), this.h.e, bybVar4.g, 1.0f);
+                                    cyb cybVar4 = this.h;
+                                    if (f13 > f14 / cybVar4.e) {
+                                        cybVar4.h = x07.w(f(), this.h.e, cybVar4.g, 1.0f);
                                         ayb aybVar6 = this.a;
                                         if (aybVar6 != null) {
                                             aybVar6.P1(this.h.h);
                                         }
                                     }
                                 } else if (i6 == 3) {
-                                    bybVar2.h = Utilities.i(bybVar2.h + f12, 1.0f, (1000.0f / f11) + bybVar2.g);
+                                    cybVar2.h = Utilities.i(cybVar2.h + f12, 1.0f, (1000.0f / f11) + cybVar2.g);
                                     ayb aybVar7 = this.a;
                                     if (aybVar7 != null) {
                                         aybVar7.P1(this.h.h);
                                     }
-                                    byb bybVar5 = this.h;
-                                    float f15 = bybVar5.h - bybVar5.g;
+                                    cyb cybVar5 = this.h;
+                                    float f15 = cybVar5.h - cybVar5.g;
                                     float f16 = f();
-                                    byb bybVar6 = this.h;
-                                    if (f15 > f16 / bybVar6.e) {
-                                        bybVar6.g = cq1.x(f(), this.h.e, bybVar6.h, 0.0f);
+                                    cyb cybVar6 = this.h;
+                                    if (f15 > f16 / cybVar6.e) {
+                                        cybVar6.g = dq1.x(f(), this.h.e, cybVar6.h, 0.0f);
                                         ayb aybVar8 = this.a;
                                         if (aybVar8 != null) {
                                             aybVar8.X(false, this.h.g);
                                         }
                                     }
                                 } else if (i6 == 4) {
-                                    float min2 = f12 > 0.0f ? Math.min(1.0f - bybVar2.h, f12) : Math.max(-bybVar2.g, f12);
-                                    byb bybVar7 = this.h;
-                                    float f17 = bybVar7.g + min2;
-                                    bybVar7.g = f17;
-                                    bybVar7.h += min2;
+                                    float min2 = f12 > 0.0f ? Math.min(1.0f - cybVar2.h, f12) : Math.max(-cybVar2.g, f12);
+                                    cyb cybVar7 = this.h;
+                                    float f17 = cybVar7.g + min2;
+                                    cybVar7.g = f17;
+                                    cybVar7.h += min2;
                                     ayb aybVar9 = this.a;
                                     if (aybVar9 != null) {
                                         aybVar9.X(false, f17);
@@ -2795,11 +2795,11 @@ public final class hyb extends View {
                                     }
                                 }
                                 float f18 = this.e;
-                                byb bybVar8 = this.h;
-                                float f19 = bybVar8.e;
+                                cyb cybVar8 = this.h;
+                                float f19 = cybVar8.e;
                                 float f20 = f18 / f19;
-                                float f21 = bybVar8.g;
-                                if (f20 < f21 || f20 > bybVar8.h) {
+                                float f21 = cybVar8.g;
+                                if (f20 < f21 || f20 > cybVar8.h) {
                                     long j5 = (long) (f21 * f19);
                                     this.e = j5;
                                     ayb aybVar10 = this.a;
@@ -2824,17 +2824,17 @@ public final class hyb extends View {
                                 float max = Math.max(0L, this.f - this.R);
                                 float f23 = this.S;
                                 float f24 = max / f23;
-                                byb bybVar9 = this.h;
-                                if (bybVar9 != null) {
-                                    x = cq1.f((bybVar9.g * bybVar9.e) + this.f, this.R, f23, f24);
+                                cyb cybVar9 = this.h;
+                                if (cybVar9 != null) {
+                                    x = dq1.g((cybVar9.g * cybVar9.e) + this.f, this.R, f23, f24);
                                 } else {
-                                    byb bybVar10 = this.w;
-                                    if (bybVar10 != null) {
-                                        x = cq1.f((bybVar10.g * bybVar10.e) + this.f, this.R, f23, f24);
+                                    cyb cybVar10 = this.w;
+                                    if (cybVar10 != null) {
+                                        x = dq1.g((cybVar10.g * cybVar10.e) + this.f, this.R, f23, f24);
                                     } else if (this.F) {
-                                        x = cq1.f((this.K * this.I) + this.f, this.R, f23, f24);
+                                        x = dq1.g((this.K * this.I) + this.f, this.R, f23, f24);
                                     } else {
-                                        x = cq1.x(f(), this.S, this.U, f24);
+                                        x = dq1.x(f(), this.S, this.U, f24);
                                         if (!this.p1 && f22 < 0.0f && this.T <= this.U - (f() / this.S)) {
                                             this.i1 = 8;
                                         }
@@ -2860,17 +2860,17 @@ public final class hyb extends View {
                                 float g2 = g();
                                 float f27 = this.S;
                                 float f28 = (g2 / f27) + f26;
-                                byb bybVar11 = this.h;
-                                if (bybVar11 != null) {
-                                    z3 = Math.min(min3, (((bybVar11.h * bybVar11.e) + this.f) - this.R) / f27);
+                                cyb cybVar11 = this.h;
+                                if (cybVar11 != null) {
+                                    w = Math.min(min3, (((cybVar11.h * cybVar11.e) + this.f) - this.R) / f27);
                                 } else {
-                                    byb bybVar12 = this.w;
-                                    if (bybVar12 != null) {
-                                        z3 = Math.min(min3, (((bybVar12.h * bybVar12.e) + this.f) - this.R) / f27);
+                                    cyb cybVar12 = this.w;
+                                    if (cybVar12 != null) {
+                                        w = Math.min(min3, (((cybVar12.h * cybVar12.e) + this.f) - this.R) / f27);
                                     } else if (this.F) {
-                                        z3 = Math.min(min3, (((this.L * this.I) + this.f) - this.R) / f27);
+                                        w = Math.min(min3, (((this.L * this.I) + this.f) - this.R) / f27);
                                     } else {
-                                        z3 = my6.z(f(), this.S, this.T, min3);
+                                        w = x07.w(f(), this.S, this.T, min3);
                                         if (!this.p1 && f22 > 0.0f) {
                                             if (this.U >= (f() / this.S) + this.T) {
                                                 this.i1 = 8;
@@ -2879,7 +2879,7 @@ public final class hyb extends View {
                                     }
                                 }
                                 float f29 = this.U;
-                                float i9 = Utilities.i(f29 + f22, z3, f28);
+                                float i9 = Utilities.i(f29 + f22, w, f28);
                                 this.U = i9;
                                 if (Math.abs(f29 - i9) > 0.01f) {
                                     this.p1 = true;
@@ -2926,15 +2926,15 @@ public final class hyb extends View {
                                 float max2 = Math.max(0L, this.f - this.J);
                                 float f32 = this.I;
                                 float f33 = max2 / f32;
-                                byb bybVar13 = this.h;
-                                if (bybVar13 != null) {
-                                    x2 = cq1.f((bybVar13.g * bybVar13.e) + this.f, this.J, f32, f33);
+                                cyb cybVar13 = this.h;
+                                if (cybVar13 != null) {
+                                    x2 = dq1.g((cybVar13.g * cybVar13.e) + this.f, this.J, f32, f33);
                                 } else {
-                                    byb bybVar14 = this.w;
-                                    if (bybVar14 != null) {
-                                        x2 = cq1.f((bybVar14.g * bybVar14.e) + this.f, this.J, f32, f33);
+                                    cyb cybVar14 = this.w;
+                                    if (cybVar14 != null) {
+                                        x2 = dq1.g((cybVar14.g * cybVar14.e) + this.f, this.J, f32, f33);
                                     } else {
-                                        x2 = cq1.x(f(), this.I, this.L, f33);
+                                        x2 = dq1.x(f(), this.I, this.L, f33);
                                         if (!this.p1 && f31 < 0.0f && this.K <= this.L - (f() / this.I)) {
                                             this.i1 = 8;
                                         }
@@ -2960,15 +2960,15 @@ public final class hyb extends View {
                                 float g4 = g();
                                 float f36 = this.I;
                                 float f37 = (g4 / f36) + f35;
-                                byb bybVar15 = this.h;
-                                if (bybVar15 != null) {
-                                    min5 = Math.min(min5, (((bybVar15.h * bybVar15.e) + this.f) - this.J) / f36);
+                                cyb cybVar15 = this.h;
+                                if (cybVar15 != null) {
+                                    min5 = Math.min(min5, (((cybVar15.h * cybVar15.e) + this.f) - this.J) / f36);
                                 }
-                                byb bybVar16 = this.w;
-                                if (bybVar16 != null) {
-                                    z4 = Math.min(min5, (((bybVar16.h * bybVar16.e) + this.f) - this.J) / this.I);
+                                cyb cybVar16 = this.w;
+                                if (cybVar16 != null) {
+                                    w2 = Math.min(min5, (((cybVar16.h * cybVar16.e) + this.f) - this.J) / this.I);
                                 } else {
-                                    z4 = my6.z(f(), this.I, this.K, min5);
+                                    w2 = x07.w(f(), this.I, this.K, min5);
                                     if (!this.p1 && f31 > 0.0f) {
                                         if (this.L >= (f() / this.I) + this.K) {
                                             this.i1 = 8;
@@ -2976,7 +2976,7 @@ public final class hyb extends View {
                                     }
                                 }
                                 float f38 = this.L;
-                                float i11 = Utilities.i(f38 + f31, z4, f37);
+                                float i11 = Utilities.i(f38 + f31, w2, f37);
                                 this.L = i11;
                                 if (Math.abs(f38 - i11) > 0.01f) {
                                     this.p1 = true;
@@ -3007,22 +3007,22 @@ public final class hyb extends View {
                                 ayb aybVar22 = this.a;
                                 if (aybVar22 != null) {
                                     aybVar22.v0(true);
-                                    z5 = false;
+                                    z3 = false;
                                     this.a.C(this.e, false);
                                     invalidate();
                                     if (!this.n1) {
                                         this.o1 = 1.0f;
                                     }
                                     this.n1 = true;
-                                    this.m1 = z5;
+                                    this.m1 = z3;
                                 }
                             }
-                            z5 = false;
+                            z3 = false;
                             invalidate();
                             if (!this.n1) {
                             }
                             this.n1 = true;
-                            this.m1 = z5;
+                            this.m1 = z3;
                         } else {
                             int i12 = this.j1;
                             if (i12 < 0 || i12 >= arrayList.size() || !((i = this.i1) == 13 || i == 14 || i == 15)) {
@@ -3044,7 +3044,7 @@ public final class hyb extends View {
                                 } else {
                                     int i14 = this.j1;
                                     if (i14 >= 0 && i14 < arrayList.size() && this.i1 == 16) {
-                                        i((byb) arrayList.get(this.j1), (x3 / this.v1) * min);
+                                        i((cyb) arrayList.get(this.j1), (x3 / this.v1) * min);
                                         if (!this.n1) {
                                             this.o1 = 1.0f;
                                         }
@@ -3053,54 +3053,54 @@ public final class hyb extends View {
                                     } else if (this.m1) {
                                         m(currentTimeMillis - this.f1 < 350, motionEvent.getX());
                                         if (this.n1 || (aybVar2 = this.a) == null) {
-                                            z6 = true;
+                                            z4 = true;
                                         } else {
-                                            z6 = true;
+                                            z4 = true;
                                             aybVar2.v0(true);
                                         }
                                         if (!this.n1) {
                                             this.o1 = 1.0f;
                                         }
-                                        this.n1 = z6;
+                                        this.n1 = z4;
                                     }
                                 }
                             } else {
-                                byb bybVar17 = (byb) arrayList.get(this.j1);
-                                float f40 = (min / bybVar17.e) * (x3 / this.v1);
+                                cyb cybVar17 = (cyb) arrayList.get(this.j1);
+                                float f40 = (min / cybVar17.e) * (x3 / this.v1);
                                 int i15 = this.i1;
                                 if (i15 == 13) {
-                                    float g5 = bybVar17.h - (g() / bybVar17.e);
-                                    float max3 = Math.max(0L, this.f - bybVar17.f) / bybVar17.e;
-                                    if (bybVar17 == this.w) {
+                                    float g5 = cybVar17.h - (g() / cybVar17.e);
+                                    float max3 = Math.max(0L, this.f - cybVar17.f) / cybVar17.e;
+                                    if (cybVar17 == this.w) {
                                         f = f40;
-                                        max3 = cq1.x(f(), bybVar17.e, bybVar17.h, max3);
+                                        max3 = dq1.x(f(), cybVar17.e, cybVar17.h, max3);
                                         if (!this.p1 && f < 0.0f) {
                                             f2 = 0.0f;
-                                            if (bybVar17.g <= bybVar17.h - (f() / bybVar17.e)) {
+                                            if (cybVar17.g <= cybVar17.h - (f() / cybVar17.e)) {
                                                 this.i1 = 15;
                                             }
-                                            f3 = bybVar17.g;
+                                            f3 = cybVar17.g;
                                             i2 = Utilities.i(f3 + f, g5, max3);
-                                            bybVar17.g = i2;
+                                            cybVar17.g = i2;
                                             if (Math.abs(f3 - i2) > 0.01f) {
                                                 this.p1 = true;
                                             }
                                             aybVar3 = this.a;
                                             if (aybVar3 != null) {
-                                                aybVar3.b2(bybVar17.a, bybVar17.f);
+                                                aybVar3.b2(cybVar17.a, cybVar17.f);
                                             }
                                             aybVar4 = this.a;
                                             if (aybVar4 != null) {
-                                                aybVar4.p1(bybVar17.g, bybVar17.a);
+                                                aybVar4.p1(cybVar17.g, cybVar17.a);
                                             }
                                         }
                                     } else {
                                         f = f40;
                                     }
                                     f2 = 0.0f;
-                                    f3 = bybVar17.g;
+                                    f3 = cybVar17.g;
                                     i2 = Utilities.i(f3 + f, g5, max3);
-                                    bybVar17.g = i2;
+                                    cybVar17.g = i2;
                                     if (Math.abs(f3 - i2) > 0.01f) {
                                     }
                                     aybVar3 = this.a;
@@ -3113,71 +3113,71 @@ public final class hyb extends View {
                                     f = f40;
                                     f2 = 0.0f;
                                     if (i15 == 14) {
-                                        float min7 = Math.min(1.0f, Math.max(0L, (this.f - bybVar17.f) + min) / bybVar17.e);
-                                        float g6 = (g() / bybVar17.e) + bybVar17.g;
-                                        if (bybVar17 == this.w) {
-                                            min7 = my6.z(f(), bybVar17.e, bybVar17.g, min7);
+                                        float min7 = Math.min(1.0f, Math.max(0L, (this.f - cybVar17.f) + min) / cybVar17.e);
+                                        float g6 = (g() / cybVar17.e) + cybVar17.g;
+                                        if (cybVar17 == this.w) {
+                                            min7 = x07.w(f(), cybVar17.e, cybVar17.g, min7);
                                             if (!this.p1 && f > 0.0f) {
-                                                if (bybVar17.h >= (f() / bybVar17.e) + bybVar17.g) {
+                                                if (cybVar17.h >= (f() / cybVar17.e) + cybVar17.g) {
                                                     this.i1 = 15;
                                                 }
                                             }
                                         }
-                                        float f41 = bybVar17.h;
+                                        float f41 = cybVar17.h;
                                         float i16 = Utilities.i(f41 + f, min7, g6);
-                                        bybVar17.h = i16;
+                                        cybVar17.h = i16;
                                         if (Math.abs(f41 - i16) > 0.01f) {
                                             this.p1 = true;
                                         }
                                         ayb aybVar23 = this.a;
                                         if (aybVar23 != null) {
-                                            aybVar23.O1(bybVar17.h, bybVar17.a);
+                                            aybVar23.O1(cybVar17.h, cybVar17.a);
                                         }
                                     }
                                 }
                                 if (this.i1 == 15) {
-                                    float min8 = f > f2 ? Math.min(Math.min(1.0f, Math.max(0L, (this.f - bybVar17.f) + min) / bybVar17.e) - bybVar17.h, f) : Math.max((Math.max(0L, this.f - bybVar17.f) / bybVar17.e) - bybVar17.g, f);
-                                    float f42 = bybVar17.g + min8;
-                                    bybVar17.g = f42;
-                                    bybVar17.h += min8;
+                                    float min8 = f > f2 ? Math.min(Math.min(1.0f, Math.max(0L, (this.f - cybVar17.f) + min) / cybVar17.e) - cybVar17.h, f) : Math.max((Math.max(0L, this.f - cybVar17.f) / cybVar17.e) - cybVar17.g, f);
+                                    float f42 = cybVar17.g + min8;
+                                    cybVar17.g = f42;
+                                    cybVar17.h += min8;
                                     ayb aybVar24 = this.a;
                                     if (aybVar24 != null) {
-                                        aybVar24.p1(f42, bybVar17.a);
-                                        this.a.b2(bybVar17.a, bybVar17.f);
-                                        this.a.O1(bybVar17.h, bybVar17.a);
+                                        aybVar24.p1(f42, cybVar17.a);
+                                        this.a.b2(cybVar17.a, cybVar17.f);
+                                        this.a.O1(cybVar17.h, cybVar17.a);
                                     }
                                     ayb aybVar25 = this.a;
                                     if (aybVar25 != null) {
-                                        z7 = true;
+                                        z5 = true;
                                         aybVar25.v0(true);
                                         invalidate();
                                         if (!this.n1) {
                                             this.o1 = 1.0f;
                                         }
-                                        this.n1 = z7;
+                                        this.n1 = z5;
                                         this.m1 = false;
                                     }
                                 }
-                                z7 = true;
+                                z5 = true;
                                 invalidate();
                                 if (!this.n1) {
                                 }
-                                this.n1 = z7;
+                                this.n1 = z5;
                                 this.m1 = false;
                             }
                         }
                         this.h1 = motionEvent.getX();
                     }
                     if (this.n1) {
-                        ol.r(l2bVar);
+                        pl.r(m2bVar);
                     }
                     int i17 = this.i1;
                     if ((i17 == 1 || i17 == 5 || i17 == 8) && (velocityTracker6 = this.q1) != null) {
                         velocityTracker6.addMovement(motionEvent);
                     }
                 } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                    ol.r(l2bVar);
-                    m0aVar.a();
+                    pl.r(m2bVar);
+                    n0aVar.a();
                     if (motionEvent.getAction() == 1) {
                         if ((System.currentTimeMillis() - this.g1 > ViewConfiguration.getTapTimeout() || this.n1) && this.k0) {
                             int i18 = this.i1;
@@ -3185,14 +3185,14 @@ public final class hyb extends View {
                                 velocityTracker5.computeCurrentVelocity(1000);
                                 int xVelocity = (int) this.q1.getXVelocity();
                                 this.r1 = true;
-                                if (this.h != null && Math.abs(xVelocity) > ol.M(100.0f)) {
+                                if (this.h != null && Math.abs(xVelocity) > pl.M(100.0f)) {
                                     long min9 = Math.min(this.h.e, getMaxScrollDuration());
                                     int i19 = this.z1;
                                     float f43 = i19;
                                     float f44 = min9;
                                     float f45 = this.v1;
                                     int i20 = (int) (((this.f / f44) * f45) + f43);
-                                    int B = (int) z00.B(this.h.e - min9, f44, f45, f43);
+                                    int B = (int) a10.B(this.h.e - min9, f44, f45, f43);
                                     this.s1 = true;
                                     this.t1 = i20;
                                     this.X0.c(i20, 0, -xVelocity, 0, i19, B, 0, 0);
@@ -3202,14 +3202,14 @@ public final class hyb extends View {
                                 velocityTracker4.computeCurrentVelocity(1000);
                                 int xVelocity2 = (int) this.q1.getXVelocity();
                                 this.r1 = true;
-                                if (this.h != null && Math.abs(xVelocity2) > ol.M(100.0f)) {
+                                if (this.h != null && Math.abs(xVelocity2) > pl.M(100.0f)) {
                                     long min10 = Math.min(this.h.e, getMaxScrollDuration());
                                     int i21 = this.z1;
                                     float f46 = i21;
                                     float f47 = min10;
                                     float f48 = this.v1;
                                     int i22 = (int) (((this.f / f47) * f48) + f46);
-                                    int B2 = (int) z00.B(this.h.e - min10, f47, f48, f46);
+                                    int B2 = (int) a10.B(this.h.e - min10, f47, f48, f46);
                                     this.s1 = true;
                                     this.t1 = i22;
                                     this.X0.c(i22, 0, -xVelocity2, 0, i21, B2, 0, 0);
@@ -3219,14 +3219,14 @@ public final class hyb extends View {
                                 velocityTracker2.computeCurrentVelocity(this.h == null ? 1500 : 1000);
                                 int xVelocity3 = (int) this.q1.getXVelocity();
                                 this.r1 = false;
-                                if (Math.abs(xVelocity3) > ol.M(100.0f)) {
+                                if (Math.abs(xVelocity3) > pl.M(100.0f)) {
                                     float min11 = Math.min(getBaseDuration(), getMaxScrollDuration());
                                     int i23 = (int) (((this.R / min11) * this.v1) + this.z1 + this.y1);
-                                    byb bybVar18 = this.h;
-                                    if (bybVar18 != null) {
-                                        float f49 = bybVar18.h;
-                                        float f50 = bybVar18.e;
-                                        j = (long) ((bybVar18.g * f50) - this.S);
+                                    cyb cybVar18 = this.h;
+                                    if (cybVar18 != null) {
+                                        float f49 = cybVar18.h;
+                                        float f50 = cybVar18.e;
+                                        j = (long) ((cybVar18.g * f50) - this.S);
                                         j2 = (long) ((f49 * f50) - 0.0f);
                                     } else if (this.F) {
                                         float f51 = this.L;
@@ -3241,21 +3241,21 @@ public final class hyb extends View {
                                     this.t1 = i23;
                                     float f53 = this.z1 + this.y1;
                                     float f54 = this.v1;
-                                    this.X0.c(i23, 0, xVelocity3, 0, (int) (((j / min11) * f54) + f53), (int) z00.B(j2, min11, f54, f53), 0, 0);
+                                    this.X0.c(i23, 0, xVelocity3, 0, (int) (((j / min11) * f54) + f53), (int) a10.B(j2, min11, f54, f53), 0, 0);
                                     z = false;
                                 }
                             } else if ((i18 == 9 || (i18 == 12 && !this.n1)) && this.H && (velocityTracker3 = this.q1) != null) {
                                 velocityTracker3.computeCurrentVelocity(this.h == null ? 1500 : 1000);
                                 int xVelocity4 = (int) this.q1.getXVelocity();
                                 this.r1 = false;
-                                if (Math.abs(xVelocity4) > ol.M(100.0f)) {
+                                if (Math.abs(xVelocity4) > pl.M(100.0f)) {
                                     float min12 = Math.min(getBaseDuration(), getMaxScrollDuration());
                                     int i24 = (int) (((this.J / min12) * this.v1) + this.z1 + this.y1);
-                                    byb bybVar19 = this.h;
-                                    if (bybVar19 != null) {
-                                        float f55 = bybVar19.h;
-                                        float f56 = bybVar19.e;
-                                        j3 = (long) ((bybVar19.g * f56) - this.I);
+                                    cyb cybVar19 = this.h;
+                                    if (cybVar19 != null) {
+                                        float f55 = cybVar19.h;
+                                        float f56 = cybVar19.e;
+                                        j3 = (long) ((cybVar19.g * f56) - this.I);
                                         j4 = (long) ((f55 * f56) - 0.0f);
                                     } else {
                                         j3 = -(this.I - Math.min(getBaseDuration(), getMaxScrollDuration()));
@@ -3265,13 +3265,13 @@ public final class hyb extends View {
                                     this.t1 = i24;
                                     float f57 = this.z1 + this.y1;
                                     float f58 = this.v1;
-                                    this.X0.c(i24, 0, xVelocity4, 0, (int) (((j3 / min12) * f58) + f57), (int) z00.B(j4, min12, f58, f57), 0, 0);
+                                    this.X0.c(i24, 0, xVelocity4, 0, (int) (((j3 / min12) * f58) + f57), (int) a10.B(j4, min12, f58, f57), 0, 0);
                                     z = false;
                                 }
                             }
-                            gwaVar = this.e1;
-                            if (gwaVar != null) {
-                                ol.r(gwaVar);
+                            hwaVar = this.e1;
+                            if (hwaVar != null) {
+                                pl.r(hwaVar);
                                 this.e1 = null;
                             }
                             if (this.n1 || !z || (aybVar = this.a) == null) {
@@ -3301,7 +3301,7 @@ public final class hyb extends View {
                                         this.H = false;
                                         this.n = i27;
                                         if (this.a != null && i27 >= 0 && i27 < arrayList.size()) {
-                                            this.a.j(((byb) arrayList.get(this.l1)).a);
+                                            this.a.j(((cyb) arrayList.get(this.l1)).a);
                                         }
                                         invalidate();
                                     }
@@ -3348,12 +3348,12 @@ public final class hyb extends View {
                                 }
                             } else {
                                 long i28 = (long) Utilities.i(((((motionEvent.getX() - this.z1) - this.y1) / this.v1) * Math.min(getBaseDuration(), getMaxScrollDuration())) + this.f, getBaseDuration(), 0.0f);
-                                byb bybVar20 = this.h;
-                                float f59 = bybVar20.h - bybVar20.g;
-                                bybVar20.g = (1.0f - f59) * (i28 / getBaseDuration());
-                                byb bybVar21 = this.h;
-                                float f60 = bybVar21.g;
-                                bybVar21.h = f59 + f60;
+                                cyb cybVar20 = this.h;
+                                float f59 = cybVar20.h - cybVar20.g;
+                                cybVar20.g = (1.0f - f59) * (i28 / getBaseDuration());
+                                cyb cybVar21 = this.h;
+                                float f60 = cybVar21.g;
+                                cybVar21.h = f59 + f60;
                                 ayb aybVar30 = this.a;
                                 if (aybVar30 != null) {
                                     aybVar30.X(true, f60);
@@ -3366,8 +3366,8 @@ public final class hyb extends View {
                         }
                     }
                     z = true;
-                    gwaVar = this.e1;
-                    if (gwaVar != null) {
+                    hwaVar = this.e1;
+                    if (hwaVar != null) {
                     }
                     if (this.n1) {
                     }
@@ -3399,17 +3399,17 @@ public final class hyb extends View {
     }
 
     public final void q() {
-        xsa xsaVar = new xsa((byte) 10);
+        ysa ysaVar = new ysa((byte) 10);
         ArrayList arrayList = this.s;
-        Collections.sort(arrayList, xsaVar);
-        byb bybVar = arrayList.isEmpty() ? null : (byb) arrayList.get(0);
-        this.w = bybVar;
-        if (bybVar != null) {
-            long j = bybVar.f;
+        Collections.sort(arrayList, ysaVar);
+        cyb cybVar = arrayList.isEmpty() ? null : (cyb) arrayList.get(0);
+        this.w = cybVar;
+        if (cybVar != null) {
+            long j = cybVar.f;
         }
     }
 
-    public void setCollage(ArrayList<vdb> arrayList) {
+    public void setCollage(ArrayList<wdb> arrayList) {
         ArrayList arrayList2;
         ArrayList arrayList3;
         fyb fybVar;
@@ -3419,8 +3419,8 @@ public final class hyb extends View {
             if (i >= arrayList2.size()) {
                 break;
             }
-            byb bybVar = (byb) arrayList2.get(i);
-            if (bybVar != null && (fybVar = bybVar.c) != null) {
+            cyb cybVar = (cyb) arrayList2.get(i);
+            if (cybVar != null && (fybVar = cybVar.c) != null) {
                 fybVar.a();
             }
             i++;
@@ -3443,20 +3443,20 @@ public final class hyb extends View {
         if (arrayList != null) {
             for (int i3 = 0; i3 < arrayList.size(); i3++) {
                 arrayList3.add(null);
-                vdb vdbVar = arrayList.get(i3);
-                if (vdbVar.K) {
-                    byb bybVar2 = new byb(this);
-                    bybVar2.a = i3;
-                    bybVar2.b = false;
-                    bybVar2.d = vdbVar.L.getAbsolutePath();
-                    bybVar2.e = vdbVar.h0;
-                    bybVar2.f = vdbVar.X;
-                    bybVar2.i = vdbVar.P;
-                    bybVar2.g = vdbVar.V;
-                    bybVar2.h = vdbVar.W;
-                    bybVar2.a(false);
-                    bybVar2.b();
-                    arrayList2.add(bybVar2);
+                wdb wdbVar = arrayList.get(i3);
+                if (wdbVar.K) {
+                    cyb cybVar2 = new cyb(this);
+                    cybVar2.a = i3;
+                    cybVar2.b = false;
+                    cybVar2.d = wdbVar.L.getAbsolutePath();
+                    cybVar2.e = wdbVar.h0;
+                    cybVar2.f = wdbVar.X;
+                    cybVar2.i = wdbVar.P;
+                    cybVar2.g = wdbVar.V;
+                    cybVar2.h = wdbVar.W;
+                    cybVar2.a(false);
+                    cybVar2.b();
+                    arrayList2.add(cybVar2);
                 }
             }
         }
@@ -3501,16 +3501,16 @@ public final class hyb extends View {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public void setProgress(long j) {
-        byb bybVar = this.h;
-        if (bybVar != null) {
+        cyb cybVar = this.h;
+        if (cybVar != null) {
             if (j < this.e) {
                 float f = j;
-                float f2 = bybVar.e;
-                if (f <= (bybVar.g * f2) + 240.0f) {
+                float f2 = cybVar.e;
+                if (f <= (cybVar.g * f2) + 240.0f) {
                 }
             }
         }
-        if (this.O && !this.F && bybVar == null) {
+        if (this.O && !this.F && cybVar == null) {
             if (j < this.e) {
                 float f3 = j;
                 float f4 = this.S;
@@ -3518,7 +3518,7 @@ public final class hyb extends View {
                 }
             }
         }
-        if (this.F && bybVar == null) {
+        if (this.F && cybVar == null) {
             if (j < this.e) {
                 float f5 = j;
                 float f6 = this.I;
@@ -3535,20 +3535,20 @@ public final class hyb extends View {
     }
 
     public void setVideoLeft(float f) {
-        byb bybVar = this.h;
-        if (bybVar == null) {
+        cyb cybVar = this.h;
+        if (cybVar == null) {
             return;
         }
-        bybVar.g = f;
+        cybVar.g = f;
         invalidate();
     }
 
     public void setVideoRight(float f) {
-        byb bybVar = this.h;
-        if (bybVar == null) {
+        cyb cybVar = this.h;
+        if (cybVar == null) {
             return;
         }
-        bybVar.h = f;
+        cybVar.h = f;
         invalidate();
     }
 }

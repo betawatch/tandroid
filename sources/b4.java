@@ -12,9 +12,9 @@ import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class b4 implements ub6 {
+public abstract class b4 implements wb6 {
     public static final boolean d = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
     public static final Logger e = Logger.getLogger(b4.class.getName());
     public static final wwd f;
@@ -114,17 +114,17 @@ public abstract class b4 implements ub6 {
         return obj;
     }
 
-    public static Object h(ub6 ub6Var) {
+    public static Object h(wb6 wb6Var) {
         Object obj;
-        if (ub6Var instanceof b4) {
-            Object obj2 = ((b4) ub6Var).a;
+        if (wb6Var instanceof b4) {
+            Object obj2 = ((b4) wb6Var).a;
             if (!(obj2 instanceof u3)) {
                 return obj2;
             }
             u3 u3Var = (u3) obj2;
             return u3Var.a ? u3Var.b != null ? new u3(false, u3Var.b) : u3.d : obj2;
         }
-        boolean isCancelled = ub6Var.isCancelled();
+        boolean isCancelled = wb6Var.isCancelled();
         boolean z = true;
         if ((!d) && isCancelled) {
             return u3.d;
@@ -133,7 +133,7 @@ public abstract class b4 implements ub6 {
         while (true) {
             try {
                 try {
-                    obj = ub6Var.get();
+                    obj = wb6Var.get();
                     break;
                 } catch (InterruptedException unused) {
                     z2 = z;
@@ -147,7 +147,7 @@ public abstract class b4 implements ub6 {
                 if (isCancelled) {
                     return new u3(false, e2);
                 }
-                return new v3(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + ub6Var, e2));
+                return new v3(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + wb6Var, e2));
             } catch (ExecutionException e3) {
                 return new v3(e3.getCause());
             } catch (Throwable th2) {
@@ -199,7 +199,7 @@ public abstract class b4 implements ub6 {
         sb.append("]");
     }
 
-    @Override // ub6
+    @Override // wb6
     public final void b(Runnable runnable, Executor executor) {
         executor.getClass();
         w3 w3Var = this.b;
@@ -232,12 +232,12 @@ public abstract class b4 implements ub6 {
                 if (!(obj instanceof y3)) {
                     break;
                 }
-                ub6 ub6Var = ((y3) obj).b;
-                if (!(ub6Var instanceof b4)) {
-                    ub6Var.cancel(z);
+                wb6 wb6Var = ((y3) obj).b;
+                if (!(wb6Var instanceof b4)) {
+                    wb6Var.cancel(z);
                     break;
                 }
-                this = (b4) ub6Var;
+                this = (b4) wb6Var;
                 obj = this.a;
                 if (!(obj == null) && !(obj instanceof y3)) {
                     break;
@@ -312,7 +312,7 @@ public abstract class b4 implements ub6 {
             String obj3 = timeUnit.toString();
             Locale locale = Locale.ROOT;
             String lowerCase = obj3.toLowerCase(locale);
-            StringBuilder o = np8.o(j, "Waited ", " ");
+            StringBuilder o = op8.o(j, "Waited ", " ");
             o.append(timeUnit.toString().toLowerCase(locale));
             String sb = o.toString();
             if (nanos + 1000 < 0) {
@@ -329,14 +329,14 @@ public abstract class b4 implements ub6 {
                     concat = str.concat(" ");
                 }
                 if (z2) {
-                    concat = np8.n(nanos2, concat, " nanoseconds ");
+                    concat = op8.n(nanos2, concat, " nanoseconds ");
                 }
                 sb = concat.concat("delay)");
             }
             if (isDone()) {
                 throw new TimeoutException(sb.concat(" but future completed as timeout expired"));
             }
-            throw new TimeoutException(ig4.y(sb, " for ", b4Var));
+            throw new TimeoutException(en4.x(sb, " for ", b4Var));
         }
         Object obj4 = this.a;
         if ((obj4 != null ? z : false) && (!(obj4 instanceof y3))) {
@@ -356,8 +356,8 @@ public abstract class b4 implements ub6 {
         Object obj = this.a;
         if (obj instanceof y3) {
             StringBuilder sb = new StringBuilder("setFuture=[");
-            ub6 ub6Var = ((y3) obj).b;
-            return z00.k(sb, ub6Var == this ? "this future" : String.valueOf(ub6Var), "]");
+            wb6 wb6Var = ((y3) obj).b;
+            return a10.k(sb, wb6Var == this ? "this future" : String.valueOf(wb6Var), "]");
         }
         if (!(this instanceof ScheduledFuture)) {
             return null;
@@ -435,7 +435,7 @@ public abstract class b4 implements ub6 {
                 str = "Exception thrown from implementation: " + e2.getClass();
             }
             if (str != null && !str.isEmpty()) {
-                np8.z("PENDING, info=[", str, "]", sb);
+                op8.z("PENDING, info=[", str, "]", sb);
             } else if (isDone()) {
                 a(sb);
             } else {

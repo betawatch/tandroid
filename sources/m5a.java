@@ -1,27 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class m5a extends t6a {
-    public final /* synthetic */ View R;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique S;
-    public final /* synthetic */ n5a T;
+public final class m5a extends n95 {
+    public final /* synthetic */ byte Q;
+    public final /* synthetic */ y6a R;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m5a(n5a n5aVar, Context context, m6a m6aVar, View view, g6a g6aVar, rtb rtbVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        super(n5aVar.e, context, m6aVar, view, g6aVar, rtbVar);
-        this.T = n5aVar;
-        this.R = view2;
-        this.S = tL_starGiftUnique;
+    public /* synthetic */ m5a(y6a y6aVar, byte b) {
+        super(40);
+        this.Q = b;
+        this.R = y6aVar;
     }
 
-    @Override // t6a, android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        super.dismiss();
-        this.T.e.Y0 = null;
+    @Override // ad9
+    public final void u0(RecyclerView recyclerView, md9 md9Var, int i) {
+        switch (this.Q) {
+            case 0:
+                try {
+                    fy3 fy3Var = new fy3((byte) 3, recyclerView.getContext(), this);
+                    fy3Var.a = i;
+                    v0(fy3Var);
+                    break;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                }
+            default:
+                try {
+                    fy3 fy3Var2 = new fy3((byte) 5, recyclerView.getContext(), this);
+                    fy3Var2.a = i;
+                    v0(fy3Var2);
+                    break;
+                } catch (Exception e2) {
+                    ve4.g(e2, true);
+                    return;
+                }
+        }
     }
 }

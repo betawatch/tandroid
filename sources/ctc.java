@@ -1,38 +1,35 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ctc implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class ctc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ftc b;
+    public final /* synthetic */ htc b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ ctc(ftc ftcVar, byte b) {
+    public /* synthetic */ ctc(htc htcVar, int i, byte b) {
         this.a = b;
-        this.b = ftcVar;
+        this.b = htcVar;
+        this.c = i;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ftc ftcVar = this.b;
+        int i = this.c;
+        htc htcVar = this.b;
         switch (b) {
             case 0:
-                ftcVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ftcVar.invalidate();
+                pl.e3(new ctc(htcVar, i, (byte) 2));
                 break;
             case 1:
-                ftcVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ftcVar.invalidate();
+                pl.e3(new ctc(htcVar, i, (byte) 3));
                 break;
             case 2:
-                ftcVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ftcVar.invalidate();
+                htcVar.c(i);
                 break;
             default:
-                ftcVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ftcVar.invalidate();
+                htcVar.a(i);
                 break;
         }
     }

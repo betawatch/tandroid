@@ -6,9 +6,9 @@ import com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdentifier;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class lhe extends ps2 {
+public final class lhe extends qs2 {
     public ThickLanguageIdentifier d;
     public final Context e;
     public final dfd f;
@@ -20,9 +20,9 @@ public final class lhe extends ps2 {
         dfdVar.getClass();
     }
 
-    @Override // ps2
+    @Override // qs2
     public final void d() {
-        u2f.k(Thread.currentThread().equals(((AtomicReference) ((pk4) this.a).d).get()));
+        u2f.k(Thread.currentThread().equals(((AtomicReference) ((qk4) this.a).d).get()));
         if (this.d == null) {
             this.f.getClass();
             ThickLanguageIdentifier thickLanguageIdentifier = new ThickLanguageIdentifier(this.e);
@@ -31,9 +31,9 @@ public final class lhe extends ps2 {
         }
     }
 
-    @Override // ps2
+    @Override // qs2
     public final void e() {
-        u2f.k(Thread.currentThread().equals(((AtomicReference) ((pk4) this.a).d).get()));
+        u2f.k(Thread.currentThread().equals(((AtomicReference) ((qk4) this.a).d).get()));
         ThickLanguageIdentifier thickLanguageIdentifier = this.d;
         if (thickLanguageIdentifier != null) {
             thickLanguageIdentifier.c();

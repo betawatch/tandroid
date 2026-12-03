@@ -1,23 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class dr extends hf9 {
-    public final /* synthetic */ er f;
+public interface dr {
+    void c(int i);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dr(er erVar) {
-        super(erVar, (byte) 5);
-        this.f = erVar;
-    }
-
-    @Override // hf9, cr
-    public final void c(int i) {
-        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
-    }
-
-    @Override // hf9, cr
-    public final void e(int i) {
-        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
-    }
+    void e(int i);
 }

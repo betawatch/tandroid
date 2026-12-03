@@ -1,206 +1,99 @@
 // default package
 
-import j$.util.Objects;
-import java.util.List;
+import android.net.Uri;
 import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class lp5 implements xj7 {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final boolean e;
-    public final int f;
+public final class lp5 implements h93 {
+    public final h93 a;
+    public final int b;
+    public final j19 c;
+    public final byte[] d;
+    public int e;
 
-    public lp5(int i, String str, String str2, String str3, boolean z, int i2) {
-        v2f.f(i2 == -1 || i2 > 0);
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = z;
-        this.f = i2;
+    public lp5(h93 h93Var, int i, j19 j19Var) {
+        v2f.f(i > 0);
+        this.a = h93Var;
+        this.b = i;
+        this.c = j19Var;
+        this.d = new byte[1];
+        this.e = i;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x004b  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0073  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0087  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00a1  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00c9  */
-    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x007c  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0068  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0054  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static lp5 d(Map map) {
-        boolean z;
-        int i;
-        List list;
-        String str;
-        List list2;
-        String str2;
-        List list3;
-        String str3;
-        List list4;
-        boolean z2;
-        List list5;
-        int i2;
-        List list6 = (List) map.get("icy-br");
-        boolean z3 = true;
-        int i3 = -1;
-        if (list6 != null) {
-            String str4 = (String) list6.get(0);
-            try {
-                i2 = Integer.parseInt(str4) * 1000;
-                if (i2 > 0) {
-                    z = true;
-                } else {
-                    try {
-                        amd.f("IcyHeaders", "Invalid bitrate: " + str4);
-                        z = false;
-                        i2 = -1;
-                    } catch (NumberFormatException unused) {
-                        cq1.s("Invalid bitrate header: ", str4, "IcyHeaders");
-                        z = false;
-                        i = i2;
-                        list = (List) map.get("icy-genre");
-                        if (list == null) {
+    @Override // h93
+    public final void addTransferListener(t8c t8cVar) {
+        t8cVar.getClass();
+        this.a.addTransferListener(t8cVar);
+    }
+
+    @Override // h93
+    public final void close() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // h93
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override // h93
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override // h93
+    public final long open(n93 n93Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // z83
+    public final int read(byte[] bArr, int i, int i2) {
+        int i3 = this.e;
+        h93 h93Var = this.a;
+        if (i3 == 0) {
+            byte[] bArr2 = this.d;
+            int i4 = 0;
+            if (h93Var.read(bArr2, 0, 1) != -1) {
+                int i5 = (bArr2[0] & es7.d4) << 4;
+                if (i5 != 0) {
+                    byte[] bArr3 = new byte[i5];
+                    int i6 = i5;
+                    while (i6 > 0) {
+                        int read = h93Var.read(bArr3, i4, i6);
+                        if (read != -1) {
+                            i4 += read;
+                            i6 -= read;
                         }
-                        list2 = (List) map.get("icy-name");
-                        if (list2 == null) {
+                    }
+                    while (true) {
+                        if (i5 <= 0) {
+                            break;
                         }
-                        list3 = (List) map.get("icy-url");
-                        if (list3 == null) {
-                        }
-                        list4 = (List) map.get("icy-pub");
-                        if (list4 == null) {
-                        }
-                        list5 = (List) map.get("icy-metaint");
-                        if (list5 != null) {
-                        }
-                        int i4 = i3;
-                        if (z) {
+                        if (bArr3[i5 - 1] == 0) {
+                            i5--;
+                        } else {
+                            d38 d38Var = new d38(i5, bArr3);
+                            j19 j19Var = this.c;
+                            long max = !j19Var.y ? j19Var.s : Math.max(j19Var.E.m(true), j19Var.s);
+                            int a = d38Var.a();
+                            v7c v7cVar = j19Var.x;
+                            v7cVar.getClass();
+                            v7cVar.e(a, d38Var);
+                            v7cVar.a(max, 1, a, 0, null);
+                            j19Var.y = true;
                         }
                     }
                 }
-            } catch (NumberFormatException unused2) {
-                i2 = -1;
+                i3 = this.b;
+                this.e = i3;
             }
-            i = i2;
-        } else {
-            z = false;
-            i = -1;
+            return -1;
         }
-        list = (List) map.get("icy-genre");
-        if (list == null) {
-            str = (String) list.get(0);
-            z = true;
-        } else {
-            str = null;
+        int read2 = h93Var.read(bArr, i, Math.min(i3, i2));
+        if (read2 != -1) {
+            this.e -= read2;
         }
-        list2 = (List) map.get("icy-name");
-        if (list2 == null) {
-            str2 = (String) list2.get(0);
-            z = true;
-        } else {
-            str2 = null;
-        }
-        list3 = (List) map.get("icy-url");
-        if (list3 == null) {
-            str3 = (String) list3.get(0);
-            z = true;
-        } else {
-            str3 = null;
-        }
-        list4 = (List) map.get("icy-pub");
-        if (list4 == null) {
-            z2 = ((String) list4.get(0)).equals("1");
-            z = true;
-        } else {
-            z2 = false;
-        }
-        list5 = (List) map.get("icy-metaint");
-        if (list5 != null) {
-            String str5 = (String) list5.get(0);
-            try {
-                int parseInt = Integer.parseInt(str5);
-                if (parseInt > 0) {
-                    i3 = parseInt;
-                } else {
-                    try {
-                        amd.f("IcyHeaders", "Invalid metadata interval: " + str5);
-                        z3 = z;
-                    } catch (NumberFormatException unused3) {
-                        i3 = parseInt;
-                        cq1.s("Invalid metadata interval: ", str5, "IcyHeaders");
-                        int i42 = i3;
-                        if (z) {
-                        }
-                    }
-                }
-                z = z3;
-            } catch (NumberFormatException unused4) {
-            }
-        }
-        int i422 = i3;
-        if (z) {
-            return new lp5(i, str, str2, str3, z2, i422);
-        }
-        return null;
-    }
-
-    @Override // xj7
-    public final cr4 a() {
-        return null;
-    }
-
-    @Override // xj7
-    public final void b(hx6 hx6Var) {
-        String str = this.c;
-        if (str != null) {
-            hx6Var.H = str;
-        }
-        String str2 = this.b;
-        if (str2 != null) {
-            hx6Var.F = str2;
-        }
-    }
-
-    @Override // xj7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && lp5.class == obj.getClass()) {
-            lp5 lp5Var = (lp5) obj;
-            if (this.a == lp5Var.a && Objects.equals(this.b, lp5Var.b) && Objects.equals(this.c, lp5Var.c) && Objects.equals(this.d, lp5Var.d) && this.e == lp5Var.e && this.f == lp5Var.f) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = (527 + this.a) * 31;
-        String str = this.b;
-        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
-        String str2 = this.c;
-        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
-        String str3 = this.d;
-        return ((((hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31) + (this.e ? 1 : 0)) * 31) + this.f;
-    }
-
-    public final String toString() {
-        return "IcyHeaders: name=\"" + this.c + "\", genre=\"" + this.b + "\", bitrate=" + this.a + ", metadataInterval=" + this.f;
+        return read2;
     }
 }

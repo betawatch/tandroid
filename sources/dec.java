@@ -1,32 +1,39 @@
 // default package
 
-import android.net.Uri;
 import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class dec extends URLSpan {
-    public final osb a;
+public final class dec extends gec {
+    public static boolean h = true;
+    public final int e;
+    public final psb f;
 
-    public dec(String str, osb osbVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = osbVar;
+    public dec(String str, int i, psb psbVar) {
+        super(str, (psb) null);
+        this.e = i;
+        this.f = psbVar;
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        k11.r(view.getContext(), Uri.parse(getURL()), true, true);
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    @Override // gec, android.text.style.ClickableSpan, android.text.style.CharacterStyle
     public final void updateDrawState(TextPaint textPaint) {
         super.updateDrawState(textPaint);
-        osb osbVar = this.a;
-        if (osbVar != null) {
-            osbVar.a(textPaint);
+        int i = this.e;
+        if (i == 2) {
+            textPaint.setColor(-1);
+        } else {
+            boolean z = h;
+            if (i == 1) {
+                textPaint.setColor(wtb.w0(null, z ? wtb.Yc : wtb.Wc, false));
+            } else {
+                textPaint.setColor(wtb.w0(null, z ? wtb.Xc : wtb.Vc, false));
+            }
         }
-        textPaint.setUnderlineText(true);
+        psb psbVar = this.f;
+        if (psbVar != null) {
+            psbVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
+        }
     }
 }

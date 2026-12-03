@@ -1,58 +1,63 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class t34 extends aec {
-    public static final /* synthetic */ int b = 0;
+public interface t34 {
+    boolean A();
 
-    static {
-        aec.h(new t34());
-    }
+    long a();
 
-    public static bec i(TLRPC.StickerSetCovered stickerSetCovered, k34 k34Var, boolean z) {
-        bec L = bec.L(t34.class);
-        long j = stickerSetCovered.set.id;
-        long j2 = 1 + j;
-        L.d = (int) (j2 ^ (j2 >>> 32));
-        L.C = j;
-        L.H = stickerSetCovered;
-        L.I = k34Var;
-        L.e = z;
-        return L;
-    }
+    boolean b();
 
-    @Override // aec
-    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
-        sr4 sr4Var = (sr4) view;
-        Object obj = becVar.H;
-        if (obj instanceof TLRPC.TL_messages_stickerSet) {
-            sr4Var.setPack((TLRPC.TL_messages_stickerSet) obj);
-        } else if (obj instanceof TLRPC.StickerSetCovered) {
-            TLRPC.Document document = ((k34) becVar.I).e;
-            sr4Var.d.setText(((TLRPC.StickerSetCovered) obj).set.short_name);
-            sr4Var.c.d(document, null, null, null, false, false);
-        }
-        sr4Var.a(becVar.e, false);
-    }
+    boolean c();
 
-    @Override // aec
-    public final boolean c(bec becVar, bec becVar2) {
-        return becVar.C == becVar2.C && becVar.e == becVar2.e;
-    }
+    void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z);
 
-    @Override // aec
-    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
-        sr4 sr4Var = new sr4(context, rtbVar);
-        sr4Var.setLayoutParams(new ad9(ol.M(64.0f), -1));
-        return sr4Var;
-    }
+    void e(Object obj, Object obj2);
 
-    @Override // aec
-    public final boolean e(bec becVar, bec becVar2) {
-        return becVar.C == becVar2.C;
-    }
+    int f();
+
+    void g(bcc bccVar);
+
+    boolean h();
+
+    void i(TLRPC.StickerSetCovered stickerSetCovered);
+
+    void j(int i);
+
+    boolean k();
+
+    boolean l();
+
+    void m(String str);
+
+    void n();
+
+    float o();
+
+    void p();
+
+    void q(TLRPC.StickerSetCovered stickerSetCovered);
+
+    void r(int i);
+
+    void s(ArrayList arrayList);
+
+    void t();
+
+    void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2);
+
+    void v();
+
+    void w(long j, TLRPC.Document document, String str, boolean z);
+
+    void x(View view, TLRPC.Document document, String str, Object obj, q87 q87Var, boolean z, int i);
+
+    void y(long j);
+
+    boolean z();
 }

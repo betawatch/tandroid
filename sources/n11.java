@@ -1,41 +1,20 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class n11 extends t11 {
-    @Override // t11
-    public final float a() {
-        return 1.0f;
+public final class n11 extends u11 {
+    @Override // u11
+    public final int b() {
+        return -30208;
     }
 
-    @Override // t11
+    @Override // u11
     public final float c() {
-        return 1.0f;
+        return 0.25f;
     }
 
-    @Override // t11
-    public final int d() {
-        return R.raw.photo_blur;
-    }
-
-    @Override // t11
-    public final float f() {
-        return 0.35f;
-    }
-
-    @Override // t11
-    public final String h(int i) {
-        if (i == 0) {
-            return "blitWithMaskBlurer";
-        }
-        if (i == 1) {
-            return "compositeWithMaskBlurer";
-        }
-        if (i != 2) {
-            return null;
-        }
-        return "brush";
+    @Override // u11
+    public final float i() {
+        return 0.25f;
     }
 }

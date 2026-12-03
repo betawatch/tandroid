@@ -1,50 +1,34 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class l34 extends sz7 {
-    public final /* synthetic */ r44 c;
+public final class l34 {
+    public final TLRPC.StickerSetCovered a;
+    public final TLRPC.TL_messages_stickerSet b;
+    public final TLRPC.StickerSet c;
+    public final ArrayList d;
+    public final TLRPC.Document e;
 
-    public l34(r44 r44Var) {
-        this.c = r44Var;
-    }
-
-    @Override // sz7
-    public final void a(foc focVar, Object obj) {
-        focVar.removeView((View) obj);
-    }
-
-    @Override // sz7
-    public final int b() {
-        return this.c.e.size();
-    }
-
-    @Override // sz7
-    public final CharSequence d(int i) {
-        if (i == 0) {
-            return of6.M0(2131751153, null);
+    public l34(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, ArrayList arrayList) {
+        TLRPC.Document document = null;
+        this.a = null;
+        this.b = tL_messages_stickerSet;
+        this.c = tL_messages_stickerSet.set;
+        this.d = arrayList;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            document = (TLRPC.Document) arrayList.get(0);
         }
-        if (i == 1) {
-            return of6.M0(2131754875, null);
-        }
-        if (i != 2) {
-            return null;
-        }
-        return of6.M0(2131754751, null);
+        this.e = document;
     }
 
-    @Override // sz7
-    public final Object e(foc focVar, int i) {
-        FrameLayout frameLayout = ((n44) this.c.e.get(i)).b;
-        focVar.addView(frameLayout);
-        return frameLayout;
-    }
-
-    @Override // sz7
-    public final boolean f(View view, Object obj) {
-        return view == obj;
+    public l34(TLRPC.StickerSetCovered stickerSetCovered, ArrayList arrayList) {
+        this.a = stickerSetCovered;
+        this.b = null;
+        this.c = stickerSetCovered.set;
+        this.d = arrayList;
+        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
     }
 }

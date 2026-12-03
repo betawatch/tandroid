@@ -1,35 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public enum k2c extends p2c {
+public enum k2c extends q2c {
     public k2c() {
-        super("CdataSection", 66);
+        super("BogusDoctype", 65);
     }
 
-    @Override // p2c
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        String c;
-        StringBuilder sb = zzbVar.h;
-        String[] strArr = jl1Var.h;
-        char[] cArr = jl1Var.a;
-        int p = jl1Var.p("]]>");
-        if (p != -1) {
-            c = jl1.c(cArr, strArr, jl1Var.e, p);
-            jl1Var.e += p;
+    @Override // q2c
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        char d = kl1Var.d();
+        l0c l0cVar = q2c.a;
+        if (d == '>') {
+            a0cVar.j();
+            a0cVar.c = l0cVar;
         } else {
-            jl1Var.b();
-            int i = jl1Var.e;
-            c = jl1.c(cArr, strArr, i, jl1Var.c - i);
-            jl1Var.e = jl1Var.c;
-        }
-        sb.append(c);
-        if (jl1Var.k("]]>") || jl1Var.j()) {
-            String sb2 = sb.toString();
-            nzb nzbVar = new nzb(5, (byte) 2);
-            nzbVar.e = sb2;
-            zzbVar.g(nzbVar);
-            zzbVar.c = p2c.a;
+            if (d != 65535) {
+                return;
+            }
+            a0cVar.j();
+            a0cVar.c = l0cVar;
         }
     }
 }

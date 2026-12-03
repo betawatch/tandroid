@@ -1,62 +1,6 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class c2a implements TextWatcher {
-    public final o20 a;
-    public final l7 b;
-    public String c;
-    public boolean d;
-    public boolean e;
-
-    public c2a(l7 l7Var, o20 o20Var) {
-        this.a = o20Var;
-        this.b = l7Var;
-    }
-
-    public final void a() {
-        this.e = true;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String obj = editable.toString();
-        boolean isEmpty = TextUtils.isEmpty(this.c);
-        boolean isEmpty2 = TextUtils.isEmpty(obj);
-        if (isEmpty && !isEmpty2) {
-            b(true);
-        }
-        this.c = obj;
-        this.a.l(this.b);
-        if (isEmpty || !isEmpty2 || this.e) {
-            return;
-        }
-        b(false);
-    }
-
-    public final void b(boolean z) {
-        if (this.d != z) {
-            o20 o20Var = this.a;
-            if (o20Var.c()) {
-                if (z) {
-                    o20Var.i();
-                } else {
-                    o20Var.h();
-                }
-                this.d = z;
-            }
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public interface c2a {
 }

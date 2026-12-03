@@ -1,38 +1,78 @@
 // default package
 
+import android.os.Handler;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class o34 implements View.OnClickListener {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ rfd b;
-    public final /* synthetic */ g6 c;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class o34 implements View.OnTouchListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public o34(g6 g6Var, boolean[] zArr, rfd rfdVar) {
-        this.c = g6Var;
-        this.a = zArr;
-        this.b = rfdVar;
+    public /* synthetic */ o34(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        r34 r34Var = (r34) this.c.b;
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                s44 s44Var = ((s34) obj).G;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        s44Var.f = false;
+                        break;
+                    }
+                } else {
+                    s44Var.f = true;
+                    break;
+                }
+                break;
+            case 1:
+                s44 s44Var2 = ((g44) obj).H;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        s44Var2.f = false;
+                        break;
+                    }
+                } else {
+                    s44Var2.f = true;
+                    break;
+                }
+                break;
+            case 2:
+                s44 s44Var3 = ((n44) obj).R;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        s44Var3.f = false;
+                        break;
+                    }
+                } else {
+                    s44Var3.f = true;
+                    break;
+                }
+                break;
+            default:
+                rb6 rb6Var = (rb6) obj;
+                pb6 pb6Var = rb6Var.H;
+                Handler handler = rb6Var.L;
+                aq aqVar = rb6Var.P;
+                int action = motionEvent.getAction();
+                int x = (int) motionEvent.getX();
+                int y = (int) motionEvent.getY();
+                if (action == 0 && aqVar != null && aqVar.isShowing() && x >= 0 && x < aqVar.getWidth() && y >= 0 && y < aqVar.getHeight()) {
+                    handler.postDelayed(pb6Var, 250L);
+                    break;
+                } else if (action == 1) {
+                    handler.removeCallbacks(pb6Var);
+                    break;
+                }
+                break;
         }
-        zArr[0] = true;
-        pd[] pdVarArr = {new pd(3, null, r34Var.G.getContext())};
-        TLRPC.TL_messages_getEmojiURL tL_messages_getEmojiURL = new TLRPC.TL_messages_getEmojiURL();
-        r44 r44Var = r34Var.G;
-        String str = r34Var.x;
-        if (str == null) {
-            str = r44Var.X0[0];
-        }
-        tL_messages_getEmojiURL.lang_code = str;
-        ol.e3(new ej7((Object) this, (Object) pdVarArr, ConnectionsManager.getInstance(r44Var.d1).sendRequest(tL_messages_getEmojiURL, new co0((Object) this, (Object) pdVarArr, (Object) this.b, (byte) 23)), (byte) 24), 1000L);
+        return false;
     }
 }

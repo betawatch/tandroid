@@ -1,192 +1,132 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class cx5 extends kc9 {
-    public ArrayList c = new ArrayList();
-    public ArrayList d = new ArrayList();
-    public final b1a e;
-    public int f;
-    public Runnable h;
-    public final /* synthetic */ gx5 n;
+public final class cx5 extends lc9 {
+    public final /* synthetic */ ix5 c;
 
-    public cx5(gx5 gx5Var) {
-        this.n = gx5Var;
-        b1a b1aVar = new b1a(false);
-        this.e = b1aVar;
-        b1aVar.a = new n35((Object) this, (byte) 15);
+    public cx5(ix5 ix5Var) {
+        this.c = ix5Var;
     }
 
-    @Override // kc9
-    public final boolean D(od9 od9Var) {
-        return od9Var.f == 1;
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
+        int i = pd9Var.f;
+        return i == 3 || i == 1;
     }
 
-    @Override // rc9
-    public final int b() {
-        int size = this.c.size();
-        b1a b1aVar = this.e;
-        int size2 = b1aVar.d.size();
-        int size3 = b1aVar.e.size();
-        int i = size + size2;
-        if (size3 != 0) {
-            i += size3 + 1;
+    public final TLObject E(int i) {
+        ix5 ix5Var = this.c;
+        if (ix5Var.c2 == null) {
+            return (TLObject) ix5Var.U1.get(i - ix5Var.O1);
         }
-        int i2 = i + 2;
-        this.f = i2;
-        return i2;
+        TLRPC.Dialog dialog = (TLRPC.Dialog) ix5Var.d2.get(i - ix5Var.O1);
+        boolean D = vh3.D(dialog.id);
+        int i2 = ix5Var.a;
+        return D ? ah7.s1(i2).X1(Long.valueOf(dialog.id)) : ah7.s1(i2).M0(Long.valueOf(-dialog.id));
     }
 
-    @Override // rc9
+    @Override // sc9
+    public final int b() {
+        return this.c.S1;
+    }
+
+    @Override // sc9
     public final int d(int i) {
+        ix5 ix5Var = this.c;
+        if (i == ix5Var.N1) {
+            return 1;
+        }
         if (i == 0) {
             return 2;
         }
-        if (i == this.f - 1) {
+        if (i >= ix5Var.O1 && i < ix5Var.P1) {
+            return 3;
+        }
+        if (i == ix5Var.R1) {
             return 4;
         }
-        return i + (-1) == this.e.d.size() + this.c.size() ? 0 : 1;
+        return i == ix5Var.Q1 ? 5 : 0;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0095, code lost:
-    
-        if (r13.toString().startsWith("@" + r6) == false) goto L38;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00e7  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x00fe  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0112  */
-    /* JADX WARN: Removed duplicated region for block: B:55:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x0103  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00ec  */
-    @Override // rc9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(od9 od9Var, int i) {
-        CharSequence charSequence;
-        long j;
-        b1a b1aVar = this.e;
-        ArrayList arrayList = b1aVar.d;
-        ArrayList arrayList2 = b1aVar.e;
-        int i2 = od9Var.f;
-        View view = od9Var.a;
-        CharSequence charSequence2 = null;
-        if (i2 == 0) {
-            ((sg5) view).setText(of6.M0(2131749298, null));
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        int i2 = pd9Var.f;
+        View view = pd9Var.a;
+        if (i2 == 2) {
+            view.requestLayout();
             return;
         }
-        if (i2 != 1) {
-            if (i2 == 2) {
-                view.requestLayout();
-                return;
-            }
-            return;
-        }
-        ug5 ug5Var = (ug5) view;
-        int size = this.c.size();
-        int size2 = arrayList2.size();
-        int size3 = arrayList.size();
-        int i3 = i - 1;
-        TLObject tLObject = (i3 < 0 || i3 >= size) ? (i3 < size || i3 >= size3 + size) ? (i3 <= size + size3 || i3 > (size2 + size) + size3) ? null : (TLObject) arrayList2.get(((i3 - size) - size3) - 1) : (TLObject) arrayList.get(i3 - size) : (TLObject) this.c.get(i3);
-        if (tLObject != null) {
-            String K = tLObject instanceof TLRPC.User ? ((TLRPC.User) tLObject).username : ne2.K((TLRPC.Chat) tLObject, false);
-            if (i3 < size) {
-                charSequence = (CharSequence) this.d.get(i3);
-                if (charSequence != null && !TextUtils.isEmpty(K)) {
-                }
-                charSequence2 = charSequence;
-                charSequence = null;
-            } else if (i3 > size && !TextUtils.isEmpty(K)) {
-                String str = b1aVar.c;
-                if (str.startsWith("@")) {
-                    str = str.substring(1);
-                }
-                try {
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    spannableStringBuilder.append((CharSequence) "@");
-                    spannableStringBuilder.append((CharSequence) K);
-                    int z1 = ol.z1(K, str);
-                    if (z1 != -1) {
-                        int length = str.length();
-                        if (z1 == 0) {
-                            length++;
-                        } else {
-                            z1++;
-                        }
-                        spannableStringBuilder.setSpan(new zq4(wtb.q6, null), z1, length + z1, 33);
-                    }
-                    charSequence = spannableStringBuilder;
-                } catch (Exception unused) {
-                    charSequence = K;
-                }
-            }
-            Object object = ug5Var.getObject();
-            long j2 = !(object instanceof TLRPC.User) ? ((TLRPC.User) object).id : object instanceof TLRPC.Chat ? -((TLRPC.Chat) object).id : 0L;
-            ug5Var.d(tLObject, charSequence2, charSequence);
-            j = !(tLObject instanceof TLRPC.User) ? ((TLRPC.User) tLObject).id : tLObject instanceof TLRPC.Chat ? -((TLRPC.Chat) tLObject).id : 0L;
-            if (j == 0) {
-                gx5 gx5Var = this.n;
-                zl6 zl6Var = gx5Var.J1;
-                if (zl6Var == null || zl6Var.h(j) < 0) {
-                    ug5Var.c(gx5Var.V1.h(j) >= 0, j2 == j);
-                    ug5Var.setCheckBoxEnabled(true);
-                    return;
+        if (i2 == 3) {
+            wg5 wg5Var = (wg5) view;
+            TLObject E = E(i);
+            Object object = wg5Var.getObject();
+            long j = object instanceof TLRPC.User ? ((TLRPC.User) object).id : object instanceof TLRPC.Chat ? -((TLRPC.Chat) object).id : 0L;
+            ix5 ix5Var = this.c;
+            wg5Var.e(E, null, null, i != ix5Var.P1);
+            long j2 = E instanceof TLRPC.User ? ((TLRPC.User) E).id : E instanceof TLRPC.Chat ? -((TLRPC.Chat) E).id : 0L;
+            if (j2 != 0) {
+                bm6 bm6Var = ix5Var.J1;
+                if (bm6Var == null || bm6Var.h(j2) < 0) {
+                    wg5Var.c(ix5Var.V1.h(j2) >= 0, j == j2);
+                    wg5Var.setCheckBoxEnabled(true);
                 } else {
-                    ug5Var.c(true, j2 == j);
-                    ug5Var.setCheckBoxEnabled(false);
-                    return;
+                    wg5Var.c(true, false);
+                    wg5Var.setCheckBoxEnabled(false);
                 }
             }
-            return;
-        }
-        charSequence = null;
-        Object object2 = ug5Var.getObject();
-        if (!(object2 instanceof TLRPC.User)) {
-        }
-        ug5Var.d(tLObject, charSequence2, charSequence);
-        if (!(tLObject instanceof TLRPC.User)) {
-        }
-        if (j == 0) {
         }
     }
 
-    @Override // rc9
-    public final od9 x(ViewGroup viewGroup, int i) {
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
         View view;
+        View view2;
         Context context = viewGroup.getContext();
-        if (i == 1) {
-            view = new ug5(context, 1, 0, false);
-        } else if (i == 2) {
-            view = new tb((byte) 18, context, this);
-        } else if (i != 4) {
-            sg5 sg5Var = new sg5(context);
-            uub.h(wtb.e7, null, sg5Var);
-            Drawable drawable = sg5Var.getResources().getDrawable(R.drawable.shadowdown);
-            sg5Var.a = drawable;
-            uub.x(sg5Var, drawable, wtb.Qi, null, PorterDuff.Mode.MULTIPLY);
-            TextView textView = new TextView(sg5Var.getContext());
-            sg5Var.b = textView;
-            wt2.t(textView, 1, 14.0f);
-            uub.X(textView, wtb.Ri, null);
-            textView.setGravity((of6.a0 ? 5 : 3) | 16);
-            sg5Var.addView(textView, sye.d(-1, -1.0f, (of6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
-            view = sg5Var;
+        if (i != 2) {
+            ix5 ix5Var = this.c;
+            int i2 = 0;
+            if (i != 3) {
+                if (i != 4) {
+                    View view3 = null;
+                    boolean z = false;
+                    if (i != 5) {
+                        jn6 jn6Var = new jn6(context);
+                        jn6Var.b(R.drawable.msg_link, 7, qf6.M0(2131743026, null), true);
+                        int i3 = wtb.n5;
+                        jn6Var.a(i3, i3);
+                        view2 = jn6Var;
+                    } else {
+                        kg5 kg5Var = new kg5(context, view3, i2, z ? 1 : 0, (byte) 1);
+                        kg5Var.setLayoutParams(new bd9(-1, -1));
+                        kg5Var.e.setVisibility(8);
+                        jw3 jw3Var = ix5Var.c2;
+                        lva lvaVar = kg5Var.d;
+                        if (jw3Var != null) {
+                            lvaVar.setText(qf6.M0(2131750683, null));
+                        } else {
+                            lvaVar.setText(qf6.M0(2131747941, null));
+                        }
+                        kg5Var.setAnimateLayoutChange(true);
+                        view2 = kg5Var;
+                    }
+                } else {
+                    view2 = new View(context);
+                }
+                return new wb9(view2);
+            }
+            view = new wg5(context, 1, 0, ix5Var.c2 != null);
         } else {
-            view = new View(context);
+            view = new tb((byte) 17, context, this);
         }
-        return new vb9(view);
+        view2 = view;
+        return new wb9(view2);
     }
 }

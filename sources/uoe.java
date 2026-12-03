@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class uoe {
     /* JADX WARN: Removed duplicated region for block: B:19:0x007c  */
@@ -21,11 +21,11 @@ public abstract class uoe {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static oq4 a(Context context) {
+    public static qq4 a(Context context) {
         ProviderInfo providerInfo;
-        mq4 mq4Var;
+        oq4 oq4Var;
         ApplicationInfo applicationInfo;
-        khe yc3Var = Build.VERSION.SDK_INT >= 28 ? new yc3() : new khe();
+        khe zc3Var = Build.VERSION.SDK_INT >= 28 ? new zc3() : new khe();
         PackageManager packageManager = context.getPackageManager();
         z2f.a(packageManager, "Package manager required to locate emoji font provider");
         Iterator<ResolveInfo> it = packageManager.queryIntentContentProviders(new Intent("androidx.content.action.LOAD_EMOJI_FONT"), 0).iterator();
@@ -43,22 +43,22 @@ public abstract class uoe {
             try {
                 String str = providerInfo.authority;
                 String str2 = providerInfo.packageName;
-                Signature[] j = yc3Var.j(packageManager, str2);
+                Signature[] j = zc3Var.j(packageManager, str2);
                 ArrayList arrayList = new ArrayList();
                 for (Signature signature : j) {
                     arrayList.add(signature.toByteArray());
                 }
-                mq4Var = new mq4(str, str2, "emojicompat-emoji-font", Collections.singletonList(arrayList));
+                oq4Var = new oq4(str, str2, "emojicompat-emoji-font", Collections.singletonList(arrayList));
             } catch (PackageManager.NameNotFoundException e) {
                 Log.wtf("emoji2.text.DefaultEmojiConfig", e);
             }
-            if (mq4Var == null) {
-                return new oq4(new nq4(context, mq4Var));
+            if (oq4Var == null) {
+                return new qq4(new pq4(context, oq4Var));
             }
             return null;
         }
-        mq4Var = null;
-        if (mq4Var == null) {
+        oq4Var = null;
+        if (oq4Var == null) {
         }
     }
 }

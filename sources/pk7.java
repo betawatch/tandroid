@@ -1,22 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class pk7 extends Exception {
-    public final byte a;
+import android.content.Context;
+import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
+import java.util.ArrayList;
+import java.util.concurrent.Executor;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pk7(String str, Throwable th) {
-        super(str, th);
-        u2f.g(str, "Provided message must not be empty.");
-        this.a = (byte) 13;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class pk7 {
+    public static final Object b = new Object();
+    public static pk7 c;
+    public os2 a;
+
+    public static pk7 c() {
+        pk7 pk7Var;
+        synchronized (b) {
+            u2f.j("MlKitContext has not been initialized", c != null);
+            pk7Var = c;
+            u2f.h(pk7Var);
+        }
+        return pk7Var;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public pk7(String str, int i) {
-        super(str);
-        u2f.g(str, "Provided message must not be empty.");
-        this.a = i;
+    public static pk7 d(Context context, Executor executor) {
+        pk7 pk7Var;
+        synchronized (b) {
+            boolean z = false;
+            u2f.j("MlKitContext is already initialized", c == null);
+            pk7 pk7Var2 = new pk7();
+            c = pk7Var2;
+            Context applicationContext = context.getApplicationContext();
+            if (applicationContext != null) {
+                context = applicationContext;
+            }
+            ArrayList C = new o17(context, new ls9((Object) MlKitComponentDiscoveryService.class, (byte) 22), z, (byte) 16).C();
+            ArrayList arrayList = new ArrayList();
+            ArrayList arrayList2 = new ArrayList();
+            l32 l32Var = ls2.q;
+            arrayList.addAll(C);
+            arrayList2.add(wr2.c(context, Context.class, new Class[0]));
+            arrayList2.add(wr2.c(pk7Var2, pk7.class, new Class[0]));
+            os2 os2Var = new os2(executor, arrayList, arrayList2, l32Var);
+            pk7Var2.a = os2Var;
+            os2Var.l(true);
+            pk7Var = c;
+        }
+        return pk7Var;
+    }
+
+    public final Object a(Class cls) {
+        u2f.j("MlKitContext has been deleted", c == this);
+        u2f.h(this.a);
+        return this.a.b(cls);
+    }
+
+    public final Context b() {
+        return (Context) a(Context.class);
     }
 }

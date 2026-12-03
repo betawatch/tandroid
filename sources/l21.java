@@ -1,54 +1,85 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import android.view.WindowManager;
 import android.widget.FrameLayout;
+import j$.util.Objects;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class l21 extends FrameLayout {
-    public final /* synthetic */ m21 a;
+public final class l21 implements View.OnLayoutChangeListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ u31 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l21(m21 m21Var, Context context) {
-        super(context);
-        this.a = m21Var;
+    public l21(u31 u31Var, boolean z) {
+        this.b = u31Var;
+        this.a = z;
     }
 
-    @Override // android.view.ViewGroup
-    public final void addView(View view) {
-        super.addView(view);
-        this.a.show();
-    }
-
-    public WindowManager.LayoutParams getLayout() {
-        return this.a.b;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewManager
-    public final void removeView(View view) {
-        m21 m21Var = this.a;
-        super.removeView(view);
-        try {
-            m21Var.dismiss();
-        } catch (Exception unused) {
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        q21 q21Var;
+        u31 u31Var = this.b;
+        y21 y21Var = u31Var.e;
+        y21Var.removeOnLayoutChangeListener(this);
+        if (u31Var.m) {
+            y21Var.onShow();
+            e eVar = u31Var.g;
+            boolean z = this.a;
+            if (z && (eVar instanceof joc)) {
+                eVar = ((joc) eVar).c0();
+            }
+            FrameLayout frameLayout = u31Var.h;
+            if (eVar == null || (q21Var = eVar.getBulletinDelegate()) == null) {
+                if (frameLayout != null) {
+                    Object tag = frameLayout.getTag(R.id.bulletin_delegate_tag);
+                    if (tag instanceof q21) {
+                        q21Var = (q21) tag;
+                    }
+                }
+                q21Var = null;
+            }
+            u31Var.q = q21Var;
+            byte b = 1;
+            if (q21Var == null && eVar != null) {
+                q21Var = new xg0(eVar, b);
+                u31Var.q = q21Var;
+            }
+            nva nvaVar = u31Var.d;
+            if (nvaVar == null || !nvaVar.f) {
+                u31Var.p = q21Var != null ? q21Var.e(u31Var.a) : 0;
+            }
+            q21 q21Var2 = u31Var.q;
+            if (q21Var2 != null) {
+                q21Var2.g(u31Var);
+            }
+            if (eVar != null) {
+                eVar.setupBulletinGlass(u31Var);
+            }
+            if (ah7.e1().getBoolean("view_animations", true) && !u31Var.t) {
+                if (y21Var != null && u31Var.r == null) {
+                    u31Var.r = y21Var.createTransition();
+                }
+                y21Var.transitionRunningEnter = true;
+                y21Var.delegate = u31Var.q;
+                y21Var.invalidate();
+                x21 x21Var = u31Var.r;
+                Objects.requireNonNull(y21Var);
+                x21Var.c(y21Var, new i21(y21Var, (byte) 1), new ts0(this, (byte) 11), new k62((byte) 2, this, z));
+                return;
+            }
+            q21 q21Var3 = u31Var.q;
+            y21Var.delegate = q21Var3;
+            if (q21Var3 != null && !z) {
+                q21Var3.b(y21Var.getHeight());
+            }
+            u31Var.l();
+            y21Var.onEnterTransitionStart();
+            y21Var.onEnterTransitionEnd();
+            if (u31Var.v) {
+                u31Var.i(true);
+            }
         }
-        t31.h(m21Var.a);
-    }
-
-    public void setTouchable(boolean z) {
-        m21 m21Var = this.a;
-        WindowManager.LayoutParams layoutParams = m21Var.b;
-        if (layoutParams == null) {
-            return;
-        }
-        int i = layoutParams.flags;
-        if (z) {
-            layoutParams.flags = i & (-17);
-        } else {
-            layoutParams.flags = i | 16;
-        }
-        m21Var.getWindow().setAttributes(layoutParams);
     }
 }

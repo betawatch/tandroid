@@ -1,78 +1,31 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.animation.LinearInterpolator;
-import android.widget.LinearLayout;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class id6 extends LinearLayout {
-    public p5b a;
-    final Path b;
-    public final Paint c;
-    public long d;
-    public final tm e;
-    public final /* synthetic */ ld6 f;
+public final class id6 extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public id6(ld6 ld6Var, Context context) {
-        super(context);
-        this.f = ld6Var;
-        this.b = new Path();
-        this.c = new Paint(1);
-        this.d = 0L;
-        this.e = new tm(this, 0L, 1000L, new LinearInterpolator());
+    static {
+        bec.h(new id6());
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        this.b.rewind();
-        RectF rectF = ol.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.b.addRoundRect(rectF, ol.M(13.0f), ol.M(13.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.b);
-        ld6 ld6Var = this.f;
-        nd6 nd6Var = ld6Var.f;
-        if (nd6Var != null) {
-            int b = xj5.b(nd6Var.a, nd6Var.b(), 3);
-            nd6 nd6Var2 = ld6Var.f;
-            int b2 = xj5.b(nd6Var2.a, nd6Var2.b(), 5);
-            canvas.drawColor(b);
-            long j = this.d;
-            nd6 nd6Var3 = ld6Var.f;
-            long j2 = nd6Var3.b;
-            tm tmVar = this.e;
-            if (j != j2) {
-                tmVar.e(true, nd6Var3.a());
-            }
-            float e = tmVar.e(false, ld6Var.f.a());
-            this.d = ld6Var.f.b;
-            Paint paint = this.c;
-            paint.setColor(b2);
-            paint.setAlpha(ds7.K1);
-            canvas2 = canvas;
-            canvas2.drawRect(getWidth() * e, 0.0f, getWidth(), getHeight(), paint);
-        } else {
-            canvas2 = canvas;
-        }
-        p5b p5bVar = this.a;
-        if (p5bVar == null) {
-            p5bVar = new p5b(1, ds7.Y3);
-            this.a = p5bVar;
-        }
-        p5bVar.f(0, 0, getWidth(), getHeight());
-        p5b p5bVar2 = this.a;
-        p5bVar2.h = 30.0f;
-        p5bVar2.d();
-        this.a.b(canvas2, -1, 0.85f);
-        invalidate();
-        canvas2.restore();
-        super.dispatchDraw(canvas2);
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        ((jd6) view).set((od6) cecVar.H);
+    }
+
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        jd6 jd6Var = new jd6(i, context, false);
+        jd6Var.setLayoutParams(new bd9(-2, -2));
+        return jd6Var;
+    }
+
+    @Override // bec
+    public final boolean e(cec cecVar, cec cecVar2) {
+        return cecVar.H == cecVar2.H;
     }
 }

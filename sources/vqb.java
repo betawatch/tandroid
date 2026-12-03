@@ -1,80 +1,160 @@
 // default package
 
-import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.util.Property;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class vqb extends FrameLayout {
-    public static Paint d;
-    public static final int[] e = {-1031100, -29183, -12769, -8792480, -12521994, -12140801, -2984711, -45162, -4473925};
-    public static final int[] f = {-65536, -29183, -256, -16711936, -16711681, -16776961, -2984711, -65281, -1};
     public final TextView a;
-    public boolean b;
-    public int c;
+    public final TextView b;
+    public final ei2 c;
+    public boolean d;
+    public boolean e;
+    public int f;
+    public float h;
 
-    public vqb(Context context, rtb rtbVar) {
+    static {
+        new dn("animationProgress", (byte) 18);
+    }
+
+    public vqb(Context context) {
         super(context);
-        if (d == null) {
-            d = new Paint(1);
-        }
+        this.f = 50;
         TextView textView = new TextView(context);
         this.a = textView;
-        uub.X(textView, wtb.G6, rtbVar);
-        np8.w(textView, 1, 16.0f, 1, 1);
+        uub.X(textView, wtb.G6, null);
+        op8.w(textView, 1, 16.0f, 1, 1);
         textView.setSingleLine(true);
-        textView.setGravity((of6.a0 ? 5 : 3) | 16);
-        addView(textView, sye.d(-1, -1.0f, (of6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        textView.setGravity((qf6.a0 ? 5 : 3) | 16);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        boolean z = qf6.a0;
+        addView(textView, sye.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21.0f : 64.0f, 0.0f, z ? 64.0f : 21.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        uub.X(textView2, wtb.z6, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setGravity(qf6.a0 ? 5 : 3);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setPadding(0, 0, 0, 0);
+        textView2.setEllipsize(truncateAt);
+        boolean z2 = qf6.a0;
+        addView(textView2, sye.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21.0f : 64.0f, 36.0f, z2 ? 64.0f : 21.0f, 0.0f));
+        ei2 ei2Var = new ei2(21, null, context);
+        this.c = ei2Var;
+        ei2Var.setDrawUnchecked(true);
+        ei2Var.setDrawBackgroundAsArc(10);
+        ei2Var.setDuration(100L);
+        ei2Var.b(wtb.h7, wtb.j7, wtb.k7);
+        addView(ei2Var, sye.d(20, 20.0f, (qf6.a0 ? 5 : 3) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+        setClipChildren(false);
     }
 
-    public final void a(ArrayList arrayList, boolean z) {
-        setEnabled(z);
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setAnimationProgress(float f) {
+        this.h = f;
+        getMeasuredWidth();
+        pl.M(40.0f);
+        getMeasuredHeight();
+    }
+
+    public final void b(String str, String str2, boolean z, boolean z2) {
         TextView textView = this.a;
-        if (arrayList == null) {
-            textView.setAlpha(z ? 1.0f : 0.5f);
-            setAlpha(z ? 1.0f : 0.5f);
+        textView.setText(str);
+        TextView textView2 = this.b;
+        textView2.setText(str2);
+        this.d = z2;
+        textView2.setVisibility(0);
+        this.e = z;
+        if (z) {
+            textView2.setLines(0);
+            textView2.setMaxLines(0);
+            textView2.setSingleLine(false);
+            textView2.setEllipsize(null);
+            textView2.setPadding(0, 0, 0, pl.M(11.0f));
         } else {
-            float[] fArr = {z ? 1.0f : 0.5f};
-            Property property = View.ALPHA;
-            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, fArr));
-            arrayList.add(ObjectAnimator.ofFloat(this, (Property<vqb, Float>) property, z ? 1.0f : 0.5f));
+            textView2.setLines(1);
+            textView2.setMaxLines(1);
+            textView2.setSingleLine(true);
+            textView2.setEllipsize(TextUtils.TruncateAt.END);
+            textView2.setPadding(0, 0, 0, 0);
         }
-    }
-
-    public final void b(int i, String str, boolean z) {
-        this.a.setText(str);
-        this.b = z;
-        this.c = i;
-        setWillNotDraw(!z && i == 0);
-        invalidate();
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        layoutParams.height = -2;
+        layoutParams.topMargin = pl.M(10.0f);
+        textView.setLayoutParams(layoutParams);
+        setWillNotDraw(!z2);
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.b) {
-            canvas2 = canvas;
-            canvas2.drawLine(of6.a0 ? 0.0f : ol.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (of6.a0 ? ol.M(20.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
-        } else {
-            canvas2 = canvas;
+        if (this.d) {
+            canvas.drawLine(qf6.a0 ? 0.0f : pl.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qf6.a0 ? pl.M(64.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
         }
-        int i = this.c;
-        if (i != 0) {
-            d.setColor(i);
-            canvas2.drawCircle(of6.a0 ? ol.M(33.0f) : getMeasuredWidth() - ol.M(33.0f), getMeasuredHeight() / 2, ol.M(10.0f), d);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.checkbox");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.c.a.q);
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a.getText());
+        TextView textView = this.b;
+        if (textView != null) {
+            sb.append("\n");
+            sb.append(textView.getText());
         }
+        accessibilityNodeInfo.setText(sb);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f) + (this.b ? 1 : 0), TLObject.FLAG_30));
+        if (this.e) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
+        } else {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(this.b.getVisibility() == 0 ? 64.0f : this.f) + (this.d ? 1 : 0), TLObject.FLAG_30));
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        motionEvent.getX();
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public void setBackgroundColor(int i) {
+        clearAnimation();
+        super.setBackgroundColor(i);
+    }
+
+    public void setChecked(boolean z) {
+        this.c.a(z, true);
+    }
+
+    public void setHeight(int i) {
+        this.f = i;
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+    }
+
+    public void setTypeface(Typeface typeface) {
+        this.a.setTypeface(typeface);
     }
 }

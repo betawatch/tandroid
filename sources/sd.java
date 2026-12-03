@@ -1,40 +1,58 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.content.DialogInterface;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class sd extends AnimatorListenerAdapter {
+public final /* synthetic */ class sd implements lw7, mqa {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vd b;
+    public final /* synthetic */ FrameLayout b;
 
-    public /* synthetic */ sd(vd vdVar, byte b) {
+    public /* synthetic */ sd(FrameLayout frameLayout, byte b) {
         this.a = b;
-        this.b = vdVar;
+        this.b = frameLayout;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // mqa
+    public final void d(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
         byte b = this.a;
-        vd vdVar = this.b;
+        FrameLayout frameLayout = this.b;
         switch (b) {
-            case 0:
-                DialogInterface.OnShowListener onShowListener = vdVar.q1;
-                if (onShowListener != null) {
-                    onShowListener.onShow(vdVar);
-                    break;
-                }
+            case 1:
+                mc9 mc9Var = (mc9) recyclerView;
+                sl0.a(mc9Var, canvas, rectF, mc9Var, frameLayout);
                 break;
             default:
-                vdVar.t().removeView(vdVar.n1);
-                DialogInterface.OnDismissListener onDismissListener = vdVar.r1;
-                if (onDismissListener != null) {
-                    onDismissListener.onDismiss(vdVar);
-                    break;
-                }
+                mc9 mc9Var2 = (mc9) recyclerView;
+                sl0.a(mc9Var2, canvas, rectF, mc9Var2, frameLayout);
                 break;
         }
+    }
+
+    @Override // lw7
+    public final d9d p0(View view, d9d d9dVar) {
+        Rect rect = new Rect();
+        int i = Build.VERSION.SDK_INT;
+        a9d a9dVar = d9dVar.a;
+        if (i >= 30) {
+            gu5 f = a9dVar.f(527);
+            rect.set(f.a, f.b, f.c, f.d);
+        } else {
+            rect.set(a9dVar.i().a, a9dVar.i().b, a9dVar.i().c, a9dVar.i().d);
+        }
+        int i2 = rect.left;
+        int i3 = rect.top;
+        int i4 = rect.right;
+        int i5 = rect.bottom + pl.n;
+        FrameLayout frameLayout = this.b;
+        frameLayout.setPadding(i2, i3, i4, i5);
+        frameLayout.requestLayout();
+        return d9dVar;
     }
 }

@@ -1,39 +1,29 @@
 // default package
 
-import android.content.DialogInterface;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ri3 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class ri3 implements qic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rl3 b;
+    public final /* synthetic */ sl3 b;
 
-    public /* synthetic */ ri3(rl3 rl3Var, byte b) {
+    public /* synthetic */ ri3(sl3 sl3Var, byte b) {
         this.a = b;
-        this.b = rl3Var;
+        this.b = sl3Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // qic
+    public final void a(Object obj) {
         byte b = this.a;
-        rl3 rl3Var = this.b;
+        sl3 sl3Var = this.b;
         switch (b) {
             case 0:
-                rl3Var.X3();
-                break;
-            case 1:
-                if (rl3Var.Y3 != null) {
-                    rl3Var.getMessagesController().u4(0L, rl3Var.Y3);
-                    rl3Var.Y3 = null;
-                    rl3Var.g5();
-                    break;
-                }
-                break;
-            case 2:
-                rl3Var.A3(true);
+                sl3Var.Q1 = (Long) obj;
+                sl3Var.q5();
                 break;
             default:
-                rl3Var.A3(true);
+                sl3Var.q4((TL_account.TL_birthday) obj);
                 break;
         }
     }

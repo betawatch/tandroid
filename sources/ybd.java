@@ -7,7 +7,7 @@ import android.util.Log;
 import java.util.IllegalFormatException;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class ybd {
     public final String a;
@@ -22,10 +22,10 @@ public final class ybd {
                 str2 = String.format(Locale.US, str2, objArr);
             } catch (IllegalFormatException e) {
                 Log.e("PlayCore", "Unable to format ".concat(str2), e);
-                str2 = ig4.q(str2, " [", TextUtils.join(", ", objArr), "]");
+                str2 = en4.q(str2, " [", TextUtils.join(", ", objArr), "]");
             }
         }
-        return ig4.y(str, " : ", str2);
+        return en4.x(str, " : ", str2);
     }
 
     public final void a(RemoteException remoteException, String str, Object... objArr) {

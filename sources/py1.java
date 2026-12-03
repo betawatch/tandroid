@@ -1,22 +1,69 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class py1 extends m8 {
-    public final /* synthetic */ ChatActivityEnterView o;
+public final class py1 implements View.OnTouchListener {
+    public final /* synthetic */ byte a = 2;
+    public final Rect b = new Rect();
+    public final /* synthetic */ as7 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public py1(ChatActivityEnterView chatActivityEnterView, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.o = chatActivityEnterView;
+    public py1(wc8 wc8Var) {
+        this.c = wc8Var;
     }
 
-    @Override // m8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        this.o.K0.invalidate();
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        qy1 qy1Var;
+        m8 m8Var;
+        m8 m8Var2;
+        byte b = this.a;
+        as7 as7Var = this.c;
+        Rect rect = this.b;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) as7Var;
+                if (motionEvent.getActionMasked() == 0 && (qy1Var = chatActivityEnterView.O0) != null && qy1Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        chatActivityEnterView.O0.dismiss();
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                wc8 wc8Var = (wc8) as7Var;
+                if (motionEvent.getActionMasked() == 0 && (m8Var = wc8Var.L) != null && m8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        wc8Var.L.d(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                ke8 ke8Var = (ke8) as7Var;
+                if (motionEvent.getActionMasked() == 0 && (m8Var2 = ke8Var.n0) != null && m8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        ke8Var.n0.d(true);
+                        break;
+                    }
+                }
+                break;
+        }
+        return false;
+    }
+
+    public py1(ke8 ke8Var) {
+        this.c = ke8Var;
+    }
+
+    public py1(ChatActivityEnterView chatActivityEnterView) {
+        this.c = chatActivityEnterView;
     }
 }

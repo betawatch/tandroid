@@ -13,11 +13,11 @@ import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class u2 implements ub6 {
+public abstract class u2 implements wb6 {
     public static final boolean d;
-    public static final f66 e;
+    public static final h66 e;
     public static final iwd f;
     public static final Object h;
     public volatile Object a;
@@ -34,7 +34,7 @@ public abstract class u2 implements ub6 {
             z = false;
         }
         d = z;
-        e = new f66(u2.class, (byte) 0);
+        e = new h66(u2.class, (byte) 0);
         Throwable th2 = null;
         try {
             o2Var = new s2();
@@ -50,11 +50,11 @@ public abstract class u2 implements ub6 {
         }
         f = o2Var;
         if (th2 != null) {
-            f66 f66Var = e;
-            Logger a = f66Var.a();
+            h66 h66Var = e;
+            Logger a = h66Var.a();
             Level level = Level.SEVERE;
             a.log(level, "UnsafeAtomicHelper is broken!", th);
-            f66Var.a().log(level, "SafeAtomicHelper is broken!", th2);
+            h66Var.a().log(level, "SafeAtomicHelper is broken!", th2);
         }
         h = new Object();
     }
@@ -135,11 +135,11 @@ public abstract class u2 implements ub6 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static Object i(ub6 ub6Var) {
+    public static Object i(wb6 wb6Var) {
         Object obj;
         Throwable th;
-        if (ub6Var instanceof p2) {
-            Object obj2 = ((u2) ub6Var).a;
+        if (wb6Var instanceof p2) {
+            Object obj2 = ((u2) wb6Var).a;
             if (obj2 instanceof i2) {
                 i2 i2Var = (i2) obj2;
                 if (i2Var.a) {
@@ -149,8 +149,8 @@ public abstract class u2 implements ub6 {
             Objects.requireNonNull(obj2);
             return obj2;
         }
-        if (ub6Var instanceof u2) {
-            u2 u2Var = (u2) ub6Var;
+        if (wb6Var instanceof u2) {
+            u2 u2Var = (u2) wb6Var;
             if (u2Var instanceof p2) {
                 Object obj3 = u2Var.a;
                 if (obj3 instanceof k2) {
@@ -164,7 +164,7 @@ public abstract class u2 implements ub6 {
             if (th != null) {
             }
         }
-        boolean isCancelled = ub6Var.isCancelled();
+        boolean isCancelled = wb6Var.isCancelled();
         boolean z = true;
         if ((!d) && isCancelled) {
             i2 i2Var2 = i2.d;
@@ -175,7 +175,7 @@ public abstract class u2 implements ub6 {
         while (true) {
             try {
                 try {
-                    obj = ub6Var.get();
+                    obj = wb6Var.get();
                     break;
                 } catch (InterruptedException unused) {
                     z2 = z;
@@ -192,12 +192,12 @@ public abstract class u2 implements ub6 {
                 if (isCancelled) {
                     return new i2(false, e3);
                 }
-                return new k2(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + ub6Var, e3));
+                return new k2(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + wb6Var, e3));
             } catch (ExecutionException e4) {
                 if (!isCancelled) {
                     return new k2(e4.getCause());
                 }
-                return new i2(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + ub6Var, e4));
+                return new i2(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + wb6Var, e4));
             } catch (Exception e5) {
                 e = e5;
                 return new k2(e);
@@ -209,7 +209,7 @@ public abstract class u2 implements ub6 {
         if (!isCancelled) {
             return obj == null ? h : obj;
         }
-        return new i2(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + ub6Var));
+        return new i2(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + wb6Var));
     }
 
     public final void a(StringBuilder sb) {
@@ -251,7 +251,7 @@ public abstract class u2 implements ub6 {
         sb.append("]");
     }
 
-    @Override // ub6
+    @Override // wb6
     public final void b(Runnable runnable, Executor executor) {
         l2 l2Var;
         l2 l2Var2 = l2.d;
@@ -289,12 +289,12 @@ public abstract class u2 implements ub6 {
                 if (!(obj instanceof n2)) {
                     break;
                 }
-                ub6 ub6Var = ((n2) obj).b;
-                if (!(ub6Var instanceof p2)) {
-                    ub6Var.cancel(z);
+                wb6 wb6Var = ((n2) obj).b;
+                if (!(wb6Var instanceof p2)) {
+                    wb6Var.cancel(z);
                     break;
                 }
-                this = (u2) ub6Var;
+                this = (u2) wb6Var;
                 obj = this.a;
                 if (!(obj == null) && !(obj instanceof n2)) {
                     break;
@@ -387,7 +387,7 @@ public abstract class u2 implements ub6 {
                     String obj3 = timeUnit.toString();
                     Locale locale = Locale.ROOT;
                     String lowerCase = obj3.toLowerCase(locale);
-                    StringBuilder o = np8.o(j, "Waited ", " ");
+                    StringBuilder o = op8.o(j, "Waited ", " ");
                     o.append(timeUnit.toString().toLowerCase(locale));
                     String sb = o.toString();
                     if (nanos + 1000 < j2) {
@@ -404,14 +404,14 @@ public abstract class u2 implements ub6 {
                             concat = str.concat(" ");
                         }
                         if (z2) {
-                            concat = np8.n(nanos2, concat, " nanoseconds ");
+                            concat = op8.n(nanos2, concat, " nanoseconds ");
                         }
                         sb = concat.concat("delay)");
                     }
                     if (isDone()) {
                         throw new TimeoutException(sb.concat(" but future completed as timeout expired"));
                     }
-                    throw new TimeoutException(ig4.y(sb, " for ", u2Var));
+                    throw new TimeoutException(en4.x(sb, " for ", u2Var));
                 }
                 Object obj4 = this.a;
                 if ((obj4 != null ? z : false) && (!(obj4 instanceof n2))) {
@@ -498,22 +498,22 @@ public abstract class u2 implements ub6 {
         return true;
     }
 
-    public final boolean n(ub6 ub6Var) {
+    public final boolean n(wb6 wb6Var) {
         k2 k2Var;
-        ub6Var.getClass();
+        wb6Var.getClass();
         Object obj = this.a;
         if (obj == null) {
-            if (ub6Var.isDone()) {
-                if (f.b(this, null, i(ub6Var))) {
+            if (wb6Var.isDone()) {
+                if (f.b(this, null, i(wb6Var))) {
                     f(this, false);
                     return true;
                 }
                 return false;
             }
-            n2 n2Var = new n2(this, ub6Var);
+            n2 n2Var = new n2(this, wb6Var);
             if (f.b(this, null, n2Var)) {
                 try {
-                    ub6Var.b(n2Var, nq3.a);
+                    wb6Var.b(n2Var, oq3.a);
                     return true;
                 } catch (Throwable th) {
                     try {
@@ -528,7 +528,7 @@ public abstract class u2 implements ub6 {
             obj = this.a;
         }
         if (obj instanceof i2) {
-            ub6Var.cancel(((i2) obj).a);
+            wb6Var.cancel(((i2) obj).a);
         }
         return false;
     }
@@ -561,12 +561,12 @@ public abstract class u2 implements ub6 {
             Object obj = this.a;
             if (obj instanceof n2) {
                 sb.append(", setFuture=[");
-                ub6 ub6Var = ((n2) obj).b;
+                wb6 wb6Var = ((n2) obj).b;
                 try {
-                    if (ub6Var == this) {
+                    if (wb6Var == this) {
                         sb.append("this future");
                     } else {
-                        sb.append(ub6Var);
+                        sb.append(wb6Var);
                     }
                 } catch (Exception | StackOverflowError e2) {
                     sb.append("Exception thrown from implementation: ");
@@ -583,7 +583,7 @@ public abstract class u2 implements ub6 {
                     str = "Exception thrown from implementation: " + e3.getClass();
                 }
                 if (str != null) {
-                    np8.z(", info=[", str, "]", sb);
+                    op8.z(", info=[", str, "]", sb);
                 }
             }
             if (isDone()) {

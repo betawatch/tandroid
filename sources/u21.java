@@ -1,30 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class u21 implements su3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x21 b;
-    public final /* synthetic */ lv2 c;
+import android.animation.ObjectAnimator;
 
-    public /* synthetic */ u21(lv2 lv2Var, x21 x21Var, byte b) {
-        this.a = b;
-        this.c = lv2Var;
-        this.b = x21Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class u21 implements x21 {
+    public long a;
+
+    public u21(u87 u87Var) {
+        this.a = u87.B0(u87Var.k);
+        u87Var.f1();
     }
 
-    @Override // su3
-    public final void a(mva mvaVar, float f, float f2) {
-        byte b = this.a;
-        x21 x21Var = this.b;
-        lv2 lv2Var = this.c;
-        switch (b) {
-            case 0:
-                ((sw) lv2Var).accept(Float.valueOf(x21Var.getTranslationY()));
-                break;
-            default:
-                ((j62) lv2Var).accept(Float.valueOf(x21Var.getTranslationY()));
-                break;
-        }
+    public final boolean a(xm6 xm6Var) {
+        return xm6Var.b == this.a && ym5.c(xm6Var);
+    }
+
+    @Override // x21
+    public final void c(y21 y21Var, i21 i21Var, ts0 ts0Var, k62 k62Var) {
+        y21Var.setInOutOffset(y21Var.getMeasuredHeight());
+        k62Var.accept(Float.valueOf(y21Var.getTranslationY()));
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(y21Var, y21.IN_OUT_OFFSET_Y2, 0.0f);
+        ofFloat.setDuration(this.a);
+        ofFloat.setInterpolator(gv3.d);
+        byte b = 5;
+        ofFloat.addListener(new v5(i21Var, ts0Var, false, b));
+        ofFloat.addUpdateListener(new tk(k62Var, y21Var, b));
+        ofFloat.start();
+    }
+
+    @Override // x21
+    public final void q(y21 y21Var, i21 i21Var, j21 j21Var, tw twVar) {
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(y21Var, y21.IN_OUT_OFFSET_Y2, y21Var.getHeight());
+        ofFloat.setDuration(175L);
+        ofFloat.setInterpolator(gv3.c);
+        ofFloat.addListener(new v5(i21Var, j21Var, false, (byte) 6));
+        ofFloat.addUpdateListener(new tk(twVar, y21Var, (byte) 4));
+        ofFloat.start();
     }
 }

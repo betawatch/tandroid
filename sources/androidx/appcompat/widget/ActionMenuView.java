@@ -16,15 +16,15 @@ import androidx.appcompat.view.menu.ActionMenuItemView;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public class ActionMenuView extends p86 implements b67, z67 {
-    public c67 G;
+public class ActionMenuView extends r86 implements d67, b77 {
+    public e67 G;
     public Context H;
     public int I;
     public boolean J;
     public b9 K;
-    public u59 L;
+    public v59 L;
     public boolean M;
     public int N;
     public final int O;
@@ -66,17 +66,17 @@ public class ActionMenuView extends p86 implements b67, z67 {
         return d9Var;
     }
 
-    @Override // b67
-    public final boolean a(g67 g67Var) {
-        return this.G.q(g67Var, null, 0);
+    @Override // d67
+    public final boolean a(i67 i67Var) {
+        return this.G.q(i67Var, null, 0);
     }
 
-    @Override // z67
-    public final void b(c67 c67Var) {
-        this.G = c67Var;
+    @Override // b77
+    public final void b(e67 e67Var) {
+        this.G = e67Var;
     }
 
-    @Override // p86, android.view.ViewGroup
+    @Override // r86, android.view.ViewGroup
     public final boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return layoutParams instanceof d9;
     }
@@ -86,43 +86,43 @@ public class ActionMenuView extends p86 implements b67, z67 {
         return false;
     }
 
-    @Override // p86
+    @Override // r86
     /* renamed from: e */
-    public final /* bridge */ /* synthetic */ o86 generateDefaultLayoutParams() {
+    public final /* bridge */ /* synthetic */ q86 generateDefaultLayoutParams() {
         return i();
     }
 
-    @Override // p86
+    @Override // r86
     /* renamed from: f */
-    public final o86 generateLayoutParams(AttributeSet attributeSet) {
+    public final q86 generateLayoutParams(AttributeSet attributeSet) {
         return new d9(getContext(), attributeSet);
     }
 
-    @Override // p86
+    @Override // r86
     /* renamed from: g */
-    public final /* bridge */ /* synthetic */ o86 generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
+    public final /* bridge */ /* synthetic */ q86 generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return j(layoutParams);
     }
 
-    @Override // p86, android.view.ViewGroup
+    @Override // r86, android.view.ViewGroup
     public final /* bridge */ /* synthetic */ ViewGroup.LayoutParams generateDefaultLayoutParams() {
         return i();
     }
 
-    @Override // p86, android.view.ViewGroup
+    @Override // r86, android.view.ViewGroup
     public final ViewGroup.LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new d9(getContext(), attributeSet);
     }
 
     public Menu getMenu() {
-        c67 c67Var = this.G;
-        if (c67Var != null) {
-            return c67Var;
+        e67 e67Var = this.G;
+        if (e67Var != null) {
+            return e67Var;
         }
         Context context = getContext();
-        c67 c67Var2 = new c67(context);
-        this.G = c67Var2;
-        c67Var2.e = new uu2(this);
+        e67 e67Var2 = new e67(context);
+        this.G = e67Var2;
+        e67Var2.e = new vu2(this);
         b9 b9Var = new b9(context);
         this.K = b9Var;
         b9Var.x = true;
@@ -131,9 +131,9 @@ public class ActionMenuView extends p86 implements b67, z67 {
         this.G.b(b9Var, this.H);
         b9 b9Var2 = this.K;
         b9Var2.n = this;
-        c67 c67Var3 = b9Var2.c;
-        this.G = c67Var3;
-        return c67Var3;
+        e67 e67Var3 = b9Var2.c;
+        this.G = e67Var3;
+        return e67Var3;
     }
 
     public Drawable getOverflowIcon() {
@@ -197,7 +197,7 @@ public class ActionMenuView extends p86 implements b67, z67 {
         }
     }
 
-    @Override // p86, android.view.ViewGroup, android.view.View
+    @Override // r86, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int width;
         int i5;
@@ -210,7 +210,7 @@ public class ActionMenuView extends p86 implements b67, z67 {
         int dividerWidth = getDividerWidth();
         int i7 = i3 - i;
         int paddingRight = (i7 - getPaddingRight()) - getPaddingLeft();
-        boolean a = gpc.a(this);
+        boolean a = hpc.a(this);
         int i8 = 0;
         int i9 = 0;
         for (int i10 = 0; i10 < childCount; i10++) {
@@ -287,14 +287,14 @@ public class ActionMenuView extends p86 implements b67, z67 {
     /* JADX WARN: Type inference failed for: r11v12, types: [boolean, int] */
     /* JADX WARN: Type inference failed for: r11v14 */
     /* JADX WARN: Type inference failed for: r11v37 */
-    @Override // p86, android.view.View
+    @Override // r86, android.view.View
     public final void onMeasure(int i, int i2) {
         int i3;
         int i4;
         ?? r11;
         int i5;
         int i6;
-        c67 c67Var;
+        e67 e67Var;
         boolean z = this.M;
         boolean z2 = View.MeasureSpec.getMode(i) == 1073741824;
         this.M = z2;
@@ -302,9 +302,9 @@ public class ActionMenuView extends p86 implements b67, z67 {
             this.N = 0;
         }
         int size = View.MeasureSpec.getSize(i);
-        if (this.M && (c67Var = this.G) != null && size != this.N) {
+        if (this.M && (e67Var = this.G) != null && size != this.N) {
             this.N = size;
-            c67Var.p(true);
+            e67Var.p(true);
         }
         int childCount = getChildCount();
         if (!this.M || childCount <= 0) {
@@ -567,7 +567,7 @@ public class ActionMenuView extends p86 implements b67, z67 {
         this.G = b9Var.c;
     }
 
-    @Override // p86, android.view.ViewGroup
+    @Override // r86, android.view.ViewGroup
     public final /* bridge */ /* synthetic */ ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return j(layoutParams);
     }

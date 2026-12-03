@@ -17,10 +17,10 @@ import android.view.View;
 import android.widget.ImageView;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class qwb extends ImageView {
-    public static final ry1 x = new ry1(Float.class, "radius", 4);
+    public static final sy1 x = new sy1(Float.class, "radius", 4);
     public final Paint a;
     public final Matrix b;
     public RadialGradient c;
@@ -28,7 +28,7 @@ public final class qwb extends ImageView {
     public float e;
     public float f;
     public float h;
-    public n79 n;
+    public o79 n;
     public ColorFilter r;
     public final int[] s;
     public final int[] w;
@@ -41,14 +41,14 @@ public final class qwb extends ImageView {
         this.w = new int[2];
     }
 
-    public static void a(Bitmap bitmap, View view, n79 n79Var) {
-        Drawable drawable = n79Var.getDrawable();
-        if (drawable != null && n79Var.isAttachedToWindow() && bitmap.isMutable()) {
+    public static void a(Bitmap bitmap, View view, o79 o79Var) {
+        Drawable drawable = o79Var.getDrawable();
+        if (drawable != null && o79Var.isAttachedToWindow() && bitmap.isMutable()) {
             int[] iArr = new int[2];
             RectF rectF = new RectF(drawable.getBounds());
-            n79Var.getImageMatrix().mapRect(rectF);
-            n79Var.getLocationInWindow(iArr);
-            rectF.offset(n79Var.getPaddingLeft() + iArr[0], n79Var.getPaddingTop() + iArr[1]);
+            o79Var.getImageMatrix().mapRect(rectF);
+            o79Var.getLocationInWindow(iArr);
+            rectF.offset(o79Var.getPaddingLeft() + iArr[0], o79Var.getPaddingTop() + iArr[1]);
             if (view != null) {
                 view.getLocationInWindow(iArr);
                 rectF.offset(-iArr[0], -iArr[1]);
@@ -93,8 +93,8 @@ public final class qwb extends ImageView {
         if (this.h >= 1.0f || this.d) {
             int saveLayer = canvas.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
             super.onDraw(canvas);
-            n79 n79Var = this.n;
-            Drawable drawable = n79Var != null ? n79Var.getDrawable() : 0;
+            o79 o79Var = this.n;
+            Drawable drawable = o79Var != null ? o79Var.getDrawable() : 0;
             if (drawable != 0 && this.n.isAttachedToWindow()) {
                 this.n.getLocationInWindow(this.s);
                 getLocationInWindow(this.w);

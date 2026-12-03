@@ -1,50 +1,34 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class aja extends ed9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yja b;
+public final class aja extends lp {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ zja d;
 
-    public /* synthetic */ aja(yja yjaVar, byte b) {
-        this.a = b;
-        this.b = yjaVar;
+    public /* synthetic */ aja(zja zjaVar, byte b) {
+        this.c = b;
+        this.d = zjaVar;
     }
 
-    @Override // ed9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        x21 x21Var;
-        byte b = this.a;
-        yja yjaVar = this.b;
+    @Override // lp
+    public final int i(int i) {
+        byte b = this.c;
+        zja zjaVar = this.d;
         switch (b) {
             case 0:
-                if (i2 != 0) {
-                    yjaVar.P0();
-                    yjaVar.h2 = yjaVar.g2;
+                if (i == 0) {
+                    return zjaVar.y1.J;
                 }
-                t31 t31Var = t31.x;
-                if (t31Var != null && (x21Var = t31Var.e) != null && (x21Var.getParent() instanceof View) && ((View) t31.x.e.getParent()).getParent() == yjaVar.s1) {
-                    t31.e();
-                    break;
-                }
-                break;
+                return 1;
             case 1:
-                if (i2 != 0) {
-                    yjaVar.P0();
-                    yjaVar.h2 = yjaVar.g2;
-                    break;
-                }
-                break;
+                wja wjaVar = zjaVar.D1;
+                return (i == wjaVar.x || i == wjaVar.y || i == wjaVar.E || i == wjaVar.G || wjaVar.d(i) == 0) ? 4 : 1;
             default:
-                if (i2 != 0) {
-                    yjaVar.P0();
-                    yjaVar.h2 = yjaVar.g2;
-                    break;
+                if (i == 0) {
+                    return zjaVar.z1.J;
                 }
-                break;
+                return 1;
         }
     }
 }

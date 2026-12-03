@@ -1,79 +1,51 @@
 // default package
 
 import android.media.Rating;
-import android.os.Parcel;
-import android.os.Parcelable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class d89 implements Parcelable {
-    public static final Parcelable.Creator<d89> CREATOR = new i17((byte) 12);
-    public final int a;
-    public final float b;
-    public Rating c;
-
-    public d89(int i, float f) {
-        this.a = i;
-        this.b = f;
+public abstract class d89 {
+    public static float a(Rating rating) {
+        return rating.getPercentRating();
     }
 
-    public static d89 c(float f) {
-        if (f >= 0.0f && f <= 100.0f) {
-            return new d89(6, f);
-        }
-        amd.c("Rating", "Invalid percentage-based rating value");
-        return null;
+    public static int b(Rating rating) {
+        return rating.getRatingStyle();
     }
 
-    public static d89 d(float f, int i) {
-        float f2;
-        if (i == 3) {
-            f2 = 3.0f;
-        } else if (i == 4) {
-            f2 = 4.0f;
-        } else {
-            if (i != 5) {
-                amd.c("Rating", "Invalid rating style (" + i + ") for a star rating");
-                return null;
-            }
-            f2 = 5.0f;
-        }
-        if (f >= 0.0f && f <= f2) {
-            return new d89(i, f);
-        }
-        amd.c("Rating", "Trying to set out of range star-based rating");
-        return null;
+    public static float c(Rating rating) {
+        return rating.getStarRating();
     }
 
-    public final float a() {
-        int i = this.a;
-        if ((i == 3 || i == 4 || i == 5) && b()) {
-            return this.b;
-        }
-        return -1.0f;
+    public static boolean d(Rating rating) {
+        return rating.hasHeart();
     }
 
-    public final boolean b() {
-        return this.b >= 0.0f;
+    public static boolean e(Rating rating) {
+        return rating.isRated();
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return this.a;
+    public static boolean f(Rating rating) {
+        return rating.isThumbUp();
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Rating:style=");
-        sb.append(this.a);
-        sb.append(" rating=");
-        float f = this.b;
-        sb.append(f < 0.0f ? "unrated" : String.valueOf(f));
-        return sb.toString();
+    public static Rating g(boolean z) {
+        return Rating.newHeartRating(z);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeFloat(this.b);
+    public static Rating h(float f) {
+        return Rating.newPercentageRating(f);
+    }
+
+    public static Rating i(int i, float f) {
+        return Rating.newStarRating(i, f);
+    }
+
+    public static Rating j(boolean z) {
+        return Rating.newThumbRating(z);
+    }
+
+    public static Rating k(int i) {
+        return Rating.newUnratedRating(i);
     }
 }

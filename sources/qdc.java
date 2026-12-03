@@ -1,81 +1,186 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
+import android.text.style.TypefaceSpan;
+import android.text.style.UnderlineSpan;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class qdc {
-    public static final hu5 a = new hu5("UNDEFINED");
-    public static final hu5 b = new hu5("REUSABLE_CLAIMED");
+public final class qdc implements okb {
+    public final d38 a = new d38();
+    public final boolean b;
+    public final int c;
+    public final int d;
+    public final String e;
+    public final float f;
+    public final int h;
 
-    public static void a(int i, Object obj) {
-        if (obj == null || b(i, obj)) {
+    public qdc(List list) {
+        if (list.size() != 1 || (((byte[]) list.get(0)).length != 48 && ((byte[]) list.get(0)).length != 53)) {
+            this.c = 0;
+            this.d = -1;
+            this.e = "sans-serif";
+            this.b = false;
+            this.f = 0.85f;
+            this.h = -1;
             return;
         }
-        ClassCastException classCastException = new ClassCastException(ig4.y(obj.getClass().getName(), " cannot be cast to ", cn9.k(i, "kotlin.jvm.functions.Function")));
-        ov5.d(classCastException, qdc.class.getName());
-        throw classCastException;
+        byte[] bArr = (byte[]) list.get(0);
+        this.c = bArr[24];
+        this.d = ((bArr[26] & 255) << 24) | ((bArr[27] & 255) << 16) | ((bArr[28] & 255) << 8) | (bArr[29] & 255);
+        this.e = "Serif".equals(new String(bArr, 43, bArr.length - 43, StandardCharsets.UTF_8)) ? "serif" : "sans-serif";
+        int i = bArr[25] * 20;
+        this.h = i;
+        boolean z = (bArr[0] & 32) != 0;
+        this.b = z;
+        if (z) {
+            this.f = hic.h((((bArr[10] & 255) << 8) | (bArr[11] & 255)) / i, 0.0f, 0.95f);
+        } else {
+            this.f = 0.85f;
+        }
     }
 
-    public static boolean b(int i, Object obj) {
-        if (obj instanceof av4) {
-            if ((obj instanceof jv4 ? ((jv4) obj).getArity() : obj instanceof ju4 ? 0 : obj instanceof lu4 ? 1 : obj instanceof zu4 ? 2 : obj instanceof bv4 ? 3 : -1) == i) {
-                return true;
-            }
+    public static void a(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
+        if (i != i2) {
+            spannableStringBuilder.setSpan(new ForegroundColorSpan(((i & es7.d4) << 24) | (i >>> 8)), i3, i4, i5 | 33);
         }
-        return false;
     }
 
-    public static final void c(wy2 wy2Var, Object obj) {
-        if (!(wy2Var instanceof zq3)) {
-            wy2Var.resumeWith(obj);
-            return;
-        }
-        zq3 zq3Var = (zq3) wy2Var;
-        mz2 mz2Var = zq3Var.d;
-        xy2 xy2Var = zq3Var.e;
-        Throwable a2 = rj9.a(obj);
-        Object or2Var = a2 == null ? obj : new or2(a2, false);
-        if (mz2Var.d(xy2Var.getContext())) {
-            zq3Var.f = or2Var;
-            zq3Var.c = 1;
-            mz2Var.c(xy2Var.getContext(), zq3Var);
-            return;
-        }
-        a74 a3 = zwb.a();
-        if (a3.c >= 4294967296L) {
-            zq3Var.f = or2Var;
-            zq3Var.c = 1;
-            ws wsVar = a3.e;
-            if (wsVar == null) {
-                wsVar = new ws();
-                a3.e = wsVar;
-            }
-            wsVar.addLast(zq3Var);
-            return;
-        }
-        a3.g(true);
-        try {
-            az5 az5Var = (az5) xy2Var.getContext().get(jj5.c);
-            if (az5Var == null || az5Var.isActive()) {
-                Object obj2 = zq3Var.h;
-                jz2 context = xy2Var.getContext();
-                Object c = wod.c(context, obj2);
-                xec c2 = c != wod.a ? oke.c(xy2Var, context, c) : null;
-                try {
-                    xy2Var.resumeWith(obj);
-                } finally {
-                    if (c2 == null || c2.S()) {
-                        wod.a(context, c);
-                    }
+    public static void b(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
+        if (i != i2) {
+            int i6 = i5 | 33;
+            boolean z = (i & 1) != 0;
+            boolean z2 = (i & 2) != 0;
+            if (z) {
+                if (z2) {
+                    spannableStringBuilder.setSpan(new StyleSpan(3), i3, i4, i6);
+                } else {
+                    spannableStringBuilder.setSpan(new StyleSpan(1), i3, i4, i6);
                 }
+            } else if (z2) {
+                spannableStringBuilder.setSpan(new StyleSpan(2), i3, i4, i6);
+            }
+            if ((i & 4) != 0) {
+                spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i4, i6);
             } else {
-                zq3Var.resumeWith(j4f.a(az5Var.getCancellationException()));
-            }
-            while (a3.i()) {
-            }
-        } finally {
-            try {
-            } finally {
+                if (z || z2) {
+                    return;
+                }
+                spannableStringBuilder.setSpan(new StyleSpan(0), i3, i4, i6);
             }
         }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // okb
+    public final void E(byte[] bArr, int i, int i2, nkb nkbVar, lv2 lv2Var) {
+        String y;
+        int i3;
+        int i4;
+        d38 d38Var = this.a;
+        d38Var.L(i + i2, bArr);
+        d38Var.N(i);
+        int i5 = 1;
+        int i6 = 0;
+        int i7 = 2;
+        v2f.f(d38Var.a() >= 2);
+        int H = d38Var.H();
+        if (H == 0) {
+            y = "";
+        } else {
+            int i8 = d38Var.b;
+            Charset J = d38Var.J();
+            int i9 = H - (d38Var.b - i8);
+            if (J == null) {
+                J = StandardCharsets.UTF_8;
+            }
+            y = d38Var.y(i9, J);
+        }
+        if (y.isEmpty()) {
+            is5 is5Var = ks5.b;
+            lv2Var.accept(new p63(-9223372036854775807L, -9223372036854775807L, te9.e));
+            return;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(y);
+        b(spannableStringBuilder, this.c, 0, 0, spannableStringBuilder.length(), 16711680);
+        a(spannableStringBuilder, this.d, -1, 0, spannableStringBuilder.length(), 16711680);
+        int length = spannableStringBuilder.length();
+        String str = this.e;
+        if (str != "sans-serif") {
+            spannableStringBuilder.setSpan(new TypefaceSpan(str), 0, length, 16711713);
+        }
+        float f = this.f;
+        while (d38Var.a() >= 8) {
+            int i10 = d38Var.b;
+            int m = d38Var.m();
+            int m2 = d38Var.m();
+            if (m2 == 1937013100) {
+                v2f.f(d38Var.a() >= i7 ? i5 : i6);
+                int H2 = d38Var.H();
+                int i11 = i6;
+                while (i11 < H2) {
+                    v2f.f(d38Var.a() >= 12 ? i5 : i6);
+                    int H3 = d38Var.H();
+                    int H4 = d38Var.H();
+                    d38Var.O(i7);
+                    int i12 = i11;
+                    int A = d38Var.A();
+                    d38Var.O(i5);
+                    int m3 = d38Var.m();
+                    if (H4 > spannableStringBuilder.length()) {
+                        StringBuilder l = ep9.l(H4, "Truncating styl end (", ") to cueText.length() (");
+                        l.append(spannableStringBuilder.length());
+                        l.append(").");
+                        amd.f("Tx3gParser", l.toString());
+                        H4 = spannableStringBuilder.length();
+                    }
+                    if (H3 >= H4) {
+                        amd.f("Tx3gParser", "Ignoring styl with start (" + H3 + ") >= end (" + H4 + ").");
+                        i4 = i12;
+                    } else {
+                        i4 = i12;
+                        int i13 = H4;
+                        b(spannableStringBuilder, A, this.c, H3, i13, 0);
+                        a(spannableStringBuilder, m3, this.d, H3, i13, 0);
+                    }
+                    i11 = i4 + 1;
+                    i5 = 1;
+                    i6 = 0;
+                    i7 = 2;
+                }
+                i3 = i7;
+            } else if (m2 == 1952608120 && this.b) {
+                i3 = 2;
+                v2f.f(d38Var.a() >= 2);
+                f = hic.h(d38Var.H() / this.h, 0.0f, 0.95f);
+            } else {
+                i3 = 2;
+            }
+            d38Var.N(i10 + m);
+            i7 = i3;
+            i5 = 1;
+            i6 = 0;
+        }
+        lv2Var.accept(new p63(-9223372036854775807L, -9223372036854775807L, ks5.u(new m63(spannableStringBuilder, null, null, null, f, 0, 0, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0))));
+    }
+
+    @Override // okb
+    public final int K() {
+        return 2;
+    }
+
+    @Override // okb
+    public final /* synthetic */ ekb s(int i, int i2, byte[] bArr) {
+        return ep9.c(this, bArr, i2);
+    }
+
+    @Override // okb
+    public final void reset() {
     }
 }

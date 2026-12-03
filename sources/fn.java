@@ -1,56 +1,19 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class fn extends mn4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class fn extends Paint {
+    public final stb a;
+    public final tl b;
 
-    public /* synthetic */ fn(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // mn4
-    public final float a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                ArrayList arrayList = ((AnimatedPhoneNumberEditText) obj2).X1;
-                if (intValue < arrayList.size()) {
-                    return ((Float) arrayList.get(num.intValue())).floatValue() * 100.0f;
-                }
-                return 0.0f;
-            default:
-                return ((on4) obj2).a;
-        }
-    }
-
-    @Override // mn4
-    public final void b(Object obj, float f) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                AnimatedPhoneNumberEditText animatedPhoneNumberEditText = (AnimatedPhoneNumberEditText) obj2;
-                ArrayList arrayList = animatedPhoneNumberEditText.X1;
-                if (intValue < arrayList.size()) {
-                    arrayList.set(num.intValue(), Float.valueOf(f / 100.0f));
-                    animatedPhoneNumberEditText.invalidate();
-                    break;
-                }
-                break;
-            default:
-                ((on4) obj2).a = f;
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fn(View view, stb stbVar) {
+        super(3);
+        k63 k63Var = k63.h;
+        this.a = stbVar;
+        this.b = new tl(view, 320L, k63Var);
     }
 }

@@ -1,95 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class ta7 implements oz9 {
-    public final rx4 a;
-    public final sfc b;
-    public final x94 c;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public ta7(sfc sfcVar, x94 x94Var, rx4 rx4Var) {
-        this.b = sfcVar;
-        x94Var.getClass();
-        this.c = x94Var;
-        this.a = rx4Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class ta7 extends md2 {
+    public int Pd;
+    public int Qd;
+    public int Rd;
+    public final /* synthetic */ ua7 Sd;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ta7(ua7 ua7Var, Context context, int i, stb stbVar) {
+        super(context, i, true, null, stbVar);
+        this.Sd = ua7Var;
+        this.Pd = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.Qd = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.Rd = -1;
     }
 
-    @Override // oz9
-    public final rx4 a() {
-        rx4 rx4Var = this.a;
-        return np8.A(rx4Var) ? rx4Var.i() : ((px4) rx4Var.c(5)).b();
+    @Override // md2
+    public final eva Y2() {
+        return eva.d(1, this, this.Sd.F);
     }
 
-    @Override // oz9
-    public final void b(Object obj, Object obj2) {
-        rz9.k(this.b, obj, obj2);
+    @Override // android.view.View
+    public final boolean isPressed() {
+        return false;
     }
 
-    @Override // oz9
-    public final void c(Object obj) {
-        this.b.getClass();
-        rfc rfcVar = ((rx4) obj).unknownFields;
-        if (rfcVar.e) {
-            rfcVar.e = false;
+    @Override // md2, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (!this.yb.x0 || i2 == 0 || this.Pd == Integer.MAX_VALUE || i4 == 0 || this.Qd == Integer.MAX_VALUE) {
+            return;
         }
-        this.c.getClass();
-        wt2.u(obj);
-        throw null;
-    }
-
-    @Override // oz9
-    public final boolean d(Object obj) {
-        this.c.getClass();
-        wt2.u(obj);
-        throw null;
-    }
-
-    @Override // oz9
-    public final boolean e(rx4 rx4Var, rx4 rx4Var2) {
-        this.b.getClass();
-        return rx4Var.unknownFields.equals(rx4Var2.unknownFields);
-    }
-
-    @Override // oz9
-    public final int f(rx4 rx4Var) {
-        this.b.getClass();
-        return rx4Var.unknownFields.hashCode();
-    }
-
-    @Override // oz9
-    public final int g(rx4 rx4Var) {
-        this.b.getClass();
-        rfc rfcVar = rx4Var.unknownFields;
-        int i = rfcVar.d;
-        if (i != -1) {
-            return i;
+        if (this.Rd == (getMessageObject() == null ? 0 : getMessageObject().f1())) {
+            if (!this.Sd.A0) {
+                setTranslationY(-(i2 - this.Pd));
+                animate().translationY(0.0f).setDuration(320L).setInterpolator(k63.h).start();
+            }
+            this.Pd = getTop();
+            this.Qd = getBottom();
+            this.Rd = getMessageObject() != null ? getMessageObject().f1() : 0;
         }
-        int i2 = 0;
-        for (int i3 = 0; i3 < rfcVar.a; i3++) {
-            int i4 = rfcVar.b[i3] >>> 3;
-            l61 l61Var = (l61) rfcVar.c[i3];
-            int h = om2.h(i4) + om2.g(2) + (om2.g(1) << 1);
-            int g = om2.g(3);
-            int size = l61Var.size();
-            i2 += om2.h(size) + size + g + h;
-        }
-        rfcVar.d = i2;
-        return i2;
-    }
-
-    @Override // oz9
-    public final void h(Object obj, zf0 zf0Var, w94 w94Var) {
-        this.b.getClass();
-        sfc.a(obj);
-        this.c.getClass();
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // oz9
-    public final void i(Object obj, uu2 uu2Var) {
-        this.c.getClass();
-        wt2.u(obj);
-        throw null;
     }
 }

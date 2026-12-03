@@ -2,55 +2,55 @@
 
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class a2e {
-    public static final vb1 a(wy2 wy2Var) {
+    public static final wb1 a(xy2 xy2Var) {
         Unsafe unsafe;
-        vb1 vb1Var;
-        vb1 vb1Var2;
-        if (!(wy2Var instanceof zq3)) {
-            return new vb1(1, wy2Var);
+        wb1 wb1Var;
+        wb1 wb1Var2;
+        if (!(xy2Var instanceof ar3)) {
+            return new wb1(1, xy2Var);
         }
-        zq3 zq3Var = (zq3) wy2Var;
-        long j = zq3.n;
+        ar3 ar3Var = (ar3) xy2Var;
+        long j = ar3.n;
         loop0: while (true) {
-            unsafe = qx.a;
-            Object objectVolatile = unsafe.getObjectVolatile(zq3Var, j);
-            vb1Var = null;
-            hu5 hu5Var = qdc.b;
+            unsafe = rx.a;
+            Object objectVolatile = unsafe.getObjectVolatile(ar3Var, j);
+            wb1Var = null;
+            ju5 ju5Var = rdc.b;
             if (objectVolatile == null) {
-                unsafe.putObjectVolatile(zq3Var, j, hu5Var);
-                vb1Var2 = null;
+                unsafe.putObjectVolatile(ar3Var, j, ju5Var);
+                wb1Var2 = null;
                 break;
             }
-            if (objectVolatile instanceof vb1) {
+            if (objectVolatile instanceof wb1) {
                 do {
-                    unsafe = qx.a;
-                    if (unsafe.compareAndSwapObject(zq3Var, zq3.n, objectVolatile, hu5Var)) {
-                        vb1Var2 = (vb1) objectVolatile;
+                    unsafe = rx.a;
+                    if (unsafe.compareAndSwapObject(ar3Var, ar3.n, objectVolatile, ju5Var)) {
+                        wb1Var2 = (wb1) objectVolatile;
                         break loop0;
                     }
-                } while (unsafe.getObjectVolatile(zq3Var, j) == objectVolatile);
-            } else if (objectVolatile != hu5Var && !(objectVolatile instanceof Throwable)) {
-                u95.h(objectVolatile, "Inconsistent state ");
+                } while (unsafe.getObjectVolatile(ar3Var, j) == objectVolatile);
+            } else if (objectVolatile != ju5Var && !(objectVolatile instanceof Throwable)) {
+                w95.i(objectVolatile, "Inconsistent state ");
                 return null;
             }
         }
-        if (vb1Var2 != null) {
-            long j2 = vb1.n;
-            Object objectVolatile2 = unsafe.getObjectVolatile(vb1Var2, j2);
-            if (!(objectVolatile2 instanceof mr2) || ((mr2) objectVolatile2).d == null) {
-                unsafe.putIntVolatile(vb1Var2, vb1.f, 536870911);
-                unsafe.putObjectVolatile(vb1Var2, j2, h9.a);
-                vb1Var = vb1Var2;
+        if (wb1Var2 != null) {
+            long j2 = wb1.n;
+            Object objectVolatile2 = unsafe.getObjectVolatile(wb1Var2, j2);
+            if (!(objectVolatile2 instanceof nr2) || ((nr2) objectVolatile2).d == null) {
+                unsafe.putIntVolatile(wb1Var2, wb1.f, 536870911);
+                unsafe.putObjectVolatile(wb1Var2, j2, h9.a);
+                wb1Var = wb1Var2;
             } else {
-                vb1Var2.n();
+                wb1Var2.n();
             }
-            if (vb1Var != null) {
-                return vb1Var;
+            if (wb1Var != null) {
+                return wb1Var;
             }
         }
-        return new vb1(2, wy2Var);
+        return new wb1(2, xy2Var);
     }
 }

@@ -1,53 +1,56 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class yj0 implements Runnable {
+public final class yj0 implements Executor {
     public final /* synthetic */ byte a;
-    public final WeakReference b;
+    public final Handler b;
 
-    public yj0(kk0 kk0Var, byte b) {
+    public yj0(byte b) {
         this.a = b;
         switch (b) {
-            case 2:
-                this.b = new WeakReference(kk0Var);
+            case 1:
+                this.b = new Handler(Looper.getMainLooper());
                 break;
             default:
-                this.b = new WeakReference(kk0Var);
+                this.b = new Handler(Looper.getMainLooper());
                 break;
         }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
         byte b = this.a;
-        WeakReference weakReference = this.b;
+        Handler handler = this.b;
         switch (b) {
             case 0:
-                if (weakReference.get() != null) {
-                    ((zj0) weakReference.get()).Y();
-                    break;
-                }
-                break;
+                handler.post(runnable);
+                return;
             case 1:
-                if (weakReference.get() != null) {
-                    ((kk0) weakReference.get()).n = false;
-                    break;
+                handler.post(runnable);
+                return;
+            case 2:
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
                 }
-                break;
+                throw new RejectedExecutionException(handler + " is shutting down");
             default:
-                if (weakReference.get() != null) {
-                    ((kk0) weakReference.get()).o = false;
-                    break;
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
                 }
-                break;
+                throw new RejectedExecutionException(handler + " is shutting down");
         }
     }
 
-    public yj0(zj0 zj0Var) {
-        this.a = (byte) 0;
-        this.b = new WeakReference(zj0Var);
+    public /* synthetic */ yj0(Handler handler, byte b) {
+        this.a = b;
+        this.b = handler;
     }
 }

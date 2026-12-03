@@ -1,22 +1,13 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener;
+import android.media.MediaCodec;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class gm6 extends c4 {
-    public static final Parcelable.Creator<gm6> CREATOR = new yse((byte) 10);
-    public String a;
-    public hm6 b;
-    public lxb c;
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 2, this.a);
-        v4f.k(parcel, 3, this.b, i);
-        v4f.k(parcel, 5, this.c, i);
-        v4f.s(parcel, r);
+public final class gm6 implements LoudnessCodecController$OnLoudnessCodecUpdateListener {
+    public final Bundle onLoudnessCodecUpdate(MediaCodec mediaCodec, Bundle bundle) {
+        return bundle;
     }
 }

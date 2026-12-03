@@ -1,28 +1,48 @@
 // default package
 
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ubc implements jab {
-    public final /* synthetic */ acc a;
+public final class ubc extends fd9 {
+    public final /* synthetic */ bcc a;
 
-    public ubc(acc accVar) {
-        this.a = accVar;
+    public ubc(bcc bccVar) {
+        this.a = bccVar;
     }
 
-    @Override // jab
-    public final boolean b() {
-        return this.a.b.a();
+    @Override // fd9
+    public final void a(RecyclerView recyclerView, int i) {
+        fd9 fd9Var = this.a.E;
+        if (fd9Var != null) {
+            fd9Var.a(recyclerView, i);
+        }
     }
 
-    @Override // jab
-    public final boolean c() {
-        return this.a.b.c();
-    }
-
-    @Override // jab
-    public final void e(TLRPC.Document document, String str, Object obj, o87 o87Var, boolean z, boolean z2, int i, int i2) {
-        this.a.b.f(i, obj, document, z2);
+    @Override // fd9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        bcc bccVar = this.a;
+        acc accVar = bccVar.s;
+        rbc rbcVar = bccVar.n;
+        fd9 fd9Var = bccVar.E;
+        if (fd9Var != null) {
+            fd9Var.b(rbcVar, i, i2);
+        }
+        if (i2 <= 0 || rbcVar.getAdapter() != accVar || !bccVar.K || accVar.r || accVar.s) {
+            return;
+        }
+        if (bccVar.r.M0() >= ((accVar.x + 1) - ((accVar.w + 1) * 10)) - 1) {
+            bcc bccVar2 = accVar.y;
+            if (!bccVar2.K || accVar.r || accVar.s) {
+                return;
+            }
+            accVar.r = true;
+            TLRPC.TL_messages_getOldFeaturedStickers tL_messages_getOldFeaturedStickers = new TLRPC.TL_messages_getOldFeaturedStickers();
+            tL_messages_getOldFeaturedStickers.offset = accVar.n.size();
+            tL_messages_getOldFeaturedStickers.limit = 40;
+            ConnectionsManager.getInstance(bccVar2.a).sendRequest(tL_messages_getOldFeaturedStickers, new iv9(accVar, (byte) 18));
+        }
     }
 }

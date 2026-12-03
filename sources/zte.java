@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class zte implements Serializable, Iterable {
     public static final zte c = new zte(nze.b);
@@ -133,7 +133,7 @@ public class zte implements Serializable, Iterable {
 
     @Override // java.lang.Iterable
     public final /* synthetic */ Iterator iterator() {
-        return new i61(this);
+        return new j61(this);
     }
 
     public byte k(int i) {
@@ -160,6 +160,6 @@ public class zte implements Serializable, Iterable {
         sb.append(" size=");
         sb.append(i);
         sb.append(" contents=\"");
-        return z00.k(sb, concat, "\">");
+        return a10.k(sb, concat, "\">");
     }
 }

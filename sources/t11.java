@@ -4,45 +4,50 @@ import java.util.Arrays;
 import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public abstract class t11 {
-    public static final List a = Arrays.asList(new r11(), new m11(), new o11(), new q11(), new n11(), new p11());
+public final class t11 extends u11 {
+    public static final List c = Arrays.asList(new t11(2), new t11(3), new t11(4), new t11(1), new t11(0));
+    public final /* synthetic */ byte b;
 
-    public float a() {
-        return 0.85f;
+    public /* synthetic */ t11(byte b) {
+        this.b = b;
     }
 
-    public int b() {
-        return -16777216;
-    }
-
-    public float c() {
-        return 0.25f;
-    }
-
-    public int d() {
-        return R.raw.photo_arrow;
-    }
-
-    public float e() {
-        return 1.0f;
-    }
-
-    public float f() {
-        return 0.4f;
-    }
-
-    public float g() {
-        return 1.0f;
-    }
-
-    public String h(int i) {
-        if (i == 0) {
-            return "blitWithMask";
+    public static t11 o(int i) {
+        List list = c;
+        if (i >= 0 && i <= list.size()) {
+            return (t11) list.get(i);
         }
-        if (i == 1) {
-            return "compositeWithMask";
+        w95.k("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
+        return null;
+    }
+
+    @Override // u11
+    public final float a() {
+        return 1.0f;
+    }
+
+    @Override // u11
+    public final int d() {
+        switch (this.b) {
+            case 0:
+                return R.drawable.photo_arrowshape;
+            case 1:
+                return R.drawable.msg_msgbubble;
+            case 2:
+                return R.drawable.photo_circle;
+            case 3:
+                return R.drawable.photo_rectangle;
+            default:
+                return R.drawable.photo_star;
+        }
+    }
+
+    @Override // u11
+    public final String h(int i) {
+        if (i == 0 || i == 1) {
+            return "shape";
         }
         if (i != 2) {
             return null;
@@ -50,15 +55,48 @@ public abstract class t11 {
         return "brush";
     }
 
-    public float i() {
-        return 1.0f;
+    public final int l() {
+        switch (this.b) {
+            case 0:
+                return R.drawable.photo_arrowshape;
+            case 1:
+                return R.drawable.msg_msgbubble2;
+            case 2:
+                return R.drawable.photo_circle_fill;
+            case 3:
+                return R.drawable.photo_rectangle_fill;
+            default:
+                return R.drawable.photo_star_fill;
+        }
     }
 
-    public float j() {
-        return 0.15f;
+    public final String m() {
+        switch (this.b) {
+            case 0:
+                return qf6.M0(2131747390, null);
+            case 1:
+                return qf6.M0(2131747388, null);
+            case 2:
+                return qf6.M0(2131747387, null);
+            case 3:
+                return qf6.M0(2131747376, null);
+            default:
+                return qf6.M0(2131747375, null);
+        }
     }
 
-    public int k() {
-        return R.drawable.paint_radial_brush;
+    public final int n() {
+        switch (this.b) {
+            case 0:
+                return 4;
+            case 1:
+                return 3;
+            case 2:
+                return 0;
+            case 3:
+                return 1;
+            default:
+                return 2;
+        }
     }
 }

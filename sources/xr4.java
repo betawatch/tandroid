@@ -1,17 +1,21 @@
 // default package
 
-import android.view.View;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class xr4 {
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public Object f;
-    public Object g;
-    public Object h;
-    public View i;
+    public final /* synthetic */ as4 a;
+
+    public xr4(as4 as4Var) {
+        this.a = as4Var;
+    }
+
+    public final void a() {
+        as4 as4Var = this.a;
+        as4Var.h0.g();
+        eod.b(as4Var);
+        Bundle bundle = as4Var.b;
+        as4Var.h0.h(bundle != null ? bundle.getBundle("registryState") : null);
+    }
 }

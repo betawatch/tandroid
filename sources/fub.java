@@ -3,9 +3,9 @@
 import android.content.Intent;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fub implements wb9, md {
+public final /* synthetic */ class fub implements xb9, nd {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ThemeActivity b;
 
@@ -14,13 +14,13 @@ public final /* synthetic */ class fub implements wb9, md {
         this.b = themeActivity;
     }
 
-    @Override // md
-    public final void n(pd pdVar, int i) {
+    @Override // nd
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
         ThemeActivity themeActivity = this.b;
         switch (b) {
             case 1:
-                qj.T(themeActivity, 0, null, null);
+                rj.T(themeActivity, 0, null, null);
                 break;
             default:
                 if (themeActivity.getParentActivity() != null) {
@@ -35,7 +35,7 @@ public final /* synthetic */ class fub implements wb9, md {
         }
     }
 
-    @Override // wb9
+    @Override // xb9
     public final int run() {
         return this.b.A0();
     }

@@ -1,55 +1,68 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class wi4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ View d;
+public final class wi4 {
+    public int a;
+    public CharSequence b;
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public final /* synthetic */ aj4 h;
 
-    public wi4(s5b s5bVar, float f, int i) {
-        this.a = (byte) 1;
-        this.d = s5bVar;
-        this.b = f;
-        this.c = i;
+    public wi4(aj4 aj4Var, int i, CharSequence charSequence, boolean z) {
+        this.h = aj4Var;
+        this.a = i;
+        this.b = charSequence;
+        this.g = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        float f = this.b;
-        int i = this.c;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                xi4 xi4Var = (xi4) view;
-                xi4Var.b(i == 5 ? 0.0f : -f, i + 1);
-                xi4Var.E = 0.0f;
-                xi4Var.invalidate();
-                break;
-            case 1:
-                s5b s5bVar = (s5b) view;
-                s5bVar.d0 = f;
-                if (s5bVar.getValue() != i) {
-                    s5bVar.e(s5bVar.getValue());
-                }
-                s5bVar.invalidate();
-                break;
-            default:
-                ((t3d) view).c(i, f, false);
-                break;
+    public final int a(boolean z) {
+        int i;
+        int i2;
+        CharSequence charSequence = this.b;
+        aj4 aj4Var = this.h;
+        int ceil = (int) Math.ceil(gk5.h(charSequence, aj4Var.b));
+        this.c = ceil;
+        int i3 = 0;
+        if (z) {
+            i = aj4Var.K.u(this.a);
+            if (i < 0) {
+                i = 0;
+            }
+            if (z) {
+                this.d = i;
+            }
+        } else {
+            i = this.d;
         }
+        if (i > 0) {
+            i2 = pl.M(-2.0f) + pl.M(10.0f) + Math.max(pl.M(7.333f), (int) Math.ceil(aj4Var.c.measureText(String.format("%d", Integer.valueOf(i)))));
+        } else {
+            if (!this.e && aj4Var.n) {
+                i3 = pl.M(12.333f);
+            }
+            i2 = i3;
+        }
+        return Math.max(pl.M(16.0f), ceil + i2);
     }
 
-    public /* synthetic */ wi4(View view, int i, float f, byte b) {
-        this.a = b;
-        this.d = view;
-        this.c = i;
-        this.b = f;
+    public final void b(String str) {
+        TextPaint textPaint = this.h.b;
+        if (TextUtils.equals(this.b, str)) {
+            return;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
+        this.b = spannableStringBuilder;
+        CharSequence m = tx3.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0);
+        this.b = m;
+        this.b = u87.C5(m, null, textPaint.getFontMetricsInt(), false);
+        this.g = false;
     }
 }

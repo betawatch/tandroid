@@ -1,58 +1,78 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xx0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ky0 b;
+public final class xx0 extends View {
+    public final Paint a;
+    public float b;
+    public int c;
+    public int d;
+    public final RectF e;
+    public final goc f;
+    public final int h;
+    public int n;
+    public int r;
 
-    public /* synthetic */ xx0(ky0 ky0Var, byte b) {
-        this.a = b;
-        this.b = ky0Var;
+    public xx0(Context context, goc gocVar, int i) {
+        super(context);
+        this.a = new Paint(1);
+        this.e = new RectF();
+        this.n = -1;
+        this.r = -1;
+        this.f = gocVar;
+        this.h = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ky0 ky0Var = this.b;
-        switch (b) {
-            case 0:
-                by0 by0Var = ky0Var.c;
-                ol.C2(by0Var);
-                ky0Var.f1.getLayoutContainer().addView(by0Var);
-                break;
-            case 1:
-                ky0Var.dismiss();
-                break;
-            case 2:
-                try {
-                    ky0Var.E();
-                    break;
-                } catch (Exception e) {
-                    ue4.g(e, true);
-                    return;
-                }
-            case 3:
-                ky0Var.dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(new PremiumPreviewFragment(0, "create_bot"));
-                    break;
-                }
-                break;
-            case 4:
-                ky0Var.dismiss();
-                ds7.f(xgc.t0).k(ds7.U2, new Object[0]);
-                ol.e3(new qk6((byte) 18), 220L);
-                break;
-            default:
-                ky0Var.b0 = true;
-                ky0Var.c0 = true;
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        RectF rectF;
+        pl.M(5.0f);
+        int i = this.n;
+        Paint paint = this.a;
+        if (i >= 0) {
+            paint.setColor((wtb.w0(null, i, false) & 16777215) | (-1275068416));
+        } else {
+            paint.setColor(wtb.B0().o() ? -11184811 : -4473925);
         }
+        this.d = this.f.getCurrentItem();
+        int i2 = 0;
+        while (true) {
+            int i3 = this.h;
+            rectF = this.e;
+            if (i2 >= i3) {
+                break;
+            }
+            if (i2 != this.d) {
+                rectF.set(pl.M(11.0f) * i2, 0.0f, pl.M(5.0f) + r5, pl.M(5.0f));
+                canvas.drawRoundRect(rectF, pl.M(2.5f), pl.M(2.5f), paint);
+            }
+            i2++;
+        }
+        int i4 = this.r;
+        if (i4 >= 0) {
+            paint.setColor(wtb.w0(null, i4, false));
+        } else {
+            paint.setColor(-14509328);
+        }
+        int M = pl.M(11.0f) * this.d;
+        if (this.b == 0.0f) {
+            rectF.set(M, 0.0f, pl.M(5.0f) + M, pl.M(5.0f));
+        } else if (this.c >= this.d) {
+            rectF.set(M, 0.0f, (pl.M(11.0f) * this.b) + pl.M(5.0f) + M, pl.M(5.0f));
+        } else {
+            rectF.set(x07.z(1.0f, this.b, pl.M(11.0f), M), 0.0f, pl.M(5.0f) + M, pl.M(5.0f));
+        }
+        canvas.drawRoundRect(rectF, pl.M(2.5f), pl.M(2.5f), paint);
+    }
+
+    public void setCurrentPage(int i) {
+        this.d = i;
+        invalidate();
     }
 }

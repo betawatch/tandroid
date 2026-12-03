@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public final class s7d {
-    public final t6d a;
+    public final u6d a;
     public final t7d[] b;
     public final double c;
     public final int d;
@@ -13,11 +13,11 @@ public final class s7d {
     public final boolean h;
     public final boolean i;
 
-    public s7d(t6d t6dVar, t7d[] t7dVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, z7d z7dVar, boolean z, boolean z2) {
+    public s7d(u6d u6dVar, t7d[] t7dVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, z7d z7dVar, boolean z, boolean z2) {
         this.g = z7dVar;
         this.h = z;
         this.i = z2;
-        this.a = t6dVar;
+        this.a = u6dVar;
         this.b = t7dVarArr;
         this.c = d;
         this.d = i;

@@ -1,42 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cta implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.Document b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ s87 d;
-    public final /* synthetic */ ld2 e;
-    public final /* synthetic */ TLRPC.TL_messages_stickerSet f;
+    public final /* synthetic */ eta b;
 
-    public /* synthetic */ cta(TLRPC.Document document, int i, s87 s87Var, ld2 ld2Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
+    public /* synthetic */ cta(eta etaVar, byte b) {
         this.a = b;
-        this.b = document;
-        this.c = i;
-        this.d = s87Var;
-        this.e = ld2Var;
-        this.f = tL_messages_stickerSet;
+        this.b = etaVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.f;
-        ld2 ld2Var = this.e;
-        s87 s87Var = this.d;
-        int i = this.c;
-        TLRPC.Document document = this.b;
+        eta etaVar = this.b;
         switch (b) {
             case 0:
-                ms3.q(i).a(pe4.s(null, document), s87Var, ld2Var);
-                pe4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
+                etaVar.W0 = false;
+                if (!etaVar.Z0 && etaVar.X0) {
+                    etaVar.y(true);
+                    break;
+                }
+                break;
+            case 1:
+                etaVar.W0 = false;
+                break;
+            case 2:
+                etaVar.Z0 = false;
+                if (!etaVar.W0 && etaVar.X0) {
+                    etaVar.y(true);
+                    break;
+                }
                 break;
             default:
-                ms3.q(i).a(pe4.s(null, document), s87Var, ld2Var);
-                pe4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
+                etaVar.Z0 = false;
                 break;
         }
     }

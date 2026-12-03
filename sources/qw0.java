@@ -1,298 +1,62 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.util.SparseIntArray;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qw0 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ux0 b;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class qw0 {
+    public final SparseIntArray a = new SparseIntArray();
+    public final SparseIntArray b = new SparseIntArray();
+    public final int[] c = {wtb.G6, wtb.u8, wtb.G8, wtb.E8, wtb.F8, wtb.I5, wtb.zj};
+    public float d;
 
-    public /* synthetic */ qw0(ux0 ux0Var, byte b) {
-        this.a = b;
-        this.b = ux0Var;
+    public final int a(int i) {
+        return mo2.f(this.d, this.a.get(i), this.b.get(i));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final ux0 ux0Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 3;
-                ol.d3(new Runnable() { // from class: ax0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        w5d w5dVar;
-                        w5d w5dVar2;
-                        w5d w5dVar3;
-                        w5d w5dVar4;
-                        w5d w5dVar5;
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ux0 ux0Var2 = ux0Var;
-                        switch (b3) {
-                            case 0:
-                                if (tL_error2 == null && (w5dVar = ux0Var2.x0) != null) {
-                                    w5dVar.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tL_error2 == null && (w5dVar2 = ux0Var2.x0) != null) {
-                                    w5dVar2.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tL_error2 == null && (w5dVar3 = ux0Var2.x0) != null) {
-                                    w5dVar3.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                if (tL_error2 == null && (w5dVar4 = ux0Var2.x0) != null) {
-                                    w5dVar4.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tL_error2 == null && (w5dVar5 = ux0Var2.x0) != null) {
-                                    w5dVar5.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                ol.d3(new w30(ux0Var, tL_error, (byte) 21));
-                break;
-            case 2:
-                final byte b3 = 1;
-                ol.d3(new Runnable() { // from class: ax0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        w5d w5dVar;
-                        w5d w5dVar2;
-                        w5d w5dVar3;
-                        w5d w5dVar4;
-                        w5d w5dVar5;
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ux0 ux0Var2 = ux0Var;
-                        switch (b32) {
-                            case 0:
-                                if (tL_error2 == null && (w5dVar = ux0Var2.x0) != null) {
-                                    w5dVar.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tL_error2 == null && (w5dVar2 = ux0Var2.x0) != null) {
-                                    w5dVar2.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tL_error2 == null && (w5dVar3 = ux0Var2.x0) != null) {
-                                    w5dVar3.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                if (tL_error2 == null && (w5dVar4 = ux0Var2.x0) != null) {
-                                    w5dVar4.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tL_error2 == null && (w5dVar5 = ux0Var2.x0) != null) {
-                                    w5dVar5.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 3:
-                final byte b4 = 4;
-                ol.d3(new Runnable() { // from class: ax0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        w5d w5dVar;
-                        w5d w5dVar2;
-                        w5d w5dVar3;
-                        w5d w5dVar4;
-                        w5d w5dVar5;
-                        byte b32 = b4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ux0 ux0Var2 = ux0Var;
-                        switch (b32) {
-                            case 0:
-                                if (tL_error2 == null && (w5dVar = ux0Var2.x0) != null) {
-                                    w5dVar.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tL_error2 == null && (w5dVar2 = ux0Var2.x0) != null) {
-                                    w5dVar2.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tL_error2 == null && (w5dVar3 = ux0Var2.x0) != null) {
-                                    w5dVar3.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                if (tL_error2 == null && (w5dVar4 = ux0Var2.x0) != null) {
-                                    w5dVar4.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tL_error2 == null && (w5dVar5 = ux0Var2.x0) != null) {
-                                    w5dVar5.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 4:
-                final byte b5 = 0;
-                ol.d3(new Runnable() { // from class: ax0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        w5d w5dVar;
-                        w5d w5dVar2;
-                        w5d w5dVar3;
-                        w5d w5dVar4;
-                        w5d w5dVar5;
-                        byte b32 = b5;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ux0 ux0Var2 = ux0Var;
-                        switch (b32) {
-                            case 0:
-                                if (tL_error2 == null && (w5dVar = ux0Var2.x0) != null) {
-                                    w5dVar.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tL_error2 == null && (w5dVar2 = ux0Var2.x0) != null) {
-                                    w5dVar2.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tL_error2 == null && (w5dVar3 = ux0Var2.x0) != null) {
-                                    w5dVar3.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                if (tL_error2 == null && (w5dVar4 = ux0Var2.x0) != null) {
-                                    w5dVar4.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tL_error2 == null && (w5dVar5 = ux0Var2.x0) != null) {
-                                    w5dVar5.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b6 = 2;
-                ol.d3(new Runnable() { // from class: ax0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        w5d w5dVar;
-                        w5d w5dVar2;
-                        w5d w5dVar3;
-                        w5d w5dVar4;
-                        w5d w5dVar5;
-                        byte b32 = b6;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ux0 ux0Var2 = ux0Var;
-                        switch (b32) {
-                            case 0:
-                                if (tL_error2 == null && (w5dVar = ux0Var2.x0) != null) {
-                                    w5dVar.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tL_error2 == null && (w5dVar2 = ux0Var2.x0) != null) {
-                                    w5dVar2.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tL_error2 == null && (w5dVar3 = ux0Var2.x0) != null) {
-                                    w5dVar3.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                if (tL_error2 == null && (w5dVar4 = ux0Var2.x0) != null) {
-                                    w5dVar4.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tL_error2 == null && (w5dVar5 = ux0Var2.x0) != null) {
-                                    w5dVar5.a(tLObject2);
-                                    ux0Var2.s();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
+    public final void b(a aVar, float f) {
+        this.d = f;
+        int i = wtb.G6;
+        aVar.setTitleColor(a(i));
+        aVar.setSubtitleColor(wtb.p1(0.45f, a(i)));
+        aVar.L(a(i), false);
+        ImageView imageView = aVar.e;
+        if (imageView != null) {
+            imageView.setColorFilter(new PorterDuffColorFilter(a(i), PorterDuff.Mode.SRC_IN));
+        }
+        aVar.K(a(wtb.u8), false);
+    }
+
+    public final void c(SparseIntArray sparseIntArray, int i, stb stbVar) {
+        int i2;
+        int[] iArr = this.c;
+        int i3 = 0;
+        if (i == 0) {
+            while (i3 < iArr.length) {
+                int i4 = iArr[i3];
+                sparseIntArray.put(i4, wtb.v0(i4, stbVar));
+                i3++;
+            }
+            return;
+        }
+        int i5 = mo2.h(i) < 0.5d ? -1 : -16777216;
+        int o = mo2.o(i5, 60);
+        while (i3 < iArr.length) {
+            int i6 = iArr[i3];
+            if (i6 == wtb.G8 || i6 == wtb.E8 || i6 == wtb.F8 || i6 == (i2 = wtb.I5)) {
+                sparseIntArray.put(i6, wtb.v0(i6, stbVar));
+            } else if (i6 == wtb.zj) {
+                sparseIntArray.put(i6, mo2.f(0.5f, i, i5));
+            } else if (i6 == wtb.u8 || i6 == i2) {
+                sparseIntArray.put(i6, o);
+            } else {
+                sparseIntArray.put(i6, i5);
+            }
+            i3++;
         }
     }
 }

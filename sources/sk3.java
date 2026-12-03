@@ -1,78 +1,66 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.View;
+import android.widget.ScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class sk3 extends AnimatorListenerAdapter {
+public final class sk3 extends ScrollView {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ rl3 c;
 
-    public /* synthetic */ sk3(rl3 rl3Var, float f, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ sk3(Context context, byte b) {
+        super(context);
         this.a = b;
-        this.c = rl3Var;
-        this.b = f;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        float f = this.b;
-        int i = 0;
-        rl3 rl3Var = this.c;
-        switch (b) {
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
             case 0:
-                super.onAnimationEnd(animator);
-                rl3Var.x3 = null;
-                rl3Var.P = false;
-                rl3Var.R = true;
-                rl3Var.S = true;
-                rl3Var.fragmentView.invalidate();
-                rl3Var.A3 = -(ol.M((rl3Var.L ? 81 : 0) + 48) - f);
-                rl3Var.f0[0].setTranslationY(0.0f);
-                while (true) {
-                    ql3[] ql3VarArr = rl3Var.f0;
-                    if (i >= ql3VarArr.length) {
-                        rl3Var.fragmentView.requestLayout();
-                        el3 el3Var = rl3Var.Y;
-                        if (el3Var != null && rl3Var.b.f) {
-                            el3Var.r.requestFocus();
-                            ol.F3(rl3Var.Y.r);
-                            break;
-                        }
-                    } else {
-                        ql3 ql3Var = ql3VarArr[i];
-                        if (ql3Var != null) {
-                            ql3Var.a.requestLayout();
-                        }
-                        i++;
-                    }
-                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) Math.min(View.MeasureSpec.getSize(i2), Math.min(pl.q.y * 0.35f, pl.M(400.0f))), View.MeasureSpec.getMode(i2)));
                 break;
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), pl.M(320.0f)), TLObject.FLAG_31));
+                break;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), pl.M(360.0f)), TLObject.FLAG_31));
+                break;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(pl.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 4:
             default:
-                super.onAnimationEnd(animator);
-                rl3Var.x3 = null;
-                rl3Var.Q = 0;
-                rl3Var.P = true;
-                rl3Var.A3 = ol.M((rl3Var.L ? 81 : 0) + 48) - f;
-                rl3Var.f0[0].setTranslationY(0.0f);
-                int i2 = 0;
-                while (true) {
-                    ql3[] ql3VarArr2 = rl3Var.f0;
-                    if (i2 >= ql3VarArr2.length) {
-                        rl3Var.F0.l(false, 1.0f);
-                        rl3Var.fragmentView.requestLayout();
-                        break;
-                    } else {
-                        ql3 ql3Var2 = ql3VarArr2[i2];
-                        if (ql3Var2 != null) {
-                            ql3Var2.a.requestLayout();
-                        }
-                        i2++;
-                    }
-                }
+                super.onMeasure(i, i2);
+                break;
+            case 5:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(pl.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
         }
+    }
+
+    @Override // android.widget.ScrollView, android.view.ViewGroup
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        switch (this.a) {
+            case 4:
+                return false;
+            default:
+                return super.onRequestFocusInDescendants(i, rect);
+        }
+    }
+
+    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        switch (this.a) {
+            case 4:
+                rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+                rect.top = pl.M(20.0f) + rect.top;
+                rect.bottom = pl.M(50.0f) + rect.bottom;
+                break;
+        }
+        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 }

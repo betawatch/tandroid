@@ -1,37 +1,48 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ag5 implements Runnable {
+public final /* synthetic */ class ag5 implements lt4, nd, lw7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lg5 b;
+    public final /* synthetic */ ng5 b;
 
-    public /* synthetic */ ag5(lg5 lg5Var, byte b) {
+    public /* synthetic */ ag5(ng5 ng5Var, byte b) {
         this.a = b;
-        this.b = lg5Var;
+        this.b = ng5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // lt4
+    public final void a(int i) {
+        this.b.b.a(Math.min(i, r1.d0));
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
-        lg5 lg5Var = this.b;
+        ng5 ng5Var = this.b;
         switch (b) {
-            case 0:
-                lg5Var.finishFragment();
-                break;
             case 1:
-                lg5Var.k0();
-                lg5Var.g0();
-                break;
-            case 2:
-                lg5Var.getClass();
-                lg5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                ng5Var.s0();
                 break;
             default:
-                lg5Var.n.postOnAnimation(new ag5(lg5Var, (byte) 1));
+                ng5Var.finishFragment();
                 break;
         }
+    }
+
+    @Override // lw7
+    public final d9d p0(View view, d9d d9dVar) {
+        int i = pl.I0(d9dVar, false).d;
+        ng5 ng5Var = this.b;
+        ng5Var.n0 = i;
+        b91 b91Var = ng5Var.G;
+        if (b91Var != null) {
+            b91Var.setPadding(0, 0, 0, i);
+        }
+        ng5Var.l0();
+        ng5Var.j0();
+        return d9d.b;
     }
 }

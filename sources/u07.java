@@ -1,32 +1,49 @@
 // default package
 
-import java.util.List;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class u07 {
-    public final is5 a;
+    public final p27 a;
     public final int b;
-    public final long c;
+    public final int c;
+    public final boolean d;
+    public final t07 e;
+    public final Bundle f;
 
-    public u07(List list, int i, long j) {
-        this.a = is5.q(list);
+    public u07(p27 p27Var, int i, int i2, boolean z, t07 t07Var, Bundle bundle) {
+        this.a = p27Var;
         this.b = i;
-        this.c = j;
+        this.c = i2;
+        this.d = z;
+        this.e = t07Var;
+        this.f = bundle;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
         if (!(obj instanceof u07)) {
             return false;
         }
+        if (this == obj) {
+            return true;
+        }
         u07 u07Var = (u07) obj;
-        return this.a.equals(u07Var.a) && this.b == u07Var.b && this.c == u07Var.c;
+        t07 t07Var = u07Var.e;
+        t07 t07Var2 = this.e;
+        return (t07Var2 == null && t07Var == null) ? this.a.equals(u07Var.a) : Objects.equals(t07Var2, t07Var);
     }
 
     public final int hashCode() {
-        return qze.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
+        return Objects.hash(this.e, this.a);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ControllerInfo {pkg=");
+        p27 p27Var = this.a;
+        sb.append(p27Var.a.a);
+        sb.append(", uid=");
+        return ep9.k(sb, p27Var.a.c, "}");
     }
 }

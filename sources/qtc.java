@@ -1,101 +1,98 @@
 // default package
 
-import org.telegram.ui.Dictation.DictationAsr;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class qtc implements pic {
+public final /* synthetic */ class qtc implements qic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vtc b;
-    public final /* synthetic */ String[] c;
+    public final /* synthetic */ wtc b;
 
-    public /* synthetic */ qtc(vtc vtcVar, String[] strArr, byte b) {
+    public /* synthetic */ qtc(wtc wtcVar, byte b) {
         this.a = b;
-        this.b = vtcVar;
-        this.c = strArr;
+        this.b = wtcVar;
     }
 
-    @Override // pic
+    @Override // qic
     public final void a(Object obj) {
-        dq3 dq3Var;
-        dq3 dq3Var2;
-        ytc ytcVar;
+        ztc ztcVar;
+        int I0;
         byte b = this.a;
-        String[] strArr = this.c;
-        vtc vtcVar = this.b;
-        Integer num = (Integer) obj;
+        byte b2 = 0;
+        wtc wtcVar = this.b;
         switch (b) {
             case 0:
-                if (num.intValue() != 0) {
-                    String str = strArr[num.intValue() - 1];
-                    lo3 R = DictationAsr.R(str);
-                    boolean z = (R == null || DictationAsr.z(R)) ? false : true;
-                    DictationAsr.h0(str);
-                    DictationAsr.t(R, str);
-                    if (z && vtcVar.c == 2 && vtcVar.Y == null && vtcVar.g0 == null) {
-                        vtcVar.N.clear();
-                        vtcVar.p();
+                String str = (String) obj;
+                if (wtcVar.c == 3 && (ztcVar = wtcVar.h) != null) {
+                    ztcVar.setBusy(false);
+                    if (str != null && !str.trim().isEmpty()) {
+                        wtcVar.n = str;
+                        wtcVar.h.r(str);
+                        break;
                     }
-                    String L = cp3.L(str);
-                    vtcVar.n0 = L;
-                    ntc ntcVar = vtcVar.L;
-                    if (ntcVar != null) {
-                        ntcVar.setLanguage(L);
-                    }
-                    if (vtcVar.c == 2 && (dq3Var = vtcVar.f) != null) {
-                        dq3Var.l(str);
-                    }
-                    vtcVar.u();
-                    break;
-                } else {
-                    DictationAsr.i0(true);
-                    break;
                 }
                 break;
             default:
-                vtcVar.getClass();
-                if (num.intValue() != 0) {
-                    String str2 = strArr[num.intValue() - 1];
-                    lo3 R2 = DictationAsr.R(str2);
-                    boolean z2 = (R2 == null || DictationAsr.z(R2)) ? false : true;
-                    DictationAsr.h0(str2);
-                    DictationAsr.t(R2, str2);
-                    if (z2 && vtcVar.c == 2 && (ytcVar = vtcVar.h) != null) {
-                        vtcVar.n = "";
-                        if (ytcVar.S1) {
-                            ytcVar.A1 = null;
+                if (!wtcVar.n.trim().isEmpty()) {
+                    c cVar = wtcVar.b;
+                    String trim = wtcVar.n.trim();
+                    if (!trim.isEmpty() && wtcVar.h != null) {
+                        pl.r(wtcVar.m0);
+                        pl.r(wtcVar.l0);
+                        Drawable drawable = null;
+                        if (m9f.a == wtcVar) {
+                            m9f.a = null;
                         }
-                        ytcVar.n0 = "";
-                        ytcVar.B1 = -1;
-                        ytcVar.o0 = null;
-                        ytcVar.r0.clear();
-                        ytcVar.X0 = true;
-                        ytcVar.G0 = 0.0f;
-                        ytcVar.F0 = 0.0f;
-                        ytcVar.H0 = 0.0f;
-                        ytcVar.I0 = 0.0f;
-                        ytcVar.K0 = -1.0f;
-                        ytcVar.J0 = -1.0f;
-                        ytcVar.M0 = -1.0f;
-                        ytcVar.O0 = false;
-                        ytcVar.V0 = 0L;
-                        ytcVar.W0 = 0.0f;
-                        ytcVar.D0 = true;
-                        ytcVar.c1 = true;
-                        ytcVar.invalidate();
+                        eq3 eq3Var = wtcVar.f;
+                        if (eq3Var != null) {
+                            eq3Var.c();
+                            wtcVar.f = null;
+                        }
+                        to3 to3Var = wtcVar.d;
+                        if (to3Var != null) {
+                            to3Var.d();
+                            wtcVar.d = null;
+                        }
+                        wtcVar.e = null;
+                        wtcVar.c = (byte) 3;
+                        ve4.b("VoiceLive: review: voice paused, restyling " + trim.length() + " chars");
+                        wtcVar.h.setListening(false);
+                        cVar.e();
+                        if (wtcVar.H == null) {
+                            wtcVar.H = trim;
+                        }
+                        boolean z = obj instanceof ao3;
+                        wtcVar.h.setStyleLabel(z ? ((ao3) obj).a() : null);
+                        ztc ztcVar2 = wtcVar.h;
+                        ChatActivityEnterView chatActivityEnterView = cVar.a;
+                        if (z) {
+                            ao3 ao3Var = (ao3) obj;
+                            long j = ao3Var.b;
+                            if (j != 0) {
+                                drawable = em.m(chatActivityEnterView.R, j, null, 2);
+                            } else if (ao3Var.d) {
+                                drawable = new pc(chatActivityEnterView.getContext());
+                                if (wtb.I.o()) {
+                                    I0 = -1;
+                                } else {
+                                    int i = wtb.G6;
+                                    int i2 = ChatActivityEnterView.Y7;
+                                    I0 = chatActivityEnterView.I0(i);
+                                }
+                                drawable.setColorFilter(new PorterDuffColorFilter(I0, PorterDuff.Mode.SRC_IN));
+                            }
+                        }
+                        ztcVar2.setStyleIcon(drawable);
+                        wtcVar.h.setReview(true);
+                        wtcVar.h.setBusy(true);
+                        cVar.f(obj, wtcVar.H, new qtc(wtcVar, b2));
+                        pl.f3(wtcVar.I, 400L);
+                        break;
                     }
-                    ytc ytcVar2 = vtcVar.h;
-                    if (ytcVar2 != null) {
-                        ytcVar2.setLanguage(cp3.L(str2));
-                    }
-                    if (vtcVar.c == 2 && (dq3Var2 = vtcVar.f) != null) {
-                        dq3Var2.l(str2);
-                    }
-                    vtcVar.u();
-                    break;
-                } else {
-                    DictationAsr.i0(true);
-                    break;
                 }
                 break;
         }

@@ -1,103 +1,66 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Point;
-import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class b97 extends FrameLayout implements otb {
-    public final rtb a;
-    public final tn b;
-    public final tn c;
+public final class b97 extends woc {
+    public final /* synthetic */ w97 W;
 
-    public b97(Context context, rtb rtbVar) {
-        super(context);
-        this.a = rtbVar;
-        tn tnVar = new tn(true, true, true);
-        this.b = tnVar;
-        j63 j63Var = j63.h;
-        tnVar.n(0.3f, 430L, j63Var);
-        tnVar.x(ol.o());
-        tnVar.u(wtb.v0(wtb.A8, rtbVar));
-        tnVar.w(ol.M(18.0f));
-        tnVar.q(!of6.a0);
-        tnVar.setCallback(this);
-        Point point = ol.q;
-        tnVar.N = point.x;
-        tn tnVar2 = new tn(true, true, true);
-        this.c = tnVar2;
-        tnVar2.n(0.3f, 430L, j63Var);
-        tnVar2.u(wtb.v0(wtb.B8, rtbVar));
-        tnVar2.w(ol.M(14.0f));
-        tnVar2.q(!of6.a0);
-        tnVar2.setCallback(this);
-        tnVar2.N = point.x;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b97(w97 w97Var, Context context, s97 s97Var) {
+        super(context, s97Var);
+        this.W = w97Var;
     }
 
-    public final void a(CharSequence charSequence, boolean z) {
-        this.c.t(charSequence, z && !of6.a0, true);
-    }
-
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.A8));
-        hashSet.add(Integer.valueOf(wtb.B8));
-    }
-
-    public final void b(CharSequence charSequence, boolean z) {
-        this.b.t(charSequence, z && !of6.a0, true);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int M = ol.M(29.0f);
-        int M2 = ol.M(18.83f);
-        tn tnVar = this.c;
-        float V1 = ol.V1(tnVar.i(), M, M2);
-        int paddingLeft = getPaddingLeft();
-        int i = (int) V1;
-        int M3 = i - ol.M(32.0f);
-        int measuredWidth = getMeasuredWidth() - getPaddingRight();
-        int M4 = ol.M(32.0f) + i;
-        tn tnVar2 = this.b;
-        tnVar2.setBounds(paddingLeft, M3, measuredWidth, M4);
-        tnVar2.draw(canvas);
-        tnVar.setBounds(getPaddingLeft(), r0 - ol.M(32.0f), getMeasuredWidth() - getPaddingRight(), ol.M(32.0f) + r0);
-        tnVar.draw(canvas);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(56.0f), TLObject.FLAG_30));
-        setPadding(ol.M(18.0f), 0, ol.M(18.0f), 0);
-    }
-
-    @Override // otb
-    public final void updateColors() {
-        try {
-            tn tnVar = this.b;
-            rtb rtbVar = this.a;
-            if (tnVar != null) {
-                tnVar.u(wtb.v0(wtb.A8, rtbVar));
+    @Override // woc, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int i = 0;
+        while (true) {
+            View[] viewArr = this.W.f.e;
+            if (i >= viewArr.length) {
+                z = false;
+                break;
             }
-            tn tnVar2 = this.c;
-            if (tnVar2 != null) {
-                tnVar2.u(wtb.v0(wtb.B8, rtbVar));
+            View view = viewArr[i];
+            if (view != null) {
+                q97 q97Var = (q97) view;
+                if (q97Var.a == 0) {
+                    z = q97Var.e.i;
+                    break;
+                }
             }
-            invalidate();
-        } catch (Exception e) {
-            ue4.g(e, true);
+            i++;
+        }
+        if (z) {
+            return false;
+        }
+        return A(motionEvent);
+    }
+
+    @Override // woc
+    public final void t() {
+        View view = this.e[0];
+        if (view instanceof q97) {
+            ((q97) view).e.U();
         }
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.b == drawable || this.c == drawable || super.verifyDrawable(drawable);
+    @Override // woc
+    public final void v(boolean z) {
+        w97 w97Var = this.W;
+        w97Var.e.setSelectedTab(w97Var.f.getPositionAnimated());
+        View[] viewArr = this.e;
+        View view = viewArr[0];
+        if (view instanceof q97) {
+            ((q97) view).e.F();
+        }
+        View view2 = viewArr[1];
+        if (view2 instanceof q97) {
+            ((q97) view2).e.F();
+        }
     }
 }

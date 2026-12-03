@@ -1,47 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fac implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yac b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ s87 d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ int f;
+public final /* synthetic */ class fac implements c36, b36 {
+    public final /* synthetic */ zac a;
+    public final /* synthetic */ u87 b;
+    public final /* synthetic */ u21 c;
+    public final /* synthetic */ qq2 d;
 
-    public /* synthetic */ fac(yac yacVar, String str, s87 s87Var, long j, int i, byte b) {
-        this.a = b;
-        this.b = yacVar;
-        this.c = str;
-        this.d = s87Var;
-        this.e = j;
-        this.f = i;
+    public /* synthetic */ fac(zac zacVar, u87 u87Var, u21 u21Var, qq2 qq2Var) {
+        this.a = zacVar;
+        this.b = u87Var;
+        this.c = u21Var;
+        this.d = qq2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        switch (b) {
-            case 0:
-                yac yacVar = this.b;
-                s87 s87Var = this.d;
-                long j = this.e;
-                int i = this.f;
-                jye.b(str, new jac(yacVar, s87Var, j, i), new jac(yacVar, s87Var, j, i), false);
-                break;
-            default:
-                if (str == null) {
-                    str = "und";
-                }
-                s87 s87Var2 = this.d;
-                s87Var2.k.originalLanguage = str;
-                yac yacVar2 = this.b;
-                yacVar2.getMessagesStorage().Z1(this.e, s87Var2.k);
-                yacVar2.w.remove(Integer.valueOf(this.f));
-                yacVar2.e(s87Var2);
-                break;
-        }
+    @Override // c36
+    public final void a(String str) {
+        pl.e3(new m2b(this.a, this.b, str, this.c, this.d, (byte) 8));
+    }
+
+    @Override // b36
+    public final void l(Exception exc) {
+        pl.e3(new aya((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (byte) 17));
     }
 }

@@ -1,40 +1,35 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public abstract class vj9 {
+    public final float a;
+    public final float b;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class vj9 extends Binder implements wo5 {
-    public static final /* synthetic */ int b = 0;
-    public final /* synthetic */ wj9 a;
-
-    public vj9(wj9 wj9Var) {
-        this.a = wj9Var;
-        attachInterface(this, wo5.h);
+    public vj9(float f, float f2) {
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        String str = wo5.h;
-        if (i >= 1 && i <= 16777215) {
-            parcel.enforceInterface(str);
-        }
-        if (i == 1598968902) {
-            parcel2.writeString(str);
-            return true;
-        }
-        if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
-        }
-        this.a.a(parcel.readInt(), (Bundle) (parcel.readInt() != 0 ? Bundle.CREATOR.createFromParcel(parcel) : null));
-        return true;
+    public static float a(vj9 vj9Var, vj9 vj9Var2) {
+        return xze.a(vj9Var.a, vj9Var.b, vj9Var2.a, vj9Var2.b);
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+    public final boolean equals(Object obj) {
+        if (obj instanceof vj9) {
+            vj9 vj9Var = (vj9) obj;
+            if (this.a == vj9Var.a && this.b == vj9Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
+    }
+
+    public final String toString() {
+        return "(" + this.a + ',' + this.b + ')';
     }
 }

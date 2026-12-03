@@ -1,6 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public interface dr9 {
+public final class dr9 implements jsb {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ TL_iv.pageTableCell e;
+
+    public dr9(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = pagetablecell;
+    }
+
+    @Override // jsb
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override // jsb
+    public final Rect c() {
+        return null;
+    }
+
+    @Override // jsb
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // jsb
+    public final int getRow() {
+        return this.d;
+    }
+
+    @Override // jsb
+    public final CharSequence getText() {
+        return xob.h(this.e);
+    }
+
+    @Override // jsb
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override // jsb
+    public final int getY() {
+        return this.c;
+    }
 }

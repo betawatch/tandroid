@@ -3,7 +3,7 @@
 import java.util.concurrent.CancellationException;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class gte {
     /* JADX WARN: Code restructure failed: missing block: B:24:0x008b, code lost:
@@ -19,91 +19,91 @@ public abstract class gte {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static final Object a(fp4 fp4Var, au8 au8Var, boolean z, xy2 xy2Var) {
-        gp4 gp4Var;
+    public static final Object a(hp4 hp4Var, bu8 bu8Var, boolean z, yy2 yy2Var) {
+        ip4 ip4Var;
         int i;
-        w11 w11Var;
-        w11 w11Var2;
-        fp4 fp4Var2;
+        x11 x11Var;
+        x11 x11Var2;
+        hp4 hp4Var2;
         try {
-            if (xy2Var instanceof gp4) {
-                gp4Var = (gp4) xy2Var;
-                int i2 = gp4Var.f;
+            if (yy2Var instanceof ip4) {
+                ip4Var = (ip4) yy2Var;
+                int i2 = ip4Var.f;
                 if ((i2 & TLObject.FLAG_31) != 0) {
-                    gp4Var.f = i2 - TLObject.FLAG_31;
-                    Object obj = gp4Var.e;
-                    i = gp4Var.f;
-                    sz2 sz2Var = sz2.a;
+                    ip4Var.f = i2 - TLObject.FLAG_31;
+                    Object obj = ip4Var.e;
+                    i = ip4Var.f;
+                    tz2 tz2Var = tz2.a;
                     if (i != 0) {
                         j4f.b(obj);
-                        if (fp4Var instanceof exb) {
-                            throw ((exb) fp4Var).a;
+                        if (hp4Var instanceof exb) {
+                            throw ((exb) hp4Var).a;
                         }
-                        x11 x11Var = au8Var.e;
-                        x11Var.getClass();
-                        w11Var = new w11(x11Var);
-                        gp4Var.a = fp4Var;
-                        gp4Var.b = au8Var;
-                        gp4Var.c = w11Var;
-                        gp4Var.d = z;
-                        gp4Var.f = 1;
-                        obj = w11Var.b(gp4Var);
-                        if (obj != sz2Var) {
+                        y11 y11Var = bu8Var.e;
+                        y11Var.getClass();
+                        x11Var = new x11(y11Var);
+                        ip4Var.a = hp4Var;
+                        ip4Var.b = bu8Var;
+                        ip4Var.c = x11Var;
+                        ip4Var.d = z;
+                        ip4Var.f = 1;
+                        obj = x11Var.b(ip4Var);
+                        if (obj != tz2Var) {
                         }
-                        return sz2Var;
+                        return tz2Var;
                     }
                     if (i != 1) {
                         if (i != 2) {
-                            jnb.g("call to 'resume' before 'invoke' with coroutine");
+                            knb.g("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        z = gp4Var.d;
-                        w11Var2 = gp4Var.c;
-                        au8Var = gp4Var.b;
-                        fp4Var2 = gp4Var.a;
+                        z = ip4Var.d;
+                        x11Var2 = ip4Var.c;
+                        bu8Var = ip4Var.b;
+                        hp4Var2 = ip4Var.a;
                         j4f.b(obj);
-                        fp4 fp4Var3 = fp4Var2;
-                        w11Var = w11Var2;
-                        fp4Var = fp4Var3;
-                        gp4Var.a = fp4Var;
-                        gp4Var.b = au8Var;
-                        gp4Var.c = w11Var;
-                        gp4Var.d = z;
-                        gp4Var.f = 1;
-                        obj = w11Var.b(gp4Var);
-                        if (obj != sz2Var) {
-                            w11 w11Var3 = w11Var;
-                            fp4Var2 = fp4Var;
-                            w11Var2 = w11Var3;
+                        hp4 hp4Var3 = hp4Var2;
+                        x11Var = x11Var2;
+                        hp4Var = hp4Var3;
+                        ip4Var.a = hp4Var;
+                        ip4Var.b = bu8Var;
+                        ip4Var.c = x11Var;
+                        ip4Var.d = z;
+                        ip4Var.f = 1;
+                        obj = x11Var.b(ip4Var);
+                        if (obj != tz2Var) {
+                            x11 x11Var3 = x11Var;
+                            hp4Var2 = hp4Var;
+                            x11Var2 = x11Var3;
                             if (!((Boolean) obj).booleanValue()) {
                                 if (z) {
-                                    au8Var.cancel(null);
+                                    bu8Var.cancel(null);
                                 }
-                                return ffc.a;
+                                return gfc.a;
                             }
-                            Object obj2 = w11Var2.a;
-                            hu5 hu5Var = z11.p;
-                            if (obj2 == hu5Var) {
+                            Object obj2 = x11Var2.a;
+                            ju5 ju5Var = a21.p;
+                            if (obj2 == ju5Var) {
                                 throw new IllegalStateException("`hasNext()` has not been invoked");
                             }
-                            w11Var2.a = hu5Var;
-                            if (obj2 == z11.l) {
-                                Throwable l = w11Var2.c.l();
-                                int i3 = cwa.a;
+                            x11Var2.a = ju5Var;
+                            if (obj2 == a21.l) {
+                                Throwable l = x11Var2.c.l();
+                                int i3 = dwa.a;
                                 throw l;
                             }
-                            gp4Var.a = fp4Var2;
-                            gp4Var.b = au8Var;
-                            gp4Var.c = w11Var2;
-                            gp4Var.d = z;
-                            gp4Var.f = 2;
+                            ip4Var.a = hp4Var2;
+                            ip4Var.b = bu8Var;
+                            ip4Var.c = x11Var2;
+                            ip4Var.d = z;
+                            ip4Var.f = 2;
                         }
-                        return sz2Var;
+                        return tz2Var;
                     }
-                    z = gp4Var.d;
-                    w11Var2 = gp4Var.c;
-                    au8Var = gp4Var.b;
-                    fp4Var2 = gp4Var.a;
+                    z = ip4Var.d;
+                    x11Var2 = ip4Var.c;
+                    bu8Var = ip4Var.b;
+                    hp4Var2 = ip4Var.a;
                     j4f.b(obj);
                     if (!((Boolean) obj).booleanValue()) {
                     }
@@ -121,14 +121,14 @@ public abstract class gte {
                         cancellationException = new CancellationException("Channel was consumed, consumer had failed");
                         cancellationException.initCause(th);
                     }
-                    au8Var.cancel(cancellationException);
+                    bu8Var.cancel(cancellationException);
                 }
                 throw th2;
             }
         }
-        gp4Var = new gp4(xy2Var);
-        Object obj3 = gp4Var.e;
-        i = gp4Var.f;
-        sz2 sz2Var2 = sz2.a;
+        ip4Var = new ip4(yy2Var);
+        Object obj3 = ip4Var.e;
+        i = ip4Var.f;
+        tz2 tz2Var2 = tz2.a;
     }
 }

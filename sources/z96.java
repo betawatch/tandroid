@@ -1,11 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class z96 extends b59 {
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        ol.d3(new qc5(this, (byte) 29));
+public final /* synthetic */ class z96 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ da6 b;
+
+    public /* synthetic */ z96(da6 da6Var, byte b) {
+        this.a = b;
+        this.b = da6Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        da6 da6Var = this.b;
+        switch (b) {
+            case 0:
+                da6Var.b();
+                break;
+            default:
+                da6Var.c();
+                break;
+        }
     }
 }

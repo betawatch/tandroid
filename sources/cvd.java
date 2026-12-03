@@ -4,7 +4,7 @@ import java.security.AccessController;
 import java.security.PrivilegedActionException;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class cvd extends kcf {
     public static final Unsafe a;
@@ -30,10 +30,10 @@ public final class cvd extends kcf {
                 f = unsafe.objectFieldOffset(dvd.class.getDeclaredField("b"));
                 a = unsafe;
             } catch (NoSuchFieldException e2) {
-                jnb.h(e2);
+                knb.h(e2);
             }
         } catch (PrivilegedActionException e3) {
-            qkc.f("Could not initialize intrinsics", e3.getCause());
+            rkc.f("Could not initialize intrinsics", e3.getCause());
         }
     }
 

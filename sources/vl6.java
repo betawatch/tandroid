@@ -1,8 +1,28 @@
 // default package
 
-import java.util.RandomAccess;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public abstract class vl6 extends t3 implements RandomAccess {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vl6 implements bc9, nd {
+    public final /* synthetic */ wl6 a;
+
+    @Override // bc9
+    public final boolean f0(View view) {
+        return false;
+    }
+
+    @Override // bc9
+    public final void h(float f, float f2, int i, View view) {
+        this.a.Z(i);
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        this.a.b0();
+    }
+
+    @Override // bc9
+    public final void J(View view, float f, float f2) {
+    }
 }

@@ -1,34 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class t37 implements kv2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wp b;
-    public final /* synthetic */ ie6 c;
-    public final /* synthetic */ fx6 d;
+public final class t37 {
+    public final Object a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final int e;
 
-    public /* synthetic */ t37(wp wpVar, ie6 ie6Var, fx6 fx6Var, byte b) {
-        this.a = b;
-        this.b = wpVar;
-        this.c = ie6Var;
-        this.d = fx6Var;
+    public t37(Object obj, int i, int i2, long j, int i3) {
+        this.a = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = i3;
     }
 
-    @Override // kv2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        fx6 fx6Var = this.d;
-        ie6 ie6Var = this.c;
-        wp wpVar = this.b;
-        v37 v37Var = (v37) obj;
-        switch (b) {
-            case 0:
-                v37Var.u(wpVar.b, (r37) wpVar.c, ie6Var, fx6Var);
-                break;
-            default:
-                v37Var.s(wpVar.b, (r37) wpVar.c, ie6Var, fx6Var);
-                break;
+    public final t37 a(Object obj) {
+        if (this.a.equals(obj)) {
+            return this;
         }
+        return new t37(obj, this.b, this.c, this.d, this.e);
+    }
+
+    public final boolean b(t37 t37Var) {
+        if (t37Var == null) {
+            return false;
+        }
+        if (this == t37Var) {
+            return true;
+        }
+        return this.a.equals(t37Var.a) && this.b == t37Var.b && this.c == t37Var.c && this.d == t37Var.d;
+    }
+
+    public final boolean c() {
+        return this.b != -1;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof t37)) {
+            return false;
+        }
+        t37 t37Var = (t37) obj;
+        return b(t37Var) && this.e == t37Var.e;
+    }
+
+    public final int hashCode() {
+        return ((((((((this.a.hashCode() + 527) * 31) + this.b) * 31) + this.c) * 31) + ((int) this.d)) * 31) + this.e;
+    }
+
+    public t37(long j, Object obj) {
+        this(obj, -1, -1, j, -1);
+    }
+
+    public t37(Object obj, long j, int i) {
+        this(obj, -1, -1, j, i);
+    }
+
+    public t37(Object obj) {
+        this(-1L, obj);
     }
 }

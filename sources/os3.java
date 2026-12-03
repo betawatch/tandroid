@@ -1,39 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class os3 implements ks3 {
-    public long a;
-    public long b;
-    public final String c;
-    public final /* synthetic */ ps3 d;
+import org.telegram.tgnet.TLObject;
 
-    public os3(ps3 ps3Var, String str) {
-        this.d = ps3Var;
-        this.c = str;
-    }
-
-    @Override // ks3
-    public final int getObserverTag() {
-        return 0;
-    }
-
-    @Override // ks3
-    public final void h(long j, long j2) {
-        this.b = j;
-        this.a = j2;
-        this.d.b();
-    }
-
-    @Override // ks3
-    public final void B(boolean z) {
-    }
-
-    @Override // ks3
-    public final void O(String str) {
-    }
-
-    @Override // ks3
-    public final void m(long j, long j2) {
-    }
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class os3 {
+    public TLObject a;
+    public int b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public String f;
 }

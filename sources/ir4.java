@@ -1,51 +1,140 @@
 // default package
 
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
 import android.graphics.Rect;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class ir4 extends Drawable {
-    public Drawable a;
-    public float b;
-    public int c;
+    public static cmb j;
+    public static final int[] k = {7322096, 16766590, 13338331, 9367192, 16749490, 16478047};
+    public static final SparseArray l;
+    public final cmb a;
+    public LinearGradient b;
+    public int e;
+    public final Paint f;
+    public final Paint g;
+    public int[] h;
+    public final Matrix c = new Matrix();
+    public final ArrayList d = new ArrayList();
+    public int i = -1;
 
-    public final void a(int i) {
-        if (this.c != i) {
-            this.c = i;
-            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+    static {
+        SparseArray sparseArray = new SparseArray();
+        l = sparseArray;
+        sparseArray.put(7322096, new int[]{-16687423, -11814913});
+        sparseArray.put(16766590, new int[]{-1419264, -9380});
+        sparseArray.put(13338331, new int[]{-6014789, -1737985});
+        sparseArray.put(9367192, new int[]{-15617007, -6823116});
+        sparseArray.put(16749490, new int[]{-1826470, -34407});
+        sparseArray.put(16478047, new int[]{-3795707, -36532});
+    }
+
+    public ir4(int i) {
+        cmb cmbVar = j;
+        if (cmbVar == null) {
+            cmbVar = dmb.g(R.raw.topic_bubble, -1);
+            j = cmbVar;
         }
+        cmb clone = cmbVar.clone();
+        SparseArray sparseArray = clone.r;
+        this.a = clone;
+        ArrayList arrayList = clone.a;
+        arrayList.add(arrayList.get(0));
+        Paint paint = new Paint(1);
+        this.g = paint;
+        Paint paint2 = new Paint(1);
+        this.f = paint2;
+        paint2.setStrokeWidth(pl.M(1.0f));
+        paint2.setStyle(Paint.Style.STROKE);
+        sparseArray.put(1, paint);
+        sparseArray.put(2, paint2);
+        b(i);
+    }
+
+    public static int a(int i, int i2) {
+        return Math.abs(Color.blue(i) - Color.blue(i2)) + Math.abs(Color.green(i) - Color.green(i2)) + Math.abs(Color.red(i) - Color.red(i2));
+    }
+
+    public final void b(int i) {
+        int i2 = this.i;
+        if (i2 == i && i2 == -1) {
+            return;
+        }
+        this.i = i;
+        int[] iArr = k;
+        int a = a(iArr[0], i);
+        this.e = 0;
+        for (int i3 = 0; i3 < 6; i3++) {
+            int a2 = a(iArr[i3], i);
+            if (a2 < a) {
+                this.e = i3;
+                a = a2;
+            }
+        }
+        int[] iArr2 = (int[]) l.get(iArr[this.e]);
+        int[] iArr3 = wtb.I.o() ? new int[]{mo2.f(0.2f, iArr2[0], -1), mo2.f(0.2f, iArr2[1], -1)} : iArr2;
+        this.h = iArr3;
+        Paint paint = new Paint(1);
+        LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, iArr3, (float[]) null, Shader.TileMode.CLAMP);
+        this.b = linearGradient;
+        linearGradient.setLocalMatrix(this.c);
+        paint.setShader(this.b);
+        this.a.r.put(0, paint);
+        this.g.setColor(mo2.f(0.1f, iArr3[1], -1));
+        this.f.setColor(mo2.f(0.1f, iArr3[0], -16777216));
     }
 
     @Override // android.graphics.drawable.Drawable
     public final void draw(Canvas canvas) {
+        Matrix matrix = this.c;
+        matrix.reset();
+        matrix.setScale(1.0f, getBounds().height() / 100.0f);
+        this.b.setLocalMatrix(matrix);
         Rect bounds = getBounds();
-        float f = this.b;
-        Drawable drawable = this.a;
-        if (f == 1.0f) {
-            drawable.setBounds(bounds);
-        } else {
-            drawable.setBounds((int) cn9.x(bounds.width(), 2.0f, f, bounds.centerX()), (int) cn9.x(bounds.height(), 2.0f, f, bounds.centerY()), (int) z00.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) z00.B(bounds.height(), 2.0f, f, bounds.centerY()));
-        }
-        drawable.draw(canvas);
+        cmb cmbVar = this.a;
+        cmbVar.setBounds(bounds);
+        cmbVar.draw(canvas);
     }
 
     @Override // android.graphics.drawable.Drawable
-    public final ColorFilter getColorFilter() {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            return drawable.getColorFilter();
-        }
-        return null;
+    public final int getIntrinsicHeight() {
+        return pl.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return pl.M(24.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getOpacity() {
-        return -2;
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            ((View) arrayList.get(i)).invalidate();
+            i++;
+        }
     }
 
     @Override // android.graphics.drawable.Drawable
@@ -55,6 +144,5 @@ public final class ir4 extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
     }
 }

@@ -1,30 +1,22 @@
 // default package
 
 import android.net.Uri;
+import java.io.IOException;
+import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class nw6 {
-    public static final String b;
-    public final Uri a;
+public final class nw6 extends IOException {
+    public final n93 a;
+    public final Uri b;
+    public final Map c;
+    public final long d;
 
-    static {
-        String str = gic.a;
-        b = "0";
-    }
-
-    public nw6(fj4 fj4Var) {
-        this.a = (Uri) fj4Var.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            return (obj instanceof nw6) && this.a.equals(((nw6) obj).a);
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
+    public nw6(n93 n93Var, Uri uri, Map map, long j, Exception exc) {
+        super(exc);
+        this.a = n93Var;
+        this.b = uri;
+        this.c = map;
+        this.d = j;
     }
 }

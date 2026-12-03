@@ -1,35 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vc1 implements pic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dhb b;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ vc1(dhb dhbVar, byte b) {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class vc1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ehb b;
+
+    public /* synthetic */ vc1(ehb ehbVar, byte b) {
         this.a = b;
-        this.b = dhbVar;
+        this.b = ehbVar;
     }
 
-    @Override // pic
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        dhb dhbVar = this.b;
-        Integer num = (Integer) obj;
+        ehb ehbVar = this.b;
         switch (b) {
             case 0:
-                dhbVar.setPeriod(num.intValue());
-                pic picVar = dhbVar.B1;
-                if (picVar != null) {
-                    picVar.a(num);
-                    break;
-                }
+                ehbVar.n();
+                break;
+            case 1:
+                ehbVar.K0 = false;
+                ehbVar.L0 = TLObject.FLAG_31;
+                ehbVar.invalidate();
+                ehbVar.S0.setVisibility(0);
+                ehbVar.T0.setVisibility(0);
                 break;
             default:
-                pic picVar2 = dhbVar.C1;
-                if (picVar2 != null) {
-                    picVar2.a(num);
-                    break;
+                ohb ohbVar = ehbVar.S1;
+                dhb dhbVar = ohbVar.Y0;
+                if (dhbVar != null) {
+                    dhbVar.P = false;
+                    dhbVar.b();
+                    dhb dhbVar2 = ohbVar.Y0;
+                    dhbVar2.m(0L);
+                    hyb hybVar = dhbVar2.G;
+                    if (hybVar != null) {
+                        hybVar.setProgress(0L);
+                        break;
+                    }
                 }
                 break;
         }

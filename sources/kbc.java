@@ -1,30 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class kbc implements nsa {
-    public int a;
-    public boolean b;
-    public final /* synthetic */ lbc c;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public kbc(lbc lbcVar) {
-        this.c = lbcVar;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class kbc extends fd9 {
+    public final /* synthetic */ byte a = 0;
+    public int b;
+    public final /* synthetic */ Object c;
+
+    public kbc(zn0 zn0Var, int i) {
+        this.c = zn0Var;
+        this.b = i;
     }
 
-    @Override // nsa
-    public final void M(int i, boolean z) {
-        if (this.a == i && this.b == z) {
-            return;
+    @Override // fd9
+    public final void a(RecyclerView recyclerView, int i) {
+        tzc tzcVar;
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    this.b = 0;
+                    break;
+                }
+                break;
+            default:
+                if (i == 1 && (tzcVar = ((ywc) ((zn0) this.c).c).o0) != null) {
+                    tzcVar.a();
+                    break;
+                }
+                break;
         }
-        this.a = i;
-        this.b = z;
-        if (i > ol.M(20.0f)) {
-            lbc lbcVar = this.c;
-            if (lbcVar.r0) {
-                return;
-            }
-            lbcVar.y0.p0 = false;
-            lbcVar.r0 = true;
+    }
+
+    @Override // fd9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                nbc nbcVar = (nbc) obj;
+                bcc bccVar = nbcVar.j1;
+                this.b += i2;
+                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > pl.M(96.0f)) {
+                    View findFocus = bccVar.findFocus();
+                    if (findFocus == null) {
+                        findFocus = bccVar;
+                    }
+                    pl.v1(findFocus);
+                }
+                if (i2 != 0 && bccVar.c()) {
+                    nbcVar.k1 = bccVar.getContentTopOffset();
+                    nbcVar.b.invalidate();
+                    break;
+                }
+                break;
+            default:
+                int i3 = this.b;
+                ywc ywcVar = (ywc) ((zn0) obj).c;
+                if (i3 != 0) {
+                    recyclerView.post(new gvc(ywcVar, (byte) 9));
+                    break;
+                } else {
+                    ywcVar.I0();
+                    break;
+                }
         }
+    }
+
+    public kbc(nbc nbcVar) {
+        this.c = nbcVar;
     }
 }

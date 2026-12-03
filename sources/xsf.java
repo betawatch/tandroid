@@ -108,7 +108,7 @@ public abstract class xsf {
             f = new HashMap();
             k = new Object();
             l = false;
-            contentResolver.registerContentObserver(a, true, new pe1(null, (byte) 1));
+            contentResolver.registerContentObserver(a, true, new qe1(null, (byte) 1));
             return;
         }
         if (atomicBoolean.getAndSet(false)) {

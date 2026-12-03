@@ -7,7 +7,7 @@ import java.util.Collection;
 import java.util.RandomAccess;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class grf extends sof implements RandomAccess, iqf, wrf {
     public static final grf d = new grf(new long[0], 0, false);
@@ -26,7 +26,7 @@ public final class grf extends sof implements RandomAccess, iqf, wrf {
         long longValue = ((Long) obj).longValue();
         h();
         if (i < 0 || i > (i2 = this.c)) {
-            xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
+            yt3.g(a10.h(i, this.c, "Index:", ", Size:"));
             return;
         }
         int i3 = i + 1;
@@ -34,7 +34,7 @@ public final class grf extends sof implements RandomAccess, iqf, wrf {
         if (i2 < jArr.length) {
             System.arraycopy(jArr, i, jArr, i3, i2 - i);
         } else {
-            long[] jArr2 = new long[my6.y(i2, 3, 2, 1)];
+            long[] jArr2 = new long[x07.y(i2, 3, 2, 1)];
             System.arraycopy(jArr, 0, jArr2, 0, i);
             System.arraycopy(this.b, i, jArr2, i3, this.c - i);
             this.b = jArr2;
@@ -118,7 +118,7 @@ public final class grf extends sof implements RandomAccess, iqf, wrf {
 
     public final void i(int i) {
         if (i < 0 || i >= this.c) {
-            xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
+            yt3.g(a10.h(i, this.c, "Index:", ", Size:"));
         }
     }
 
@@ -155,7 +155,7 @@ public final class grf extends sof implements RandomAccess, iqf, wrf {
     public final void removeRange(int i, int i2) {
         h();
         if (i2 < i) {
-            xt3.g("toIndex < fromIndex");
+            yt3.g("toIndex < fromIndex");
             return;
         }
         long[] jArr = this.b;
@@ -185,7 +185,7 @@ public final class grf extends sof implements RandomAccess, iqf, wrf {
         if (i >= this.c) {
             return new grf(Arrays.copyOf(this.b, i), this.c, true);
         }
-        yf8.d();
+        zf8.d();
         return null;
     }
 
@@ -196,7 +196,7 @@ public final class grf extends sof implements RandomAccess, iqf, wrf {
         int i = this.c;
         long[] jArr = this.b;
         if (i == jArr.length) {
-            long[] jArr2 = new long[my6.y(i, 3, 2, 1)];
+            long[] jArr2 = new long[x07.y(i, 3, 2, 1)];
             System.arraycopy(jArr, 0, jArr2, 0, i);
             this.b = jArr2;
             jArr = jArr2;

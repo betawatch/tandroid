@@ -1,16 +1,31 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class vd0 {
-    public static final /* synthetic */ AtomicIntegerFieldUpdater b = AtomicIntegerFieldUpdater.newUpdater(vd0.class, "notCompletedCount$volatile");
-    public final rf3[] a;
-    private volatile /* synthetic */ int notCompletedCount$volatile;
+public final class vd0 implements sb1 {
+    public final ud0[] a;
 
-    public vd0(rf3[] rf3VarArr) {
-        this.a = rf3VarArr;
-        this.notCompletedCount$volatile = rf3VarArr.length;
+    public vd0(ud0[] ud0VarArr) {
+        this.a = ud0VarArr;
+    }
+
+    @Override // sb1
+    public final void a(Throwable th) {
+        b();
+    }
+
+    public final void b() {
+        for (ud0 ud0Var : this.a) {
+            gr3 gr3Var = ud0Var.f;
+            if (gr3Var == null) {
+                qv5.e("handle");
+                throw null;
+            }
+            gr3Var.dispose();
+        }
+    }
+
+    public final String toString() {
+        return "DisposeHandlersOnCancel[" + this.a + ']';
     }
 }

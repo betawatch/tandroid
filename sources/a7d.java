@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public final class a7d {
-    public final int a;
-    public final long b;
-    public final long c;
-    public long d;
-    public int f;
-    public int e = 30;
-    public final z6d g = new z6d(this, (byte) 0);
+    public final ArrayList a = new ArrayList();
 
-    public a7d(long j, int i, long j2) {
-        this.a = i;
-        this.b = j;
-        this.c = j2;
+    public final synchronized boolean a(int i, int i2, boolean z) {
+        int i3 = 0;
+        while (true) {
+            if (i3 >= this.a.size()) {
+                break;
+            }
+            int[] iArr = (int[]) this.a.get(i3);
+            if (iArr[0] != i) {
+                i3++;
+            } else {
+                if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
+                    return false;
+                }
+                this.a.remove(i3);
+            }
+        }
+        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
+        while (this.a.size() > 4) {
+            ArrayList arrayList = this.a;
+            arrayList.remove(arrayList.size() - 1);
+        }
+        return true;
     }
 }

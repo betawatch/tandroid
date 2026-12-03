@@ -2,7 +2,7 @@
 
 import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class pze {
     public static long a(long j, long j2) {
@@ -10,7 +10,7 @@ public abstract class pze {
         if (((j ^ j2) < 0) || ((j ^ j3) >= 0)) {
             return j3;
         }
-        throw new ArithmeticException(my6.p(np8.o(j, "overflow: checkedAdd(", ", "), j2, ")"));
+        throw new ArithmeticException(x07.p(op8.o(j, "overflow: checkedAdd(", ", "), j2, ")"));
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -22,7 +22,7 @@ public abstract class pze {
             return j3;
         }
         int i = ((int) ((j ^ j2) >> 63)) | 1;
-        switch (wl6.a[roundingMode.ordinal()]) {
+        switch (yl6.a[roundingMode.ordinal()]) {
             case 1:
                 vze.b(j4 == 0);
                 return j3;
@@ -54,7 +54,7 @@ public abstract class pze {
                 }
                 return j3 + i;
             default:
-                u95.g();
+                w95.h();
                 return 0L;
         }
     }

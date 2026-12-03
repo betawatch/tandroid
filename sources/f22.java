@@ -1,661 +1,88 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class f22 extends osa {
-    public int q0;
-    public boolean r0;
-    public float s0;
-    public final Paint t0;
-    public final /* synthetic */ w22 u0;
+public final class f22 implements t42 {
+    public final /* synthetic */ x22 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f22(w22 w22Var, Context context) {
-        super(context, null);
-        this.u0 = w22Var;
-        this.t0 = new Paint();
+    public f22(x22 x22Var) {
+        this.a = x22Var;
     }
 
-    @Override // osa
-    public final int R() {
-        vy vyVar = this.u0.T;
-        int max = Math.max(0, vyVar.g - vyVar.e);
-        int i = max >= ol.M(20.0f) ? max : 0;
-        this.f = i;
-        return i;
+    @Override // t42
+    public final void T() {
+        this.a.J0(true);
     }
 
-    @Override // osa, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        w22 w22Var;
-        rtb rtbVar;
-        float f;
-        rtb rtbVar2;
-        int max;
-        int measuredHeight;
-        int i;
-        RectF rectF;
-        int i2;
-        int i3;
-        w22 w22Var2 = this.u0;
-        int i4 = w22Var2.w;
-        gm0 gm0Var = w22Var2.J1;
-        rtb rtbVar3 = w22Var2.a;
-        if (w22Var2.H1 != null) {
-            xy xyVar = w22Var2.f3;
-            if (xyVar.x) {
-                float M = ol.M(1.0f) + xyVar.u;
-                w22Var2.e(xyVar.h, -xyVar.c, xyVar.i, M, canvas);
-                if (xyVar.v > 0.0f) {
-                    int M2 = ol.M(24.0f);
-                    float f2 = M2;
-                    w22Var2.e(xyVar.h, M, r2 + M2, xyVar.u + f2, canvas);
-                    w22Var2.e(r2 - M2, M, xyVar.i, xyVar.u + f2, canvas);
-                }
-                canvas2 = canvas;
-            } else {
-                w22Var2.e(xyVar.h, -xyVar.c, xyVar.i, ol.M(45.0f) + xyVar.e, canvas);
-                canvas2 = canvas;
-            }
-            w22Var = w22Var2;
-            float f3 = 1.0f - w22Var.g4;
-            ly lyVar = w22Var.b4;
-            xy xyVar2 = w22Var.f3;
-            int measuredWidth = getMeasuredWidth();
-            int v0 = wtb.v0(wtb.zj, rtbVar3);
-            RectF rectF2 = w22Var.q4 ? w22Var.o4 : null;
-            RectF rectF3 = lyVar.e;
-            int i5 = lyVar.b;
-            f = 0.0f;
-            Paint paint = lyVar.d;
-            int round = Math.round(xyVar2.u);
-            if (rectF2 == null) {
-                lyVar.b(canvas2, xyVar2, measuredWidth, round);
-                i2 = v0;
-                i3 = round;
-                i = i5;
-                rtbVar = rtbVar3;
-                rectF = rectF3;
-            } else {
-                float w = cn9.w(45.0f, xyVar2.e, i5);
-                float f4 = round - i5;
-                float f5 = measuredWidth;
-                i = i5;
-                RectF rectF4 = rectF2;
-                rtbVar = rtbVar3;
-                rectF = rectF3;
-                i2 = v0;
-                i3 = round;
-                lyVar.c(canvas2, xyVar2, measuredWidth, i3, 0.0f, f4, f5, rectF2.top);
-                canvas2 = canvas;
-                lyVar.c(canvas2, xyVar2, measuredWidth, i3, 0.0f, rectF4.bottom, f5, w);
-                lyVar.c(canvas2, xyVar2, measuredWidth, i3, 0.0f, rectF4.top, rectF4.left, rectF4.bottom);
-                lyVar.c(canvas2, xyVar2, measuredWidth, i3, rectF4.right, rectF4.top, f5, rectF4.bottom);
-            }
-            int alpha = (int) (Color.alpha(i2) * f3 * xyVar2.v);
-            if (alpha > 0) {
-                float M3 = ol.M(20.0f) + (i3 - i);
-                int M4 = ol.M(36.0f);
-                rectF.set((measuredWidth - M4) / 2.0f, M3, (measuredWidth + M4) / 2.0f, ol.M(4.0f) + M3);
-                paint.setColor(i2);
-                paint.setAlpha(alpha);
-                canvas2.drawRoundRect(rectF, ol.M(2.0f), ol.M(2.0f), paint);
-            }
-        } else {
-            canvas2 = canvas;
-            w22Var = w22Var2;
-            rtbVar = rtbVar3;
-            f = 0.0f;
-        }
-        super.dispatchDraw(canvas);
-        if (gm0Var != null && w22Var.H.w > 0) {
-            nw3 j0 = w22Var.j0();
-            r44 emojiView = (j0 == null || !j0.e) ? null : j0.getEmojiView();
-            if (emojiView != null && ((!emojiView.isLaidOut() || emojiView.getHeight() <= 0) && (measuredHeight = (int) (getMeasuredHeight() - w22Var.a0)) < getMeasuredHeight())) {
-                canvas2.save();
-                gm0Var.setBounds(i4, measuredHeight, getMeasuredWidth() - i4, getMeasuredHeight());
-                canvas2.clipPath(gm0Var.m());
-                gm0Var.draw(canvas2);
-                canvas2.restore();
-            }
-        }
-        int i6 = w22Var.T.e;
-        if (gm0Var == null || i6 <= 0 || ol.R0(i6) <= f) {
+    @Override // t42
+    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        x22 x22Var = this.a;
+        t42 t42Var = x22Var.Y0;
+        if (t42Var != null) {
+            t42Var.l(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
             return;
         }
-        int i7 = 0;
-        while (i7 < 2) {
-            nw3 nw3Var = i7 == 0 ? w22Var.N1 : w22Var.Y1;
-            r44 emojiView2 = nw3Var != null ? nw3Var.getEmojiView() : null;
-            if (emojiView2 == null || emojiView2.getVisibility() != 0 || (max = Math.max(getMeasuredHeight() - i6, (int) emojiView2.getY())) >= getMeasuredHeight()) {
-                rtbVar2 = rtbVar;
-            } else {
-                rtbVar2 = rtbVar;
-                int p1 = wtb.p1(ol.R0(i6), wtb.v0(wtb.zf, rtbVar2));
-                Paint paint2 = this.t0;
-                paint2.setColor(p1);
-                canvas2.save();
-                gm0Var.setBounds(i4, (int) emojiView2.getY(), getMeasuredWidth() - i4, getMeasuredHeight());
-                canvas2.clipPath(gm0Var.m());
-                canvas.drawRect(i4, max, getMeasuredWidth() - i4, getMeasuredHeight(), paint2);
-                canvas.restore();
-            }
-            i7++;
-            canvas2 = canvas;
-            rtbVar = rtbVar2;
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        w22 w22Var = this.u0;
-        int i = w22Var.w;
-        ara araVar = w22Var.h2;
-        xy xyVar = w22Var.f3;
-        gm0 gm0Var = w22Var.J1;
-        if (view instanceof k22) {
-            if (view.getAlpha() <= 0.0f) {
-                return false;
-            }
-            if (!xyVar.m) {
-                return super.drawChild(canvas, view, j);
-            }
-            canvas.save();
-            w22Var.b4.a(canvas, xyVar);
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
-        }
-        if (view != w22Var.g2 && view != araVar) {
-            if (!(view instanceof r44) || gm0Var == null) {
-                return super.drawChild(canvas, view, j);
-            }
-            canvas.save();
-            gm0Var.setBounds(i, (int) view.getY(), getMeasuredWidth() - i, getMeasuredHeight());
-            canvas.clipPath(gm0Var.m());
-            gm0Var.draw(canvas);
-            boolean drawChild2 = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild2;
-        }
-        float alpha = view.getAlpha();
-        if (alpha <= 0.0f) {
-            return false;
-        }
-        if (alpha >= 1.0f || view == araVar) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        canvas.clipRect(view.getX(), (xyVar.u - w22Var.s) + ol.M(20.0f), view.getX() + view.getWidth(), view.getY() + view.getHeight());
-        boolean drawChild3 = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild3;
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        w22 w22Var = this.u0;
-        if (!w22Var.H1.u(motionEvent)) {
-            if (motionEvent.getAction() == 0 && w22Var.f3.b[0] != 0) {
-                if (w22Var.n(getX() + motionEvent.getX(), getY() + motionEvent.getY())) {
-                    if (w22Var.H1.y()) {
-                        w22Var.dismiss();
-                    }
-                }
-            }
-            return super.onInterceptTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:33:0x009d  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00c4  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x00d5  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0119  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x00eb  */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x0106  */
-    /* JADX WARN: Removed duplicated region for block: B:92:0x00b4  */
-    @Override // osa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        t12 t12Var;
-        w12 w12Var;
-        View[] g0;
-        int i11 = this.q0;
-        int i12 = i3 - i;
-        w22 w22Var = this.u0;
-        if (i11 != i12) {
-            this.q0 = i12;
-            qy1 qy1Var = w22Var.m1;
-            if (qy1Var != null && !qy1Var.u0) {
-                qy1Var.dismiss();
-            }
-        }
-        int childCount = getChildCount();
-        if (Build.VERSION.SDK_INT >= 29) {
-            w22Var.k3.set(i, i2, i3, i4);
-            setSystemGestureExclusionRects(w22Var.j3);
-        }
-        for (int i13 = 0; i13 < childCount; i13++) {
-            View childAt = getChildAt(i13);
-            if (childAt.getVisibility() != 8) {
-                vy vyVar = w22Var.T;
-                int i14 = vyVar.c;
-                int i15 = vyVar.e;
-                if (childAt instanceof k22) {
-                    k22 k22Var = (k22) childAt;
-                    if (k22Var.r) {
-                        i14 = 0;
-                    }
-                    if (k22Var.n) {
-                        i15 = 0;
-                    }
-                }
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int measuredWidth = childAt.getMeasuredWidth();
-                int measuredHeight = childAt.getMeasuredHeight();
-                int i16 = layoutParams.gravity;
-                if (i16 == -1) {
-                    i16 = 51;
-                }
-                int i17 = i16 & ds7.w1;
-                int i18 = i16 & 7;
-                if (i18 == 1) {
-                    i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;
-                    i6 = layoutParams.rightMargin;
-                } else if (i18 != 5) {
-                    i7 = getPaddingLeft() + layoutParams.leftMargin;
-                    if (i17 == 16) {
-                        if (i17 == 48) {
-                            i10 = layoutParams.topMargin + i14;
-                        } else if (i17 != 80) {
-                            i10 = layoutParams.topMargin;
-                        } else {
-                            i8 = ig4.f(i4, i15, i2, measuredHeight);
-                            i9 = layoutParams.bottomMargin;
-                        }
-                        if (childAt != w22Var.g2 || childAt == w22Var.h2 || childAt == w22Var.e1 || childAt == w22Var.k2) {
-                            i10 = 0;
-                        }
-                        t12Var = w22Var.N1;
-                        if ((t12Var != null || !t12Var.n(childAt)) && ((w12Var = w22Var.Y1) == null || !w12Var.n(childAt))) {
-                            for (k22 k22Var2 : w22Var.F1) {
-                                if (k22Var2 == null || k22Var2.getOwnEmojiPanelView() != childAt) {
-                                }
-                            }
-                            if (childAt == w22Var.G4 && w22Var.h1) {
-                                i10 = w22Var.T.c + w22Var.N0();
-                            }
-                            g0 = w22Var.g0();
-                            if (g0 != null) {
-                                int length = g0.length;
-                                int i19 = 0;
-                                while (true) {
-                                    if (i19 >= length) {
-                                        break;
-                                    }
-                                    if (g0[i19] == childAt) {
-                                        q12 q12Var = w22Var.B2;
-                                        s22 s22Var = w22Var.o3;
-                                        i10 -= childAt == q12Var ? s22Var.b : s22Var.a;
-                                    } else {
-                                        i19++;
-                                    }
-                                }
-                            }
-                            childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
-                        }
-                        i10 = getMeasuredHeight() - childAt.getMeasuredHeight();
-                        g0 = w22Var.g0();
-                        if (g0 != null) {
-                        }
-                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
-                    } else {
-                        i8 = ((((i4 - i15) - i2) - measuredHeight) / 2) + layoutParams.topMargin;
-                        i9 = layoutParams.bottomMargin;
-                    }
-                    i10 = i8 - i9;
-                    if (childAt != w22Var.g2) {
-                    }
-                    i10 = 0;
-                    t12Var = w22Var.N1;
-                    if (t12Var != null) {
-                    }
-                    while (r11 < r10) {
-                    }
-                    if (childAt == w22Var.G4) {
-                        i10 = w22Var.T.c + w22Var.N0();
-                    }
-                    g0 = w22Var.g0();
-                    if (g0 != null) {
-                    }
-                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
-                } else {
-                    i5 = ((i12 - measuredWidth) - layoutParams.rightMargin) - getPaddingRight();
-                    i6 = w22Var.w;
-                }
-                i7 = i5 - i6;
-                if (i17 == 16) {
-                }
-                i10 = i8 - i9;
-                if (childAt != w22Var.g2) {
-                }
-                i10 = 0;
-                t12Var = w22Var.N1;
-                if (t12Var != null) {
-                }
-                while (r11 < r10) {
-                }
-                if (childAt == w22Var.G4) {
-                }
-                g0 = w22Var.g0();
-                if (g0 != null) {
-                }
-                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
-            }
-        }
-        S();
-        w22Var.q1(w22Var.H1, 0);
-        w22Var.q1(w22Var.I1, 0);
-        if (w22Var.v3) {
-            w22Var.h1(w22Var.x0());
-        }
-        if (w22Var.h1) {
-            w22Var.l1();
-        }
-        w22Var.n1(w22Var.a0);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:108:0x01ac  */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x0120  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x0143  */
-    @Override // android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        boolean z;
-        int max;
-        f22 f22Var;
-        f22 f22Var2 = this;
-        w22 w22Var = f22Var2.u0;
-        k22[] k22VarArr = w22Var.F1;
-        boolean z2 = w22Var.l1;
-        s22 s22Var = w22Var.o3;
-        int i6 = w22Var.w;
-        int size = f22Var2.getLayoutParams().height > 0 ? f22Var2.getLayoutParams().height : View.MeasureSpec.getSize(i2);
-        int i7 = 1;
-        boolean z3 = false;
-        if (!z2) {
-            f22Var2.r0 = true;
-            f22Var2.setPadding(i6, 0, i6, 0);
-            f22Var2.r0 = false;
-        }
-        int size2 = View.MeasureSpec.getSize(i) - (i6 << 1);
-        f22Var2.r0 = true;
-        int min = (int) (size2 / Math.min(4.5f, w22Var.E2.b()));
-        if (w22Var.c3 != min) {
-            w22Var.c3 = min;
-            ol.d3(new ap1(f22Var2, (byte) 21));
-        }
-        f22Var2.r0 = false;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-        int size3 = View.MeasureSpec.getSize(i);
-        int size4 = View.MeasureSpec.getSize(makeMeasureSpec);
-        f22Var2.setMeasuredDimension(size3, size4);
-        w12 w12Var = w22Var.Y1;
-        t12 t12Var = w22Var.N1;
-        int i8 = size3 - (i6 << 1);
-        Object[] objArr = !w22Var.k() && w22Var.H.w == 0 && Math.abs(w22Var.a0 - ((float) w22Var.r0())) < 1.0f;
-        if (objArr != false && !t12Var.N && !t12Var.e && !t12Var.O) {
-            f22Var2.r0 = true;
-            t12Var.k();
-            f22Var2.r0 = false;
-        }
-        if (objArr != false && !w12Var.N && !w12Var.e && !w12Var.O) {
-            f22Var2.r0 = true;
-            w12Var.k();
-            f22Var2.r0 = false;
-        }
-        f22Var2.r0 = true;
-        for (k22 k22Var : k22VarArr) {
-            if (k22Var != null) {
-                k22Var.n();
-            }
-        }
-        f22Var2.r0 = false;
-        if (!w22Var.s3 && (f22Var = w22Var.d) != null) {
-            w22Var.s3 = true;
-            f22Var.post(w22Var.t3);
-        }
-        int max2 = Math.max(w22Var.T.e, s22Var.c) + (w22Var.G ? w22Var.H1.getOwnEmojiSearchPadding() : 0);
-        f22Var2.r0 = true;
-        int i9 = 0;
-        while (i9 < 2) {
-            k22 k22Var2 = i9 == 0 ? w22Var.H1 : w22Var.I1;
-            if (k22Var2 == null) {
-                z = z3;
-            } else {
-                int imeMode = k22Var2.getImeMode();
-                if (imeMode != i7) {
-                    if (imeMode == 2) {
-                        i5 = s22Var.d;
-                        if (k22Var2.n) {
-                            z = false;
-                            k22Var2.f = w22Var.T.e;
-                            k22Var2.h = 0;
-                        } else {
-                            k22Var2.f = ol.M(62.0f) + (i5 > 0 ? 0 : max2);
-                            if (i5 > 0) {
-                                z = false;
-                                max = 0;
-                            } else {
-                                z = false;
-                                max = Math.max(0, s22Var.c - w22Var.T.e);
-                            }
-                            k22Var2.h = max;
-                        }
-                        k22Var2.N(i8, size4 - i5);
-                    }
-                    i5 = 0;
-                    if (k22Var2.n) {
-                    }
-                    k22Var2.N(i8, size4 - i5);
-                } else {
-                    if (w22Var.x0()) {
-                        i5 = w22Var.b0;
-                        if (i5 < 0) {
-                            i5 = w22Var.T.g;
-                        }
-                        if (k22Var2.n) {
-                        }
-                        k22Var2.N(i8, size4 - i5);
-                    }
-                    i5 = 0;
-                    if (k22Var2.n) {
-                    }
-                    k22Var2.N(i8, size4 - i5);
-                }
-            }
-            i9++;
-            z3 = z;
-            i7 = 1;
-        }
-        boolean z4 = z3;
-        f22Var2.r0 = z4;
-        int childCount = f22Var2.getChildCount();
-        int i10 = z4 ? 1 : 0;
-        while (i10 < childCount) {
-            View childAt = f22Var2.getChildAt(i10);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                if (childAt == w22Var.e1 || childAt == w22Var.k2) {
-                    i3 = i8;
-                    measureChildWithMargins(childAt, i, 0, makeMeasureSpec, 0);
-                } else {
-                    vy vyVar = w22Var.T;
-                    int i11 = vyVar.c;
-                    int i12 = vyVar.e;
-                    if (childAt instanceof k22) {
-                        k22 k22Var3 = (k22) childAt;
-                        if (k22Var3.r) {
-                            i11 = 0;
-                        }
-                        if (k22Var3.n) {
-                            i12 = 0;
-                        }
-                        int imeMode2 = k22Var3.getImeMode();
-                        if (imeMode2 != 1) {
-                            if (imeMode2 == 2) {
-                                i4 = s22Var.d;
-                                if (i4 > 0) {
-                                    i12 = i4;
-                                }
-                            }
-                            i4 = 0;
-                            if (i4 > 0) {
-                            }
-                        } else {
-                            if (w22Var.x0()) {
-                                i4 = w22Var.b0;
-                                if (i4 < 0) {
-                                    i4 = w22Var.T.g;
-                                }
-                                if (i4 > 0) {
-                                }
-                            }
-                            i4 = 0;
-                            if (i4 > 0) {
-                            }
-                        }
-                    }
-                    if ((t12Var == null || !t12Var.n(childAt)) && (w12Var == null || !w12Var.n(childAt))) {
-                        int length = k22VarArr.length;
-                        int i13 = 0;
-                        while (i13 < length) {
-                            k22 k22Var4 = k22VarArr[i13];
-                            int i14 = length;
-                            if (k22Var4 == null || k22Var4.getOwnEmojiPanelView() != childAt) {
-                                i13++;
-                                length = i14;
-                            }
-                        }
-                        int i15 = i11 + i12;
-                        i3 = i8;
-                        measureChildWithMargins(childAt, i, 0, makeMeasureSpec, i15);
-                    }
-                    if (t12Var.n(childAt) || w12Var.n(childAt)) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(i8, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
-                    } else if (z2) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(i8, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + size4, TLObject.FLAG_30));
-                    } else if (!ol.E && !w22Var.m()) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(i8, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
-                    } else if (w22Var.m()) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(i8, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(200.0f), getPaddingTop() + (size4 - w22Var.T.c)), TLObject.FLAG_30));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(i8, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (size4 - w22Var.T.c), TLObject.FLAG_30));
-                    }
-                }
-                i10++;
-                f22Var2 = this;
-                i8 = i3;
-            }
-            i3 = i8;
-            i10++;
-            f22Var2 = this;
-            i8 = i3;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        w22 w22Var = this.u0;
-        gm0 gm0Var = w22Var.J1;
-        if (gm0Var != null) {
-            vy vyVar = w22Var.T;
-            gm0Var.u(ol.M(29.0f), ol.M(29.0f), vyVar.i, vyVar.h, true);
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        w22 w22Var = this.u0;
-        if (w22Var.H1.u(motionEvent)) {
-            return true;
-        }
-        return !w22Var.N && super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.r0) {
+        Object obj = x22Var.k1;
+        if (obj instanceof t42) {
+            ((t42) obj).l(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
             return;
         }
-        super.requestLayout();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        w22 w22Var = this.u0;
-        q12 q12Var = w22Var.B2;
-        xy xyVar = w22Var.f3;
-        byte b = w22Var.E;
-        if (b == 0) {
-            this.s0 = f;
-        }
-        if (b == 1) {
-            xyVar.t = Math.max(0.0f, -f);
-        } else if (w22Var.U3 == null) {
-            xyVar.t = 0.0f;
-        }
-        if (w22Var.E == 1) {
-            k22 k22Var = w22Var.H1;
-            if (f < 0.0f) {
-                k22Var.setTranslationY(f);
-                q12Var.setTranslationY(0.0f);
-                f = 0.0f;
-            } else {
-                k22Var.setTranslationY(0.0f);
-                q12Var.setTranslationY(((f / this.s0) * q12Var.getMeasuredHeight()) + (-f));
+        if (obj instanceof b68) {
+            b68 b68Var = (b68) obj;
+            ArrayList arrayList4 = new ArrayList();
+            int size = arrayList.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                cda cdaVar = new cda();
+                cdaVar.c = (String) arrayList.get(i2);
+                arrayList4.add(cdaVar);
             }
-            w22Var.d.invalidate();
-        }
-        super.setTranslationY(f + w22Var.E1);
-        if (w22Var.E != 1) {
-            w22Var.H1.t();
+            b68Var.J1(arrayList4);
         }
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
+    @Override // t42
+    public final void n(ArrayList arrayList, boolean z, int i, long j) {
+        x22 x22Var = this.a;
+        t42 t42Var = x22Var.Y0;
+        if (t42Var != null) {
+            t42Var.n(arrayList, z, i, j);
+            return;
+        }
+        e eVar = x22Var.k1;
+        if (eVar instanceof cw1) {
+            ((cw1) eVar).n(arrayList, z, i, j);
+        } else if (eVar instanceof b68) {
+            ((b68) eVar).J1(arrayList);
+        }
     }
 
-    @Override // osa
-    public final void I(Canvas canvas, float f, Rect rect, Paint paint, boolean z) {
+    @Override // t42
+    public final void z() {
+        x22 x22Var = this.a;
+        t42 t42Var = x22Var.Y0;
+        if (t42Var != null) {
+            t42Var.z();
+            return;
+        }
+        Object obj = x22Var.k1;
+        if (obj instanceof t42) {
+            ((t42) obj).z();
+            return;
+        }
+        if (obj instanceof b68) {
+            b68 b68Var = (b68) obj;
+            try {
+                Intent intent = new Intent("android.intent.action.GET_CONTENT");
+                intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
+                intent.setType("*/*");
+                b68Var.startActivityForResult(intent, 21);
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
     }
 }

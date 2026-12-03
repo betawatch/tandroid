@@ -1,20 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class n60 implements wv7 {
+public final class n60 implements xv7 {
     public static final n60 a = new n60();
-    public static final kd4 b = kd4.c("arch");
-    public static final kd4 c = kd4.c("libraryName");
-    public static final kd4 d = kd4.c("buildId");
+    public static final ld4 b = ld4.c("networkType");
+    public static final ld4 c = ld4.c("mobileSubtype");
 
-    @Override // o54
+    @Override // p54
     public final void a(Object obj, Object obj2) {
-        x03 x03Var = (x03) obj;
-        xv7 xv7Var = (xv7) obj2;
-        xv7Var.a(b, ((d90) x03Var).a);
-        d90 d90Var = (d90) x03Var;
-        xv7Var.a(c, d90Var.b);
-        xv7Var.a(d, d90Var.c);
+        jp7 jp7Var = (jp7) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, ((db0) jp7Var).a);
+        yv7Var.a(c, ((db0) jp7Var).b);
     }
 }

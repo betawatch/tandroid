@@ -1,36 +1,33 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class dj5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ float[] a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ ej5 e;
+public final class dj5 extends x0b {
+    public final /* synthetic */ gj5 r;
 
-    public dj5(ej5 ej5Var, float[] fArr, float f, float f2, boolean z) {
-        this.e = ej5Var;
-        this.a = fArr;
-        this.b = f;
-        this.c = f2;
-        this.d = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dj5(gj5 gj5Var, Context context) {
+        super(context);
+        this.r = gj5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        float[] fArr = this.a;
-        float f = 1.0f - fArr[0];
-        fArr[0] = 1.0f;
-        this.e.a.b.l = ol.S1(this.b, this.c, 1.0f);
-        pv4 pv4Var = this.e.a.b;
-        pv4Var.f = (f * 360.0f * (this.d ? 1 : -1)) + pv4Var.f;
-        this.e.a.b.b();
-        ej5 ej5Var = this.e;
-        ej5Var.a(ej5Var.a.b.l);
-        this.e.a.j(750L);
+    @Override // x0b, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.r.b.setPaused(false);
+    }
+
+    @Override // x0b, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.r.b.setPaused(true);
+    }
+
+    @Override // x0b, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - pl.M(52.0f));
     }
 }

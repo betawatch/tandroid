@@ -1,7 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.Iterator;
+import java.util.Map;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface v8c {
-    Object apply(Object obj);
+public abstract class v8c implements Iterator {
+    public final Iterator a;
+
+    public v8c(Iterator it) {
+        it.getClass();
+        this.a = it;
+    }
+
+    public Object a(Object obj) {
+        return ((Map.Entry) obj).getValue();
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.a.hasNext();
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        return a(this.a.next());
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        this.a.remove();
+    }
 }

@@ -1,46 +1,50 @@
 // default package
 
-import android.text.Editable;
-import android.text.method.KeyListener;
-import android.text.method.MetaKeyKeyListener;
-import android.view.KeyEvent;
-import android.view.View;
+import android.text.InputFilter;
+import android.text.Spanned;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class sz3 implements KeyListener {
-    public final KeyListener a;
+public final class sz3 implements InputFilter {
+    public final TextView a;
+    public rz3 b;
 
-    public sz3(KeyListener keyListener) {
-        this.a = keyListener;
+    public sz3(TextView textView) {
+        this.a = textView;
     }
 
-    @Override // android.text.method.KeyListener
-    public final void clearMetaKeyState(View view, Editable editable, int i) {
-        this.a.clearMetaKeyState(view, editable, i);
-    }
-
-    @Override // android.text.method.KeyListener
-    public final int getInputType() {
-        return this.a.getInputType();
-    }
-
-    @Override // android.text.method.KeyListener
-    public final boolean onKeyDown(View view, Editable editable, int i, KeyEvent keyEvent) {
-        if (!(i != 67 ? i != 112 ? false : aj2.s(editable, keyEvent, true) : aj2.s(editable, keyEvent, false))) {
-            return this.a.onKeyDown(view, editable, i, keyEvent);
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0016, code lost:
+    
+        if (r1 != 3) goto L24;
+     */
+    @Override // android.text.InputFilter
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        TextView textView = this.a;
+        if (!textView.isInEditMode()) {
+            int b = kz3.a().b();
+            if (b != 0) {
+                if (b == 1) {
+                    if ((i4 != 0 || i3 != 0 || spanned.length() != 0 || charSequence != textView.getText()) && charSequence != null) {
+                        if (i != 0 || i2 != charSequence.length()) {
+                            charSequence = charSequence.subSequence(i, i2);
+                        }
+                        return kz3.a().e(0, charSequence.length(), charSequence);
+                    }
+                }
+            }
+            kz3 a = kz3.a();
+            rz3 rz3Var = this.b;
+            if (rz3Var == null) {
+                rz3Var = new rz3(textView, this);
+                this.b = rz3Var;
+            }
+            a.f(rz3Var);
+            return charSequence;
         }
-        MetaKeyKeyListener.adjustMetaAfterKeypress(editable);
-        return true;
-    }
-
-    @Override // android.text.method.KeyListener
-    public final boolean onKeyOther(View view, Editable editable, KeyEvent keyEvent) {
-        return this.a.onKeyOther(view, editable, keyEvent);
-    }
-
-    @Override // android.text.method.KeyListener
-    public final boolean onKeyUp(View view, Editable editable, int i, KeyEvent keyEvent) {
-        return this.a.onKeyUp(view, editable, i, keyEvent);
+        return charSequence;
     }
 }

@@ -13,17 +13,17 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public class ShareActivity extends Activity {
     public static final /* synthetic */ int b = 0;
-    public yja a;
+    public zja a;
 
     @Override // android.app.Activity
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
-        ol.v(this, getResources().getConfiguration());
-        ol.s3(getWindow());
+        pl.v(this, getResources().getConfiguration());
+        pl.t3(getWindow());
         requestWindowFeature(1);
         setTheme(R.style.Theme_TMessages_Transparent);
         super.onCreate(bundle);
@@ -56,16 +56,16 @@ public class ShareActivity extends Activity {
         TLdeserialize.readAttachPath(serializedData, 0L);
         serializedData.cleanup();
         String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-        s87 s87Var = new s87(xgc.t0, TLdeserialize, false, true);
-        s87Var.k.with_my_score = true;
+        u87 u87Var = new u87(ygc.t0, TLdeserialize, false, true);
+        u87Var.k.with_my_score = true;
         try {
-            yja B0 = yja.B0(this, s87Var, null, false, string2);
+            zja B0 = zja.B0(this, u87Var, null, false, string2);
             this.a = B0;
             B0.setCanceledOnTouchOutside(true);
-            this.a.setOnDismissListener(new if8(this, (byte) 8));
+            this.a.setOnDismissListener(new jf8(this, (byte) 8));
             this.a.show();
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
             finish();
         }
     }
@@ -74,14 +74,14 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            yja yjaVar = this.a;
-            if (yjaVar == null || !yjaVar.isShowing()) {
+            zja zjaVar = this.a;
+            if (zjaVar == null || !zjaVar.isShowing()) {
                 return;
             }
             this.a.dismiss();
             this.a = null;
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         }
     }
 }

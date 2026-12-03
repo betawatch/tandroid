@@ -5,7 +5,7 @@ import android.os.Bundle;
 import androidx.car.app.model.CarText;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class CarMessage {
     private final CarText mBody;
@@ -51,12 +51,12 @@ public class CarMessage {
         return this.mReceivedTimeEpochMillis;
     }
 
-    public ac8 getSender() {
+    public bc8 getSender() {
         Bundle bundle = this.mSender;
         if (bundle == null) {
             return null;
         }
-        return ac8.a(bundle);
+        return bc8.a(bundle);
     }
 
     public int hashCode() {
@@ -67,7 +67,7 @@ public class CarMessage {
         return this.mIsRead;
     }
 
-    public CarMessage(vd1 vd1Var) {
+    public CarMessage(wd1 wd1Var) {
         throw null;
     }
 }

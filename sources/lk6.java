@@ -1,40 +1,27 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lk6 implements RequestDelegate {
+public final /* synthetic */ class lk6 implements nd {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uk6 b;
-    public final /* synthetic */ Bundle c;
+    public final /* synthetic */ wk6 b;
 
-    public /* synthetic */ lk6(uk6 uk6Var, Bundle bundle, byte b) {
+    public /* synthetic */ lk6(wk6 wk6Var, byte b) {
         this.a = b;
-        this.b = uk6Var;
-        this.c = bundle;
+        this.b = wk6Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        byte b = this.a;
+        wk6 wk6Var = this.b;
+        switch (b) {
             case 0:
-                uk6 uk6Var = this.b;
-                if (tLObject == null) {
-                    if (tL_error != null && tL_error.text != null) {
-                        ol.d3(new w96(uk6Var, tL_error, (byte) 19));
-                        break;
-                    }
-                } else {
-                    ol.d3(new ow5(uk6Var, this.c, tLObject, (byte) 27));
-                    break;
-                }
+                wk6Var.c(true);
+                wk6Var.v0.J1(0, true, null, true);
                 break;
             default:
-                ol.d3(new y95(this.b, tL_error, this.c, tLObject, (byte) 18));
+                wk6Var.v0.J1(0, true, null, true);
                 break;
         }
     }

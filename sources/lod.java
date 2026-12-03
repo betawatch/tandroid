@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class lod {
     public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
@@ -11,8 +11,8 @@ public abstract class lod {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static mta a(fa4 fa4Var, boolean z) {
-        mta mtaVar;
+    public static nta a(ga4 ga4Var, boolean z) {
+        nta ntaVar;
         boolean z2;
         int i;
         long j;
@@ -21,35 +21,35 @@ public abstract class lod {
         long j2;
         boolean z3;
         int[] iArr;
-        long length = fa4Var.getLength();
+        long length = ga4Var.getLength();
         long j3 = -1;
         long j4 = 4096;
         if (length != -1 && length <= 4096) {
             j4 = length;
         }
         int i4 = (int) j4;
-        c38 c38Var = new c38(64);
+        d38 d38Var = new d38(64);
         int i5 = 0;
         int i6 = 0;
         boolean z4 = false;
         while (i6 < i4) {
-            c38Var.K(8);
-            if (!fa4Var.d(c38Var.a, i5, 8, true)) {
+            d38Var.K(8);
+            if (!ga4Var.d(d38Var.a, i5, 8, true)) {
                 break;
             }
-            long C = c38Var.C();
-            int m = c38Var.m();
+            long C = d38Var.C();
+            int m = d38Var.m();
             if (C == 1) {
-                fa4Var.b(8, 8, c38Var.a);
+                ga4Var.b(8, 8, d38Var.a);
                 i2 = 16;
-                c38Var.M(16);
+                d38Var.M(16);
                 i = i6;
-                j = c38Var.u();
+                j = d38Var.u();
             } else {
                 if (C == 0) {
-                    long length2 = fa4Var.getLength();
+                    long length2 = ga4Var.getLength();
                     if (length2 != j3) {
-                        C = (length2 - fa4Var.e()) + 8;
+                        C = (length2 - ga4Var.e()) + 8;
                     }
                 }
                 i = i6;
@@ -58,13 +58,13 @@ public abstract class lod {
             }
             long j5 = i2;
             if (j < j5) {
-                mtaVar = null;
+                ntaVar = null;
                 if (m != 1718773093 || i2 != 8) {
-                    return new jy(m, j, i2);
+                    return new ky(m, j, i2);
                 }
                 j = j5;
             } else {
-                mtaVar = null;
+                ntaVar = null;
             }
             int i7 = i + i2;
             if (m == 1836019574 || m == 1970628964) {
@@ -100,12 +100,12 @@ public abstract class lod {
                 i6 = i7 + i8;
                 if (i3 == 1718909296) {
                     if (i8 < 8) {
-                        return new jy(i3, i8, 8);
+                        return new ky(i3, i8, 8);
                     }
-                    c38Var.K(i8);
+                    d38Var.K(i8);
                     int i9 = 0;
-                    fa4Var.b(0, i8, c38Var.a);
-                    int m2 = c38Var.m();
+                    ga4Var.b(0, i8, d38Var.a);
+                    int m2 = d38Var.m();
                     int i10 = m2 >>> 8;
                     int[] iArr2 = a;
                     if (i10 != 3368816) {
@@ -113,16 +113,16 @@ public abstract class lod {
                             if (iArr2[i11] != m2) {
                             }
                         }
-                        c38Var.O(4);
-                        int a2 = c38Var.a() / 4;
+                        d38Var.O(4);
+                        int a2 = d38Var.a() / 4;
                         if (!z4 || a2 <= 0) {
                             z3 = z4;
-                            iArr = mtaVar;
+                            iArr = ntaVar;
                         } else {
                             int[] iArr3 = new int[a2];
                             int i12 = 0;
                             while (i12 < a2) {
-                                int m3 = c38Var.m();
+                                int m3 = d38Var.m();
                                 iArr3[i12] = m3;
                                 if ((m3 >>> 8) != 3368816) {
                                     for (int i13 = i9; i13 < 29; i13++) {
@@ -140,21 +140,21 @@ public abstract class lod {
                             z3 = z4;
                         }
                         if (z3) {
-                            return new ld(iArr, m2);
+                            return new md(iArr, m2);
                         }
                         z4 = z3;
                     }
                     z4 = true;
-                    c38Var.O(4);
-                    int a22 = c38Var.a() / 4;
+                    d38Var.O(4);
+                    int a22 = d38Var.a() / 4;
                     if (z4) {
                     }
                     z3 = z4;
-                    iArr = mtaVar;
+                    iArr = ntaVar;
                     if (z3) {
                     }
                 } else if (i8 != 0) {
-                    fa4Var.g(i8);
+                    ga4Var.g(i8);
                 }
             } else {
                 j2 = length;
@@ -164,8 +164,8 @@ public abstract class lod {
             j3 = -1;
             i5 = 0;
         }
-        mtaVar = null;
+        ntaVar = null;
         z2 = false;
-        return !z4 ? wgf.d : z != z2 ? z2 ? ct5.c : ct5.d : mtaVar;
+        return !z4 ? wgf.d : z != z2 ? z2 ? et5.c : et5.d : ntaVar;
     }
 }

@@ -1,15 +1,13 @@
 // default package
 
-import android.webkit.WebView;
-import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
 import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface v5d {
-    String[] O0();
+public final class v5d {
+    public final WebViewProviderBoundaryInterface a;
 
-    WebViewProviderBoundaryInterface createWebView(WebView webView);
-
-    StaticsBoundaryInterface getStatics();
+    public v5d(WebViewProviderBoundaryInterface webViewProviderBoundaryInterface) {
+        this.a = webViewProviderBoundaryInterface;
+    }
 }

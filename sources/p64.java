@@ -2,48 +2,46 @@
 
 import j$.util.concurrent.ConcurrentHashMap;
 import java.util.AbstractMap;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_ephemeral;
-import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class p64 {
-    public final n64 a = new n64();
-    public final n64 b = new n64();
-    public final o64 c = new o64();
-    public final o64 d = new o64();
-    public final o64 e = new o64();
-
-    public final void a(TL_update.TL_updateEditEphemeralMessage tL_updateEditEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
-        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateEditEphemeralMessage.message;
-        if (ephemeralMessage.anchor_msg_id != 0) {
-            this.e.a.add(ephemeralMessage);
-            return;
-        }
-        if (!ephemeralMessage.welcome) {
-            this.d.a.add(ephemeralMessage);
-            return;
-        }
-        TLRPC.TL_message b = q64.b(ephemeralMessage);
-        s87 s87Var = new s87(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true);
-        b.edit_date = ConnectionsManager.getInstance(i).getCurrentTime();
-        b.flags |= 32768;
-        this.b.a(ephemeralMessage, b, s87Var);
-    }
-
-    public final void b(TL_update.TL_updateNewEphemeralMessage tL_updateNewEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
-        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateNewEphemeralMessage.message;
-        if (ephemeralMessage.anchor_msg_id != 0) {
-            this.e.a.add(ephemeralMessage);
-        } else {
-            if (!ephemeralMessage.welcome) {
-                this.c.a.add(ephemeralMessage);
-                return;
+public final class p64 extends o64 {
+    public final void b(int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, int i2) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            TLRPC.TL_message b = r64.b((TL_ephemeral.EphemeralMessage) obj);
+            int i4 = i;
+            ConcurrentHashMap concurrentHashMap3 = concurrentHashMap;
+            ConcurrentHashMap concurrentHashMap4 = concurrentHashMap2;
+            u87 u87Var = new u87(i4, (TLRPC.Message) b, (AbstractMap) concurrentHashMap3, (AbstractMap) concurrentHashMap4, true, true);
+            long B0 = u87.B0(b);
+            if (i2 != 0) {
+                b.edit_date = i2;
+                b.flags |= 32768;
             }
-            TLRPC.TL_message b = q64.b(ephemeralMessage);
-            this.a.a(ephemeralMessage, b, new s87(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true));
+            bm6 bm6Var = this.b;
+            TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) bm6Var.f(B0);
+            if (tL_messages_messages == null) {
+                tL_messages_messages = new TLRPC.TL_messages_messages();
+                bm6Var.k(B0, tL_messages_messages);
+            }
+            tL_messages_messages.messages.add(b);
+            bm6 bm6Var2 = this.c;
+            ArrayList arrayList2 = (ArrayList) bm6Var2.f(B0);
+            if (arrayList2 == null) {
+                arrayList2 = en4.s(bm6Var2, B0);
+            }
+            arrayList2.add(u87Var);
+            i = i4;
+            concurrentHashMap = concurrentHashMap3;
+            concurrentHashMap2 = concurrentHashMap4;
         }
     }
 }

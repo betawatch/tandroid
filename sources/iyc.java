@@ -2,33 +2,39 @@
 
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class iyc implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ iic c;
+    public final /* synthetic */ byte[] c;
+    public final /* synthetic */ s85 d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ jic f;
 
-    public /* synthetic */ iyc(WalletEngine2 walletEngine2, iic iicVar, byte b) {
+    public /* synthetic */ iyc(WalletEngine2 walletEngine2, byte[] bArr, s85 s85Var, String str, jic jicVar, byte b) {
         this.a = b;
         this.b = walletEngine2;
-        this.c = iicVar;
+        this.c = bArr;
+        this.d = s85Var;
+        this.e = str;
+        this.f = jicVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        iic iicVar = this.c;
+        jic jicVar = this.f;
+        String str = this.e;
+        s85 s85Var = this.d;
+        byte[] bArr = this.c;
         WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                walletEngine2.lambda$emulateRotateKey$33(iicVar);
-                break;
-            case 1:
-                walletEngine2.lambda$prepareSendNFT$27(iicVar);
+                walletEngine2.lambda$signMessage$14(bArr, s85Var, str, jicVar);
                 break;
             default:
-                walletEngine2.lambda$balance$17(iicVar);
+                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, s85Var, str, jicVar);
                 break;
         }
     }

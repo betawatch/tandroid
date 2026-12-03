@@ -1,20 +1,11 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class xv1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ ml7 a;
+public final class xv1 {
+    public final /* synthetic */ aw1 a;
 
-    public xv1(ml7 ml7Var) {
-        this.a = ml7Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        super.onAnimationEnd(animator);
-        this.a.t(1.0f);
+    public xv1(aw1 aw1Var) {
+        this.a = aw1Var;
     }
 }

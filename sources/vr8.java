@@ -1,30 +1,86 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.List;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class vr8 {
-    public static final vr8 a;
-    public static final vr8 b;
-    public static final vr8 c;
-    public static final /* synthetic */ vr8[] d;
+public final class vr8 implements bea {
+    public final String a;
+    public final ur8 b;
 
-    static {
-        vr8 vr8Var = new vr8("DEFAULT", 0);
-        a = vr8Var;
-        vr8 vr8Var2 = new vr8("VERY_LOW", 1);
-        b = vr8Var2;
-        vr8 vr8Var3 = new vr8("HIGHEST", 2);
-        c = vr8Var3;
-        d = new vr8[]{vr8Var, vr8Var2, vr8Var3};
+    public vr8(String str, ur8 ur8Var) {
+        ur8Var.getClass();
+        this.a = str;
+        this.b = ur8Var;
     }
 
-    public static vr8 valueOf(String str) {
-        return (vr8) Enum.valueOf(vr8.class, str);
+    @Override // bea
+    public final String a() {
+        return this.a;
     }
 
-    public static vr8[] values() {
-        return (vr8[]) d.clone();
+    @Override // bea
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // bea
+    public final int d(String str) {
+        str.getClass();
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override // bea
+    public final h5f e() {
+        return this.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof vr8)) {
+            return false;
+        }
+        vr8 vr8Var = (vr8) obj;
+        return this.a.equals(vr8Var.a) && qv5.a(this.b, vr8Var.b);
+    }
+
+    @Override // bea
+    public final int f() {
+        return 0;
+    }
+
+    @Override // bea
+    public final String g(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override // bea
+    public final List getAnnotations() {
+        return b54.a;
+    }
+
+    @Override // bea
+    public final List h(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    @Override // bea
+    public final bea i(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override // bea
+    public final boolean isInline() {
+        return false;
+    }
+
+    public final String toString() {
+        return "PrimitiveDescriptor(" + this.a + ')';
     }
 }

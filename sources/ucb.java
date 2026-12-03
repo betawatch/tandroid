@@ -1,13 +1,43 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class ucb extends CharacterStyle {
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (textPaint.getAlpha() * 0.66f));
+public final /* synthetic */ class ucb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bdb b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+
+    public /* synthetic */ ucb(bdb bdbVar, float f, float f2, byte b) {
+        this.a = b;
+        this.b = bdbVar;
+        this.c = f;
+        this.d = f2;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.d;
+        float f2 = this.c;
+        bdb bdbVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bdbVar.setScrollY((int) pl.T1(f2, 0.0f, floatValue));
+                adb adbVar = bdbVar.b0;
+                adbVar.x = pl.T1(f, 0.0f, floatValue);
+                adbVar.invalidate();
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bdbVar.setScrollY((int) pl.T1(f2, Math.min((bdbVar.getMeasuredHeight() - bdbVar.u0) - pl.M(64.0f), bdbVar.r0.getBottom() - bdbVar.getMeasuredHeight()), floatValue2));
+                adb adbVar2 = bdbVar.b0;
+                adbVar2.x = pl.T1(f, 1.0f, floatValue2);
+                adbVar2.invalidate();
+                break;
+        }
     }
 }

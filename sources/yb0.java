@@ -1,32 +1,110 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class yb0 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lc0 b;
+public final class yb0 extends ly0 {
+    public final /* synthetic */ byte h1 = 1;
+    public e i1;
 
-    public /* synthetic */ yb0(lc0 lc0Var, byte b) {
-        this.a = b;
-        this.b = lc0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yb0(mc0 mc0Var, Activity activity) {
+        super(activity, true);
+        this.i1 = mc0Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        lc0 lc0Var = this.b;
-        switch (b) {
+    @Override // ly0
+    public final boolean A() {
+        switch (this.h1) {
+            case 1:
+                return false;
+            default:
+                return super.A();
+        }
+    }
+
+    @Override // ly0
+    public final void E() {
+        switch (this.h1) {
             case 0:
-                super.onAnimationEnd(animator);
-                lc0Var.f = false;
+                super.E();
+                mc0 mc0Var = (mc0) this.i1;
+                pl.X2(mc0Var.getParentActivity(), mc0Var.getClassGuid());
+                mc0Var.T = null;
                 break;
             default:
-                lc0Var.n0(false, lc0Var.G ? 1.0f : 0.0f);
-                lc0Var.G = false;
+                super.E();
                 break;
         }
+    }
+
+    @Override // ly0, android.app.Dialog, android.content.DialogInterface, yg0
+    public final void dismiss() {
+        switch (this.h1) {
+            case 0:
+                super.dismiss();
+                mc0 mc0Var = (mc0) this.i1;
+                mc0Var.K.G1(mc0Var.Z);
+                mc0Var.f = true;
+                mc0Var.fragmentView.invalidate();
+                mc0Var.e.animate().setListener(new h0(this, (byte) 17)).alpha(0.0f).setDuration(200L).start();
+                break;
+            default:
+                super.dismiss();
+                FilesMigrationService.e = null;
+                break;
+        }
+    }
+
+    public final void y0() {
+        Activity parentActivity = ((sl3) this.i1).getParentActivity();
+        boolean z = false;
+        boolean z2 = parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0;
+        int i = Build.VERSION.SDK_INT;
+        if ((i >= 33 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) || (i < 33 && parentActivity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0)) {
+            z = true;
+        }
+        if (z && z2) {
+            boolean z3 = FilesMigrationService.c;
+            a.b.startService(new Intent(a.b, (Class<?>) FilesMigrationService.class));
+            dismiss();
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        if (!z) {
+            if (i >= 33) {
+                arrayList.add("android.permission.READ_MEDIA_IMAGES");
+                arrayList.add("android.permission.READ_MEDIA_VIDEO");
+                arrayList.add("android.permission.READ_MEDIA_AUDIO");
+            } else {
+                arrayList.add("android.permission.READ_EXTERNAL_STORAGE");
+            }
+        }
+        if (!z2) {
+            arrayList.add("android.permission.WRITE_EXTERNAL_STORAGE");
+        }
+        parentActivity.requestPermissions((String[]) arrayList.toArray(new String[arrayList.size()]), 4);
+    }
+
+    @Override // ly0
+    public final boolean z() {
+        switch (this.h1) {
+            case 1:
+                return false;
+            default:
+                return super.z();
+        }
+    }
+
+    public /* synthetic */ yb0(Context context, boolean z) {
+        super(context, z);
     }
 }

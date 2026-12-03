@@ -2,26 +2,26 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class yff implements fff {
-    public final e66 a;
+    public final g66 a;
     public final pef b;
 
     public yff(Context context, pef pefVar) {
         this.b = pefVar;
-        o61 o61Var = o61.e;
-        fbc.b(context);
-        dbc c = fbc.a().c(o61Var);
-        if (o61.d.contains(new q54("json"))) {
-            new e66(new r9f(c, (byte) 4));
+        p61 p61Var = p61.e;
+        gbc.b(context);
+        ebc c = gbc.a().c(p61Var);
+        if (p61.d.contains(new r54("json"))) {
+            new g66(new r9f(c, (byte) 4));
         }
-        this.a = new e66(new r9f(c, (byte) 5));
+        this.a = new g66(new r9f(c, (byte) 5));
     }
 
     @Override // fff
-    public final void a(dy dyVar) {
+    public final void a(ey eyVar) {
         this.b.getClass();
-        ((ebc) this.a.get()).a(dyVar.b ? ma0.a(dyVar.k()) : new ma0(null, dyVar.k(), vr8.b, null), new jnb((byte) 20));
+        ((fbc) this.a.get()).a(eyVar.b ? na0.a(eyVar.l()) : new na0(null, eyVar.l(), wr8.b, null), new knb((byte) 20));
     }
 }

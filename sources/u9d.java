@@ -7,13 +7,13 @@ import android.util.Log;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.firebase.messaging.FirebaseMessagingService;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class u9d extends Binder {
-    public final hf9 a;
+    public final if9 a;
 
-    public u9d(hf9 hf9Var) {
-        this.a = hf9Var;
+    public u9d(if9 if9Var) {
+        this.a = if9Var;
     }
 
     public final void a(v9d v9dVar) {
@@ -26,7 +26,7 @@ public final class u9d extends Binder {
         Intent intent = v9dVar.a;
         FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.b;
         TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        firebaseMessagingService.a.execute(new dx2(firebaseMessagingService, intent, taskCompletionSource, (byte) 21));
-        taskCompletionSource.getTask().addOnCompleteListener(new pc((byte) 1), new dzb(v9dVar, (byte) 25));
+        firebaseMessagingService.a.execute(new ex2(firebaseMessagingService, intent, taskCompletionSource, (byte) 21));
+        taskCompletionSource.getTask().addOnCompleteListener(new qc((byte) 1), new dzb(v9dVar, (byte) 25));
     }
 }

@@ -1,9 +1,14 @@
 // default package
 
-import android.os.IInterface;
+import android.os.IBinder;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface to5 extends IInterface {
-    public static final String g = "android$support$v4$app$INotificationSideChannel".replace('$', '.');
+public final class to5 implements vo5 {
+    public IBinder a;
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

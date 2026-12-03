@@ -1,15 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ruc {
-    public final quc a;
-
-    public ruc(quc qucVar) {
-        this.a = qucVar;
-    }
-
-    public final String toString() {
-        return "WaiterEB(" + this.a + ')';
-    }
+public interface ruc {
+    void a(s4a s4aVar, int i);
 }

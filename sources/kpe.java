@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class kpe extends zqe {
     public final xle a;
@@ -78,7 +78,7 @@ public final class kpe extends zqe {
                         i3++;
                     }
                     if (z) {
-                        jnb.g("Cannot call upperCase() on a mixed-case alphabet");
+                        knb.g("Cannot call upperCase() on a mixed-case alphabet");
                         return null;
                     }
                     char[] cArr2 = new char[cArr.length];
@@ -103,7 +103,7 @@ public final class kpe extends zqe {
                                 char c4 = (char) i;
                                 char c5 = (char) i5;
                                 if (b2 != -1) {
-                                    jnb.g(zbf.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
+                                    knb.g(zbf.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
                                     return null;
                                 }
                                 copyOf[i5] = b;
@@ -117,7 +117,7 @@ public final class kpe extends zqe {
             cieVar.c = tieVar;
         }
         byte[] p = this.a.p();
-        return ig4.y("h'", tieVar.c(p.length, p), "'");
+        return en4.x("h'", tieVar.c(p.length, p), "'");
     }
 
     @Override // zqe

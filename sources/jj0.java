@@ -1,32 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class jj0 {
-    public final long a;
+public final class jj0 implements k4a {
+    public final lj0 a;
     public final long b;
     public final long c;
-    public long d = 0;
-    public long e;
-    public long f;
-    public long g;
-    public long h;
+    public final long d;
+    public final long e;
+    public final long f;
 
-    public jj0(long j, long j2, long j3, long j4, long j5, long j6) {
-        this.a = j;
-        this.b = j2;
-        this.e = j3;
-        this.f = j4;
-        this.g = j5;
-        this.c = j6;
-        this.h = a(j2, 0L, j3, j4, j5, j6);
+    public jj0(lj0 lj0Var, long j, long j2, long j3, long j4, long j5) {
+        this.a = lj0Var;
+        this.b = j;
+        this.c = j2;
+        this.d = j3;
+        this.e = j4;
+        this.f = j5;
     }
 
-    public static long a(long j, long j2, long j3, long j4, long j5, long j6) {
-        if (j4 + 1 >= j5 || j2 + 1 >= j3) {
-            return j4;
-        }
-        long j7 = (long) ((j - j2) * ((j5 - j4) / (j3 - j2)));
-        return gic.j(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
+    @Override // k4a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // k4a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // k4a
+    public final j4a e(long j) {
+        m4a m4aVar = new m4a(j, kj0.a(this.a.d(j), 0L, this.c, this.d, this.e, this.f));
+        return new j4a(m4aVar, m4aVar);
+    }
+
+    @Override // k4a
+    public final long h() {
+        return this.b;
     }
 }

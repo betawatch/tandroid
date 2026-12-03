@@ -1,13 +1,10 @@
 // default package
 
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lrc implements RequestDelegate {
+public final /* synthetic */ class lrc implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ VoIPService b;
 
@@ -16,37 +13,100 @@ public final /* synthetic */ class lrc implements RequestDelegate {
         this.b = voIPService;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
+                voIPService.lambda$endConnectionServiceCall$124();
                 break;
             case 1:
-                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
+                voIPService.lambda$playStartRecordSound$117();
                 break;
             case 2:
-                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
+                voIPService.lambda$playAllowTalkSound$118();
                 break;
             case 3:
-                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
+                voIPService.lambda$getConnectionAndStartCall$103();
                 break;
             case 4:
-                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
+                voIPService.lambda$callFailed$112();
                 break;
             case 5:
-                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
+                voIPService.lambda$callFailed$113();
                 break;
             case 6:
-                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
+                voIPService.lambda$callEnded$120();
                 break;
             case 7:
-                voIPService.lambda$hangUp$4(tLObject, tL_error);
+                voIPService.lambda$callEnded$121();
+                break;
+            case 8:
+                voIPService.lambda$callEnded$122();
+                break;
+            case 9:
+                voIPService.lambda$callEnded$123();
+                break;
+            case 10:
+                voIPService.lambda$onCallUpdated$19();
+                break;
+            case 11:
+                voIPService.lambda$onCallUpdated$20();
+                break;
+            case 12:
+                voIPService.lambda$setMicMute$0();
+                break;
+            case 13:
+                voIPService.lambda$onCallUpdated$21();
+                break;
+            case 14:
+                voIPService.lambda$switchToSpeaker$89();
+                break;
+            case 15:
+                voIPService.lambda$convertToConferenceCall$33();
+                break;
+            case 16:
+                voIPService.updateBroadcastVideoRequests();
+                break;
+            case 17:
+                voIPService.lambda$initiateActualEncryptedCall$81();
+                break;
+            case 18:
+                voIPService.lambda$loadResources$106();
+                break;
+            case 19:
+                voIPService.lambda$setupCaptureDevice$14();
+                break;
+            case 20:
+                voIPService.lambda$startOutgoingCall$8();
+                break;
+            case 21:
+                voIPService.lambda$onStartCommand$2();
+                break;
+            case 22:
+                voIPService.lambda$onStartCommand$3();
+                break;
+            case 23:
+                voIPService.lambda$createFirstGroupInstance$69();
+                break;
+            case 24:
+                voIPService.lambda$declineIncomingCall$101();
+                break;
+            case 25:
+                voIPService.callFailed();
+                break;
+            case 26:
+                voIPService.lambda$startGroupCheckShortpoll$68();
+                break;
+            case 27:
+                voIPService.lambda$onDestroy$96();
+                break;
+            case 28:
+                voIPService.lambda$startConnectingSound$86();
                 break;
             default:
-                voIPService.lambda$hangUp$5(tLObject, tL_error);
+                voIPService.lambda$onGroupCallUpdated$16();
                 break;
         }
     }

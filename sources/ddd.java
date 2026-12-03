@@ -2,15 +2,15 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class ddd {
-    public final to a;
-    public final ab4 b;
+    public final uo a;
+    public final bb4 b;
 
-    public /* synthetic */ ddd(to toVar, ab4 ab4Var) {
-        this.a = toVar;
-        this.b = ab4Var;
+    public /* synthetic */ ddd(uo uoVar, bb4 bb4Var) {
+        this.a = uoVar;
+        this.b = bb4Var;
     }
 
     public final boolean equals(Object obj) {
@@ -26,9 +26,9 @@ public final class ddd {
     }
 
     public final String toString() {
-        sp4 sp4Var = new sp4(this);
-        sp4Var.a(this.a, "key");
-        sp4Var.a(this.b, "feature");
-        return sp4Var.toString();
+        up4 up4Var = new up4(this);
+        up4Var.a(this.a, "key");
+        up4Var.a(this.b, "feature");
+        return up4Var.toString();
     }
 }

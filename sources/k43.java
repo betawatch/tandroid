@@ -1,97 +1,40 @@
 // default package
 
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.os.CancellationSignal;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import androidx.credentials.playservices.controllers.identityauth.HiddenActivity;
-import androidx.credentials.playservices.controllers.identitycredentials.IdentityCredentialApiHiddenActivity;
-import java.util.concurrent.Executor;
+import android.os.Bundle;
+import android.os.ResultReceiver;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class k43 implements lu4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-
-    public /* synthetic */ k43(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+public final class k43 {
+    public static t23 a(String str, String str2) {
+        return qv5.a(str, "CREATE_CANCELED") ? new r23(str2) : qv5.a(str, "CREATE_INTERRUPTED") ? new v23(str2) : new s23(str2, (byte) 2);
     }
 
-    @Override // lu4
-    public final Object invoke(Object obj) {
-        byte b = this.a;
-        ffc ffcVar = ffc.a;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                CancellationSignal cancellationSignal = (CancellationSignal) obj3;
-                m43 m43Var = (m43) obj2;
-                Context context = m43Var.e;
-                gi0 gi0Var = (gi0) obj;
-                CredentialProviderPlayServicesImpl.Companion.getClass();
-                if (!c53.a(cancellationSignal)) {
-                    Intent intent = new Intent(context, (Class<?>) HiddenActivity.class);
-                    o43.a(m43Var.i, intent, "BEGIN_SIGN_IN");
-                    intent.putExtra("EXTRA_FLOW_PENDING_INTENT", gi0Var.a);
-                    try {
-                        context.startActivity(intent);
-                    } catch (Exception unused) {
-                        CredentialProviderPlayServicesImpl.Companion.getClass();
-                        if (!c53.a(cancellationSignal)) {
-                            m43Var.f().execute(new be2(m43Var, (byte) 22));
-                        }
+    public static iy4 b(String str, String str2) {
+        if (str != null) {
+            int hashCode = str.hashCode();
+            if (hashCode != -1567968963) {
+                if (hashCode != -154594663) {
+                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
+                        return new jr7(str2);
                     }
+                } else if (str.equals("GET_INTERRUPTED")) {
+                    return new jy4(str2);
                 }
-                return ffcVar;
-            case 1:
-                CancellationSignal cancellationSignal2 = (CancellationSignal) obj3;
-                t43 t43Var = (t43) obj2;
-                Context context2 = t43Var.e;
-                PendingIntent pendingIntent = (PendingIntent) obj;
-                pendingIntent.getClass();
-                CredentialProviderPlayServicesImpl.Companion.getClass();
-                if (!c53.a(cancellationSignal2)) {
-                    Intent intent2 = new Intent(context2, (Class<?>) HiddenActivity.class);
-                    o43.a(t43Var.i, intent2, "CREATE_PUBLIC_KEY_CREDENTIAL");
-                    intent2.putExtra("EXTRA_FLOW_PENDING_INTENT", pendingIntent);
-                    try {
-                        context2.startActivity(intent2);
-                    } catch (Exception unused2) {
-                        CredentialProviderPlayServicesImpl.Companion.getClass();
-                        if (!c53.a(cancellationSignal2)) {
-                            Executor executor = t43Var.g;
-                            if (executor == null) {
-                                ov5.e("executor");
-                                throw null;
-                            }
-                            executor.execute(new r43(t43Var, (byte) 0));
-                        }
-                    }
-                }
-                return ffcVar;
-            case 2:
-                z43 z43Var = (z43) obj2;
-                Context context3 = z43Var.e;
-                ob8 ob8Var = (ob8) obj;
-                CredentialProviderPlayServicesImpl.Companion.getClass();
-                if (!c53.a((CancellationSignal) obj3)) {
-                    Intent intent3 = new Intent(context3, (Class<?>) IdentityCredentialApiHiddenActivity.class);
-                    intent3.setFlags(65536);
-                    intent3.putExtra("RESULT_RECEIVER", o43.c(z43Var.i));
-                    intent3.putExtra("EXTRA_FLOW_PENDING_INTENT", ob8Var.a);
-                    intent3.putExtra("EXTRA_ERROR_NAME", "GET_UNKNOWN");
-                    context3.startActivity(intent3);
-                }
-                return ffcVar;
-            default:
-                ((ei5) obj3).c.removeCallbacks((cxd) obj2);
-                return ffcVar;
+            } else if (str.equals("GET_CANCELED_TAG")) {
+                return new fy4(str2);
+            }
         }
+        return new hy4(str2, (byte) 2);
+    }
+
+    public static void c(ResultReceiver resultReceiver, String str, String str2) {
+        resultReceiver.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("FAILURE_RESPONSE", true);
+        bundle.putString("EXCEPTION_TYPE", str);
+        bundle.putString("EXCEPTION_MESSAGE", str2);
+        resultReceiver.send(ConnectionsManager.DEFAULT_DATACENTER_ID, bundle);
     }
 }

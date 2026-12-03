@@ -1,33 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class qa8 extends oeb {
-    public final /* synthetic */ gib I;
-    public final /* synthetic */ nb8 J;
+public final class qa8 implements r99 {
+    public final /* synthetic */ ob8 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qa8(nb8 nb8Var, Context context, sa8 sa8Var, w73 w73Var, gib gibVar) {
-        super(context, sa8Var, w73Var);
-        this.J = nb8Var;
-        this.I = gibVar;
+    public qa8(ob8 ob8Var) {
+        this.a = ob8Var;
     }
 
-    @Override // oeb
-    public final void b(boolean z) {
-        ib8 ib8Var = this.J.K1;
-        if (ib8Var != null) {
-            gib gibVar = ((xhb) ib8Var).d;
-            gibVar.i1 = z;
-            gibVar.U();
+    @Override // r99
+    public final void k(View view, ga9 ga9Var, boolean z, boolean z2) {
+        ob8 ob8Var = this.a;
+        if (z) {
+            rj.X(ob8Var.w2, ob8Var.v1, 1, new zw1(this, z, ga9Var, view));
+        } else {
+            ob8Var.f0(new rf7(this, view, ga9Var, z, z2));
         }
     }
 
-    @Override // oeb
-    public final Bitmap getPlayingBitmap() {
-        return this.J.getPlayingBitmap();
+    @Override // r99
+    public final boolean l() {
+        return true;
+    }
+
+    @Override // r99
+    public final boolean m() {
+        return this.a.I0();
+    }
+
+    @Override // r99
+    public final void p(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        ob8 ob8Var = this.a;
+        Paint paint = ob8Var.h2;
+        rp rpVar = ob8Var.J1;
+        float f4 = -f2;
+        float f5 = -f3;
+        rpVar.j(f4, f5, ob8Var.getMeasuredWidth() + f4, ob8Var.getMeasuredHeight() + f5);
+        if (f > 0.0f) {
+            canvas.drawRoundRect(rectF, f, f, (Paint) rpVar.a);
+            canvas.drawRoundRect(rectF, f, f, paint);
+        } else {
+            canvas.drawRect(rectF, (Paint) rpVar.a);
+            canvas.drawRect(rectF, paint);
+        }
+    }
+
+    @Override // r99
+    public final void r() {
+        ((yhb) this.a.K1).b(false);
+    }
+
+    @Override // r99
+    public final boolean u() {
+        return false;
     }
 }

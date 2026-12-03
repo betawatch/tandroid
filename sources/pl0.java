@@ -1,148 +1,57 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.GradientDrawable;
-import android.util.Property;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import java.util.HashSet;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class pl0 extends FrameLayout implements zr7, otb {
-    public boolean E;
-    public int F;
-    public int G;
-    public TextView a;
-    public TextView b;
-    public gd c;
-    public gd d;
-    public p79 e;
-    public ScrollView f;
-    public AnimatorSet h;
-    public TLRPC.TL_help_appUpdate n;
-    public String r;
-    public int s;
-    public int w;
-    public GradientDrawable x;
-    public GradientDrawable y;
+public final /* synthetic */ class pl0 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ ql0 b;
 
-    public final void a(boolean z) {
-        gd gdVar = this.d;
-        TextView textView = this.b;
-        gd gdVar2 = this.c;
-        AnimatorSet animatorSet = this.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        this.h = new AnimatorSet();
-        byte b = 5;
-        Property property = View.ALPHA;
-        Property property2 = View.SCALE_Y;
-        Property property3 = View.SCALE_X;
-        if (z) {
-            gdVar2.setVisibility(0);
-            gdVar.setEnabled(false);
-            this.h.playTogether(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 0.1f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 0.1f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f), ObjectAnimator.ofFloat(gdVar2, (Property<gd, Float>) property3, 1.0f), ObjectAnimator.ofFloat(gdVar2, (Property<gd, Float>) property2, 1.0f), ObjectAnimator.ofFloat(gdVar2, (Property<gd, Float>) property, 1.0f));
-        } else {
-            textView.setVisibility(0);
-            gdVar.setEnabled(true);
-            this.h.playTogether(ObjectAnimator.ofFloat(gdVar2, (Property<gd, Float>) property3, 0.1f), ObjectAnimator.ofFloat(gdVar2, (Property<gd, Float>) property2, 0.1f), ObjectAnimator.ofFloat(gdVar2, (Property<gd, Float>) property, 0.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 1.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 1.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 1.0f));
-        }
-        this.h.addListener(new y7(b, this, z));
-        this.h.setDuration(150L);
-        this.h.start();
+    public /* synthetic */ pl0(ql0 ql0Var) {
+        this.b = ql0Var;
     }
 
-    @Override // zr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ds7.Y1) {
-            String str = (String) objArr[0];
-            String str2 = this.r;
-            if (str2 == null || !str2.equals(str)) {
-                return;
-            }
-            a(false);
-            a.a.u((Activity) getContext(), this.n.document);
-            return;
-        }
-        if (i == ds7.Z1) {
-            String str3 = (String) objArr[0];
-            String str4 = this.r;
-            if (str4 == null || !str4.equals(str3)) {
-                return;
-            }
-            a(false);
-            return;
-        }
-        if (i == ds7.X1) {
-            String str5 = (String) objArr[0];
-            String str6 = this.r;
-            if (str6 == null || !str6.equals(str5)) {
-                return;
-            }
-            this.e.e(true, Math.min(1.0f, ((Long) objArr[1]).longValue() / ((Long) objArr[2]).longValue()));
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        GradientDrawable gradientDrawable = this.x;
-        ScrollView scrollView = this.f;
-        gradientDrawable.setBounds(scrollView.getLeft(), scrollView.getTop(), scrollView.getRight(), ol.M(16.0f) + scrollView.getTop());
-        gradientDrawable.draw(canvas);
-        GradientDrawable gradientDrawable2 = this.y;
-        gradientDrawable2.setBounds(scrollView.getLeft(), scrollView.getBottom() - ol.M(18.0f), scrollView.getRight(), scrollView.getBottom());
-        gradientDrawable2.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 8) {
-            ds7.f(this.s).n(this, ds7.Y1);
-            ds7.f(this.s).n(this, ds7.Z1);
-            ds7.f(this.s).n(this, ds7.X1);
-        }
-    }
-
-    @Override // otb
-    public final void updateColors() {
-        GradientDrawable gradientDrawable = this.y;
-        GradientDrawable gradientDrawable2 = this.x;
-        try {
-            int w0 = wtb.w0(null, wtb.d6, false);
-            if (!this.E || w0 != this.F) {
-                this.F = w0;
-                if (gradientDrawable2 != null) {
-                    gradientDrawable2.setColors(new int[]{w0, 0});
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ql0 ql0Var = this.b;
+        switch (b) {
+            case 0:
+                int i = ql0Var.w + 1;
+                ql0Var.w = i;
+                if (i >= 10) {
+                    ql0Var.setVisibility(8);
+                    mka.e1 = null;
+                    mka.x();
+                    break;
                 }
-                if (gradientDrawable != null) {
-                    gradientDrawable.setColors(new int[]{w0, 0});
+                break;
+            default:
+                a.t();
+                boolean z = e21.a;
+                if (a.a.b(ql0Var.getContext())) {
+                    TLRPC.TL_help_appUpdate tL_help_appUpdate = ql0Var.n;
+                    if (!(tL_help_appUpdate.document instanceof TLRPC.TL_document)) {
+                        if (tL_help_appUpdate.url != null) {
+                            l11.u(ql0Var.getContext(), ql0Var.n.url);
+                            break;
+                        }
+                    } else if (!a.a.u((Activity) ql0Var.getContext(), ql0Var.n.document)) {
+                        qe4.H(ql0Var.s).Z(ql0Var.n.document, "update", 3, 1);
+                        ql0Var.a(true);
+                        break;
+                    }
                 }
-            }
-            int w02 = wtb.w0(null, wtb.s8, false);
-            ScrollView scrollView = this.f;
-            if (scrollView != null && (!this.E || w02 != this.G)) {
-                this.G = w02;
-                ol.v3(scrollView, w02);
-            }
-            this.E = true;
-            invalidate();
-        } catch (Exception e) {
-            ue4.g(e, true);
+                break;
         }
     }
 
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
+    public /* synthetic */ pl0(ql0 ql0Var, LaunchActivity launchActivity) {
+        this.b = ql0Var;
     }
 }

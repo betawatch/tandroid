@@ -1,23 +1,26 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class tq1 extends o04 {
-    public final /* synthetic */ bw1 M1;
+public final class tq1 implements lo8 {
+    public boolean a = true;
+    public final /* synthetic */ s99 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tq1(bw1 bw1Var, e eVar, Activity activity, rtb rtbVar, ArrayList arrayList) {
-        super(eVar, activity, rtbVar, arrayList);
-        this.M1 = bw1Var;
+    public tq1(s99 s99Var) {
+        this.b = s99Var;
     }
 
-    @Override // o04, ky0, android.app.Dialog, android.content.DialogInterface, xg0
-    public final void dismiss() {
-        super.dismiss();
-        this.M1.y6(false, true, 0.0f);
+    @Override // lo8
+    public final void a(float f, float f2) {
+        s99 s99Var = this.b;
+        if (f == 0.0f && !this.a) {
+            s99Var.p(false);
+            this.a = true;
+        } else if (f == 1.0f && this.a) {
+            s99Var.setAlpha(1.0f - f2);
+            if (f2 == 1.0f) {
+                this.a = false;
+            }
+        }
     }
 }

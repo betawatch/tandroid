@@ -7,7 +7,7 @@ import android.content.IntentSender;
 import android.os.Bundle;
 import android.os.ResultReceiver;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class ProxyBillingActivity extends Activity {
     public ResultReceiver a;
@@ -21,10 +21,10 @@ public class ProxyBillingActivity extends Activity {
         Intent b = b();
         b.putExtra("RESPONSE_CODE", 6);
         b.putExtra("DEBUG_MESSAGE", "An internal error occurred.");
-        h1 a = ej0.a();
+        h1 a = fj0.a();
         a.a = 6;
         a.c = "An internal error occurred.";
-        ej0 a2 = a.a();
+        fj0 a2 = a.a();
         int i2 = hud.a;
         b.putExtra("FAILURE_LOGGING_PAYLOAD", hud.b(i, 2, a2, null, kve.b).a());
         b.putExtra("INTENT_SOURCE", "LAUNCH_BILLING_FLOW");
@@ -61,7 +61,7 @@ public class ProxyBillingActivity extends Activity {
             gsd.h("ProxyBillingActivity", "Activity finished with resultCode " + i2 + " and billing's responseCode: " + i4);
             if (intent == null) {
                 gsd.h("ProxyBillingActivity", "Got null data with resultCode " + i2 + "!");
-                a = a(i2 != -1 ? i2 != 0 ? i2 != 3 ? i2 != 4 ? i2 != 5 ? ds7.B1 : ds7.C1 : ds7.A1 : ds7.z1 : ds7.y1 : ds7.x1, this.e);
+                a = a(i2 != -1 ? i2 != 0 ? i2 != 3 ? i2 != 4 ? i2 != 5 ? es7.B1 : es7.C1 : es7.A1 : es7.z1 : es7.y1 : es7.x1, this.e);
             } else if (intent.getExtras() != null) {
                 String string = intent.getExtras().getString("ALTERNATIVE_BILLING_USER_CHOICE_DATA");
                 if (string != null) {
@@ -139,7 +139,7 @@ public class ProxyBillingActivity extends Activity {
             pendingIntent = (PendingIntent) getIntent().getParcelableExtra("BUY_INTENT");
             if (getIntent().hasExtra("IS_FLOW_FROM_FIRST_PARTY_CLIENT") && getIntent().getBooleanExtra("IS_FLOW_FROM_FIRST_PARTY_CLIENT", false)) {
                 this.c = true;
-                this.d = ds7.u1;
+                this.d = es7.u1;
             }
         } else if (getIntent().hasExtra("IN_APP_MESSAGE_INTENT")) {
             pendingIntent = (PendingIntent) getIntent().getParcelableExtra("IN_APP_MESSAGE_INTENT");
@@ -163,7 +163,7 @@ public class ProxyBillingActivity extends Activity {
             if (resultReceiver != null) {
                 resultReceiver.send(0, null);
             } else {
-                Intent a = a(ds7.S1, this.e);
+                Intent a = a(es7.S1, this.e);
                 if (this.c) {
                     a.putExtra("IS_FIRST_PARTY_PURCHASE", true);
                 }

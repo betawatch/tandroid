@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class d extends AnimatorListenerAdapter {
     public final /* synthetic */ o a;
@@ -16,7 +16,7 @@ public final class d extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         o oVar = this.a;
-        ex exVar = oVar.L;
+        fx fxVar = oVar.L;
         if (oVar.g0.e) {
             oVar.v0[0].setBackgroundDrawable(null);
             m[] mVarArr = oVar.v0;
@@ -26,26 +26,26 @@ public final class d extends AnimatorListenerAdapter {
             oVar.i0.i();
             oVar.b1.a(oVar.v0[0].getBackgroundColor(), true);
             oVar.c1.a(oVar.v0[1].getBackgroundColor(), true);
-            if (exVar != null) {
-                exVar.z();
+            if (fxVar != null) {
+                fxVar.z();
             }
-            Object l = ig4.l(1, oVar.e0);
+            Object l = en4.l(1, oVar.e0);
             oVar.Q0.Q(oVar.v0[0].b);
-            yrb yrbVar = oVar.Q0;
-            yrbVar.z0 = oVar.v0[0].d;
-            yrbVar.e(true);
+            zrb zrbVar = oVar.Q0;
+            zrbVar.z0 = oVar.v0[0].d;
+            zrbVar.e(true);
             oVar.g0(false);
             oVar.d0();
             oVar.v0[1].a();
             oVar.v0[1].setVisibility(8);
-            if (l instanceof lw) {
-                ((lw) l).a();
+            if (l instanceof mw) {
+                ((mw) l).a();
             }
             if (l instanceof TLRPC.WebPage) {
-                i4d.o((TLRPC.WebPage) l);
+                j4d.o((TLRPC.WebPage) l);
             }
-        } else if (exVar != null) {
-            exVar.release();
+        } else if (fxVar != null) {
+            fxVar.release();
             oVar.p();
         } else {
             oVar.S();

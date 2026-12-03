@@ -1,30 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.media.MediaCodec;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class mq6 extends Exception {
-    public final String a;
-    public final boolean b;
-    public final lq6 c;
-    public final String d;
+public class mq6 extends qb3 {
+    public final int a;
 
     /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public mq6(cr4 cr4Var, rq6 rq6Var, boolean z, int i) {
-        this(r3, rq6Var, r5, z, null, r10.toString());
-        String str = "Decoder init failed: [" + i + "], " + cr4Var;
-        String str2 = cr4Var.t;
-        StringBuilder l = z00.l("androidx.media3.exoplayer.mediacodec.MediaCodecRenderer_", i < 0 ? "neg_" : "");
-        l.append(Math.abs(i));
-    }
-
-    public mq6(String str, Throwable th, String str2, boolean z, lq6 lq6Var, String str3) {
-        super(str, th);
-        this.a = str2;
-        this.b = z;
-        this.c = lq6Var;
-        this.d = str3;
+    public mq6(IllegalStateException illegalStateException, nq6 nq6Var) {
+        super(r0.toString(), illegalStateException);
+        int i;
+        StringBuilder sb = new StringBuilder("Decoder failed: ");
+        sb.append(nq6Var == null ? null : nq6Var.a);
+        if (illegalStateException instanceof MediaCodec.CodecException) {
+            MediaCodec.CodecException codecException = (MediaCodec.CodecException) illegalStateException;
+            codecException.getDiagnosticInfo();
+            i = codecException.getErrorCode();
+        } else {
+            i = 0;
+        }
+        this.a = i;
     }
 }

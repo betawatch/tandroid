@@ -1,79 +1,241 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.media.MediaMetadataRetriever;
-import java.io.File;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ez7 extends e10 {
-    public final MediaMetadataRetriever r;
-    public final boolean s;
+public final class ez7 extends rt2 {
+    public final /* synthetic */ byte d;
 
-    public ez7(File file) {
-        long j;
-        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
-        this.r = mediaMetadataRetriever;
-        try {
-            mediaMetadataRetriever.setDataSource(file.getAbsolutePath());
-            this.a = "OTHER";
-            try {
-                j = Long.parseLong(mediaMetadataRetriever.extractMetadata(9));
-            } catch (Exception unused) {
-                j = 0;
-            }
-            this.b = j;
-            this.c = c(7);
-            this.d = c(2);
-            this.e = c(13);
-            this.f = c(1);
-            this.g = b(8);
-            this.h = c(6);
-            this.j = b(0);
-            b(10);
-            this.k = b(14);
-            this.m = c(4);
-            byte[] embeddedPicture = this.r.getEmbeddedPicture();
-            if (embeddedPicture != null) {
-                this.o = BitmapFactory.decodeByteArray(embeddedPicture, 0, embeddedPicture.length);
-            }
-            if (this.o != null) {
-                float max = Math.max(r5.getWidth(), this.o.getHeight()) / 120.0f;
-                Bitmap bitmap = this.o;
-                if (max > 0.0f) {
-                    this.p = Bitmap.createScaledBitmap(bitmap, (int) (bitmap.getWidth() / max), (int) (this.o.getHeight() / max), true);
-                } else {
-                    this.p = bitmap;
+    public ez7(w86 w86Var, byte b) {
+        this.d = b;
+        this.a = TLObject.FLAG_31;
+        this.c = new Rect();
+        this.b = w86Var;
+    }
+
+    @Override // rt2
+    public final int a(View view) {
+        int x;
+        int i;
+        switch (this.d) {
+            case 0:
+                bd9 bd9Var = (bd9) view.getLayoutParams();
+                x = ad9.x(view);
+                i = ((ViewGroup.MarginLayoutParams) bd9Var).rightMargin;
+                break;
+            default:
+                bd9 bd9Var2 = (bd9) view.getLayoutParams();
+                x = ad9.v(view);
+                i = ((ViewGroup.MarginLayoutParams) bd9Var2).bottomMargin;
+                break;
+        }
+        return x + i;
+    }
+
+    @Override // rt2
+    public final int b(View view) {
+        int measuredWidth;
+        int i;
+        switch (this.d) {
+            case 0:
+                bd9 bd9Var = (bd9) view.getLayoutParams();
+                Rect rect = ((bd9) view.getLayoutParams()).b;
+                measuredWidth = view.getMeasuredWidth() + rect.left + rect.right + ((ViewGroup.MarginLayoutParams) bd9Var).leftMargin;
+                i = ((ViewGroup.MarginLayoutParams) bd9Var).rightMargin;
+                break;
+            default:
+                bd9 bd9Var2 = (bd9) view.getLayoutParams();
+                Rect rect2 = ((bd9) view.getLayoutParams()).b;
+                measuredWidth = view.getMeasuredHeight() + rect2.top + rect2.bottom + ((ViewGroup.MarginLayoutParams) bd9Var2).topMargin;
+                i = ((ViewGroup.MarginLayoutParams) bd9Var2).bottomMargin;
+                break;
+        }
+        return measuredWidth + i;
+    }
+
+    @Override // rt2
+    public final int c(View view) {
+        int measuredHeight;
+        int i;
+        switch (this.d) {
+            case 0:
+                bd9 bd9Var = (bd9) view.getLayoutParams();
+                Rect rect = ((bd9) view.getLayoutParams()).b;
+                measuredHeight = view.getMeasuredHeight() + rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) bd9Var).topMargin;
+                i = ((ViewGroup.MarginLayoutParams) bd9Var).bottomMargin;
+                break;
+            default:
+                bd9 bd9Var2 = (bd9) view.getLayoutParams();
+                Rect rect2 = ((bd9) view.getLayoutParams()).b;
+                measuredHeight = view.getMeasuredWidth() + rect2.left + rect2.right + ((ViewGroup.MarginLayoutParams) bd9Var2).leftMargin;
+                i = ((ViewGroup.MarginLayoutParams) bd9Var2).rightMargin;
+                break;
+        }
+        return measuredHeight + i;
+    }
+
+    @Override // rt2
+    public final int d(View view) {
+        int w;
+        int i;
+        switch (this.d) {
+            case 0:
+                bd9 bd9Var = (bd9) view.getLayoutParams();
+                w = ad9.w(view);
+                i = ((ViewGroup.MarginLayoutParams) bd9Var).leftMargin;
+                break;
+            default:
+                bd9 bd9Var2 = (bd9) view.getLayoutParams();
+                w = ad9.y(view);
+                i = ((ViewGroup.MarginLayoutParams) bd9Var2).topMargin;
+                break;
+        }
+        return w - i;
+    }
+
+    @Override // rt2
+    public final int e() {
+        switch (this.d) {
+            case 0:
+                return ((w86) this.b).m;
+            default:
+                return ((w86) this.b).n;
+        }
+    }
+
+    @Override // rt2
+    public final int f() {
+        int i;
+        int D;
+        switch (this.d) {
+            case 0:
+                w86 w86Var = (w86) this.b;
+                i = w86Var.m;
+                D = w86Var.D();
+                break;
+            default:
+                w86 w86Var2 = (w86) this.b;
+                i = w86Var2.n;
+                D = w86Var2.B();
+                break;
+        }
+        return i - D;
+    }
+
+    @Override // rt2
+    public final int g() {
+        switch (this.d) {
+            case 0:
+                return ((w86) this.b).D();
+            default:
+                return ((w86) this.b).B();
+        }
+    }
+
+    @Override // rt2
+    public final int h() {
+        switch (this.d) {
+            case 0:
+                return ((w86) this.b).k;
+            default:
+                return ((w86) this.b).l;
+        }
+    }
+
+    @Override // rt2
+    public final int i() {
+        switch (this.d) {
+            case 0:
+                return ((w86) this.b).l;
+            default:
+                return ((w86) this.b).k;
+        }
+    }
+
+    @Override // rt2
+    public final int j() {
+        switch (this.d) {
+            case 0:
+                return ((w86) this.b).C();
+            default:
+                return ((w86) this.b).I();
+        }
+    }
+
+    @Override // rt2
+    public final int k() {
+        switch (this.d) {
+            case 0:
+                w86 w86Var = (w86) this.b;
+                return (w86Var.m - w86Var.C()) - w86Var.D();
+            default:
+                return ((w86) this.b).J();
+        }
+    }
+
+    @Override // rt2
+    public final int l(View view) {
+        switch (this.d) {
+            case 0:
+                w86 w86Var = (w86) this.b;
+                Rect rect = (Rect) this.c;
+                w86Var.K(view, rect);
+                return rect.right;
+            default:
+                w86 w86Var2 = (w86) this.b;
+                Rect rect2 = (Rect) this.c;
+                w86Var2.K(view, rect2);
+                return rect2.bottom;
+        }
+    }
+
+    @Override // rt2
+    public final int m(View view) {
+        switch (this.d) {
+            case 0:
+                w86 w86Var = (w86) this.b;
+                Rect rect = (Rect) this.c;
+                w86Var.K(view, rect);
+                return rect.left;
+            default:
+                w86 w86Var2 = (w86) this.b;
+                Rect rect2 = (Rect) this.c;
+                w86Var2.K(view, rect2);
+                return rect2.top;
+        }
+    }
+
+    @Override // rt2
+    public final void p(int i) {
+        int i2 = 0;
+        switch (this.d) {
+            case 0:
+                RecyclerView recyclerView = ((w86) this.b).b;
+                if (recyclerView != null) {
+                    int L = recyclerView.e.L();
+                    while (i2 < L) {
+                        recyclerView.e.K(i2).offsetLeftAndRight(i);
+                        i2++;
+                    }
+                    break;
                 }
-            }
-        } catch (Exception e) {
-            this.s = true;
-            ue4.g(e, true);
-        }
-        try {
-            MediaMetadataRetriever mediaMetadataRetriever2 = this.r;
-            if (mediaMetadataRetriever2 != null) {
-                my6.r(mediaMetadataRetriever2);
-            }
-        } catch (Exception e2) {
-            ue4.g(e2, true);
-        }
-    }
-
-    public final short b(int i) {
-        try {
-            return Short.parseShort(this.r.extractMetadata(i));
-        } catch (Exception unused) {
-            return (short) 0;
-        }
-    }
-
-    public final String c(int i) {
-        try {
-            return this.r.extractMetadata(i);
-        } catch (Exception unused) {
-            return null;
+                break;
+            default:
+                RecyclerView recyclerView2 = ((w86) this.b).b;
+                if (recyclerView2 != null) {
+                    int L2 = recyclerView2.e.L();
+                    while (i2 < L2) {
+                        recyclerView2.e.K(i2).offsetTopAndBottom(i);
+                        i2++;
+                    }
+                    break;
+                }
+                break;
         }
     }
 }

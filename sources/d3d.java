@@ -1,7 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class d3d {
-    public static final mo a = new mo("Wearable.API", new lv5((byte) 18), new ko());
+public final class d3d implements ko {
+    public static final d3d a = new d3d();
+
+    public final boolean equals(Object obj) {
+        return obj instanceof d3d;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{d3d.class});
+    }
 }

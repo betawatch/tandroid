@@ -2,10 +2,10 @@
 
 import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class v8d extends u8d {
-    public eu5 n;
+    public gu5 n;
 
     public v8d(d9d d9dVar, WindowInsets windowInsets) {
         super(d9dVar, windowInsets);
@@ -23,13 +23,13 @@ public class v8d extends u8d {
     }
 
     @Override // a9d
-    public final eu5 i() {
-        eu5 eu5Var = this.n;
-        if (eu5Var != null) {
-            return eu5Var;
+    public final gu5 i() {
+        gu5 gu5Var = this.n;
+        if (gu5Var != null) {
+            return gu5Var;
         }
         WindowInsets windowInsets = this.c;
-        eu5 b = eu5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+        gu5 b = gu5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
         this.n = b;
         return b;
     }
@@ -40,7 +40,7 @@ public class v8d extends u8d {
     }
 
     @Override // a9d
-    public void s(eu5 eu5Var) {
-        this.n = eu5Var;
+    public void s(gu5 gu5Var) {
+        this.n = gu5Var;
     }
 }

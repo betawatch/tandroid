@@ -15,11 +15,11 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class cb extends FrameLayout implements otb {
-    public final rtb a;
-    public final af0 b;
+public final class cb extends FrameLayout implements ptb {
+    public final stb a;
+    public final bf0 b;
     public final LinearLayout c;
     public final FrameLayout.LayoutParams d;
     public final TextView e;
@@ -31,15 +31,15 @@ public final class cb extends FrameLayout implements otb {
     public final Paint w;
     public boolean x;
 
-    public cb(Context context, rtb rtbVar) {
+    public cb(Context context, stb stbVar) {
         super(context);
         this.w = new Paint(1);
-        this.a = rtbVar;
+        this.a = stbVar;
         d5f.b(this, 0.03f, 1.25f);
-        af0 af0Var = new af0(context);
-        this.b = af0Var;
-        af0Var.setRoundRadius(ol.M(6.0f));
-        addView(af0Var, sye.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
+        bf0 bf0Var = new bf0(context);
+        this.b = bf0Var;
+        bf0Var.setRoundRadius(pl.M(6.0f));
+        addView(bf0Var, sye.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.c = linearLayout;
         linearLayout.setOrientation(1);
@@ -72,7 +72,7 @@ public final class cb extends FrameLayout implements otb {
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(R.drawable.attach_arrow_right);
         addView(imageView, sye.d(32, 32.0f, 21, 8.0f, 8.0f, 8.0f, 8.0f));
-        za zaVar = new za(this, getContext(), rtbVar, (byte) 0);
+        za zaVar = new za(this, getContext(), stbVar, (byte) 0);
         this.r = zaVar;
         zaVar.b(-1, wtb.d6, wtb.k7);
         zaVar.setDrawUnchecked(false);
@@ -80,7 +80,7 @@ public final class cb extends FrameLayout implements otb {
         addView(zaVar, sye.d(24, 24.0f, 19, 26.0f, 12.0f, 0.0f, 0.0f));
     }
 
-    @Override // otb
+    @Override // ptb
     public final void addColorKeys(HashSet hashSet) {
         hashSet.add(Integer.valueOf(wtb.d6));
         hashSet.add(Integer.valueOf(wtb.G6));
@@ -90,25 +90,25 @@ public final class cb extends FrameLayout implements otb {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.x) {
-            canvas.drawRect(ol.M(59.0f), getHeight() - Math.max(ol.M(0.66f), 1), getWidth(), getHeight(), this.w);
+            canvas.drawRect(pl.M(59.0f), getHeight() - Math.max(pl.M(0.66f), 1), getWidth(), getHeight(), this.w);
         }
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(56.0f), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(56.0f), TLObject.FLAG_30));
     }
 
     public void setChecked(boolean z) {
         this.r.a(z, true);
     }
 
-    @Override // otb
+    @Override // ptb
     public final void updateColors() {
         int i = wtb.d6;
-        rtb rtbVar = this.a;
-        int v0 = wtb.v0(i, rtbVar);
-        int v02 = wtb.v0(wtb.G6, rtbVar);
+        stb stbVar = this.a;
+        int v0 = wtb.v0(i, stbVar);
+        int v02 = wtb.v0(wtb.G6, stbVar);
         this.s = v02;
         this.e.setTextColor(v02);
         this.f.setTextColor(wtb.v(v0, wtb.p1(0.55f, v02)));

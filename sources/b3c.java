@@ -1,34 +1,14 @@
 // default package
 
-import androidx.appcompat.widget.Toolbar;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class b3c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Toolbar b;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class b3c extends FrameLayout {
+    public TextView a;
 
-    public /* synthetic */ b3c(Toolbar toolbar, byte b) {
-        this.a = b;
-        this.b = toolbar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Toolbar toolbar = this.b;
-        switch (b) {
-            case 0:
-                d3c d3cVar = toolbar.f0;
-                g67 g67Var = d3cVar == null ? null : d3cVar.b;
-                if (g67Var != null) {
-                    g67Var.collapseActionView();
-                    break;
-                }
-                break;
-            default:
-                toolbar.m();
-                break;
-        }
+    public void setMessageText(String str) {
+        this.a.setText(str);
     }
 }

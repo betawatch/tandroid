@@ -1,63 +1,77 @@
 // default package
 
-import android.util.SparseIntArray;
+import android.app.Activity;
+import java.lang.ref.WeakReference;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class nv0 extends oo5 {
-    public final /* synthetic */ byte d;
+public final class nv0 implements as7, bs7 {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ nv0(rtb rtbVar, byte b) {
-        super(rtbVar);
-        this.d = b;
+    public nv0(es7 es7Var, as7 as7Var) {
+        this.a = (byte) 2;
+        this.b = new hea(es7Var, this);
+        this.c = new WeakReference(as7Var);
     }
 
-    @Override // oo5
+    @Override // bs7
     public final void a() {
-        switch (this.d) {
+        ((hea) this.b).a();
+    }
+
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
             case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) this.b;
-                sparseIntArray.append(wtb.h5, -14803426);
-                sparseIntArray.append(wtb.a7, -16777216);
+                if (i == 310) {
+                    int intValue = ((Integer) objArr[0]).intValue();
+                    int[] iArr = (int[]) objArr[2];
+                    if (intValue == 5000) {
+                        es7.e().n(this, es7.g5);
+                        pw0 pw0Var = (pw0) obj2;
+                        if (iArr[0] != 0) {
+                            pw0Var.u((nw0) obj, "scan_qr_popup_closed", new JSONObject());
+                            break;
+                        } else {
+                            Activity activity = pw0Var.a0;
+                            if (activity != null) {
+                                pw0Var.h0 = mb1.j0(activity, 3, new if9(pw0Var, (byte) 11));
+                                break;
+                            }
+                        }
+                    }
+                }
                 break;
             case 1:
-                SparseIntArray sparseIntArray2 = (SparseIntArray) this.b;
-                sparseIntArray2.append(wtb.h5, -14803426);
-                sparseIntArray2.append(wtb.a7, -16777216);
-                break;
-            case 2:
-                ((SparseIntArray) this.b).put(wtb.zf, lo2.o(-1, 30));
-                break;
-            case 3:
-                SparseIntArray sparseIntArray3 = (SparseIntArray) this.b;
-                sparseIntArray3.append(wtb.h5, -14737633);
-                sparseIntArray3.append(wtb.a7, -13421773);
-                break;
-            case 4:
-                ((SparseIntArray) this.b).put(wtb.zf, -1071635414);
-                break;
-            case 5:
-                SparseIntArray sparseIntArray4 = (SparseIntArray) this.b;
-                sparseIntArray4.put(wtb.zf, lo2.f(0.2f, -16777216, -1));
-                sparseIntArray4.put(wtb.Oe, lo2.f(0.5f, -16777216, -1));
-                break;
-            case 6:
-                ((SparseIntArray) this.b).put(wtb.zf, lo2.o(-1, 30));
-                break;
-            case 7:
-                ((SparseIntArray) this.b).put(wtb.zf, lo2.o(-1, 30));
-                break;
-            case 8:
-                SparseIntArray sparseIntArray5 = (SparseIntArray) this.b;
-                sparseIntArray5.append(wtb.h5, -14737633);
-                sparseIntArray5.append(wtb.a7, -13421773);
+                if (i == 278) {
+                    ((qd) obj).dismiss();
+                    es7.e().n(this, i);
+                    pl.f3(new sc5(this, (byte) 19), 100L);
+                    break;
+                }
                 break;
             default:
-                SparseIntArray sparseIntArray6 = (SparseIntArray) this.b;
-                sparseIntArray6.append(wtb.h5, -14803426);
-                sparseIntArray6.append(wtb.a7, -16777216);
-                break;
+                as7 as7Var = (as7) ((WeakReference) obj2).get();
+                if (as7Var == null) {
+                    ve4.d("MEMORY_LEAK observer " + i + " with destroyed WeakReference");
+                    a();
+                    break;
+                } else {
+                    as7Var.didReceivedNotification(i, i2, objArr);
+                    break;
+                }
         }
+    }
+
+    public /* synthetic */ nv0(as7 as7Var, Object obj, byte b) {
+        this.a = b;
+        this.c = as7Var;
+        this.b = obj;
     }
 }

@@ -1,39 +1,26 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ama extends yc9 {
-    public final /* synthetic */ ula a;
+public final class ama extends n95 {
+    public final /* synthetic */ uoa Q;
 
-    public ama(ula ulaVar) {
-        this.a = ulaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ama(uoa uoaVar) {
+        super(3);
+        this.Q = uoaVar;
     }
 
-    @Override // yc9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ld9 ld9Var) {
-        if (!(view instanceof xoa)) {
-            rect.left = 0;
-            rect.top = 0;
-            rect.bottom = 0;
-            rect.right = 0;
-            return;
+    @Override // n95, w86, ad9
+    public final int n0(int i, ej2 ej2Var, md9 md9Var) {
+        if (this.Q.r1) {
+            i = 0;
         }
-        xoa xoaVar = (xoa) view;
-        ula ulaVar = this.a;
-        ulaVar.n.getClass();
-        int S = RecyclerView.S(xoaVar);
-        int i = ulaVar.r.J;
-        xoaVar.b0 = S < i;
-        int i2 = S % i;
-        xoaVar.W = i2 == 0;
-        xoaVar.a0 = i2 == i - 1;
-        rect.left = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        rect.right = 0;
+        return super.n0(i, ej2Var, md9Var);
+    }
+
+    @Override // n95, w86, ad9
+    public final boolean x0() {
+        return false;
     }
 }

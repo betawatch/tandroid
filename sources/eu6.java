@@ -1,55 +1,48 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class eu6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gw6 b;
-    public final /* synthetic */ TLRPC.messages_Messages c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ ArrayList f;
-    public final /* synthetic */ int h;
+    public final /* synthetic */ iw6 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ byte e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ long h;
     public final /* synthetic */ int n;
-    public final /* synthetic */ boolean r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ int w;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ eu6(gw6 gw6Var, TLRPC.messages_Messages messages_messages, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5, byte b) {
-        this.a = b;
-        this.b = gw6Var;
-        this.c = messages_messages;
+    public /* synthetic */ eu6(iw6 iw6Var, long j, boolean z, int i, int i2, int i3, long j2, int i4) {
+        this.a = iw6Var;
+        this.b = j;
+        this.c = z;
         this.d = i;
-        this.e = j;
-        this.f = arrayList;
-        this.h = i2;
-        this.n = i3;
-        this.r = z;
-        this.s = i4;
-        this.w = i5;
+        this.e = i2;
+        this.f = i3;
+        this.h = j2;
+        this.n = i4;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
-            case 0:
-                ol.d3(new eu6(this.b, this.c, this.d ? 1 : 0, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
-                break;
-            default:
-                TLRPC.messages_Messages messages_messages = this.c;
-                int i = messages_messages.count;
-                gw6 gw6Var = this.b;
-                yg7 messagesController = gw6Var.getMessagesController();
-                ArrayList<TLRPC.User> arrayList = messages_messages.users;
-                boolean z = this.d;
-                messagesController.i4(arrayList, z);
-                gw6Var.getMessagesController().b4(messages_messages.chats, z);
-                gw6Var.getNotificationCenter().k(33, Long.valueOf(this.e), Integer.valueOf(i), this.f, Integer.valueOf(this.h), Integer.valueOf(this.n), Boolean.valueOf(this.r), Boolean.valueOf(this.s != 0), Integer.valueOf(this.w));
-                break;
+        long j = this.b;
+        boolean B = vh3.B(j);
+        boolean z = this.c;
+        int i = this.d;
+        byte b = this.e;
+        boolean z2 = z && (i == -1 || (i == 0 && b == 2)) && !B;
+        iw6 iw6Var = this.a;
+        long j2 = this.h;
+        if (z2 || (this.f == 1 && !B)) {
+            iw6Var.f0(b, this.n, j, j2, false);
         }
+        if (z2) {
+            return;
+        }
+        if (!z) {
+            iw6Var.L1(b, i, j, j2);
+        }
+        iw6Var.getNotificationCenter().k(es7.W, Long.valueOf(j), Long.valueOf(j2), Integer.valueOf((z && i == -1) ? 0 : i), Boolean.valueOf(z), Integer.valueOf(b));
     }
 }

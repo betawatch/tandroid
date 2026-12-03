@@ -1,10 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class xp4 extends u2 implements p2 {
-    @Override // u2, java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.a instanceof i2;
+public final class xp4 extends yy2 {
+    public zd9 a;
+    public wp4 b;
+    public /* synthetic */ Object c;
+    public int d;
+
+    @Override // og0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.d |= TLObject.FLAG_31;
+        return qte.a(null, this);
     }
 }

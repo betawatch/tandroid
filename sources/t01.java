@@ -1,22 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class t01 {
     public final String a;
-    public int b;
-    public int c;
-    public j01 d;
-    public j01 e;
-    public int f;
-    public long g;
-    public boolean h;
-    public byte[] i;
-    public int j;
+    public final int b;
 
-    public t01(String str, int i, int i2) {
+    public t01(String str, int i) {
         this.a = str;
-        this.b = i;
-        this.c = i2;
+        this.b = Math.max(0, i);
     }
 }

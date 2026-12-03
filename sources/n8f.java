@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.logging.Level;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class n8f {
     public static final Class a;
@@ -29,11 +29,11 @@ public abstract class n8f {
         return list.size() << 2;
     }
 
-    public static void B(int i, List list, xc9 xc9Var, boolean z) {
+    public static void B(int i, List list, yc9 yc9Var, boolean z) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        sue sueVar = (sue) xc9Var.b;
+        sue sueVar = (sue) yc9Var.b;
         if (!z) {
             for (int i2 = 0; i2 < list.size(); i2++) {
                 int intValue = ((Integer) list.get(i2)).intValue();
@@ -65,11 +65,11 @@ public abstract class n8f {
         return list.size() << 3;
     }
 
-    public static void E(int i, List list, xc9 xc9Var, boolean z) {
+    public static void E(int i, List list, yc9 yc9Var, boolean z) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        sue sueVar = (sue) xc9Var.b;
+        sue sueVar = (sue) yc9Var.b;
         if (!z) {
             for (int i2 = 0; i2 < list.size(); i2++) {
                 int intValue = ((Integer) list.get(i2)).intValue();
@@ -89,11 +89,11 @@ public abstract class n8f {
         }
     }
 
-    public static void F(int i, List list, xc9 xc9Var, boolean z) {
+    public static void F(int i, List list, yc9 yc9Var, boolean z) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        sue sueVar = (sue) xc9Var.b;
+        sue sueVar = (sue) yc9Var.b;
         if (!z) {
             for (int i2 = 0; i2 < list.size(); i2++) {
                 int intValue = ((Integer) list.get(i2)).intValue();
@@ -115,11 +115,11 @@ public abstract class n8f {
         }
     }
 
-    public static void G(int i, List list, xc9 xc9Var, boolean z) {
+    public static void G(int i, List list, yc9 yc9Var, boolean z) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        sue sueVar = (sue) xc9Var.b;
+        sue sueVar = (sue) yc9Var.b;
         int i2 = 0;
         if (!z) {
             while (i2 < list.size()) {
@@ -143,11 +143,11 @@ public abstract class n8f {
         }
     }
 
-    public static void H(int i, List list, xc9 xc9Var, boolean z) {
+    public static void H(int i, List list, yc9 yc9Var, boolean z) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        sue sueVar = (sue) xc9Var.b;
+        sue sueVar = (sue) yc9Var.b;
         int i2 = 0;
         if (!z) {
             while (i2 < list.size()) {
@@ -171,11 +171,11 @@ public abstract class n8f {
         }
     }
 
-    public static void I(int i, List list, xc9 xc9Var, boolean z) {
+    public static void I(int i, List list, yc9 yc9Var, boolean z) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        sue sueVar = (sue) xc9Var.b;
+        sue sueVar = (sue) yc9Var.b;
         if (!z) {
             for (int i2 = 0; i2 < list.size(); i2++) {
                 int intValue = ((Integer) list.get(i2)).intValue();
@@ -195,11 +195,11 @@ public abstract class n8f {
         }
     }
 
-    public static void J(int i, List list, xc9 xc9Var, boolean z) {
+    public static void J(int i, List list, yc9 yc9Var, boolean z) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        sue sueVar = (sue) xc9Var.b;
+        sue sueVar = (sue) yc9Var.b;
         if (!z) {
             for (int i2 = 0; i2 < list.size(); i2++) {
                 boolean booleanValue = ((Boolean) list.get(i2)).booleanValue();
@@ -228,7 +228,7 @@ public abstract class n8f {
             c2 = e8fVar.zzb(xoeVar);
             xoeVar.b(c2);
         }
-        return ttb.A(c2, c2, t);
+        return zzb.A(c2, c2, t);
     }
 
     public static int b(int i, List list, e8f e8fVar) {
@@ -244,7 +244,7 @@ public abstract class n8f {
                 c2 = e8fVar.zzb(xoeVar);
                 xoeVar.b(c2);
             }
-            m = ttb.A(c2, c2, m);
+            m = zzb.A(c2, c2, m);
         }
         return m;
     }
@@ -283,11 +283,11 @@ public abstract class n8f {
         return null;
     }
 
-    public static void e(int i, List list, xc9 xc9Var) {
+    public static void e(int i, List list, yc9 yc9Var) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        sue sueVar = (sue) xc9Var.b;
+        sue sueVar = (sue) yc9Var.b;
         byte[] bArr = sueVar.b;
         if (!(list instanceof l2f)) {
             for (int i2 = 0; i2 < list.size(); i2++) {
@@ -371,21 +371,21 @@ public abstract class n8f {
         }
     }
 
-    public static void f(int i, List list, xc9 xc9Var, e8f e8fVar) {
+    public static void f(int i, List list, yc9 yc9Var, e8f e8fVar) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        xc9Var.getClass();
+        yc9Var.getClass();
         for (int i2 = 0; i2 < list.size(); i2++) {
-            xc9Var.r(i, list.get(i2), e8fVar);
+            yc9Var.r(i, list.get(i2), e8fVar);
         }
     }
 
-    public static void g(int i, List list, xc9 xc9Var, boolean z) {
+    public static void g(int i, List list, yc9 yc9Var, boolean z) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        sue sueVar = (sue) xc9Var.b;
+        sue sueVar = (sue) yc9Var.b;
         int i2 = 0;
         if (!z) {
             while (i2 < list.size()) {
@@ -443,7 +443,7 @@ public abstract class n8f {
                 Object obj = list.get(i2);
                 if (obj instanceof zte) {
                     int i3 = ((zte) obj).i();
-                    m = ttb.A(i3, i3, m);
+                    m = zzb.A(i3, i3, m);
                 } else {
                     m = sue.f((String) obj) + m;
                 }
@@ -456,7 +456,7 @@ public abstract class n8f {
             Object d2 = l2fVar.d(i2);
             if (d2 instanceof zte) {
                 int i4 = ((zte) d2).i();
-                m = ttb.A(i4, i4, m);
+                m = zzb.A(i4, i4, m);
             } else {
                 m = sue.f((String) d2) + m;
             }
@@ -483,13 +483,13 @@ public abstract class n8f {
         return i;
     }
 
-    public static void l(int i, List list, xc9 xc9Var) {
+    public static void l(int i, List list, yc9 yc9Var) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        xc9Var.getClass();
+        yc9Var.getClass();
         for (int i2 = 0; i2 < list.size(); i2++) {
-            sue sueVar = (sue) xc9Var.b;
+            sue sueVar = (sue) yc9Var.b;
             zte zteVar = (zte) list.get(i2);
             sueVar.c(i, 2);
             sueVar.g(zteVar.i());
@@ -497,21 +497,21 @@ public abstract class n8f {
         }
     }
 
-    public static void m(int i, List list, xc9 xc9Var, e8f e8fVar) {
+    public static void m(int i, List list, yc9 yc9Var, e8f e8fVar) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        xc9Var.getClass();
+        yc9Var.getClass();
         for (int i2 = 0; i2 < list.size(); i2++) {
-            xc9Var.t(i, list.get(i2), e8fVar);
+            yc9Var.t(i, list.get(i2), e8fVar);
         }
     }
 
-    public static void n(int i, List list, xc9 xc9Var, boolean z) {
+    public static void n(int i, List list, yc9 yc9Var, boolean z) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        sue sueVar = (sue) xc9Var.b;
+        sue sueVar = (sue) yc9Var.b;
         int i2 = 0;
         if (!z) {
             while (i2 < list.size()) {
@@ -543,7 +543,7 @@ public abstract class n8f {
         int m = sue.m(i) * size;
         for (int i2 = 0; i2 < list.size(); i2++) {
             int i3 = ((zte) list.get(i2)).i();
-            m = ttb.A(i3, i3, m);
+            m = zzb.A(i3, i3, m);
         }
         return m;
     }
@@ -559,7 +559,7 @@ public abstract class n8f {
                 }
                 return i;
             }
-            wt2.u(list);
+            zt2.u(list);
             if (size > 0) {
                 throw null;
             }
@@ -567,11 +567,11 @@ public abstract class n8f {
         return 0;
     }
 
-    public static void q(int i, List list, xc9 xc9Var, boolean z) {
+    public static void q(int i, List list, yc9 yc9Var, boolean z) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        sue sueVar = (sue) xc9Var.b;
+        sue sueVar = (sue) yc9Var.b;
         if (!z) {
             for (int i2 = 0; i2 < list.size(); i2++) {
                 long longValue = ((Long) list.get(i2)).longValue();
@@ -615,11 +615,11 @@ public abstract class n8f {
         return i3;
     }
 
-    public static void s(int i, List list, xc9 xc9Var, boolean z) {
+    public static void s(int i, List list, yc9 yc9Var, boolean z) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        sue sueVar = (sue) xc9Var.b;
+        sue sueVar = (sue) yc9Var.b;
         if (!z) {
             for (int i2 = 0; i2 < list.size(); i2++) {
                 long longValue = ((Long) list.get(i2)).longValue();
@@ -663,11 +663,11 @@ public abstract class n8f {
         return i3;
     }
 
-    public static void u(int i, List list, xc9 xc9Var, boolean z) {
+    public static void u(int i, List list, yc9 yc9Var, boolean z) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        sue sueVar = (sue) xc9Var.b;
+        sue sueVar = (sue) yc9Var.b;
         if (!z) {
             for (int i2 = 0; i2 < list.size(); i2++) {
                 long longValue = ((Long) list.get(i2)).longValue();
@@ -713,11 +713,11 @@ public abstract class n8f {
         return i3;
     }
 
-    public static void w(int i, List list, xc9 xc9Var, boolean z) {
+    public static void w(int i, List list, yc9 yc9Var, boolean z) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        sue sueVar = (sue) xc9Var.b;
+        sue sueVar = (sue) yc9Var.b;
         int i2 = 0;
         if (!z) {
             while (i2 < list.size()) {
@@ -767,11 +767,11 @@ public abstract class n8f {
         return i3;
     }
 
-    public static void y(int i, List list, xc9 xc9Var, boolean z) {
+    public static void y(int i, List list, yc9 yc9Var, boolean z) {
         if (list == null || list.isEmpty()) {
             return;
         }
-        sue sueVar = (sue) xc9Var.b;
+        sue sueVar = (sue) yc9Var.b;
         int i2 = 0;
         if (!z) {
             while (i2 < list.size()) {

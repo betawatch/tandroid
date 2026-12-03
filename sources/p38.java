@@ -1,49 +1,63 @@
 // default package
 
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class p38 implements ActionMode.Callback {
+public final class p38 implements TextWatcher {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ PasscodeActivity b;
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        byte b = this.a;
-        return false;
+    public /* synthetic */ p38(PasscodeActivity passcodeActivity, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         byte b = this.a;
-        return false;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
+            case 0:
+                k38 k38Var = passcodeActivity.T;
+                if (passcodeActivity.S) {
+                    passcodeActivity.n.removeCallbacks(k38Var);
+                    k38Var.run();
+                    break;
+                }
+                break;
+            default:
+                k38 k38Var2 = passcodeActivity.T;
+                if (passcodeActivity.S) {
+                    passcodeActivity.n.removeCallbacks(k38Var2);
+                    k38Var2.run();
+                    break;
+                }
+                break;
+        }
     }
 
-    private final void a(ActionMode actionMode) {
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    private final void b(ActionMode actionMode) {
+    private final void a(Editable editable) {
     }
 
-    private final void c(ActionMode actionMode) {
+    private final void b(Editable editable) {
     }
 
-    private final void d(ActionMode actionMode) {
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    private final void e(ActionMode actionMode) {
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,78 +1,79 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import android.graphics.Path;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public class l86 {
-    public final ol1 a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public final Path e;
-    public final Path f;
-    public final Path g;
-    public ValueAnimator h;
-    public ValueAnimator i;
-    public int j;
-    public final float[] k;
-    public final float[] l;
-    public int m;
-    public boolean n;
-    public float o;
-    public final rtb p;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class l86 extends nz2 implements wf3 {
+    public static final /* synthetic */ AtomicIntegerFieldUpdater n = AtomicIntegerFieldUpdater.newUpdater(l86.class, "runningWorkers$volatile");
+    public static final /* synthetic */ long r = rx.a.objectFieldOffset(l86.class.getDeclaredField("runningWorkers$volatile"));
+    public final /* synthetic */ wf3 c;
+    public final nz2 d;
+    public final int e;
+    public final yh6 f;
+    public final Object h;
+    private volatile /* synthetic */ int runningWorkers$volatile;
 
-    public l86(ol1 ol1Var, boolean z, rtb rtbVar) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        Paint paint3 = new Paint(1);
-        this.d = paint3;
-        this.e = new Path();
-        this.f = new Path();
-        this.g = new Path();
-        this.n = true;
-        this.o = 1.0f;
-        this.p = rtbVar;
-        this.a = ol1Var;
-        paint2.setStrokeWidth(ol.O(2.0f));
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        if (!mg0.B1) {
-            paint2.setStrokeJoin(Paint.Join.ROUND);
-        }
-        paint2.setColor(ol1Var.h);
-        paint.setStrokeWidth(ol.O(1.0f));
-        paint.setStyle(style);
-        paint.setColor(ol1Var.h);
-        paint3.setStrokeWidth(ol.O(10.0f));
-        paint3.setStyle(style);
-        paint3.setStrokeCap(Paint.Cap.ROUND);
-        paint3.setColor(ol1Var.h);
-        long[] jArr = ol1Var.a;
-        int length = jArr.length;
-        this.k = new float[z ? length << 3 : length << 2];
-        int length2 = jArr.length;
-        this.l = new float[z ? length2 << 3 : length2 << 2];
+    /* JADX WARN: Multi-variable type inference failed */
+    public l86(nz2 nz2Var, int i) {
+        wf3 wf3Var = nz2Var instanceof wf3 ? (wf3) nz2Var : null;
+        this.c = wf3Var == null ? bd3.a : wf3Var;
+        this.d = nz2Var;
+        this.e = i;
+        this.f = new yh6();
+        this.h = new Object();
     }
 
-    public void a() {
-        int i;
-        ol1 ol1Var = this.a;
-        int i2 = ol1Var.g;
-        rtb rtbVar = this.p;
-        if (i2 < 0 || !wtb.d1(i2)) {
-            i = lo2.h(wtb.v0(wtb.d6, rtbVar)) < 0.5d ? ol1Var.i : ol1Var.h;
-            this.m = i;
-        } else {
-            i = wtb.v0(ol1Var.g, rtbVar);
-            this.m = i;
+    @Override // wf3
+    public final gr3 a(long j, kyb kybVar, kz2 kz2Var) {
+        return this.c.a(j, kybVar, kz2Var);
+    }
+
+    @Override // wf3
+    public final void b(long j, wb1 wb1Var) {
+        this.c.b(j, wb1Var);
+    }
+
+    @Override // nz2
+    public final void c(kz2 kz2Var, Runnable runnable) {
+        this.f.a(runnable);
+        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
+        Unsafe unsafe = rx.a;
+        long j = r;
+        if (unsafe.getIntVolatile(this, j) < this.e) {
+            synchronized (this.h) {
+                if (unsafe.getIntVolatile(this, j) >= this.e) {
+                    return;
+                }
+                atomicIntegerFieldUpdater.incrementAndGet(this);
+                Runnable f = f();
+                if (f != null) {
+                    this.d.c(this, new cxd((Object) this, (Object) f, false, (byte) 6));
+                }
+            }
         }
-        this.c.setColor(i);
-        this.b.setColor(this.m);
-        this.d.setColor(this.m);
+    }
+
+    public final Runnable f() {
+        while (true) {
+            Runnable runnable = (Runnable) this.f.d();
+            if (runnable != null) {
+                return runnable;
+            }
+            synchronized (this.h) {
+                AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
+                atomicIntegerFieldUpdater.decrementAndGet(this);
+                if (this.f.c() == 0) {
+                    return null;
+                }
+                atomicIntegerFieldUpdater.incrementAndGet(this);
+            }
+        }
+    }
+
+    @Override // nz2
+    public final String toString() {
+        return this.d + ".limitedParallelism(" + this.e + ')';
     }
 }

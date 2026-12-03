@@ -1,48 +1,30 @@
 // default package
 
-import android.content.SharedPreferences;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class e4c implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p4c b;
+    public final /* synthetic */ q4c b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ e4c(p4c p4cVar, byte b) {
+    public /* synthetic */ e4c(q4c q4cVar, long j, byte b) {
         this.a = b;
-        this.b = p4cVar;
+        this.b = q4cVar;
+        this.c = j;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        p4c p4cVar = this.b;
+        long j = this.c;
+        q4c q4cVar = this.b;
         switch (b) {
             case 0:
-                ds7 f = ds7.f(p4cVar.currentAccount);
-                int i = yg7.s5;
-                f.k(2, 512);
+                q4cVar.c.put(j, 0);
+                q4cVar.getNotificationCenter().k(es7.t5, Long.valueOf(j), Boolean.FALSE);
                 break;
             default:
-                p4cVar.a.b();
-                p4cVar.b.b();
-                p4cVar.d.clear();
-                SharedPreferences.Editor edit = p4cVar.getUserConfig().j().edit();
-                for (String str : p4cVar.getUserConfig().j().getAll().keySet()) {
-                    if (str.startsWith("topics_load_offset_message_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_date_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_topic_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_end_reached_")) {
-                        edit.remove(str);
-                    }
-                }
-                edit.apply();
+                q4cVar.n(0, j, false);
                 break;
         }
     }

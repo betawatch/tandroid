@@ -1,68 +1,57 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class l54 {
-    public static final l54 E;
-    public static final /* synthetic */ l54[] F;
-    public static final l54 a;
-    public static final l54 b;
-    public static final l54 c;
-    public static final l54 d;
-    public static final l54 e;
-    public static final l54 f;
-    public static final l54 h;
-    public static final l54 n;
-    public static final l54 r;
-    public static final l54 s;
-    public static final l54 w;
-    public static final l54 x;
-    public static final l54 y;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-    static {
-        l54 l54Var = new l54("ERROR_CORRECTION", 0);
-        a = l54Var;
-        l54 l54Var2 = new l54("CHARACTER_SET", 1);
-        b = l54Var2;
-        l54 l54Var3 = new l54("DATA_MATRIX_SHAPE", 2);
-        l54 l54Var4 = new l54("DATA_MATRIX_COMPACT", 3);
-        l54 l54Var5 = new l54("MIN_SIZE", 4);
-        l54 l54Var6 = new l54("MAX_SIZE", 5);
-        l54 l54Var7 = new l54("MARGIN", 6);
-        c = l54Var7;
-        l54 l54Var8 = new l54("PDF417_COMPACT", 7);
-        d = l54Var8;
-        l54 l54Var9 = new l54("PDF417_COMPACTION", 8);
-        e = l54Var9;
-        l54 l54Var10 = new l54("PDF417_DIMENSIONS", 9);
-        f = l54Var10;
-        l54 l54Var11 = new l54("PDF417_AUTO_ECI", 10);
-        h = l54Var11;
-        l54 l54Var12 = new l54("AZTEC_LAYERS", 11);
-        n = l54Var12;
-        l54 l54Var13 = new l54("QR_VERSION", 12);
-        r = l54Var13;
-        l54 l54Var14 = new l54("QR_MASK_PATTERN", 13);
-        s = l54Var14;
-        l54 l54Var15 = new l54("QR_COMPACT", 14);
-        w = l54Var15;
-        l54 l54Var16 = new l54("GS1_FORMAT", 15);
-        x = l54Var16;
-        l54 l54Var17 = new l54("FORCE_CODE_SET", 16);
-        y = l54Var17;
-        l54 l54Var18 = new l54("FORCE_C40", 17);
-        l54 l54Var19 = new l54("CODE128_COMPACT", 18);
-        E = l54Var19;
-        F = new l54[]{l54Var, l54Var2, l54Var3, l54Var4, l54Var5, l54Var6, l54Var7, l54Var8, l54Var9, l54Var10, l54Var11, l54Var12, l54Var13, l54Var14, l54Var15, l54Var16, l54Var17, l54Var18, l54Var19};
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class l54 extends e {
+    public long a;
+    public TLRPC.Chat b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public h54 f;
+    public op0 h;
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new fp2(this, (byte) 14));
+        this.simpleActionBar.setTitle(qf6.M0(2131743620, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        h54 h54Var = new h54(this, new ca2(this, (byte) 27), new jw3(this, (byte) 7), null, (byte) 0);
+        this.f = h54Var;
+        h54Var.y1();
+        this.f.setSectionsDrawBackground(true);
+        frameLayout.addView(this.f, sye.e(-1, -1, es7.D1));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
-    public static l54 valueOf(String str) {
-        return (l54) Enum.valueOf(l54.class, str);
+    @Override // org.telegram.ui.ActionBar.e
+    public final mc9 getListViewForSimpleGlass() {
+        return this.f;
     }
 
-    public static l54[] values() {
-        return (l54[]) F.clone();
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.b = getMessagesController().M0(Long.valueOf(-this.a));
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

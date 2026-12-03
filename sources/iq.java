@@ -1,23 +1,11 @@
 // default package
 
-import android.view.View;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class iq {
-    public static int a(View view) {
-        return view.getTextAlignment();
-    }
-
-    public static int b(View view) {
-        return view.getTextDirection();
-    }
-
-    public static void c(View view, int i) {
-        view.setTextAlignment(i);
-    }
-
-    public static void d(View view, int i) {
-        view.setTextDirection(i);
+    public static void a(ViewTreeObserver viewTreeObserver, ViewTreeObserver.OnGlobalLayoutListener onGlobalLayoutListener) {
+        viewTreeObserver.removeOnGlobalLayoutListener(onGlobalLayoutListener);
     }
 }

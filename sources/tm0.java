@@ -1,161 +1,122 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class tm0 extends Drawable {
-    public float a = 1.0f;
-    public final Paint b = new Paint(1);
-    public final Rect c = new Rect();
-    private final Path d = new Path();
-    public final /* synthetic */ float e;
-    public final /* synthetic */ float f;
-    public final /* synthetic */ Drawable g;
-    public final /* synthetic */ float h;
-    public final /* synthetic */ um0 i;
+public final class tm0 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public tm0(um0 um0Var, float f, float f2, Drawable drawable, float f3) {
-        this.i = um0Var;
-        this.e = f;
-        this.f = f2;
-        this.g = drawable;
-        this.h = f3;
+    public /* synthetic */ tm0(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Bitmap b;
-        um0 um0Var = this.i;
-        qm0 qm0Var = um0Var.a;
-        Matrix matrix = um0Var.p;
-        Paint paint = null;
-        if (qm0Var != null && (b = qm0Var.b()) != null) {
-            if (um0Var.o == null || um0Var.n != b) {
-                um0Var.n = b;
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(b, tileMode, tileMode);
-                um0Var.o = bitmapShader;
-                um0Var.h.setShader(bitmapShader);
-            }
-            matrix.reset();
-            matrix.postTranslate((-0.0f) - this.e, (-0.0f) - this.f);
-            if (qm0Var.b != null) {
-                matrix.preScale(r3.getWidth() / b.getWidth(), qm0Var.b.getHeight() / b.getHeight());
-            }
-            um0Var.o.setLocalMatrix(matrix);
-            um0Var.h.setAlpha((int) (this.a * 255.0f));
-            paint = um0Var.h;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                rm0 rm0Var = (rm0) obj;
+                if (rm0Var != null) {
+                    rm0Var.d.add((vm0) obj2);
+                    break;
+                }
+                break;
+            case 1:
+                nqb nqbVar = (nqb) obj2;
+                nqbVar.k = pm.update(nqbVar.l, (View) obj, nqbVar.k, nqbVar.b);
+                break;
+            default:
+                dvc dvcVar = (dvc) obj2;
+                cvc cvcVar = dvcVar.m;
+                if (cvcVar != null) {
+                    cvcVar.setPaused(!dvcVar.n);
+                }
+                dvcVar.a.isAttachedToWindow();
+                int i = dvcVar.v0;
+                if (-1 != i) {
+                    if (i >= 0) {
+                        es7.f(i).n(dvcVar.x0, 68);
+                    }
+                    dvcVar.v0 = -1;
+                    break;
+                }
+                break;
         }
-        Paint paint2 = paint;
-        Rect bounds = getBounds();
-        Drawable drawable = this.g;
-        Paint paint3 = this.b;
-        float f = this.h;
-        if (paint2 == null && (qm0Var == null || !qm0Var.c())) {
-            if (drawable != null) {
-                drawable.setBounds(bounds);
-                drawable.draw(canvas);
-                return;
-            }
-            paint3.setColor(-14145495);
-            if (f <= 0.0f) {
-                canvas.drawRect(bounds, paint3);
-                return;
-            }
-            RectF rectF = ol.P;
-            rectF.set(bounds);
-            canvas.drawRoundRect(rectF, f, f, paint3);
-            return;
-        }
-        if (drawable != null) {
-            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, ds7.d4, 31);
-            drawable.setBounds(bounds);
-            drawable.draw(canvas);
-            Rect rect = this.c;
-            if (qm0Var == null || !qm0Var.c()) {
-                canvas.drawRect(bounds, paint2);
-            } else {
-                canvas.save();
-                getPadding(rect);
-                RectF rectF2 = ol.P;
-                rectF2.set(bounds.left + rect.left, bounds.top + rect.top, bounds.right - rect.right, bounds.bottom - rect.bottom);
-                this.d.rewind();
-                this.d.addRoundRect(rectF2, f, f, Path.Direction.CW);
-                canvas.clipPath(this.d);
-                um0Var.b(canvas, false);
-                canvas.restore();
-            }
-            canvas.restore();
-            getPadding(rect);
-            RectF rectF3 = ol.P;
-            rectF3.set(bounds.left + rect.left, bounds.top + rect.top, bounds.right - rect.right, bounds.bottom - rect.bottom);
-            paint3.setColor(1711276032);
-            canvas.drawRoundRect(rectF3, f, f, paint3);
-            return;
-        }
-        if (f > 0.0f) {
-            RectF rectF4 = ol.P;
-            rectF4.set(bounds);
-            if (qm0Var == null || !qm0Var.c()) {
-                canvas.drawRoundRect(rectF4, f, f, paint2);
-            } else {
-                canvas.save();
-                this.d.rewind();
-                this.d.addRoundRect(rectF4, f, f, Path.Direction.CW);
-                canvas.clipPath(this.d);
-                um0Var.b(canvas, false);
-                canvas.restore();
-            }
-        } else if (qm0Var == null || !qm0Var.c()) {
-            canvas.drawRect(bounds, paint2);
-        } else {
-            canvas.save();
-            canvas.clipRect(bounds);
-            um0Var.b(canvas, false);
-            canvas.restore();
-        }
-        paint3.setColor(1711276032);
-        if (f <= 0.0f) {
-            canvas.drawRect(bounds, paint3);
-            return;
-        }
-        RectF rectF5 = ol.P;
-        rectF5.set(bounds);
-        canvas.drawRoundRect(rectF5, f, f, paint3);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean getPadding(Rect rect) {
-        Drawable drawable = this.g;
-        if (drawable != null) {
-            return drawable.getPadding(rect);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                vm0 vm0Var = (vm0) obj2;
+                rm0 rm0Var = (rm0) obj;
+                if (rm0Var != null) {
+                    ArrayList arrayList = rm0Var.d;
+                    arrayList.remove(vm0Var);
+                    if (rm0Var.e.isEmpty() && arrayList.isEmpty()) {
+                        rm0Var.n.a();
+                    }
+                }
+                vm0Var.n = null;
+                Paint paint = vm0Var.h;
+                vm0Var.o = null;
+                paint.setShader(null);
+                break;
+            case 1:
+                pm.release((View) obj, ((nqb) obj2).k);
+                break;
+            default:
+                dvc dvcVar = (dvc) obj2;
+                fm1 fm1Var = dvcVar.a;
+                dvcVar.f();
+                dvcVar.M = false;
+                dvcVar.N = 0L;
+                dvcVar.k();
+                nva nvaVar = dvcVar.Z;
+                if (nvaVar != null) {
+                    nvaVar.d();
+                    dvcVar.Z = null;
+                }
+                dvcVar.a0 = 1.0f;
+                fm1Var.invalidate();
+                if (fm1Var.getParent() instanceof View) {
+                    ((View) fm1Var.getParent()).invalidate();
+                }
+                dvcVar.l();
+                nxc nxcVar = dvcVar.k;
+                WeakHashMap weakHashMap = nxcVar.e;
+                weakHashMap.remove((fm1) obj);
+                if (weakHashMap.isEmpty()) {
+                    nxcVar.a();
+                }
+                fm1Var.isAttachedToWindow();
+                int i = dvcVar.v0;
+                if (-1 != i) {
+                    if (i >= 0) {
+                        es7.f(i).n(dvcVar.x0, 68);
+                    }
+                    dvcVar.v0 = -1;
+                }
+                cvc cvcVar = dvcVar.m;
+                if (cvcVar != null) {
+                    cvcVar.setPaused(true);
+                }
+                dvcVar.l.stop();
+                dvcVar.H = false;
+                break;
         }
-        rect.set(0, 0, 0, 0);
-        return true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a = i / 255.0f;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

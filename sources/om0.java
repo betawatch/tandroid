@@ -1,207 +1,74 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.ComposeShader;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import java.util.HashSet;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class om0 extends Drawable implements otb {
-    public final Paint E;
-    public int F;
-    public boolean G;
-    public int H;
-    public final Paint a;
-    public final gm0 b;
-    public final Matrix c;
-    public LinearGradient d;
-    public final Matrix e;
-    public LinearGradient f;
-    public BitmapShader h;
-    public ComposeShader n;
-    public final Matrix r;
-    public final Paint s;
-    public Bitmap w;
-    public int x;
-    public boolean y;
+public final class om0 extends mm0 {
+    public final /* synthetic */ stb s;
 
-    public om0(gm0 gm0Var) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = new Matrix();
-        this.e = new Matrix();
-        this.r = new Matrix();
-        Paint paint2 = new Paint(1);
-        this.s = paint2;
-        vn vnVar = new vn(this, (byte) 1);
-        this.E = new Paint(1);
-        this.H = ds7.d4;
-        this.b = gm0Var;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        paint2.setFilterBitmap(true);
-        b(ol.M(40.0f), false);
-        gm0Var.setCallback(vnVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public om0(stb stbVar, stb stbVar2) {
+        super(stbVar);
+        this.s = stbVar2;
     }
 
-    public static LinearGradient a(int i, boolean z) {
-        int alpha = Color.alpha(i);
-        return z ? new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{lo2.o(i, 0), lo2.o(i, (alpha * 96) / ds7.H4), lo2.o(i, (alpha * ds7.F2) / ds7.H4), lo2.o(i, (alpha * ds7.H3) / ds7.H4)}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{lo2.o(i, 0), lo2.o(i, (alpha * 96) / ds7.d4), lo2.o(i, (alpha * ds7.F2) / ds7.d4), lo2.o(i, (alpha * ds7.H3) / ds7.d4), lo2.o(i, (alpha * ds7.d4) / ds7.d4)}, (float[]) null, Shader.TileMode.CLAMP);
-    }
-
-    public final void b(int i, boolean z) {
-        if (this.x == i && this.y == z) {
-            return;
+    @Override // mm0, zl0
+    public final int V() {
+        int a = a(this.c);
+        stb stbVar = this.s;
+        if (!wtb.g1(stbVar) || Color.alpha(wtb.v0(wtb.wa, stbVar)) == 0) {
+            return a;
         }
-        this.x = i;
-        this.y = z;
-        LinearGradient a = a(-16777216, z);
-        this.d = a;
-        this.a.setShader(a);
-        this.E.setShader(null);
-        Matrix matrix = this.c;
-        matrix.reset();
-        matrix.setScale(1.0f, i);
-        if (i < 0) {
-            matrix.postTranslate(0.0f, -i);
-        }
-        this.d.setLocalMatrix(matrix);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int height;
-        int i;
-        boolean z;
-        Rect bounds = getBounds();
-        if (bounds.isEmpty() || this.H == 0) {
-            return;
-        }
-        gm0 gm0Var = this.b;
-        v25 w = gm0.w(gm0Var.r);
-        if (!this.G) {
-            boolean z2 = w instanceof x25;
-            Matrix matrix = this.c;
-            Matrix matrix2 = this.e;
-            if (z2) {
-                int i2 = ((x25) w).b;
-                int i3 = this.F;
-                Paint paint = this.E;
-                if (i3 != i2 || this.f == null) {
-                    LinearGradient a = a(i2, this.y);
-                    this.f = a;
-                    this.F = i2;
-                    paint.setShader(a);
-                }
-                height = this.x < 0 ? bounds.height() + this.x : 0;
-                matrix2.set(matrix);
-                matrix2.postTranslate(bounds.left, bounds.top + height);
-                this.f.setLocalMatrix(matrix2);
-                paint.setAlpha(this.H);
-                canvas.drawRect(bounds, paint);
-                return;
-            }
-            if ((w instanceof w25) && (i = Build.VERSION.SDK_INT) >= 28) {
-                w25 w25Var = (w25) w;
-                Bitmap bitmap = w25Var.d;
-                if (bitmap != null) {
-                    boolean z3 = true;
-                    if (this.F != -16777216 || this.f == null) {
-                        this.f = a(-16777216, this.y);
-                        this.F = -16777216;
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (this.h == null || this.w != bitmap) {
-                        this.w = bitmap;
-                        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-                        this.h = bitmapShader;
-                        if (i >= 33) {
-                            bitmapShader.setFilterMode(2);
-                        }
-                    } else {
-                        z3 = z;
-                    }
-                    Paint paint2 = this.s;
-                    if (z3 || this.n == null) {
-                        ComposeShader composeShader = new ComposeShader(this.h, this.f, PorterDuff.Mode.DST_IN);
-                        this.n = composeShader;
-                        paint2.setShader(composeShader);
-                    }
-                    height = this.x < 0 ? bounds.height() + this.x : 0;
-                    matrix2.set(matrix);
-                    matrix2.postTranslate(bounds.left, bounds.top + height);
-                    this.f.setLocalMatrix(matrix2);
-                    Matrix matrix3 = w25Var.b;
-                    Matrix matrix4 = this.r;
-                    matrix4.set(matrix3);
-                    matrix4.postTranslate(-gm0Var.d, -gm0Var.e);
-                    this.h.setLocalMatrix(matrix4);
-                    paint2.setAlpha(this.H);
-                    canvas.drawRect(bounds, paint2);
-                    return;
-                }
-                return;
-            }
-        }
-        int saveLayerAlpha = canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, this.H);
-        height = this.x < 0 ? bounds.height() + this.x : 0;
-        gm0Var.draw(canvas);
-        canvas.translate(bounds.left, bounds.top + height);
-        canvas.drawRect(0.0f, -height, bounds.width(), bounds.height() - height, this.a);
-        canvas.restoreToCount(saveLayerAlpha);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.H;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
         return 0;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.b.setBounds(rect);
+    @Override // mm0
+    public final float b() {
+        return wtb.g1(this.s) ? pl.O(1.0f) : this.r;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.H = i;
+    @Override // mm0
+    public final float c() {
+        return wtb.g1(this.s) ? pl.O(2.25f) : this.n;
     }
 
-    @Override // otb
-    public final void updateColors() {
-        try {
-            this.b.updateColors();
-            invalidateSelf();
-        } catch (Exception e) {
-            ue4.g(e, true);
+    @Override // mm0, zl0
+    public final int m0() {
+        stb stbVar = this.s;
+        if (wtb.g1(stbVar)) {
+            return wtb.v0(wtb.wa, stbVar);
         }
+        return 0;
     }
 
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // mm0, zl0
+    public final float m1() {
+        return pl.O(0.6f);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // mm0, zl0
+    public final int p1() {
+        stb stbVar = this.s;
+        if (wtb.g1(stbVar)) {
+            return wtb.v0(wtb.ya, stbVar);
+        }
+        return 0;
+    }
+
+    @Override // mm0, zl0
+    public final int v0() {
+        int a = a(this.d);
+        stb stbVar = this.s;
+        if (!wtb.g1(stbVar) || Color.alpha(wtb.v0(wtb.wa, stbVar)) == 0) {
+            return a;
+        }
+        return 0;
+    }
+
+    @Override // mm0, zl0
+    public final int x1() {
+        stb stbVar = this.s;
+        return wtb.g1(stbVar) ? wtb.v0(wtb.xa, stbVar) : a(this.b);
     }
 }

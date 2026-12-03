@@ -1,44 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ab2 extends d6 {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ jb2 b;
+public final /* synthetic */ class ab2 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kb2 b;
 
-    public ab2(jb2 jb2Var, Context context) {
-        this.b = jb2Var;
-        this.a = context;
+    public /* synthetic */ ab2(kb2 kb2Var, byte b) {
+        this.a = b;
+        this.b = kb2Var;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        jb2 jb2Var = this.b;
-        if (i == -1) {
-            jb2Var.finishFragment();
-            return;
-        }
-        if (i == 1) {
-            dra draVar = jb2Var.r;
-            if (draVar == null || !draVar.y.f) {
-                String K = ne2.K(jb2Var.Y, false);
-                if (!jb2Var.W || TextUtils.isEmpty(K)) {
-                    jb2Var.e0();
-                    return;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        kb2 kb2Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.Chat currentChannel = ((kb) view.getParent()).getCurrentChannel();
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(kb2Var.getParentActivity());
+                String M0 = qf6.M0(R.string.AppName, null);
+                qd qdVar = alertDialog$Builder.a;
+                qdVar.S = M0;
+                byte b2 = 2;
+                if (kb2Var.b0) {
+                    qdVar.U = pl.U2(qf6.a0("RevokeLinkAlertChannel", null, 2131745733, kb2Var.getMessagesController().P2 + "/" + oe2.K(currentChannel, false), currentChannel.title));
+                } else {
+                    qdVar.U = pl.U2(qf6.a0("RevokeLinkAlert", null, 2131745734, kb2Var.getMessagesController().P2 + "/" + oe2.K(currentChannel, false), currentChannel.title));
                 }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, jb2Var.getResourceProvider(), this.a);
-                String M0 = of6.M0(jb2Var.b0 ? 2131748445 : 2131748443, null);
-                pd pdVar = alertDialog$Builder.a;
-                pdVar.S = M0;
-                pdVar.U = ol.T2(of6.a0(null, null, jb2Var.b0 ? 2131748446 : 2131748444, my6.o(jb2Var.getMessagesController().N2, "/", K, new StringBuilder())));
-                alertDialog$Builder.j(of6.M0(2131751728, null), new re1(this, (byte) 22));
-                alertDialog$Builder.g(of6.M0(2131752562, null), null);
-                jb2Var.showDialog(pdVar);
-            }
+                alertDialog$Builder.g(qf6.M0(2131752562, null), null);
+                alertDialog$Builder.j(qf6.M0(2131745736, null), new f92(kb2Var, currentChannel, b2));
+                kb2Var.showDialog(qdVar);
+                break;
+            case 1:
+                if (!kb2Var.W) {
+                    kb2Var.W = true;
+                    kb2Var.h0();
+                    break;
+                }
+                break;
+            case 2:
+                if (kb2Var.W) {
+                    if (!kb2Var.d0) {
+                        kb2Var.f0();
+                        break;
+                    } else {
+                        kb2Var.W = false;
+                        kb2Var.h0();
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                do6 do6Var = new do6(kb2Var.a0, 0, 0L);
+                do6Var.m0(kb2Var.Z, kb2Var.m0);
+                kb2Var.presentFragment(do6Var);
+                break;
+            default:
+                boolean z = !kb2Var.c0;
+                kb2Var.c0 = z;
+                ((uqb) view).setChecked(z);
+                break;
         }
     }
 }

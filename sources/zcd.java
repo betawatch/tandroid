@@ -11,32 +11,32 @@ import java.util.Iterator;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class zcd implements hdd, t35 {
+public final class zcd implements hdd, v35 {
     public final ReentrantLock a;
     public final Condition b;
     public final Context c;
-    public final s35 d;
+    public final u35 d;
     public final scd e;
-    public final bt f;
+    public final ct f;
     public final HashMap i = new HashMap();
-    public final yf4 j;
-    public final bt k;
-    public final lv5 l;
+    public final ag4 j;
+    public final ct k;
+    public final nv5 l;
     public volatile xcd m;
     public int n;
     public final ucd o;
     public final gdd p;
 
-    public zcd(Context context, ucd ucdVar, ReentrantLock reentrantLock, Looper looper, s35 s35Var, bt btVar, yf4 yf4Var, bt btVar2, lv5 lv5Var, ArrayList arrayList, gdd gddVar) {
+    public zcd(Context context, ucd ucdVar, ReentrantLock reentrantLock, Looper looper, u35 u35Var, ct ctVar, ag4 ag4Var, ct ctVar2, nv5 nv5Var, ArrayList arrayList, gdd gddVar) {
         this.c = context;
         this.a = reentrantLock;
-        this.d = s35Var;
-        this.f = btVar;
-        this.j = yf4Var;
-        this.k = btVar2;
-        this.l = lv5Var;
+        this.d = u35Var;
+        this.f = ctVar;
+        this.j = ag4Var;
+        this.k = ctVar2;
+        this.l = nv5Var;
         this.o = ucdVar;
         this.p = gddVar;
         int size = arrayList.size();
@@ -45,7 +45,7 @@ public final class zcd implements hdd, t35 {
         }
         this.e = new scd(this, looper, (byte) 1);
         this.b = reentrantLock.newCondition();
-        this.m = new u59(this, (byte) 21);
+        this.m = new v59(this, (byte) 21);
     }
 
     @Override // hdd
@@ -59,9 +59,9 @@ public final class zcd implements hdd, t35 {
     }
 
     @Override // hdd
-    public final hh0 c(hh0 hh0Var) {
-        hh0Var.l();
-        return this.m.c(hh0Var);
+    public final ih0 c(ih0 ih0Var) {
+        ih0Var.l();
+        return this.m.c(ih0Var);
     }
 
     @Override // hdd
@@ -74,13 +74,13 @@ public final class zcd implements hdd, t35 {
     @Override // hdd
     public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
         printWriter.append((CharSequence) str).append("mState=").println(this.m);
-        Iterator it = ((zs) this.k.keySet()).iterator();
+        Iterator it = ((at) this.k.keySet()).iterator();
         while (it.hasNext()) {
-            mo moVar = (mo) it.next();
-            printWriter.append((CharSequence) str).append((CharSequence) moVar.c).println(":");
-            m35 m35Var = (m35) this.f.get(moVar.b);
-            u2f.h(m35Var);
-            m35Var.e(str.concat("  "), fileDescriptor, printWriter, strArr);
+            no noVar = (no) it.next();
+            printWriter.append((CharSequence) str).append((CharSequence) noVar.c).println(":");
+            o35 o35Var = (o35) this.f.get(noVar.b);
+            u2f.h(o35Var);
+            o35Var.e(str.concat("  "), fileDescriptor, printWriter, strArr);
         }
     }
 
@@ -92,7 +92,7 @@ public final class zcd implements hdd, t35 {
     public final void h() {
         this.a.lock();
         try {
-            this.m = new u59(this, (byte) 21);
+            this.m = new v59(this, (byte) 21);
             this.m.H1();
             this.b.signalAll();
         } finally {
@@ -100,7 +100,7 @@ public final class zcd implements hdd, t35 {
         }
     }
 
-    @Override // t35
+    @Override // v35
     public final void onConnected(Bundle bundle) {
         this.a.lock();
         try {
@@ -110,7 +110,7 @@ public final class zcd implements hdd, t35 {
         }
     }
 
-    @Override // t35
+    @Override // v35
     public final void onConnectionSuspended(int i) {
         this.a.lock();
         try {

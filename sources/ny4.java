@@ -1,37 +1,28 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ny4 extends h43 {
-    public final String e;
+public final class ny4 implements e6b {
+    public final TaskCompletionSource a;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ny4(String str) {
-        super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", r2, r3, true, d54.a);
-        str.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_GET_PUBLIC_KEY_CREDENTIAL_OPTION");
-        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-        bundle.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
-        Bundle bundle2 = new Bundle();
-        bundle2.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_GET_PUBLIC_KEY_CREDENTIAL_OPTION");
-        bundle2.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-        bundle2.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
-        this.e = str;
-        if (str.length() != 0) {
-            try {
-                new JSONObject(str);
-                return;
-            } catch (Exception unused) {
-            }
+    public ny4(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
+    }
+
+    @Override // e6b
+    public final boolean a(Exception exc) {
+        return false;
+    }
+
+    @Override // e6b
+    public final boolean b(gb0 gb0Var) {
+        int i = gb0Var.b;
+        if (i != 3 && i != 4 && i != 5) {
+            return false;
         }
-        nf6.i("requestJson must not be empty, and must be a valid JSON");
-        throw null;
+        this.a.trySetResult(gb0Var.a);
+        return true;
     }
 }

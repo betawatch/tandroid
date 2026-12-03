@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class tzb extends uzb {
     @Override // uzb
     /* renamed from: B */
     public final uzb s() {
         super.s();
-        this.m = new ez();
+        this.m = new fz();
         return this;
     }
 
-    @Override // uzb, ey5
-    public final /* bridge */ /* synthetic */ ey5 s() {
+    @Override // uzb, gy5
+    public final /* bridge */ /* synthetic */ gy5 s() {
         s();
         return this;
     }
 
-    @Override // ey5
+    @Override // gy5
     public final String toString() {
-        ez ezVar = this.m;
-        if (ezVar == null || ezVar.a <= 0) {
+        fz fzVar = this.m;
+        if (fzVar == null || fzVar.a <= 0) {
             return "<" + z() + ">";
         }
         return "<" + z() + " " + this.m.toString() + ">";

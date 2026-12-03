@@ -1,45 +1,31 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class kj8 extends AnimatorListenerAdapter {
+public final /* synthetic */ class kj8 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lj8 b;
+    public final /* synthetic */ mj8 b;
 
-    public /* synthetic */ kj8(lj8 lj8Var, byte b) {
+    public /* synthetic */ kj8(mj8 mj8Var, byte b) {
         this.a = b;
-        this.b = lj8Var;
+        this.b = mj8Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        lj8 lj8Var = this.b;
+        mj8 mj8Var = this.b;
         switch (b) {
             case 0:
-                lj8Var.h = false;
-                lj8Var.a = lj8Var.c;
-                lj8Var.invalidate();
-                int i = lj8Var.K;
-                if (i >= 0) {
-                    lj8Var.b(i);
-                    lj8Var.K = -1;
-                    break;
-                }
+                mj8Var.getClass();
+                mj8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mj8Var.invalidate();
                 break;
             default:
-                lj8Var.n = false;
-                lj8Var.h = false;
-                lj8Var.invalidate();
-                int i2 = lj8Var.K;
-                if (i2 >= 0) {
-                    lj8Var.b(i2);
-                    lj8Var.K = -1;
-                }
-                lj8Var.a();
+                mj8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mj8Var.invalidate();
                 break;
         }
     }

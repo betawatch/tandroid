@@ -1,65 +1,39 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class gh2 implements kh2 {
-    public final /* synthetic */ rh2 a;
+public final class gh2 extends zd3 {
+    public final co F = new co((int[]) null);
+    public final /* synthetic */ sh2 G;
 
-    public gh2(rh2 rh2Var) {
-        this.a = rh2Var;
+    public gh2(sh2 sh2Var) {
+        this.G = sh2Var;
     }
 
-    @Override // kh2
-    public final void c(long j, TLObject tLObject) {
-        rh2 rh2Var = this.a;
-        zl6 zl6Var = rh2Var.K;
-        ArrayList arrayList = rh2Var.F;
-        if (zl6Var.f(j) == null) {
-            lh2 A0 = rh2Var.A0();
-            arrayList.add(tLObject);
-            rh2Var.K.k(j, tLObject);
-            Collections.sort(arrayList, new xg2(rh2Var, rh2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
-            rh2Var.D0(A0);
+    @Override // zd3
+    public final void N() {
+        this.F.e();
+    }
+
+    @Override // zd3
+    public final void O() {
+        this.G.c.invalidate();
+    }
+
+    @Override // zd3
+    public final void P(pd9 pd9Var) {
+        this.G.c.invalidate();
+    }
+
+    @Override // zd3, xc9
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.s.isEmpty();
+        boolean isEmpty4 = this.q.isEmpty();
+        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
+            this.F.d();
         }
-    }
-
-    @Override // kh2
-    public final void d(long j) {
-        rh2 rh2Var = this.a;
-        zl6 zl6Var = rh2Var.K;
-        ArrayList arrayList = rh2Var.F;
-        if (zl6Var.f(j) == null) {
-            lh2 A0 = rh2Var.A0();
-            TLRPC.TL_channelParticipantBanned tL_channelParticipantBanned = new TLRPC.TL_channelParticipantBanned();
-            if (j > 0) {
-                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                tL_channelParticipantBanned.peer = tL_peerUser;
-                tL_peerUser.user_id = j;
-            } else {
-                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
-                tL_channelParticipantBanned.peer = tL_peerChannel;
-                tL_peerChannel.channel_id = -j;
-            }
-            tL_channelParticipantBanned.date = rh2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantBanned.kicked_by = xgc.h(rh2Var.getAccountInstance().a).n;
-            rh2Var.r.kicked_count++;
-            arrayList.add(tL_channelParticipantBanned);
-            rh2Var.K.k(j, tL_channelParticipantBanned);
-            Collections.sort(arrayList, new xg2(rh2Var, rh2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
-            rh2Var.D0(A0);
-        }
-    }
-
-    @Override // kh2
-    public final void a(TLRPC.User user) {
-    }
-
-    @Override // kh2
-    public final void b(long j) {
+        super.m();
     }
 }

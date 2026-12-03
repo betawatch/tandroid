@@ -1,43 +1,47 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class bs3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gs3 b;
-    public final /* synthetic */ File c;
+    public final /* synthetic */ hs3 b;
 
-    public /* synthetic */ bs3(gs3 gs3Var, File file, byte b) {
+    public /* synthetic */ bs3(hs3 hs3Var, byte b) {
         this.a = b;
-        this.b = gs3Var;
-        this.c = file;
+        this.b = hs3Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        byte b2 = 2;
-        File file = this.c;
-        gs3 gs3Var = this.b;
+        hs3 hs3Var = this.b;
         switch (b) {
             case 0:
-                if (gs3Var.c && gs3Var.r != null) {
-                    MediaController.f0(file.getAbsolutePath(), gs3Var.getContext(), 1, null, null, new cs3(gs3Var, (byte) 1));
-                    break;
-                }
+                hs3Var.b();
                 break;
             case 1:
-                gs3Var.r.c(file);
-                if (gs3Var.c && gs3Var.r != null) {
-                    ol.d3(new bs3(gs3Var, file, b2));
-                    break;
+                hs3Var.e = false;
+                es3 es3Var = hs3Var.s;
+                if (es3Var != null) {
+                    es3Var.a(true);
+                    hs3Var.s = null;
                 }
+                gs3 gs3Var = hs3Var.n;
+                if (gs3Var != null) {
+                    gs3Var.a();
+                }
+                hs3Var.c = false;
+                hs3Var.d();
                 break;
             default:
-                MediaController.f0(file.getAbsolutePath(), gs3Var.getContext(), 0, null, null, new cs3(gs3Var, (byte) 2));
+                if (hs3Var.c && hs3Var.r != null) {
+                    hs3Var.n.b(R.raw.error, 3500, qf6.N0("VideoConvertFail"));
+                    hs3Var.c = false;
+                    hs3Var.d();
+                    break;
+                }
                 break;
         }
     }

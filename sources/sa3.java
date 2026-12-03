@@ -1,68 +1,54 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sa3 implements wb9, md {
-    public final /* synthetic */ wa3 a;
+public final class sa3 extends ka {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final CharSequence f;
+    public final String g;
+    public final int h;
 
-    public /* synthetic */ sa3(wa3 wa3Var) {
-        this.a = wa3Var;
+    public sa3(int i, int i2, int i3, int i4, CharSequence charSequence, String str) {
+        super(2, false);
+        this.h = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = charSequence;
+        this.g = str;
     }
 
-    @Override // md
-    public final void n(pd pdVar, int i) {
-        int i2;
-        int i3;
-        int i4;
-        wa3 wa3Var = this.a;
-        za3 za3Var = wa3Var.w3;
-        ArrayList arrayList = wa3Var.n3;
-        arrayList.clear();
-        int i5 = 0;
-        while (true) {
-            va3[] va3VarArr = wa3Var.o3;
-            if (i5 >= va3VarArr.length) {
-                i2 = ((e) za3Var).currentAccount;
-                s7b.c(i2).l(0);
-                i3 = ((e) za3Var).currentAccount;
-                s7b.c(i3).l(1);
-                i4 = ((e) za3Var).currentAccount;
-                s7b.c(i4).l(2);
-                wa3Var.f3 = true;
-                wa3Var.J1();
-                wa3Var.K1(true);
-                return;
-            }
-            va3 va3Var = va3VarArr[i5];
-            if (va3Var.c > 0) {
-                arrayList.add(Integer.valueOf(va3Var.d));
-            }
-            i5++;
-        }
+    public static sa3 b(CharSequence charSequence, String str) {
+        return new sa3(-1, 0, 0, 0, charSequence, str);
     }
 
-    @Override // wb9
-    public final int run() {
-        wa3 wa3Var = this.a;
-        ArrayList arrayList = wa3Var.k3;
-        int i = 0;
-        while (true) {
-            if (i >= arrayList.size()) {
-                i = -1;
-                break;
-            }
-            if (((ra3) arrayList.get(i)).a == 5) {
-                break;
-            }
-            i++;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof sa3)) {
+            return false;
         }
-        if (i < 0) {
-            return -1;
+        sa3 sa3Var = (sa3) obj;
+        CharSequence charSequence = sa3Var.f;
+        int i = sa3Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
         }
-        wa3Var.h3.g1(i, ol.M(60.0f));
-        return i;
+        CharSequence charSequence2 = this.f;
+        if (i2 == 1 || i2 == 4 || i2 == 3 || i2 == 5) {
+            return TextUtils.equals(charSequence2, charSequence);
+        }
+        if (i2 == 2) {
+            return sa3Var.h == this.h && TextUtils.equals(charSequence2, charSequence) && sa3Var.d == this.d && sa3Var.e == this.e && sa3Var.c == this.c;
+        }
+        return true;
+    }
+
+    public sa3(int i, String str) {
+        super(i, false);
+        this.f = str;
     }
 }

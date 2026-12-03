@@ -1,25 +1,11 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class xw9 extends ne3 {
-    @Override // ne3
-    public final void a(Context context, int i, u40 u40Var, Handler handler, o84 o84Var, ArrayList arrayList) {
-        arrayList.add(new ww9(context, this.b, handler, o84Var, u40Var));
-    }
-
-    @Override // ne3
-    public final void c(Context context, int i, Handler handler, o84 o84Var, ArrayList arrayList) {
-        xq6 xq6Var = new xq6(context);
-        xq6Var.c = this.b;
-        xq6Var.d = (short) 5000;
-        xq6Var.e = handler;
-        xq6Var.f = o84Var;
-        xq6Var.g = (byte) 50;
-        arrayList.add(new yw9(xq6Var));
+public final class xw9 extends kq6 {
+    @Override // kq6, qq6
+    public final wb3 M(nq6 nq6Var, er4 er4Var, er4 er4Var2, boolean z) {
+        wb3 M = super.M(nq6Var, er4Var, er4Var2, z);
+        return M.d == 1 ? new wb3(nq6Var.a, er4Var, er4Var2, 3, 0) : M;
     }
 }

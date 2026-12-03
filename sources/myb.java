@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class myb {
     public final String c;
@@ -18,7 +18,7 @@ public class myb {
     public String toString() {
         StringBuilder sb = new StringBuilder(this.c);
         sb.append(": ");
-        sb.append(this.b < 0 ? "not done" : my6.p(new StringBuilder(), this.b - this.a, "ms"));
+        sb.append(this.b < 0 ? "not done" : x07.p(new StringBuilder(), this.b - this.a, "ms"));
         return sb.toString();
     }
 }

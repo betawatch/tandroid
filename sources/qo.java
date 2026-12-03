@@ -1,32 +1,35 @@
 // default package
 
 import android.os.Build;
-import java.util.HashSet;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class qo {
-    public static final HashSet c = new HashSet();
-    public final String a;
-    public final String b;
+public class qo extends ro {
+    public final /* synthetic */ byte d;
 
-    public qo(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        c.add(this);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qo(String str, String str2, byte b) {
+        super(str, str2);
+        this.d = b;
     }
 
-    public boolean a() {
-        return Build.VERSION.SDK_INT >= 33;
-    }
-
-    public boolean b() {
-        HashSet hashSet = oo.a;
-        String str = this.b;
-        if (hashSet.contains(str)) {
-            return true;
+    @Override // ro
+    public final boolean a() {
+        switch (this.d) {
+            case 0:
+                return true;
+            case 1:
+                return Build.VERSION.SDK_INT >= 24;
+            case 2:
+                return false;
+            case 3:
+                return Build.VERSION.SDK_INT >= 26;
+            case 4:
+                return Build.VERSION.SDK_INT >= 27;
+            case 5:
+                return Build.VERSION.SDK_INT >= 28;
+            default:
+                return Build.VERSION.SDK_INT >= 29;
         }
-        String str2 = Build.TYPE;
-        return ("eng".equals(str2) || "userdebug".equals(str2)) && hashSet.contains(str.concat(":dev"));
     }
 }

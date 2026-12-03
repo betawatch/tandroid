@@ -4,9 +4,9 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class fwa implements og3 {
+public final class fwa implements pg3 {
     public final char a;
     public int b = 0;
     public final LinkedList c = new LinkedList();
@@ -15,74 +15,74 @@ public final class fwa implements og3 {
         this.a = c;
     }
 
-    @Override // og3
-    public final void a(nqb nqbVar, nqb nqbVar2, int i) {
-        og3 og3Var;
+    @Override // pg3
+    public final void a(oqb oqbVar, oqb oqbVar2, int i) {
+        pg3 pg3Var;
         LinkedList linkedList = this.c;
         Iterator it = linkedList.iterator();
         while (true) {
             if (!it.hasNext()) {
-                og3Var = (og3) linkedList.getFirst();
+                pg3Var = (pg3) linkedList.getFirst();
                 break;
             } else {
-                og3Var = (og3) it.next();
-                if (og3Var.c() <= i) {
+                pg3Var = (pg3) it.next();
+                if (pg3Var.c() <= i) {
                     break;
                 }
             }
         }
-        og3Var.a(nqbVar, nqbVar2, i);
+        pg3Var.a(oqbVar, oqbVar2, i);
     }
 
-    @Override // og3
+    @Override // pg3
     public final char b() {
         return this.a;
     }
 
-    @Override // og3
+    @Override // pg3
     public final int c() {
         return this.b;
     }
 
-    @Override // og3
-    public final int d(ng3 ng3Var, ng3 ng3Var2) {
-        og3 og3Var;
-        int i = ng3Var.g;
+    @Override // pg3
+    public final int d(og3 og3Var, og3 og3Var2) {
+        pg3 pg3Var;
+        int i = og3Var.g;
         LinkedList linkedList = this.c;
         Iterator it = linkedList.iterator();
         while (true) {
             if (!it.hasNext()) {
-                og3Var = (og3) linkedList.getFirst();
+                pg3Var = (pg3) linkedList.getFirst();
                 break;
             }
-            og3Var = (og3) it.next();
-            if (og3Var.c() <= i) {
+            pg3Var = (pg3) it.next();
+            if (pg3Var.c() <= i) {
                 break;
             }
         }
-        return og3Var.d(ng3Var, ng3Var2);
+        return pg3Var.d(og3Var, og3Var2);
     }
 
-    @Override // og3
+    @Override // pg3
     public final char e() {
         return this.a;
     }
 
-    public final void f(og3 og3Var) {
-        int c = og3Var.c();
+    public final void f(pg3 pg3Var) {
+        int c = pg3Var.c();
         LinkedList linkedList = this.c;
         ListIterator listIterator = linkedList.listIterator();
         while (listIterator.hasNext()) {
-            int c2 = ((og3) listIterator.next()).c();
+            int c2 = ((pg3) listIterator.next()).c();
             if (c > c2) {
                 listIterator.previous();
-                listIterator.add(og3Var);
+                listIterator.add(pg3Var);
                 return;
             } else if (c == c2) {
                 throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
             }
         }
-        linkedList.add(og3Var);
+        linkedList.add(pg3Var);
         this.b = c;
     }
 }

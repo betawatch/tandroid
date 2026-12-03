@@ -6,7 +6,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class zzdl {
     public zzdl(Context context) {
@@ -47,16 +47,16 @@ public final class zzdl {
                 } else {
                     int read2 = fileInputStream.read();
                     if (read2 != -1) {
-                        p94 p94Var = new p94(8193);
-                        p94Var.write(read2);
-                        t1e.a(fileInputStream, p94Var);
-                        int size = p94Var.size() + i;
+                        q94 q94Var = new q94(8193);
+                        q94Var.write(read2);
+                        t1e.a(fileInputStream, q94Var);
+                        int size = q94Var.size() + i;
                         if (size < 0) {
                             throw new OutOfMemoryError("File " + file + " is too big to fit in memory.");
                         }
-                        byte[] a = p94Var.a();
+                        byte[] a = q94Var.a();
                         bArr = Arrays.copyOf(bArr, size);
-                        System.arraycopy(a, 0, bArr, i, p94Var.size());
+                        System.arraycopy(a, 0, bArr, i, q94Var.size());
                     }
                 }
             }
@@ -72,7 +72,7 @@ public final class zzdl {
 
     public static final void zzb(File file, byte[] bArr) {
         if (file.exists() && !file.delete()) {
-            xt3.e("Unable to delete existing encrypted file");
+            yt3.e("Unable to delete existing encrypted file");
             return;
         }
         bArr.getClass();

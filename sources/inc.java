@@ -1,40 +1,23 @@
 // default package
 
-import android.util.SparseArray;
+import android.view.ContentInfo;
 import android.view.View;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class inc {
-    public static final ArrayList d = new ArrayList();
-    public WeakHashMap a;
-    public SparseArray b;
-    public WeakReference c;
+public abstract class inc {
+    public static String[] a(View view) {
+        return view.getReceiveContentMimeTypes();
+    }
 
-    public final View a(View view) {
-        int size;
-        WeakHashMap weakHashMap = this.a;
-        if (weakHashMap != null && weakHashMap.containsKey(view)) {
-            if (view instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) view;
-                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
-                    View a = a(viewGroup.getChildAt(childCount));
-                    if (a != null) {
-                        return a;
-                    }
-                }
-            }
-            ArrayList arrayList = (ArrayList) view.getTag(R.id.tag_unhandled_key_listeners);
-            if (arrayList != null && arrayList.size() - 1 >= 0) {
-                arrayList.get(size).getClass();
-                qkc.c();
-            }
+    public static zx2 b(View view, zx2 zx2Var) {
+        ContentInfo e = zx2Var.a.e();
+        Objects.requireNonNull(e);
+        ContentInfo performReceiveContent = view.performReceiveContent(e);
+        if (performReceiveContent == null) {
+            return null;
         }
-        return null;
+        return performReceiveContent == e ? zx2Var : new zx2(new xx2(performReceiveContent));
     }
 }

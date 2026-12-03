@@ -7,7 +7,7 @@ import com.android.billingclient.api.Purchase;
 import java.util.ArrayList;
 import org.json.JSONException;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class gsd {
     public static final int a = Runtime.getRuntime().availableProcessors();
@@ -37,11 +37,11 @@ public abstract class gsd {
         bundle.putLong("billingClientSessionId", j);
     }
 
-    public static Bundle c(ej0 ej0Var, int i) {
+    public static Bundle c(fj0 fj0Var, int i) {
         Bundle bundle = new Bundle();
-        bundle.putInt("RESPONSE_CODE", ej0Var.a);
-        bundle.putString("DEBUG_MESSAGE", ej0Var.c);
-        bundle.putInt("LOG_REASON", ttb.e(i));
+        bundle.putInt("RESPONSE_CODE", fj0Var.a);
+        bundle.putString("DEBUG_MESSAGE", fj0Var.c);
+        bundle.putInt("LOG_REASON", zzb.e(i));
         return bundle;
     }
 
@@ -63,11 +63,11 @@ public abstract class gsd {
         ArrayList arrayList4 = new ArrayList();
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
-            t59 t59Var = (t59) arrayList.get(i);
+            u59 u59Var = (u59) arrayList.get(i);
             arrayList2.add(null);
             arrayList4.add(null);
-            if (t59Var.b.equals("first_party")) {
-                g7d.j("Serialized DocId is required for constructing ExtraParams to query ProductDetails for all first party products.");
+            if (u59Var.b.equals("first_party")) {
+                h7d.j("Serialized DocId is required for constructing ExtraParams to query ProductDetails for all first party products.");
                 return null;
             }
         }
@@ -77,15 +77,15 @@ public abstract class gsd {
         return bundle;
     }
 
-    public static ej0 e(String str, Intent intent) {
+    public static fj0 e(String str, Intent intent) {
         if (intent != null) {
-            h1 a2 = ej0.a();
+            h1 a2 = fj0.a();
             a2.a = a(str, intent.getExtras());
             a2.c = f(str, intent.getExtras());
             return a2.a();
         }
         h("BillingHelper", "Got null intent!");
-        h1 a3 = ej0.a();
+        h1 a3 = fj0.a();
         a3.a = 6;
         a3.c = "An internal error occurred.";
         return a3.a();

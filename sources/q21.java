@@ -1,10 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class q21 extends t31 {
-    @Override // t31
-    public final t31 j() {
-        return this;
-    }
+public interface q21 {
+    boolean a();
+
+    void b(float f);
+
+    void c(u31 u31Var);
+
+    boolean d();
+
+    int e(int i);
+
+    boolean f(int i);
+
+    void g(u31 u31Var);
+
+    int h(int i);
 }

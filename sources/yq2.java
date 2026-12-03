@@ -1,127 +1,29 @@
 // default package
 
-import j$.util.Objects;
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class yq2 extends AbstractSet {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ br2 b;
+public final class yq2 extends ar2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ cr2 h;
 
-    public /* synthetic */ yq2(br2 br2Var, byte b) {
-        this.a = b;
-        this.b = br2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yq2(cr2 cr2Var, byte b) {
+        super(cr2Var);
+        this.f = b;
+        this.h = cr2Var;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        byte b = this.a;
-        br2 br2Var = this.b;
+    @Override // ar2
+    public final Object a(int i) {
+        byte b = this.f;
+        cr2 cr2Var = this.h;
         switch (b) {
             case 0:
-                br2Var.clear();
-                break;
+                return cr2Var.g(i);
+            case 1:
+                return new br2(cr2Var, i);
             default:
-                br2Var.clear();
-                break;
+                return cr2Var.l(i);
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        br2 br2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = br2Var.d();
-                if (d != null) {
-                    return d.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int f = br2Var.f(entry.getKey());
-                    if (f != -1 && n1f.a(br2Var.l(f), entry.getValue())) {
-                        return true;
-                    }
-                }
-                return false;
-            default:
-                return br2Var.containsKey(obj);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.a;
-        br2 br2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = br2Var.d();
-                return d != null ? d.entrySet().iterator() : new xq2(br2Var, (byte) 1);
-            default:
-                Map d2 = br2Var.d();
-                return d2 != null ? d2.keySet().iterator() : new xq2(br2Var, (byte) 0);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        br2 br2Var = this.b;
-        switch (b) {
-            case 0:
-                Map d = br2Var.d();
-                if (d == null) {
-                    if (obj instanceof Map.Entry) {
-                        Map.Entry entry = (Map.Entry) obj;
-                        if (!br2Var.i()) {
-                            int e = br2Var.e();
-                            Object key = entry.getKey();
-                            Object value = entry.getValue();
-                            Object obj2 = br2Var.b;
-                            Objects.requireNonNull(obj2);
-                            int[] iArr = br2Var.c;
-                            Objects.requireNonNull(iArr);
-                            Object[] objArr = br2Var.d;
-                            Objects.requireNonNull(objArr);
-                            Object[] objArr2 = br2Var.e;
-                            Objects.requireNonNull(objArr2);
-                            int c = z4e.c(key, value, e, obj2, iArr, objArr, objArr2);
-                            if (c != -1) {
-                                br2Var.h(c, e);
-                                br2Var.h--;
-                                br2Var.f += 32;
-                                break;
-                            }
-                        }
-                    }
-                } else {
-                    break;
-                }
-                break;
-            default:
-                Map d2 = br2Var.d();
-                if (d2 == null) {
-                    if (br2Var.j(obj) != br2.w) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-        }
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.a;
-        br2 br2Var = this.b;
-        switch (b) {
-        }
-        return br2Var.size();
     }
 }

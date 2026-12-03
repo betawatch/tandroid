@@ -1,317 +1,97 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class rx8 extends FrameLayout {
-    public static final /* synthetic */ int R = 0;
-    public RadialGradient E;
-    public final Matrix F;
-    public final Paint G;
-    public int H;
-    public int I;
-    public final bm J;
-    public final tm K;
-    public boolean L;
-    public boolean M;
-    public final Paint N;
-    public final RectF O;
-    public boolean P;
-    public final /* synthetic */ ProfileActivity Q;
-    public int a;
+public final class rx8 extends Drawable {
+    public final un a;
     public final Paint b;
-    public boolean c;
-    public final tm d;
-    public int e;
-    public int f;
-    public final sl h;
-    public final sl n;
-    public int r;
-    public int s;
-    public int w;
-    public float x;
-    public float y;
+    public int c;
+    public float d;
+    public float e;
+    public final mk1 f;
+    public fm1 g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rx8(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.Q = profileActivity;
-        this.b = new Paint();
-        j63 j63Var = j63.h;
-        this.d = new tm(350L, this, j63Var);
-        this.h = new sl(this, 350L, j63Var);
-        this.n = new sl(this, 350L, j63Var);
-        this.F = new Matrix();
-        this.G = new Paint(1);
-        this.J = new bm(ol.M(20.0f), 13, this, false);
-        this.K = new tm(this, 0L, 440L, j63Var);
-        new tm(this, 0L, 440L, j63Var);
-        this.N = new Paint();
-        this.O = new RectF();
-        setWillNotDraw(false);
+    public rx8(String str) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.d = 1.0f;
+        this.e = 1.0f;
+        this.f = new mk1(this);
+        un unVar = new un(false, false, false);
+        this.a = unVar;
+        unVar.setCallback(new wn(this, (byte) 7));
+        unVar.t(str, true, true);
+        unVar.w(pl.M(11.0f));
+        unVar.b = 17;
+        paint.setColor(520093696);
     }
 
-    public final void a(og7 og7Var, boolean z) {
-        ProfileActivity profileActivity = this.Q;
-        if (og7Var != null) {
-            this.c = true;
-            this.e = og7Var.c(wtb.I.o());
-            int d = og7Var.d(wtb.I.o());
-            this.f = d;
-            profileActivity.c1 = lo2.f(0.25f, this.e, d);
-            int i = og7Var.a;
-            if (i != 0) {
-                this.H = i;
-                this.I = wtb.p1(0.45f, i);
-            } else {
-                this.H = g98.z0(this.e);
-                this.I = wtb.p1(0.15f, g98.z0(this.e));
-            }
-        } else {
-            profileActivity.c1 = this.a;
-            this.c = false;
-            int i2 = wtb.s8;
-            if (ol.B(wtb.v0(i2, profileActivity.A0)) > 0.8f) {
-                this.H = -1;
-                this.I = -1;
-            } else {
-                float B = ol.B(wtb.v0(i2, profileActivity.A0));
-                rtb rtbVar = profileActivity.A0;
-                if (B < 0.2f) {
-                    this.H = wtb.p1(0.5f, wtb.a(0.02f, 0.25f, wtb.v0(i2, rtbVar)));
-                    this.I = wtb.p1(0.35f, wtb.a(0.02f, 0.25f, wtb.v0(i2, profileActivity.A0)));
-                } else {
-                    this.H = g98.z0(wtb.v0(i2, rtbVar));
-                    this.I = wtb.p1(0.15f, g98.z0(wtb.v0(i2, profileActivity.A0)));
-                }
-            }
-        }
-        if (!z) {
-            this.h.a(this.e, true);
-            this.n.a(this.f, true);
-        }
-        invalidate();
-    }
-
-    public final void b(long j, boolean z) {
-        bm bmVar = this.J;
-        boolean z2 = true;
-        bmVar.j(j, true);
-        bmVar.k(Integer.valueOf(this.H));
-        if (!this.L && (j == 0 || j == -1)) {
-            z2 = false;
-        }
-        this.L = z2;
-        invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.J.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.J.b();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        a aVar;
-        Canvas canvas2;
-        float f;
-        pw8 pw8Var;
-        float f2;
-        a aVar2;
-        a aVar3;
-        float f3;
-        float f4;
-        float f5;
-        a aVar4;
-        a aVar5;
-        ul ulVar;
-        d25 d25Var;
-        boolean z = this.P;
-        ProfileActivity profileActivity = this.Q;
-        if (!z) {
-            d25Var = ((e) profileActivity).glassEngine;
-            d25Var.g();
-        }
-        int currentActionBarHeight = a.getCurrentActionBarHeight();
-        aVar = ((e) profileActivity).actionBar;
-        float f6 = currentActionBarHeight + (aVar.getOccupyStatusBar() ? ol.m : 0) + profileActivity.Q1 + profileActivity.U1;
-        int i = (int) ((1.0f - profileActivity.W5) * f6);
-        boolean z2 = true;
-        boolean z3 = profileActivity.G5 > 0.0f && i != 0;
-        if (z3) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), i, (int) ((1.0f - profileActivity.G5) * 255.0f));
-        }
-        if (i != 0) {
-            int i2 = this.a;
-            Paint paint = this.b;
-            paint.setColor(i2);
-            int a = this.h.a(this.e, false);
-            int a2 = this.n.a(this.f, false);
-            ju8 ju8Var = profileActivity.a0;
-            if (ju8Var != null) {
-                int i3 = this.I;
-                boolean z4 = this.c;
-                f2 = 1.0f;
-                if (ju8Var.Q == null || ju8Var.O != i3 || ju8Var.P != z4) {
-                    ju8Var.O = i3;
-                    ju8Var.P = z4;
-                    ju8Var.g();
-                }
-            } else {
-                f2 = 1.0f;
-            }
-            c09 c09Var = profileActivity.c0;
-            if (c09Var != null) {
-                c09Var.d(this.I, this.c);
-            }
-            zx8 zx8Var = profileActivity.O5;
-            if (zx8Var != null) {
-                int i4 = this.I;
-                boolean z5 = this.c;
-                if (zx8Var.i != i4 || zx8Var.j != z5) {
-                    zx8Var.i = i4;
-                    zx8Var.j = z5;
-                    zx8Var.a();
-                }
-            }
-            int width = getWidth() / 2;
-            RadialGradient radialGradient = this.E;
-            f = 0.0f;
-            Paint paint2 = this.G;
-            if (radialGradient != null && this.r == a && this.s == a2 && this.w == width) {
-                f3 = 2.0f;
-            } else {
-                this.x = ol.M(96.0f) << 1;
-                aVar2 = ((e) profileActivity).actionBar;
-                float currentActionBarHeight2 = (a.getCurrentActionBarHeight() + (aVar2.getOccupyStatusBar() ? ol.m : 0)) - (ol.p * 21.0f);
-                aVar3 = ((e) profileActivity).actionBar;
-                this.y = aVar3.getTranslationY() + currentActionBarHeight2;
-                this.w = width;
-                float f7 = this.y;
-                f3 = 2.0f;
-                float f8 = this.x;
-                this.s = a2;
-                this.r = a;
-                RadialGradient radialGradient2 = new RadialGradient(width, (f8 / 2.0f) + f7, f8, new int[]{a2, a}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                this.E = radialGradient2;
-                radialGradient2.setLocalMatrix(this.F);
-                paint2.setShader(this.E);
-            }
-            float d = this.d.d(this.c) * (profileActivity.J1 == 0 ? f2 : profileActivity.T1);
-            if (d < f2) {
-                f4 = 255.0f;
-                f5 = f3;
-                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), i, paint);
-            } else {
-                f4 = 255.0f;
-                f5 = f3;
-            }
-            if (d > 0.0f) {
-                paint2.setAlpha((int) (d * f4));
-                canvas2 = canvas;
-                canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), i, paint2);
-            } else {
-                canvas2 = canvas;
-            }
-            if (this.L && !this.P) {
-                boolean z6 = this.M;
-                bm bmVar = this.J;
-                if (!z6) {
-                    if (bmVar != null) {
-                        Drawable drawable = bmVar.f[0];
-                        if ((drawable instanceof dm) && (ulVar = ((dm) drawable).k) != null && ulVar.C()) {
-                            this.M = true;
-                        }
-                    }
-                    z2 = false;
-                }
-                float d2 = this.K.d(z2);
-                if ((!profileActivity.G1 || profileActivity.J1 != 2) && d2 > 0.0f && profileActivity.Y != null) {
-                    canvas2.save();
-                    canvas2.clipRect(0, 0, getMeasuredWidth(), i);
-                    aVar4 = ((e) profileActivity).actionBar;
-                    float f9 = aVar4.getOccupyStatusBar() ? ol.m : 0.0f;
-                    aVar5 = ((e) profileActivity).actionBar;
-                    float z7 = cq1.z(aVar5.getHeight(), f9, f5, profileActivity.e2() + f9);
-                    int measuredWidth = getMeasuredWidth();
-                    float D1 = profileActivity.D1();
-                    z56 z56Var = profileActivity.Y;
-                    float[][] fArr = owa.a;
-                    RectF rectF = ol.P;
-                    rectF.set(z56Var.getX(), z56Var.getY(), (z56Var.getScaleX() * z56Var.getWidth()) + z56Var.getX(), (z56Var.getScaleY() * z56Var.getHeight()) + z56Var.getY());
-                    canvas2 = canvas;
-                    owa.c(canvas2, bmVar, measuredWidth, z7, D1, rectF, 1.0f);
-                    canvas2.restore();
-                }
-            }
-            Object obj = profileActivity.m5;
-            if (obj != null) {
-                a actionBar = ((e) obj).getActionBar();
-                r6 r6Var = actionBar.F;
-                View view = (View) actionBar.getParent();
-                if (r6Var != null && view != null) {
-                    RectF rectF2 = this.O;
-                    if (yoc.c(r6Var, view, rectF2)) {
-                        int save = canvas2.save();
-                        canvas2.translate(rectF2.left, rectF2.top);
-                        canvas2.saveLayerAlpha(0.0f, 0.0f, r6Var.getMeasuredWidth(), r6Var.getMeasuredHeight(), (int) ((f2 - profileActivity.T1) * f4), 31);
-                        r6Var.draw(canvas2);
-                        canvas2.restoreToCount(save);
-                    }
-                }
-            }
-        } else {
-            canvas2 = canvas;
-            f = 0.0f;
-        }
-        if (z3) {
-            canvas2.restore();
-        }
-        if (profileActivity.W5 > f) {
-            float f10 = i;
-            if (f10 >= f6 || (pw8Var = profileActivity.O) == null || !pw8Var.isAttachedToWindow()) {
-                return;
-            }
-            float y = (profileActivity.O.getY() + profileActivity.a.getY()) - profileActivity.a6;
-            if (y > f10) {
-                int v0 = wtb.v0(wtb.a7, profileActivity.A0);
-                Paint paint3 = this.N;
-                paint3.setColor(v0);
-                canvas.drawRect(0.0f, f10, getMeasuredWidth(), Math.min(f6, y), paint3);
-            }
+    public final void a(int i) {
+        Paint paint = this.b;
+        if (paint.getColor() != i) {
+            paint.setColor(i);
+            invalidateSelf();
         }
     }
 
-    @Override // android.view.View
-    public final void setBackgroundColor(int i) {
-        if (i != this.a) {
-            this.a = i;
-            this.b.setColor(i);
-            invalidate();
-            if (this.c) {
-                return;
-            }
-            this.Q.c1 = this.a;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float f = this.d * this.e;
+        if (f <= 0.0f) {
+            return;
         }
+        RectF rectF = pl.P;
+        rectF.set(getBounds());
+        canvas.save();
+        float a = this.f.a(0.1f);
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        Paint paint = this.b;
+        int alpha = paint.getAlpha();
+        paint.setAlpha((int) (alpha * f));
+        canvas.drawRoundRect(rectF, pl.M(20.0f), pl.M(20.0f), paint);
+        paint.setAlpha(alpha);
+        int i = this.c;
+        un unVar = this.a;
+        unVar.u(i);
+        unVar.C = (int) (f * 255.0f);
+        unVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        unVar.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return (int) (this.d * 255.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return pl.M(17.33f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return (int) (this.a.d + pl.M(11.0f));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

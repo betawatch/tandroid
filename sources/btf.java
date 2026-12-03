@@ -3,13 +3,13 @@
 import java.util.HashSet;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class btf {
-    public final /* synthetic */ me1 a;
+    public final /* synthetic */ ne1 a;
 
-    public btf(me1 me1Var) {
-        this.a = me1Var;
+    public btf(ne1 ne1Var) {
+        this.a = ne1Var;
     }
 
     public final void a() {
@@ -20,10 +20,10 @@ public final class btf {
     }
 
     public final void b(int i) {
-        me1 me1Var = this.a;
-        me1.g(me1Var, i);
-        me1Var.d(i);
-        Iterator it = new HashSet(me1Var.d).iterator();
+        ne1 ne1Var = this.a;
+        ne1.g(ne1Var, i);
+        ne1Var.d(i);
+        Iterator it = new HashSet(ne1Var.d).iterator();
         while (it.hasNext()) {
             ((btf) it.next()).b(i);
         }

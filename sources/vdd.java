@@ -2,18 +2,18 @@
 
 import com.google.android.gms.common.api.Scope;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class vdd {
-    public static final lv5 a;
-    public static final mo b;
+    public static final nv5 a;
+    public static final no b;
 
     static {
-        ko koVar = new ko();
-        lv5 lv5Var = new lv5((byte) 2);
-        a = lv5Var;
+        lo loVar = new lo();
+        nv5 nv5Var = new nv5((byte) 2);
+        a = nv5Var;
         new Scope(1, "profile");
         new Scope(1, "email");
-        b = new mo("SignIn.API", lv5Var, koVar);
+        b = new no("SignIn.API", nv5Var, loVar);
     }
 }

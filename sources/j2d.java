@@ -1,26 +1,24 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.io.File;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class j2d implements f2d {
+public final /* synthetic */ class j2d implements nd, lwb {
     public final /* synthetic */ WallpapersListActivity a;
 
-    public j2d(WallpapersListActivity wallpapersListActivity) {
+    public /* synthetic */ j2d(WallpapersListActivity wallpapersListActivity) {
         this.a = wallpapersListActivity;
     }
 
-    @Override // f2d
-    public final void b(File file, Bitmap bitmap, boolean z) {
-        mwb mwbVar = new mwb(new o2d(file, file, ""), bitmap, false);
-        mwbVar.h1(0L);
-        this.a.presentFragment(mwbVar, z);
+    @Override // lwb
+    public final void a(TLRPC.WallPaper wallPaper) {
+        this.a.removeSelfFromStack();
     }
 
-    @Override // f2d
-    public final void a() {
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        this.a.C0();
     }
 }

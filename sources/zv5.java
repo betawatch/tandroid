@@ -1,125 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Timer;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class zv5 extends kc9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public Timer f;
-    public boolean h;
-    public final /* synthetic */ cw5 n;
+public final class zv5 extends d6 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public zv5(cw5 cw5Var, Context context) {
-        this.n = cw5Var;
-        this.c = context;
+    public /* synthetic */ zv5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // rc9
-    public final void A(od9 od9Var) {
-        View view = od9Var.a;
-        if (view instanceof hx5) {
-            ((hx5) view).a.getImageReceiver().c();
-        }
-    }
-
-    @Override // kc9
-    public final boolean D(od9 od9Var) {
-        return od9Var.f != 2;
-    }
-
-    public final void E(String str) {
-        byte b = 1;
-        try {
-            Timer timer = this.f;
-            if (timer != null) {
-                timer.cancel();
-            }
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
-        if (str == null) {
-            this.d.clear();
-            this.e.clear();
-            f();
-        } else {
-            Timer timer2 = new Timer();
-            this.f = timer2;
-            timer2.schedule(new f03(this, str, b), 200L, 300L);
-        }
-    }
-
-    @Override // rc9
-    public final int b() {
-        return this.h ? this.d.size() : this.n.w.size() + 2;
-    }
-
-    @Override // rc9
-    public final int d(int i) {
-        if (this.h) {
-            return 0;
-        }
-        if (i == 0) {
-            return 1;
-        }
-        return i == 1 ? 2 : 0;
-    }
-
-    @Override // rc9
-    public final void f() {
-        super.f();
-        cw5 cw5Var = this.n;
-        zv5 zv5Var = cw5Var.s;
-        if (zv5Var == null || cw5Var.y) {
-            return;
-        }
-        cw5Var.r.setVisibility(zv5Var.b() == 2 ? 0 : 4);
-    }
-
-    @Override // rc9
-    public final void t(od9 od9Var, int i) {
-        fx2 fx2Var;
-        CharSequence charSequence;
-        if (od9Var.f == 0) {
-            hx5 hx5Var = (hx5) od9Var.a;
-            boolean z = this.h;
-            cw5 cw5Var = this.n;
-            if (z) {
-                fx2Var = (fx2) this.d.get(i);
-                charSequence = (CharSequence) this.e.get(i);
-            } else {
-                fx2Var = (fx2) cw5Var.w.get(i - 2);
-                charSequence = null;
-            }
-            hx5Var.a(fx2Var, charSequence);
-            boolean containsKey = cw5Var.E.containsKey(fx2Var.b);
-            di2 di2Var = hx5Var.e;
-            if (di2Var != null) {
-                di2Var.a(containsKey, false);
-            }
-        }
-    }
-
-    @Override // rc9
-    public final od9 x(ViewGroup viewGroup, int i) {
-        View view;
-        Context context = this.c;
-        if (i == 1) {
-            pqb pqbVar = new pqb(context);
-            int i2 = wtb.G6;
-            pqbVar.g(i2, i2);
-            pqbVar.u(of6.M0(2131745142, null), "", false, R.drawable.msg_shareout, false);
-            view = pqbVar;
-        } else {
-            view = i == 2 ? new eia(context, (cn9) null) : new hx5(context, true);
-        }
-        return new vb9(view);
+    /*  JADX ERROR: JadxRuntimeException in pass: SimplifyVisitor
+        jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r0v39 xq7, still in use, count: 8, list:
+          (r0v39 xq7) from 0x01f3: IPUT (r2v5 boolean), (r0v39 xq7) (LINE:500) xq7.U boolean
+          (r0v39 xq7) from 0x01f5: IGET (r0v39 xq7) A[WRAPPED] (LINE:502) xq7.j0 int[]
+          (r0v39 xq7) from 0x01fa: INVOKE (r0v39 xq7), true VIRTUAL call: xq7.t1(boolean):void A[MD:(boolean):void (m)] (LINE:507)
+          (r0v39 xq7) from 0x020e: INVOKE (r0v39 xq7) VIRTUAL call: xq7.B0():void A[MD:():void (m)] (LINE:527)
+          (r0v39 xq7) from 0x0212: IGET (r3v26 uq7[]) = (r0v39 xq7) (LINE:531) xq7.b uq7[]
+          (r0v39 xq7) from 0x0280: IGET (r0v39 xq7) A[WRAPPED] (LINE:641) xq7.W java.util.HashMap
+          (r0v39 xq7) from 0x029a: IGET (r0v39 xq7) A[WRAPPED] (LINE:667) xq7.V vq7
+          (r0v39 xq7) from 0x0217: IGET (r6v4 qq7[]) = (r0v39 xq7) (LINE:536) xq7.Y qq7[]
+        	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
+        	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
+        	at jadx.core.utils.InsnRemover.unbindInsn(InsnRemover.java:91)
+        	at jadx.core.utils.InsnRemover.unbindArgUsage(InsnRemover.java:174)
+        	at jadx.core.utils.InsnRemover.unbindAllArgs(InsnRemover.java:106)
+        	at jadx.core.utils.InsnRemover.unbindInsn(InsnRemover.java:90)
+        	at jadx.core.utils.InsnRemover.unbindArgUsage(InsnRemover.java:174)
+        	at jadx.core.utils.InsnRemover.unbindAllArgs(InsnRemover.java:106)
+        	at jadx.core.utils.InsnRemover.unbindInsn(InsnRemover.java:90)
+        	at jadx.core.utils.InsnRemover.unbindArgUsage(InsnRemover.java:174)
+        	at jadx.core.dex.instructions.args.InsnArg.wrapInstruction(InsnArg.java:141)
+        	at jadx.core.dex.visitors.SimplifyVisitor.simplifyArgs(SimplifyVisitor.java:116)
+        	at jadx.core.dex.visitors.SimplifyVisitor.simplifyInsn(SimplifyVisitor.java:132)
+        	at jadx.core.dex.visitors.SimplifyVisitor.simplifyBlock(SimplifyVisitor.java:86)
+        	at jadx.core.dex.visitors.SimplifyVisitor.visit(SimplifyVisitor.java:71)
+        */
+    /* JADX WARN: Removed duplicated region for block: B:293:0x039c  */
+    /* JADX WARN: Removed duplicated region for block: B:324:0x046c  */
+    /* JADX WARN: Removed duplicated region for block: B:346:0x0511  */
+    /* JADX WARN: Removed duplicated region for block: B:358:0x0540  */
+    /* JADX WARN: Removed duplicated region for block: B:360:0x054b  */
+    /* JADX WARN: Removed duplicated region for block: B:362:0x0568  */
+    @Override // d6
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(int r17) {
+        /*
+            Method dump skipped, instructions count: 1466
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: zv5.b(int):void");
     }
 }

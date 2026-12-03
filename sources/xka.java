@@ -1,32 +1,79 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.Collections;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xka implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nna b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ uoa b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ TLObject f;
 
-    public /* synthetic */ xka(nna nnaVar, int i, byte b) {
+    public /* synthetic */ xka(uoa uoaVar, TLRPC.TL_error tL_error, int i, int i2, TLObject tLObject, byte b) {
         this.a = b;
-        this.b = nnaVar;
-        this.c = i;
+        this.b = uoaVar;
+        this.c = tL_error;
+        this.d = i;
+        this.e = i2;
+        this.f = tLObject;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        nna nnaVar = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                nnaVar.h.scrollBy(0, i);
-                break;
-            case 1:
-                nnaVar.h.scrollBy(0, i);
+                uoa uoaVar = this.b;
+                es7.f(uoaVar.y1.getCurrentAccount()).d(new xka(uoaVar, this.c, this.d, this.e, this.f, (byte) 1));
                 break;
             default:
-                nnaVar.h.scrollBy(0, i);
+                uoa uoaVar2 = this.b;
+                joa[] joaVarArr = uoaVar2.w1;
+                if (this.c == null) {
+                    int i = this.e;
+                    joa joaVar = joaVarArr[i];
+                    if (this.d == joaVar.p) {
+                        TLRPC.TL_messages_searchResultsPositions tL_messages_searchResultsPositions = (TLRPC.TL_messages_searchResultsPositions) this.f;
+                        joaVar.e.clear();
+                        int size = tL_messages_searchResultsPositions.positions.size();
+                        int i2 = 0;
+                        for (int i3 = 0; i3 < size; i3++) {
+                            TLRPC.TL_searchResultPosition tL_searchResultPosition = tL_messages_searchResultsPositions.positions.get(i3);
+                            int i4 = tL_searchResultPosition.date;
+                            if (i4 != 0) {
+                                tna tnaVar = new tna();
+                                tnaVar.c = i4;
+                                tnaVar.d = tL_searchResultPosition.msg_id;
+                                tnaVar.b = tL_searchResultPosition.offset;
+                                tnaVar.a = qf6.e0(i4, true);
+                                joaVarArr[i].e.add(tnaVar);
+                            }
+                        }
+                        Collections.sort(joaVarArr[i].e, new pq7((byte) 29));
+                        joa joaVar2 = joaVarArr[i];
+                        joaVar2.f[0] = tL_messages_searchResultsPositions.count;
+                        joaVar2.h = true;
+                        if (!joaVar2.e.isEmpty()) {
+                            while (true) {
+                                pna[] pnaVarArr = uoaVar2.n0;
+                                if (i2 < pnaVarArr.length) {
+                                    pna pnaVar = pnaVarArr[i2];
+                                    if (pnaVar.F == i) {
+                                        pnaVar.b = true;
+                                        uoaVar2.I1(pnaVar, true);
+                                    }
+                                    i2++;
+                                }
+                            }
+                        }
+                        uoaVar2.K.f();
+                        break;
+                    }
+                }
                 break;
         }
     }

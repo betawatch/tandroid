@@ -1,114 +1,27 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class rk1 extends r4a {
-    public final x11 g;
-    public final /* synthetic */ AtomicReferenceArray h;
+public final class rk1 {
+    public static final qk1 b = new qk1();
+    public final Object a;
 
-    public rk1(long j, rk1 rk1Var, x11 x11Var, int i) {
-        super(j, rk1Var, i);
-        this.g = x11Var;
-        this.h = new AtomicReferenceArray(z11.b << 1);
-    }
-
-    @Override // r4a
-    public final int g() {
-        return z11.b;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x0042, code lost:
-    
-        n(r5, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x0045, code lost:
-    
-        if (r0 == false) goto L57;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x0047, code lost:
-    
-        r2.getClass();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x004a, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:?, code lost:
-    
-        return;
-     */
-    @Override // r4a
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void h(int i, jz2 jz2Var) {
-        int i2 = z11.b;
-        boolean z = i >= i2;
-        if (z) {
-            i -= i2;
+    public final boolean equals(Object obj) {
+        if (obj instanceof rk1) {
+            return this.a.equals(((rk1) obj).a);
         }
-        this.h.get(i << 1);
-        while (true) {
-            Object l = l(i);
-            boolean z2 = l instanceof quc;
-            x11 x11Var = this.g;
-            if (z2 || (l instanceof ruc)) {
-                if (k(i, l, z ? z11.j : z11.k)) {
-                    n(i, null);
-                    m(i, !z);
-                    if (z) {
-                        x11Var.getClass();
-                        return;
-                    }
-                    return;
-                }
-            } else {
-                if (l == z11.j || l == z11.k) {
-                    break;
-                }
-                if (l != z11.g && l != z11.f) {
-                    if (l == z11.i || l == z11.d || l == z11.l) {
-                        return;
-                    }
-                    u95.h(l, "unexpected state: ");
-                    return;
-                }
-            }
-        }
-    }
-
-    public final boolean k(int i, Object obj, Object obj2) {
-        AtomicReferenceArray atomicReferenceArray;
-        int i2 = (i << 1) + 1;
-        do {
-            atomicReferenceArray = this.h;
-            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
-                return true;
-            }
-        } while (atomicReferenceArray.get(i2) == obj);
         return false;
     }
 
-    public final Object l(int i) {
-        return this.h.get((i << 1) + 1);
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    public final void m(int i, boolean z) {
-        if (z) {
-            x11 x11Var = this.g;
-            x11Var.getClass();
-            x11Var.F((this.d * z11.b) + i);
+    public final String toString() {
+        Object obj = this.a;
+        if (obj instanceof pk1) {
+            return ((pk1) obj).toString();
         }
-        i();
-    }
-
-    public final void n(int i, Object obj) {
-        this.h.set(i << 1, obj);
-    }
-
-    public final void o(int i, hu5 hu5Var) {
-        this.h.set((i << 1) + 1, hu5Var);
+        return "Value(" + obj + ')';
     }
 }

@@ -1,15 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ulb {
-    public final float a;
-    public final float b;
-    public final float c;
+public abstract class ulb extends yy2 implements lv4 {
+    private final int arity;
 
-    public ulb(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+    public ulb(int i, xy2 xy2Var) {
+        super(xy2Var);
+        this.arity = i;
+    }
+
+    @Override // lv4
+    public int getArity() {
+        return this.arity;
+    }
+
+    @Override // og0
+    public String toString() {
+        if (getCompletion() != null) {
+            return super.toString();
+        }
+        ce9.a.getClass();
+        return de9.a(this);
     }
 }

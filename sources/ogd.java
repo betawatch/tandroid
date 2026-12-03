@@ -8,7 +8,7 @@ import android.util.Log;
 import com.google.android.gms.common.data.DataHolder;
 import org.telegram.messenger.WearAuthListenerService;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class ogd extends lad {
     public volatile int b;
@@ -88,42 +88,42 @@ public final class ogd extends lad {
             case 2:
                 Object obj = (pge) ksd.a(parcel, pge.CREATOR);
                 ksd.b(parcel);
-                T(new ov4(this, obj, z, (byte) 23), "onMessageReceived", obj);
+                T(new qv4(this, obj, z, (byte) 23), "onMessageReceived", obj);
                 return true;
             case 3:
                 Object obj2 = (hke) ksd.a(parcel, hke.CREATOR);
                 ksd.b(parcel);
-                T(new ew((Binder) this, obj2, (byte) 17), "onPeerConnected", obj2);
+                T(new fw((Binder) this, obj2, (byte) 17), "onPeerConnected", obj2);
                 return true;
             case 4:
                 Object obj3 = (hke) ksd.a(parcel, hke.CREATOR);
                 ksd.b(parcel);
-                T(new ew((Binder) this, obj3, (byte) 18), "onPeerDisconnected", obj3);
+                T(new fw((Binder) this, obj3, (byte) 18), "onPeerDisconnected", obj3);
                 return true;
             case 5:
                 Object createTypedArrayList = parcel.createTypedArrayList(hke.CREATOR);
                 ksd.b(parcel);
-                T(new ew((Binder) this, createTypedArrayList, (byte) 19), "onConnectedNodes", createTypedArrayList);
+                T(new fw((Binder) this, createTypedArrayList, (byte) 19), "onConnectedNodes", createTypedArrayList);
                 return true;
             case 6:
                 Object obj4 = (t7f) ksd.a(parcel, t7f.CREATOR);
                 ksd.b(parcel);
-                T(new ew((Binder) this, obj4, (byte) 21), "onNotificationReceived", obj4);
+                T(new fw((Binder) this, obj4, (byte) 21), "onNotificationReceived", obj4);
                 return true;
             case 7:
                 Object obj5 = (fod) ksd.a(parcel, fod.CREATOR);
                 ksd.b(parcel);
-                T(new ov4(this, obj5, z, (byte) 25), "onChannelEvent", obj5);
+                T(new qv4(this, obj5, z, (byte) 25), "onChannelEvent", obj5);
                 return true;
             case 8:
                 Object obj6 = (zjd) ksd.a(parcel, zjd.CREATOR);
                 ksd.b(parcel);
-                T(new ew(this, obj6, b), "onConnectedCapabilityChanged", obj6);
+                T(new fw(this, obj6, b), "onConnectedCapabilityChanged", obj6);
                 return true;
             case 9:
                 Object obj7 = (ate) ksd.a(parcel, ate.CREATOR);
                 ksd.b(parcel);
-                T(new ew((Binder) this, obj7, (byte) 22), "onEntityUpdate", obj7);
+                T(new fw((Binder) this, obj7, (byte) 22), "onEntityUpdate", obj7);
                 return true;
             default:
                 return false;

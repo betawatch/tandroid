@@ -1,81 +1,41 @@
 // default package
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class dt0 implements bm1 {
-    @Override // bm1
-    public final long a() {
-        return 0L;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class dt0 implements as7 {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ as7[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ at0 d;
+
+    public dt0(long j, as7[] as7VarArr, int i, at0 at0Var) {
+        this.a = j;
+        this.b = as7VarArr;
+        this.c = i;
+        this.d = at0Var;
     }
 
-    @Override // bm1
-    public final long c() {
-        return 0L;
-    }
-
-    @Override // bm1
-    public final boolean g() {
-        return true;
-    }
-
-    @Override // bm1
-    public final boolean i0(em1 em1Var, float f, float f2) {
-        return false;
-    }
-
-    @Override // bm1
-    public final e w() {
-        return null;
-    }
-
-    @Override // bm1
-    public final void I(long j) {
-    }
-
-    @Override // bm1
-    public final void J(em1 em1Var) {
-    }
-
-    @Override // bm1
-    public final void b0(em1 em1Var) {
-    }
-
-    @Override // bm1
-    public final void i(em1 em1Var) {
-    }
-
-    @Override // bm1
-    public final void n(em1 em1Var) {
-    }
-
-    @Override // bm1
-    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override // bm1
-    public final void C(em1 em1Var, int i) {
-    }
-
-    @Override // bm1
-    public final void k(em1 em1Var, String str) {
-    }
-
-    @Override // bm1
-    public final void f0(em1 em1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override // bm1
-    public final void m(em1 em1Var, int i, int i2) {
-    }
-
-    @Override // bm1
-    public final void q(em1 em1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override // bm1
-    public final void y(em1 em1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        bm6 bm6Var;
+        int i3 = es7.w0;
+        if (i != i3 || (bm6Var = (bm6) objArr[0]) == null) {
+            return;
+        }
+        long j = this.a;
+        if (bm6Var.d(j)) {
+            TLRPC.WebPage webPage = (TLRPC.WebPage) bm6Var.f(j);
+            as7[] as7VarArr = this.b;
+            if (as7VarArr[0] != null) {
+                es7.f(this.c).n(as7VarArr[0], i3);
+                as7VarArr[0] = null;
+            }
+            if (!(webPage instanceof TLRPC.TL_webPage)) {
+                webPage = null;
+            }
+            this.d.a(webPage);
+        }
     }
 }

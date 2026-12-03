@@ -1,172 +1,97 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.icu.util.ULocale;
-import android.os.Build;
-import android.os.LocaleList;
-import android.provider.Settings;
-import android.text.TextUtils;
-import android.view.inputmethod.InputMethodInfo;
-import android.view.inputmethod.InputMethodManager;
-import android.view.inputmethod.InputMethodSubtype;
+import android.content.SharedPreferences;
+import android.graphics.Color;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public abstract class ip3 {
-    public static final HashMap a = new HashMap();
+    public static boolean d;
+    public static int e;
+    public static final String[] a = {"hue", "chroma", "light", "haloW", "haloS", "lift", "rimW", "rimB", "speed", "spread", "buttonLean", "iconTint"};
+    public static final float[] b = {150.0f, 0.26f, 0.82f, 1.0f, 1.1f, 0.6f, 1.0f, 1.15f, 1.0f, 40.0f, 0.0f, 0.25f};
+    public static int c = 1;
+    public static final float[] f = new float[12];
+    public static final ArrayList g = new ArrayList();
 
-    public static void a(LinkedHashMap linkedHashMap, Locale locale) {
-        if (locale != null) {
-            String language = locale.getLanguage();
-            if (TextUtils.isEmpty(language) || "und".equals(language) || linkedHashMap.containsKey(language)) {
-                return;
-            }
-            String country = locale.getCountry();
-            if (TextUtils.isEmpty(country) && Build.VERSION.SDK_INT >= 24) {
-                country = ULocale.addLikelySubtags(a3.a(language)).getCountry();
-            }
-            if (country == null) {
-                country = "";
-            }
-            linkedHashMap.put(language, new Locale(language, country).toLanguageTag());
+    public static int a(float f2, float f3, float f4) {
+        float f5 = ((f4 % 360.0f) + 360.0f) % 360.0f;
+        float f6 = (f5 < 70.0f || f5 > 135.0f) ? 0.0f : f5 < 85.0f ? (f5 - 70.0f) / 15.0f : f5 > 120.0f ? (135.0f - f5) / 15.0f : 1.0f;
+        return f6 <= 0.0f ? g(f2, f3, f4) : g(f2 - (0.04f * f6), zzb.z(f6, 0.4f, 1.0f, f3), (f6 * 12.0f) + f4);
+    }
+
+    public static int b(double d2) {
+        double max = Math.max(0.0d, Math.min(1.0d, d2));
+        return (int) Math.round((max <= 0.0031308d ? max * 12.92d : (Math.pow(max, 0.4166666666666667d) * 1.055d) - 0.055d) * 255.0d);
+    }
+
+    public static float c(int i) {
+        f();
+        return f[i];
+    }
+
+    public static float d(float f2) {
+        float f3 = ((f2 % 360.0f) + 360.0f) % 360.0f;
+        return f2 - (((f3 < 145.0f || f3 > 205.0f) ? 0.0f : f3 < 160.0f ? (f3 - 145.0f) / 15.0f : f3 > 190.0f ? (205.0f - f3) / 15.0f : 1.0f) * 14.0f);
+    }
+
+    public static double e(double d2) {
+        return d2 <= 0.04045d ? d2 / 12.92d : Math.pow((d2 + 0.055d) / 1.055d, 2.4d);
+    }
+
+    public static void f() {
+        if (d) {
+            return;
+        }
+        d = true;
+        SharedPreferences e1 = ah7.e1();
+        e = e1.getInt("dict_glow_day2_preset", 0);
+        e1.getBoolean("dict_glow_day2_contrast", true);
+        c = e1.getInt("dict_glow_day2_rimMode", 1);
+        for (int i = 0; i < 12; i++) {
+            f[i] = e1.getFloat("dict_glow_day2_" + a[i], b[i]);
         }
     }
 
-    public static void b(LinkedHashMap linkedHashMap, int i) {
-        TLRPC.User f;
-        wa1 e;
-        ArrayList arrayList;
-        try {
-            if (Build.VERSION.SDK_INT >= 24) {
-                LocaleList locales = Resources.getSystem().getConfiguration().getLocales();
-                for (int i2 = 0; i2 < locales.size(); i2++) {
-                    a(linkedHashMap, locales.get(i2));
-                }
+    public static int g(float f2, float f3, float f4) {
+        double radians = Math.toRadians(((f4 % 360.0f) + 360.0f) % 360.0f);
+        double d2 = f3;
+        for (int i = 0; i < 24; i++) {
+            double cos = Math.cos(radians) * d2;
+            double sin = Math.sin(radians) * d2;
+            double d3 = f2;
+            double d4 = (0.2158037573d * sin) + (0.3963377774d * cos) + d3;
+            double d5 = (d3 - (0.1055613458d * cos)) - (0.0638541728d * sin);
+            double d6 = (d3 - (cos * 0.0894841775d)) - (sin * 1.291485548d);
+            double d7 = d4 * d4 * d4;
+            double d8 = d5 * d5 * d5;
+            double d9 = d6 * d6 * d6;
+            double d10 = (0.2309699292d * d9) + ((4.0767416621d * d7) - (3.3077115913d * d8));
+            double d11 = ((2.6097574011d * d8) + ((-1.2684380046d) * d7)) - (0.3413193965d * d9);
+            double d12 = (d9 * 1.707614701d) + ((d7 * (-0.0041960863d)) - (d8 * 0.7034186147d));
+            if (d10 >= -0.001d && d10 <= 1.001d && d11 >= -0.001d && d11 <= 1.001d && d12 >= -0.001d && d12 <= 1.001d) {
+                return Color.rgb(b(d10), b(d11), b(d12));
             }
-            a(linkedHashMap, Locale.getDefault());
-        } catch (Exception e2) {
-            ue4.g(e2, true);
+            d2 *= 0.9d;
         }
-        try {
-            lf6 lf6Var = of6.D0().B;
-            if (lf6Var != null && !TextUtils.isEmpty(lf6Var.c)) {
-                a(linkedHashMap, Locale.forLanguageTag(lf6Var.c.replace('_', '-')));
-            }
-            a(linkedHashMap, of6.D0().y);
-        } catch (Exception e3) {
-            ue4.g(e3, true);
-        }
-        try {
-            if (!xgc.q(i) || (f = xgc.h(i).f()) == null || TextUtils.isEmpty(f.phone) || (e = ec8.g().e(f.phone)) == null || (arrayList = e.a) == null) {
-                return;
-            }
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                String str = (String) obj;
-                if (!TextUtils.isEmpty(str)) {
-                    if (Build.VERSION.SDK_INT >= 24) {
-                        ULocale addLikelySubtags = ULocale.addLikelySubtags(new ULocale("und-" + str));
-                        if (!TextUtils.isEmpty(addLikelySubtags.getLanguage()) && !"und".equals(addLikelySubtags.getLanguage())) {
-                            a(linkedHashMap, new Locale(addLikelySubtags.getLanguage(), str));
-                        }
-                    } else {
-                        Locale[] availableLocales = Locale.getAvailableLocales();
-                        int length = availableLocales.length;
-                        int i4 = 0;
-                        while (true) {
-                            if (i4 < length) {
-                                Locale locale = availableLocales[i4];
-                                if (str.equalsIgnoreCase(locale.getCountry())) {
-                                    a(linkedHashMap, locale);
-                                    break;
-                                }
-                                i4++;
-                            }
-                        }
-                    }
-                }
-            }
-        } catch (Exception e4) {
-            ue4.g(e4, true);
-        }
+        int b2 = b(f2 * f2 * f2);
+        return Color.rgb(b2, b2, b2);
     }
 
-    public static void c(LinkedHashMap linkedHashMap, Context context) {
-        try {
-            InputMethodManager inputMethodManager = (InputMethodManager) context.getSystemService("input_method");
-            if (inputMethodManager != null) {
-                a(linkedHashMap, h(inputMethodManager.getCurrentInputMethodSubtype()));
-                String string = Settings.Secure.getString(context.getContentResolver(), "default_input_method");
-                for (InputMethodInfo inputMethodInfo : inputMethodManager.getEnabledInputMethodList()) {
-                    if (TextUtils.equals(inputMethodInfo.getId(), string)) {
-                        Iterator<InputMethodSubtype> it = inputMethodManager.getEnabledInputMethodSubtypeList(inputMethodInfo, true).iterator();
-                        while (it.hasNext()) {
-                            a(linkedHashMap, h(it.next()));
-                        }
-                    }
-                }
-            }
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
+    public static float h(int i) {
+        float[] i2 = i(i);
+        float degrees = (float) Math.toDegrees(Math.atan2(i2[2], i2[1]));
+        return degrees < 0.0f ? degrees + 360.0f : degrees;
     }
 
-    public static ArrayList d(Context context, int i, long j) {
-        ArrayList arrayList = (ArrayList) a.get(Long.valueOf(j));
-        if (arrayList != null && !arrayList.isEmpty()) {
-            return new ArrayList(arrayList);
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        c(linkedHashMap, context);
-        if (linkedHashMap.isEmpty()) {
-            b(linkedHashMap, i);
-        }
-        return new ArrayList(linkedHashMap.values());
-    }
-
-    public static ArrayList e(long j) {
-        ArrayList arrayList = (ArrayList) a.get(Long.valueOf(j));
-        return arrayList != null ? new ArrayList(arrayList) : new ArrayList();
-    }
-
-    public static ArrayList f(Context context) {
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        c(linkedHashMap, context);
-        if (linkedHashMap.isEmpty()) {
-            b(linkedHashMap, xgc.t0);
-        }
-        return new ArrayList(linkedHashMap.values());
-    }
-
-    public static boolean g(String str, String str2) {
-        if (str == null || str2 == null) {
-            return false;
-        }
-        return Locale.forLanguageTag(str.replace('_', '-')).getLanguage().equals(Locale.forLanguageTag(str2.replace('_', '-')).getLanguage());
-    }
-
-    public static Locale h(InputMethodSubtype inputMethodSubtype) {
-        if (inputMethodSubtype == null || !"keyboard".equals(inputMethodSubtype.getMode())) {
-            return null;
-        }
-        String languageTag = Build.VERSION.SDK_INT >= 24 ? inputMethodSubtype.getLanguageTag() : null;
-        if (TextUtils.isEmpty(languageTag)) {
-            String locale = inputMethodSubtype.getLocale();
-            languageTag = locale == null ? null : locale.replace('_', '-');
-        }
-        if (TextUtils.isEmpty(languageTag)) {
-            return null;
-        }
-        return Locale.forLanguageTag(languageTag);
+    public static float[] i(int i) {
+        double e2 = e(Color.red(i) / 255.0d);
+        double e3 = e(Color.green(i) / 255.0d);
+        double e4 = e(Color.blue(i) / 255.0d);
+        double cbrt = Math.cbrt((0.0514459929d * e4) + (0.5363325363d * e3) + (0.4122214708d * e2));
+        double cbrt2 = Math.cbrt((0.1073969566d * e4) + (0.6806995451d * e3) + (0.2119034982d * e2));
+        double cbrt3 = Math.cbrt((e4 * 0.6299787005d) + (e3 * 0.2817188376d) + (e2 * 0.0883024619d));
+        return new float[]{(float) (((0.793617785d * cbrt2) + (0.2104542553d * cbrt)) - (0.0040720468d * cbrt3)), (float) ((0.4505937099d * cbrt3) + ((1.9779984951d * cbrt) - (2.428592205d * cbrt2))), (float) (((cbrt2 * 0.7827717662d) + (cbrt * 0.0259040371d)) - (cbrt3 * 0.808675766d))};
     }
 }

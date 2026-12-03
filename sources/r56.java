@@ -1,56 +1,42 @@
 // default package
 
-import android.os.Bundle;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class r56 implements ng7 {
-    public final /* synthetic */ nk5 a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ Bundle c;
-    public final /* synthetic */ TLRPC.ChatInvite d;
-    public final /* synthetic */ LaunchActivity e;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class r56 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s56 b;
+    public final /* synthetic */ k5 c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ e e;
 
-    public r56(LaunchActivity launchActivity, nk5 nk5Var, boolean[] zArr, Bundle bundle, TLRPC.ChatInvite chatInvite) {
-        this.e = launchActivity;
-        this.a = nk5Var;
-        this.b = zArr;
-        this.c = bundle;
-        this.d = chatInvite;
+    public /* synthetic */ r56(s56 s56Var, k5 k5Var, long j, e eVar, byte b) {
+        this.a = b;
+        this.b = s56Var;
+        this.c = k5Var;
+        this.d = j;
+        this.e = eVar;
     }
 
-    @Override // ng7
-    public final void a() {
-        LaunchActivity launchActivity = this.e;
-        if (!launchActivity.isFinishing()) {
-            qj.r0((e) z00.g(1, launchActivity.e0), null, of6.M0(2131748821, null), null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                pl.e3(new r56(this.b, this.c, this.d, this.e, (byte) 1));
+                break;
+            default:
+                k5 k5Var = this.c;
+                int i = k5Var.a;
+                ah7 s1 = ah7.s1(i);
+                long j = this.d;
+                long j2 = -j;
+                me2 g1 = s1.g1(j2, false, null);
+                TLRPC.Chat M0 = ah7.s1(i).M0(Long.valueOf(j2));
+                ah7.s1(i).j1(j);
+                brc.l(M0, null, false, Boolean.valueOf(g1 == null || !g1.b.rtmp_stream), this.b.h, this.e, k5Var);
+                break;
         }
-        try {
-            this.a.run();
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
-    }
-
-    @Override // ng7
-    public final void m(boolean z) {
-        try {
-            this.a.run();
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
-        if (this.b[0]) {
-            return;
-        }
-        bw1 bw1Var = new bw1(this.c);
-        TLRPC.ChatInvite chatInvite = this.d;
-        if (chatInvite instanceof TLRPC.TL_chatInvitePeek) {
-            bw1Var.c6 = chatInvite;
-        }
-        ((ActionBarLayout) this.e.N()).S(bw1Var);
     }
 }

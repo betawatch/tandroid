@@ -2,26 +2,8 @@
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class no6 extends n3 {
-    public final /* synthetic */ Map.Entry b;
-    public final /* synthetic */ qo6 c;
-
-    public no6(Map.Entry entry, qo6 qo6Var) {
-        super((byte) 0, false);
-        this.b = entry;
-        this.c = qo6Var;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b.getKey();
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        Map.Entry entry = this.b;
-        return this.c.d(entry.getKey(), entry.getValue());
-    }
+public interface no6 extends Map {
+    Object a();
 }

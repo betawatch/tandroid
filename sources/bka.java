@@ -2,508 +2,109 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public class bka extends FrameLayout implements zr7 {
-    public final rtb E;
-    public final tm F;
-    public boolean G;
-    public final tm H;
-    public long I;
-    public fq8 J;
-    public Drawable K;
-    public final Paint L;
-    public long M;
-    public mqb N;
-    public final af0 a;
-    public final l69 b;
-    public final tra c;
-    public final di2 d;
-    public final zja e;
-    public aka f;
-    public TLRPC.User h;
-    public final byte n;
-    public float r;
-    public long s;
-    public long w;
-    public boolean x;
-    public final int y;
+public final class bka extends Drawable {
+    public final Paint a;
+    public final l79 b;
+    public final Drawable c;
+    public final stb d;
+    public int e;
+    public int f;
+    public int g;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public bka(int i, rtb rtbVar, Context context) {
-        super(context);
-        this.y = xgc.t0;
-        j63 j63Var = j63.h;
-        this.F = new tm(this, 0L, 350L, j63Var);
-        this.H = new tm(this, 0L, 350L, j63Var);
-        this.L = new Paint();
-        this.E = rtbVar;
-        this.e = new zja(this, rtbVar, (byte) 0);
-        setWillNotDraw(false);
-        this.n = i;
-        af0 af0Var = new af0(context);
-        this.a = af0Var;
-        af0Var.setRoundRadius(ol.M(28.0f));
-        byte b = 2;
-        if (i == 2) {
-            addView(af0Var, sye.d(48, 48.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
-        } else {
-            addView(af0Var, sye.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
-        }
-        l69 l69Var = new l69(context, b);
-        this.b = l69Var;
-        ds7.i(l69Var);
-        uub.X(l69Var, this.G ? wtb.C6 : wtb.j5, rtbVar);
-        l69Var.setTextSize(1, 12.0f);
-        l69Var.setMaxLines(2);
-        l69Var.setGravity(49);
-        l69Var.setLines(2);
-        l69Var.setEllipsize(TextUtils.TruncateAt.END);
-        addView(l69Var, sye.d(-1, -2.0f, 51, 6.0f, i == 2 ? 58.0f : 66.0f, 6.0f, 0.0f));
-        tra traVar = new tra(context);
-        this.c = traVar;
-        uub.W(traVar, wtb.j5, rtbVar);
-        traVar.setTextSize(12);
-        traVar.setMaxLines(2);
-        traVar.setGravity(49);
-        traVar.setAlignment(Layout.Alignment.ALIGN_CENTER);
-        addView(traVar, sye.d(-1, -2.0f, 51, 6.0f, i == 2 ? 58.0f : 66.0f, 6.0f, 0.0f));
-        di2 di2Var = new di2(21, rtbVar, context);
-        this.d = di2Var;
-        di2Var.b(wtb.B5, wtb.h5, wtb.C5);
-        di2Var.setDrawUnchecked(false);
-        di2Var.setDrawBackgroundAsArc(4);
-        di2Var.setProgressDelegate(new ik9(this, (byte) 27));
-        addView(di2Var, sye.d(24, 24.0f, 49, 19.0f, i == 2 ? -40.0f : 42.0f, 0.0f, 0.0f));
-        int i2 = wtb.i6;
-        Drawable Y = wtb.Y(wtb.v0(i2, rtbVar), ol.M(2.0f), ol.M(2.0f));
-        qub M = uub.M(i2);
-        setBackground(Y);
-        uub.j(this, Y, null, M, rtbVar);
-    }
-
-    public String a() {
-        return of6.M0(2131750441, null);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        this.d.a(z, z2);
-        if (z) {
+    public bka(Context context, View view, boolean z, int i, stb stbVar) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.g = es7.d4;
+        this.d = stbVar;
+        this.e = wtb.v0(wtb.Yk, stbVar);
+        this.f = wtb.v0(wtb.Zk, stbVar);
+        paint.setShader(new LinearGradient(0.0f, 0.0f, pl.M(56.0f), pl.M(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+        if (!z) {
+            this.b = null;
+            Drawable e = a10.e(context, i);
+            this.c = e;
+            e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
             return;
         }
-        d(null, false, true);
+        l79 l79Var = new l79(R.raw.story_repost, pl.M(42.0f), pl.M(42.0f), true, null);
+        this.b = l79Var;
+        l79Var.N(view);
+        pl.f3(new bm1(l79Var, (byte) 8), 450L);
+        this.c = null;
     }
 
-    public final void c(long j, boolean z, CharSequence charSequence) {
-        String str = charSequence;
-        zja zjaVar = this.e;
-        zjaVar.p = 1.0f;
-        l69 l69Var = this.b;
-        af0 af0Var = this.a;
-        if (j == Long.MAX_VALUE) {
-            l69Var.setText(a());
-            aka akaVar = this.f;
-            if (akaVar == null) {
-                aka akaVar2 = new aka(getContext(), af0Var, true, R.drawable.large_repost_story, this.E);
-                this.f = akaVar2;
-                akaVar = akaVar2;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.a;
+        stb stbVar = this.d;
+        try {
+            int v0 = wtb.v0(wtb.Yk, stbVar);
+            int v02 = wtb.v0(wtb.Zk, stbVar);
+            if (v0 != this.e || v02 != this.f) {
+                this.e = v0;
+                this.f = v02;
+                paint.setShader(new LinearGradient(0.0f, 0.0f, pl.M(56.0f), pl.M(56.0f), new int[]{v0, v02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
             }
-            af0Var.n(null, null, akaVar, null);
-        } else {
-            boolean D = uh3.D(j);
-            tm tmVar = this.H;
-            tm tmVar2 = this.F;
-            int i = this.y;
-            if (D) {
-                this.h = yg7.s1(i).X1(Long.valueOf(j));
-                TL_account.RequirementToContact O2 = yg7.s1(i).O2(j);
-                this.G = O2 instanceof TL_account.requirementToContactPremium;
-                this.I = uh3.j(O2);
-                int i2 = this.G ? wtb.C6 : wtb.j5;
-                rtb rtbVar = this.E;
-                uub.X(l69Var, i2, rtbVar);
-                tmVar2.a(this.G);
-                tmVar.a(this.I > 0);
-                invalidate();
-                zjaVar.q(this.h);
-                if (this.n != 2) {
-                    if (lhc.B(this.h)) {
-                        l69Var.setText(of6.M0(2131745980, null));
-                        zjaVar.f(12);
-                        af0Var.n(null, null, zjaVar, this.h);
-                    } else if (lhc.D(this.h)) {
-                        l69Var.setText(of6.M0(2131745616, null));
-                        zjaVar.f(1);
-                        af0Var.n(null, null, zjaVar, this.h);
-                    }
-                    af0Var.setRoundRadius(ol.M(28.0f));
-                }
-                if (str == null) {
-                    TLRPC.User user = this.h;
-                    str = user != null ? ix2.m(0, user.first_name, user.last_name) : "";
-                }
-                if (this.h != null && yg7.s1(i).r2(j)) {
-                    hz9 hz9Var = new hz9(2);
-                    hz9Var.b(wtb.v0(wtb.j9, rtbVar));
-                    mo2 mo2Var = new mo2(2, hz9Var);
-                    mo2Var.d = false;
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-                    spannableStringBuilder.append((CharSequence) "  ");
-                    spannableStringBuilder.setSpan(mo2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-                    str = spannableStringBuilder;
-                }
-                l69Var.setText(str);
-                af0Var.g(this.h, zjaVar);
-                af0Var.setRoundRadius(ol.M(28.0f));
-            } else {
-                this.h = null;
-                this.G = false;
-                tmVar2.e(true, 0.0f);
-                this.I = yg7.s1(i).M1(j);
-                tmVar.getClass();
-                tmVar.e(true, 0.0f);
-                TLRPC.Chat M0 = yg7.s1(i).M0(Long.valueOf(-j));
-                if (str != null) {
-                    l69Var.setText(str);
-                } else if (M0 == null) {
-                    l69Var.setText("");
-                } else if (M0.monoforum) {
-                    l69Var.setText(jr4.j(i, M0, false));
-                } else {
-                    l69Var.setText(M0.title);
-                }
-                if (ne2.p0(M0)) {
-                    jr4.o(i, M0, zjaVar, af0Var);
-                } else {
-                    zjaVar.p(M0);
-                    af0Var.g(M0, zjaVar);
-                }
-                af0Var.setRoundRadius((M0 == null || !(M0.forum || M0.monoforum)) ? ol.M(28.0f) : ol.M(16.0f));
-            }
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
-        this.w = j;
-        this.d.a(z, false);
-    }
-
-    public final void d(TLRPC.TL_forumTopic tL_forumTopic, boolean z, boolean z2) {
-        boolean z3 = this.x;
-        boolean z4 = tL_forumTopic != null;
-        if (z3 == z4 && z2) {
-            return;
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        RectF rectF = pl.P;
+        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
+        paint.setAlpha(this.g);
+        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
+        canvas.drawRoundRect(rectF, min, min, paint);
+        canvas.restore();
+        Drawable drawable = this.b;
+        int M = pl.M(drawable != null ? 20.0f : 15.0f);
+        Rect rect = pl.Q;
+        rect.set(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+        if (drawable == null) {
+            drawable = this.c;
         }
-        tra traVar = this.c;
-        mva mvaVar = (mva) traVar.getTag(R.id.spring_tag);
-        if (mvaVar != null) {
-            mvaVar.d();
-        }
-        if (z4) {
-            if (z) {
-                traVar.l(yg7.s1(this.y).A1(uh3.n(tL_forumTopic.from_id), false), false);
-            } else {
-                traVar.l(jr4.k(tL_forumTopic, traVar.getTextPaint(), null), false);
-            }
-            traVar.requestLayout();
-        }
-        if (z2) {
-            mva mvaVar2 = new mva(new on4(z4 ? 0.0f : 1000.0f));
-            nva nvaVar = new nva(z4 ? 1000.0f : 0.0f);
-            nvaVar.b(1500.0f);
-            nvaVar.a(1.0f);
-            mvaVar2.m = nvaVar;
-            mvaVar2.b(new f20(this, (byte) 16));
-            mvaVar2.a(new fx0(this, (byte) 13));
-            traVar.setTag(R.id.spring_tag, mvaVar2);
-            mvaVar2.h();
-        } else {
-            l69 l69Var = this.b;
-            if (z4) {
-                traVar.setAlpha(1.0f);
-                l69Var.setAlpha(0.0f);
-                traVar.setTranslationX(0.0f);
-                l69Var.setTranslationX(ol.M(10.0f));
-            } else {
-                traVar.setAlpha(0.0f);
-                l69Var.setAlpha(1.0f);
-                traVar.setTranslationX(-ol.M(10.0f));
-                l69Var.setTranslationX(0.0f);
-            }
-        }
-        this.x = z4;
-    }
-
-    @Override // zr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ds7.j3) {
-            TLRPC.User user = this.h;
-            int i3 = this.y;
-            TL_account.RequirementToContact O2 = user != null ? yg7.s1(i3).O2(this.h.id) : null;
-            long M1 = this.w < 0 ? yg7.s1(i3).M1(this.w) : uh3.j(O2);
-            boolean z = O2 instanceof TL_account.requirementToContactPremium;
-            if (this.G == z && this.I == M1) {
-                return;
-            }
-            this.G = z;
-            this.I = M1;
-            uub.X(this.b, z ? wtb.C6 : wtb.j5, this.E);
-            invalidate();
+        if (drawable != null) {
+            drawable.setBounds(rect);
+            drawable.setAlpha(this.g);
+            drawable.draw(canvas);
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:26:0x013e  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x02e5  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x02fb  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x014e  */
-    @Override // android.view.ViewGroup
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        TLRPC.User user;
-        rtb rtbVar;
-        float f;
-        float f2;
-        float f3;
-        boolean z;
-        fq8 fq8Var;
-        float f4;
-        mqb mqbVar;
-        boolean drawChild = super.drawChild(canvas, view, j);
-        af0 af0Var = this.a;
-        if (view == af0Var && this.n != 2 && (user = this.h) != null && !yg7.J2(user)) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j2 = elapsedRealtime - this.s;
-            long j3 = j2 <= 17 ? j2 : 17L;
-            this.s = elapsedRealtime;
-            float d = this.H.d(this.I > 0);
-            rtb rtbVar2 = this.E;
-            if (d > 0.0f) {
-                float measuredWidth = (af0Var.getMeasuredWidth() / 2.0f) + af0Var.getLeft() + ol.M(18.0f);
-                float measuredHeight = ((af0Var.getMeasuredHeight() / 2.0f) + af0Var.getTop()) - ol.M(20.83f);
-                mqb mqbVar2 = this.N;
-                if (mqbVar2 != null) {
-                    f = 0.0f;
-                    f3 = 5.0f;
-                    long j4 = this.M;
-                    f4 = measuredWidth;
-                    long j5 = this.I;
-                    if (j4 == j5 || j5 <= 0) {
-                        f2 = 9.33f;
-                        float M = mqbVar2.c + ol.M(10.0f);
-                        float M2 = ol.M(14.33f);
-                        RectF rectF = ol.P;
-                        float f5 = M / 2.0f;
-                        float f6 = f4 - f5;
-                        float f7 = M2 / 2.0f;
-                        rectF.set(f6, measuredHeight - f7, f4 + f5, f7 + measuredHeight);
-                        rectF.inset(-ol.M(1.33f), ol.M(-1.33f));
-                        int v0 = wtb.v0(wtb.h5, rtbVar2);
-                        Paint paint = this.L;
-                        paint.setColor(v0);
-                        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint);
-                        rectF.inset(ol.M(1.33f), ol.M(1.33f));
-                        paint.setColor(wtb.v0(wtb.B5, rtbVar2));
-                        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint);
-                        mqbVar = this.N;
-                        if (mqbVar == null) {
-                            rtbVar = rtbVar2;
-                            mqbVar.c(ol.M(f3) + f6, measuredHeight, 1.0f, -1, canvas);
-                        } else {
-                            rtbVar = rtbVar2;
-                        }
-                    }
-                } else {
-                    f4 = measuredWidth;
-                    f = 0.0f;
-                    f3 = 5.0f;
-                }
-                StringBuilder sb = new StringBuilder("⭐️");
-                long j6 = this.I;
-                this.M = j6;
-                sb.append(ol.p0((int) j6, 0));
-                f2 = 9.33f;
-                mqbVar2 = new mqb(e5b.U0(sb.toString(), 0.65f, null), 9.33f, ol.o());
-                this.N = mqbVar2;
-                float M3 = mqbVar2.c + ol.M(10.0f);
-                float M22 = ol.M(14.33f);
-                RectF rectF2 = ol.P;
-                float f52 = M3 / 2.0f;
-                float f62 = f4 - f52;
-                float f72 = M22 / 2.0f;
-                rectF2.set(f62, measuredHeight - f72, f4 + f52, f72 + measuredHeight);
-                rectF2.inset(-ol.M(1.33f), ol.M(-1.33f));
-                int v02 = wtb.v0(wtb.h5, rtbVar2);
-                Paint paint2 = this.L;
-                paint2.setColor(v02);
-                canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint2);
-                rectF2.inset(ol.M(1.33f), ol.M(1.33f));
-                paint2.setColor(wtb.v0(wtb.B5, rtbVar2));
-                canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint2);
-                mqbVar = this.N;
-                if (mqbVar == null) {
-                }
-            } else {
-                rtbVar = rtbVar2;
-                f = 0.0f;
-                f2 = 9.33f;
-                f3 = 5.0f;
-            }
-            float d2 = this.F.d(this.G);
-            if (d2 > f) {
-                int bottom = af0Var.getBottom() - ol.M(9.0f);
-                int right = af0Var.getRight() - ol.M(f2);
-                canvas.save();
-                wtb.s0.setColor(wtb.v0(wtb.d6, rtbVar));
-                float f8 = right;
-                float f9 = bottom;
-                canvas.drawCircle(f8, f9, ol.M(12.0f) * d2, wtb.s0);
-                fq8 fq8Var2 = this.J;
-                if (fq8Var2 == null) {
-                    fq8Var = new fq8(wtb.Ck, wtb.Dk, -1, -1, this.E);
-                    this.J = fq8Var;
-                } else {
-                    fq8Var = fq8Var2;
-                }
-                fq8Var.d(right - ol.M(10.0f), 0.0f, bottom - ol.M(10.0f), ol.M(10.0f) + right, 0.0f, ol.M(10.0f) + bottom);
-                canvas.drawCircle(f8, f9, ol.M(10.0f) * d2, this.J.f);
-                if (this.K == null) {
-                    Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_mini_lock2).mutate();
-                    this.K = mutate;
-                    mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                }
-                this.K.setBounds((int) (f8 - (((r2.getIntrinsicWidth() / 2.0f) * 0.875f) * d2)), (int) (f9 - (((this.K.getIntrinsicHeight() / 2.0f) * 0.875f) * d2)), (int) (((this.K.getIntrinsicWidth() / 2.0f) * 0.875f * d2) + f8), (int) (((this.K.getIntrinsicHeight() / 2.0f) * 0.875f * d2) + f9));
-                this.K.setAlpha((int) (255.0f * d2));
-                this.K.draw(canvas);
-                canvas.restore();
-            }
-            if (!this.G) {
-                TLRPC.User user2 = this.h;
-                if (!user2.self && !user2.bot) {
-                    TLRPC.UserStatus userStatus = user2.status;
-                    int i = this.y;
-                    if ((userStatus != null && userStatus.expires > ConnectionsManager.getInstance(i).getCurrentTime()) || yg7.s1(i).a0.containsKey(Long.valueOf(this.h.id))) {
-                        z = true;
-                        if (!z || this.r != f) {
-                            int bottom2 = af0Var.getBottom() - ol.M(6.0f);
-                            int right2 = af0Var.getRight() - ol.M(10.0f);
-                            wtb.s0.setColor(wtb.v0(wtb.d6, rtbVar));
-                            float f10 = right2;
-                            float f11 = bottom2;
-                            float f12 = 1.0f - d2;
-                            float f13 = 1.0f - d;
-                            canvas.drawCircle(f10, f11, ol.M(7.0f) * this.r * f12 * f13, wtb.s0);
-                            wtb.s0.setColor(wtb.v0(wtb.T8, rtbVar));
-                            canvas.drawCircle(f10, f11, ttb.C(ol.M(f3), this.r, f12, f13), wtb.s0);
-                            float f14 = this.r;
-                            if (z) {
-                                if (f14 > f) {
-                                    float f15 = f14 - (j3 / 150.0f);
-                                    this.r = f15;
-                                    if (f15 < f) {
-                                        this.r = f;
-                                    }
-                                    af0Var.invalidate();
-                                    invalidate();
-                                }
-                            } else if (f14 < 1.0f) {
-                                float f16 = (j3 / 150.0f) + f14;
-                                this.r = f16;
-                                if (f16 > 1.0f) {
-                                    this.r = 1.0f;
-                                }
-                                af0Var.invalidate();
-                                invalidate();
-                                return drawChild;
-                            }
-                        }
-                    }
-                }
-            }
-            z = false;
-            if (!z) {
-            }
-            int bottom22 = af0Var.getBottom() - ol.M(6.0f);
-            int right22 = af0Var.getRight() - ol.M(10.0f);
-            wtb.s0.setColor(wtb.v0(wtb.d6, rtbVar));
-            float f102 = right22;
-            float f112 = bottom22;
-            float f122 = 1.0f - d2;
-            float f132 = 1.0f - d;
-            canvas.drawCircle(f102, f112, ol.M(7.0f) * this.r * f122 * f132, wtb.s0);
-            wtb.s0.setColor(wtb.v0(wtb.T8, rtbVar));
-            canvas.drawCircle(f102, f112, ttb.C(ol.M(f3), this.r, f122, f132), wtb.s0);
-            float f142 = this.r;
-            if (z) {
-            }
-        }
-        return drawChild;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return pl.M(56.0f);
     }
 
-    public long getCurrentDialog() {
-        return this.w;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return pl.M(56.0f);
     }
 
-    public af0 getImageView() {
-        return this.a;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public long getStarsPrice() {
-        return this.I;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.g = i;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ds7.f(this.y).b(this, ds7.j3);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ds7.f(this.y).n(this, ds7.j3);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        af0 af0Var = this.a;
-        int measuredWidth = (af0Var.getMeasuredWidth() / 2) + af0Var.getLeft();
-        int measuredHeight = (af0Var.getMeasuredHeight() / 2) + af0Var.getTop();
-        wtb.n0.setColor(wtb.v0(wtb.B5, this.E));
-        wtb.n0.setAlpha((int) (this.d.getProgress() * 255.0f));
-        int M = ol.M(this.n == 2 ? 24.0f : 28.0f);
-        RectF rectF = ol.P;
-        rectF.set(measuredWidth - M, measuredHeight - M, measuredWidth + M, measuredHeight + M);
-        canvas.drawRoundRect(rectF, af0Var.getRoundRadius()[0], af0Var.getRoundRadius()[0], wtb.n0);
-        super.onDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.d.a.q) {
-            accessibilityNodeInfo.setSelected(true);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(this.n == 2 ? 95.0f : 103.0f), TLObject.FLAG_30));
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,111 +1,50 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gg6 implements RequestDelegate {
+public final /* synthetic */ class gg6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ tg6 b;
+    public final /* synthetic */ wg6 b;
+    public final /* synthetic */ tn5 c;
 
-    public /* synthetic */ gg6(tg6 tg6Var, byte b) {
+    public /* synthetic */ gg6(wg6 wg6Var, tn5 tn5Var, byte b) {
         this.a = b;
-        this.b = tg6Var;
+        this.b = wg6Var;
+        this.c = tn5Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final tg6 tg6Var = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                tg6Var.getClass();
-                final byte b2 = 1;
-                ol.d3(new Runnable() { // from class: ag6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        tg6 tg6Var2 = tg6Var;
-                        switch (b3) {
-                            case 0:
-                                tg6Var2.b.b(false);
-                                if (tL_error2 == null) {
-                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
-                                        tg6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        ttb.x(null, 2131743520, b41.b0(tg6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b41.e0(tL_error2);
-                                    break;
-                                }
-                            default:
-                                if (tL_error2 == null) {
-                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
-                                        tg6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        tg6Var2.b.b(false);
-                                        ttb.x(null, 2131743520, b41.b0(tg6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    tg6Var2.b.b(false);
-                                    b41.e0(tL_error2);
-                                    break;
-                                }
+                wg6 wg6Var = this.b;
+                tn5 tn5Var = this.c;
+                if (wg6Var.H != null && wg6Var.getParentActivity() != null) {
+                    try {
+                        ((sn2) tn5Var).w();
+                        ((qaf) a.j()).initializeMaps(a.b);
+                        ((sn2) wg6Var.H).p(new tw(wg6Var, (byte) 9));
+                        wg6Var.x0 = true;
+                        if (wg6Var.y0) {
+                            ((sn2) wg6Var.H).A();
+                            break;
                         }
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                        return;
                     }
-                });
+                }
                 break;
             default:
-                final byte b3 = 0;
-                ol.d3(new Runnable() { // from class: ag6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        tg6 tg6Var2 = tg6Var;
-                        switch (b32) {
-                            case 0:
-                                tg6Var2.b.b(false);
-                                if (tL_error2 == null) {
-                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
-                                        tg6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        ttb.x(null, 2131743520, b41.b0(tg6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b41.e0(tL_error2);
-                                    break;
-                                }
-                            default:
-                                if (tL_error2 == null) {
-                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
-                                        tg6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        tg6Var2.b.b(false);
-                                        ttb.x(null, 2131743520, b41.b0(tg6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    tg6Var2.b.b(false);
-                                    b41.e0(tL_error2);
-                                    break;
-                                }
-                        }
-                    }
-                });
+                wg6 wg6Var2 = this.b;
+                tn5 tn5Var2 = this.c;
+                try {
+                    ((sn2) tn5Var2).w();
+                } catch (Exception unused) {
+                }
+                pl.e3(new gg6(wg6Var2, tn5Var2, (byte) 0));
                 break;
         }
     }

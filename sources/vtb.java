@@ -19,9 +19,9 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class vtb implements zr7 {
+public final class vtb implements as7 {
     public int E;
     public int F;
     public TLRPC.TL_theme G;
@@ -60,7 +60,7 @@ public final class vtb implements zr7 {
     public boolean h;
     public String h0;
     public String i0;
-    public qtb j0;
+    public rtb j0;
     public int k0;
     public boolean n;
     public int r;
@@ -155,7 +155,7 @@ public final class vtb implements zr7 {
             j = themeSettings.wallpaper.settings.second_background_color == 0 ? 4294967296L : wtb.Y0(r11);
             j2 = themeSettings.wallpaper.settings.third_background_color == 0 ? 4294967296L : wtb.Y0(r11);
             j3 = themeSettings.wallpaper.settings.fourth_background_color != 0 ? wtb.Y0(r11) : 4294967296L;
-            i2 = ol.r1(themeSettings.wallpaper.settings.rotation, false);
+            i2 = pl.s1(themeSettings.wallpaper.settings.rotation, false);
             z = false;
             TLRPC.WallPaper wallPaper2 = themeSettings.wallpaper;
             z2 = true;
@@ -187,7 +187,7 @@ public final class vtb implements zr7 {
                     SerializedData serializedData = new SerializedData(Utilities.v(jSONObject.getString("info")));
                     vtbVar.G = TLRPC.Theme.TLdeserialize(serializedData, serializedData.readInt32(true), true);
                 } catch (Throwable th) {
-                    ue4.g(th, true);
+                    ve4.g(th, true);
                 }
             }
             if (jSONObject.has("loaded")) {
@@ -195,7 +195,7 @@ public final class vtb implements zr7 {
             }
             return vtbVar;
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
             return null;
         }
     }
@@ -254,7 +254,7 @@ public final class vtb implements zr7 {
         } else {
             utbVar.m = 4294967296L;
         }
-        utbVar.n = ol.r1(themeSettings.wallpaper.settings.rotation, false);
+        utbVar.n = pl.s1(themeSettings.wallpaper.settings.rotation, false);
         TLRPC.WallPaper wallPaper2 = themeSettings.wallpaper;
         if ((wallPaper2 instanceof TLRPC.TL_wallPaperNoFile) || !wallPaper2.pattern) {
             return;
@@ -268,39 +268,39 @@ public final class vtb implements zr7 {
     public final boolean b(File file, String str) {
         int V0;
         try {
-            Bitmap e1 = ol.e1(ol.M(640.0f), ol.M(360.0f), file.getAbsolutePath(), null, 0);
-            if (e1 != null && this.r != 0) {
-                Bitmap createBitmap = Bitmap.createBitmap(e1.getWidth(), e1.getHeight(), e1.getConfig());
+            Bitmap f1 = pl.f1(pl.M(640.0f), pl.M(360.0f), file.getAbsolutePath(), null, 0);
+            if (f1 != null && this.r != 0) {
+                Bitmap createBitmap = Bitmap.createBitmap(f1.getWidth(), f1.getHeight(), f1.getConfig());
                 Canvas canvas = new Canvas(createBitmap);
                 int i = this.w;
                 if (i != 0) {
-                    V0 = ml7.f(this.r, this.s, i, this.x);
+                    V0 = nl7.f(this.r, this.s, i, this.x);
                 } else {
                     int i2 = this.s;
                     int i3 = this.r;
                     if (i2 != 0) {
-                        V0 = ol.x0(i3, i2);
-                        GradientDrawable gradientDrawable = new GradientDrawable(ve0.c(this.y), new int[]{this.r, this.s});
+                        V0 = pl.x0(i3, i2);
+                        GradientDrawable gradientDrawable = new GradientDrawable(we0.c(this.y), new int[]{this.r, this.s});
                         gradientDrawable.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
                         gradientDrawable.draw(canvas);
                     } else {
-                        V0 = ol.V0(i3, false);
+                        V0 = pl.V0(i3, false);
                         canvas.drawColor(this.r);
                     }
                 }
                 Paint paint = new Paint(2);
                 paint.setColorFilter(new PorterDuffColorFilter(V0, PorterDuff.Mode.SRC_IN));
                 paint.setAlpha((int) ((this.E / 100.0f) * 255.0f));
-                canvas.drawBitmap(e1, 0.0f, 0.0f, paint);
+                canvas.drawBitmap(f1, 0.0f, 0.0f, paint);
                 canvas.setBitmap(null);
-                e1 = createBitmap;
+                f1 = createBitmap;
             }
             if (this.h) {
-                e1 = Utilities.e(e1);
+                f1 = Utilities.e(f1);
             }
-            return r1d.c(e1, this.w != 0 ? Bitmap.CompressFormat.PNG : Bitmap.CompressFormat.JPEG, new File(str));
+            return s1d.c(f1, this.w != 0 ? Bitmap.CompressFormat.PNG : Bitmap.CompressFormat.JPEG, new File(str));
         } catch (Throwable th) {
-            ue4.g(th, true);
+            ve4.g(th, true);
             return false;
         }
     }
@@ -349,10 +349,10 @@ public final class vtb implements zr7 {
         return c(tL_theme.id, i2 < tL_theme.settings.size() ? tL_theme.settings.get(i2) : null, tL_theme, i, false);
     }
 
-    @Override // zr7
+    @Override // as7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ds7.Y1;
-        if (i == i3 || i == ds7.Z1) {
+        int i3 = es7.Y1;
+        if (i == i3 || i == es7.Z1) {
             String str = (String) objArr[0];
             TLRPC.TL_theme tL_theme = this.G;
             if (tL_theme == null || tL_theme.document == null) {
@@ -360,10 +360,10 @@ public final class vtb implements zr7 {
             }
             if (str.equals(this.h0)) {
                 this.h0 = null;
-                Utilities.e.c(new heb((Object) this, objArr[1], (byte) 10));
+                Utilities.e.b(new ieb((Object) this, objArr[1], (byte) 10));
                 return;
             }
-            if (str.equals(pe4.s(null, this.G.document))) {
+            if (str.equals(qe4.s(null, this.G.document))) {
                 s();
                 if (i == i3) {
                     File file = new File(this.b);
@@ -385,34 +385,34 @@ public final class vtb implements zr7 {
                     TLRPC.TL_inputWallPaperSlug tL_inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
                     tL_inputWallPaperSlug.slug = k0.e;
                     getwallpaper.wallpaper = tL_inputWallPaperSlug;
-                    ConnectionsManager.getInstance(k0.F).sendRequest(getwallpaper, new yxa(this, k0, (byte) 13));
+                    ConnectionsManager.getInstance(k0.F).sendRequest(getwallpaper, new zxa(this, k0, (byte) 13));
                 }
             }
         }
     }
 
     public final String h(utb utbVar, boolean z) {
-        String l;
+        String k;
         if (utbVar == null) {
             utbVar = i(false);
         }
         if (utbVar == null) {
             String str = this.a;
-            return (z ? ig4.o(str, "_wp_o") : ig4.o(str, "_wp")) + Utilities.b.nextInt() + ".jpg";
+            return (z ? en4.o(str, "_wp_o") : en4.o(str, "_wp")) + Utilities.b.nextInt() + ".jpg";
         }
         String str2 = this.a;
         if (z) {
             StringBuilder sb = new StringBuilder();
             sb.append(str2);
             sb.append("_");
-            l = cn9.l(sb, utbVar.a, "_wp_o");
+            k = ep9.k(sb, utbVar.a, "_wp_o");
         } else {
             StringBuilder sb2 = new StringBuilder();
             sb2.append(str2);
             sb2.append("_");
-            l = cn9.l(sb2, utbVar.a, "_wp");
+            k = ep9.k(sb2, utbVar.a, "_wp");
         }
-        return l + Utilities.b.nextInt() + ".jpg";
+        return k + Utilities.b.nextInt() + ".jpg";
     }
 
     public final utb i(boolean z) {
@@ -442,52 +442,52 @@ public final class vtb implements zr7 {
         utbVar2.p = utbVar.p;
         utbVar2.q = utbVar.q;
         utbVar2.b = this;
-        qtb qtbVar = this.j0;
-        if (qtbVar != null) {
-            qtb qtbVar2 = new qtb();
-            qtbVar2.a = "";
-            qtbVar2.b = "";
-            qtbVar2.c = "";
-            qtbVar2.c = qtbVar.c;
-            qtbVar2.d = qtbVar.d;
-            qtbVar2.e = qtbVar.e;
-            qtbVar2.f = qtbVar.f;
-            qtbVar2.g = qtbVar.g;
-            qtbVar2.h = qtbVar.h;
-            qtbVar2.i = qtbVar.i;
-            qtbVar2.j = qtbVar.j;
-            qtbVar2.k = qtbVar.k;
-            qtbVar2.p = this;
-            qtbVar2.q = utbVar2;
-            if (TextUtils.isEmpty(qtbVar.a)) {
-                qtbVar2.a = "";
+        rtb rtbVar = this.j0;
+        if (rtbVar != null) {
+            rtb rtbVar2 = new rtb();
+            rtbVar2.a = "";
+            rtbVar2.b = "";
+            rtbVar2.c = "";
+            rtbVar2.c = rtbVar.c;
+            rtbVar2.d = rtbVar.d;
+            rtbVar2.e = rtbVar.e;
+            rtbVar2.f = rtbVar.f;
+            rtbVar2.g = rtbVar.g;
+            rtbVar2.h = rtbVar.h;
+            rtbVar2.i = rtbVar.i;
+            rtbVar2.j = rtbVar.j;
+            rtbVar2.k = rtbVar.k;
+            rtbVar2.p = this;
+            rtbVar2.q = utbVar2;
+            if (TextUtils.isEmpty(rtbVar.a)) {
+                rtbVar2.a = "";
             } else {
                 try {
-                    File e = r1d.e(qtbVar.a);
-                    String h = qtbVar2.p.h(qtbVar2.q, false);
-                    qtbVar2.a = h;
-                    r1d.a(e, r1d.e(h));
+                    File e = s1d.e(rtbVar.a);
+                    String h = rtbVar2.p.h(rtbVar2.q, false);
+                    rtbVar2.a = h;
+                    s1d.a(e, s1d.e(h));
                 } catch (Exception e2) {
-                    qtbVar2.a = "";
-                    ue4.g(e2, true);
+                    rtbVar2.a = "";
+                    ve4.g(e2, true);
                 }
             }
-            if (TextUtils.isEmpty(qtbVar.b)) {
-                qtbVar2.b = "";
-            } else if (qtbVar.b.equals(qtbVar.a)) {
-                qtbVar2.b = qtbVar2.a;
+            if (TextUtils.isEmpty(rtbVar.b)) {
+                rtbVar2.b = "";
+            } else if (rtbVar.b.equals(rtbVar.a)) {
+                rtbVar2.b = rtbVar2.a;
             } else {
                 try {
-                    File e3 = r1d.e(qtbVar.b);
-                    String h2 = qtbVar2.p.h(qtbVar2.q, true);
-                    qtbVar2.b = h2;
-                    r1d.a(e3, r1d.e(h2));
+                    File e3 = s1d.e(rtbVar.b);
+                    String h2 = rtbVar2.p.h(rtbVar2.q, true);
+                    rtbVar2.b = h2;
+                    s1d.a(e3, s1d.e(h2));
                 } catch (Exception e4) {
-                    qtbVar2.b = "";
-                    ue4.g(e4, true);
+                    rtbVar2.b = "";
+                    ve4.g(e4, true);
                 }
             }
-            utbVar2.y = qtbVar2;
+            utbVar2.y = rtbVar2;
         }
         this.a0 = this.Z;
         utbVar2.a = i;
@@ -516,19 +516,19 @@ public final class vtb implements zr7 {
 
     public final String l() {
         if ("Blue".equals(this.a)) {
-            return of6.M0(2131743825, null);
+            return qf6.M0(2131743823, null);
         }
         if ("Dark Blue".equals(this.a)) {
-            return of6.M0(2131743822, null);
+            return qf6.M0(2131743820, null);
         }
         if ("Arctic Blue".equals(this.a)) {
-            return of6.M0(2131743826, null);
+            return qf6.M0(2131743824, null);
         }
         if ("Day".equals(this.a)) {
-            return of6.M0(2131743821, null);
+            return qf6.M0(2131743819, null);
         }
         if ("Night".equals(this.a)) {
-            return of6.M0(2131743814, null);
+            return qf6.M0(2131743812, null);
         }
         TLRPC.TL_theme tL_theme = this.G;
         return tL_theme != null ? tL_theme.title : this.a;
@@ -571,37 +571,37 @@ public final class vtb implements zr7 {
                 return;
             }
             JSONObject jSONObject = new JSONObject(string);
-            qtb qtbVar = new qtb();
-            qtbVar.a = jSONObject.getString("wall");
-            qtbVar.b = jSONObject.getString("owall");
-            qtbVar.d = jSONObject.getInt("pColor");
-            qtbVar.e = jSONObject.getInt("pGrColor");
-            qtbVar.f = jSONObject.optInt("pGrColor2");
-            qtbVar.g = jSONObject.optInt("pGrColor3");
-            qtbVar.h = jSONObject.getInt("pGrAngle");
-            qtbVar.c = jSONObject.getString("wallSlug");
-            qtbVar.i = jSONObject.getBoolean("wBlur");
-            qtbVar.j = jSONObject.getBoolean("wMotion");
-            qtbVar.k = (float) jSONObject.getDouble("pIntensity");
-            qtbVar.p = this;
-            qtbVar.q = utbVar;
+            rtb rtbVar = new rtb();
+            rtbVar.a = jSONObject.getString("wall");
+            rtbVar.b = jSONObject.getString("owall");
+            rtbVar.d = jSONObject.getInt("pColor");
+            rtbVar.e = jSONObject.getInt("pGrColor");
+            rtbVar.f = jSONObject.optInt("pGrColor2");
+            rtbVar.g = jSONObject.optInt("pGrColor3");
+            rtbVar.h = jSONObject.getInt("pGrAngle");
+            rtbVar.c = jSONObject.getString("wallSlug");
+            rtbVar.i = jSONObject.getBoolean("wBlur");
+            rtbVar.j = jSONObject.getBoolean("wMotion");
+            rtbVar.k = (float) jSONObject.getDouble("pIntensity");
+            rtbVar.p = this;
+            rtbVar.q = utbVar;
             if (utbVar != null) {
-                utbVar.y = qtbVar;
+                utbVar.y = rtbVar;
             } else {
-                this.j0 = qtbVar;
+                this.j0 = rtbVar;
             }
             if (jSONObject.has("wallId") && jSONObject.getLong("wallId") == 1000001) {
-                qtbVar.c = "d";
+                rtbVar.c = "d";
             }
         } catch (Throwable th) {
-            ue4.g(th, true);
+            ve4.g(th, true);
         }
     }
 
     public final void q(SharedPreferences sharedPreferences) {
         ArrayList arrayList = this.c0;
         if (arrayList == null || arrayList.isEmpty()) {
-            p(sharedPreferences, null, z00.k(new StringBuilder(), this.a, "_owp"));
+            p(sharedPreferences, null, a10.k(new StringBuilder(), this.a, "_owp"));
             return;
         }
         int size = this.c0.size();
@@ -610,7 +610,7 @@ public final class vtb implements zr7 {
             StringBuilder sb = new StringBuilder();
             sb.append(this.a);
             sb.append("_");
-            p(sharedPreferences, utbVar, cn9.l(sb, utbVar.a, "_owp"));
+            p(sharedPreferences, utbVar, ep9.k(sb, utbVar.a, "_owp"));
         }
     }
 
@@ -624,8 +624,8 @@ public final class vtb implements zr7 {
     }
 
     public final void s() {
-        ds7.f(this.F).n(this, ds7.Y1);
-        ds7.f(this.F).n(this, ds7.Z1);
+        es7.f(this.F).n(this, es7.Y1);
+        es7.f(this.F).n(this, es7.Z1);
     }
 
     public final void t(int[] iArr, int[] iArr2, int[] iArr3, int[] iArr4, int[] iArr5, int[] iArr6, int[] iArr7, int[] iArr8, String[] strArr, int[] iArr9, int[] iArr10) {
@@ -700,21 +700,21 @@ public final class vtb implements zr7 {
         }
     }
 
-    public final void v(qtb qtbVar) {
-        if (this.j0 != qtbVar) {
+    public final void v(rtb rtbVar) {
+        if (this.j0 != rtbVar) {
             utb i = i(false);
-            qtb qtbVar2 = this.j0;
-            if (qtbVar2 != null) {
-                qtbVar2.a();
+            rtb rtbVar2 = this.j0;
+            if (rtbVar2 != null) {
+                rtbVar2.a();
             }
-            if (qtbVar != null) {
-                qtbVar.q = i;
-                qtbVar.p = this;
-                qtbVar.c();
+            if (rtbVar != null) {
+                rtbVar.q = i;
+                rtbVar.p = this;
+                rtbVar.c();
             }
-            this.j0 = qtbVar;
+            this.j0 = rtbVar;
             if (i != null) {
-                i.y = qtbVar;
+                i.y = rtbVar;
             }
         }
     }

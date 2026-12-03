@@ -2,72 +2,28 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.util.Property;
-import android.view.View;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class eq1 extends AnimatorListenerAdapter {
     public final /* synthetic */ boolean a;
     public final /* synthetic */ boolean b;
-    public final /* synthetic */ af0 c;
-    public final /* synthetic */ aw1 d;
-    public final /* synthetic */ tra e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ pv1 h;
-    public final /* synthetic */ bw1 n;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ cw1 d;
 
-    public eq1(bw1 bw1Var, boolean z, boolean z2, af0 af0Var, aw1 aw1Var, tra traVar, boolean z3, pv1 pv1Var) {
-        this.n = bw1Var;
+    public eq1(cw1 cw1Var, boolean z, boolean z2, boolean z3) {
+        this.d = cw1Var;
         this.a = z;
         this.b = z2;
-        this.c = af0Var;
-        this.d = aw1Var;
-        this.e = traVar;
-        this.f = z3;
-        this.h = pv1Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        bw1 bw1Var = this.n;
-        bw1Var.W2[1] = null;
-        bw1Var.Q2[1].setTranslationY(0.0f);
+        this.c = z3;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        AnimatorSet[] animatorSetArr = this.n.W2;
-        if (animator.equals(animatorSetArr[1])) {
-            af0 af0Var = this.c;
-            boolean z = this.b;
-            boolean z2 = this.a;
-            if (!z2 && !z && af0Var == null) {
-                animatorSetArr[1] = null;
-                return;
-            }
-            animatorSetArr[1] = new AnimatorSet();
-            animatorSetArr[1].setInterpolator(j63.h);
-            animatorSetArr[1].setDuration(360L);
-            ArrayList arrayList = new ArrayList();
-            if (z2) {
-                arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<aw1, Float>) View.TRANSLATION_Y, 0.0f));
-            }
-            if (z) {
-                arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<tra, Float>) View.TRANSLATION_Y, 0.0f));
-            }
-            if (this.f) {
-                arrayList.add(ObjectAnimator.ofFloat(this.h, (Property<pv1, Float>) View.TRANSLATION_Y, 0.0f));
-            }
-            if (af0Var != null) {
-                arrayList.add(ObjectAnimator.ofFloat(af0Var, (Property<af0, Float>) View.TRANSLATION_Y, 0.0f));
-            }
-            animatorSetArr[1].addListener(new z81((Object) this, (byte) 7));
-            animatorSetArr[1].playTogether(arrayList);
-            animatorSetArr[1].start();
-        }
+        cw1 cw1Var = this.d;
+        cw1Var.b3 = null;
+        cw1Var.Y2.setVisibility(this.a ? 0 : 4);
+        cw1Var.a3.setVisibility(this.b ? 0 : 4);
+        cw1Var.Z2.setVisibility(this.c ? 0 : 4);
     }
 }

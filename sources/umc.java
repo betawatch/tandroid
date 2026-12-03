@@ -1,34 +1,79 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoSink;
-import org.webrtc.VideoTrack;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class umc implements NativeLifecycleLock.NativePointerRunnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoTrack b;
-    public final /* synthetic */ VideoSink c;
+public final class umc extends View implements jn4 {
+    public Paint a;
+    public Paint b;
+    public un c;
+    public boolean d;
+    public um e;
 
-    public /* synthetic */ umc(VideoTrack videoTrack, VideoSink videoSink, byte b) {
-        this.a = b;
-        this.b = videoTrack;
-        this.c = videoSink;
+    public final void a(long j, boolean z) {
+        long j2 = j % 60;
+        long j3 = (j - j2) / 60;
+        StringBuilder sb = new StringBuilder(5);
+        if (j3 < 10) {
+            sb.append('0');
+        }
+        sb.append(j3);
+        sb.append(':');
+        if (j2 < 10) {
+            sb.append('0');
+        }
+        sb.append(j2);
+        this.c.t(sb, z, true);
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        byte b = this.a;
-        VideoSink videoSink = this.c;
-        VideoTrack videoTrack = this.b;
-        switch (b) {
-            case 0:
-                videoTrack.lambda$removeSink$1(videoSink, j);
-                break;
-            default:
-                videoTrack.lambda$addSink$0(videoSink, j);
-                break;
+    public final void b(boolean z, boolean z2) {
+        this.d = z;
+        if (!z2) {
+            this.e.e(true, z ? 1.0f : 0.0f);
         }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.b;
+        un unVar = this.c;
+        super.onDraw(canvas);
+        float e = this.e.e(false, this.d ? 1.0f : 0.0f);
+        float M = pl.M(12.66f) * e;
+        float c = unVar.c() + M;
+        RectF rectF = pl.P;
+        rectF.set(((getWidth() - c) / 2.0f) - pl.M(8.0f), pl.M(18.0f), ((getWidth() + c) / 2.0f) + pl.M(8.0f), pl.M(40.0f));
+        canvas.drawRoundRect(rectF, pl.M(18.0f), pl.M(18.0f), this.a);
+        if (e > 0.0f) {
+            paint.setAlpha((int) (Utilities.i((((float) Math.sin(((System.currentTimeMillis() % 2000) / 1000.0f) * 3.141592653589793d)) / 4.0f) + 0.75f, 1.0f, 0.0f) * 255.0f));
+            invalidate();
+            canvas.drawCircle(rectF.left + pl.M(10.66f), rectF.centerY(), pl.M(4.0f) * e, paint);
+        }
+        unVar.setBounds((int) (rectF.left + M), ((int) rectF.top) - pl.M(1.0f), (int) rectF.right, (int) rectF.bottom);
+        unVar.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(45.0f), TLObject.FLAG_30));
+    }
+
+    @Override // jn4
+    public void setInvert(float f) {
+        this.a.setColor(mo2.f(f, 1056964608, TLObject.FLAG_28));
+        this.c.u(mo2.f(f, -1, -16777216));
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.c == drawable || super.verifyDrawable(drawable);
     }
 }

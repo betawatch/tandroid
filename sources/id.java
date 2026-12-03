@@ -1,69 +1,59 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class id extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
+public final class id extends vsb {
+    public final /* synthetic */ byte d;
 
-    public id(Context context, rtb rtbVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ id(Context context, byte b) {
         super(context);
-        int i = wtb.I5;
-        Drawable f0 = wtb.f0(wtb.v0(i, rtbVar), 2, -1);
-        qub M = uub.M(i);
-        setBackground(f0);
-        uub.j(this, f0, null, M, rtbVar);
-        setPadding(ol.M(23.0f), 0, ol.M(23.0f), 0);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        uub.s(imageView, wtb.J5, rtbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, sye.e(-2, 40, (of6.a0 ? 5 : 3) | 16));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        uub.X(textView, wtb.j5, rtbVar);
-        textView.setTextSize(1, 16.0f);
-        addView(textView, sye.e(-2, -2, (of6.a0 ? 5 : 3) | 16));
+        this.d = b;
     }
 
-    public final void a(int i, CharSequence charSequence) {
-        TextView textView = this.a;
-        textView.setText(charSequence);
-        ImageView imageView = this.b;
-        if (i == 0) {
-            imageView.setVisibility(4);
-            textView.setPadding(0, 0, 0, 0);
-        } else {
-            imageView.setImageResource(i);
-            imageView.setVisibility(0);
-            textView.setPadding(of6.a0 ? 0 : ol.M(56.0f), 0, of6.a0 ? ol.M(56.0f) : 0, 0);
+    @Override // android.widget.TextView, android.view.View
+    public final void setEnabled(boolean z) {
+        switch (this.d) {
+            case 0:
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
+                break;
+            case 1:
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
+                break;
+            case 2:
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
+                break;
+            default:
+                super.setEnabled(z);
+                setAlpha(z ? 1.0f : 0.5f);
+                break;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), TLObject.FLAG_30));
-    }
-
-    public void setGravity(int i) {
-        this.a.setGravity(i);
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
+    @Override // vsb, android.widget.TextView
+    public final void setTextColor(int i) {
+        switch (this.d) {
+            case 0:
+                super.setTextColor(i);
+                setBackground(wtb.H0(pl.M(20.0f), i));
+                break;
+            case 1:
+                super.setTextColor(i);
+                setBackground(wtb.H0(pl.M(20.0f), i));
+                break;
+            case 2:
+                super.setTextColor(i);
+                setBackground(wtb.H0(pl.M(20.0f), i));
+                break;
+            default:
+                super.setTextColor(i);
+                setBackgroundDrawable(wtb.H0(pl.M(20.0f), i));
+                break;
+        }
     }
 }

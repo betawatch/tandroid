@@ -2,22 +2,22 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class aze {
-    public static void a(dkb dkbVar, int i, kv2 kv2Var) {
-        long d = dkbVar.d(i);
-        List f = dkbVar.f(d);
+    public static void a(ekb ekbVar, int i, lv2 lv2Var) {
+        long d = ekbVar.d(i);
+        List f = ekbVar.f(d);
         if (f.isEmpty()) {
             return;
         }
-        if (i == dkbVar.g() - 1) {
-            jnb.c();
+        if (i == ekbVar.g() - 1) {
+            knb.c();
             return;
         }
-        long d2 = dkbVar.d(i + 1) - dkbVar.d(i);
+        long d2 = ekbVar.d(i + 1) - ekbVar.d(i);
         if (d2 > 0) {
-            kv2Var.accept(new o63(d, d2, f));
+            lv2Var.accept(new p63(d, d2, f));
         }
     }
 
@@ -27,44 +27,44 @@ public abstract class aze {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void b(dkb dkbVar, mkb mkbVar, kv2 kv2Var) {
+    public static void b(ekb ekbVar, nkb nkbVar, lv2 lv2Var) {
         int a;
         boolean z;
         int i;
-        long j = mkbVar.a;
+        long j = nkbVar.a;
         if (j == -9223372036854775807L) {
             a = 0;
         } else {
-            a = dkbVar.a(j);
+            a = ekbVar.a(j);
             if (a == -1) {
-                a = dkbVar.g();
+                a = ekbVar.g();
             }
-            if (a > 0 && dkbVar.d(a - 1) == j) {
+            if (a > 0 && ekbVar.d(a - 1) == j) {
                 a--;
             }
         }
-        if (j != -9223372036854775807L && a < dkbVar.g()) {
-            List f = dkbVar.f(j);
-            long d = dkbVar.d(a);
+        if (j != -9223372036854775807L && a < ekbVar.g()) {
+            List f = ekbVar.f(j);
+            long d = ekbVar.d(a);
             if (!f.isEmpty()) {
-                long j2 = mkbVar.a;
+                long j2 = nkbVar.a;
                 if (j2 < d) {
-                    kv2Var.accept(new o63(j2, d - j2, f));
+                    lv2Var.accept(new p63(j2, d - j2, f));
                     z = true;
-                    for (i = a; i < dkbVar.g(); i++) {
-                        a(dkbVar, i, kv2Var);
+                    for (i = a; i < ekbVar.g(); i++) {
+                        a(ekbVar, i, lv2Var);
                     }
-                    if (mkbVar.b) {
+                    if (nkbVar.b) {
                         return;
                     }
                     if (z) {
                         a--;
                     }
                     for (int i2 = 0; i2 < a; i2++) {
-                        a(dkbVar, i2, kv2Var);
+                        a(ekbVar, i2, lv2Var);
                     }
                     if (z) {
-                        kv2Var.accept(new o63(dkbVar.d(a), j - dkbVar.d(a), dkbVar.f(j)));
+                        lv2Var.accept(new p63(ekbVar.d(a), j - ekbVar.d(a), ekbVar.f(j)));
                         return;
                     }
                     return;
@@ -72,9 +72,9 @@ public abstract class aze {
             }
         }
         z = false;
-        while (i < dkbVar.g()) {
+        while (i < ekbVar.g()) {
         }
-        if (mkbVar.b) {
+        if (nkbVar.b) {
         }
     }
 }

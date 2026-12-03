@@ -1,34 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ch6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ih6 b;
-    public final /* synthetic */ Integer c;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ ch6(ih6 ih6Var, Integer num, byte b) {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ch6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kh6 b;
+
+    public /* synthetic */ ch6(kh6 kh6Var, byte b) {
         this.a = b;
-        this.b = ih6Var;
-        this.c = num;
+        this.b = kh6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        byte b2 = 1;
-        Integer num = this.c;
-        ih6 ih6Var = this.b;
+        kh6 kh6Var = this.b;
         switch (b) {
             case 0:
-                if (!ih6Var.b.isEmpty()) {
-                    ol.d3(new ch6(ih6Var, num, b2));
+                if (tL_error == null) {
+                    kh6Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
+            case 1:
+                if (tL_error == null) {
+                    kh6Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
                     break;
                 }
                 break;
             default:
-                ih6Var.getNotificationCenter().k(77, num);
-                break;
+                if (!(tLObject instanceof TLRPC.TL_messages_affectedMessages)) {
+                    kh6Var.getClass();
+                    break;
+                } else {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    kh6Var.getMessagesController().X3(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
+                    break;
+                }
         }
     }
 }

@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.Set;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class hxd extends evd {
     public static final hxd y;
@@ -157,7 +157,7 @@ public final class hxd extends evd {
         if (!isEmpty()) {
             return this.x.get(0);
         }
-        u95.m();
+        w95.o();
         return null;
     }
 
@@ -188,7 +188,7 @@ public final class hxd extends evd {
     @Override // evd, java.util.SortedSet
     public final Object last() {
         if (isEmpty()) {
-            u95.m();
+            w95.o();
             return null;
         }
         return this.x.get(r1.size() - 1);
@@ -224,7 +224,7 @@ public final class hxd extends evd {
     }
 
     @Override // sad
-    public final ufc u() {
+    public final vfc u() {
         return this.x.listIterator(0);
     }
 

@@ -1,32 +1,70 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fjc implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ InputSerializedData b;
+public final class fjc implements p4a {
+    public final long[] a;
+    public final long[] b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final int f;
 
-    public /* synthetic */ fjc(InputSerializedData inputSerializedData, byte b) {
-        this.a = b;
-        this.b = inputSerializedData;
+    public fjc(long[] jArr, long[] jArr2, long j, long j2, long j3) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
+        this.f = y0f.a(j3 - j2, j);
     }
 
-    @Override // qic
-    public final Object a(Object obj) {
-        byte b = this.a;
-        InputSerializedData inputSerializedData = this.b;
-        boolean booleanValue = ((Boolean) obj).booleanValue();
-        switch (b) {
-            case 0:
-                return Long.valueOf(inputSerializedData.readInt64(booleanValue));
-            case 1:
-                return Integer.valueOf(inputSerializedData.readInt32(booleanValue));
-            case 2:
-                return inputSerializedData.readString(booleanValue);
-            default:
-                return inputSerializedData.readByteArray(booleanValue);
+    @Override // p4a
+    public final long a() {
+        return this.e;
+    }
+
+    @Override // p4a
+    public final long b() {
+        return this.d;
+    }
+
+    @Override // k4a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // k4a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // k4a
+    public final j4a e(long j) {
+        long[] jArr = this.a;
+        int f = hic.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.b;
+        m4a m4aVar = new m4a(j2, jArr2[f]);
+        if (j2 >= j || f == jArr.length - 1) {
+            return new j4a(m4aVar, m4aVar);
         }
+        int i = f + 1;
+        return new j4a(m4aVar, new m4a(jArr[i], jArr2[i]));
+    }
+
+    @Override // p4a
+    public final long f(long j) {
+        return this.a[hic.f(this.b, j, true)];
+    }
+
+    @Override // p4a
+    public final int g() {
+        return this.f;
+    }
+
+    @Override // k4a
+    public final long h() {
+        return this.c;
     }
 }

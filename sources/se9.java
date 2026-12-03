@@ -1,57 +1,71 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class se9 extends is5 {
-    public static final se9 e = new se9(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class se9 extends as5 {
+    public static final se9 r = new se9();
+    public final transient Object d;
+    public final transient Object[] e;
+    public final transient boolean f;
+    public final transient int h;
+    public final transient se9 n;
 
     public se9(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+        this.e = objArr;
+        this.h = i;
+        this.f = false;
+        int o = i >= 2 ? ws5.o(i) : 0;
+        Object h = ye9.h(objArr, i, o, 0);
+        if (h instanceof Object[]) {
+            throw ((ns5) ((Object[]) h)[2]).a();
+        }
+        this.d = h;
+        Object h2 = ye9.h(objArr, i, o, 1);
+        if (h2 instanceof Object[]) {
+            throw ((ns5) ((Object[]) h2)[2]).a();
+        }
+        this.n = new se9(h2, objArr, i, this);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        v2f.j(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    @Override // os5
+    public final ve9 c() {
+        boolean z = this.f;
+        return new ve9(this, this.e, z ? 1 : 0, this.h);
     }
 
-    @Override // is5, cs5
-    public final int i(int i, Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i2 = this.d;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
+    @Override // os5
+    public final we9 d() {
+        boolean z = this.f;
+        return new we9(this, new xe9(z ? 1 : 0, this.h, this.e));
     }
 
-    @Override // cs5
-    public final Object[] j() {
-        return this.c;
+    @Override // os5, java.util.Map
+    public final Object get(Object obj) {
+        Object i = ye9.i(this.d, this.e, this.h, this.f ? 1 : 0, obj);
+        if (i == null) {
+            return null;
+        }
+        return i;
     }
 
-    @Override // cs5
-    public final int k() {
-        return this.d;
-    }
-
-    @Override // cs5
-    public final int l() {
-        return 0;
-    }
-
-    @Override // cs5
-    public final boolean m() {
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override // java.util.Map
     public final int size() {
-        return this.d;
+        return this.h;
+    }
+
+    public se9() {
+        this.d = null;
+        this.e = new Object[0];
+        this.f = false;
+        this.h = 0;
+        this.n = this;
+    }
+
+    public se9(Object obj, Object[] objArr, int i, se9 se9Var) {
+        this.d = obj;
+        this.e = objArr;
+        this.f = true;
+        this.h = i;
+        this.n = se9Var;
     }
 }

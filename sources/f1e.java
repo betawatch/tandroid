@@ -4,7 +4,7 @@ import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class f1e extends kde {
     private static final f1e zzb;
@@ -50,12 +50,12 @@ public final class f1e extends kde {
         for (int i2 = 0; i2 < size3; i2++) {
             Object obj = arrayList.get(i2);
             if (obj == null) {
-                String n = ig4.n(ieeVar.size() - size2, "Element at index ", " is null.");
+                String n = en4.n(ieeVar.size() - size2, "Element at index ", " is null.");
                 int size4 = ieeVar.size();
                 while (true) {
                     size4--;
                     if (size4 < size2) {
-                        g7d.j(n);
+                        h7d.j(n);
                         return;
                     }
                     ieeVar.remove(size4);

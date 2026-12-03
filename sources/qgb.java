@@ -1,28 +1,47 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class qgb implements ValueAnimator.AnimatorUpdateListener {
+public final class qgb extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nhb b;
+    public final /* synthetic */ ohb b;
 
-    public /* synthetic */ qgb(nhb nhbVar, byte b) {
+    public /* synthetic */ qgb(ohb ohbVar, byte b) {
         this.a = b;
-        this.b = nhbVar;
+        this.b = ohbVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        nhb nhbVar = this.b;
+        ohb ohbVar = this.b;
         switch (b) {
             case 0:
-                nhbVar.d1.m();
+                ohbVar.k2 = null;
+                ohbVar.r.setTranslationY(0.0f);
+                ohbVar.r.b(0.0f);
+                break;
+            case 1:
+                ohbVar.n.removeView(ohbVar.N0);
+                ohbVar.N0 = null;
+                ohbVar.o2 = null;
+                ohbVar.q2 = null;
+                ohbVar.d1.M.b(ohbVar.g0 != 1);
                 break;
             default:
-                nhbVar.n0();
+                ygb ygbVar = ohbVar.E2;
+                if (ygbVar != null) {
+                    if (ygbVar.getParent() != null) {
+                        ((ViewGroup) ohbVar.E2.getParent()).removeView(ohbVar.E2);
+                    }
+                    ohbVar.E2 = null;
+                }
+                ohbVar.G2 = null;
+                super.onAnimationEnd(animator);
                 break;
         }
     }

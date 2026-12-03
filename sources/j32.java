@@ -1,106 +1,30 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j32 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+public final /* synthetic */ class j32 implements nd, q32, xx4 {
+    public final /* synthetic */ s32 a;
 
-    public /* synthetic */ j32(int i, pq2 pq2Var) {
-        this.a = (byte) 7;
-        this.b = i;
-        this.c = pq2Var;
+    public /* synthetic */ j32(s32 s32Var) {
+        this.a = s32Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:39:0x00af  */
-    @Override // org.telegram.tgnet.RequestDelegate
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        s87 s87Var;
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ol.d3(new ej7(obj, (Object) tLObject, i, (byte) 14));
-                break;
-            case 1:
-                ol.d3(new dt6(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 17));
-                break;
-            case 2:
-                ol.d3(new dt6(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 0));
-                break;
-            case 3:
-                ol.d3(new da5(obj, (Object) tLObject, i, (byte) 9));
-                break;
-            case 4:
-                ol.d3(new p49(obj, (Object) tLObject, i, (byte) 11));
-                break;
-            case 5:
-                p0b p0bVar = (p0b) obj;
-                if (tLObject instanceof TLRPC.messages_Messages) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    for (int i2 = 0; i2 < messages_messages.messages.size(); i2++) {
-                        TLRPC.Message message = messages_messages.messages.get(i2);
-                        if (message != null && message.id == i) {
-                            TLRPC.MessageAction messageAction = message.action;
-                            if ((messageAction instanceof TLRPC.TL_messageActionStarGift) || (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique)) {
-                                s87Var = new s87(p0bVar.a, message, false, false);
-                                s87Var.L5();
-                                if (s87Var == null) {
-                                    ol.d3(new hs9((Object) p0bVar, (Object) tLObject, (Object) s87Var, (byte) 27));
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-                s87Var = null;
-                if (s87Var == null) {
-                }
-                break;
-            case 6:
-                ol.d3(new p49(obj, i, (Object) tLObject, (byte) 15));
-                break;
-            case 7:
-                ol.d3(new p49((Object) tLObject, i, obj, (byte) 20));
-                break;
-            case 8:
-                pbb pbbVar = (pbb) obj;
-                if (tLObject instanceof TL_stories.TL_stories_stories) {
-                    ArrayList arrayList = new ArrayList();
-                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
-                    for (int i3 = 0; i3 < tL_stories_stories.stories.size(); i3++) {
-                        arrayList.add(pbbVar.y(tL_stories_stories.stories.get(i3)));
-                    }
-                    ol.d3(new ska((Object) pbbVar, (Object) arrayList, (Object) tL_stories_stories, this.b, (byte) 6));
-                    break;
-                } else {
-                    ol.d3(new mbb(pbbVar, (byte) 0));
-                    break;
-                }
-            case 9:
-                ((VoIPService) obj).lambda$startScreenCapture$63(i, tLObject, tL_error);
-                break;
-            default:
-                ol.d3(new ihc((r2d) obj, i, tLObject, (byte) 7));
-                break;
+    @Override // q32
+    public final void c(boolean z) {
+        s32 s32Var = this.a;
+        if (s32Var.c0()) {
+            return;
         }
+        s32Var.U.d(0.0f);
     }
 
-    public /* synthetic */ j32(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    @Override // xx4
+    public final Object j(Object obj) {
+        return Boolean.valueOf(this.a.d.y2.getKeyboardHeight() >= pl.M(20.0f));
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        this.a.d.dismiss();
     }
 }

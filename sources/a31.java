@@ -1,84 +1,83 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.widget.ImageView;
+import android.view.MotionEvent;
+import android.view.View;
 import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public class a31 extends o21 {
-    public final n79 a;
-    public TextView b;
-    public int c;
+public final class a31 extends oa6 {
+    public final /* synthetic */ byte M;
 
-    public a31(Context context, rtb rtbVar) {
-        super(context, rtbVar);
-        n79 n79Var = new n79(context);
-        this.a = n79Var;
-        n79Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(n79Var, sye.h(56.0f, 48.0f, 8388627));
-        z21 z21Var = new z21(context, null, (byte) 0);
-        z21Var.setDisablePaddingsOffset(true);
-        this.b = z21Var;
-        ds7.i(z21Var);
-        this.b.setSingleLine();
-        this.b.setTypeface(Typeface.SANS_SERIF);
-        this.b.setTextSize(1, 15.0f);
-        this.b.setEllipsize(TextUtils.TruncateAt.END);
-        this.b.setPadding(0, ol.M(8.0f), 0, ol.M(8.0f));
-        addView(this.b, sye.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
-        uub.G(this.b, wtb.xj, rtbVar);
-        setTextColor(getThemedColor(wtb.yj));
-        setBackground(getThemedColor(wtb.wj));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ a31(Context context, stb stbVar, byte b) {
+        super(context, stbVar);
+        this.M = b;
     }
 
-    public final void g(int i, int i2, int i3, String... strArr) {
-        n79 n79Var = this.a;
-        n79Var.f(i, i2, i3, null);
-        for (String str : strArr) {
-            n79Var.h(this.c, str);
+    @Override // oa6
+    public final int a() {
+        switch (this.M) {
+            case 5:
+                return 3;
+            default:
+                return super.a();
         }
     }
 
-    @Override // x21
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
-    }
-
-    public final void h(int i, String... strArr) {
-        g(i, 32, 32, strArr);
-    }
-
-    public final void i(TLRPC.Document document, String... strArr) {
-        n79 n79Var = this.a;
-        n79Var.setAutoRepeat(true);
-        n79Var.g(36, 36, document);
-        for (String str : strArr) {
-            n79Var.h(this.c, str);
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.M) {
+            case 3:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 4:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 5:
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+            case 6:
+                if (getAlpha() < 0.9f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
         }
     }
 
-    @Override // x21
-    public final void onShow() {
-        super.onShow();
-        this.a.d();
+    @Override // oa6, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.M) {
+            case 7:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 
-    public void setIconPaddingBottom(int i) {
-        this.a.setLayoutParams(sye.i(56.0f, 48 - i, 8388627, 0.0f, 0.0f, 0.0f, i));
-    }
-
-    public void setTextColor(int i) {
-        this.c = i;
-        this.b.setTextColor(i);
-    }
-
-    public a31(int i, int i2, rtb rtbVar, Context context) {
-        this(context, rtbVar);
-        setBackground(i);
-        setTextColor(i2);
+    @Override // oa6, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.M) {
+            case 0:
+                super.setText(tx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 1:
+                super.setText(tx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 2:
+                super.setText(tx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            default:
+                super.setText(charSequence, bufferType);
+                break;
+        }
     }
 }

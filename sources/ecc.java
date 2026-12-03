@@ -1,228 +1,58 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.atomic.AtomicReference;
-import java.util.concurrent.locks.LockSupport;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ecc extends AtomicReference implements Runnable {
-    public static final ew d;
-    public static final ew e;
-    public static final ew f;
-    public static final ew h;
-    public final /* synthetic */ byte a = 0;
-    public final Callable b;
-    public final /* synthetic */ Object c;
+public final class ecc {
+    public final byte[] a = new byte[10];
+    public boolean b;
+    public int c;
+    public long d;
+    public int e;
+    public int f;
+    public int g;
 
-    static {
-        byte b = 8;
-        d = new ew(b);
-        e = new ew(b);
-        byte b2 = 16;
-        f = new ew(b2);
-        h = new ew(b2);
+    public final void a(v7c v7cVar, u7c u7cVar) {
+        if (this.c > 0) {
+            v7cVar.a(this.d, this.e, this.f, this.g, u7cVar);
+            this.c = 0;
+        }
     }
 
-    public ecc(lof lofVar, Callable callable) {
-        this.c = lofVar;
-        callable.getClass();
-        this.b = callable;
-    }
-
-    public final void a(Thread thread) {
-        Runnable runnable = (Runnable) get();
-        nv5 nv5Var = null;
-        boolean z = false;
-        int i = 0;
-        while (true) {
-            boolean z2 = runnable instanceof nv5;
-            ew ewVar = e;
-            if (!z2) {
-                if (runnable != ewVar) {
-                    break;
-                }
-            } else {
-                nv5Var = (nv5) runnable;
+    public final void b(v7c v7cVar, long j, int i, int i2, int i3, u7c u7cVar) {
+        v2f.o("TrueHD chunk samples must be contiguous in the sample queue.", this.g <= i2 + i3);
+        if (this.b) {
+            int i4 = this.c;
+            int i5 = i4 + 1;
+            this.c = i5;
+            if (i4 == 0) {
+                this.d = j;
+                this.e = i;
+                this.f = 0;
             }
-            i++;
-            if (i <= 1000) {
-                Thread.yield();
-            } else if (runnable == ewVar || compareAndSet(runnable, ewVar)) {
-                z = Thread.interrupted() || z;
-                LockSupport.park(nv5Var);
+            this.f += i2;
+            this.g = i3;
+            if (i5 >= 16) {
+                a(v7cVar, u7cVar);
             }
-            runnable = (Runnable) get();
-        }
-        if (z) {
-            thread.interrupt();
         }
     }
 
-    public final void b(Thread thread) {
-        Runnable runnable = (Runnable) get();
-        qnf qnfVar = null;
-        boolean z = false;
-        int i = 0;
-        while (true) {
-            boolean z2 = runnable instanceof qnf;
-            ew ewVar = h;
-            if (!z2) {
-                if (runnable != ewVar) {
-                    break;
-                }
-            } else {
-                qnfVar = (qnf) runnable;
+    public final void c(ga4 ga4Var) {
+        if (this.b) {
+            return;
+        }
+        byte[] bArr = this.a;
+        ga4Var.b(0, 10, bArr);
+        ga4Var.h();
+        if (bArr[4] == -8 && bArr[5] == 114 && bArr[6] == 111) {
+            byte b = bArr[7];
+            if ((b & 254) == 186) {
+                r1 = 40 << ((bArr[((b & 255) == 187 ? 1 : 0) != 0 ? '\t' : '\b'] >> 4) & 7);
             }
-            i++;
-            if (i <= 1000) {
-                Thread.yield();
-            } else if (runnable == ewVar || compareAndSet(runnable, ewVar)) {
-                z = Thread.interrupted() || z;
-                LockSupport.park(qnfVar);
-            }
-            runnable = (Runnable) get();
         }
-        if (z) {
-            thread.interrupt();
+        if (r1 == 0) {
+            return;
         }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        Object call;
-        byte b = this.a;
-        Callable callable = this.b;
-        Object obj = null;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                fcc fccVar = (fcc) obj2;
-                Thread currentThread = Thread.currentThread();
-                if (compareAndSet(null, currentThread)) {
-                    boolean isDone = fccVar.isDone();
-                    ew ewVar = d;
-                    if (!isDone) {
-                        try {
-                            obj = callable.call();
-                        } catch (Throwable th) {
-                            try {
-                                if (th instanceof InterruptedException) {
-                                    Thread.currentThread().interrupt();
-                                }
-                                if (!compareAndSet(currentThread, ewVar)) {
-                                    a(currentThread);
-                                }
-                                if (isDone) {
-                                    return;
-                                }
-                                fccVar.m(th);
-                                return;
-                            } finally {
-                                if (!compareAndSet(currentThread, ewVar)) {
-                                    a(currentThread);
-                                }
-                                if (!isDone) {
-                                    fccVar.l(null);
-                                }
-                            }
-                        }
-                    }
-                    if (isDone) {
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            default:
-                lof lofVar = (lof) obj2;
-                Thread currentThread2 = Thread.currentThread();
-                if (compareAndSet(null, currentThread2)) {
-                    boolean isDone2 = lofVar.isDone();
-                    ew ewVar2 = f;
-                    if (isDone2) {
-                        call = null;
-                    } else {
-                        try {
-                            call = callable.call();
-                        } catch (Throwable th2) {
-                            try {
-                                if (th2 instanceof InterruptedException) {
-                                    Thread.currentThread().interrupt();
-                                }
-                                if (!compareAndSet(currentThread2, ewVar2)) {
-                                    b(currentThread2);
-                                }
-                                if (cnf.f.f(lofVar, null, new vmf(th2))) {
-                                    cnf.g(lofVar);
-                                    return;
-                                }
-                                return;
-                            } catch (Throwable th3) {
-                                if (!compareAndSet(currentThread2, ewVar2)) {
-                                    b(currentThread2);
-                                }
-                                if (cnf.f.f(lofVar, null, cnf.h)) {
-                                    cnf.g(lofVar);
-                                }
-                                throw th3;
-                            }
-                        }
-                    }
-                    if (!compareAndSet(currentThread2, ewVar2)) {
-                        b(currentThread2);
-                    }
-                    if (isDone2) {
-                        return;
-                    }
-                    if (call == null) {
-                        call = cnf.h;
-                    }
-                    if (cnf.f.f(lofVar, null, call)) {
-                        cnf.g(lofVar);
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override // java.util.concurrent.atomic.AtomicReference
-    public final String toString() {
-        byte b = this.a;
-        Callable callable = this.b;
-        String str = "running=[NOT STARTED YET]";
-        switch (b) {
-            case 0:
-                Runnable runnable = (Runnable) get();
-                if (runnable == d) {
-                    str = "running=[DONE]";
-                } else if (runnable instanceof nv5) {
-                    str = "running=[INTERRUPTED]";
-                } else if (runnable instanceof Thread) {
-                    str = "running=[RUNNING ON " + ((Thread) runnable).getName() + "]";
-                }
-                StringBuilder l = z00.l(str, ", ");
-                l.append(callable.toString());
-                return l.toString();
-            default:
-                Runnable runnable2 = (Runnable) get();
-                if (runnable2 == f) {
-                    str = "running=[DONE]";
-                } else if (runnable2 instanceof qnf) {
-                    str = "running=[INTERRUPTED]";
-                } else if (runnable2 instanceof Thread) {
-                    str = ig4.y("running=[RUNNING ON ", ((Thread) runnable2).getName(), "]");
-                }
-                return ig4.y(str, ", ", callable.toString());
-        }
-    }
-
-    public ecc(fcc fccVar, Callable callable) {
-        this.c = fccVar;
-        callable.getClass();
-        this.b = callable;
+        this.b = true;
     }
 }

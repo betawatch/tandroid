@@ -1,45 +1,61 @@
 // default package
 
 import android.view.View;
-import android.view.ViewGroup;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.a;
+import android.widget.Toast;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wga implements nic, oic, kw7 {
-    public final /* synthetic */ fha a;
+public final /* synthetic */ class wga implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gha b;
 
-    public /* synthetic */ wga(fha fhaVar) {
-        this.a = fhaVar;
+    public /* synthetic */ wga(gha ghaVar, byte b) {
+        this.a = b;
+        this.b = ghaVar;
     }
 
-    @Override // oic
-    public final Boolean e(bec becVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.j0(becVar, view));
-    }
-
-    @Override // nic
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.i0((bec) obj);
-    }
-
-    @Override // kw7
-    public final d9d p0(View view, d9d d9dVar) {
-        eu5 I0 = ol.I0(d9dVar, false);
-        int i = I0.d;
-        fha fhaVar = this.a;
-        fhaVar.d0 = i;
-        int i2 = I0.b;
-        if (fhaVar.Q != null) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
-            ViewGroup.LayoutParams layoutParams = fhaVar.Q.getLayoutParams();
-            if (layoutParams.height != currentActionBarHeight) {
-                layoutParams.height = currentActionBarHeight;
-                fhaVar.Q.setLayoutParams(layoutParams);
-            }
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        gha ghaVar = this.b;
+        switch (b) {
+            case 0:
+                l11.u(ghaVar.getParentActivity(), ghaVar.getMessagesController().n4.y2.f);
+                ghaVar.getMessagesController().w4(0L, "PREMIUM_GRACE");
+                break;
+            case 1:
+                ghaVar.getClass();
+                ghaVar.presentFragment(new u8(3));
+                break;
+            case 2:
+                ghaVar.getMessagesController().w4(0L, "VALIDATE_PHONE_NUMBER");
+                break;
+            case 3:
+                ghaVar.getClass();
+                ghaVar.presentFragment(new pdc(8, null));
+                break;
+            case 4:
+                ghaVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
+                break;
+            case 5:
+                ghaVar.d0();
+                break;
+            default:
+                int i = ghaVar.R + 1;
+                ghaVar.R = i;
+                if (i >= 2) {
+                    ghaVar.presentFragment(new kb3());
+                    break;
+                } else {
+                    boolean z = e21.a;
+                    try {
+                        Toast.makeText(ghaVar.getParentActivity(), qf6.M0(2131751582, null), 0).show();
+                        break;
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                        return;
+                    }
+                }
         }
-        ch0.i(fhaVar.c, i2, i, ol.M(12.0f), fhaVar.e0);
-        return d9d.b;
     }
 }

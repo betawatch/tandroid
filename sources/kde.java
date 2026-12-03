@@ -7,7 +7,7 @@ import java.util.Map;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class kde extends a3e {
     private static final Map zzb = new ConcurrentHashMap();
@@ -43,7 +43,7 @@ public abstract class kde extends a3e {
                 Class.forName(cls.getName(), true, cls.getClassLoader());
                 kdeVar = (kde) map.get(cls);
             } catch (ClassNotFoundException e) {
-                xt3.f("Class initialization cannot fail.", e);
+                yt3.f("Class initialization cannot fail.", e);
                 return null;
             }
         }
@@ -56,10 +56,10 @@ public abstract class kde extends a3e {
                 map.put(cls, kdeVar2);
                 return kdeVar2;
             }
-            jnb.c();
+            knb.c();
             return null;
         } catch (InstantiationException e2) {
-            bqa.k(e2);
+            cqa.k(e2);
             return null;
         }
     }
@@ -68,7 +68,7 @@ public abstract class kde extends a3e {
         try {
             return method.invoke(kdeVar, objArr);
         } catch (IllegalAccessException e) {
-            qkc.f("Couldn't use Java reflection to implement protocol message reflection.", e);
+            rkc.f("Couldn't use Java reflection to implement protocol message reflection.", e);
             return null;
         } catch (InvocationTargetException e2) {
             Throwable cause = e2.getCause();
@@ -78,7 +78,7 @@ public abstract class kde extends a3e {
             if (cause instanceof Error) {
                 throw ((Error) cause);
             }
-            qkc.f("Unexpected exception thrown by generated accessor method.", cause);
+            rkc.f("Unexpected exception thrown by generated accessor method.", cause);
             return null;
         }
     }
@@ -95,7 +95,7 @@ public abstract class kde extends a3e {
             if (e >= 0) {
                 return e;
             }
-            jnb.g(cn9.k(e, "serialized size must be non-negative, was "));
+            knb.g(ep9.j(e, "serialized size must be non-negative, was "));
             return 0;
         }
         int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
@@ -107,7 +107,7 @@ public abstract class kde extends a3e {
             this.zzd = (this.zzd & TLObject.FLAG_31) | e2;
             return e2;
         }
-        jnb.g(cn9.k(e2, "serialized size must be non-negative, was "));
+        knb.g(ep9.j(e2, "serialized size must be non-negative, was "));
         return 0;
     }
 
@@ -119,7 +119,7 @@ public abstract class kde extends a3e {
             if (e >= 0) {
                 return e;
             }
-            jnb.g(cn9.k(e, "serialized size must be non-negative, was "));
+            knb.g(ep9.j(e, "serialized size must be non-negative, was "));
             return 0;
         }
         int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
@@ -131,7 +131,7 @@ public abstract class kde extends a3e {
             this.zzd = (this.zzd & TLObject.FLAG_31) | e2;
             return e2;
         }
-        jnb.g(cn9.k(e2, "serialized size must be non-negative, was "));
+        knb.g(ep9.j(e2, "serialized size must be non-negative, was "));
         return 0;
     }
 

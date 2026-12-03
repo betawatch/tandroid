@@ -1,33 +1,35 @@
 // default package
 
-import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class pyc implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ FutureTask c;
+    public final /* synthetic */ jic c;
 
-    public /* synthetic */ pyc(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
+    public /* synthetic */ pyc(AtomicBoolean atomicBoolean, jic jicVar, byte b) {
         this.a = b;
         this.b = atomicBoolean;
-        this.c = futureTask;
+        this.c = jicVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        FutureTask futureTask = this.c;
+        jic jicVar = this.c;
         AtomicBoolean atomicBoolean = this.b;
         switch (b) {
             case 0:
-                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
+                WalletEngine2.lambda$emulateSend$20(atomicBoolean, jicVar);
+                break;
+            case 1:
+                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, jicVar);
                 break;
             default:
-                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
+                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, jicVar);
                 break;
         }
     }

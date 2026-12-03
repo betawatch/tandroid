@@ -1,35 +1,70 @@
 // default package
 
-import android.os.Build;
+import android.view.animation.DecelerateInterpolator;
+import android.view.inputmethod.InputMethodManager;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class oy extends n9d {
-    public final /* synthetic */ byte J;
-    public final /* synthetic */ Object K;
+public final /* synthetic */ class oy implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xy b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ oy(Object obj, Runnable runnable, byte b) {
-        super(runnable);
-        this.J = b;
-        this.K = obj;
+    public /* synthetic */ oy(xy xyVar, byte b) {
+        this.a = b;
+        this.b = xyVar;
     }
 
-    @Override // n9d
-    public final d9d b(d9d d9dVar) {
-        byte b = this.J;
-        Object obj = this.K;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xy xyVar = this.b;
         switch (b) {
             case 0:
-                if (d9dVar == null || ((wy) obj).i(d9dVar)) {
-                    return d9dVar;
+                xyVar.b.invalidate();
+                g22 g22Var = xyVar.d;
+                if (g22Var != null) {
+                    g22Var.invalidate();
+                    break;
                 }
-                int i = Build.VERSION.SDK_INT;
-                t8d s8dVar = i >= 34 ? new s8d(d9dVar) : i >= 30 ? new r8d(d9dVar) : i >= 29 ? new q8d(d9dVar) : new p8d(d9dVar);
-                s8dVar.c(8, eu5.e);
-                return s8dVar.b();
+                break;
+            case 1:
+                xyVar.q();
+                break;
+            case 2:
+                xyVar.U = false;
+                if (!xyVar.N) {
+                    xyVar.q();
+                    break;
+                }
+                break;
+            case 3:
+                if (!xyVar.N) {
+                    if (xyVar.b0 >= 0 && xyVar.T.g > 0) {
+                        xyVar.t();
+                        break;
+                    } else {
+                        xyVar.f();
+                        break;
+                    }
+                }
+                break;
             default:
-                return ((bw1) obj).Q6(d9dVar);
+                DecelerateInterpolator decelerateInterpolator = xy.q0;
+                uy uyVar = xyVar.b;
+                if (xyVar.b0 >= 0 && uyVar.getWindowToken() != null) {
+                    try {
+                        InputMethodManager inputMethodManager = (InputMethodManager) uyVar.getContext().getSystemService("input_method");
+                        if (inputMethodManager != null && !inputMethodManager.hideSoftInputFromWindow(uyVar.getWindowToken(), 0, new sy(xyVar, xyVar.c0)) && !xyVar.d0) {
+                            oy oyVar = xyVar.e0;
+                            pl.r(oyVar);
+                            pl.f3(oyVar, 2500L);
+                            break;
+                        }
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                    }
+                }
+                break;
         }
     }
 }

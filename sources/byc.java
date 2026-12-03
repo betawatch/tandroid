@@ -1,53 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.view.MotionEvent;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class byc extends zv4 {
-    public final /* synthetic */ eyc j0;
+public final /* synthetic */ class byc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fyc b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public byc(eyc eycVar, Context context) {
-        super(context, 1, 4);
-        this.j0 = eycVar;
+    public /* synthetic */ byc(fyc fycVar, byte b) {
+        this.a = b;
+        this.b = fycVar;
     }
 
-    @Override // zv4
-    public final void h() {
-        eyc eycVar = this.j0;
-        if (eycVar.e == this) {
-            eycVar.h();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        fyc fycVar = this.b;
+        switch (b) {
+            case 0:
+                fycVar.i();
+                break;
+            default:
+                Runnable runnable = fycVar.d0;
+                fycVar.d0 = null;
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // zv4, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
-    }
-
-    @Override // zv4, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        this.E = round;
-        this.y = round;
-    }
-
-    @Override // zv4, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
-        if (round > 0) {
-            surfaceTexture.setDefaultBufferSize(round, round);
-        }
-    }
-
-    @Override // zv4, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.j0.y && super.onTouchEvent(motionEvent);
     }
 }

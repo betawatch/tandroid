@@ -1,29 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public class mna extends lc9 implements ccb {
-    public int f3;
-    public int g3;
-    public int h3;
-    public int i3;
-    public boolean j3;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-    @Override // ccb
-    public final void b(int[] iArr) {
-        if (this.j3) {
-            iArr[0] = getPaddingTop() - ol.M(2.0f);
-            iArr[1] = getMeasuredHeight() - getPaddingBottom();
-        } else {
-            iArr[0] = (getPaddingTop() - ol.M(2.0f)) - this.h3;
-            iArr[1] = (getMeasuredHeight() - getPaddingBottom()) - this.i3;
-        }
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mna implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nna b;
+    public final /* synthetic */ String c;
+
+    public /* synthetic */ mna(nna nnaVar, String str, byte b) {
+        this.a = b;
+        this.b = nnaVar;
+        this.c = str;
     }
 
-    @Override // android.view.View
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        this.f3 = i2;
-        this.g3 = i4;
-        super.setPadding(i, i2, i3, i4);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                nna nnaVar = this.b;
+                String str = this.c;
+                nnaVar.getClass();
+                pl.e3(new mna(nnaVar, str, b));
+                break;
+            default:
+                nna nnaVar2 = this.b;
+                String str2 = this.c;
+                ArrayList arrayList = null;
+                nnaVar2.f = null;
+                if (!oe2.T(nnaVar2.n) && nnaVar2.s.g1 != null) {
+                    arrayList = new ArrayList(nnaVar2.s.g1.participants.participants);
+                }
+                nnaVar2.r = 2;
+                if (arrayList != null) {
+                    Utilities.g.b(new is9(nnaVar2, str2, arrayList, (byte) 22));
+                } else {
+                    nnaVar2.r = 1;
+                }
+                nnaVar2.e.g(str2, false, false, true, false, oe2.T(nnaVar2.n) ? nnaVar2.n.id : 0L, false, 2, 1);
+                break;
+        }
     }
 }

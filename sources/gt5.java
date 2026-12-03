@@ -1,36 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class gt5 extends is5 {
-    public final /* synthetic */ rs5 c;
+public final class gt5 implements k4a {
+    public final md a;
+    public final md b;
+    public long c;
 
-    public gt5(rs5 rs5Var) {
-        this.c = rs5Var;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        rs5 rs5Var = this.c;
-        switch (rs5Var.d) {
-            case 0:
-                tv7 tv7Var = ((ye9) rs5Var.e).e;
-                v2f.j(i, tv7Var.c);
-                return new sv7(tv7Var, i);
-            default:
-                tv7 tv7Var2 = ((ye9) rs5Var.e).e;
-                v2f.j(i, tv7Var2.c);
-                return tv7Var2.a[i];
+    public gt5(long j, long[] jArr, long[] jArr2) {
+        md mdVar;
+        md mdVar2;
+        v2f.f(jArr.length == jArr2.length);
+        int length = jArr2.length;
+        if (length <= 0 || jArr2[0] <= 0) {
+            mdVar = new md(length, (byte) 9);
+            this.a = mdVar;
+            mdVar2 = new md(length, (byte) 9);
+            this.b = mdVar2;
+        } else {
+            int i = length + 1;
+            mdVar = new md(i, (byte) 9);
+            this.a = mdVar;
+            mdVar2 = new md(i, (byte) 9);
+            this.b = mdVar2;
+            mdVar.Y(0L);
+            mdVar2.Y(0L);
         }
+        mdVar.Z(jArr);
+        mdVar2.Z(jArr2);
+        this.c = j;
     }
 
-    @Override // cs5
-    public final boolean m() {
-        return this.c.m();
+    @Override // k4a
+    public final boolean c() {
+        return this.b.b > 0;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c.size();
+    @Override // k4a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // k4a
+    public final j4a e(long j) {
+        md mdVar = this.b;
+        if (mdVar.b == 0) {
+            m4a m4aVar = m4a.c;
+            return new j4a(m4aVar, m4aVar);
+        }
+        int c = hic.c(mdVar, j);
+        long i0 = mdVar.i0(c);
+        md mdVar2 = this.a;
+        m4a m4aVar2 = new m4a(i0, mdVar2.i0(c));
+        if (i0 == j || c == mdVar.b - 1) {
+            return new j4a(m4aVar2, m4aVar2);
+        }
+        int i = c + 1;
+        return new j4a(m4aVar2, new m4a(mdVar.i0(i), mdVar2.i0(i)));
+    }
+
+    @Override // k4a
+    public final long h() {
+        return this.c;
+    }
+
+    public final void i(long j, long j2) {
+        md mdVar = this.b;
+        int i = mdVar.b;
+        md mdVar2 = this.a;
+        if (i == 0 && j > 0) {
+            mdVar2.Y(0L);
+            mdVar.Y(0L);
+        }
+        mdVar2.Y(j2);
+        mdVar.Y(j);
     }
 }

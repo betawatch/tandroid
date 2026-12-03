@@ -1,39 +1,29 @@
 // default package
 
-import android.text.TextUtils;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class jw4 extends qw4 {
-    public final /* synthetic */ rw4 y;
+public final /* synthetic */ class jw4 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ an0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jw4(rw4 rw4Var) {
-        super(rw4Var);
-        this.y = rw4Var;
+    public /* synthetic */ jw4(an0 an0Var, byte b) {
+        this.a = b;
+        this.b = an0Var;
     }
 
-    @Override // qw4
-    public final void F(boolean z) {
-        rw4 rw4Var = this.y;
-        r7 r7Var = rw4Var.H;
-        if (r7Var != null) {
-            r7Var.setShowSearchProgress(z);
-        }
-        rw4Var.s.e(z, true);
-    }
-
-    @Override // rc9
-    public final void f() {
-        super.f();
-        boolean isEmpty = TextUtils.isEmpty(this.f);
-        s8b s8bVar = this.y.s;
-        if (isEmpty) {
-            s8bVar.setStickerType(11);
-            s8bVar.d.setText(of6.M0(2131745475, null));
-        } else {
-            s8bVar.setStickerType(1);
-            s8bVar.d.setText(of6.a0(null, null, 2131747884, this.f));
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        an0 an0Var = this.b;
+        switch (b) {
+            case 0:
+                ((tw4) an0Var.c).invalidate();
+                break;
+            default:
+                ((tw4) an0Var.c).invalidate();
+                break;
         }
     }
 }

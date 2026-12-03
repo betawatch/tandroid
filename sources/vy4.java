@@ -1,7 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public interface vy4 {
-    void q(sy4 sy4Var);
+public final class vy4 {
+    public final long a;
+    public uy4 b;
+    public ArrayList c;
+    public lg2 d;
+    public boolean e;
+    public boolean f;
+    public ArrayList g;
+
+    public vy4(long j) {
+        this.a = j;
+    }
 }

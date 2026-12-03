@@ -1,26 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public abstract class tlb extends xy2 implements jv4 {
-    private final int arity;
+import org.webrtc.SurfaceTextureHelper;
 
-    public tlb(int i, wy2 wy2Var) {
-        super(wy2Var);
-        this.arity = i;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tlb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SurfaceTextureHelper b;
+
+    public /* synthetic */ tlb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
+        this.a = b;
+        this.b = surfaceTextureHelper;
     }
 
-    @Override // jv4
-    public int getArity() {
-        return this.arity;
-    }
-
-    @Override // ng0
-    public String toString() {
-        if (getCompletion() != null) {
-            return super.toString();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        switch (b) {
+            case 0:
+                surfaceTextureHelper.lambda$stopListening$1();
+                break;
+            case 1:
+                surfaceTextureHelper.lambda$dispose$6();
+                break;
+            case 2:
+                surfaceTextureHelper.lambda$returnTextureFrame$5();
+                break;
+            default:
+                surfaceTextureHelper.lambda$forceFrame$3();
+                break;
         }
-        be9.a.getClass();
-        return ce9.a(this);
     }
 }

@@ -1,37 +1,38 @@
 // default package
 
+import android.net.Uri;
 import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class iec extends fec {
-    public final int e;
-    public final osb f;
+public final class iec extends URLSpan {
+    public final psb a;
+    public boolean b;
 
-    public iec(String str, int i, osb osbVar) {
-        super(str, (osb) null);
-        this.e = i;
-        this.f = osbVar;
+    public iec(String str, psb psbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = psbVar;
     }
 
-    @Override // fec, android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 3) {
-            textPaint.setColor(wtb.w0(null, wtb.J6, false));
-        } else if (i == 2) {
-            textPaint.setColor(-1);
-        } else if (i == 1) {
-            textPaint.setColor(wtb.w0(null, wtb.Yc, false));
-        } else {
-            textPaint.setColor(wtb.w0(null, wtb.Xc, false));
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        if (this.b && (view.getContext() instanceof LaunchActivity)) {
+            ((LaunchActivity) view.getContext()).X0 = true;
         }
-        osb osbVar = this.f;
-        if (osbVar != null) {
-            osbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
+        l11.r(view.getContext(), Uri.parse(getURL()), true, true);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        psb psbVar = this.a;
+        if (psbVar != null) {
+            psbVar.a(textPaint);
+            textPaint.setUnderlineText(textPaint.linkColor == color);
         }
     }
 }

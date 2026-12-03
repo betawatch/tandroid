@@ -1,80 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.app.Activity;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class u99 extends FrameLayout {
-    public final bm a;
-    public final /* synthetic */ v99 b;
+public final class u99 extends y6a {
+    public final /* synthetic */ w99 f2;
+    public final /* synthetic */ o6a[] g2;
+    public final /* synthetic */ x99 h2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u99(v99 v99Var, Context context) {
-        super(context);
-        this.b = v99Var;
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 16.0f);
-        uub.X(textView, wtb.G6, v99Var.getResourceProvider());
-        textView.setText(of6.M0(2131751307, null));
-        addView(textView, sye.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
-        this.a = new bm(ol.M(24.0f), this);
+    public u99(x99 x99Var, x99 x99Var2, Activity activity, Integer num, w99 w99Var, o6a[] o6aVarArr) {
+        super(x99Var2, activity, false, num, 2, null);
+        this.h2 = x99Var;
+        this.f2 = w99Var;
+        this.g2 = o6aVarArr;
     }
 
-    public final void a(boolean z) {
+    @Override // y6a
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
         int i;
-        int i2;
-        v99 v99Var = this.b;
-        i = ((e) v99Var).currentAccount;
-        String S = gw6.d0(i).S();
-        bm bmVar = this.a;
-        if (S != null && S.startsWith("animated_")) {
-            try {
-                bmVar.j(Long.parseLong(S.substring(9)), z);
-                return;
-            } catch (Exception unused) {
+        if (l != null) {
+            x99 x99Var = this.h2;
+            i = ((e) x99Var).currentAccount;
+            iw6.d0(i).d2("animated_" + l);
+            this.f2.a(true);
+            o6a o6aVar = this.g2[0];
+            if (o6aVar != null) {
+                x99Var.n = null;
+                o6aVar.dismiss();
             }
         }
-        i2 = ((e) v99Var).currentAccount;
-        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) gw6.d0(i2).r.get(S);
-        if (tL_availableReaction != null) {
-            bmVar.i(tL_availableReaction.static_icon, z);
+    }
+
+    @Override // y6a
+    public final void q(h6a h6aVar, ga9 ga9Var) {
+        int i;
+        x99 x99Var = this.h2;
+        i = ((e) x99Var).currentAccount;
+        iw6.d0(i).d2(ga9Var.f);
+        this.f2.a(true);
+        o6a o6aVar = this.g2[0];
+        if (o6aVar != null) {
+            x99Var.n = null;
+            o6aVar.dismiss();
         }
-    }
-
-    public final void b() {
-        int width = getWidth();
-        bm bmVar = this.a;
-        bmVar.setBounds((width - bmVar.s) - ol.M(21.0f), (getHeight() - bmVar.s) / 2, getWidth() - ol.M(21.0f), (getHeight() + bmVar.s) / 2);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        b();
-        this.a.draw(canvas);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f), TLObject.FLAG_30));
     }
 }

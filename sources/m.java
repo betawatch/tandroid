@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m implements pic {
+public final /* synthetic */ class m implements qic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ b1 b;
     public final /* synthetic */ a1 c;
@@ -15,7 +15,7 @@ public final /* synthetic */ class m implements pic {
         this.c = a1Var;
     }
 
-    @Override // pic
+    @Override // qic
     public final void a(Object obj) {
         byte b = this.a;
         a1 a1Var = this.c;

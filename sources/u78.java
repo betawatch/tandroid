@@ -1,168 +1,75 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.app.Activity;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import android.webkit.WebView;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class u78 implements TextWatcher {
-    public final String[] a = {"34", "37"};
-    public final String[] b = {"300", "301", "302", "303", "304", "305", "309", "36", "38", "39"};
-    public final String[] c = {"2221", "2222", "2223", "2224", "2225", "2226", "2227", "2228", "2229", "2200", "2201", "2202", "2203", "2204", "8600", "9860", "223", "224", "225", "226", "227", "228", "229", "23", "24", "25", "26", "270", "271", "2720", "50", "51", "52", "53", "54", "55", "4", "60", "62", "64", "65", "35"};
-    public int d = -1;
-    public int e;
-    public final /* synthetic */ p f;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class u78 extends WebView {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ Object b;
 
-    public u78(p pVar) {
-        this.f = pVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u78(p pVar, Context context) {
+        super(context);
+        this.b = pVar;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        int i;
-        boolean z;
-        int i2;
-        int i3;
-        String[] strArr;
-        int i4;
-        String str;
-        p pVar = this.f;
-        if (pVar.p0) {
-            return;
-        }
-        int i5 = 0;
-        EditTextBoldCursor editTextBoldCursor = pVar.f[0];
-        int selectionStart = editTextBoldCursor.getSelectionStart();
-        String obj = editTextBoldCursor.getText().toString();
-        int i6 = 3;
-        int i7 = 1;
-        if (this.d == 3) {
-            obj = obj.substring(0, this.e).concat(obj.substring(this.e + 1));
-            selectionStart--;
-        }
-        StringBuilder sb = new StringBuilder(obj.length());
-        int i8 = 0;
-        while (i8 < obj.length()) {
-            int i9 = i8 + 1;
-            String substring = obj.substring(i8, i9);
-            if ("0123456789".contains(substring)) {
-                sb.append(substring);
-            }
-            i8 = i9;
-        }
-        pVar.p0 = true;
-        String str2 = null;
-        int i10 = 100;
-        if (sb.length() > 0) {
-            String sb2 = sb.toString();
-            int i11 = 0;
-            while (true) {
-                if (i11 >= i6) {
-                    i = i7;
-                    break;
-                }
-                if (i11 == 0) {
-                    strArr = this.c;
-                    i4 = 16;
-                    str = "xxxx xxxx xxxx xxxx";
-                } else if (i11 != i7) {
-                    strArr = this.b;
-                    i4 = 14;
-                    str = "xxxx xxxx xxxx xx";
-                } else {
-                    strArr = this.a;
-                    i4 = 15;
-                    str = "xxxx xxxx xxxx xxx";
-                }
-                i = i7;
-                for (int i12 = i5; i12 < strArr.length; i12++) {
-                    String str3 = strArr[i12];
-                    if (sb2.length() <= str3.length()) {
-                        if (str3.startsWith(sb2)) {
-                            i10 = i4;
-                            str2 = str;
-                            break;
-                        }
-                    } else {
-                        if (sb2.startsWith(str3)) {
-                            i10 = i4;
-                            str2 = str;
-                            break;
-                        }
-                    }
-                }
-                if (str2 != null) {
-                    break;
-                }
-                i11++;
-                i7 = i;
-                i5 = 0;
-                i6 = 3;
-            }
-            if (sb.length() > i10) {
-                sb.setLength(i10);
-            }
-        } else {
-            i = 1;
-        }
-        if (str2 != null) {
-            if (sb.length() == i10) {
-                pVar.f[i].requestFocus();
-            }
-            uub.X(editTextBoldCursor, wtb.G6, pVar.Z0);
-            int i13 = 0;
-            while (true) {
-                if (i13 >= sb.length()) {
-                    break;
-                }
-                if (i13 < str2.length()) {
-                    if (str2.charAt(i13) == ' ') {
-                        sb.insert(i13, ' ');
-                        i13++;
-                        if (selectionStart == i13 && (i3 = this.d) != 2 && i3 != 3) {
-                            selectionStart++;
-                        }
-                    }
-                    i13++;
-                } else {
-                    sb.insert(i13, ' ');
-                    if (selectionStart == i13 + 1 && (i2 = this.d) != 2 && i2 != 3) {
-                        selectionStart++;
-                    }
-                }
-            }
-        }
-        if (sb.toString().equals(editable.toString())) {
-            z = false;
-        } else {
-            z = false;
-            editable.replace(0, editable.length(), sb);
-        }
-        if (selectionStart >= 0) {
-            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
-        }
-        pVar.p0 = z;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        if (i2 == 0 && i3 == 1) {
-            this.d = 1;
-            return;
-        }
-        if (i2 != 1 || i3 != 0) {
-            this.d = -1;
-        } else if (charSequence.charAt(i) != ' ' || i <= 0) {
-            this.d = 2;
-        } else {
-            this.d = 3;
-            this.e = i - 1;
+    @Override // android.webkit.WebView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 1:
+                pl.u((Activity) this.b, true);
+                super.onAttachedToWindow();
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 1:
+                pl.u((Activity) this.b, false);
+                super.onDetachedFromWindow();
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
+    }
+
+    @Override // android.webkit.WebView, android.widget.AbsoluteLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.webkit.WebView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                ((ViewGroup) ((p) this.b).fragmentView).requestDisallowInterceptTouchEvent(true);
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u78(Activity activity, Activity activity2) {
+        super(activity);
+        this.b = activity2;
     }
 }

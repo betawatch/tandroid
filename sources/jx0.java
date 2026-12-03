@@ -2,90 +2,60 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
 public final class jx0 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ vx0 d;
 
-    public /* synthetic */ jx0(Object obj, int i, int i2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = i2;
+    public jx0(vx0 vx0Var, boolean z, float f, float f2) {
+        this.d = vx0Var;
+        this.a = z;
+        this.b = f;
+        this.c = f2;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        int i;
-        rc9 adapter;
-        byte b = this.a;
-        Object obj = this.d;
-        int i2 = this.c;
-        int i3 = this.b;
-        switch (b) {
-            case 0:
-                ux0 ux0Var = (ux0) obj;
-                ux0Var.T = lo2.f(1.0f, i3, i2);
-                ux0Var.i();
-                break;
-            case 1:
-                id5 id5Var = (id5) obj;
-                id5Var.M = i3;
-                id5Var.N = i2;
-                id5Var.G.setColorFilter(new PorterDuffColorFilter(id5Var.M, PorterDuff.Mode.MULTIPLY));
-                id5Var.F.setColor(id5Var.M);
-                id5Var.r.setColor(id5Var.N);
-                id5Var.K.d(lo2.o(id5Var.N, 38));
-                break;
-            case 2:
-                ee5 ee5Var = (ee5) obj;
-                ee5Var.B0 = i3;
-                ee5Var.C0 = i3;
-                ee5Var.D0 = i2;
-                ee5Var.T.setColor(i2);
-                if (ee5Var.S > 0.0f) {
-                    ee5Var.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                toa toaVar = (toa) obj;
-                nna[] nnaVarArr = toaVar.n0;
-                toaVar.M1.e();
-                toaVar.r1 = false;
-                int[] iArr = toaVar.p1;
-                iArr[i3] = i2;
-                for (int i4 = 0; i4 < nnaVarArr.length; i4++) {
-                    nna nnaVar = nnaVarArr[i4];
-                    if (nnaVar != null && nnaVar.h != null && (((i = nnaVar.F) == 0 || toa.j0(i)) && (adapter = nnaVarArr[i4].h.getAdapter()) != null)) {
-                        int b2 = adapter.b();
-                        if (i4 == 0) {
-                            toaVar.w1[0].g(false);
-                        }
-                        nnaVarArr[i4].x.x1(iArr[i3]);
-                        nnaVarArr[i4].h.c0();
-                        if (adapter.b() == b2) {
-                            ol.W3(nnaVarArr[i4].h);
-                        } else {
-                            adapter.f();
-                        }
-                        nnaVarArr[i4].n.setVisibility(8);
-                    }
-                }
-                toaVar.e1();
-                break;
-            default:
-                if (i3 != i2) {
-                    ((nhb) obj).Q(i3, i2);
-                    break;
-                }
-                break;
+        float f;
+        vx0 vx0Var = this.d;
+        nx0 nx0Var = vx0Var.E;
+        sx0 sx0Var = vx0Var.Y;
+        mx0 mx0Var = vx0Var.x;
+        vx0Var.j0 = false;
+        boolean z = this.a;
+        if (z) {
+            mx0Var.setForceOffsetY(-pl.M(24.0f));
+            mx0Var.setTopActionBarOffsetY(-pl.M(24.0f));
+            mx0Var.setSwipeOffsetY(0.0f);
+            f = vx0Var.i0;
+        } else {
+            vx0Var.I();
+            vx0Var.L();
+            float M = pl.M(24.0f);
+            float f2 = this.b;
+            mx0Var.setForceOffsetY(f2 - M);
+            mx0Var.setTopActionBarOffsetY(f2 - pl.M(24.0f));
+            mx0Var.setSwipeOffsetY(0.0f);
+            f = 1.0f - vx0Var.i0;
         }
+        vx0Var.h0 = f;
+        sx0Var.setAlpha(1.0f - f);
+        sx0Var.setTranslationY((-a.getCurrentActionBarHeight()) * vx0Var.h0);
+        vx0Var.o0.setAlpha(vx0Var.h0);
+        if (z) {
+            sx0Var.setVisibility(8);
+        }
+        mx0Var.setSwipeOffsetAnimationDisallowed(false);
+        mx0Var.setTranslationX(pl.T1(this.c, 0.0f, vx0Var.i0));
+        vx0Var.n0.setTranslationX(0.0f);
+        vx0Var.f.invalidate();
+        nx0Var.setViewPortHeightOffset(0.0f);
+        nx0Var.l(true, true);
+        vx0Var.H();
     }
 }

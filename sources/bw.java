@@ -2,236 +2,45 @@
 
 import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.k;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class bw extends FrameLayout implements xrb, otb {
-    public final /* synthetic */ o E;
-    public int a;
-    public final k b;
-    public final zv c;
-    public final aw d;
-    public TL_iv.pageBlockSlideshow e;
-    public nw f;
-    public nw h;
-    public final int n;
-    public int r;
-    public int s;
-    public float w;
-    public int x;
-    public final px y;
+public final class bw extends View {
+    public final /* synthetic */ cw a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bw(o oVar, Activity activity, px pxVar) {
+    public bw(cw cwVar, Activity activity) {
         super(activity);
-        this.E = oVar;
-        this.n = ol.M(18.0f);
-        this.y = pxVar;
-        if (o.D1 == null) {
-            Paint paint = new Paint(1);
-            o.D1 = paint;
-            paint.setColor(-1);
-        }
-        k kVar = new k(this, activity);
-        this.b = kVar;
-        kVar.b(new xv(this, (byte) 0));
-        zv zvVar = new zv(this);
-        this.c = zvVar;
-        kVar.setAdapter(zvVar);
-        int w0 = wtb.w0(null, wtb.d6, false);
-        this.a = w0;
-        ol.x3(kVar, w0);
-        addView(kVar);
-        aw awVar = new aw(this, activity);
-        this.d = awVar;
-        addView(awVar);
-        setWillNotDraw(false);
-    }
-
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.d6));
-    }
-
-    @Override // xrb
-    public final void k(ArrayList arrayList) {
-        nw nwVar = this.f;
-        if (nwVar != null) {
-            arrayList.add(nwVar);
-        }
-        nw nwVar2 = this.h;
-        if (nwVar2 != null) {
-            arrayList.add(nwVar2);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        nw nwVar = this.f;
-        if (nwVar != null) {
-            nwVar.k(this);
-        }
-        nw nwVar2 = this.h;
-        if (nwVar2 != null) {
-            nwVar2.k(this);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        nw nwVar = this.f;
-        if (nwVar != null) {
-            nwVar.h(this);
-        }
-        nw nwVar2 = this.h;
-        if (nwVar2 != null) {
-            nwVar2.h(this);
-        }
+        this.a = cwVar;
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        if (this.e != null) {
-            nw nwVar = this.f;
-            o oVar = this.E;
-            int i = this.n;
-            int i2 = 0;
-            if (nwVar != null) {
-                canvas.save();
-                canvas.translate(i, this.r);
-                o.s(oVar, canvas, this, 0);
-                this.f.d(canvas, this);
-                canvas.restore();
-                i2 = 1;
-            }
-            if (this.h != null) {
-                canvas.save();
-                canvas.translate(i, this.r + this.s);
-                o.s(oVar, canvas, this, i2);
-                this.h.d(canvas, this);
-                canvas.restore();
-            }
+        float i;
+        cw cwVar = this.a;
+        if (cwVar.e == null) {
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(of6.M0(2131754851, null));
-        if (this.f != null) {
-            sb.append(", ");
-            sb.append(this.f.d.getText());
-        }
-        if (this.h != null) {
-            sb.append(", ");
-            sb.append(this.h.d.getText());
-        }
-        accessibilityNodeInfo.setText(sb);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M = ol.M(8.0f);
-        k kVar = this.b;
-        kVar.layout(0, M, kVar.getMeasuredWidth(), kVar.getMeasuredHeight() + ol.M(8.0f));
-        int bottom = kVar.getBottom() - ol.M(23.0f);
-        aw awVar = this.d;
-        awVar.layout(0, bottom, awVar.getMeasuredWidth(), awVar.getMeasuredHeight() + bottom);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        bw bwVar;
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        if (this.e != null) {
-            int M = ol.M(310.0f);
-            this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30));
-            this.e.items.size();
-            this.d.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(10.0f), TLObject.FLAG_30));
-            int M2 = size - ol.M(36.0f);
-            int M3 = ol.M(16.0f) + M;
-            this.r = M3;
-            TL_iv.pageBlockSlideshow pageblockslideshow = this.e;
-            TL_iv.RichText richText = pageblockslideshow.caption.text;
-            HashSet hashSet = o.d1;
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-            o oVar = this.E;
-            bwVar = this;
-            nw n = o.n(oVar, bwVar, null, richText, M2, M3, pageblockslideshow, alignment, 0, this.y);
-            bwVar.f = n;
-            int i4 = bwVar.n;
-            if (n != null) {
-                int height = bwVar.f.d.getHeight() + ol.M(4.0f);
-                bwVar.s = height;
-                M = cn9.w(4.0f, height, M);
-                nw nwVar = bwVar.f;
-                nwVar.s = i4;
-                nwVar.w = bwVar.r;
-            } else {
-                bwVar.s = 0;
-            }
-            TL_iv.pageBlockSlideshow pageblockslideshow2 = bwVar.e;
-            TL_iv.RichText richText2 = pageblockslideshow2.caption.credit;
-            if (bwVar.y.H) {
-                alignment = f6b.a();
-            }
-            nw n2 = o.n(oVar, bwVar, null, richText2, M2, 0, pageblockslideshow2, alignment, 0, bwVar.y);
-            bwVar.h = n2;
-            if (n2 != null) {
-                M += bwVar.h.d.getHeight() + ol.M(4.0f);
-                nw nwVar2 = bwVar.h;
-                nwVar2.s = i4;
-                nwVar2.w = bwVar.r + bwVar.s;
-            }
-            i3 = ol.M(16.0f) + M;
+        int b = cwVar.c.b();
+        int M = pl.M(4.0f) + ep9.x(6.0f, b - 1, pl.M(7.0f) * b);
+        float f = cwVar.x + cwVar.w;
+        if (M < getMeasuredWidth()) {
+            i = (getMeasuredWidth() - M) / 2.0f;
         } else {
-            bwVar = this;
-            i3 = 1;
+            float M2 = pl.M(4.0f);
+            int M3 = pl.M(13.0f);
+            i = M2 - (Utilities.i(f - (((getMeasuredWidth() - pl.M(8.0f)) / 2) / M3), Math.max(0, (b - (r10 << 1)) - 1), 0.0f) * M3);
         }
-        bwVar.setMeasuredDimension(size, i3);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        nw nwVar = this.f;
-        int i = this.n;
-        int i2 = this.r;
-        o oVar = this.E;
-        if (o.i(oVar, this.y, motionEvent, this, nwVar, i, i2)) {
-            return true;
+        canvas.save();
+        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        for (int i2 = 0; i2 < cwVar.e.items.size(); i2++) {
+            float max = Math.max(0.0f, 1.0f - Math.abs(i2 - f));
+            o.D1.setAlpha((int) ((max * 95.0f) + 160.0f));
+            canvas.drawCircle(pl.M(4.0f) + i + (pl.M(13.0f) * i2), getMeasuredHeight() / 2.0f, (pl.M(1.0f) * max) + pl.M(2.0f), o.D1);
         }
-        return o.i(oVar, this.y, motionEvent, this, this.h, this.n, this.r + this.s) || super.onTouchEvent(motionEvent);
-    }
-
-    @Override // otb
-    public final void updateColors() {
-        k kVar = this.b;
-        if (kVar != null) {
-            try {
-                int w0 = wtb.w0(null, wtb.d6, false);
-                if (w0 != this.a) {
-                    this.a = w0;
-                    ol.x3(kVar, w0);
-                }
-            } catch (Exception e) {
-                ue4.g(e, true);
-            }
-        }
+        canvas.restore();
     }
 }

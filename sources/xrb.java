@@ -1,9 +1,31 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.Menu;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public interface xrb extends fsb {
-    void k(ArrayList arrayList);
+public final /* synthetic */ class xrb implements c36, b36 {
+    public final /* synthetic */ xv3 a;
+    public final /* synthetic */ Menu b;
+
+    public /* synthetic */ xrb(xv3 xv3Var, Menu menu) {
+        this.a = xv3Var;
+        this.b = menu;
+    }
+
+    @Override // c36
+    public final void a(String str) {
+        xv3 xv3Var = this.a;
+        xv3Var.b = str;
+        xv3Var.b(this.b);
+    }
+
+    @Override // b36
+    public final void l(Exception exc) {
+        ve4.d("mlkit: failed to detect language in selection");
+        ve4.g(exc, true);
+        xv3 xv3Var = this.a;
+        xv3Var.b = null;
+        xv3Var.b(this.b);
+    }
 }

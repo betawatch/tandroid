@@ -2,31 +2,31 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-final class zzlk extends tlb implements zu4 {
+final class zzlk extends ulb implements bv4 {
     int zza;
     final /* synthetic */ zzly zzb;
     final /* synthetic */ String zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzlk(zzly zzlyVar, String str, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzlk(zzly zzlyVar, String str, xy2 xy2Var) {
+        super(2, xy2Var);
         this.zzb = zzlyVar;
         this.zzc = str;
     }
 
-    @Override // ng0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        zzlk zzlkVar = new zzlk(this.zzb, this.zzc, wy2Var);
+    @Override // og0
+    public final xy2 create(Object obj, xy2 xy2Var) {
+        zzlk zzlkVar = new zzlk(this.zzb, this.zzc, xy2Var);
         zzlkVar.zzd = obj;
         return zzlkVar;
     }
 
-    @Override // zu4
+    @Override // bv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlk) create((zzhk) obj, (wy2) obj2)).invokeSuspend(ffc.a);
+        return ((zzlk) create((zzhk) obj, (xy2) obj2)).invokeSuspend(gfc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:17:0x0107, code lost:
@@ -39,7 +39,7 @@ final class zzlk extends tlb implements zu4 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:21:0x00c4, code lost:
     
-        if (((lr2) r0).h(r16) == r8) goto L43;
+        if (((mr2) r0).h(r16) == r8) goto L43;
      */
     /* JADX WARN: Code restructure failed: missing block: B:24:0x00b2, code lost:
     
@@ -57,7 +57,7 @@ final class zzlk extends tlb implements zu4 {
     
         if (r6 != r8) goto L18;
      */
-    @Override // ng0
+    @Override // og0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -72,16 +72,16 @@ final class zzlk extends tlb implements zu4 {
         zzcr zzD;
         Object h;
         int i = this.zza;
-        sz2 sz2Var = sz2.a;
+        tz2 tz2Var = tz2.a;
         try {
         } catch (Exception e) {
             zzcg zza3 = zzh.zza(e, new zzcg(zzce.zzb, zzcd.zzW, e.getMessage(), null, 8, null));
             zzly zzlyVar = this.zzb;
             String str = this.zzc;
             map = zzlyVar.zzd;
-            kr2 kr2Var = (kr2) map.remove(str);
-            if (kr2Var != null) {
-                ((lr2) kr2Var).P(zza3);
+            lr2 lr2Var = (lr2) map.remove(str);
+            if (lr2Var != null) {
+                ((mr2) lr2Var).P(zza3);
             }
             a = j4f.a(zza3);
         }
@@ -107,7 +107,7 @@ final class zzlk extends tlb implements zu4 {
                 this.zza = 3;
                 zzu = zzly.zzu(zzlyVar2, this);
             }
-            kr2 zzz = this.zzb.zzz();
+            lr2 zzz = this.zzb.zzz();
             this.zzd = null;
             this.zza = 5;
         } else if (i == 3) {
@@ -118,7 +118,7 @@ final class zzlk extends tlb implements zu4 {
             this.zza = 4;
         } else if (i == 4) {
             j4f.b(obj);
-            kr2 zzz2 = this.zzb.zzz();
+            lr2 zzz2 = this.zzb.zzz();
             this.zzd = null;
             this.zza = 5;
         } else {
@@ -136,10 +136,10 @@ final class zzlk extends tlb implements zu4 {
                 zzf3.zzf(zzxxVar.zzM());
                 zzf.zzs(zzf3);
                 a = zzf.zzk();
-                return new rj9(a);
+                return new sj9(a);
             }
             j4f.b(obj);
-            lr2 a2 = f5e.a();
+            mr2 a2 = f5e.a();
             zzly zzlyVar3 = this.zzb;
             map2 = zzlyVar3.zzd;
             String str2 = this.zzc;
@@ -154,7 +154,7 @@ final class zzlk extends tlb implements zu4 {
             h = a2.h(this);
         }
         if (((Boolean) zza).booleanValue()) {
-            return new rj9(new qj9(new zzcg(zzce.zzb, zzcd.zzay, null, null, 12, null)));
+            return new sj9(new rj9(new zzcg(zzce.zzb, zzcd.zzay, null, null, 12, null)));
         }
         zzdj zzn2 = this.zzb.zzn();
         zzmc zzmcVar2 = zzmc.zzc;

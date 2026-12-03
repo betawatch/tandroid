@@ -1,31 +1,48 @@
 // default package
 
-import j$.util.Objects;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class uk1 implements sk1 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final t26 d;
+public final class uk1 extends sp5 implements tk1 {
+    public final String b;
+    public final int c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final sp5[] g;
 
-    public uk1(long j, long j2, boolean z, t26 t26Var) {
-        v2f.f(j == -9223372036854775807L || j2 == -9223372036854775807L || j <= j2);
-        this.a = j;
-        this.b = j2;
-        this.c = z;
-        this.d = t26Var;
-    }
-
-    @Override // xj7
-    public final cr4 a() {
-        return null;
-    }
-
-    @Override // xj7
-    public final byte[] c() {
-        return null;
+    public uk1(String str, int i, int i2, long j, long j2, sp5[] sp5VarArr) {
+        super("CHAP");
+        String str2;
+        v2f.f(i <= i2);
+        this.b = str;
+        this.c = i;
+        this.d = i2;
+        int length = sp5VarArr.length;
+        int i3 = 0;
+        while (true) {
+            if (i3 >= length) {
+                str2 = null;
+                break;
+            }
+            sp5 sp5Var = sp5VarArr[i3];
+            if (sp5Var instanceof hrb) {
+                hrb hrbVar = (hrb) sp5Var;
+                ks5 ks5Var = hrbVar.c;
+                if (hrbVar.a.equals("TIT2") && !ks5Var.isEmpty()) {
+                    str2 = (String) ks5Var.get(0);
+                    break;
+                }
+            }
+            i3++;
+        }
+        if (str2 != null) {
+            new v26(null, str2);
+        }
+        this.e = j;
+        this.f = j2;
+        this.g = sp5VarArr;
     }
 
     public final boolean equals(Object obj) {
@@ -36,32 +53,10 @@ public final class uk1 implements sk1 {
             return false;
         }
         uk1 uk1Var = (uk1) obj;
-        return this.a == uk1Var.a && this.b == uk1Var.b && this.c == uk1Var.c && Objects.equals(this.d, uk1Var.d);
+        return this.c == uk1Var.c && this.d == uk1Var.d && this.e == uk1Var.e && this.f == uk1Var.f && this.b.equals(uk1Var.b) && Arrays.equals(this.g, uk1Var.g);
     }
 
     public final int hashCode() {
-        int b = (((qze.b(this.b) + ((qze.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
-        t26 t26Var = this.d;
-        return b + (t26Var != null ? t26Var.hashCode() : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
-        long j = this.a;
-        sb.append(j == -9223372036854775807L ? "UNSET" : Long.valueOf(j));
-        long j2 = this.b;
-        String str = "";
-        sb.append(j2 == -9223372036854775807L ? "" : my6.n(j2, ", endTimeMs="));
-        sb.append(this.c ? ", hidden" : "");
-        t26 t26Var = this.d;
-        if (t26Var != null) {
-            str = ", title=" + t26Var;
-        }
-        sb.append(str);
-        return sb.toString();
-    }
-
-    @Override // xj7
-    public final void b(hx6 hx6Var) {
+        return this.b.hashCode() + ((((((((527 + this.c) * 31) + this.d) * 31) + ((int) this.e)) * 31) + ((int) this.f)) * 31);
     }
 }

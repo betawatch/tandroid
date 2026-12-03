@@ -1,33 +1,33 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-final class zzfx extends tlb implements zu4 {
+final class zzfx extends ulb implements bv4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzgb zzc;
     final /* synthetic */ long zzd;
-    final /* synthetic */ kr2 zze;
+    final /* synthetic */ lr2 zze;
     private /* synthetic */ Object zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfx(zzgb zzgbVar, long j, kr2 kr2Var, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzfx(zzgb zzgbVar, long j, lr2 lr2Var, xy2 xy2Var) {
+        super(2, xy2Var);
         this.zzc = zzgbVar;
         this.zzd = j;
-        this.zze = kr2Var;
+        this.zze = lr2Var;
     }
 
-    @Override // ng0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        zzfx zzfxVar = new zzfx(this.zzc, this.zzd, this.zze, wy2Var);
+    @Override // og0
+    public final xy2 create(Object obj, xy2 xy2Var) {
+        zzfx zzfxVar = new zzfx(this.zzc, this.zzd, this.zze, xy2Var);
         zzfxVar.zzf = obj;
         return zzfxVar;
     }
 
-    @Override // zu4
+    @Override // bv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfx) create((zzgr) obj, (wy2) obj2)).invokeSuspend(ffc.a);
+        return ((zzfx) create((zzgr) obj, (xy2) obj2)).invokeSuspend(gfc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:16:0x0087, code lost:
@@ -38,7 +38,7 @@ final class zzfx extends tlb implements zu4 {
     
         if (r9 == r5) goto L32;
      */
-    @Override // ng0
+    @Override // og0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -50,7 +50,7 @@ final class zzfx extends tlb implements zu4 {
         zzfp zzfpVar2;
         zzds zzdsVar;
         int i = this.zzb;
-        sz2 sz2Var = sz2.a;
+        tz2 tz2Var = tz2.a;
         try {
             if (i == 0) {
                 j4f.b(obj);
@@ -61,10 +61,10 @@ final class zzfx extends tlb implements zu4 {
                 this.zza = zzgrVar;
                 this.zzb = 1;
                 obj = zzfpVar.zzp(j, this);
-                if (obj != sz2Var) {
+                if (obj != tz2Var) {
                     zzgrVar2 = zzgrVar;
                 }
-                return sz2Var;
+                return tz2Var;
             }
             if (i == 1) {
                 zzgrVar = (zzgr) this.zza;
@@ -87,7 +87,7 @@ final class zzfx extends tlb implements zu4 {
                     zzgb zzgbVar2 = this.zzc;
                     zzdsVar = zzdv.zzb;
                     zzgbVar2.zzf = zzdsVar;
-                    return Boolean.valueOf(((lr2) this.zze).B(ffc.a));
+                    return Boolean.valueOf(((mr2) this.zze).B(gfc.a));
                 }
                 zzgrVar3 = (zzgr) this.zzf;
                 j4f.b(obj);
@@ -98,7 +98,7 @@ final class zzfx extends tlb implements zu4 {
             this.zza = null;
             this.zzb = 2;
             obj = ((zzhf) obj).zza(zzgrVar.zza(), this);
-            if (obj != sz2Var) {
+            if (obj != tz2Var) {
                 zzgrVar3 = zzgrVar2;
                 zzxn zzxnVar2 = (zzxn) obj;
                 zzgb zzgbVar3 = this.zzc;
@@ -109,7 +109,7 @@ final class zzfx extends tlb implements zu4 {
                 this.zzb = 3;
                 obj = zzfpVar2.zzn(zzxnVar2, j22, this);
             }
-            return sz2Var;
+            return tz2Var;
         } catch (zzcg e) {
             this.zzc.zzd = e;
             throw e;

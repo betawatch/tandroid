@@ -1,40 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class vl7 implements xj7 {
-    public final int a;
+import j$.util.Objects;
 
-    public vl7(int i) {
-        this.a = i;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class vl7 implements yj7 {
+    public final float a;
+    public final ul7 b;
+    public final ul7 c;
+
+    public vl7(float f, ul7 ul7Var, ul7 ul7Var2) {
+        this.a = f;
+        this.b = ul7Var;
+        this.c = ul7Var2;
     }
 
-    @Override // xj7
-    public final cr4 a() {
+    @Override // yj7
+    public final er4 a() {
         return null;
     }
 
-    @Override // xj7
+    @Override // yj7
     public final byte[] c() {
         return null;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (!(obj instanceof vl7)) {
+            return false;
         }
-        return (obj instanceof vl7) && this.a == ((vl7) obj).a;
+        vl7 vl7Var = (vl7) obj;
+        return Float.compare(this.a, vl7Var.a) == 0 && Objects.equals(this.b, vl7Var.b) && Objects.equals(this.c, vl7Var.c);
     }
 
     public final int hashCode() {
-        return this.a;
+        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
+        ul7 ul7Var = this.b;
+        int hashCode = (floatToIntBits + (ul7Var != null ? ul7Var.hashCode() : 0)) * 31;
+        ul7 ul7Var2 = this.c;
+        return hashCode + (ul7Var2 != null ? ul7Var2.hashCode() : 0);
     }
 
     public final String toString() {
-        return "Mp4AlternateGroup: " + this.a;
+        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
     }
 
-    @Override // xj7
-    public final void b(hx6 hx6Var) {
+    @Override // yj7
+    public final void b(jx6 jx6Var) {
     }
 }

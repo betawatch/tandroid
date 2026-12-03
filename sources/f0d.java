@@ -1,63 +1,115 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import android.text.Editable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import java.util.ArrayList;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class f0d extends ReplacementSpan {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public float d;
-    public int e;
-    public int f;
-    public h0d h;
-    public h0d n;
-    public final /* synthetic */ i0d r;
+public final class f0d extends EditTextBoldCursor {
+    public final um N1;
+    public final um O1;
+    public float P1;
+    public float Q1;
+    public final /* synthetic */ j0d R1;
 
-    public f0d(i0d i0dVar, String str, boolean z, boolean z2) {
-        this.r = i0dVar;
-        this.a = str;
-        this.b = z ? i0dVar.Q : "";
-        this.c = z2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f0d(j0d j0dVar, Context context) {
+        super(context);
+        this.R1 = j0dVar;
+        this.N1 = new um(180L, this, k63.h);
+        this.O1 = new um(320L, this, j0d.T);
+        this.P1 = 1.0f;
     }
 
-    public final int a() {
-        return Math.round((i0d.T.getInterpolation(this.r.J) * (this.f - r0)) + this.e);
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
+        gradientDrawable.setCornerRadius(pl.O(1.5f));
+        int lineBaseline = getLayout().getLineBaseline(0);
+        Rect bounds = gradientDrawable.getBounds();
+        float f = lineBaseline;
+        int round = Math.round(((bounds.top - lineBaseline) * this.P1) + f);
+        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.P1) + f);
+        int i = bounds.left;
+        int width = bounds.width();
+        if (this.Q1 > 0.0f) {
+            float f2 = i;
+            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.Q1) + f2);
+        }
+        gradientDrawable.setBounds(i, round, width + i, round2);
+        gradientDrawable.draw(canvas);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        Canvas canvas2;
-        Paint paint2;
-        int i6;
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0082  */
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, ew3, android.widget.TextView, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        float lineLeft;
+        int size;
+        Editable text = getText();
+        int max = Math.max(TextUtils.indexOf((CharSequence) text, '.'), TextUtils.indexOf((CharSequence) text, ','));
+        int i = 0;
+        this.P1 = this.N1.e(false, (max < 0 || getSelectionStart() <= max) ? 1.0f : 0.6363636f);
+        this.Q1 = this.O1.d(length() == 0);
+        super.onDraw(canvas);
+        j0d j0dVar = this.R1;
+        if (j0dVar.J >= 1.0f) {
+            return;
+        }
+        TextPaint paint = getPaint();
         float textSize = paint.getTextSize();
-        if (this.c) {
-            paint.setTextSize((28.0f * textSize) / 44.0f);
+        float compoundPaddingLeft = getCompoundPaddingLeft();
+        if (length() != 0) {
+            if (getLayout() != null) {
+                lineLeft = getLayout().getLineLeft(0);
+            }
+            float f = compoundPaddingLeft;
+            int baseline = getBaseline();
+            ArrayList arrayList = j0dVar.M;
+            size = arrayList.size();
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                h0d h0dVar = (h0d) obj;
+                paint.setTextSize(h0dVar.b ? (28.0f * textSize) / 44.0f : textSize);
+                h0dVar.c.b(canvas, paint, h0dVar.a, f, baseline);
+            }
+            paint.setTextSize(textSize);
         }
-        float f2 = f - this.d;
-        h0d h0dVar = this.n;
-        if (h0dVar != null) {
-            paint2 = paint;
-            i6 = i4;
-            canvas2 = canvas;
-            h0dVar.b(canvas2, paint2, this.b, f2, i6);
-        } else {
-            canvas2 = canvas;
-            paint2 = paint;
-            i6 = i4;
+        lineLeft = getScrollX() + j0dVar.O;
+        compoundPaddingLeft += lineLeft;
+        float f2 = compoundPaddingLeft;
+        int baseline2 = getBaseline();
+        ArrayList arrayList2 = j0dVar.M;
+        size = arrayList2.size();
+        while (i < size) {
         }
-        this.h.b(canvas2, paint2, this.a, f2, i6);
-        paint2.setTextSize(textSize);
+        paint.setTextSize(textSize);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
+    @Override // ew3, android.widget.TextView
+    public final void onSelectionChanged(int i, int i2) {
+        super.onSelectionChanged(i, i2);
+        if (i != i2) {
+            this.R1.b();
         }
-        return a();
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() == 0) {
+            this.R1.b();
+            this.O1.a(length() == 0);
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

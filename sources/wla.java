@@ -1,55 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class wla extends kp {
-    public final /* synthetic */ ula c;
-    public final /* synthetic */ toa d;
+import android.content.Context;
 
-    public wla(toa toaVar, ula ulaVar) {
-        this.d = toaVar;
-        this.c = ulaVar;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class wla extends pna {
+    public final /* synthetic */ uoa Q;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wla(uoa uoaVar, Context context) {
+        super(context);
+        this.Q = uoaVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x003a, code lost:
-    
-        if (r4.getAdapter().d(r9) != 2) goto L11;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x0020, code lost:
-    
-        if (r4.d(r9) == 2) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:5:0x003c, code lost:
-    
-        r1 = 1;
-     */
-    @Override // kp
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int i(int i) {
-        toa toaVar = this.d;
-        int[] iArr = toaVar.p1;
-        ina inaVar = toaVar.R;
-        ula ulaVar = this.c;
-        int i2 = iArr[toa.j0(ulaVar.F) ? 1 : 0];
-        rc9 adapter = ulaVar.h.getAdapter();
-        zma zmaVar = toaVar.K;
-        if (adapter != zmaVar) {
-            int x1 = toaVar.x1(ulaVar.h.getAdapter());
-            xla xlaVar = ulaVar.h;
-            if (x1 == -1) {
-                if (xlaVar.getAdapter() != inaVar) {
-                    i2 = ulaVar.x.J;
-                } else if (ulaVar.h.getAdapter() == inaVar && toaVar.w1[5].a.isEmpty()) {
-                    i2 = ulaVar.x.J;
-                } else {
-                    vla vlaVar = ulaVar.x;
-                    vlaVar.z1();
-                    i2 = vlaVar.R.get(i);
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        pna pnaVar;
+        float translationX = getTranslationX();
+        super.setTranslationX(f);
+        uoa uoaVar = this.Q;
+        pna[] pnaVarArr = uoaVar.n0;
+        if (pnaVarArr[0] == this) {
+            float f2 = translationX - f;
+            f25 f25Var = uoaVar.j2;
+            if (f25Var != null) {
+                float f3 = uoaVar.k2 + f2;
+                uoaVar.k2 = f3;
+                int i = (int) f3;
+                if (i != 0) {
+                    uoaVar.k2 = f3 - i;
+                    f25Var.h(i, 0);
                 }
             }
         }
-        return Math.min(i2, ulaVar.x.J);
+        if (uoaVar.j1 && (pnaVar = pnaVarArr[0]) == this) {
+            float abs = Math.abs(pnaVar.getTranslationX()) / pnaVarArr[0].getMeasuredWidth();
+            uoaVar.k1(abs, pnaVarArr[1].F);
+            if (uoaVar.s()) {
+                byte b = uoaVar.A0;
+                if (b == 2) {
+                    uoaVar.r0 = 1.0f - abs;
+                } else if (b == 1) {
+                    uoaVar.r0 = abs;
+                }
+                uoaVar.P1(abs);
+                float W = uoaVar.W(abs);
+                uoaVar.s0 = W;
+                uoaVar.u0.setVisibility((W == 0.0f || !uoaVar.s() || uoaVar.n0()) ? 4 : 0);
+            } else {
+                uoaVar.r0 = 0.0f;
+            }
+            uoaVar.L1(false);
+        }
+        uoaVar.D();
+        vl3 vl3Var = uoaVar.S0;
+        if (vl3Var != null) {
+            vl3Var.setTranslationY(uoaVar.Q1);
+        }
     }
 }

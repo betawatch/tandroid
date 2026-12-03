@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class qmf {
     public final iff a;
@@ -9,11 +9,11 @@ public final class qmf {
     public final epd d;
     public final epd e;
 
-    public /* synthetic */ qmf(rn2 rn2Var) {
-        this.a = (iff) rn2Var.b;
-        this.b = (yef) rn2Var.c;
-        this.c = (vnf) rn2Var.d;
-        this.d = (epd) rn2Var.e;
-        this.e = (epd) rn2Var.f;
+    public /* synthetic */ qmf(sn2 sn2Var) {
+        this.a = (iff) sn2Var.b;
+        this.b = (yef) sn2Var.c;
+        this.c = (vnf) sn2Var.d;
+        this.d = (epd) sn2Var.e;
+        this.e = (epd) sn2Var.f;
     }
 }

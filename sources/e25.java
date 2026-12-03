@@ -1,18 +1,23 @@
 // default package
 
-import android.graphics.Canvas;
 import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public interface e25 {
-    int a();
+public final class e25 {
+    public final View a;
+    public final u15 b;
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public final RectF e = new RectF();
+    public final RectF f = new RectF();
+    public final RectF g = new RectF();
+    public boolean h;
+    public boolean i;
 
-    void d(float f, float f2, int i, Canvas canvas, RectF rectF);
-
-    int f();
-
-    int g();
-
-    boolean h();
+    public e25(View view, u15 u15Var) {
+        this.a = view;
+        this.b = u15Var;
+    }
 }

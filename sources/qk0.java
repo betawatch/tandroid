@@ -1,141 +1,105 @@
 // default package
 
-import android.util.SparseArray;
-import java.lang.reflect.Array;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class qk0 implements sz0 {
-    public final /* synthetic */ byte a = 2;
+public final class qk0 implements Cloneable {
+    public int a;
     public int b;
     public int c;
-    public final Object d;
+    public int[] d;
 
-    public qk0(xl7 xl7Var, cr4 cr4Var) {
-        c38 c38Var = xl7Var.e;
-        this.d = c38Var;
-        c38Var.N(12);
-        int E = c38Var.E();
-        if ("audio/raw".equals(cr4Var.t)) {
-            int u = gic.u(cr4Var.Q) * cr4Var.N;
-            if (E % u != 0) {
-                amd.f("BoxParsers", "Audio sample size mismatch. stsd sample size: " + u + ", stsz sample size: " + E);
-                E = u;
-            }
+    public qk0(int i, int i2) {
+        if (i < 1 || i2 < 1) {
+            pf6.i("Both dimensions must be greater than 0");
+            throw null;
         }
-        this.b = E == 0 ? -1 : E;
-        this.c = c38Var.E();
+        this.a = i;
+        this.b = i2;
+        int i3 = (i + 31) / 32;
+        this.c = i3;
+        this.d = new int[i3 * i2];
     }
 
-    @Override // sz0
-    public final int a() {
-        return this.b;
+    public final void a(int i, int i2) {
+        int i3 = (i / 32) + (i2 * this.c);
+        int[] iArr = this.d;
+        iArr[i3] = iArr[i3] ^ (1 << (i & 31));
     }
 
-    @Override // sz0
-    public final int b() {
-        return this.c;
+    public final boolean b(int i, int i2) {
+        return ((this.d[(i / 32) + (i2 * this.c)] >>> (i & 31)) & 1) != 0;
     }
 
-    @Override // sz0
-    public final int c() {
-        int i = this.b;
-        return i == -1 ? ((c38) this.d).E() : i;
+    public final void c(int i, int i2) {
+        int i3 = (i / 32) + (i2 * this.c);
+        int[] iArr = this.d;
+        iArr[i3] = iArr[i3] | (1 << (i & 31));
     }
 
-    public final int d() {
-        return ((((byte[]) this.d).length - this.b) << 3) - this.c;
-    }
-
-    public final byte e(int i, int i2) {
-        return ((byte[][]) this.d)[i2][i];
-    }
-
-    public final int f(int i) {
-        byte[] bArr = (byte[]) this.d;
-        int i2 = 0;
-        if (i < 1 || i > 32 || i > d()) {
-            nf6.i(String.valueOf(i));
-            return 0;
-        }
+    public final Object clone() {
+        int i = this.a;
+        int i2 = this.b;
         int i3 = this.c;
-        if (i3 > 0) {
-            int i4 = 8 - i3;
-            int min = Math.min(i, i4);
-            int i5 = i4 - min;
-            int i6 = (ds7.d4 >> (8 - min)) << i5;
-            int i7 = this.b;
-            int i8 = (bArr[i7] & i6) >> i5;
-            i -= min;
-            int i9 = this.c + min;
-            this.c = i9;
-            if (i9 == 8) {
-                this.c = 0;
-                this.b = i7 + 1;
-            }
-            i2 = i8;
-        }
-        if (i <= 0) {
-            return i2;
-        }
-        while (i >= 8) {
-            int i10 = this.b;
-            i2 = (i2 << 8) | (bArr[i10] & 255);
-            this.b = i10 + 1;
-            i -= 8;
-        }
-        if (i <= 0) {
-            return i2;
-        }
-        int i11 = 8 - i;
-        int i12 = (i2 << i) | ((bArr[this.b] & ((ds7.d4 >> i11) << i11)) >> i11);
-        this.c += i;
-        return i12;
+        int[] iArr = (int[]) this.d.clone();
+        qk0 qk0Var = new qk0();
+        qk0Var.a = i;
+        qk0Var.b = i2;
+        qk0Var.c = i3;
+        qk0Var.d = iArr;
+        return qk0Var;
     }
 
-    public final void g(int i, int i2, int i3) {
-        ((byte[][]) this.d)[i2][i] = (byte) i3;
+    public final void d(int i, int i2, int i3, int i4) {
+        if (i2 < 0 || i < 0) {
+            pf6.i("Left and top must be nonnegative");
+            return;
+        }
+        if (i4 < 1 || i3 < 1) {
+            pf6.i("Height and width must be at least 1");
+            return;
+        }
+        int i5 = i3 + i;
+        int i6 = i4 + i2;
+        if (i6 > this.b || i5 > this.a) {
+            pf6.i("The region must fit inside the matrix");
+            return;
+        }
+        while (i2 < i6) {
+            int i7 = this.c * i2;
+            for (int i8 = i; i8 < i5; i8++) {
+                int[] iArr = this.d;
+                int i9 = (i8 / 32) + i7;
+                iArr[i9] = iArr[i9] | (1 << (i8 & 31));
+            }
+            i2++;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof qk0)) {
+            return false;
+        }
+        qk0 qk0Var = (qk0) obj;
+        return this.a == qk0Var.a && this.b == qk0Var.b && this.c == qk0Var.c && Arrays.equals(this.d, qk0Var.d);
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        return Arrays.hashCode(this.d) + (((((((i * 31) + i) * 31) + this.b) * 31) + this.c) * 31);
     }
 
     public final String toString() {
-        switch (this.a) {
-            case 2:
-                int i = this.b;
-                int i2 = this.c;
-                StringBuilder sb = new StringBuilder(((i << 1) * i2) + 2);
-                for (int i3 = 0; i3 < i2; i3++) {
-                    byte[] bArr = ((byte[][]) this.d)[i3];
-                    for (int i4 = 0; i4 < i; i4++) {
-                        byte b = bArr[i4];
-                        if (b == 0) {
-                            sb.append(" 0");
-                        } else if (b != 1) {
-                            sb.append("  ");
-                        } else {
-                            sb.append(" 1");
-                        }
-                    }
-                    sb.append('\n');
-                }
-                return sb.toString();
-            default:
-                return super.toString();
+        int i = this.b;
+        int i2 = this.a;
+        StringBuilder sb = new StringBuilder((i2 + 1) * i);
+        for (int i3 = 0; i3 < i; i3++) {
+            for (int i4 = 0; i4 < i2; i4++) {
+                sb.append(b(i4, i3) ? "X " : "  ");
+            }
+            sb.append("\n");
         }
-    }
-
-    public qk0(byte[] bArr) {
-        this.d = bArr;
-    }
-
-    public qk0(int i, int i2, SparseArray sparseArray) {
-        this.b = i;
-        this.c = i2;
-        this.d = sparseArray;
-    }
-
-    public qk0(int i, int i2) {
-        this.d = (byte[][]) Array.newInstance((Class<?>) Byte.TYPE, i2, i);
-        this.b = i;
-        this.c = i2;
+        return sb.toString();
     }
 }

@@ -1,107 +1,272 @@
 // default package
 
-import android.net.Uri;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.app.Activity;
+import android.content.Intent;
+import android.util.Property;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import java.util.HashMap;
-import java.util.Locale;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.messenger.BringAppForegroundService;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class jx3 extends l0e {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ lx3 b;
+public final class jx3 implements w4d {
+    public final /* synthetic */ mx3 a;
 
-    public jx3(lx3 lx3Var, boolean z) {
-        this.b = lx3Var;
-        this.a = z;
+    public jx3(mx3 mx3Var) {
+        this.a = mx3Var;
     }
 
-    @Override // l0e, fy0
-    public final void a() {
-        String valueOf;
-        int intValue;
-        lx3 lx3Var = this.b;
-        RadialProgressView radialProgressView = lx3Var.n1;
-        hx3 hx3Var = lx3Var.h1;
-        y4d y4dVar = lx3Var.i1;
-        if (this.a && lx3Var.i1.g(lx3Var.A1, null, null, lx3Var.y1, true)) {
-            radialProgressView.setVisibility(4);
-            hx3Var.setVisibility(4);
-            y4dVar.setVisibility(0);
+    @Override // w4d
+    public final void a(boolean z, s4d s4dVar, float f, boolean z2) {
+        if (!z) {
+            if (a.x) {
+                try {
+                    this.a.o1.startService(new Intent(a.b, (Class<?>) BringAppForegroundService.class));
+                } catch (Throwable th) {
+                    ve4.g(th, true);
+                }
+            }
+            mx3 mx3Var = this.a;
+            if (z2) {
+                mx3Var.setOnShowListener(mx3Var.H1);
+                jb9 B0 = this.a.B0(false, f);
+                TextureView textureView = this.a.i1.getTextureView();
+                ImageView textureImageView = this.a.i1.getTextureImageView();
+                float f2 = B0.c / textureView.getLayoutParams().width;
+                textureImageView.setScaleX(f2);
+                textureImageView.setScaleY(f2);
+                textureImageView.setTranslationX(B0.a);
+                textureImageView.setTranslationY(B0.b);
+                textureView.setScaleX(f2);
+                textureView.setScaleY(f2);
+                textureView.setTranslationX(B0.a);
+                textureView.setTranslationY(B0.b);
+            } else {
+                mx3Var.y0();
+            }
+            mx3 mx3Var2 = this.a;
+            mx3Var2.d0 = true;
+            mx3Var2.show();
+            if (z2) {
+                mx3 mx3Var3 = this.a;
+                mx3Var3.F1 = 4;
+                mx3Var3.Y.setAlpha(1);
+                this.a.b.setTranslationY(pl.M(10.0f) + r0.getMeasuredHeight());
+                return;
+            }
             return;
         }
-        radialProgressView.setVisibility(0);
-        hx3Var.setVisibility(0);
-        lx3Var.p1.setVisibility(0);
-        lx3Var.q1.setVisibility(4);
-        hx3Var.setKeepScreenOn(true);
-        y4dVar.setVisibility(4);
-        y4dVar.getControlsView().setVisibility(4);
-        y4dVar.getTextureView().setVisibility(4);
-        if (y4dVar.getTextureImageView() != null) {
-            y4dVar.getTextureImageView().setVisibility(4);
+        mx3 mx3Var4 = this.a;
+        if (mx3Var4.o1 != null) {
+            try {
+                mx3Var4.b.setSystemUiVisibility(0);
+                mx3 mx3Var5 = this.a;
+                int i = mx3Var5.B1;
+                if (i != -2) {
+                    mx3Var5.o1.setRequestedOrientation(i);
+                }
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
         }
-        lx3Var.i1.g(null, null, null, null, false);
+        if (this.a.k1.getVisibility() == 0) {
+            this.a.b.setTranslationY(pl.M(10.0f) + r0.getMeasuredHeight());
+            this.a.Y.setAlpha(0);
+        }
+        this.a.setOnShowListener(null);
+        mx3 mx3Var6 = this.a;
+        if (!z2) {
+            if (mx3Var6.k1.getVisibility() == 0) {
+                this.a.k1.setAlpha(1.0f);
+                this.a.k1.setVisibility(4);
+            }
+            s4dVar.run();
+            this.a.E();
+            return;
+        }
+        TextureView textureView2 = mx3Var6.i1.getTextureView();
+        View controlsView = this.a.i1.getControlsView();
+        ImageView textureImageView2 = this.a.i1.getTextureImageView();
+        jb9 B02 = this.a.B0(true, f);
+        float width = B02.c / textureView2.getWidth();
+        AnimatorSet animatorSet = new AnimatorSet();
+        Property property = View.SCALE_X;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textureImageView2, (Property<ImageView, Float>) property, width);
+        Property property2 = View.SCALE_Y;
+        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textureImageView2, (Property<ImageView, Float>) property2, width);
+        Property property3 = View.TRANSLATION_X;
+        ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(textureImageView2, (Property<ImageView, Float>) property3, B02.a);
+        Property property4 = View.TRANSLATION_Y;
+        ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(textureImageView2, (Property<ImageView, Float>) property4, B02.b);
+        ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(textureView2, (Property<TextureView, Float>) property, width);
+        ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(textureView2, (Property<TextureView, Float>) property2, width);
+        ObjectAnimator ofFloat7 = ObjectAnimator.ofFloat(textureView2, (Property<TextureView, Float>) property3, B02.a);
+        ObjectAnimator ofFloat8 = ObjectAnimator.ofFloat(textureView2, (Property<TextureView, Float>) property4, B02.b);
+        ObjectAnimator ofFloat9 = ObjectAnimator.ofFloat(this.a.b, (Property<ViewGroup, Float>) property4, pl.M(10.0f) + r2.getMeasuredHeight());
+        ObjectAnimator ofInt = ObjectAnimator.ofInt(this.a.Y, go.d, 0);
+        FrameLayout frameLayout = this.a.k1;
+        Property property5 = View.ALPHA;
+        animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4, ofFloat5, ofFloat6, ofFloat7, ofFloat8, ofFloat9, ofInt, ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) property5, 0.0f), ObjectAnimator.ofFloat(controlsView, (Property<View, Float>) property5, 0.0f));
+        animatorSet.setInterpolator(new DecelerateInterpolator());
+        animatorSet.setDuration(250L);
+        animatorSet.addListener(new v5(this, s4dVar, (byte) 19));
+        animatorSet.start();
+    }
+
+    @Override // w4d
+    public final TextureView b(View view, boolean z, float f, int i, boolean z2) {
+        mx3 mx3Var = this.a;
+        Activity activity = mx3Var.o1;
+        FrameLayout frameLayout = mx3Var.k1;
+        if (!z) {
+            frameLayout.setVisibility(4);
+            mx3Var.C1 = false;
+            if (activity == null) {
+                return null;
+            }
+            try {
+                mx3Var.b.setSystemUiVisibility(0);
+                activity.setRequestedOrientation(mx3Var.B1);
+                return null;
+            } catch (Exception e) {
+                ve4.g(e, true);
+                return null;
+            }
+        }
+        frameLayout.setVisibility(0);
+        frameLayout.setAlpha(1.0f);
+        frameLayout.addView(mx3Var.i1.getAspectRatioView());
+        mx3Var.D1 = false;
+        mx3Var.C1 = z2;
+        if (activity == null) {
+            return null;
+        }
+        try {
+            mx3Var.B1 = activity.getRequestedOrientation();
+            if (z2) {
+                if (((WindowManager) activity.getSystemService("window")).getDefaultDisplay().getRotation() == 3) {
+                    activity.setRequestedOrientation(8);
+                } else {
+                    activity.setRequestedOrientation(0);
+                }
+            }
+            mx3Var.b.setSystemUiVisibility(1028);
+            return null;
+        } catch (Exception e2) {
+            ve4.g(e2, true);
+            return null;
+        }
+    }
+
+    @Override // w4d
+    public final void c() {
+        mx3 mx3Var = this.a;
+        if (mx3Var.i1.f()) {
+            mx3Var.E();
+        }
+    }
+
+    @Override // w4d
+    public final void e() {
+        mx3 mx3Var = this.a;
+        ix3 ix3Var = mx3Var.h1;
+        ix3Var.setVisibility(0);
+        mx3Var.p1.setVisibility(0);
+        mx3Var.q1.setVisibility(4);
+        ix3Var.setKeepScreenOn(true);
+        z4d z4dVar = mx3Var.i1;
+        z4dVar.setVisibility(4);
+        z4dVar.getControlsView().setVisibility(4);
+        z4dVar.getTextureView().setVisibility(4);
+        if (z4dVar.getTextureImageView() != null) {
+            z4dVar.getTextureImageView().setVisibility(4);
+        }
+        mx3Var.i1.g(null, null, null, null, false);
         HashMap hashMap = new HashMap();
         hashMap.put("Referer", "messenger.telegram.org");
         try {
-            String youtubeId = y4dVar.getYoutubeId();
-            if (youtubeId == null) {
-                hx3Var.loadUrl(lx3Var.A1, hashMap);
-                return;
-            }
-            lx3Var.m1.setVisibility(0);
-            lx3Var.t1 = true;
-            hx3Var.addJavascriptInterface(new kx3(lx3Var), "YoutubeProxy");
-            String str = lx3Var.y1;
-            if (str != null) {
-                try {
-                    Uri parse = Uri.parse(str);
-                    int i = lx3Var.G1;
-                    valueOf = i > 0 ? String.valueOf(i) : null;
-                    if (valueOf == null && (valueOf = parse.getQueryParameter("t")) == null) {
-                        valueOf = parse.getQueryParameter("time_continue");
-                    }
-                } catch (Exception e) {
-                    ue4.g(e, true);
-                }
-                if (valueOf != null) {
-                    if (valueOf.contains("m")) {
-                        String[] split = valueOf.split("m");
-                        intValue = (Utilities.z(split[0]).intValue() * 60) + Utilities.z(split[1]).intValue();
-                    } else {
-                        intValue = Utilities.z(valueOf).intValue();
-                    }
-                    lx3Var.h1.loadDataWithBaseURL("https://messenger.telegram.org/", String.format(Locale.US, "<!DOCTYPE html><html><head><style>body { margin: 0; width:100%%; height:100%%;  background-color:#000; }html { width:100%%; height:100%%; background-color:#000; }.embed-container iframe,.embed-container object,   .embed-container embed {       position: absolute;       top: 0;       left: 0;       width: 100%% !important;       height: 100%% !important;   }   </style></head><body>   <div class=\"embed-container\">       <div id=\"player\"></div>   </div>   <script src=\"https://www.youtube.com/iframe_api\"></script>   <script>   var player;   var observer;   var videoEl;   var playing;   var posted = false;   YT.ready(function() {       player = new YT.Player(\"player\", {                              \"width\" : \"100%%\",                              \"events\" : {                              \"onReady\" : \"onReady\",                              \"onError\" : \"onError\",                              \"onStateChange\" : \"onStateChange\",                              },                              \"videoId\" : \"%1$s\",                              \"height\" : \"100%%\",                              \"playerVars\" : {                              \"start\" : %2$d,                              \"rel\" : 1,                              \"showinfo\" : 0,                              \"modestbranding\" : 0,                              \"iv_load_policy\" : 3,                              \"autohide\" : 1,                              \"autoplay\" : 1,                              \"cc_load_policy\" : 1,                              \"playsinline\" : 1,                              \"controls\" : 1                              }                            });        player.setSize(window.innerWidth, window.innerHeight);    });    function hideControls() {        playing = !videoEl.paused;       videoEl.controls = 0;       observer.observe(videoEl, {attributes: true});    }    function showControls() {        playing = !videoEl.paused;       observer.disconnect();       videoEl.controls = 1;    }    function onError(event) {       if (!posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onStateChange(event) {       if (event.data == YT.PlayerState.PLAYING && !posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onReady(event) {       player.playVideo();    }    window.onresize = function() {       player.setSize(window.innerWidth, window.innerHeight);       player.playVideo();    }    </script></body></html>", youtubeId, Integer.valueOf(intValue)), "text/html", "UTF-8", "https://youtube.com");
-                }
-            }
-            intValue = 0;
-            lx3Var.h1.loadDataWithBaseURL("https://messenger.telegram.org/", String.format(Locale.US, "<!DOCTYPE html><html><head><style>body { margin: 0; width:100%%; height:100%%;  background-color:#000; }html { width:100%%; height:100%%; background-color:#000; }.embed-container iframe,.embed-container object,   .embed-container embed {       position: absolute;       top: 0;       left: 0;       width: 100%% !important;       height: 100%% !important;   }   </style></head><body>   <div class=\"embed-container\">       <div id=\"player\"></div>   </div>   <script src=\"https://www.youtube.com/iframe_api\"></script>   <script>   var player;   var observer;   var videoEl;   var playing;   var posted = false;   YT.ready(function() {       player = new YT.Player(\"player\", {                              \"width\" : \"100%%\",                              \"events\" : {                              \"onReady\" : \"onReady\",                              \"onError\" : \"onError\",                              \"onStateChange\" : \"onStateChange\",                              },                              \"videoId\" : \"%1$s\",                              \"height\" : \"100%%\",                              \"playerVars\" : {                              \"start\" : %2$d,                              \"rel\" : 1,                              \"showinfo\" : 0,                              \"modestbranding\" : 0,                              \"iv_load_policy\" : 3,                              \"autohide\" : 1,                              \"autoplay\" : 1,                              \"cc_load_policy\" : 1,                              \"playsinline\" : 1,                              \"controls\" : 1                              }                            });        player.setSize(window.innerWidth, window.innerHeight);    });    function hideControls() {        playing = !videoEl.paused;       videoEl.controls = 0;       observer.observe(videoEl, {attributes: true});    }    function showControls() {        playing = !videoEl.paused;       observer.disconnect();       videoEl.controls = 1;    }    function onError(event) {       if (!posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onStateChange(event) {       if (event.data == YT.PlayerState.PLAYING && !posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onReady(event) {       player.playVideo();    }    window.onresize = function() {       player.setSize(window.innerWidth, window.innerHeight);       player.playVideo();    }    </script></body></html>", youtubeId, Integer.valueOf(intValue)), "text/html", "UTF-8", "https://youtube.com");
-        } catch (Exception e2) {
-            ue4.g(e2, true);
+            ix3Var.loadUrl(mx3Var.A1, hashMap);
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 
-    @Override // l0e, fy0
-    public final boolean b() {
-        lx3 lx3Var = this.b;
-        y4d y4dVar = lx3Var.i1;
-        boolean z = y4dVar.U;
+    @Override // w4d
+    public final TextureView f(View view, boolean z, int i, int i2, boolean z2) {
+        mx3 mx3Var = this.a;
+        z4d z4dVar = mx3Var.i1;
+        int[] iArr = mx3Var.u1;
         if (z) {
-            if (z) {
-                y4dVar.U = false;
-                y4dVar.m();
-                y4dVar.l(false);
+            view.setTranslationY(0.0f);
+            TextureView textureView = new TextureView(mx3Var.o1);
+            mx3Var.E0(textureView, i, i2);
+            return textureView;
+        }
+        if (!z2) {
+            mx3Var.b.setTranslationY(0.0f);
+            return null;
+        }
+        mx3Var.E1 = true;
+        z4dVar.getAspectRatioView().getLocationInWindow(iArr);
+        iArr[0] = iArr[0] - mx3Var.M();
+        iArr[1] = (int) (iArr[1] - mx3Var.b.getTranslationY());
+        TextureView textureView2 = z4dVar.getTextureView();
+        ImageView textureImageView = z4dVar.getTextureImageView();
+        AnimatorSet animatorSet = new AnimatorSet();
+        Property property = View.SCALE_X;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textureImageView, (Property<ImageView, Float>) property, 1.0f);
+        Property property2 = View.SCALE_Y;
+        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textureImageView, (Property<ImageView, Float>) property2, 1.0f);
+        Property property3 = View.TRANSLATION_X;
+        ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(textureImageView, (Property<ImageView, Float>) property3, iArr[0]);
+        Property property4 = View.TRANSLATION_Y;
+        animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ObjectAnimator.ofFloat(textureImageView, (Property<ImageView, Float>) property4, iArr[1]), ObjectAnimator.ofFloat(textureView2, (Property<TextureView, Float>) property, 1.0f), ObjectAnimator.ofFloat(textureView2, (Property<TextureView, Float>) property2, 1.0f), ObjectAnimator.ofFloat(textureView2, (Property<TextureView, Float>) property3, iArr[0]), ObjectAnimator.ofFloat(textureView2, (Property<TextureView, Float>) property4, iArr[1]), ObjectAnimator.ofFloat(mx3Var.b, (Property<ViewGroup, Float>) property4, 0.0f), ObjectAnimator.ofInt(mx3Var.Y, go.d, 51));
+        animatorSet.setInterpolator(new DecelerateInterpolator());
+        animatorSet.setDuration(250L);
+        animatorSet.addListener(new fi2(this, (byte) 17));
+        animatorSet.start();
+        return null;
+    }
+
+    @Override // w4d
+    public final void g(z4d z4dVar, boolean z) {
+        Activity activity = this.a.o1;
+        if (z) {
+            try {
+                activity.getWindow().addFlags(128);
+                return;
+            } catch (Exception e) {
+                ve4.g(e, true);
+                return;
             }
-            return false;
         }
         try {
-            lx3Var.o1.getWindow().clearFlags(128);
-            return true;
-        } catch (Exception e) {
-            ue4.g(e, true);
-            return true;
+            activity.getWindow().clearFlags(128);
+        } catch (Exception e2) {
+            ve4.g(e2, true);
         }
+    }
+
+    @Override // w4d
+    public final ViewGroup h() {
+        return this.a.c;
+    }
+
+    @Override // w4d
+    public final boolean i() {
+        return true;
+    }
+
+    @Override // w4d
+    public final void d(float f) {
     }
 }

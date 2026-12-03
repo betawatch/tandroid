@@ -1,33 +1,28 @@
 // default package
 
-import android.util.SparseArray;
+import android.os.Parcel;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class qr2 {
-    public static final qr2 a;
-    public static final /* synthetic */ qr2[] b;
-
-    /* JADX INFO: Fake field, exist only in values array */
-    qr2 EF0;
-
-    static {
-        qr2 qr2Var = new qr2("NOT_SET", 0);
-        qr2 qr2Var2 = new qr2("EVENT_OVERRIDE", 1);
-        a = qr2Var2;
-        b = new qr2[]{qr2Var, qr2Var2};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, qr2Var);
-        sparseArray.put(5, qr2Var2);
+public class qr2 extends RuntimeException {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public qr2(String str, Parcel parcel) {
+        super(r2.toString());
+        int dataPosition = parcel.dataPosition();
+        int dataSize = parcel.dataSize();
+        int length = str.length();
+        StringBuilder sb = new StringBuilder(length + 13 + String.valueOf(dataPosition).length() + 6 + String.valueOf(dataSize).length());
+        sb.append(str);
+        sb.append(" Parcel: pos=");
+        sb.append(dataPosition);
+        sb.append(" size=");
+        sb.append(dataSize);
     }
 
-    public static qr2 valueOf(String str) {
-        return (qr2) Enum.valueOf(qr2.class, str);
-    }
-
-    public static qr2[] values() {
-        return (qr2[]) b.clone();
+    public qr2() {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

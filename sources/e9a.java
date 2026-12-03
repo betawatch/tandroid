@@ -1,28 +1,38 @@
 // default package
 
 import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class e9a extends m89 {
-    public final /* synthetic */ f9a M;
+public final class e9a extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g9a b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e9a(int i, w73 w73Var, f9a f9aVar, Context context) {
-        super(1, i, w73Var, context, false, true);
-        this.M = f9aVar;
+    public /* synthetic */ e9a(g9a g9aVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = g9aVar;
     }
 
-    @Override // m89
-    public final void b(long j) {
-        e Q = LaunchActivity.Q();
-        if (Q == null) {
-            return;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        g9a g9aVar = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(g9aVar.d.e), TLObject.FLAG_30));
+                break;
+            default:
+                k9a k9aVar = g9aVar.d;
+                int i3 = k9aVar.y.J;
+                if (i3 >= k9aVar.r.getPaddingTop() && !k9aVar.S) {
+                    i3 = 0;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30));
+                break;
         }
-        gib createOverlayStoryViewer = Q.createOverlayStoryViewer();
-        createOverlayStoryViewer.getClass();
-        createOverlayStoryViewer.H(getContext(), j, ecb.a(this.M.d.r));
     }
 }

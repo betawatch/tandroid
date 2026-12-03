@@ -1,10 +1,44 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ComposeShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public abstract class ts2 {
-    public static final PorterDuffXfermode a = new PorterDuffXfermode(PorterDuff.Mode.SRC);
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class ts2 extends qs2 {
+    public final dia d;
+    public final dia e;
+
+    public ts2() {
+        super((byte) 0);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.d = new dia(tileMode);
+        this.e = new dia(tileMode);
+    }
+
+    @Override // f2d
+    public final void F(Canvas canvas, t1d t1dVar) {
+        Paint paint = (Paint) this.a;
+        boolean f = f(t1dVar.k, t1dVar);
+        Bitmap bitmap = t1dVar.h;
+        dia diaVar = this.d;
+        boolean c = f | diaVar.c(bitmap);
+        Bitmap d = t1dVar.d();
+        dia diaVar2 = this.e;
+        boolean c2 = c | diaVar2.c(d);
+        BitmapShader bitmapShader = diaVar.d;
+        Matrix matrix = t1dVar.c;
+        bitmapShader.setLocalMatrix(matrix);
+        diaVar2.d.setLocalMatrix(matrix);
+        if (c2 || paint.getShader() == null) {
+            paint.setShader(new ComposeShader(diaVar.d, new ComposeShader(diaVar2.d, ((dia) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
+        }
+        c(canvas, t1dVar);
+    }
 }

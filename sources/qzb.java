@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class qzb extends ey5 {
+public final class qzb extends gy5 {
     public final StringBuilder e;
     public final StringBuilder f;
     public final StringBuilder g;
@@ -14,11 +14,11 @@ public final class qzb extends ey5 {
         this.g = new StringBuilder();
     }
 
-    @Override // ey5
-    public final ey5 s() {
-        ey5.t(this.e);
-        ey5.t(this.f);
-        ey5.t(this.g);
+    @Override // gy5
+    public final gy5 s() {
+        gy5.t(this.e);
+        gy5.t(this.f);
+        gy5.t(this.g);
         return this;
     }
 }

@@ -1,39 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kt1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lt1 b;
+public final class kt1 implements ij7 {
+    public final /* synthetic */ cw1 a;
 
-    public /* synthetic */ kt1(lt1 lt1Var, byte b) {
-        this.a = b;
-        this.b = lt1Var;
+    public kt1(cw1 cw1Var) {
+        this.a = cw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        lt1 lt1Var = this.b;
-        switch (b) {
-            case 0:
-                ns1 ns1Var = lt1Var.I.a0;
-                if (ns1Var != null) {
-                    ns1Var.o1();
-                    break;
-                }
-                break;
-            default:
-                ns1 ns1Var2 = lt1Var.I.a0;
-                if (ns1Var2 != null) {
-                    ns1Var2.U0 = false;
-                    oz1 oz1Var = ns1Var2.V0;
-                    if (oz1Var != null) {
-                        oz1Var.s(false);
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // ij7
+    public final void a(int i) {
+        this.a.l8(i);
     }
 }

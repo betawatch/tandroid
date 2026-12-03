@@ -3,32 +3,32 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ac extends aec {
+public final class ac extends bec {
     static {
-        aec.h(new ac());
+        bec.h(new ac());
     }
 
-    public static bec i(int i, String str, String str2) {
-        bec L = bec.L(ac.class);
+    public static cec i(int i, String str, String str2) {
+        cec L = cec.L(ac.class);
         L.k = i;
         L.m = str;
         L.n = str2;
         return L;
     }
 
-    @Override // aec
-    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
-        ((bc) view).a(becVar.k, becVar.m, becVar.n);
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        ((bc) view).a(cecVar.k, cecVar.m, cecVar.n);
     }
 
-    @Override // aec
-    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
-        return new bc(rtbVar, context, false);
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new bc(stbVar, context, false);
     }
 
-    @Override // aec
+    @Override // bec
     public final boolean f() {
         return false;
     }

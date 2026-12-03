@@ -1,22 +1,43 @@
 // default package
 
-import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class yma extends yja {
-    public final /* synthetic */ e Q2;
+public final class yma implements qka {
+    public final /* synthetic */ uoa a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yma(Context context, String str, String str2, rtb rtbVar, e eVar) {
-        super(context, null, str, false, str2, false, rtbVar);
-        this.Q2 = eVar;
+    public yma(uoa uoaVar) {
+        this.a = uoaVar;
     }
 
-    @Override // yja
-    public final void G0(zl6 zl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        ol.e3(new p49(this.Q2, zl6Var, i, (byte) 9), 100L);
+    @Override // qka
+    public final void a(TLRPC.WebPage webPage, u87 u87Var) {
+        uoa uoaVar = this.a;
+        mx3.D0(uoaVar.y1, u87Var, uoaVar.u1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
+    }
+
+    @Override // qka
+    public final boolean b() {
+        return !this.a.F1;
+    }
+
+    @Override // qka
+    public final void c(String str, boolean z) {
+        uoa uoaVar = this.a;
+        e eVar = uoaVar.y1;
+        if (!z) {
+            uoaVar.c1(str);
+            return;
+        }
+        ly0 i = op8.i(eVar.getParentActivity(), false, 1, null);
+        i.O = str;
+        i.P = false;
+        CharSequence[] charSequenceArr = {qf6.M0(2131747531, "Open"), qf6.M0(2131751724, "Copy")};
+        wh whVar = new wh((Object) this, (Object) str, (byte) 13);
+        i.L = charSequenceArr;
+        i.K = whVar;
+        eVar.showDialog(i);
     }
 }

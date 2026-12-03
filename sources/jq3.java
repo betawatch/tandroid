@@ -1,285 +1,263 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Locale;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import android.text.Editable;
+import android.view.inputmethod.BaseInputConnection;
+import android.widget.EditText;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class jq3 {
-    public static final HashSet h = new HashSet(Arrays.asList("a", "an", "and", "the", "but", "so", "or", "to", "of", "in", "on", "at", "for", "with", "it", "it's", "that", "this", "these", "those", "then", "than", "also", "because", "which", "who", "if", "when", "while", "just", "like", "is", "are", "was", "were", "be", "been", "we", "you", "they", "he", "she", "my", "our", "your", "their", "his", "her", "not", "as", "what", "how", "why", "where", "there", "here", "now", "do", "does", "did", "have", "has", "had", "will", "would", "can", "could", "should", "maybe", "really", "very", "too", "и", "а", "но", "что", "как", "это", "в", "во", "на", "с", "со", "к", "по", "за", "из", "у", "о", "об", "от", "до", "для", "что-то", "где", "почему", "зачем", "сейчас", "не", "ни", "же", "ли", "бы", "то", "так", "там", "тут", "вот", "ну", "или", "если", "когда", "потому", "чтобы", "мы", "вы", "он", "она", "они", "оно", "ты", "я", "мой", "моя", "мне", "меня", "его", "её", "их", "был", "была", "было", "были", "будет", "уже", "ещё", "еще", "тоже", "очень", "просто", "наверное", "может"));
-    public boolean d;
-    public boolean f;
-    public cc3 g;
-    public final StringBuilder a = new StringBuilder();
-    public String b = "";
-    public String c = "";
-    public int e = -1;
+    public final TextView a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public boolean g;
+    public vo3 h;
+    public fq3 i;
+    public iq3 j;
+    public LinearGradient k;
+    public float m;
+    public float f = 0.5f;
+    public final Matrix l = new Matrix();
+    public final p1 n = new p1(this, 25);
 
-    public static String b(String str) {
-        if (str == null) {
-            return "null";
-        }
-        return "<" + str.length() + " chars>";
+    public jq3(TextView textView) {
+        this.a = textView;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x00a5, code lost:
-    
-        r1 = r1 - 1;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static String d(String str, String str2) {
-        if (!str.isEmpty() && !str2.isEmpty()) {
-            ArrayList n = n(str);
-            ArrayList n2 = n(str2);
-            if (!n2.isEmpty()) {
-                if (n.size() >= 2 && l(n2, n, n.size())) {
-                    return e(n.size(), str2);
-                }
-                if (n2.size() >= 3 && n2.size() <= n.size() && n2.size() <= n.size()) {
-                    int size = n.size() - n2.size();
-                    for (int i = 0; i < n2.size(); i++) {
-                        if (((String) n.get(size + i)).equals(n2.get(i))) {
-                        }
-                    }
-                    return "";
-                }
-                int min = Math.min(16, Math.min(n2.size(), n.size()));
-                while (min >= 3) {
-                    for (int i2 = 0; i2 < min; i2++) {
-                        if (!((String) n.get((n.size() - min) + i2)).equals(n2.get(i2))) {
-                            break;
-                        }
-                    }
-                    return e(min, str2);
-                }
+    public static float b(float f) {
+        return f < 0.5f ? zzb.B(f, 4.0f, f, f) : 1.0f - (((float) Math.pow((f * (-2.0f)) + 2.0f, 3.0d)) / 2.0f);
+    }
+
+    public final void a() {
+        Editable editableText = this.a.getEditableText();
+        if (editableText == null) {
+            return;
+        }
+        for (gq3 gq3Var : (gq3[]) editableText.getSpans(0, editableText.length(), gq3.class)) {
+            editableText.removeSpan(gq3Var);
+        }
+        for (hq3 hq3Var : (hq3[]) editableText.getSpans(0, editableText.length(), hq3.class)) {
+            editableText.removeSpan(hq3Var);
+        }
+        for (fq3 fq3Var : (fq3[]) editableText.getSpans(0, editableText.length(), fq3.class)) {
+            editableText.removeSpan(fq3Var);
+        }
+        this.i = null;
+    }
+
+    public final void c(int i, int i2, boolean z) {
+        this.b = i;
+        this.c = i2;
+        this.d = hp3.e(z ? -10777345 : -15374904);
+        this.e = hp3.e(z ? -6128385 : -15823740);
+        this.f = z ? 0.6f : 0.75f;
+        this.k = null;
+    }
+
+    public final void d(Editable editable, int i) {
+        int length = editable.length();
+        int max = Math.max(0, Math.min(i, length));
+        long uptimeMillis = SystemClock.uptimeMillis();
+        Object obj = this.i;
+        if (obj != null) {
+            int spanStart = editable.getSpanStart(obj);
+            if (spanStart >= 0 && spanStart < max) {
+                fq3 fq3Var = new fq3();
+                fq3Var.a = uptimeMillis;
+                editable.setSpan(fq3Var, spanStart, max, 33);
+            }
+            editable.removeSpan(this.i);
+            this.i = null;
+        }
+        for (Object obj2 : (fq3[]) editable.getSpans(0, length, fq3.class)) {
+            int spanStart2 = editable.getSpanStart(obj2);
+            int spanEnd = editable.getSpanEnd(obj2);
+            editable.removeSpan(obj2);
+            if (spanEnd > spanStart2) {
+                editable.setSpan(obj2, spanStart2, spanEnd, 33);
             }
         }
-        return str2;
+        if (max < length) {
+            fq3 fq3Var2 = new fq3();
+            this.i = fq3Var2;
+            editable.setSpan(fq3Var2, max, length, 33);
+        }
+        g();
     }
 
-    public static String e(int i, String str) {
-        String[] split = str.trim().split("\\s+");
-        int i2 = 0;
+    public final void e(int i, int i2, String str) {
+        long j;
+        TextView textView = this.a;
+        Editable editableText = textView.getEditableText();
+        if (editableText == null) {
+            return;
+        }
+        boolean z = false;
+        int max = Math.max(0, Math.min(i, editableText.length()));
+        String charSequence = editableText.subSequence(max, editableText.length()).toString();
+        if (charSequence.equals(str)) {
+            d(editableText, i2 < 0 ? editableText.length() : max + i2);
+            return;
+        }
+        int min = Math.min(charSequence.length(), str.length());
         int i3 = 0;
-        while (i2 < split.length && i3 < i) {
-            if (!j(split[i2]).isEmpty()) {
-                i3++;
-            }
-            i2++;
+        while (i3 < min && charSequence.charAt(i3) == str.charAt(i3)) {
+            i3++;
         }
-        StringBuilder sb = new StringBuilder();
-        while (i2 < split.length) {
-            if (sb.length() > 0) {
-                sb.append(' ');
-            }
-            sb.append(split[i2]);
-            i2++;
-        }
-        return sb.toString();
-    }
-
-    public static String h(String str, String str2) {
-        String trim = str == null ? "" : str.trim();
-        String trim2 = str2 != null ? str2.trim() : "";
-        if (trim.isEmpty()) {
-            return trim2;
-        }
-        if (trim2.isEmpty()) {
-            return trim;
-        }
-        boolean z = true;
-        char charAt = trim.charAt(trim.length() - 1);
-        if (charAt != '.' && charAt != '?' && charAt != '!' && charAt != 8230) {
-            z = false;
-        }
-        int codePointAt = trim2.codePointAt(0);
-        if (z) {
-            if (Character.isLowerCase(codePointAt)) {
-                trim2 = new String(Character.toChars(Character.toUpperCase(codePointAt))).concat(trim2.substring(Character.charCount(codePointAt)));
-            }
-        } else if (Character.isUpperCase(codePointAt)) {
-            int i = 0;
+        String substring = str.substring(i3);
+        int i4 = 0;
+        for (String str2 : charSequence.substring(i3).trim().split("\\s+")) {
+            int length = str2.length();
+            int i5 = 0;
             while (true) {
-                if ((i >= trim2.length() || !Character.isLetter(trim2.charAt(i))) && (i >= trim2.length() || trim2.charAt(i) != '\'')) {
+                if (i5 >= length) {
                     break;
                 }
-                i++;
-            }
-            String substring = trim2.substring(0, i);
-            Locale locale = Locale.ROOT;
-            String lowerCase = substring.toLowerCase(locale);
-            if (trim2.substring(Character.charCount(codePointAt), i).equals(trim2.substring(Character.charCount(codePointAt), i).toLowerCase(locale)) && h.contains(lowerCase)) {
-                trim2 = new String(Character.toChars(Character.toLowerCase(codePointAt))).concat(trim2.substring(Character.charCount(codePointAt)));
-            }
-        }
-        return ig4.y(trim, " ", trim2);
-    }
-
-    public static String j(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (Character.isLetterOrDigit(charAt) || charAt == '\'') {
-                sb.append(Character.toLowerCase(charAt));
-            }
-        }
-        return sb.toString();
-    }
-
-    public static boolean k(String str, String str2) {
-        return str.length() >= 3 && str2.length() >= 3 && str.regionMatches(0, str2, 0, Math.min(3, Math.min(str.length(), str2.length()))) && Math.abs(str.length() - str2.length()) <= 4;
-    }
-
-    public static boolean l(ArrayList arrayList, ArrayList arrayList2, int i) {
-        if (i > 0 && arrayList.size() >= i && arrayList2.size() >= i) {
-            for (int i2 = 0; i2 < i; i2++) {
-                if (((String) arrayList.get(i2)).equals(arrayList2.get(i2))) {
+                if (Character.isLetterOrDigit(str2.charAt(i5))) {
+                    i4++;
+                    break;
                 }
-            }
-            return true;
-        }
-        return false;
-    }
-
-    public static ArrayList n(String str) {
-        ArrayList arrayList = new ArrayList();
-        if (str != null) {
-            for (String str2 : str.trim().split("\\s+")) {
-                String j = j(str2);
-                if (!j.isEmpty()) {
-                    arrayList.add(j);
-                }
+                i5++;
             }
         }
-        return arrayList;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x00a5, code lost:
-    
-        if (r0.charAt(0) != ((java.lang.String) r1.get(0)).charAt(0)) goto L53;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x010e, code lost:
-    
-        if (l(r0, r1, r1.size()) == false) goto L53;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(String str, boolean z) {
-        int i;
-        String d = d(this.a.toString(), str);
-        if (d.isEmpty()) {
-            return;
+        BaseInputConnection.removeComposingSpans(editableText);
+        int i6 = i3 + max;
+        boolean z2 = i6 == editableText.length();
+        if (z2) {
+            editableText.append((CharSequence) substring);
+        } else {
+            editableText.replace(i6, editableText.length(), substring);
         }
-        if (!this.b.isEmpty()) {
-            ArrayList n = n(d);
-            ArrayList n2 = n(this.b);
-            if (l(n, n2, n2.size())) {
-                d = e(n2.size(), d);
-                if (d.isEmpty()) {
-                    this.c = "";
-                    return;
-                }
-            } else {
-                d = d(this.b, d);
-                if (d.isEmpty()) {
-                    return;
-                }
-            }
+        int length2 = substring.length() + i6;
+        if (z2) {
+            i4 = 0;
         }
-        if (!this.c.isEmpty()) {
-            if (!z || this.d) {
-                ArrayList n3 = n(this.c);
-                ArrayList n4 = n(d);
-                if (!n3.isEmpty() && !n4.isEmpty()) {
-                    if (n3.size() == 1) {
-                        String str2 = (String) n3.get(0);
-                        if (n4.size() >= 3) {
-                            if (!n4.contains(str2)) {
-                                if (!k(str2, (String) n4.get(0))) {
-                                }
-                            }
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int i7 = 0;
+        int i8 = 0;
+        loop3: while (i6 < length2) {
+            while (i6 < length2) {
+                if (Character.isWhitespace(editableText.charAt(i6))) {
+                    i6++;
+                } else {
+                    int i9 = i6;
+                    while (i9 < length2 && !Character.isWhitespace(editableText.charAt(i9))) {
+                        i9++;
+                    }
+                    boolean z3 = i7 < i4 ? true : z;
+                    int i10 = i6;
+                    while (true) {
+                        if (i10 >= i9) {
+                            break;
                         }
-                    } else {
-                        int min = Math.min(4, Math.min(n3.size(), n4.size()));
-                        int i2 = 0;
-                        int i3 = 0;
-                        while (i2 < min) {
-                            String str3 = (String) n3.get(i2);
-                            int max = Math.max(0, i2 - 1);
-                            while (true) {
-                                i = i2 + 1;
-                                if (max > Math.min(n4.size() - 1, i)) {
-                                    break;
-                                }
-                                if (str3.equals(n4.get(max)) || k(str3, (String) n4.get(max))) {
-                                    break;
-                                } else {
-                                    max++;
-                                }
-                            }
-                            i3++;
-                            i2 = i;
+                        if (Character.isLetterOrDigit(editableText.charAt(i10))) {
+                            i7++;
+                            break;
                         }
-                        if (i3 < Math.max(1, (min + 1) / 2)) {
-                            if (n4.size() < n3.size()) {
-                            }
+                        i10++;
+                    }
+                    int i11 = i7;
+                    long j2 = z3 ? 0L : (i8 * 22) + uptimeMillis;
+                    int i12 = i6;
+                    while (true) {
+                        if (i12 <= 0) {
+                            j = 0;
+                            break;
+                        }
+                        j = 0;
+                        if (Character.isWhitespace(editableText.charAt(i12 - 1))) {
+                            break;
+                        } else {
+                            i12--;
                         }
                     }
+                    int i13 = length2;
+                    int i14 = i9;
+                    while (i14 < editableText.length() && !Character.isWhitespace(editableText.charAt(i14))) {
+                        i14++;
+                    }
+                    Object[] objArr = (gq3[]) editableText.getSpans(i12, i14, gq3.class);
+                    int i15 = max;
+                    int length3 = objArr.length;
+                    int i16 = 0;
+                    while (i16 < length3) {
+                        int i17 = i16;
+                        Object obj = objArr[i17];
+                        int i18 = length3;
+                        if (editableText.getSpanStart(obj) < i14 && editableText.getSpanEnd(obj) > i12) {
+                            editableText.removeSpan(obj);
+                        }
+                        i16 = i17 + 1;
+                        length3 = i18;
+                    }
+                    if (j2 > j) {
+                        hq3 hq3Var = new hq3(j2, this.b);
+                        hq3Var.c = i9 - i6;
+                        editableText.setSpan(hq3Var, i6, i9, 33);
+                    }
+                    int i19 = i6;
+                    editableText.setSpan(new gq3(Math.max(uptimeMillis, j2), this.b, this.c), i12, i14, 33);
+                    if (!z3) {
+                        i8 += i9 - i19;
+                    }
+                    i7 = i11;
+                    i6 = i9;
+                    length2 = i13;
+                    max = i15;
+                    z = false;
                 }
             }
-            i("session " + this.e + " phrase reset: kept \"" + b(this.c) + "\", new \"" + b(d) + "\"");
-            String h2 = h(this.b, this.c);
-            this.b = h2;
-            d = d(h2, d);
+            break loop3;
         }
-        this.c = d;
-        this.d = z;
+        d(editableText, i2 < 0 ? editableText.length() : max + i2);
+        if (textView instanceof EditText) {
+            ((EditText) textView).setSelection(editableText.length());
+        }
+        g();
     }
 
-    public final void c(String str) {
-        String h2 = h(this.b, this.c);
-        this.b = "";
-        this.c = "";
-        this.d = false;
-        this.f = false;
-        if (h2.isEmpty()) {
-            i("session " + this.e + " close(" + str + ") empty");
+    public final void f(boolean z) {
+        Editable editableText = this.a.getEditableText();
+        if (editableText != null) {
+            if (!z) {
+                iq3 iq3Var = this.j;
+                if (iq3Var != null) {
+                    this.m = 0.0f;
+                    editableText.removeSpan(iq3Var);
+                    return;
+                }
+                return;
+            }
+            if (this.k == null) {
+                float M = pl.M(150.0f);
+                int f = mo2.f(this.f, this.c, this.d);
+                int f2 = mo2.f(this.f, this.c, this.e);
+                this.k = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{this.c, f, mo2.f(0.5f, f, f2), f2, this.c}, new float[]{0.0f, 0.3f, 0.5f, 0.7f, 1.0f}, Shader.TileMode.MIRROR);
+            }
+            iq3 iq3Var2 = this.j;
+            byte b = 0;
+            if (iq3Var2 == null) {
+                iq3Var2 = new iq3(this, b);
+                this.j = iq3Var2;
+            }
+            this.m = 1.0f;
+            editableText.setSpan(iq3Var2, 0, editableText.length(), 18);
+            g();
+        }
+    }
+
+    public final void g() {
+        if (this.g) {
             return;
         }
-        StringBuilder sb = this.a;
-        String d = d(sb.toString(), h2);
-        if (!d.isEmpty()) {
-            String h3 = h(sb.toString(), d);
-            sb.setLength(0);
-            sb.append(h3);
-        }
-        i("session " + this.e + " close(" + str + ") +\"" + b(d) + "\" → " + sb.length() + " chars");
-    }
-
-    public final void f(int i, String str) {
-        if (g(i)) {
-            c(str);
-            return;
-        }
-        i("session " + i + " end(" + str + ") for a closed session ignored");
-    }
-
-    public final boolean g(int i) {
-        return this.f && i == this.e;
-    }
-
-    public final void i(String str) {
-        if (this.g != null) {
-            ue4.b("Dictation: ".concat(str));
-        }
-    }
-
-    public final String m() {
-        return h(h(this.a.toString(), this.b), this.c);
+        this.g = true;
+        this.a.postOnAnimation(this.n);
     }
 }

@@ -1,60 +1,70 @@
 // default package
 
-import android.util.SparseArray;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class wt4 implements j4a {
-    public final SparseArray a;
-    public final SparseArray b;
-    public final long c;
-    public final long d;
-    public final int e;
+public final /* synthetic */ class wt4 implements xu4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public wt4(SparseArray sparseArray, SparseArray sparseArray2, long j, long j2, int i) {
-        this.a = sparseArray;
-        this.b = sparseArray2;
-        this.c = j;
-        this.d = j2;
-        this.e = i;
+    public /* synthetic */ wt4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // j4a
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // j4a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // j4a
-    public final i4a e(long j) {
-        SparseArray sparseArray = this.a;
-        int i = this.e;
-        long[] jArr = (long[]) sparseArray.get(i);
-        SparseArray sparseArray2 = this.b;
-        long[] jArr2 = (long[]) sparseArray2.get(i);
-        if (jArr == null || jArr2 == null) {
-            jArr = (long[]) sparseArray.get(i);
-            jArr2 = (long[]) sparseArray2.get(i);
-            if (jArr == null || jArr2 == null) {
-                jArr = (long[]) sparseArray.valueAt(0);
-                jArr2 = (long[]) sparseArray2.valueAt(0);
-            }
+    @Override // xu4
+    public final Object apply(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                au4 au4Var = (au4) obj2;
+                n7c n7cVar = (n7c) obj;
+                if (n7cVar == null) {
+                    return null;
+                }
+                if ((au4Var.b & 2048) == 0 || !jm2.e(n7cVar.g)) {
+                    return n7cVar;
+                }
+                return null;
+            case 1:
+                bm7 bm7Var = (bm7) obj2;
+                n7c n7cVar2 = (n7c) obj;
+                if (n7cVar2 == null) {
+                    return null;
+                }
+                if ((bm7Var.b & 1024) == 0 || !jm2.e(n7cVar2.g)) {
+                    return n7cVar2;
+                }
+                return null;
+            case 2:
+                Bitmap bitmap = (Bitmap) obj;
+                int height = bitmap.getHeight();
+                int width = bitmap.getWidth();
+                gs5 gs5Var = (gs5) ((em4) obj2).c;
+                if (!gs5Var.a(Math.max(height, width))) {
+                    return bitmap;
+                }
+                if (gs5Var.a(height)) {
+                    height--;
+                }
+                if (gs5Var.a(width)) {
+                    width--;
+                }
+                return vy.r(Bitmap.createScaledBitmap(bitmap, width, height, true));
+            default:
+                Bitmap bitmap2 = (Bitmap) obj;
+                int width2 = bitmap2.getWidth();
+                int i = ((md) obj2).b;
+                if (width2 > i || bitmap2.getHeight() > i) {
+                    float f = i;
+                    float width3 = bitmap2.getWidth();
+                    float height2 = bitmap2.getHeight();
+                    float min = Math.min(f / width3, f / height2);
+                    bitmap2 = Bitmap.createScaledBitmap(bitmap2, (int) (width3 * min), (int) (height2 * min), true);
+                }
+                return vy.r(bitmap2);
         }
-        if (jArr.length == 0 || j < jArr[0]) {
-            l4a l4aVar = new l4a(0L, this.d);
-            return new i4a(l4aVar, l4aVar);
-        }
-        int f = gic.f(jArr, j, true);
-        l4a l4aVar2 = new l4a(jArr[f], jArr2[f]);
-        return new i4a(l4aVar2, l4aVar2);
-    }
-
-    @Override // j4a
-    public final long h() {
-        return this.c;
     }
 }

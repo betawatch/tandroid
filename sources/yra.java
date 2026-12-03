@@ -1,18 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class yra extends tlb implements zu4 {
-    @Override // ng0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        return new yra(2, wy2Var);
+public final class yra extends yy2 {
+    public zn7 a;
+    public boolean b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ asa d;
+    public int e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yra(asa asaVar, xy2 xy2Var) {
+        super(xy2Var);
+        this.d = asaVar;
     }
 
-    @Override // zu4
-    public final Object invoke(Object obj, Object obj2) {
-        yra yraVar = (yra) create((fp4) obj, (wy2) obj2);
-        ffc ffcVar = ffc.a;
-        yraVar.invokeSuspend(ffcVar);
-        return ffcVar;
+    @Override // og0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.e(null, this);
     }
 }

@@ -1,47 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.view.Surface;
+import java.util.List;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class hmc {
-    public static final hmc d = new hmc(0, 0);
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final int b;
-    public final float c;
+public interface hmc {
+    boolean a();
 
-    static {
-        String str = gic.a;
-        e = "0";
-        f = "1";
-        g = "3";
-    }
+    Surface b();
 
-    public hmc(float f2, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = f2;
-    }
+    void c(Surface surface, hsa hsaVar);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof hmc) {
-            hmc hmcVar = (hmc) obj;
-            if (this.a == hmcVar.a && this.b == hmcVar.b && this.c == hmcVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
+    void d();
 
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.c) + ((((ds7.t3 + this.a) * 31) + this.b) * 31);
-    }
+    void e(float f);
 
-    public hmc(int i, int i2) {
-        this(1.0f, i, i2);
-    }
+    void f();
+
+    void g(er4 er4Var, long j, int i, List list);
+
+    void h(long j);
+
+    void i();
+
+    void j(int i);
+
+    void k();
+
+    boolean l(long j, yq6 yq6Var);
+
+    boolean m(er4 er4Var);
+
+    void n(boolean z);
+
+    void o(List list);
+
+    void p(long j, long j2);
+
+    void q(boolean z);
+
+    boolean r(boolean z);
+
+    void release();
+
+    void s(ukc ukcVar);
+
+    void t();
+
+    void u(oz3 oz3Var);
+
+    boolean v();
+
+    void w();
 }

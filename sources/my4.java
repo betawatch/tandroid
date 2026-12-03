@@ -1,22 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.os.Bundle;
+import org.json.JSONObject;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class my4 extends gy4 {
-    public static final /* synthetic */ int b = 0;
-    public static final /* synthetic */ int c = 0;
+public final class my4 extends i43 {
+    public final String e;
 
     /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public my4(i1 i1Var, String str) {
-        super(str, r2);
-        String concat = "androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(i1Var.a);
-        if (concat.length() > 0) {
-            return;
+    public my4(String str) {
+        super("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", r2, new Bundle(), false, e54.a);
+        Bundle bundle = new Bundle();
+        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+        this.e = str;
+        if (str.length() != 0) {
+            try {
+                new JSONObject(str);
+                return;
+            } catch (Exception unused) {
+            }
         }
-        nf6.i("type must not be empty");
+        pf6.i("credentialJson must not be empty, and must be a valid JSON");
         throw null;
     }
 }

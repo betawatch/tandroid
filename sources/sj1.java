@@ -1,115 +1,40 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sj1 implements RequestDelegate {
+public final /* synthetic */ class sj1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jk1 b;
+    public final /* synthetic */ kk1 b;
+    public final /* synthetic */ p7b c;
+    public final /* synthetic */ TwoStepVerificationActivity d;
 
-    public /* synthetic */ sj1(jk1 jk1Var, byte b) {
+    public /* synthetic */ sj1(kk1 kk1Var, p7b p7bVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
         this.a = b;
-        this.b = jk1Var;
+        this.b = kk1Var;
+        this.c = p7bVar;
+        this.d = twoStepVerificationActivity;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        final byte b2 = 0;
-        final jk1 jk1Var = this.b;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        p7b p7bVar = this.c;
+        kk1 kk1Var = this.b;
         switch (b) {
             case 0:
-                if (tL_error == null) {
-                    if (tLObject instanceof TLRPC.Updates) {
-                        ol.d3(new oj1(jk1Var, (byte) 3));
-                        yg7.s1(jk1Var.o0).X3((TLRPC.Updates) tLObject, false);
-                        break;
-                    }
-                } else {
-                    ol.d3(new uj1(tL_error, (byte) 0));
-                    break;
-                }
+                kk1Var.A0.setLoading(false);
+                p7bVar.presentFragment(twoStepVerificationActivity);
                 break;
             case 1:
-                ol.d3(new Runnable() { // from class: vj1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        jk1 jk1Var2 = jk1Var;
-                        switch (b3) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    jk1Var2.l1 = o7b.g0(tL_payments_starsRevenueStats.top_hours_graph, of6.M0(2131748145, null), 0, false);
-                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
-                                    if (statsGraph != null) {
-                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
-                                    }
-                                    jk1Var2.m1 = o7b.g0(statsGraph, of6.M0(2131748144, null), 2, false);
-                                    a7b a7bVar = jk1Var2.l1;
-                                    if (a7bVar != null) {
-                                        a7bVar.n = true;
-                                    }
-                                    jk1Var2.g1 = tL_payments_starsRevenueStats.usd_rate;
-                                    jk1Var2.M(true, tL_payments_starsRevenueStats.status);
-                                    jk1Var2.Y0.animate().alpha(0.0f).setDuration(380L).setInterpolator(j63.h).withEndAction(new oj1(jk1Var2, (byte) 5)).start();
-                                    jk1Var2.F();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    jk1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                kk1Var.G0.setLoading(false);
+                p7bVar.presentFragment(twoStepVerificationActivity);
                 break;
             default:
-                final byte b3 = 1;
-                ol.d3(new Runnable() { // from class: vj1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        jk1 jk1Var2 = jk1Var;
-                        switch (b32) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    jk1Var2.l1 = o7b.g0(tL_payments_starsRevenueStats.top_hours_graph, of6.M0(2131748145, null), 0, false);
-                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
-                                    if (statsGraph != null) {
-                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
-                                    }
-                                    jk1Var2.m1 = o7b.g0(statsGraph, of6.M0(2131748144, null), 2, false);
-                                    a7b a7bVar = jk1Var2.l1;
-                                    if (a7bVar != null) {
-                                        a7bVar.n = true;
-                                    }
-                                    jk1Var2.g1 = tL_payments_starsRevenueStats.usd_rate;
-                                    jk1Var2.M(true, tL_payments_starsRevenueStats.status);
-                                    jk1Var2.Y0.animate().alpha(0.0f).setDuration(380L).setInterpolator(j63.h).withEndAction(new oj1(jk1Var2, (byte) 5)).start();
-                                    jk1Var2.F();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    jk1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                kk1Var.G0.setLoading(false);
+                p7bVar.presentFragment(twoStepVerificationActivity);
                 break;
         }
     }

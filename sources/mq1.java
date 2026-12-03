@@ -1,68 +1,74 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseIntArray;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class mq1 extends ai8 {
-    public final /* synthetic */ bw1 a;
+public final class mq1 implements eoc {
+    public final /* synthetic */ AtomicBoolean a;
+    public final /* synthetic */ LinearLayout b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ HorizontalScrollView d;
+    public final /* synthetic */ SparseIntArray e;
+    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public final /* synthetic */ int[] g;
 
-    public mq1(bw1 bw1Var) {
-        this.a = bw1Var;
+    public mq1(AtomicBoolean atomicBoolean, LinearLayout linearLayout, int i, HorizontalScrollView horizontalScrollView, SparseIntArray sparseIntArray, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+        this.a = atomicBoolean;
+        this.b = linearLayout;
+        this.c = i;
+        this.d = horizontalScrollView;
+        this.e = sparseIntArray;
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.g = iArr;
     }
 
-    @Override // ai8, gi8
-    public final void L(int i, okc okcVar, boolean z, int i2, int i3, boolean z2) {
-        if (i >= 0) {
-            bw1 bw1Var = this.a;
-            if (i < bw1Var.hb.size()) {
-                bw1Var.zb((TLRPC.BotInlineResult) bw1Var.hb.get(i), z, i2, 0L);
-            }
-        }
+    @Override // eoc
+    public final void a(int i) {
+        this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0075 A[LOOP:0: B:10:0x0029->B:17:0x0075, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x004a A[SYNTHETIC] */
-    @Override // ai8, gi8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final hi8 M(s87 s87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        fs1 fs1Var;
-        ImageReceiver imageReceiver;
-        if (i >= 0) {
-            bw1 bw1Var = this.a;
-            if (i < bw1Var.hb.size() && (fs1Var = bw1Var.X1) != null && fs1Var.getListView() != null) {
-                int childCount = bw1Var.X1.getListView().getChildCount();
-                Object obj = bw1Var.hb.get(i);
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = bw1Var.X1.getListView().getChildAt(i2);
-                    if (childAt instanceof sy2) {
-                        sy2 sy2Var = (sy2) childAt;
-                        if (sy2Var.getResult() == obj) {
-                            imageReceiver = sy2Var.getPhotoImage();
-                            if (imageReceiver == null) {
-                                int[] iArr = new int[2];
-                                childAt.getLocationInWindow(iArr);
-                                hi8 hi8Var = new hi8();
-                                hi8Var.b = iArr[0];
-                                hi8Var.c = iArr[1];
-                                hi8Var.d = bw1Var.X1.getListView();
-                                hi8Var.a = imageReceiver;
-                                hi8Var.e = imageReceiver.p();
-                                hi8Var.h = imageReceiver.z();
-                                return hi8Var;
-                            }
-                        }
-                    }
-                    imageReceiver = null;
-                    if (imageReceiver == null) {
-                    }
-                }
-            }
+    @Override // eoc
+    public final void b(float f, int i, int i2) {
+        HorizontalScrollView horizontalScrollView;
+        if (this.a.get()) {
+            return;
         }
-        return null;
+        float f2 = -1.0f;
+        float f3 = -1.0f;
+        int i3 = 0;
+        while (true) {
+            LinearLayout linearLayout = this.b;
+            int childCount = linearLayout.getChildCount();
+            horizontalScrollView = this.d;
+            if (i3 >= childCount) {
+                break;
+            }
+            a99 a99Var = (a99) linearLayout.getChildAt(i3);
+            a99Var.setOutlineProgress(i3 == i ? 1.0f - f : i3 == (i + 1) % this.c ? f : 0.0f);
+            if (i3 == i) {
+                f2 = a99Var.getX() - ((horizontalScrollView.getWidth() - a99Var.getWidth()) / 2.0f);
+            }
+            if (i3 == i + 1) {
+                f3 = a99Var.getX() - ((horizontalScrollView.getWidth() - a99Var.getWidth()) / 2.0f);
+            }
+            i3++;
+        }
+        if (f2 != -1.0f && f3 != -1.0f) {
+            horizontalScrollView.setScrollX((int) en4.z(f3, f2, f, f2));
+        }
+        SparseIntArray sparseIntArray = this.e;
+        this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * sparseIntArray.get(i, 0))), false);
+    }
+
+    @Override // eoc
+    public final void c(int i) {
+        if (i == 0) {
+            this.a.set(false);
+        }
     }
 }

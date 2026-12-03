@@ -1,47 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class kta implements xj7 {
-    public final float a;
-    public final short b;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.View;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public kta(float f, int i) {
-        this.a = f;
-        this.b = i;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public class kta extends x86 {
+    public final k63 r;
+    public int s;
+    public float t;
+
+    public kta(Context context) {
+        super(context);
+        this.r = k63.f;
+        this.t = 1.0f;
     }
 
-    @Override // xj7
-    public final cr4 a() {
-        return null;
-    }
-
-    @Override // xj7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // x86, ld9
+    public final void g(View view, kd9 kd9Var) {
+        int j = j(o(), view);
+        int k = k(p(), view);
+        int m = m((int) Math.sqrt((k * k) + (j * j)));
+        if (m > 0) {
+            kd9Var.b(-j, -k, m, this.r);
         }
-        if (obj == null || kta.class != obj.getClass()) {
-            return false;
+        pl.f3(new sk6((Object) this, (byte) 28), Math.max(0, m));
+    }
+
+    @Override // x86
+    public final int k(int i, View view) {
+        return super.k(i, view) - this.s;
+    }
+
+    @Override // x86
+    public final int m(int i) {
+        return Math.round(Math.min(super.m(i), 500) * this.t);
+    }
+
+    @Override // x86
+    public final int n(int i) {
+        return Math.round(Math.min(super.n(i), es7.f2) * this.t);
+    }
+
+    @Override // x86
+    public final void q(kd9 kd9Var) {
+        PointF a = a(this.a);
+        if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+            kd9Var.d = this.a;
+            h();
+            return;
         }
-        kta ktaVar = (kta) obj;
-        return this.a == ktaVar.a && this.b == ktaVar.b;
-    }
-
-    public final int hashCode() {
-        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
-    }
-
-    public final String toString() {
-        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
-    }
-
-    @Override // xj7
-    public final void b(hx6 hx6Var) {
+        ld9.b(a);
+        this.k = a;
+        this.o = (int) (a.x * 10000.0f);
+        this.p = (int) (a.y * 10000.0f);
+        kd9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
     }
 }

@@ -1,13 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class x2a {
-    public final byte a;
-    public byte b;
+import androidx.recyclerview.widget.RecyclerView;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public x2a(int i) {
-        this.a = i;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class x2a extends fd9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zn0 b;
+
+    public /* synthetic */ x2a(zn0 zn0Var, byte b) {
+        this.a = b;
+        this.b = zn0Var;
+    }
+
+    @Override // fd9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        zn0 zn0Var = this.b;
+        switch (b) {
+            case 0:
+                ((zk3) zn0Var.c).S();
+                break;
+            default:
+                ((zk3) zn0Var.c).S();
+                break;
+        }
     }
 }

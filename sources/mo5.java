@@ -1,22 +1,21 @@
 // default package
 
+import android.app.Activity;
 import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public interface mo5 {
-    void a(float f);
+public final class mo5 extends ActionBarLayout {
+    public final /* synthetic */ m0 z1;
 
-    void b(ActionBarLayout actionBarLayout, boolean z);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mo5(Activity activity, m0 m0Var) {
+        super(activity, false);
+        this.z1 = m0Var;
+    }
 
-    void e(int[] iArr);
-
-    boolean h(e eVar, ActionBarLayout actionBarLayout);
-
-    boolean j();
-
-    boolean k(ActionBarLayout actionBarLayout);
-
-    boolean l(ActionBarLayout actionBarLayout, no5 no5Var);
+    @Override // org.telegram.ui.ActionBar.ActionBarLayout, so5
+    public final ly0 getBottomSheet() {
+        return ((ly0[]) this.z1.b)[0];
+    }
 }

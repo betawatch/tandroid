@@ -1,28 +1,38 @@
 // default package
 
-import android.view.Surface;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class cw9 implements zw9 {
-    public final /* synthetic */ nw9 a;
+public final /* synthetic */ class cw9 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qd b;
 
-    public cw9(nw9 nw9Var) {
-        this.a = nw9Var;
+    public /* synthetic */ cw9(qd qdVar, byte b) {
+        this.a = b;
+        this.b = qdVar;
     }
 
-    @Override // zw9
-    public final void a(int i, int i2) {
-        ol.d3(new ut(this, i / i2, (byte) 4));
-    }
-
-    @Override // zw9
-    public final boolean b() {
-        return true;
-    }
-
-    @Override // zw9
-    public final Surface getSurface() {
-        return this.a.r0;
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        qd qdVar = this.b;
+        switch (b) {
+            case 0:
+                pl.v1(textView);
+                View c = qdVar.c(-1);
+                if (c != null) {
+                    c.callOnClick();
+                }
+                return false;
+            default:
+                if (i != 6) {
+                    return false;
+                }
+                qdVar.c(-1).callOnClick();
+                return true;
+        }
     }
 }

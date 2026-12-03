@@ -1,26 +1,112 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class gza {
-    public final int a;
-    public final float b;
-    public final float c;
-    public final byte d;
-    public final int e;
-    public final float f;
-    public final mza g;
-    public final p49 h;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public gza(int i, float f, float f2, int i2, int i3, float f3, mza mzaVar, p49 p49Var) {
-        this.a = i;
-        this.b = f;
-        this.c = f2;
-        this.d = i2;
-        this.e = i3;
-        this.f = f3;
-        this.g = mzaVar;
-        this.h = p49Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class gza extends Drawable {
+    public final Paint a;
+    public final LinearGradient[] b;
+    public final Matrix c;
+    public final um d;
+    private final Path e;
+    public final q5b f;
+    public int g;
+    public int h;
+
+    public gza() {
+        Paint paint = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.a = new Paint(1);
+        this.b = new LinearGradient[2];
+        this.c = new Matrix();
+        this.d = new um(1.0f, new doa((Object) this, (byte) 10), 0L, 420L, k63.h);
+        this.e = new Path();
+        this.f = new q5b(1, 45);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setColor(117440511);
+        paint.setStrokeWidth(pl.O(1.0f));
+        paint2.setStyle(style);
+        paint2.setColor(301989887);
+        paint2.setStrokeWidth(pl.O(0.6666667f));
+    }
+
+    public final void a(int i, int i2) {
+        if (this.g == i && this.h == i2) {
+            return;
+        }
+        LinearGradient[] linearGradientArr = this.b;
+        linearGradientArr[0] = linearGradientArr[1];
+        this.g = i;
+        this.h = i2;
+        linearGradientArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.d.e(true, 0.0f);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        pl.P.set(getBounds());
+        float M = pl.M(24.0f);
+        int i = 0;
+        float e = this.d.e(false, 1.0f);
+        while (true) {
+            LinearGradient[] linearGradientArr = this.b;
+            if (i >= linearGradientArr.length) {
+                this.e.rewind();
+                Path path = this.e;
+                RectF rectF = pl.P;
+                path.addRoundRect(rectF, M, M, Path.Direction.CW);
+                canvas.save();
+                canvas.clipPath(this.e);
+                q5b q5bVar = this.f;
+                q5bVar.g(rectF);
+                q5bVar.h = 30.0f;
+                q5bVar.d();
+                q5bVar.a(canvas, wtb.p1(0.6f, -1));
+                invalidateSelf();
+                canvas.restore();
+                pl.Q(canvas, rectF, M);
+                return;
+            }
+            if (linearGradientArr[i] != null) {
+                float pow = (float) Math.pow(1.0f - Math.abs(i - e), 0.5d);
+                if (pow > 0.0f) {
+                    Matrix matrix = this.c;
+                    matrix.reset();
+                    RectF rectF2 = pl.P;
+                    matrix.postScale(rectF2.width() / 100.0f, 1.0f);
+                    linearGradientArr[i].setLocalMatrix(matrix);
+                    LinearGradient linearGradient = linearGradientArr[i];
+                    Paint paint = this.a;
+                    paint.setShader(linearGradient);
+                    paint.setAlpha((int) (pow * 255.0f));
+                    canvas.drawRoundRect(rectF2, M, M, paint);
+                }
+            }
+            i++;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

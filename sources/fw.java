@@ -1,68 +1,177 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Typeface;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.HorizontalScrollView;
-import org.telegram.ui.o;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.Trace;
+import android.util.SparseIntArray;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class fw extends HorizontalScrollView {
-    public final /* synthetic */ rm5 a;
-    public final /* synthetic */ gw b;
+public final class fw implements Runnable {
+    public static final /* synthetic */ fw b = new fw(14);
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fw(gw gwVar, Activity activity, rm5 rm5Var) {
-        super(activity);
-        this.b = gwVar;
-        this.a = rm5Var;
+    public fw(yt8 yt8Var, int i) {
+        this.a = (byte) 1;
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        boolean onInterceptTouchEvent = super.onInterceptTouchEvent(motionEvent);
-        this.b.e.getMeasuredWidth();
-        getMeasuredWidth();
-        Typeface typeface = ol.a;
-        return onInterceptTouchEvent;
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        vob vobVar = this.b.e;
-        vobVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), vobVar.getMeasuredHeight());
-    }
-
-    @Override // android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        rm5 rm5Var = this.a;
-        if (rm5Var.d != null) {
-            rm5Var.d = null;
-            rm5Var.f = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                return;
+            case 6:
+                ArrayList arrayList = xq3.j;
+                if (arrayList == null || arrayList.isEmpty()) {
+                    xq3.j = null;
+                    return;
+                }
+                ArrayList arrayList2 = xq3.j;
+                xq3.j = null;
+                if (xq3.k == null) {
+                    int max = Math.max(1, Runtime.getRuntime().availableProcessors());
+                    xq3 xq3Var = new xq3();
+                    xq3Var.a = new ArrayList(10);
+                    xq3Var.b = new SparseIntArray();
+                    xq3Var.c = new ArrayList(10);
+                    xq3Var.i = new p1(xq3Var, (byte) 26);
+                    xq3Var.d = max;
+                    xq3Var.f = Utilities.b.nextInt();
+                    xq3.k = xq3Var;
+                }
+                Utilities.e.b(new af(arrayList2, (byte) 4));
+                return;
+            case 7:
+                try {
+                    int i = l7c.a;
+                    Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
+                    if (kz3.j != null) {
+                        kz3.a().c();
+                    }
+                    Trace.endSection();
+                    return;
+                } catch (Throwable th) {
+                    int i2 = l7c.a;
+                    Trace.endSection();
+                    throw th;
+                }
+            case 8:
+                return;
+            case 9:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                return;
+            case 10:
+                Utilities.b.nextInt();
+                z45[] z45VarArr = ocb.a;
+                es7.f(ygc.t0).k(2, 0);
+                pl.f3(ocb.o, 1000L);
+                LaunchActivity.Q().getFragmentView();
+                return;
+            case 11:
+                wtb.j = false;
+                wtb.l(false);
+                return;
+            case 12:
+                wtb.k = false;
+                wtb.l(true);
+                return;
+            case 13:
+                hrc hrcVar = hrc.U;
+                if (hrcVar != null) {
+                    grc grcVar = hrcVar.b;
+                    int i3 = grc.h;
+                    pl.r(grcVar.f.O);
+                    return;
+                }
+                return;
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+            case 21:
+            default:
+                return;
         }
-        this.b.a();
-        yrb yrbVar = ((o) rm5Var).Q0;
-        if (yrbVar == null || !yrbVar.w()) {
-            return;
-        }
-        yrbVar.v();
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.b.e.getMeasuredWidth() <= getMeasuredWidth() - ol.M(36.0f)) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
+    public /* synthetic */ fw(p73 p73Var, String str, Bundle bundle, byte b2) {
+        this.a = b2;
     }
 
-    @Override // android.view.View
-    public final boolean overScrollBy(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
-        o.R(this.a);
-        return super.overScrollBy(i, i2, i3, i4, i5, i6, i7, i8, z);
+    public /* synthetic */ fw(Binder binder, Object obj, byte b2) {
+        this.a = b2;
+    }
+
+    public /* synthetic */ fw(Object obj, byte b2) {
+        this.a = b2;
+    }
+
+    public /* synthetic */ fw(byte b2) {
+        this.a = b2;
+    }
+
+    public fw(p73 p73Var, int i, Bundle bundle) {
+        this.a = (byte) 2;
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
+    }
+
+    private final void e() {
+    }
+
+    private final void f() {
+    }
+
+    private final void g() {
+    }
+
+    private final /* synthetic */ void h() {
+    }
+
+    private final void i() {
+    }
+
+    private final void j() {
+    }
+
+    private final void k() {
+    }
+
+    private final void l() {
+    }
+
+    private final void m() {
+    }
+
+    private final void n() {
+    }
+
+    private final void o() {
+    }
+
+    private final void p() {
     }
 }

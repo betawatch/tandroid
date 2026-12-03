@@ -1,38 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y9b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mab b;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ y9b(mab mabVar, byte b) {
-        this.a = b;
-        this.b = mabVar;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y9b implements m7, nj7 {
+    public final /* synthetic */ nab a;
+
+    public /* synthetic */ y9b(nab nabVar) {
+        this.a = nabVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mab mabVar = this.b;
-        switch (b) {
-            case 0:
-                mabVar.j1.f();
-                break;
-            case 1:
-                mabVar.j1.f();
-                break;
-            case 2:
-                mabVar.dismiss();
-                gw6.d0(mabVar.a).i2(mabVar.getContext(), mabVar.I1, 1, mabVar.B1, false, false);
-                break;
-            case 3:
-                yg7.s1(mabVar.a).G3("stickers", mabVar.B1, 1, null);
-                break;
-            default:
-                mabVar.dismiss();
-                gw6.d0(mabVar.a).i2(mabVar.getContext(), mabVar.I1, 1, mabVar.B1, false, false);
-                break;
+    @Override // nj7
+    public final void a(String str) {
+        nab nabVar = this.a;
+        new zs5(nabVar.getContext(), nabVar.e2, null, nabVar.H0).show();
+    }
+
+    @Override // m7
+    public final void k(int i) {
+        String str;
+        nab nabVar = this.a;
+        e eVar = nabVar.B1;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = nabVar.I1;
+        if (tL_messages_stickerSet != null) {
+            TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+            if (stickerSet == null || !stickerSet.emojis) {
+                str = "https://" + ah7.s1(nabVar.a).P2 + "/addstickers/" + nabVar.I1.set.short_name;
+            } else {
+                str = "https://" + ah7.s1(nabVar.a).P2 + "/addemoji/" + nabVar.I1.set.short_name;
+            }
+            String str2 = str;
+            if (i == 1) {
+                Context context = nabVar.D1;
+                if (context == null && eVar != null) {
+                    context = eVar.getParentActivity();
+                }
+                if (context == null) {
+                    context = nabVar.getContext();
+                }
+                bab babVar = new bab(nabVar, context, str2, str2, nabVar.H0);
+                if (eVar == null) {
+                    babVar.show();
+                    return;
+                }
+                eVar.showDialog(babVar);
+                if (eVar instanceof cw1) {
+                    boolean X7 = ((cw1) eVar).X7();
+                    babVar.g0 = X7;
+                    babVar.h = X7;
+                    return;
+                }
+                return;
+            }
+            byte b = 0;
+            byte b2 = 2;
+            if (i == 2) {
+                try {
+                    pl.g(str2);
+                    new c41((FrameLayout) nabVar.b, nabVar.H0).k(false).j();
+                    return;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            }
+            if (i == 3) {
+                if (nabVar.H1) {
+                    nabVar.A0();
+                    return;
+                } else {
+                    nabVar.C0();
+                    return;
+                }
+            }
+            if (i == 4) {
+                sab.c(nabVar.I1.set, nabVar.H0, nabVar.getContext(), new aab(nabVar, b));
+            } else if (i == 5) {
+                sab.b(nabVar.I1.set, nabVar.H0, nabVar.getContext(), new z9b(nabVar, b2));
+            }
         }
     }
 }

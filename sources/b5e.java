@@ -35,7 +35,7 @@ public final class b5e {
         Class cls2;
         Charset charset = nud.a;
         if (cls == null) {
-            g7d.j("messageType");
+            h7d.j("messageType");
             return null;
         }
         ConcurrentHashMap concurrentHashMap = this.b;
@@ -47,7 +47,7 @@ public final class b5e {
         rzdVar.getClass();
         Class cls3 = o6e.a;
         if (!eud.class.isAssignableFrom(cls) && (cls2 = o6e.a) != null && !cls2.isAssignableFrom(cls)) {
-            nf6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+            pf6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
             return null;
         }
         n5e zzb = rzdVar.a.zzb(cls);
@@ -72,7 +72,7 @@ public final class b5e {
                     r9eVar = o6e.b;
                     tqdVar = crd.b;
                     if (tqdVar == null) {
-                        jnb.g("Protobuf runtime is not correctly loaded.");
+                        knb.g("Protobuf runtime is not correctly loaded.");
                         return null;
                     }
                 } else {
@@ -90,7 +90,7 @@ public final class b5e {
             r9e r9eVar2 = o6e.b;
             tqd tqdVar2 = crd.b;
             if (tqdVar2 == null) {
-                jnb.g("Protobuf runtime is not correctly loaded.");
+                knb.g("Protobuf runtime is not correctly loaded.");
                 return null;
             }
             n = new g3e(r9eVar2, tqdVar2, zzb.a);

@@ -1,191 +1,173 @@
 // default package
 
 import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
-import android.text.Layout;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
 import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class iq9 extends mp9 {
-    public final pq9 Z;
-    public final pq9 a0;
-    public final pq9[] b0;
-    public final boolean c0;
+public final class iq9 extends hq9 {
+    public oo3 f0;
+    public u51 g0;
+    public boolean h0;
+    public boolean i0;
+    public boolean j0;
+    public boolean k0;
+    public float l0;
+    public int m0;
+    public final Drawable n0;
+    public int o0;
 
-    public iq9(qq9 qq9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2, Layout.Alignment alignment) {
-        super(qq9Var, rect, i);
-        this.c0 = alignment == Layout.Alignment.ALIGN_CENTER;
-        pq9 pq9Var = new pq9(qq9Var, spannableStringBuilder, this.c, alignment);
-        this.Z = pq9Var;
-        pq9 pq9Var2 = !TextUtils.isEmpty(spannableStringBuilder2) ? new pq9(qq9Var, spannableStringBuilder2, this.c, alignment) : null;
-        this.a0 = pq9Var2;
-        this.b0 = pq9Var2 == null ? new pq9[]{pq9Var} : new pq9[]{pq9Var, pq9Var2};
+    public iq9(rq9 rq9Var, Rect rect, int i, TL_iv.pageBlockBlockquote pageblockblockquote, SpannableStringBuilder spannableStringBuilder) {
+        super(rq9Var, rect, i, spannableStringBuilder);
+        this.n0 = a10.e(a.b, R.drawable.arrow_more);
+        boolean z = pageblockblockquote.collapsed;
+        this.j0 = z;
+        this.k0 = z;
     }
 
-    @Override // mp9
+    @Override // np9
+    public final float A() {
+        u51 u51Var = this.g0;
+        if (u51Var != null) {
+            return u51Var.a(0.01f);
+        }
+        return 1.0f;
+    }
+
+    @Override // hq9, np9
     public final int J() {
-        Rect rect = this.b;
-        int j0 = j0() + this.Z.b.getHeight() + rect.top;
-        pq9 pq9Var = this.a0;
-        return j0 + (pq9Var != null ? pq9Var.b.getHeight() : 0) + rect.bottom;
-    }
-
-    @Override // mp9
-    public final int K() {
-        pq9 pq9Var = this.a0;
-        if (pq9Var == null) {
-            pq9Var = this.Z;
+        if (!this.j0) {
+            return super.J();
         }
         Rect rect = this.b;
-        return pq9Var.q() + rect.left + rect.right;
+        return (int) Math.min((this.Z.b.getPaint().getTextSize() * 1.4f * 3.0f) + rect.top + this.c0 + rect.bottom, super.J());
     }
 
-    @Override // mp9
-    public final int L() {
-        Rect rect = this.b;
-        int i = rect.left;
-        int r = this.Z.r();
-        pq9 pq9Var = this.a0;
-        return Math.max(r, pq9Var != null ? pq9Var.r() : 0) + i + rect.right;
-    }
-
-    @Override // mp9
-    public final isb[] M() {
-        return this.b0;
-    }
-
-    @Override // mp9
-    public final void U() {
-        this.Z.k(this.Y);
-        pq9 pq9Var = this.a0;
-        if (pq9Var != null) {
-            pq9Var.k(this.Y);
-        }
-    }
-
-    @Override // mp9
-    public final void W() {
-        this.Z.h(this.Y);
-        pq9 pq9Var = this.a0;
-        if (pq9Var != null) {
-            pq9Var.h(this.Y);
-        }
-    }
-
-    @Override // mp9
+    @Override // hq9, np9
     public final void X(Canvas canvas) {
-        canvas.save();
-        pq9 pq9Var = this.Z;
-        canvas.translate(k0(pq9Var), 0.0f);
-        pq9Var.d(canvas, pq9Var.T);
-        canvas.restore();
-        pq9 pq9Var2 = this.a0;
-        if (pq9Var2 != null) {
+        u51 u51Var = this.g0;
+        float a = u51Var != null ? u51Var.a(0.01f) : 1.0f;
+        int i = this.c;
+        if (a != 1.0f) {
             canvas.save();
-            canvas.translate(k0(pq9Var2), j0() + pq9Var.b.getHeight());
-            pq9Var2.d(canvas, pq9Var2.T);
+            canvas.scale(a, a, i / 2.0f, J() / 2.0f);
+        }
+        boolean z = this.l0 > 0.0f;
+        int i2 = (this.m0 - this.b.bottom) - this.d0;
+        canvas.save();
+        canvas.clipRect(0, 0, i, i2);
+        if (z) {
+            canvas.saveLayer(0.0f, 0.0f, i, i2, null);
+        }
+        super.X(canvas);
+        if (z) {
+            if (this.f0 == null) {
+                this.f0 = new oo3((byte) 8);
+            }
+            RectF rectF = pl.P;
+            rectF.set(0.0f, i2 - pl.M(24.0f), i, i2 + 1);
+            this.f0.r(canvas, rectF, 3, this.l0);
+            canvas.restore();
+        }
+        canvas.restore();
+        rq9 rq9Var = this.a;
+        int h = rq9Var.y.h();
+        int i3 = this.o0;
+        Drawable drawable = this.n0;
+        if (h != i3) {
+            int h2 = rq9Var.y.h();
+            this.o0 = h2;
+            drawable.setColorFilter(new PorterDuffColorFilter(h2, PorterDuff.Mode.SRC_IN));
+        }
+        dt3.e(this.n0, rq9Var.C - pl.M(24.0f), pl.M(8.0f) + ((i2 - pl.M(16.0f)) - pl.M(2.0f)), pl.M(16.0f), pl.M(16.0f), 17);
+        canvas.save();
+        canvas.rotate(pl.W1(this.l0, es7.J2, 0), drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
+        drawable.draw(canvas);
+        canvas.restore();
+        if (a != 1.0f) {
             canvas.restore();
         }
     }
 
-    @Override // mp9
+    @Override // hq9, np9
     public final boolean Z(MotionEvent motionEvent) {
-        int i;
-        pq9 pq9Var = this.Z;
-        int height = pq9Var.b.getHeight();
-        float y = motionEvent.getY();
-        int i2 = 0;
-        if (y < 0.0f || y >= height) {
-            pq9Var = this.a0;
-            if (pq9Var == null || y < j0() + height) {
+        View view;
+        int actionMasked = motionEvent.getActionMasked();
+        if (this.i0) {
+            if (actionMasked == 1 || actionMasked == 3) {
+                this.i0 = false;
+            }
+            return super.Z(motionEvent);
+        }
+        rq9 rq9Var = this.a;
+        if (actionMasked == 0) {
+            boolean Z = super.Z(motionEvent);
+            this.i0 = Z;
+            if (!Z) {
+                this.h0 = true;
+                u51 u51Var = this.g0;
+                if (u51Var == null && (view = rq9Var.Q) != null) {
+                    u51Var = new u51(view);
+                    this.g0 = u51Var;
+                }
+                if (u51Var != null) {
+                    u51Var.c(true);
+                    return true;
+                }
+            }
+        } else {
+            if (actionMasked != 1) {
+                if (actionMasked == 3) {
+                    this.h0 = false;
+                    u51 u51Var2 = this.g0;
+                    if (u51Var2 != null) {
+                        u51Var2.c(false);
+                    }
+                }
+                return this.h0;
+            }
+            if (!this.h0) {
                 return false;
             }
-            int k0 = k0(pq9Var);
-            i2 = j0() + height;
-            i = k0;
-        } else {
-            i = k0(pq9Var);
-        }
-        motionEvent.offsetLocation(-i, -i2);
-        boolean t = pq9Var.t(motionEvent);
-        motionEvent.offsetLocation(i, i2);
-        return t;
-    }
-
-    @Override // mp9, tm7
-    public final Layout a() {
-        return this.Z.b;
-    }
-
-    @Override // mp9
-    public final void a0(int i, int i2, int i3) {
-        pq9 pq9Var = this.Z;
-        pq9Var.c = (k0(pq9Var) + i) - pq9Var.f;
-        pq9Var.d = i2;
-        pq9Var.e = i3;
-        pq9 pq9Var2 = this.a0;
-        if (pq9Var2 != null) {
-            pq9Var2.c = (k0(pq9Var2) + i) - pq9Var2.f;
-            pq9Var2.d = j0() + pq9Var.b.getHeight() + i2;
-            pq9Var2.e = i3;
-        }
-    }
-
-    public final int j0() {
-        if (this.a0 != null) {
-            return ol.M(2.0f);
-        }
-        return 0;
-    }
-
-    public final int k0(pq9 pq9Var) {
-        int M;
-        int r;
-        Rect rect = this.b;
-        boolean z = this.c0;
-        qq9 qq9Var = this.a;
-        if (z) {
-            M = (((qq9Var.C + qq9Var.T) - qq9Var.S) - pq9Var.r()) / 2;
-            r = rect.left;
-        } else {
-            if (!qq9Var.H()) {
-                return 0;
+            this.h0 = false;
+            u51 u51Var3 = this.g0;
+            if (u51Var3 != null) {
+                u51Var3.c(false);
             }
-            M = (((qq9Var.C + qq9Var.T) - ol.M(14.0f)) - rect.right) - rect.left;
-            r = pq9Var.r();
+            View view2 = rq9Var.Q;
+            if (view2 != null) {
+                view2.playSoundEffect(0);
+            }
+            rq9Var.W();
+            this.j0 = !this.j0;
+            rq9Var.u = true;
+            rq9Var.P();
+            View view3 = rq9Var.Q;
+            if (view3 != null) {
+                view3.invalidate();
+            }
+            md2 md2Var = rq9Var.E;
+            gd2 gd2Var = rq9Var.F;
+            if (md2Var != null && gd2Var != null) {
+                gd2Var.r1(md2Var, true, true);
+            }
         }
-        return M - r;
-    }
-
-    @Override // mp9
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        mp9.n(spannableStringBuilder, null, this.b0);
-    }
-
-    @Override // mp9
-    public final boolean v(CharacterStyle characterStyle, int i, ep9 ep9Var) {
-        boolean o = this.Z.o(characterStyle, ep9Var);
-        Rect rect = this.b;
-        if (o) {
-            ep9Var.e = (k0(r0) + rect.left) - r0.f;
-            ep9Var.f = i + rect.top;
-            return true;
-        }
-        pq9 pq9Var = this.a0;
-        if (pq9Var == null || !pq9Var.o(characterStyle, ep9Var)) {
-            return false;
-        }
-        ep9Var.e = (k0(pq9Var) + rect.left) - pq9Var.f;
-        ep9Var.f = j0() + r0.b.getHeight() + i + rect.top;
         return true;
     }
 
-    @Override // mp9
-    public final boolean w() {
-        return this.c0;
+    @Override // np9
+    public final void e0() {
+        super.e0();
+        this.k0 = this.j0;
     }
 }

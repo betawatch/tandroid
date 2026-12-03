@@ -17,7 +17,7 @@ public abstract class tfe {
             }
             throw new IllegalStateException("Did not write as much data as expected, " + byteBuffer.remaining() + " bytes remaining.");
         } catch (IOException e) {
-            qkc.f("Serializing to a byte array threw an IOException (should never happen).", e);
+            rkc.f("Serializing to a byte array threw an IOException (should never happen).", e);
         }
     }
 

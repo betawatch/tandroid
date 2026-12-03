@@ -1,102 +1,52 @@
 // default package
 
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import org.telegram.ui.Components.d;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vo3 implements Runnable {
+public final /* synthetic */ class vo3 implements ep3, iz4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cp3 b;
+    public final /* synthetic */ dp3 b;
 
-    public /* synthetic */ vo3(cp3 cp3Var, byte b) {
+    public /* synthetic */ vo3(dp3 dp3Var, byte b) {
         this.a = b;
-        this.b = cp3Var;
+        this.b = dp3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        fp3 fp3Var;
-        fp3 fp3Var2;
-        fp3 fp3Var3;
+    @Override // iz4
+    public final void a(Canvas canvas) {
         byte b = this.a;
-        cp3 cp3Var = this.b;
+        dp3 dp3Var = this.b;
         switch (b) {
-            case 0:
-                byte b2 = cp3Var.r;
-                if ((b2 == 3 || b2 == 4) && !uh3.B(cp3Var.f.a.F3)) {
-                    cp3Var.w.setIsland(true);
-                    break;
-                }
-                break;
-            case 1:
-                vy1 vy1Var = cp3Var.f.a.F0;
-                if (vy1Var != null) {
-                    vy1Var.requestFocus();
-                    break;
-                }
-                break;
-            case 2:
-                ChatActivityEnterView chatActivityEnterView = cp3Var.f.a;
-                chatActivityEnterView.F1 = 0L;
-                chatActivityEnterView.G1 = null;
-                break;
             case 3:
-                d dVar = cp3Var.f;
-                String B = cp3Var.B();
-                wl3 wl3Var = new wl3(cp3Var, (byte) 3);
-                ChatActivityEnterView chatActivityEnterView2 = dVar.a;
-                int i = ChatActivityEnterView.Y7;
-                chatActivityEnterView2.n1(B, wl3Var);
-                break;
-            case 4:
-                vy1 vy1Var2 = cp3Var.f.a.F0;
-                if (vy1Var2 != null) {
-                    vy1Var2.requestFocus();
-                    break;
-                }
-                break;
-            case 5:
-                if (cp3Var.r == 3 && (fp3Var = cp3Var.s) != null) {
-                    fp3Var.e();
-                    break;
-                }
-                break;
-            case 6:
-                if (cp3Var.r == 1) {
-                    cp3Var.Q(true);
-                    break;
-                }
-                break;
-            case 7:
-                if (cp3Var.r == 1) {
-                    cp3Var.Q(false);
-                    break;
-                }
-                break;
-            case 8:
-                cp3Var.b(0.0f, 320L, j63.h);
-                ol.e3(new vo3(cp3Var, (byte) 11), 360L);
-                break;
-            case 9:
-                if (!cp3Var.s()) {
-                    cp3Var.f.d(null);
-                    cp3Var.b(0.0f, 240L, j63.g);
-                    break;
-                }
-                break;
-            case 10:
-                if (!cp3Var.s() && (fp3Var2 = cp3Var.s) != null) {
-                    fp3Var2.setShown(false);
-                    break;
-                }
+                d dVar = dp3Var.f;
+                dVar.a.b2.getLocationInWindow(new int[2]);
+                dp3Var.w.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
+                dVar.a(canvas);
+                canvas.restore();
                 break;
             default:
-                if (!cp3Var.s() && (fp3Var3 = cp3Var.s) != null) {
-                    fp3Var3.e();
-                    break;
-                }
+                d dVar2 = dp3Var.f;
+                dVar2.a.b2.getLocationInWindow(new int[2]);
+                dp3Var.w.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
+                dVar2.a(canvas);
+                canvas.restore();
                 break;
         }
+    }
+
+    public final int b(float f, float f2) {
+        dp3 dp3Var = this.b;
+        RectF rectF = dp3Var.y;
+        if (dp3Var.p(rectF)) {
+            return dp3Var.x.a(f, f2, rectF);
+        }
+        return 0;
     }
 }

@@ -4,14 +4,14 @@ import android.content.Context;
 import android.util.Log;
 import java.io.IOException;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class VisionClearcutLogger {
-    private final qk2 zza;
+    private final rk2 zza;
     private boolean zzb = true;
 
     public VisionClearcutLogger(Context context) {
-        this.zza = new qk2(context);
+        this.zza = new rk2(context);
     }
 
     public final void zza(int i, fde fdeVar) {
@@ -24,11 +24,11 @@ public class VisionClearcutLogger {
             m7f m7fVar = m7f.c;
             m7fVar.getClass();
             e8f a = m7fVar.a(fdeVar.getClass());
-            xc9 xc9Var = sueVar.a;
-            if (xc9Var == null) {
-                xc9Var = new xc9(sueVar);
+            yc9 yc9Var = sueVar.a;
+            if (yc9Var == null) {
+                yc9Var = new yc9(sueVar);
             }
-            a.d(fdeVar, xc9Var);
+            a.d(fdeVar, yc9Var);
             if (sueVar.e() != 0) {
                 throw new IllegalStateException("Did not write as much data as expected.");
             }
@@ -42,11 +42,11 @@ public class VisionClearcutLogger {
             }
             try {
                 if (this.zzb) {
-                    qk2 qk2Var = this.zza;
-                    qk2Var.getClass();
-                    df0 df0Var = new df0(qk2Var, bArr);
-                    ((aoe) df0Var.e).c = i;
-                    df0Var.a();
+                    rk2 rk2Var = this.zza;
+                    rk2Var.getClass();
+                    ef0 ef0Var = new ef0(rk2Var, bArr);
+                    ((aoe) ef0Var.e).c = i;
+                    ef0Var.a();
                     return;
                 }
                 ede k = fde.k();

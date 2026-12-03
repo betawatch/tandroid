@@ -1,51 +1,75 @@
 // default package
 
-import android.view.View;
+import java.util.Map;
+import java.util.function.ToIntFunction;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class vm implements wa6, ug3 {
-    public final View a;
-    public boolean b;
-    public boolean c;
-    public byte d;
-    public int e;
+public final /* synthetic */ class vm implements ToIntFunction {
+    public final /* synthetic */ byte a;
 
-    public vm(View view) {
-        this.a = view;
+    public /* synthetic */ vm(byte b) {
+        this.a = b;
     }
 
-    @Override // ug3
-    public final void a() {
-        if (!this.b) {
-            this.a.setVisibility(8);
+    @Override // java.util.function.ToIntFunction
+    public final int applyAsInt(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((wm) obj).d;
+            case 1:
+                return ((wm) obj).e;
+            case 2:
+                return ((bl0) obj).a;
+            case 3:
+                return ((u87) obj).f1();
+            case 4:
+                return -((TLRPC.TL_forumTopic) obj).top_message;
+            case 5:
+                return ((uy4) obj).e.bid_date;
+            case 6:
+                return ((String) ((Map.Entry) obj).getKey()).hashCode();
+            case 7:
+                fm5 fm5Var = (fm5) obj;
+                return fm5Var.d - fm5Var.b;
+            case 8:
+                return Integer.parseInt((String) obj);
+            case 9:
+                return ((TLRPC.Message) obj).id;
+            case 10:
+                return ((TLRPC.Message) obj).id;
+            case 11:
+                TLRPC.MessagePeerReaction messagePeerReaction = (TLRPC.MessagePeerReaction) obj;
+                int i = messagePeerReaction.date;
+                return (i <= 0 || messagePeerReaction.reaction != null) ? TLObject.FLAG_31 : -i;
+            case 12:
+                TLRPC.MessagePeerReaction messagePeerReaction2 = (TLRPC.MessagePeerReaction) obj;
+                int i2 = messagePeerReaction2.date;
+                return (i2 <= 0 || messagePeerReaction2.reaction != null) ? TLObject.FLAG_31 : -i2;
+            case 13:
+                return -((TL_stories.StoryView) obj).date;
+            case 14:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 15:
+                return ((TL_stars.StarGift) obj).birthday ? -1 : 0;
+            case 16:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 17:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 18:
+                return ((TL_stars.StarGift) obj).birthday ? -1 : 0;
+            case 19:
+                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
+            case 20:
+                return ((TL_stories.StoryItem) obj).date;
+            case 21:
+                return -((TL_stories.StoryItem) a10.g(1, ((TL_stories.PeerStories) obj).stories)).date;
+            default:
+                return ((Integer) ((Object[]) obj)[1]).intValue();
         }
-        this.c = false;
-    }
-
-    @Override // wa6
-    public final int b(boolean z) {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof vm)) {
-            return false;
-        }
-        return this.a.equals(((vm) obj).a);
-    }
-
-    @Override // wa6
-    public final int getHeight() {
-        return this.a.getMeasuredHeight();
-    }
-
-    @Override // wa6
-    public final int getWidth() {
-        return this.a.getMeasuredWidth();
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

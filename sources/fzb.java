@@ -8,7 +8,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class fzb extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -24,7 +24,7 @@ public final class fzb extends FrameLayout {
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         Canvas canvas2;
-        ld2 ld2Var;
+        md2 md2Var;
         switch (this.a) {
             case 0:
                 izb izbVar = this.b;
@@ -39,9 +39,9 @@ public final class fzb extends FrameLayout {
                     canvas2 = canvas;
                     canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), izbVar.w);
                 }
-                if (izbVar.O && (ld2Var = izbVar.L) != null) {
-                    ld2Var.f6 = izbVar.P;
-                    ld2Var.invalidate();
+                if (izbVar.O && (md2Var = izbVar.L) != null) {
+                    md2Var.f6 = izbVar.P;
+                    md2Var.invalidate();
                     izbVar.O = false;
                 }
                 super.dispatchDraw(canvas2);
@@ -75,7 +75,7 @@ public final class fzb extends FrameLayout {
                     return super.drawChild(canvas, view, j);
                 }
                 canvas.save();
-                canvas.clipRect(0.0f, ol.S1(izbVar.M, 0.0f, izbVar.y), getWidth(), ol.S1(izbVar.N, getHeight(), izbVar.y));
+                canvas.clipRect(0.0f, pl.T1(izbVar.M, 0.0f, izbVar.y), getWidth(), pl.T1(izbVar.N, getHeight(), izbVar.y));
                 boolean drawChild = super.drawChild(canvas, view, j);
                 canvas.restore();
                 return drawChild;
@@ -121,9 +121,9 @@ public final class fzb extends FrameLayout {
                             viewGroup2.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f2), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
                         }
                     }
-                    q99 q99Var = izbVar.Q;
-                    if (childAt == q99Var) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(q99Var.getTotalWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
+                    s99 s99Var = izbVar.Q;
+                    if (childAt == s99Var) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(s99Var.getTotalWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
                     } else {
                         childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
                     }
@@ -142,7 +142,7 @@ public final class fzb extends FrameLayout {
             case 0:
                 super.onSizeChanged(i, i2, i3, i4);
                 izb izbVar = this.b;
-                rl0.d(izbVar.F, izbVar.b);
+                sl0.d(izbVar.F, izbVar.b);
                 izbVar.G.d();
                 break;
             default:

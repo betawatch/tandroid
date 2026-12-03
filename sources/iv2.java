@@ -1,76 +1,24 @@
 // default package
 
-import android.content.ContentResolver;
-import android.net.Uri;
-import android.util.Log;
-import java.util.HashMap;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class iv2 implements qjd {
-    public String a;
+public final class iv2 implements sda {
+    public final AtomicReference a;
 
-    public /* synthetic */ iv2(String str) {
-        this.a = str;
+    public iv2(yda ydaVar) {
+        this.a = new AtomicReference(ydaVar);
     }
 
-    public static iv2 a(c38 c38Var) {
-        String str;
-        c38Var.O(2);
-        int A = c38Var.A();
-        int i = A >> 1;
-        int A2 = ((A & 1) << 5) | ((c38Var.A() >> 3) & 31);
-        if (i == 4 || i == 5 || i == 7 || i == 8) {
-            str = "dvhe";
-        } else if (i == 9) {
-            str = "dvav";
-        } else {
-            if (i != 10) {
-                return null;
-            }
-            str = "dav1";
+    @Override // sda
+    public final Iterator iterator() {
+        sda sdaVar = (sda) this.a.getAndSet(null);
+        if (sdaVar != null) {
+            return sdaVar.iterator();
         }
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(i < 10 ? ".0" : ".");
-        sb.append(i);
-        sb.append(A2 < 10 ? ".0" : ".");
-        sb.append(A2);
-        return new iv2(sb.toString());
-    }
-
-    @Override // qjd
-    public final Object zzp() {
-        Object obj;
-        boolean z;
-        String str = this.a;
-        ContentResolver contentResolver = qhd.g.getContentResolver();
-        Uri uri = xsf.a;
-        synchronized (xsf.class) {
-            xsf.c(contentResolver);
-            obj = xsf.k;
-        }
-        HashMap hashMap = xsf.g;
-        Boolean bool = Boolean.FALSE;
-        Boolean bool2 = (Boolean) xsf.a(hashMap, str, bool);
-        if (bool2 != null) {
-            z = bool2.booleanValue();
-        } else {
-            String b = xsf.b(contentResolver, str);
-            boolean z2 = false;
-            if (b != null && !b.equals("")) {
-                if (xsf.c.matcher(b).matches()) {
-                    bool = Boolean.TRUE;
-                    z2 = true;
-                } else if (!xsf.d.matcher(b).matches()) {
-                    Log.w("Gservices", z00.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
-                }
-                xsf.e(obj, hashMap, str, bool);
-                z = z2;
-            }
-            bool = bool2;
-            xsf.e(obj, hashMap, str, bool);
-            z = z2;
-        }
-        return Boolean.valueOf(z);
+        knb.g("This sequence can be consumed only once.");
+        return null;
     }
 }

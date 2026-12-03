@@ -1,26 +1,52 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class vq1 extends nb2 {
-    public final /* synthetic */ bw1 N;
+public final class vq1 extends m8 {
+    public final /* synthetic */ s99 o;
+    public final /* synthetic */ cw1 p;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vq1(bw1 bw1Var, Activity activity, int i, TLRPC.Document document, rtb rtbVar) {
-        super(activity, i, document, rtbVar);
-        this.N = bw1Var;
+    public vq1(cw1 cw1Var, jg1 jg1Var, s99 s99Var) {
+        super(jg1Var, -2, -2);
+        this.p = cw1Var;
+        this.o = s99Var;
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        float y = getY();
-        bw1 bw1Var = this.N;
-        float y2 = bw1Var.g1.getY() + y;
-        this.K = bw1Var.m1.getBackgroundSizeY();
-        this.J = y2;
+    @Override // m8
+    public final void d(boolean z) {
+        super.d(z);
+        s99 s99Var = this.o;
+        if (s99Var != null) {
+            s99Var.a(z);
+        }
+    }
+
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        cw1 cw1Var = this.p;
+        if (cw1Var.i9 == this) {
+            u31 u31Var = u31.x;
+            u31 u31Var2 = cw1Var.C1;
+            if (u31Var == u31Var2 && u31Var2 != null) {
+                u31Var2.b();
+                cw1Var.C1 = null;
+            }
+            cw1Var.i9 = null;
+            cw1Var.n9 = null;
+            cw1Var.m9 = null;
+            cw1Var.C0.R = true;
+            if (cw1Var.j9) {
+                cw1Var.y6(false, true, 0.0f);
+            } else {
+                cw1Var.j9 = true;
+            }
+            os1 os1Var = cw1Var.a0;
+            if (os1Var == null || os1Var.getEditField() == null) {
+                return;
+            }
+            cw1Var.a0.getEditField().setAllowDrawCursor(true);
+        }
     }
 }

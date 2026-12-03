@@ -1,7 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.Map;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface qo6 {
-    Object d(Object obj, Object obj2);
+public final class qo6 implements xu4 {
+    public final /* synthetic */ so6 a;
+
+    public qo6(so6 so6Var) {
+        this.a = so6Var;
+    }
+
+    @Override // xu4
+    public final Object apply(Object obj) {
+        Map.Entry entry = (Map.Entry) obj;
+        so6 so6Var = this.a;
+        so6Var.getClass();
+        entry.getClass();
+        return new po6(entry, so6Var);
+    }
 }

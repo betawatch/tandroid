@@ -1,26 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class yla extends l95 {
-    public final /* synthetic */ toa Q;
+public final class yla extends lp {
+    public final /* synthetic */ wla c;
+    public final /* synthetic */ uoa d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yla(toa toaVar) {
-        super(3);
-        this.Q = toaVar;
+    public yla(uoa uoaVar, wla wlaVar) {
+        this.d = uoaVar;
+        this.c = wlaVar;
     }
 
-    @Override // l95, u86, zc9
-    public final int n0(int i, dj2 dj2Var, ld9 ld9Var) {
-        if (this.Q.r1) {
-            i = 0;
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x003a, code lost:
+    
+        if (r4.getAdapter().d(r9) != 2) goto L11;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x0020, code lost:
+    
+        if (r4.d(r9) == 2) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:5:0x003c, code lost:
+    
+        r1 = 1;
+     */
+    @Override // lp
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int i(int i) {
+        uoa uoaVar = this.d;
+        int[] iArr = uoaVar.p1;
+        kna knaVar = uoaVar.R;
+        wla wlaVar = this.c;
+        int i2 = iArr[uoa.m0(wlaVar.F) ? 1 : 0];
+        sc9 adapter = wlaVar.h.getAdapter();
+        bna bnaVar = uoaVar.K;
+        if (adapter != bnaVar) {
+            int C1 = uoaVar.C1(wlaVar.h.getAdapter());
+            zla zlaVar = wlaVar.h;
+            if (C1 == -1) {
+                if (zlaVar.getAdapter() != knaVar) {
+                    i2 = wlaVar.x.J;
+                } else if (wlaVar.h.getAdapter() == knaVar && uoaVar.w1[5].a.isEmpty()) {
+                    i2 = wlaVar.x.J;
+                } else {
+                    xla xlaVar = wlaVar.x;
+                    xlaVar.z1();
+                    i2 = xlaVar.R.get(i);
+                }
+            }
         }
-        return super.n0(i, dj2Var, ld9Var);
-    }
-
-    @Override // l95, u86, zc9
-    public final boolean x0() {
-        return false;
+        return Math.min(i2, wlaVar.x.J);
     }
 }

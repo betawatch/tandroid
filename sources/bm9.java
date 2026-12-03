@@ -2,70 +2,129 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.view.View;
-import android.widget.HorizontalScrollView;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class bm9 extends HorizontalScrollView {
-    public final no3 a;
-    public final tm b;
-    public final tm c;
-    public final /* synthetic */ gm9 d;
+public final class bm9 extends psa {
+    public boolean q0;
+    public final Paint r0;
+    private final Path s0;
+    public final RectF t0;
+    public final /* synthetic */ hm9 u0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bm9(gm9 gm9Var, Context context) {
-        super(context);
-        this.d = gm9Var;
-        this.a = new no3((byte) 8);
-        j63 j63Var = j63.h;
-        this.b = new tm(300L, this, j63Var);
-        this.c = new tm(300L, this, j63Var);
+    public bm9(hm9 hm9Var, Context context) {
+        super(context, null);
+        this.u0 = hm9Var;
+        this.r0 = new Paint(1);
+        this.s0 = new Path();
+        this.t0 = new RectF();
+    }
+
+    @Override // psa, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        hm9 hm9Var = this.u0;
+        Rect rect = hm9Var.x;
+        int p1 = wtb.p1(hm9Var.J, hm9Var.getThemedColor(wtb.d6));
+        Paint paint = this.r0;
+        paint.setColor(p1);
+        if (!hm9Var.F || hm9Var.y == null) {
+            canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+            super.dispatchDraw(canvas);
+            return;
+        }
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.t0;
+        rectF.set(0.0f, 0.0f, width, height);
+        rectF.inset(-pl.M(7.0f), -pl.M(7.0f));
+        float T1 = pl.T1(pl.O(22.0f), 0.0f, hm9Var.J);
+        pl.X1(hm9Var.J, hm9Var.E, rectF, rectF);
+        rect.set(hm9Var.y.getBounds());
+        hm9Var.y.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        hm9Var.y.s(T1);
+        hm9Var.y.setAlpha((int) ((1.0f - hm9Var.J) * 255.0f));
+        hm9Var.y.draw(canvas);
+        hm9Var.y.setBounds(rect);
+        rectF.inset(pl.M(7.0f), pl.M(7.0f));
+        canvas.drawRoundRect(rectF, T1, T1, paint);
+        if (hm9Var.w != null) {
+            canvas.save();
+            canvas.translate(pl.W1(hm9Var.J, hm9Var.H[0], hm9Var.I[0]), pl.W1(hm9Var.J, hm9Var.H[1], hm9Var.I[1]));
+            canvas.saveLayerAlpha(0.0f, 0.0f, hm9Var.w.getWidth(), hm9Var.w.getHeight(), (int) ((1.0f - hm9Var.J) * 255.0f), 31);
+            hm9Var.w.draw(canvas);
+            canvas.restore();
+            canvas.restore();
+            canvas.save();
+            canvas.translate(pl.T1(rectF.right, (hm9Var.z0.getX() + (hm9Var.b0.getX() + (hm9Var.a0.getX() + hm9Var.Z.getX()))) + hm9Var.z0.getWidth(), hm9Var.J) - hm9Var.w.p2.getWidth(), pl.T1(rectF.bottom, (hm9Var.z0.getY() + (hm9Var.b0.getY() + (hm9Var.a0.getY() + hm9Var.Z.getY()))) + hm9Var.z0.getHeight(), hm9Var.J) - hm9Var.w.p2.getHeight());
+            canvas.saveLayerAlpha(-pl.M(6.0f), -pl.M(6.0f), hm9Var.w.p2.getWidth(), hm9Var.w.p2.getHeight(), (int) ((1.0f - hm9Var.J) * 255.0f), 31);
+            hm9Var.w.p2.draw(canvas);
+            canvas.restore();
+            canvas.restore();
+        }
+        canvas.save();
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(canScrollHorizontally(-1));
-        float d2 = this.c.d(canScrollHorizontally(1));
-        if (d > 0.0f || d2 > 0.0f) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), ds7.d4, 31);
-        } else {
-            canvas2 = canvas;
-        }
-        super.dispatchDraw(canvas2);
-        if (d > 0.0f || d2 > 0.0f) {
-            canvas2.save();
-            no3 no3Var = this.a;
-            if (d > 0.0f) {
-                RectF rectF = ol.P;
-                rectF.set(getScrollX(), 0.0f, ol.M(48.0f) + getScrollX(), getHeight());
-                no3Var.r(canvas2, rectF, 0, d);
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        int action = keyEvent.getAction();
+        hm9 hm9Var = this.u0;
+        if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
+            if (hm9Var.s0()) {
+                zt2.v(null, 2131745715, new c41(hm9Var.Y, hm9Var.getResourceProvider()), R.raw.contact_check, 36);
+                return true;
             }
-            if (d2 > 0.0f) {
-                RectF rectF2 = ol.P;
-                rectF2.set((getWidth() + getScrollX()) - ol.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
-                no3Var.r(canvas2, rectF2, 2, d2);
-            }
-            canvas2.restore();
+        } else if (!hm9Var.Q.k3(keyEvent)) {
+            return super.dispatchKeyEvent(keyEvent);
         }
+        return true;
     }
 
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int mode = View.MeasureSpec.getMode(i);
-        if (mode == 1073741824) {
-            super.onMeasure(i, i2);
-            return;
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0074, code lost:
+    
+        if (r8.getY() < r1) goto L25;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x008a  */
+    @Override // android.view.ViewGroup, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        s44 s44Var;
+        hm9 hm9Var = this.u0;
+        if (!hm9Var.Q.v3.w() || !hm9Var.Q.w3.onTouchEvent(motionEvent)) {
+            int height = (!hm9Var.D0 || (s44Var = hm9Var.B0) == null) ? (getHeight() - pl.M(60.0f)) - Math.max(Math.max(hm9Var.E0, hm9Var.U0), hm9Var.V0) : (int) s44Var.getY();
+            if (motionEvent.getAction() == 0 && hm9Var.C0 && motionEvent.getY() < height) {
+                hm9Var.h0(true);
+            }
+            if (motionEvent.getAction() == 0) {
+                if (motionEvent.getY() > pl.M(60.0f) + getPaddingTop()) {
+                }
+                if (motionEvent.getAction() == 0) {
+                    this.q0 = hm9Var.b0.getVisibility() == 0 && motionEvent.getY() >= ((float) ((getHeight() - pl.M(60.0f)) - Math.max(Math.max(hm9Var.E0, hm9Var.U0), hm9Var.V0)));
+                }
+                if (!this.q0 || !hm9Var.Q.l3(motionEvent)) {
+                    return super.dispatchTouchEvent(motionEvent);
+                }
+            }
+            if (hm9Var.Q.w3.b(motionEvent)) {
+                motionEvent.setAction(3);
+            }
+            if (motionEvent.getAction() == 0) {
+            }
+            if (!this.q0) {
+            }
+            return super.dispatchTouchEvent(motionEvent);
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
-        int measuredWidth = getMeasuredWidth();
-        int i3 = this.d.l0;
-        if (mode == Integer.MIN_VALUE) {
-            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
-        }
-        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
+        return true;
     }
 }

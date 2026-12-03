@@ -1,119 +1,107 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PointF;
-import android.view.ViewGroup;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class l3d extends j64 {
-    public final lh6 s0;
-    public boolean t0;
-    public int u0;
-    public int v0;
-    public final i3d w0;
+    public final Paint n;
+    private Path r;
 
-    public l3d(Context context, PointF pointF, int i, i3d i3dVar, float f, int i2) {
-        super(context, pointF);
-        lh6 lh6Var = new lh6(context, f);
-        this.s0 = lh6Var;
-        lh6Var.setMaxWidth(i2);
-        lh6Var.e(0, this.u0);
-        this.w0 = i3dVar;
-        String str = i3dVar.c;
-        String a = i3dVar.a();
-        lh6Var.d(i, str);
-        lh6Var.setText(a);
-        m();
-        addView(lh6Var, sye.e(-2, -2, 51));
-        setClipChildren(false);
-        setClipToPadding(false);
-        k();
+    public l3d(m3d m3dVar, Context context) {
+        super(m3dVar, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override // j64
-    public final i64 a() {
-        return new k3d(this, getContext());
-    }
-
-    public int getColor() {
-        return this.u0;
-    }
-
-    @Override // j64
-    public float getMaxScale() {
-        return 1.5f;
-    }
-
-    @Override // j64
-    public ib9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new ib9();
+    public final int a(float f, float f2) {
+        float M = pl.M(1.0f);
+        float M2 = pl.M(19.5f);
+        float f3 = M + M2;
+        float f4 = f3 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f4;
+        float z = dq1.z(getMeasuredHeight(), f4, 2.0f, f3);
+        if (f > f3 - M2 && f2 > z - M2 && f < f3 + M2 && f2 < z + M2) {
+            return 1;
         }
-        float scaleX = viewGroup.getScaleX();
-        float M = (ol.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
-        float M2 = (ol.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
-        float e = cn9.e(M, 2.0f, getPositionX(), scaleX);
-        return new ib9(e, cn9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+        float f5 = f3 + measuredWidth;
+        return (f <= f5 - M2 || f2 <= z - M2 || f >= f5 + M2 || f2 >= z + M2) ? 0 : 2;
     }
 
-    @Override // j64
-    public float getStickyPaddingBottom() {
-        return this.s0.K;
-    }
-
-    @Override // j64
-    public float getStickyPaddingLeft() {
-        return this.s0.J;
-    }
-
-    @Override // j64
-    public float getStickyPaddingRight() {
-        return this.s0.J;
-    }
-
-    @Override // j64
-    public float getStickyPaddingTop() {
-        return this.s0.K;
-    }
-
-    public int getType() {
-        return this.v0;
-    }
-
-    public int getTypesCount() {
-        return this.s0.getTypesCount() - (!this.t0 ? 1 : 0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        k();
-    }
-
-    public void setColor(int i) {
-        this.t0 = true;
-        this.u0 = i;
-    }
-
-    @Override // j64
-    public void setIsVideo(boolean z) {
-        this.s0.setIsVideo(true);
-    }
-
-    public void setMaxWidth(int i) {
-        this.s0.setMaxWidth(i);
-    }
-
-    public void setType(int i) {
-        this.v0 = i;
-        this.s0.e(i, this.u0);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
+        }
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        } else {
+            canvas2 = canvas;
+        }
+        float M = pl.M(2.0f);
+        float O = pl.O(5.66f);
+        float M2 = M + O + pl.M(15.0f);
+        float f = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = pl.P;
+        float f2 = M2 + measuredWidth;
+        float f3 = M2 + measuredHeight;
+        rectF.set(M2, M2, f2, f3);
+        float M3 = pl.M(12.0f);
+        float min = Math.min(M3, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M3, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M2 + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M2 + f7;
+        rectF.set(M2, M2, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M2, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M2, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M2 + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M2, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M2, f11, (O - pl.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - pl.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), es7.d4, 31);
+        float f12 = M2 + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M2, f12, M2, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (pl.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M2, f11, (O + pl.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

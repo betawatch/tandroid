@@ -1,57 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kf2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mf2 b;
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
 
-    public /* synthetic */ kf2(mf2 mf2Var, byte b) {
-        this.a = b;
-        this.b = mf2Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public abstract class kf2 extends FrameLayout {
+    public voc a;
+    public float b;
+    public boolean c;
+    public float d;
+    public ValueAnimator e;
+
+    public abstract void a(boolean z);
+
+    public final void b(boolean z) {
+        this.c = z;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            this.e = null;
+            valueAnimator.cancel();
+        }
+        if (z) {
+            setVisibility(0);
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
+        this.e = ofFloat;
+        ofFloat.addUpdateListener(new ht1(this, (byte) 11));
+        this.e.setInterpolator(k63.h);
+        this.e.setDuration(320L);
+        this.e.addListener(new y7((byte) 19, (Object) this, z));
+        this.e.start();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mf2 mf2Var = this.b;
-        switch (b) {
-            case 0:
-                mf2Var.c(true);
-                break;
-            default:
-                mf2Var.e = mf2Var.b();
-                byte b2 = mf2Var.f;
-                byte b3 = mf2Var.h;
-                bw1 bw1Var = mf2Var.a;
-                if (mf2Var.b == null) {
-                    lf2 lf2Var = new lf2((bw1Var.getUserConfig().e() > bw1Var.a() ? 1 : (bw1Var.getUserConfig().e() == bw1Var.a() ? 0 : -1)) == 0 ? 3 : 0, bw1Var.getCurrentAccount(), bw1Var.getResourceProvider(), mf2Var.getContext(), mf2Var.a);
-                    lf2Var.n1 = 1.0f;
-                    lf2Var.setWillNotDraw(false);
-                    mf2Var.b = lf2Var;
-                    int M = ol.M(4.0f) + (of6.a0 ? (byte) 0 : b3);
-                    int M2 = ol.M(4.0f);
-                    int M3 = ol.M(4.0f);
-                    if (!of6.a0) {
-                        b3 = 0;
-                    }
-                    lf2Var.setPadding(M, M2, M3 + b3, ol.M(b2));
-                    mf2Var.b.setDelegate(new ks9(mf2Var, (byte) 21));
-                    mf2Var.b.setClipChildren(false);
-                    mf2Var.b.setClipToPadding(false);
-                    mf2Var.addView(mf2Var.b, sye.e(-2, b2 + 70, 5));
-                }
-                mf2Var.c(false);
-                if (!mf2Var.b.isEnabled()) {
-                    mf2Var.y = false;
-                    mf2Var.b.setTransitionProgress(1.0f);
-                    break;
-                } else {
-                    mf2Var.y = true;
-                    mf2Var.b.m(mf2Var.e, bw1Var.s8, true);
-                    mf2Var.b.p(false);
-                    break;
-                }
+    public int getCurrentHeight() {
+        return (int) (getMeasuredHeight() * this.b);
+    }
+
+    @Override // android.view.View
+    public final boolean isShown() {
+        return this.c;
+    }
+
+    public void setShown(float f) {
+        this.b = f;
+        voc vocVar = this.a;
+        if (vocVar != null) {
+            vocVar.setPivotX(vocVar.getWidth() / 2.0f);
+            this.a.setPivotY(0.0f);
+            this.a.setScaleX(pl.T1(0.8f, 1.0f, f));
+            this.a.setScaleY(pl.T1(0.8f, 1.0f, f));
         }
+        setAlpha(f);
+        invalidate();
+    }
+
+    public void setTabs(voc vocVar) {
+        this.a = vocVar;
+        addView(vocVar, sye.c(-1.0f, -1));
     }
 }

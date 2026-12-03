@@ -1,134 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class ks extends FrameLayout implements zr7 {
-    public final int a;
-    public final ma6 b;
-    public final Runnable c;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class ks extends o6f {
+    public static volatile ks b;
+    public final xe3 a = new xe3();
 
-    public ks(Context context, int i, rtb rtbVar, Runnable runnable, bf3 bf3Var) {
-        super(context);
-        this.a = i;
-        this.c = runnable;
-        ix2.r(i).B();
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, sye.e(-1, -2, 17));
-        ImageView imageView = new ImageView(context);
-        int M = ol.M(80.0f);
-        int i2 = wtb.K7;
-        ShapeDrawable K = wtb.K(M, wtb.v0(i2, rtbVar));
-        qub M2 = uub.M(i2);
-        imageView.setBackground(K);
-        uub.j(imageView, K, M2, null, rtbVar);
-        imageView.setImageResource(R.drawable.large_archive);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        linearLayout.addView(imageView, sye.t(80, 80, 49, 0, bf3Var != null ? 14 : 0, 0, 14));
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 20.0f);
-        uub.X(textView, wtb.j5, rtbVar);
-        textView.setTypeface(ol.o());
-        textView.setGravity(1);
-        textView.setText(of6.M0(2131754152, null));
-        linearLayout.addView(textView, sye.t(-1, -2, 1, 32, 0, 32, 9));
-        ma6 ma6Var = new ma6(context, null);
-        this.b = ma6Var;
-        ma6Var.setTextSize(1, 14.0f);
-        uub.X(ma6Var, wtb.z6, rtbVar);
-        ma6Var.setGravity(1);
-        b();
-        linearLayout.addView(ma6Var, sye.t(-1, -2, 1, 32, 0, 32, 25));
-        linearLayout.addView(a(R.drawable.msg_archive_archive, of6.N0("ArchiveHintSection1"), of6.N0("ArchiveHintSection1Info"), rtbVar), sye.t(-1, -2, 7, 32, 0, 32, 16));
-        linearLayout.addView(a(R.drawable.msg_archive_hide, of6.N0("ArchiveHintSection2"), of6.N0("ArchiveHintSection2Info"), rtbVar), sye.t(-1, -2, 7, 32, 0, 32, 16));
-        linearLayout.addView(a(R.drawable.msg_archive_stories, of6.N0("ArchiveHintSection3"), of6.N0("ArchiveHintSection3Info"), rtbVar), sye.t(-1, -2, 7, 32, 0, 32, 16));
-        if (bf3Var != null) {
-            a61 i3 = ttb.i(24, rtbVar, context, true);
-            i3.i(of6.N0("GotIt"), false, true);
-            i3.setOnClickListener(new k1(bf3Var, (byte) 9));
-            linearLayout.addView(i3, sye.k(14.0f, 18.0f, 14.0f, 0.0f, -1, 48));
+    public static ks a() {
+        if (b != null) {
+            return b;
         }
-    }
-
-    public final FrameLayout a(int i, String str, String str2, rtb rtbVar) {
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        ImageView imageView = new ImageView(getContext());
-        int i2 = wtb.j5;
-        uub.s(imageView, i2, rtbVar, PorterDuff.Mode.SRC_ATOP);
-        imageView.setImageResource(i);
-        frameLayout.addView(imageView, sye.d(24, 24.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(getContext());
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(getContext());
-        uub.X(textView, i2, rtbVar);
-        textView.setTypeface(ol.o());
-        textView.setTextSize(0, ol.M(14.0f));
-        textView.setText(str);
-        linearLayout.addView(textView, sye.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        TextView textView2 = new TextView(getContext());
-        uub.X(textView2, wtb.z6, rtbVar);
-        textView2.setTextSize(0, ol.M(14.0f));
-        textView2.setText(str2);
-        linearLayout.addView(textView2, sye.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        frameLayout.addView(linearLayout, sye.d(-1, -2.0f, 55, 41.0f, 0.0f, 0.0f, 0.0f));
-        return frameLayout;
-    }
-
-    public final void b() {
-        TLRPC.GlobalPrivacySettings globalPrivacySettings = ix2.r(this.a).Y;
-        String N0 = of6.N0(globalPrivacySettings != null ? globalPrivacySettings.keep_archived_unmuted : true ? "ArchiveHintSubtitle" : "ArchiveHintSubtitleUnmutedMove");
-        int i = wtb.Xc;
-        SpannableStringBuilder O2 = ol.O2(N0, i, 0, this.c, null);
-        SpannableString spannableString = new SpannableString(">");
-        Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_arrowright).mutate();
-        mutate.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-        mo2 mo2Var = new mo2(0, mutate);
-        mo2Var.a(i);
-        mo2Var.c(ol.M(18.0f));
-        mo2Var.F = ol.M(11.0f);
-        mo2Var.r = -ol.M(5.0f);
-        spannableString.setSpan(mo2Var, 0, spannableString.length(), 33);
-        this.b.setText(ol.H2(O2, spannableString, ">"));
-    }
-
-    @Override // zr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ds7.k0) {
-            b();
+        synchronized (ks.class) {
+            if (b == null) {
+                b = new ks();
+            }
         }
+        return b;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ds7.f(this.a).b(this, ds7.k0);
-        b();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ds7.f(this.a).n(this, ds7.k0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(400.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
+    public final void b(Runnable runnable) {
+        xe3 xe3Var = this.a;
+        if (xe3Var.c == null) {
+            synchronized (xe3Var.a) {
+                if (xe3Var.c == null) {
+                    xe3Var.c = xe3.a(Looper.getMainLooper());
+                }
+            }
+        }
+        xe3Var.c.post(runnable);
     }
 }

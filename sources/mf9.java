@@ -1,7 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public interface mf9 {
-    Object a();
+import android.net.Uri;
+import java.net.URL;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class mf9 {
+    public final fs a;
+    public final kz2 b;
+
+    public mf9(fs fsVar, kz2 kz2Var) {
+        fsVar.getClass();
+        kz2Var.getClass();
+        this.a = fsVar;
+        this.b = kz2Var;
+    }
+
+    public final URL a() {
+        Uri.Builder appendPath = new Uri.Builder().scheme("https").authority("firebase-settings.crashlytics.com").appendPath("spi").appendPath("v2").appendPath("platforms").appendPath("android").appendPath("gmp");
+        fs fsVar = this.a;
+        Uri.Builder appendPath2 = appendPath.appendPath(fsVar.a).appendPath("settings");
+        gk gkVar = fsVar.b;
+        return new URL(appendPath2.appendQueryParameter("build_version", gkVar.c).appendQueryParameter("display_version", gkVar.b).build().toString());
+    }
 }

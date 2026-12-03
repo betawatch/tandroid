@@ -1,6 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import androidx.car.app.g;
+import androidx.car.app.media.OpenMicrophoneResponse;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface pd1 {
+public abstract class pd1 {
+    public static final int AUDIO_CONTENT_BUFFER_SIZE = 512;
+    public static final String AUDIO_CONTENT_MIME = "audio/l16";
+    public static final int AUDIO_CONTENT_SAMPLING_RATE = 16000;
+    private static final int RECORDSTATE_RECORDING = 1;
+    private static final int RECORDSTATE_REMOTE_CLOSED = 2;
+    private static final int RECORDSTATE_STOPPED = 0;
+    private final g mCarContext;
+    private OpenMicrophoneResponse mOpenMicrophoneResponse;
+    private int mRecordingState = 0;
+    private final Object mRecordingStateLock = new Object();
+
+    public static pd1 create(g gVar) {
+        throw null;
+    }
+
+    public int read(byte[] bArr, int i, int i2) {
+        synchronized (this.mRecordingStateLock) {
+            int i3 = this.mRecordingState;
+            if (i3 == 0) {
+                throw new IllegalStateException("Called read before calling startRecording or after calling stopRecording");
+            }
+            if (i3 != 2) {
+                return readInternal(bArr, i, i2);
+            }
+            return -1;
+        }
+    }
+
+    public abstract int readInternal(byte[] bArr, int i, int i2);
+
+    public void startRecording() {
+        synchronized (this.mRecordingStateLock) {
+            if (this.mRecordingState == 0) {
+                throw null;
+            }
+            throw new IllegalStateException("Cannot start recording if it has started and not been stopped");
+        }
+    }
+
+    public void stopRecording() {
+        synchronized (this.mRecordingStateLock) {
+            OpenMicrophoneResponse openMicrophoneResponse = this.mOpenMicrophoneResponse;
+            if (openMicrophoneResponse != null) {
+                if (this.mRecordingState != 2) {
+                    openMicrophoneResponse.getCarAudioCallback().onStopRecording();
+                }
+                this.mOpenMicrophoneResponse = null;
+            }
+            stopRecordingInternal();
+            this.mRecordingState = 0;
+        }
+    }
+
+    public abstract void stopRecordingInternal();
 }

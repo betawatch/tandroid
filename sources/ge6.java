@@ -1,15 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class ge6 {
-    public final byte a;
-    public final int b;
+    public final ol8 a;
+    public final wxb b;
+    public final t37 c;
+    public final long d;
+    public final float e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ge6(int i, long j) {
-        v2f.f(j >= 0);
-        this.a = i;
-        this.b = (int) j;
+    public ge6(ol8 ol8Var, wxb wxbVar, t37 t37Var, long j, float f, boolean z, long j2) {
+        this.a = ol8Var;
+        this.b = wxbVar;
+        this.c = t37Var;
+        this.d = j;
+        this.e = f;
     }
 }

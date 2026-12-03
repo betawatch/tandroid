@@ -7,32 +7,32 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class awb extends ai8 {
-    public final /* synthetic */ ks6 a;
+public final class awb extends bi8 {
+    public final /* synthetic */ ms6 a;
     public final /* synthetic */ bwb b;
 
-    public awb(bwb bwbVar, ks6 ks6Var) {
+    public awb(bwb bwbVar, ms6 ms6Var) {
         this.b = bwbVar;
-        this.a = ks6Var;
+        this.a = ms6Var;
     }
 
-    @Override // ai8, gi8
-    public final void L(int i, okc okcVar, boolean z, int i2, int i3, boolean z2) {
+    @Override // bi8, hi8
+    public final void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
         mwb mwbVar = this.b.a;
-        ks6 ks6Var = this.a;
-        if (ks6Var.h != null) {
-            File file = new File(pe4.A(4), Utilities.b.nextInt() + ".jpg");
-            Point c1 = ol.c1();
-            Bitmap H = br5.H(ks6Var.h, null, (float) c1.x, (float) c1.y, true);
+        ms6 ms6Var = this.a;
+        if (ms6Var.h != null) {
+            File file = new File(qe4.A(4), Utilities.b.nextInt() + ".jpg");
+            Point d1 = pl.d1();
+            Bitmap H = dr5.H(ms6Var.h, null, (float) d1.x, (float) d1.y, true);
             try {
                 H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
             } catch (FileNotFoundException e) {
                 e.printStackTrace();
             }
-            File file2 = new File(ks6Var.h);
-            mwbVar.D1 = new o2d(file2, file2, "");
+            File file2 = new File(ms6Var.h);
+            mwbVar.D1 = new p2d(file2, file2, "");
             mwbVar.E1 = H;
             mwbVar.d2 = 0;
             mwbVar.z0.requestLayout();
@@ -42,7 +42,7 @@ public final class awb extends ai8 {
         }
     }
 
-    @Override // ai8, gi8
+    @Override // bi8, hi8
     public final boolean y() {
         return false;
     }

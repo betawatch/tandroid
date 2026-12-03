@@ -1,28 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fb1 implements su3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lb1 b;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ fb1(lb1 lb1Var, byte b) {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fb1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mb1 b;
+
+    public /* synthetic */ fb1(mb1 mb1Var, byte b) {
         this.a = b;
-        this.b = lb1Var;
+        this.b = mb1Var;
     }
 
-    @Override // su3
-    public final void a(mva mvaVar, float f, float f2) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        lb1 lb1Var = this.b;
+        mb1 mb1Var = this.b;
         switch (b) {
             case 0:
-                lb1Var.d0 = lb1Var.P ? f / 500.0f : 1.0f - (f / 500.0f);
-                lb1Var.fragmentView.invalidate();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mb1Var.a0 = floatValue;
+                mb1Var.b.setAlpha(1.0f - floatValue);
+                if (mb1Var.Y == 3) {
+                    mb1Var.c.setAlpha(1.0f - mb1Var.a0);
+                }
+                mb1Var.w.setAlpha(1.0f - mb1Var.a0);
+                mb1Var.y = (mb1Var.a0 * 0.25f) + 0.5f;
+                mb1Var.fragmentView.invalidate();
                 break;
             default:
-                lb1Var.G = f / 500.0f;
-                lb1Var.fragmentView.invalidate();
+                mb1Var.w.invalidate();
                 break;
         }
     }

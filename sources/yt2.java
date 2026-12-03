@@ -4,9 +4,9 @@ import android.content.SharedPreferences;
 import java.util.function.IntSupplier;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class yt2 extends tt2 {
+public final class yt2 extends ut2 {
     public final IntSupplier d;
     public final int e;
     public final int f;
@@ -24,7 +24,7 @@ public final class yt2 extends tt2 {
         this.h = i3;
     }
 
-    @Override // tt2
+    @Override // ut2
     public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
         double d;
         if (jSONValue instanceof TLRPC.TL_jsonNumber) {
@@ -51,7 +51,7 @@ public final class yt2 extends tt2 {
         return true;
     }
 
-    @Override // tt2
+    @Override // ut2
     public final boolean c(SharedPreferences.Editor editor) {
         if (this.h == 2 && this.i) {
             int i = this.j;
@@ -64,7 +64,7 @@ public final class yt2 extends tt2 {
         return false;
     }
 
-    @Override // tt2
+    @Override // ut2
     public final void d(SharedPreferences sharedPreferences) {
         try {
             if (!sharedPreferences.contains(e())) {
@@ -74,7 +74,7 @@ public final class yt2 extends tt2 {
             this.j = Math.max(this.e, Math.min(this.f, sharedPreferences.getInt(e(), 0)));
             this.i = true;
         } catch (ClassCastException e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
             this.i = false;
         }
     }

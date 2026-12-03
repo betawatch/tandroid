@@ -1,17 +1,51 @@
 // default package
 
-import android.graphics.PointF;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class r26 {
-    public final PointF a;
-    public final float b;
-    public final float c;
+public final class r26 extends FrameLayout {
+    Path a;
+    public final /* synthetic */ s26 b;
 
-    public /* synthetic */ r26(PointF pointF, float f, float f2) {
-        this.a = pointF;
-        this.b = f;
-        this.c = f2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r26(s26 s26Var, Context context) {
+        super(context);
+        this.b = s26Var;
+        this.a = new Path();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float f;
+        s26 s26Var = this.b;
+        if (s26Var.h != null) {
+            if (s26Var.f) {
+                if (view == s26Var.d) {
+                    f = s26Var.e;
+                    canvas.save();
+                    this.a.rewind();
+                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.a);
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    canvas.restore();
+                    return drawChild;
+                }
+            } else if (view == s26Var.c) {
+                f = 1.0f - s26Var.e;
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                canvas.clipPath(this.a);
+                boolean drawChild2 = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild2;
+            }
+        }
+        return super.drawChild(canvas, view, j);
     }
 }

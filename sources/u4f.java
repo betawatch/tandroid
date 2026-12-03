@@ -6,7 +6,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class u4f {
     public static void A(Parcel parcel, int i, int i2) {
@@ -21,7 +21,7 @@ public abstract class u4f {
         sb.append(i2);
         sb.append(" got ");
         sb.append(x);
-        throw new pr2(my6.o(" (0x", hexString, ")", sb), parcel);
+        throw new qr2(x07.o(" (0x", hexString, ")", sb), parcel);
     }
 
     public static void B(Parcel parcel, int i, int i2) {
@@ -35,7 +35,7 @@ public abstract class u4f {
         sb.append(i2);
         sb.append(" got ");
         sb.append(i);
-        throw new pr2(my6.o(" (0x", hexString, ")", sb), parcel);
+        throw new qr2(x07.o(" (0x", hexString, ")", sb), parcel);
     }
 
     public static Bundle a(Parcel parcel, int i) {
@@ -185,7 +185,7 @@ public abstract class u4f {
         StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 26);
         sb.append("Overread allowed size end=");
         sb.append(i);
-        throw new pr2(sb.toString(), parcel);
+        throw new qr2(sb.toString(), parcel);
     }
 
     public static boolean n(Parcel parcel, int i) {
@@ -270,7 +270,7 @@ public abstract class u4f {
         char c = (char) readInt;
         int dataPosition = parcel.dataPosition();
         if (c != 20293) {
-            throw new pr2("Expected object header. Got 0x".concat(String.valueOf(Integer.toHexString(readInt))), parcel);
+            throw new qr2("Expected object header. Got 0x".concat(String.valueOf(Integer.toHexString(readInt))), parcel);
         }
         int i = x + dataPosition;
         if (i >= dataPosition && i <= parcel.dataSize()) {
@@ -281,6 +281,6 @@ public abstract class u4f {
         sb.append(dataPosition);
         sb.append(" end=");
         sb.append(i);
-        throw new pr2(sb.toString(), parcel);
+        throw new qr2(sb.toString(), parcel);
     }
 }

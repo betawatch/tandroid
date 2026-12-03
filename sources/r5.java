@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r5 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -21,33 +21,33 @@ public final /* synthetic */ class r5 implements ValueAnimator.AnimatorUpdateLis
         a aVar = this.b;
         switch (b) {
             case 0:
-                ta9 ta9Var = aVar.f1;
-                if (ta9Var != null) {
-                    ta9Var.run();
+                n99 n99Var = aVar.f1;
+                if (n99Var != null) {
+                    n99Var.run();
                     break;
                 }
                 break;
             case 1:
-                ta9 ta9Var2 = aVar.f1;
-                if (ta9Var2 != null) {
-                    ta9Var2.run();
+                n99 n99Var2 = aVar.f1;
+                if (n99Var2 != null) {
+                    n99Var2.run();
                     break;
                 }
                 break;
             case 2:
                 aVar.p0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 if (aVar.a != null && aVar.S0) {
-                    float M = ol.M(23.0f);
-                    float V1 = ol.V1(aVar.p0, ol.M(18.33f), ol.M(23.0f));
-                    aVar.a.t(V1, M, M, V1);
+                    float M = pl.M(23.0f);
+                    float W1 = pl.W1(aVar.p0, pl.M(18.33f), pl.M(23.0f));
+                    aVar.a.t(W1, M, M, W1);
                     aVar.invalidate();
                 }
                 if (aVar.Q0 && (r6Var = aVar.F) != null) {
-                    r6Var.setTranslationX(-ol.S1(ol.M(10.0f), ol.M(5.0f), aVar.p0));
+                    r6Var.setTranslationX(-pl.T1(pl.M(10.0f), pl.M(5.0f), aVar.p0));
                 }
-                ta9 ta9Var3 = aVar.f1;
-                if (ta9Var3 != null) {
-                    ta9Var3.run();
+                n99 n99Var3 = aVar.f1;
+                if (n99Var3 != null) {
+                    n99Var3.run();
                     break;
                 }
                 break;

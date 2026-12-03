@@ -1,36 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class d2 implements hz2 {
-    public final iz2 a;
+public abstract class d2 implements iz2 {
+    public final jz2 a;
 
-    public d2(iz2 iz2Var) {
-        this.a = iz2Var;
+    public d2(jz2 jz2Var) {
+        this.a = jz2Var;
     }
 
-    @Override // jz2
-    public final Object fold(Object obj, zu4 zu4Var) {
-        return zu4Var.invoke(obj, this);
+    @Override // kz2
+    public final Object fold(Object obj, bv4 bv4Var) {
+        return bv4Var.invoke(obj, this);
     }
 
-    @Override // jz2
-    public hz2 get(iz2 iz2Var) {
-        return jke.a(this, iz2Var);
+    @Override // kz2
+    public iz2 get(jz2 jz2Var) {
+        return jke.a(this, jz2Var);
     }
 
-    @Override // hz2
-    public final iz2 getKey() {
+    @Override // iz2
+    public final jz2 getKey() {
         return this.a;
     }
 
-    @Override // jz2
-    public jz2 minusKey(iz2 iz2Var) {
-        return jke.b(this, iz2Var);
+    @Override // kz2
+    public kz2 minusKey(jz2 jz2Var) {
+        return jke.b(this, jz2Var);
     }
 
-    @Override // jz2
-    public final jz2 plus(jz2 jz2Var) {
-        return jke.c(this, jz2Var);
+    @Override // kz2
+    public final kz2 plus(kz2 kz2Var) {
+        return jke.c(this, kz2Var);
     }
 }

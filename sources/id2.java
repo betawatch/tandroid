@@ -1,8 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.graphics.RectF;
+import android.text.StaticLayout;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class id2 {
-    public ue6 a;
-    public int b;
+    public byte a;
+    public float b;
+    public float c;
+    public StaticLayout d;
+    public final RectF e = new RectF();
+    public u51 f;
+    public fg0 g;
 }

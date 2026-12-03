@@ -1,53 +1,69 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
-import java.util.Set;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class vr2 {
-    public final String a;
-    public final Set b;
-    public final Set c;
-    public final byte d;
-    public final boolean e;
-    public final js2 f;
-    public final Set g;
+    public String a = null;
+    public final HashSet b;
+    public final HashSet c;
+    public byte d;
+    public boolean e;
+    public ks2 f;
+    public final HashSet g;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vr2(String str, Set set, Set set2, int i, int i2, js2 js2Var, Set set3) {
-        this.a = str;
-        this.b = DesugarCollections.unmodifiableSet(set);
-        this.c = DesugarCollections.unmodifiableSet(set2);
-        this.d = i;
-        this.e = i2;
-        this.f = js2Var;
-        this.g = DesugarCollections.unmodifiableSet(set3);
-    }
-
-    public static ur2 a(s59 s59Var) {
-        return new ur2(s59Var, new s59[0]);
-    }
-
-    public static ur2 b(Class cls) {
-        return new ur2(cls, new Class[0]);
-    }
-
-    public static vr2 c(Object obj, Class cls, Class... clsArr) {
+    public vr2(Class cls, Class... clsArr) {
         HashSet hashSet = new HashSet();
-        HashSet hashSet2 = new HashSet();
-        HashSet hashSet3 = new HashSet();
-        hashSet.add(s59.a(cls));
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(t59.a(cls));
         for (Class cls2 : clsArr) {
             w2f.a(cls2, "Null interface");
-            hashSet.add(s59.a(cls2));
+            this.b.add(t59.a(cls2));
         }
-        return new vr2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new tr2(obj, (byte) 0), hashSet3);
     }
 
-    public final String toString() {
-        return "Component<" + Arrays.toString(this.b.toArray()) + ">{" + ((int) this.d) + ", type=" + (this.e ? 1 : 0) + ", deps=" + Arrays.toString(this.c.toArray()) + "}";
+    public final void a(qg3 qg3Var) {
+        if (this.b.contains(qg3Var.a)) {
+            pf6.i("Components are not allowed to depend on interfaces they themselves provide.");
+        } else {
+            this.c.add(qg3Var);
+        }
+    }
+
+    public final wr2 b() {
+        if (!(this.f != null)) {
+            knb.g("Missing required property: factory.");
+            return null;
+        }
+        return new wr2(this.a, new HashSet(this.b), new HashSet(this.c), this.d, this.e ? 1 : 0, this.f, this.g);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void c(int i) {
+        if (this.d == 0) {
+            this.d = i;
+        } else {
+            knb.g("Instantiation type has already been set.");
+        }
+    }
+
+    public vr2(t59 t59Var, t59... t59VarArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(t59Var);
+        for (t59 t59Var2 : t59VarArr) {
+            w2f.a(t59Var2, "Null interface");
+        }
+        Collections.addAll(this.b, t59VarArr);
     }
 }

@@ -4,33 +4,33 @@ import android.os.Parcel;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ofd extends hh0 {
+public final class ofd extends ih0 {
     public final /* synthetic */ byte q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ofd(fdd fddVar, byte b) {
-        super(m50.a, fddVar);
+        super(n50.a, fddVar);
         this.q = b;
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult, ih0
-    public final /* bridge */ /* synthetic */ void a(sj9 sj9Var) {
-        a(sj9Var);
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult, jh0
+    public final /* bridge */ /* synthetic */ void a(tj9 tj9Var) {
+        a(tj9Var);
     }
 
     @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* bridge */ /* synthetic */ sj9 d(Status status) {
+    public final /* bridge */ /* synthetic */ tj9 d(Status status) {
         byte b = this.q;
         return status;
     }
 
-    @Override // hh0
-    public final void n(m35 m35Var) {
+    @Override // ih0
+    public final void n(o35 o35Var) {
         switch (this.q) {
             case 0:
-                ifd ifdVar = (ifd) m35Var;
+                ifd ifdVar = (ifd) o35Var;
                 sfd sfdVar = (sfd) ifdVar.k();
                 lfd lfdVar = new lfd(this, (byte) 0);
                 GoogleSignInOptions googleSignInOptions = ifdVar.F;
@@ -38,10 +38,10 @@ public final class ofd extends hh0 {
                 int i = ffd.a;
                 e.writeStrongBinder(lfdVar);
                 ffd.c(e, googleSignInOptions);
-                sfdVar.f(e, ds7.m1);
+                sfdVar.f(e, es7.m1);
                 break;
             default:
-                ifd ifdVar2 = (ifd) m35Var;
+                ifd ifdVar2 = (ifd) o35Var;
                 sfd sfdVar2 = (sfd) ifdVar2.k();
                 lfd lfdVar2 = new lfd(this, (byte) 1);
                 GoogleSignInOptions googleSignInOptions2 = ifdVar2.F;
@@ -49,7 +49,7 @@ public final class ofd extends hh0 {
                 int i2 = ffd.a;
                 e2.writeStrongBinder(lfdVar2);
                 ffd.c(e2, googleSignInOptions2);
-                sfdVar2.f(e2, ds7.n1);
+                sfdVar2.f(e2, es7.n1);
                 break;
         }
     }

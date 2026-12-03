@@ -1,187 +1,177 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.AbstractMap;
+import android.content.SharedPreferences;
 import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.RequestDelegate;
+import java.util.Set;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gc7 implements RequestDelegate {
+public final /* synthetic */ class gc7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ ah7 b;
+    public final /* synthetic */ TLObject c;
 
-    public /* synthetic */ gc7(f06 f06Var, long j, boolean z, TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite) {
-        this.a = (byte) 2;
-        this.d = f06Var;
-        this.c = j;
-        this.b = z;
-        this.e = tL_messages_importChatInvite;
+    public /* synthetic */ gc7(ah7 ah7Var, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = ah7Var;
+        this.c = tLObject;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        ArrayList arrayList;
-        TLRPC.MessageAction tL_messageActionChatAddUser;
+    @Override // java.lang.Runnable
+    public final void run() {
+        Set set;
         byte b = this.a;
-        boolean z = this.b;
-        Object obj = this.e;
-        Object obj2 = this.d;
+        ah7 ah7Var = this.b;
+        TLObject tLObject = this.c;
         switch (b) {
             case 0:
-                yg7 yg7Var = (yg7) obj2;
-                TLRPC.Chat chat = (TLRPC.Chat) obj;
-                TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant = (TLRPC.TL_channels_channelParticipant) tLObject;
-                if (tL_channels_channelParticipant != null) {
-                    TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipant.participant;
-                    if (channelParticipant instanceof TLRPC.TL_channelParticipantSelf) {
-                        TLRPC.TL_channelParticipantSelf tL_channelParticipantSelf = (TLRPC.TL_channelParticipantSelf) channelParticipant;
-                        byte b2 = 1;
-                        if (chat.megagroup) {
-                            oj7 messagesStorage = yg7Var.getMessagesStorage();
-                            long j = chat.id;
-                            messagesStorage.getClass();
-                            CountDownLatch countDownLatch = new CountDownLatch(1);
-                            boolean[] zArr = new boolean[1];
-                            messagesStorage.a.c(new oh7(messagesStorage, j, zArr, countDownLatch, (byte) 0));
-                            try {
-                                countDownLatch.await();
-                            } catch (Exception e) {
-                                messagesStorage.p(e, true);
-                            }
-                            if (zArr[0]) {
-                            }
-                        }
-                        ol.d3(new lr6((Object) yg7Var, (Object) tL_channels_channelParticipant, (byte) 26));
-                        yg7Var.getMessagesStorage().n1(tL_channels_channelParticipant.users, tL_channels_channelParticipant.chats, true, true);
-                        long j2 = this.c;
-                        if (z && Math.abs(yg7Var.getConnectionsManager().getCurrentTime() - tL_channels_channelParticipant.participant.date) < 86400) {
-                            oj7 messagesStorage2 = yg7Var.getMessagesStorage();
-                            messagesStorage2.getClass();
-                            CountDownLatch countDownLatch2 = new CountDownLatch(1);
-                            boolean[] zArr2 = new boolean[1];
-                            messagesStorage2.a.c(new oh7(messagesStorage2, j2, zArr2, countDownLatch2, (byte) 1));
-                            try {
-                                countDownLatch2.await();
-                            } catch (Exception e2) {
-                                messagesStorage2.p(e2, true);
-                            }
-                            if (!zArr2[0]) {
-                                TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
-                                tL_messageService.flags = 256;
-                                int i = yg7Var.getUserConfig().i();
-                                tL_messageService.id = i;
-                                tL_messageService.local_id = i;
-                                tL_messageService.date = tL_channels_channelParticipant.participant.date;
-                                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                                tL_messageService.from_id = tL_peerUser;
-                                tL_peerUser.user_id = tL_channels_channelParticipant.participant.inviter_id;
-                                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
-                                tL_messageService.peer_id = tL_peerChannel;
-                                tL_peerChannel.channel_id = j2;
-                                tL_messageService.media_unread = true;
-                                tL_messageService.unread = true;
-                                tL_messageService.post = true;
-                                if (tL_channelParticipantSelf.via_invite && tL_channelParticipantSelf.inviter_id == yg7Var.getUserConfig().e()) {
-                                    tL_messageActionChatAddUser = new TLRPC.TL_messageActionChatJoinedByRequest();
-                                    tL_messageService.action = tL_messageActionChatAddUser;
-                                } else {
-                                    tL_messageActionChatAddUser = new TLRPC.TL_messageActionChatAddUser();
-                                    tL_messageService.action = tL_messageActionChatAddUser;
-                                }
-                                tL_messageActionChatAddUser.users.add(Long.valueOf(yg7Var.getUserConfig().e()));
-                                tL_messageService.dialog_id = -j2;
-                                yg7Var.getUserConfig().u(false);
-                                arrayList = new ArrayList();
-                                ArrayList arrayList2 = new ArrayList();
-                                ConcurrentHashMap concurrentHashMap = new ConcurrentHashMap();
-                                for (int i2 = 0; i2 < tL_channels_channelParticipant.users.size(); i2++) {
-                                    TLRPC.User user = tL_channels_channelParticipant.users.get(i2);
-                                    concurrentHashMap.put(Long.valueOf(user.id), user);
-                                }
-                                arrayList2.add(tL_messageService);
-                                arrayList.add(new s87(yg7Var.currentAccount, (TLRPC.Message) tL_messageService, (AbstractMap) concurrentHashMap, (AbstractMap) null, true, false));
-                                if (tL_messageService.from_id.user_id != yg7Var.getUserConfig().e()) {
-                                    yg7Var.getMessagesStorage().a.c(new mb7(yg7Var, arrayList, b2));
-                                }
-                                yg7Var.getMessagesStorage().k1(arrayList2, true, true, false, 0, false, 0, 0L);
-                                ArrayList arrayList3 = arrayList;
-                                oj7 messagesStorage3 = yg7Var.getMessagesStorage();
-                                messagesStorage3.a.c(new fi7(messagesStorage3, tL_channels_channelParticipant.participant.inviter_id, j2, (byte) 1));
-                                ol.d3(new ee7((Object) yg7Var, j2, (Object) arrayList3, (Object) tL_channels_channelParticipant, (byte) 16));
-                                break;
-                            }
-                        }
-                        arrayList = null;
-                        ArrayList arrayList32 = arrayList;
-                        oj7 messagesStorage32 = yg7Var.getMessagesStorage();
-                        messagesStorage32.a.c(new fi7(messagesStorage32, tL_channels_channelParticipant.participant.inviter_id, j2, (byte) 1));
-                        ol.d3(new ee7((Object) yg7Var, j2, (Object) arrayList32, (Object) tL_channels_channelParticipant, (byte) 16));
-                    }
-                }
+                ah7Var.n2 = false;
+                SharedPreferences.Editor edit = ah7Var.Z3.edit();
+                edit.putBoolean("EnableContactJoined", tLObject instanceof TLRPC.TL_boolFalse);
+                edit.commit();
+                ah7Var.getUserConfig().U = true;
+                ah7Var.getUserConfig().u(false);
                 break;
             case 1:
-                yt0 yt0Var = (yt0) obj2;
-                yt0Var.getClass();
-                ol.d3(new st0(yt0Var, tL_error, tLObject, (TwoStepVerificationActivity) obj, this.b, this.c));
+                if (tLObject instanceof TL_account.contentSettings) {
+                    ah7Var.e5 = (TL_account.contentSettings) tLObject;
+                    ah7Var.d5 = System.currentTimeMillis();
+                }
+                ah7Var.b5 = false;
+                TL_account.contentSettings contentsettings = ah7Var.e5;
+                if (contentsettings != null && (set = ah7Var.N3) != null) {
+                    if (contentsettings.sensitive_enabled) {
+                        set.add("sensitive");
+                    } else {
+                        set.remove("sensitive");
+                    }
+                    SharedPreferences sharedPreferences = ah7Var.a4;
+                    if (sharedPreferences != null) {
+                        sharedPreferences.edit().putStringSet("ignoreRestrictionReasons", ah7Var.N3).apply();
+                    }
+                }
+                ArrayList arrayList = ah7Var.c5;
+                if (arrayList != null) {
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        ((qic) obj).a(ah7Var.e5);
+                    }
+                    ah7Var.c5.clear();
+                    ah7Var.c5 = null;
+                }
+                ah7Var.getNotificationCenter().k(es7.U3, new Object[0]);
                 break;
             case 2:
-                f06 f06Var = (f06) obj2;
-                TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = (TLRPC.TL_messages_importChatInvite) obj;
-                if (tLObject instanceof TLRPC.TL_chatInviteJoinResultOk) {
-                    yg7.s1(f06Var.a).X3(((TLRPC.TL_chatInviteJoinResultOk) tLObject).updates, false);
-                } else if (tLObject instanceof TLRPC.TL_chatInviteJoinResultWebView) {
-                    ol.d3(new a06(f06Var, (TLRPC.TL_chatInviteJoinResultWebView) tLObject, this.c, (byte) 0));
-                }
-                ol.d3(new sg(f06Var, tL_error, this.b, tL_messages_importChatInvite, (byte) 22));
+                TLRPC.TL_help_recentMeUrls tL_help_recentMeUrls = (TLRPC.TL_help_recentMeUrls) tLObject;
+                ah7Var.k4(tL_help_recentMeUrls.users, false);
+                ah7Var.d4(tL_help_recentMeUrls.chats, false);
+                ArrayList arrayList2 = ah7Var.s;
+                arrayList2.clear();
+                arrayList2.addAll(tL_help_recentMeUrls.urls);
+                ah7Var.getNotificationCenter().k(3, new Object[0]);
                 break;
             case 3:
-                ol.d3(new st0((ba6) obj2, tLObject, this.c, (String) obj, this.b, tL_error));
-                break;
-            default:
-                yg7 yg7Var2 = (yg7) obj2;
-                TLRPC.User user2 = (TLRPC.User) obj;
-                if (tL_error == null) {
-                    if (tLObject instanceof TLRPC.Updates) {
-                        yg7Var2.X3((TLRPC.Updates) tLObject, false);
+                ah7Var.m2--;
+                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
+                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings = (TL_account.TL_reactionsNotifySettings) tLObject;
+                    SharedPreferences.Editor edit2 = ah7Var.Z3.edit();
+                    edit2.putBoolean("EnableReactionsMessages", tL_reactionsNotifySettings.messages_notify_from != null);
+                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom = tL_reactionsNotifySettings.messages_notify_from;
+                    if (reactionNotificationsFrom != null) {
+                        edit2.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom instanceof TL_account.TL_reactionNotificationsFromContacts);
                     }
-                    if (z && !lhc.D(user2)) {
-                        ol.e3(new vb7(yg7Var2, this.c, (byte) 14), 1000L);
-                        break;
+                    edit2.putBoolean("EnableReactionsStories", tL_reactionsNotifySettings.stories_notify_from != null);
+                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom2 = tL_reactionsNotifySettings.stories_notify_from;
+                    if (reactionNotificationsFrom2 != null) {
+                        edit2.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom2 instanceof TL_account.TL_reactionNotificationsFromContacts);
+                    }
+                    edit2.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings.show_previews);
+                    ah7Var.getNotificationsController().h0.a(tL_reactionsNotifySettings.sound, edit2, 0L, 0L, 4);
+                    edit2.apply();
+                }
+                if (ah7Var.m2 == 0) {
+                    ah7Var.getUserConfig().T = true;
+                    ah7Var.getUserConfig().u(false);
+                    break;
+                }
+                break;
+            case 4:
+                if (tLObject instanceof Vector) {
+                    Vector vector = (Vector) tLObject;
+                    int size2 = vector.objects.size();
+                    int i2 = 0;
+                    while (true) {
+                        ah7 ah7Var2 = this.b;
+                        if (i2 >= size2) {
+                            ah7Var2.getUserConfig().x = true;
+                            ah7Var2.getUserConfig().u(false);
+                            ah7Var2.getNotificationCenter().k(2, 256);
+                            ah7Var2.Y1 = false;
+                            break;
+                        } else {
+                            TLRPC.DialogPeer dialogPeer = (TLRPC.DialogPeer) vector.objects.get(i2);
+                            if (dialogPeer instanceof TLRPC.TL_dialogPeer) {
+                                TLRPC.Peer peer = ((TLRPC.TL_dialogPeer) dialogPeer).peer;
+                                long j = peer.user_id;
+                                if (j == 0) {
+                                    long j2 = peer.chat_id;
+                                    j = j2 != 0 ? -j2 : -peer.channel_id;
+                                }
+                                long j3 = j;
+                                ah7Var2.getMessagesStorage().I1(j3, true);
+                                TLRPC.Dialog dialog = (TLRPC.Dialog) ah7Var2.T.f(j3);
+                                if (dialog != null && !dialog.unread_mark) {
+                                    dialog.unread_mark = true;
+                                    if (dialog.unread_count == 0) {
+                                        ah7Var2.p2(j3, 0L, null);
+                                    }
+                                }
+                            }
+                            i2++;
+                        }
                     }
                 }
                 break;
+            case 5:
+                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
+                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings2 = (TL_account.TL_reactionsNotifySettings) tLObject;
+                    SharedPreferences.Editor edit3 = ah7Var.Z3.edit();
+                    edit3.putBoolean("EnableReactionsMessages", tL_reactionsNotifySettings2.messages_notify_from != null);
+                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom3 = tL_reactionsNotifySettings2.messages_notify_from;
+                    if (reactionNotificationsFrom3 != null) {
+                        edit3.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom3 instanceof TL_account.TL_reactionNotificationsFromContacts);
+                    }
+                    edit3.putBoolean("EnableReactionsStories", tL_reactionsNotifySettings2.stories_notify_from != null);
+                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom4 = tL_reactionsNotifySettings2.stories_notify_from;
+                    if (reactionNotificationsFrom4 != null) {
+                        edit3.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom4 instanceof TL_account.TL_reactionNotificationsFromContacts);
+                    }
+                    edit3.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings2.show_previews);
+                    ah7Var.getNotificationsController().h0.a(tL_reactionsNotifySettings2.sound, edit3, 0L, 0L, 4);
+                    edit3.apply();
+                    ah7Var.getNotificationCenter().k(43, new Object[0]);
+                    break;
+                }
+                break;
+            case 6:
+                ah7Var.M0 = false;
+                ArrayList arrayList3 = ah7Var.O0;
+                arrayList3.clear();
+                if (tLObject instanceof Vector) {
+                    arrayList3.addAll(((Vector) tLObject).objects);
+                }
+                ah7Var.getNotificationCenter().k(es7.R2, new Object[0]);
+                break;
+            default:
+                ah7Var.Z3((TLRPC.Updates) tLObject, false);
+                break;
         }
-    }
-
-    public /* synthetic */ gc7(byte b, long j, zr7 zr7Var, Object obj, boolean z) {
-        this.a = b;
-        this.d = zr7Var;
-        this.e = obj;
-        this.b = z;
-        this.c = j;
-    }
-
-    public /* synthetic */ gc7(ba6 ba6Var, long j, String str, boolean z) {
-        this.a = (byte) 3;
-        this.d = ba6Var;
-        this.c = j;
-        this.e = str;
-        this.b = z;
-    }
-
-    public /* synthetic */ gc7(yg7 yg7Var, boolean z, TLRPC.User user, long j) {
-        this.a = (byte) 4;
-        this.d = yg7Var;
-        this.b = z;
-        this.e = user;
-        this.c = j;
     }
 }

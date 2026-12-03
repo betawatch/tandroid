@@ -1,294 +1,165 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.Crop.CropAreaView;
+import org.telegram.ui.BubbleActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public abstract class p53 extends FrameLayout {
-    public final t53 E;
-    public boolean F;
-    public final chb a;
-    public ve8 b;
-    public final tm c;
-    public final tm d;
-    public final o53 e;
-    public final FrameLayout f;
-    public final h53 h;
-    public final s53 n;
-    public final FrameLayout r;
-    public float s;
-    public final int[] w;
-    public final int[] x;
-    public final int[] y;
+public final class p53 extends View {
+    public final Paint a;
+    private final Path b;
+    public final RectF c;
+    public final /* synthetic */ q53 d;
 
-    public p53(Context context, chb chbVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p53(q53 q53Var, Context context) {
         super(context);
-        this.s = 0.0f;
-        final byte b = 2;
-        this.w = new int[2];
-        this.x = new int[2];
-        this.y = new int[2];
-        this.E = new t53();
-        this.a = chbVar;
-        o53 o53Var = new o53(this, context);
-        this.e = o53Var;
-        j63 j63Var = j63.h;
-        this.c = new tm(o53Var, 0L, 320L, j63Var);
-        this.d = new tm(o53Var, 0L, 320L, j63Var);
-        final byte b2 = 1;
-        h53 h53Var = new h53(this, context, b2);
-        this.h = h53Var;
-        h53Var.setListener(new hf9(this, (byte) 23));
-        addView(h53Var);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.f = frameLayout;
-        addView(frameLayout, sye.e(-1, -1, ds7.D1));
-        s53 s53Var = new s53(context);
-        this.n = s53Var;
-        s53Var.setListener(new i53(this, b2));
-        frameLayout.addView(s53Var, sye.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.r = frameLayout2;
-        frameLayout.addView(frameLayout2, sye.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        wt2.t(textView, 1, 14.0f);
-        final byte b3 = 0;
-        textView.setBackground(wtb.f0(-12763843, 0, -1));
-        textView.setTextColor(-1);
-        textView.setText(of6.M0(2131752562, null));
-        textView.setPadding(ol.M(12.0f), 0, ol.M(12.0f), 0);
-        frameLayout2.addView(textView, sye.e(-2, -1, ds7.z1));
-        textView.setOnClickListener(new View.OnClickListener(this) { // from class: n53
-            public final /* synthetic */ p53 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b4 = b3;
-                p53 p53Var = this.b;
-                switch (b4) {
-                    case 0:
-                        ((zgb) p53Var).G.l0(-1, false, true);
-                        break;
-                    case 1:
-                        p53Var.h.l(true);
-                        s53 s53Var2 = p53Var.n;
-                        s53Var2.setRotated(false);
-                        s53Var2.setMirrored(false);
-                        s53Var2.b(0.0f);
-                        break;
-                    default:
-                        ve8 ve8Var = p53Var.b;
-                        if (ve8Var != null) {
-                            ve8Var.J0 = new cs6();
-                            p53Var.h.a(p53Var.b.J0);
-                            ve8 ve8Var2 = p53Var.b;
-                            ve8Var2.J0.z = ve8Var2.getOrientation();
-                            p53Var.b.k();
-                            p53Var.b.requestLayout();
-                            p53Var.b.B0.requestLayout();
-                            p53Var.b.B0.invalidate();
-                            p53Var.b.B0.post(new be2(p53Var, (byte) 23));
-                        }
-                        ((zgb) p53Var).G.l0(-1, false, true);
-                        break;
-                }
-            }
-        });
-        TextView textView2 = new TextView(context);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(ol.o());
-        textView2.setBackground(wtb.f0(-12763843, 0, -1));
-        textView2.setTextColor(-1);
-        textView2.setText(of6.M0(2131751653, null));
-        textView2.setPadding(ol.M(12.0f), 0, ol.M(12.0f), 0);
-        frameLayout2.addView(textView2, sye.e(-2, -1, ds7.x1));
-        textView2.setOnClickListener(new View.OnClickListener(this) { // from class: n53
-            public final /* synthetic */ p53 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b4 = b2;
-                p53 p53Var = this.b;
-                switch (b4) {
-                    case 0:
-                        ((zgb) p53Var).G.l0(-1, false, true);
-                        break;
-                    case 1:
-                        p53Var.h.l(true);
-                        s53 s53Var2 = p53Var.n;
-                        s53Var2.setRotated(false);
-                        s53Var2.setMirrored(false);
-                        s53Var2.b(0.0f);
-                        break;
-                    default:
-                        ve8 ve8Var = p53Var.b;
-                        if (ve8Var != null) {
-                            ve8Var.J0 = new cs6();
-                            p53Var.h.a(p53Var.b.J0);
-                            ve8 ve8Var2 = p53Var.b;
-                            ve8Var2.J0.z = ve8Var2.getOrientation();
-                            p53Var.b.k();
-                            p53Var.b.requestLayout();
-                            p53Var.b.B0.requestLayout();
-                            p53Var.b.B0.invalidate();
-                            p53Var.b.B0.post(new be2(p53Var, (byte) 23));
-                        }
-                        ((zgb) p53Var).G.l0(-1, false, true);
-                        break;
-                }
-            }
-        });
-        TextView textView3 = new TextView(context);
-        textView3.setTextSize(1, 14.0f);
-        textView3.setTypeface(ol.o());
-        textView3.setBackground(wtb.f0(-12763843, 0, -1));
-        textView3.setTextColor(-15098625);
-        textView3.setText(of6.M0(2131744328, null));
-        textView3.setPadding(ol.M(12.0f), 0, ol.M(12.0f), 0);
-        frameLayout2.addView(textView3, sye.e(-2, -1, ds7.B1));
-        textView3.setOnClickListener(new View.OnClickListener(this) { // from class: n53
-            public final /* synthetic */ p53 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b4 = b;
-                p53 p53Var = this.b;
-                switch (b4) {
-                    case 0:
-                        ((zgb) p53Var).G.l0(-1, false, true);
-                        break;
-                    case 1:
-                        p53Var.h.l(true);
-                        s53 s53Var2 = p53Var.n;
-                        s53Var2.setRotated(false);
-                        s53Var2.setMirrored(false);
-                        s53Var2.b(0.0f);
-                        break;
-                    default:
-                        ve8 ve8Var = p53Var.b;
-                        if (ve8Var != null) {
-                            ve8Var.J0 = new cs6();
-                            p53Var.h.a(p53Var.b.J0);
-                            ve8 ve8Var2 = p53Var.b;
-                            ve8Var2.J0.z = ve8Var2.getOrientation();
-                            p53Var.b.k();
-                            p53Var.b.requestLayout();
-                            p53Var.b.B0.requestLayout();
-                            p53Var.b.B0.invalidate();
-                            p53Var.b.B0.post(new be2(p53Var, (byte) 23));
-                        }
-                        ((zgb) p53Var).G.l0(-1, false, true);
-                        break;
-                }
-            }
-        });
-        new LinearLayout(context);
+        this.d = q53Var;
+        this.a = new Paint(1);
+        this.b = new Path();
+        this.c = new RectF();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public int getCurrentHeight() {
-        ve8 ve8Var = this.b;
-        if (ve8Var == null) {
-            return 1;
-        }
-        return (ve8Var.getOrientation() == 90 || this.b.getOrientation() == 270) ? this.b.getContentWidth() : this.b.getContentHeight();
+    private float getContainerHeight() {
+        boolean z = getContext() instanceof BubbleActivity;
+        i53 i53Var = this.d.h;
+        return ((getHeight() - (i53Var.F + (!z ? pl.m : 0))) - i53Var.E) - pl.M(32.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public int getCurrentWidth() {
-        ve8 ve8Var = this.b;
-        if (ve8Var == null) {
-            return 1;
-        }
-        return (ve8Var.getOrientation() == 90 || this.b.getOrientation() == 270) ? this.b.getContentHeight() : this.b.getContentWidth();
+    private float getContainerWidth() {
+        return getWidth() - pl.M(32.0f);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-    }
-
-    public float getAppearProgress() {
-        return this.s;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        float M = ol.M(52.0f);
-        h53 h53Var = this.h;
-        h53Var.setTopPadding(M);
-        h53Var.setBottomPadding(ol.M(116.0f) + this.f.getPaddingBottom());
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    public void set(ve8 ve8Var) {
-        if (ve8Var == null) {
+        int currentWidth;
+        int currentHeight;
+        boolean z;
+        es6 es6Var;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        q53 q53Var = this.d;
+        i53 i53Var = q53Var.h;
+        int[] iArr = q53Var.y;
+        dhb dhbVar = q53Var.a;
+        if (q53Var.b == null) {
             return;
         }
-        this.b = ve8Var;
-        setVisibility(0);
-        this.F = false;
-        h53 h53Var = this.h;
-        h53Var.K = true;
-        getLocationOnScreen(this.w);
-        this.a.getLocationOnScreen(this.x);
-        ve8Var.getLocationOnScreen(this.y);
-        cs6 cs6Var = ve8Var.J0;
-        if (cs6Var == null) {
-            cs6Var = null;
+        canvas.save();
+        Paint paint = this.a;
+        paint.setColor(-16777216);
+        paint.setAlpha((int) (q53Var.s * 255.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        if (q53Var.s < 1.0f) {
+            this.b.rewind();
+            float width = dhbVar.getWidth();
+            float height = dhbVar.getHeight();
+            RectF rectF = this.c;
+            rectF.set(0.0f, 0.0f, width, height);
+            int[] iArr2 = q53Var.x;
+            rectF.offset(iArr2[0], iArr2[1]);
+            RectF rectF2 = pl.P;
+            rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+            pl.X1(q53Var.s, rectF, rectF2, rectF);
+            float W1 = pl.W1(q53Var.s, pl.M(12.0f), 0);
+            this.b.addRoundRect(rectF, W1, W1, Path.Direction.CW);
+            canvas.clipPath(this.b);
         }
-        h53Var.p(ve8Var.getOrientation(), this.E, cs6Var);
-        float rotation = h53Var.getRotation();
-        s53 s53Var = this.n;
-        s53Var.setRotation(rotation);
-        tm tmVar = this.c;
-        if (cs6Var != null) {
-            s53Var.b(cs6Var.d);
-            s53Var.setRotated(cs6Var.k != 0);
-            s53Var.setMirrored(cs6Var.l);
-            tmVar.f(cs6Var.l, false);
+        float f5 = q53Var.s;
+        float f6 = 1.0f - f5;
+        int[] iArr3 = q53Var.w;
+        canvas.translate((-iArr3[0]) * f6, (-iArr3[1]) * f6);
+        if (f6 > 0.0f) {
+            if (q53Var.F) {
+                q53Var.b.getLocationOnScreen(iArr);
+            }
+            canvas.translate(iArr[0] * f6, iArr[1] * f6);
+            es6 es6Var2 = q53Var.b.J0;
+            if (es6Var2 != null) {
+                f4 = es6Var2.e;
+                f3 = es6Var2.f;
+            } else {
+                f3 = 1.0f;
+                f4 = 1.0f;
+            }
+            float T1 = pl.T1(1.0f, (q53Var.b.getScaleX() * (r9.getWidth() / f4)) / dhbVar.getWidth(), f6);
+            canvas.scale(T1, T1);
+            canvas.rotate(q53Var.b.getRotation() * f6);
+            canvas.translate(((q53Var.b.getContentWidth() * f4) / 2.0f) * f6, ((q53Var.b.getContentHeight() * f3) / 2.0f) * f6);
+        }
+        canvas.translate(((getContainerWidth() / 2.0f) + pl.M(16.0f)) * f5, (((getContainerHeight() + pl.M(32.0f)) / 2.0f) + i53Var.F + (!(getContext() instanceof BubbleActivity) ? pl.m : 0)) * f5);
+        if (f6 > 0.0f) {
+            float contentWidth = q53Var.b.getContentWidth();
+            float contentHeight = q53Var.b.getContentHeight();
+            es6 es6Var3 = q53Var.b.J0;
+            if (es6Var3 != null) {
+                f2 = es6Var3.e;
+                f = es6Var3.f;
+            } else {
+                f = 1.0f;
+                f2 = 1.0f;
+            }
+            float T12 = (pl.T1(1.0f, f2, f6) * contentWidth) / 2.0f;
+            float T13 = (pl.T1(1.0f, f, f6) * contentHeight) / 2.0f;
+            float T14 = pl.T1(1.0f, 4.0f, f5);
+            canvas.clipRect((-T12) * T14, (-T13) * T14, T12 * T14, T13 * T14);
+        }
+        currentWidth = q53Var.getCurrentWidth();
+        u53 u53Var = q53Var.E;
+        currentHeight = q53Var.getCurrentHeight();
+        int i = u53Var.i;
+        if (i == 90 || i == 270) {
+            currentHeight = currentWidth;
+            currentWidth = currentHeight;
+        }
+        float z2 = en4.z(u53Var.l, 1.0f, f6, 1.0f);
+        float f7 = currentWidth;
+        float containerWidth = getContainerWidth() / f7;
+        float f8 = currentHeight;
+        if (containerWidth * f8 > getContainerHeight()) {
+            containerWidth = getContainerHeight() / f8;
+        }
+        canvas.translate(u53Var.d * 1.0f, u53Var.e * 1.0f);
+        float f9 = (u53Var.f / z2) * containerWidth;
+        we8 we8Var = q53Var.b;
+        float T15 = (we8Var == null || (es6Var = we8Var.J0) == null) ? pl.T1(1.0f, f9, f5) : pl.T1(es6Var.c, f9, f5);
+        canvas.scale(T15, T15);
+        canvas.translate(u53Var.b * f7 * 1.0f, u53Var.c * f8 * 1.0f);
+        float e = q53Var.d.e(false, i) + q53Var.b.getOrientation() + u53Var.g;
+        es6 es6Var4 = q53Var.b.J0;
+        canvas.rotate(es6Var4 == null ? pl.T1(0.0f, e, q53Var.s) : pl.T1(es6Var4.d + es6Var4.k, e, q53Var.s));
+        canvas.rotate(q53Var.b.getOrientation());
+        um umVar = q53Var.c;
+        if (q53Var.F) {
+            es6 es6Var5 = q53Var.b.J0;
+            if (es6Var5 != null && es6Var5.l) {
+                z = true;
+            }
+            z = false;
         } else {
-            s53Var.b(0.0f);
-            s53Var.setRotated(false);
-            s53Var.setMirrored(false);
-            tmVar.getClass();
-            tmVar.e(false, 0.0f);
+            z53 z53Var = i53Var.M;
+            if (z53Var != null) {
+                z = z53Var.j;
+            }
+            z = false;
         }
-        h53Var.r(false);
-        o53 o53Var = this.e;
-        o53Var.setVisibility(0);
-        o53Var.invalidate();
-    }
-
-    public void setAppearProgress(float f) {
-        if (Math.abs(this.s - f) < 0.001f) {
-            return;
+        canvas.scale(pl.T1(1.0f, -1.0f, umVar.d(z)), 1.0f);
+        canvas.translate((-q53Var.b.getContentWidth()) / 2.0f, (-q53Var.b.getContentHeight()) / 2.0f);
+        we8 we8Var2 = q53Var.b;
+        Paint paint2 = we8Var2.H0;
+        Bitmap bitmap = we8Var2.C0;
+        if (bitmap != null) {
+            paint2.setAlpha(es7.d4);
+            canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
         }
-        this.s = f;
-        this.e.invalidate();
-        h53 h53Var = this.h;
-        CropAreaView cropAreaView = h53Var.a;
-        CropAreaView cropAreaView2 = h53Var.a;
-        cropAreaView.setDimAlpha(0.5f * f);
-        cropAreaView2.setFrameAlpha(f);
-        cropAreaView2.invalidate();
+        canvas.restore();
     }
 }

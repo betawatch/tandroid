@@ -1,36 +1,44 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class we9 extends is5 {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
+public final class we9 extends ws5 {
+    public final transient os5 d;
+    public final transient xe9 e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public we9(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    public we9(os5 os5Var, xe9 xe9Var) {
+        this.d = os5Var;
+        this.e = xe9Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        v2f.j(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
+    @Override // es5, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.d.get(obj) != null;
     }
 
-    @Override // cs5
+    @Override // ws5, es5
+    public final ks5 h() {
+        return this.e;
+    }
+
+    @Override // es5
+    public final int i(int i, Object[] objArr) {
+        return this.e.i(i, objArr);
+    }
+
+    @Override // es5
     public final boolean m() {
         return true;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final vfc iterator() {
+        return this.e.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
-        return this.e;
+        return this.d.size();
     }
 }

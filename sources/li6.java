@@ -1,29 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class li6 implements md {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rl6 b;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-    public /* synthetic */ li6(rl6 rl6Var, byte b) {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class li6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tl6 b;
+
+    public /* synthetic */ li6(tl6 tl6Var, byte b) {
         this.a = b;
-        this.b = rl6Var;
+        this.b = tl6Var;
     }
 
-    @Override // md
-    public final void n(pd pdVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        rl6 rl6Var = this.b;
+        tl6 tl6Var = this.b;
         switch (b) {
             case 0:
-                rl6Var.b[rl6Var.a].e();
-                rl6Var.y1(true, true);
+                tl6Var.d0 = false;
+                break;
+            case 1:
+                tl6Var.y0 = false;
+                tl6Var.N1(true, true);
                 break;
             default:
-                rl6Var.m0 = true;
-                if (rl6Var.a != 0) {
-                    rl6Var.J1(0, true, null, true);
+                if (tl6Var.getParentActivity() != null && !tl6Var.getParentActivity().isFinishing() && tl6Var.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tl6Var.getParentActivity());
+                    String M0 = qf6.M0(2131745783, null);
+                    qd qdVar = alertDialog$Builder.a;
+                    qdVar.S = M0;
+                    qdVar.U = qf6.M0(2131745662, null);
+                    alertDialog$Builder.j(qf6.M0(2131747545, null), new ni6(tl6Var, (byte) 1));
+                    alertDialog$Builder.o();
                     break;
                 }
                 break;

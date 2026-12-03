@@ -2,24 +2,24 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class np4 extends xy2 {
-    public op4 a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ op4 c;
-    public int d;
+public final class np4 extends yy2 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ o17 c;
+    public o17 d;
+    public hp4 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public np4(op4 op4Var, wy2 wy2Var) {
-        super(wy2Var);
-        this.c = op4Var;
+    public np4(o17 o17Var, xy2 xy2Var) {
+        super(xy2Var);
+        this.c = o17Var;
     }
 
-    @Override // ng0
+    @Override // og0
     public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.c(null, this);
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.k(null, this);
     }
 }

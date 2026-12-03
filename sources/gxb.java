@@ -3,16 +3,16 @@
 import android.os.Bundle;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class gxb extends b89 {
+public final class gxb extends c89 {
     public static final String d;
     public static final String e;
     public final boolean b;
     public final boolean c;
 
     static {
-        String str = gic.a;
+        String str = hic.a;
         d = "1";
         e = "2";
     }
@@ -22,15 +22,15 @@ public final class gxb extends b89 {
         this.c = false;
     }
 
-    @Override // b89
+    @Override // c89
     public final boolean b() {
         return this.b;
     }
 
-    @Override // b89
+    @Override // c89
     public final Bundle c() {
         Bundle bundle = new Bundle();
-        bundle.putInt(b89.a, 3);
+        bundle.putInt(c89.a, 3);
         bundle.putBoolean(d, this.b);
         bundle.putBoolean(e, this.c);
         return bundle;

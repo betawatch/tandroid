@@ -1,17 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class uu extends kp {
-    public final /* synthetic */ yu c;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-    public uu(yu yuVar) {
-        this.c = yuVar;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class uu extends o95 {
+    public final /* synthetic */ zu S;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uu(zu zuVar) {
+        super(true);
+        this.S = zuVar;
     }
 
-    @Override // kp
-    public final int i(int i) {
-        yu yuVar = this.c;
-        return ((k87) yuVar.w.b.get(yuVar.s.items.get((r0.size() - i) - 1))).i;
+    @Override // n95, w86, ad9
+    public final boolean x0() {
+        return false;
+    }
+
+    @Override // o95
+    public final boolean z1(int i) {
+        byte b;
+        zu zuVar = this.S;
+        ArrayList<TL_iv.PageBlock> arrayList = zuVar.s.items;
+        TL_iv.PageBlock pageBlock = arrayList.get((arrayList.size() - i) - 1);
+        yu yuVar = zuVar.w;
+        m87 m87Var = (m87) yuVar.b.get(pageBlock);
+        if (m87Var.a != m87Var.b && (b = m87Var.c) == m87Var.d && b != 0) {
+            int size = yuVar.a.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                m87 m87Var2 = (m87) yuVar.a.get(i2);
+                if (m87Var2 != m87Var) {
+                    byte b2 = m87Var2.c;
+                    byte b3 = m87Var.c;
+                    if (b2 <= b3 && m87Var2.d >= b3) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 }

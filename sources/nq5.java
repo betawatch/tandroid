@@ -1,27 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class nq5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oq5 b;
+import android.os.SystemClock;
 
-    public /* synthetic */ nq5(oq5 oq5Var, byte b) {
-        this.a = b;
-        this.b = oq5Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class nq5 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ dr5 b;
+
+    public nq5(dr5 dr5Var, int i) {
+        this.b = dr5Var;
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        oq5 oq5Var = this.b;
-        switch (b) {
-            case 0:
-                oq5Var.e.Q(true);
-                break;
-            default:
-                oq5Var.e.Q(true);
-                break;
+    public final void a(hg4 hg4Var, final String str, final long j, final long j2, final boolean z) {
+        this.b.u.put(str, new long[]{j, j2});
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j3 = hg4Var.S;
+        if (j3 == 0 || j3 < elapsedRealtime - 100 || j == j2) {
+            hg4Var.S = elapsedRealtime;
+            final int i = this.a;
+            pl.e3(new Runnable() { // from class: lq5
+                @Override // java.lang.Runnable
+                public final void run() {
+                    es7.f(i).k(es7.W1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
+                }
+            });
         }
     }
 }

@@ -1,42 +1,42 @@
 // default package
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class cm1 {
-    public float a;
-    public float b;
-    public int c;
-    public StaticLayout d;
-    public TextPaint e;
-    public final ArrayList f = new ArrayList();
-    public final AtomicReference g = new AtomicReference();
-    public km h;
-    public final /* synthetic */ em1 i;
+public interface cm1 {
+    void C(fm1 fm1Var, int i);
 
-    public cm1(em1 em1Var) {
-        this.i = em1Var;
-    }
+    void I(long j);
 
-    public final void a(int i, TextPaint textPaint, CharSequence charSequence) {
-        this.e = textPaint;
-        this.c = i;
-        StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
-        this.d = staticLayout;
-        em1 em1Var = this.i;
-        s87 s87Var = em1Var.Q0;
-        ArrayList arrayList = this.f;
-        if (s87Var == null || !s87Var.N0) {
-            eva.b(em1Var, staticLayout, -1, i, null, arrayList);
-        } else {
-            arrayList.clear();
-        }
-        this.h = om.update(0, (View) em1Var, false, this.h, this.d);
-    }
+    void J(fm1 fm1Var);
+
+    long a();
+
+    void b0(fm1 fm1Var);
+
+    long c();
+
+    void f0(fm1 fm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str);
+
+    boolean g();
+
+    void i(fm1 fm1Var);
+
+    boolean i0(fm1 fm1Var, float f, float f2);
+
+    void k(fm1 fm1Var, String str);
+
+    void m(fm1 fm1Var, int i, int i2);
+
+    void n(fm1 fm1Var);
+
+    void q(fm1 fm1Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
+
+    e w();
+
+    void x(TLRPC.TL_chatInviteExported tL_chatInviteExported);
+
+    void y(fm1 fm1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
 }

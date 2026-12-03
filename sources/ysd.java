@@ -109,7 +109,7 @@ public final class ysd {
     /* JADX WARN: Multi-variable type inference failed */
     public ysd(String str, int i, int i2, int i3, pwd pwdVar) {
         this.a = i2;
-        int i4 = ftd.a[np8.F(i3)];
+        int i4 = ftd.a[op8.F(i3)];
         if (i4 == 1 || i4 == 2) {
             Class cls = pwdVar.a;
         }

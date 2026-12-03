@@ -1,41 +1,26 @@
 // default package
 
-import android.view.MotionEvent;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public abstract class xbc {
-    public String[] a = new String[0];
+public final class xbc implements ValueAnimator.AnimatorUpdateListener {
+    public int a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ bcc c;
 
-    public boolean a() {
-        return false;
+    public xbc(bcc bccVar, int i) {
+        this.c = bccVar;
+        this.b = i;
     }
 
-    public String[] b() {
-        return this.a;
-    }
-
-    public boolean c() {
-        return false;
-    }
-
-    public boolean d(qbc qbcVar, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public boolean e(qbc qbcVar, c99 c99Var, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
-
-    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
-
-    public void i(String[] strArr) {
-        this.a = strArr;
-    }
-
-    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
+        bcc bccVar = this.c;
+        bccVar.O = true;
+        bccVar.n.scrollBy(0, floatValue - this.a);
+        bccVar.O = false;
+        this.a = floatValue;
     }
 }

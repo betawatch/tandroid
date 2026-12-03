@@ -1,101 +1,37 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class eg7 {
-    public static int q = 10;
-    public int a;
-    public String b;
-    public int d;
-    public volatile int e;
+    public final int a;
+    public final long b;
+    public boolean c;
+    public boolean d;
+    public final ArrayList e;
     public int f;
     public int g;
-    public int m;
-    public boolean n;
-    public final int o;
-    public boolean p;
-    public ArrayList c = new ArrayList();
-    public ArrayList h = new ArrayList();
-    public ArrayList i = new ArrayList();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
 
-    public eg7() {
-        int i = q;
-        q = i + 1;
-        this.o = i;
-    }
-
-    public final boolean a(k5 k5Var, long j) {
-        TLRPC.Dialog dialog = (TLRPC.Dialog) yg7.s1(k5Var.a).R.f(j);
-        if (dialog == null) {
-            return false;
+    public eg7(int i, long j) {
+        ArrayList arrayList = new ArrayList();
+        this.e = arrayList;
+        this.f = -1;
+        this.a = i;
+        this.b = j;
+        if (this.c || this.d) {
+            return;
         }
-        return b(k5Var, j, dialog, false);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0070, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogCommunity ? r3.V0(r13) == 0 && !r13.unread_mark && r13.unread_mentions_count == 0 : !r3.s2(r13)) == false) goto L33;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(k5 k5Var, long j, TLRPC.Dialog dialog, boolean z) {
-        TLRPC.Chat M0;
-        int i = k5Var.a;
-        if (!yg7.s1(i).C2(j) && !this.i.contains(Long.valueOf(j))) {
-            if (!this.h.contains(Long.valueOf(j))) {
-                if (dialog.folder_id == 0 || (this.g & 128) == 0) {
-                    yg7 s1 = yg7.s1(i);
-                    ix2 r = ix2.r(i);
-                    if ((this.g & 32) == 0 || !s1.p2(dialog.id, 0L, null) || dialog.unread_mentions_count != 0) {
-                        if (!z && (this.g & 64) != 0) {
-                        }
-                        if (j > 0) {
-                            TLRPC.User X1 = s1.X1(Long.valueOf(j));
-                            if (X1 != null) {
-                                if (!X1.bot) {
-                                }
-                            }
-                        } else if (j < 0 && (M0 = s1.M0(Long.valueOf(-j))) != null) {
-                            if (ne2.Y(M0)) {
-                                int i2 = this.g;
-                                int i3 = yg7.t5;
-                                if ((i2 & i3) == i3) {
-                                }
-                            } else if (ne2.X(i, M0) || (!ne2.T(M0) || M0.megagroup ? (this.g & 4) == 0 : (this.g & 8) == 0)) {
-                            }
-                        }
-                    }
-                }
-            }
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean c() {
-        int i = this.g;
-        int i2 = yg7.s5;
-        return (i & 512) > 0;
-    }
-
-    public final boolean d() {
-        return this.a == 0;
-    }
-
-    public final boolean e() {
-        if (!c()) {
-            return false;
-        }
-        int i = this.g;
-        int i2 = yg7.s5;
-        return (i & 1024) > 0;
+        boolean isEmpty = arrayList.isEmpty();
+        this.c = true;
+        TLRPC.TL_messages_getCommonChats tL_messages_getCommonChats = new TLRPC.TL_messages_getCommonChats();
+        tL_messages_getCommonChats.user_id = ah7.s1(i).o1(j);
+        tL_messages_getCommonChats.max_id = arrayList.isEmpty() ? 0L : ((TLRPC.Chat) a10.g(1, arrayList)).id;
+        tL_messages_getCommonChats.limit = isEmpty ? 15 : 30;
+        int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCommonChats, new xj1((Object) this, (Object) r7, isEmpty, (byte) 9));
+        this.f = sendRequest;
+        int[] iArr = {sendRequest};
     }
 }

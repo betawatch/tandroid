@@ -1,44 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class a74 extends mz2 {
-    public static final /* synthetic */ int f = 0;
-    public long c;
-    public boolean d;
-    public ws e;
+public final class a74 {
+    public final f29 a;
 
-    public final void f(boolean z) {
-        long j = this.c - (z ? 4294967296L : 1L);
-        this.c = j;
-        if (j > 0 || !this.d) {
-            return;
-        }
-        shutdown();
+    public a74(f29 f29Var) {
+        f29Var.getClass();
+        this.a = f29Var;
     }
 
-    public final void g(boolean z) {
-        this.c = (z ? 4294967296L : 1L) + this.c;
-        if (z) {
-            return;
-        }
-        this.d = true;
+    public final void a(hfa hfaVar) {
+        ((ebc) ((dbc) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new r54("json"), new yt3(this, (byte) 11)).a(na0.a(hfaVar), new knb((byte) 20));
     }
-
-    public abstract long h();
-
-    public final boolean i() {
-        ws wsVar = this.e;
-        if (wsVar == null) {
-            return false;
-        }
-        br3 br3Var = (br3) (wsVar.isEmpty() ? null : wsVar.removeFirst());
-        if (br3Var == null) {
-            return false;
-        }
-        br3Var.run();
-        return true;
-    }
-
-    public abstract void shutdown();
 }

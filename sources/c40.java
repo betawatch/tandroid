@@ -1,18 +1,27 @@
 // default package
 
-import java.io.File;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
 public final class c40 {
-    public final long a;
-    public final File b;
-    public long c;
-    public boolean d = true;
-    public boolean e;
+    public static final c40 a;
+    public static final c40 b;
+    public static final /* synthetic */ c40[] c;
 
-    public c40(long j, File file) {
-        this.a = j;
-        this.b = file;
+    static {
+        c40 c40Var = new c40("DISABLED", 0);
+        a = c40Var;
+        c40 c40Var2 = new c40("RNNOISE", 1);
+        b = c40Var2;
+        c = new c40[]{c40Var, c40Var2};
+    }
+
+    public static c40 valueOf(String str) {
+        return (c40) Enum.valueOf(c40.class, str);
+    }
+
+    public static c40[] values() {
+        return (c40[]) c.clone();
     }
 }

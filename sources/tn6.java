@@ -1,84 +1,31 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class tn6 extends rpe {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public final SparseIntArray h = new SparseIntArray();
-    public final SparseIntArray i = new SparseIntArray();
-    public final ArrayList j = new ArrayList();
-    public final ArrayList k = new ArrayList();
-    public final /* synthetic */ bo6 l;
+public final class tn6 implements Runnable {
+    public final /* synthetic */ do6 a;
 
-    public tn6(bo6 bo6Var) {
-        this.l = bo6Var;
+    public tn6(do6 do6Var) {
+        this.a = do6Var;
     }
 
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        do6 do6Var = this.a;
+        if (do6Var.b == null) {
+            return;
         }
-    }
-
-    @Override // rpe
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override // rpe
-    public final boolean b(int i, int i2) {
-        int i3;
-        int i4;
-        int i5 = this.b;
-        bo6 bo6Var = this.l;
-        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = bo6Var.E) && i2 < bo6Var.F) || (i2 >= bo6Var.I && i2 < bo6Var.J))) {
-            TLRPC.TL_chatInviteExported tL_chatInviteExported = (i2 < i4 || i2 >= bo6Var.F) ? (TLRPC.TL_chatInviteExported) bo6Var.k0.get(i2 - bo6Var.I) : (TLRPC.TL_chatInviteExported) bo6Var.j0.get(i2 - i4);
-            int i6 = this.b;
-            return ((i < i6 || i >= this.c) ? (TLRPC.TL_chatInviteExported) this.k.get(i - this.d) : (TLRPC.TL_chatInviteExported) this.j.get(i - i6)).link.equals(tL_chatInviteExported.link);
+        for (int i = 0; i < do6Var.b.getChildCount(); i++) {
+            View childAt = do6Var.b.getChildAt(i);
+            if (childAt instanceof ao6) {
+                ao6 ao6Var = (ao6) childAt;
+                if (ao6Var.J) {
+                    ao6Var.b(ao6Var.n, ao6Var.r);
+                }
+            }
         }
-        int i7 = this.f;
-        if (i >= i7 && i < this.g && i2 >= (i3 = bo6Var.V) && i2 < bo6Var.W) {
-            return i - i7 == i2 - i3;
-        }
-        int i8 = this.h.get(i, -1);
-        return i8 >= 0 && i8 == this.i.get(i2, -1);
-    }
-
-    @Override // rpe
-    public final int c() {
-        return this.l.Y;
-    }
-
-    @Override // rpe
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e(SparseIntArray sparseIntArray) {
-        sparseIntArray.clear();
-        bo6 bo6Var = this.l;
-        f(1, bo6Var.r, sparseIntArray);
-        f(2, bo6Var.s, sparseIntArray);
-        f(3, bo6Var.w, sparseIntArray);
-        f(4, bo6Var.x, sparseIntArray);
-        f(5, bo6Var.y, sparseIntArray);
-        f(6, bo6Var.M, sparseIntArray);
-        f(7, bo6Var.O, sparseIntArray);
-        f(8, bo6Var.P, sparseIntArray);
-        f(9, bo6Var.R, sparseIntArray);
-        f(10, bo6Var.S, sparseIntArray);
-        f(11, bo6Var.T, sparseIntArray);
-        f(12, bo6Var.Q, sparseIntArray);
-        f(13, bo6Var.G, sparseIntArray);
+        pl.f3(this, 500L);
     }
 }

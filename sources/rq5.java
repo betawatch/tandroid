@@ -1,38 +1,190 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import android.graphics.drawable.Drawable;
+import j$.util.Objects;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rq5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sq5 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+public final class rq5 {
+    public final /* synthetic */ dr5 A;
+    public Runnable b;
+    public boolean c;
+    public String d;
+    public String e;
+    public String f;
+    public String g;
+    public z3a h;
+    public er5 i;
+    public Object j;
+    public long k;
+    public byte l;
+    public int m;
+    public int n;
+    public int o;
+    public File p;
+    public File q;
+    public File r;
+    public qq5 s;
+    public yq5 t;
+    public sq5 u;
+    public boolean a = true;
+    public final ArrayList v = new ArrayList();
+    public final ArrayList w = new ArrayList();
+    public final ArrayList x = new ArrayList();
+    public final ArrayList y = new ArrayList();
+    public final ArrayList z = new ArrayList();
 
-    public /* synthetic */ rq5(sq5 sq5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = sq5Var;
-        this.c = j;
-        this.d = j2;
+    public rq5(dr5 dr5Var) {
+        this.A = dr5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                sq5 sq5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = sq5Var.i.u;
-                String str = sq5Var.a;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                ol.d3(new rq5(sq5Var, j, j2, (byte) 1));
+    public final void a(ImageReceiver imageReceiver, String str, String str2, int i, int i2) {
+        ArrayList arrayList = this.v;
+        int indexOf = arrayList.indexOf(imageReceiver);
+        ArrayList arrayList2 = this.w;
+        if (indexOf >= 0 && Objects.equals(((ImageReceiver) arrayList.get(indexOf)).R, str)) {
+            arrayList2.set(indexOf, Integer.valueOf(i2));
+            return;
+        }
+        arrayList.add(imageReceiver);
+        arrayList2.add(Integer.valueOf(i2));
+        this.x.add(str);
+        this.y.add(str2);
+        this.z.add(Integer.valueOf(i));
+        this.A.k.put(imageReceiver.A(i), this);
+    }
+
+    public final void b(ImageReceiver imageReceiver) {
+        ArrayList arrayList;
+        int i = this.m;
+        int i2 = 0;
+        while (true) {
+            int size = this.v.size();
+            arrayList = this.v;
+            if (i2 >= size) {
                 break;
-            default:
-                sq5 sq5Var2 = this.b;
-                ds7.f(sq5Var2.h).k(ds7.X1, sq5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
+            }
+            ImageReceiver imageReceiver2 = (ImageReceiver) arrayList.get(i2);
+            if (imageReceiver2 == null || imageReceiver2 == imageReceiver) {
+                this.v.remove(i2);
+                this.w.remove(i2);
+                this.x.remove(i2);
+                this.y.remove(i2);
+                i = ((Integer) this.z.remove(i2)).intValue();
+                if (imageReceiver2 != null) {
+                    this.A.k.remove(imageReceiver2.A(i));
+                }
+                i2--;
+            }
+            i2++;
+        }
+        if (arrayList.isEmpty()) {
+            if (this.i != null && !this.A.w.containsKey(this.d)) {
+                er5 er5Var = this.i;
+                if (er5Var.f != null) {
+                    qe4.H(this.o).e(null, null, null, this.i.f, this.g, null);
+                } else if (er5Var.i != null) {
+                    qe4.H(this.o).g(this.i.i);
+                } else if (er5Var.h != null) {
+                    qe4.H(this.o).e(null, this.i.h, null, null, null, null);
+                } else if (er5Var.v != null) {
+                    qe4.H(this.o).e(null, null, this.i.v, null, null, null);
+                }
+            }
+            sq5 sq5Var = this.u;
+            if (sq5Var != null) {
+                dr5 dr5Var = this.A;
+                if (i == 1) {
+                    dr5Var.q.a(sq5Var);
+                } else {
+                    ((yq3) dr5Var.p.b).remove(sq5Var);
+                    qy2 qy2Var = this.A.p;
+                    Runnable runnable = this.b;
+                    if (runnable == null) {
+                        qy2Var.getClass();
+                    } else {
+                        ((yq3) qy2Var.b).remove(runnable);
+                    }
+                }
+                sq5 sq5Var2 = this.u;
+                synchronized (sq5Var2.b) {
+                    try {
+                        sq5Var2.d = true;
+                        Thread thread = sq5Var2.a;
+                        if (thread != null) {
+                            thread.interrupt();
+                        }
+                    } catch (Exception unused) {
+                    }
+                }
+                this.u = null;
+            }
+            yq5 yq5Var = this.t;
+            if (yq5Var != null) {
+                this.A.n.remove(yq5Var);
+                this.t.cancel(true);
+                this.t = null;
+            }
+            qq5 qq5Var = this.s;
+            if (qq5Var != null) {
+                this.A.o.remove(qq5Var);
+                this.s.cancel(true);
+                this.s = null;
+            }
+            String str = this.e;
+            if (str != null) {
+                this.A.g.remove(str);
+            }
+            String str2 = this.e;
+            if (str2 != null) {
+                this.A.h.remove(str2);
+            }
+            String str3 = this.d;
+            if (str3 != null) {
+                this.A.i.remove(str3);
+                this.A.j.remove(dr5.j(this.d));
+            }
+        }
+    }
+
+    public final void c(Drawable drawable, String str) {
+        rq5 rq5Var;
+        dr5 dr5Var;
+        ArrayList arrayList = this.w;
+        ArrayList arrayList2 = this.v;
+        if (drawable != null) {
+            rq5Var = this;
+            pl.e3(new d05((Object) rq5Var, (Object) drawable, (Object) new ArrayList(arrayList2), (Object) new ArrayList(arrayList), (Object) str, (byte) 8));
+        } else {
+            rq5Var = this;
+        }
+        int i = 0;
+        while (true) {
+            int size = arrayList2.size();
+            dr5Var = rq5Var.A;
+            if (i >= size) {
                 break;
+            }
+            dr5Var.k.remove(((ImageReceiver) arrayList2.get(i)).A(rq5Var.m));
+            i++;
+        }
+        arrayList2.clear();
+        arrayList.clear();
+        String str2 = rq5Var.e;
+        if (str2 != null) {
+            dr5Var.g.remove(str2);
+        }
+        String str3 = rq5Var.e;
+        if (str3 != null) {
+            dr5Var.h.remove(str3);
+        }
+        String str4 = rq5Var.d;
+        if (str4 != null) {
+            dr5Var.i.remove(str4);
+            dr5Var.j.remove(dr5.j(rq5Var.d));
         }
     }
 }

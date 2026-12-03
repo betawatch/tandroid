@@ -1,109 +1,60 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class koc extends AnimatorListenerAdapter {
+public final /* synthetic */ class koc implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ voc b;
+    public final /* synthetic */ woc b;
 
-    public /* synthetic */ koc(voc vocVar, byte b) {
+    public /* synthetic */ koc(woc wocVar, byte b) {
         this.a = b;
-        this.b = vocVar;
+        this.b = wocVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        voc vocVar = this.b;
+        woc wocVar = this.b;
         switch (b) {
             case 0:
-                View[] viewArr = vocVar.e;
-                View[] viewArr2 = vocVar.e;
-                if (viewArr[1] != null) {
-                    vocVar.F();
-                    vocVar.h.put(vocVar.f[1], viewArr2[1]);
-                    vocVar.removeView(viewArr2[1]);
-                    vocVar.E(viewArr2[0], 0.0f);
-                    viewArr2[1] = null;
+                wocVar.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View[] viewArr = wocVar.e;
+                View view = viewArr[1];
+                if (view != null) {
+                    if (wocVar.E) {
+                        wocVar.E(view, (1.0f - floatValue) * viewArr[0].getMeasuredWidth());
+                        wocVar.E(viewArr[0], (-r0.getMeasuredWidth()) * floatValue);
+                    } else {
+                        wocVar.E(view, (1.0f - floatValue) * (-viewArr[0].getMeasuredWidth()));
+                        wocVar.E(viewArr[0], r0.getMeasuredWidth() * floatValue);
+                    }
+                    wocVar.c = floatValue;
+                    wocVar.w(true);
+                    moc mocVar = wocVar.N;
+                    if (mocVar != null) {
+                        mocVar.w.invalidate();
+                        wocVar.N.w.m1();
+                        wocVar.N.invalidate();
+                        break;
+                    }
                 }
-                vocVar.T = null;
-                vocVar.w(true);
-                loc locVar = vocVar.N;
-                if (locVar != null) {
-                    locVar.w.invalidate();
-                    vocVar.N.w.m1();
-                    vocVar.N.invalidate();
-                }
-                vocVar.t();
-                vocVar.K.e();
                 break;
             case 1:
-                vocVar.x = null;
-                View[] viewArr3 = vocVar.e;
-                if (viewArr3[1] != null) {
-                    if (!vocVar.G) {
-                        vocVar.F();
-                    }
-                    vocVar.h.put(vocVar.f[1], viewArr3[1]);
-                    vocVar.removeView(viewArr3[1]);
-                    viewArr3[1].setVisibility(8);
-                    viewArr3[1] = null;
-                }
-                vocVar.y = false;
-                vocVar.J = false;
-                loc locVar2 = vocVar.N;
-                if (locVar2 != null) {
-                    locVar2.setEnabled(true);
-                }
-                vocVar.w(false);
-                vocVar.t();
-                vocVar.K.e();
+                wocVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 break;
             case 2:
-                vocVar.x = null;
-                View[] viewArr4 = vocVar.e;
-                View view = viewArr4[1];
-                if (view != null) {
-                    vocVar.removeView(view);
-                    viewArr4[1] = null;
-                }
-                vocVar.y = false;
-                loc locVar3 = vocVar.N;
-                if (locVar3 != null) {
-                    locVar3.setEnabled(true);
-                    loc locVar4 = vocVar.N;
-                    locVar4.K = false;
-                    locVar4.a = 1.0f;
-                    locVar4.w.m1();
-                    vocVar.N.invalidate();
-                    break;
-                }
+                wocVar.O.onAnimationUpdate(valueAnimator);
+                wocVar.N.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wocVar.N.w.m1();
+                wocVar.N.invalidate();
                 break;
             default:
-                vocVar.x = null;
-                View[] viewArr5 = vocVar.e;
-                if (viewArr5[1] != null) {
-                    if (!vocVar.G) {
-                        vocVar.F();
-                    }
-                    vocVar.h.put(vocVar.f[1], viewArr5[1]);
-                    vocVar.removeView(viewArr5[1]);
-                    viewArr5[1].setVisibility(8);
-                    viewArr5[1] = null;
-                }
-                vocVar.y = false;
-                vocVar.J = false;
-                loc locVar5 = vocVar.N;
-                if (locVar5 != null) {
-                    locVar5.setEnabled(true);
-                }
-                vocVar.w(false);
-                vocVar.t();
-                vocVar.K.e();
+                wocVar.getClass();
+                wocVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 break;
         }
     }

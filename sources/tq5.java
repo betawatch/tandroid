@@ -1,38 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import j$.util.concurrent.ConcurrentHashMap;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class tq5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wq5 b;
+    public final /* synthetic */ uq5 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ tq5(wq5 wq5Var, byte b) {
+    public /* synthetic */ tq5(uq5 uq5Var, long j, long j2, byte b) {
         this.a = b;
-        this.b = wq5Var;
+        this.b = uq5Var;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        wq5 wq5Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                br5 br5Var = wq5Var.h;
-                ThreadLocal threadLocal = br5.I;
-                br5Var.R(true);
-                break;
-            case 1:
-                wq5Var.h.u.remove(wq5Var.a.e);
-                ol.d3(new tq5(wq5Var, (byte) 3));
-                break;
-            case 2:
-                br5 br5Var2 = wq5Var.h;
-                ThreadLocal threadLocal2 = br5.I;
-                br5Var2.R(true);
+                uq5 uq5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = uq5Var.i.u;
+                String str = uq5Var.a;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                pl.e3(new tq5(uq5Var, j, j2, (byte) 1));
                 break;
             default:
-                pq5 pq5Var = wq5Var.a;
-                ds7.f(pq5Var.o).k(ds7.Z1, pq5Var.e, 1);
+                uq5 uq5Var2 = this.b;
+                es7.f(uq5Var2.h).k(es7.X1, uq5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
                 break;
         }
     }

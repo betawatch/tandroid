@@ -2,59 +2,30 @@
 
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kw4 implements Runnable {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class kw4 extends fd9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lw4 b;
-    public final /* synthetic */ nw4 c;
+    public final /* synthetic */ tw4 b;
 
-    public /* synthetic */ kw4(lw4 lw4Var, nw4 nw4Var, byte b) {
+    public /* synthetic */ kw4(tw4 tw4Var, byte b) {
         this.a = b;
-        this.b = lw4Var;
-        this.c = nw4Var;
+        this.b = tw4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // fd9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         byte b = this.a;
-        nw4 nw4Var = this.c;
-        lw4 lw4Var = this.b;
+        tw4 tw4Var = this.b;
         switch (b) {
             case 0:
-                ru ruVar = lw4Var.c.d;
-                ruVar.getClass();
-                int S = RecyclerView.S(nw4Var);
-                if (S != -1) {
-                    zb9 zb9Var = ruVar.U0;
-                    if (zb9Var == null) {
-                        ac9 ac9Var = ruVar.V0;
-                        if (ac9Var != null) {
-                            ac9Var.h(0.0f, 0.0f, S, nw4Var);
-                            break;
-                        }
-                    } else {
-                        zb9Var.c(S, nw4Var);
-                        break;
-                    }
-                }
+                tw4Var.invalidate();
                 break;
             default:
-                ru ruVar2 = lw4Var.c.d;
-                ruVar2.getClass();
-                int S2 = RecyclerView.S(nw4Var);
-                if (S2 != -1) {
-                    bc9 bc9Var = ruVar2.W0;
-                    if (bc9Var == null) {
-                        cc9 cc9Var = ruVar2.X0;
-                        if (cc9Var != null) {
-                            cc9Var.h(0.0f, 0.0f, S2, nw4Var);
-                            break;
-                        }
-                    } else {
-                        bc9Var.c(S2, nw4Var);
-                        break;
-                    }
+                r7 r7Var = tw4Var.H;
+                if (tw4Var.n.J1 && r7Var != null && r7Var.getSearchField() != null) {
+                    pl.v1(r7Var.getSearchContainer());
+                    break;
                 }
                 break;
         }

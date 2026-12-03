@@ -1,81 +1,34 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextUtils;
-import org.telegram.ui.m;
+import android.view.View;
+import android.view.WindowInsets;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gt implements pic {
+public final /* synthetic */ class gt implements View.OnApplyWindowInsetsListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o b;
 
-    public /* synthetic */ gt(o oVar, byte b) {
-        this.a = b;
-        this.b = oVar;
+    public /* synthetic */ gt(n5a n5aVar) {
+        this.a = (byte) 3;
     }
 
-    @Override // pic
-    public final void a(Object obj) {
-        byte b = this.a;
-        o oVar = this.b;
-        switch (b) {
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        switch (this.a) {
             case 0:
-                b6 b6Var = oVar.r0;
-                float f = -((Integer) obj).intValue();
-                oVar.q0 = f;
-                b6Var.setTranslationY(((1.0f - oVar.a1) * ol.M(51.0f)) + f);
-                break;
+                return o.J(windowInsets);
             case 1:
-                String str = (String) obj;
-                if (!TextUtils.isEmpty(str)) {
-                    oVar.i0.c0.setText(str);
-                    vt0 vt0Var = oVar.i0.c0;
-                    vt0Var.setSelection(vt0Var.getText().length());
-                    ol.F3(oVar.i0.c0);
-                    break;
-                }
-                break;
+                return ry0.c(view, windowInsets);
             case 2:
-                String str2 = (String) obj;
-                if (oVar.M != null && str2 != null) {
-                    oVar.i0.k(false);
-                    if (!k11.g(Uri.parse(str2), false, null)) {
-                        if (!k11.n(oVar.M, str2, false)) {
-                            m mVar = oVar.v0[0];
-                            if (mVar != null && mVar.getWebView() != null) {
-                                oVar.v0[0].getWebView().loadUrl(str2);
-                                break;
-                            } else {
-                                k11.p(str2);
-                                break;
-                            }
-                        }
-                    } else {
-                        ex exVar = oVar.L;
-                        if (exVar != null) {
-                            exVar.a(true);
-                        }
-                        k11.m(oVar.M, str2, false, false, null);
-                        break;
-                    }
-                }
-                break;
+                view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
+                return windowInsets;
             default:
-                l11 l11Var = (l11) obj;
-                if (oVar.M != null && l11Var != null) {
-                    oVar.i0.k(false);
-                    m mVar2 = oVar.v0[0];
-                    if (mVar2 != null && mVar2.getWebView() != null) {
-                        oVar.v0[0].getWebView().d(l11Var.c, l11Var.d);
-                        break;
-                    } else {
-                        k11.p(l11Var.c);
-                        break;
-                    }
-                }
-                break;
+                return u6a.e(view, windowInsets);
         }
+    }
+
+    public /* synthetic */ gt(byte b) {
+        this.a = b;
     }
 }

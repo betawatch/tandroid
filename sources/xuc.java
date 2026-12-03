@@ -1,9 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.view.View;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class xuc implements zr7 {
-    @Override // zr7
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
+public final /* synthetic */ class xuc implements tu3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dvc b;
+
+    public /* synthetic */ xuc(dvc dvcVar, byte b) {
+        this.a = b;
+        this.b = dvcVar;
+    }
+
+    @Override // tu3
+    public final void a(nva nvaVar, float f, float f2) {
+        byte b = this.a;
+        dvc dvcVar = this.b;
+        switch (b) {
+            case 0:
+                dvcVar.C = f;
+                dvcVar.a.invalidate();
+                break;
+            case 1:
+                dvcVar.c0 = f;
+                fm1 fm1Var = dvcVar.a;
+                fm1Var.invalidate();
+                if (fm1Var.getParent() instanceof View) {
+                    ((View) fm1Var.getParent()).invalidate();
+                    break;
+                }
+                break;
+            default:
+                dvcVar.a0 = f;
+                fm1 fm1Var2 = dvcVar.a;
+                fm1Var2.invalidate();
+                if (fm1Var2.getParent() instanceof View) {
+                    ((View) fm1Var2.getParent()).invalidate();
+                    break;
+                }
+                break;
+        }
     }
 }

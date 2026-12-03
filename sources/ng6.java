@@ -1,36 +1,45 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.tl.TL_stories;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ng6 extends toa {
-    public final /* synthetic */ ug6 x2;
+public final class ng6 extends View {
+    public final Drawable a;
+    public final ImageReceiver b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ng6(ug6 ug6Var, Context context, loa loaVar, ug6 ug6Var2, mg6 mg6Var, rtb rtbVar) {
-        super(context, 0L, loaVar, 0, null, null, null, 8, 0, ug6Var2, mg6Var, 0, rtbVar, null);
-        this.x2 = ug6Var;
+    public ng6(vg6 vg6Var, Context context) {
+        super(context);
+        this.a = getContext().getResources().getDrawable(R.drawable.map_pin_photo).mutate();
+        pc0 pc0Var = new pc0((stb) null);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        pc0Var.q(vg6Var.getUserConfig().f());
+        imageReceiver.U(vg6Var.getUserConfig().f(), pc0Var, null);
     }
 
-    @Override // toa
-    public final boolean H() {
-        return true;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int M = pl.M(62.0f);
+        int M2 = pl.M(85.0f);
+        Drawable drawable = this.a;
+        drawable.setBounds(0, 0, M, M2);
+        drawable.draw(canvas);
+        int M3 = pl.M(62.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.q0(M3);
+        imageReceiver.i0(pl.M(6.0f), pl.M(6.0f), pl.M(50.0f), pl.M(50.0f));
+        imageReceiver.h(canvas, null);
     }
 
-    @Override // toa
-    public final int I0() {
-        return 32;
-    }
-
-    @Override // toa
-    public final int Z0() {
-        return 3;
-    }
-
-    @Override // toa
-    public final TL_stories.MediaArea getStoriesArea() {
-        return this.x2.T0;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pl.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(85.0f), TLObject.FLAG_30));
     }
 }

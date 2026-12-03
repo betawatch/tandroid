@@ -39,7 +39,7 @@ import org.webrtc.Logging;
 import org.webrtc.VideoFileRenderer;
 import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class tyb implements Runnable {
     public final /* synthetic */ byte a;
@@ -66,17 +66,17 @@ public final /* synthetic */ class tyb implements Runnable {
         TLRPC.Message message;
         int i;
         int i2;
-        sm smVar;
+        tm tmVar;
         String absolutePath;
         Object obj;
         String absolutePath2;
-        sm smVar2;
+        tm tmVar2;
         EGLContext eglCreateContext;
         int i3 = 2;
         char c = 2;
-        qv1 qv1Var = null;
-        qv1Var = null;
-        qv1Var = null;
+        rv1 rv1Var = null;
+        rv1Var = null;
+        rv1Var = null;
         final byte b = 1;
         boolean z = false;
         z = false;
@@ -92,127 +92,127 @@ public final /* synthetic */ class tyb implements Runnable {
                     SerializedData serializedData = new SerializedData(tLObject.getObjectSize());
                     tLObject.serializeToStream(serializedData);
                     sharedPreferences.edit().putString("timezones", Utilities.f(serializedData.toByteArray())).apply();
-                    ds7.f(uybVar.a).k(ds7.s3, new Object[0]);
+                    es7.f(uybVar.a).k(es7.s3, new Object[0]);
                 }
                 uybVar.c = true;
                 uybVar.b = false;
                 return;
             case 1:
                 izb izbVar = (izb) this.b;
-                bw1 bw1Var = (bw1) this.c;
+                cw1 cw1Var = (cw1) this.c;
                 TLRPC.TodoItem todoItem = (TLRPC.TodoItem) this.d;
-                s87 s87Var = izbVar.H;
+                u87 u87Var = izbVar.H;
                 int i4 = todoItem.id;
-                if (s87Var != null && (message = s87Var.k) != null && (message.media instanceof TLRPC.TL_messageMediaToDo)) {
-                    s87.B0(message);
-                    qv1Var = new qv1();
-                    qv1Var.a = s87Var;
-                    qv1Var.b = -1;
-                    qv1Var.c = -1;
-                    qv1Var.g = true;
-                    qv1Var.d = i4;
-                    qv1Var.f();
+                if (u87Var != null && (message = u87Var.k) != null && (message.media instanceof TLRPC.TL_messageMediaToDo)) {
+                    u87.B0(message);
+                    rv1Var = new rv1();
+                    rv1Var.a = u87Var;
+                    rv1Var.b = -1;
+                    rv1Var.c = -1;
+                    rv1Var.g = true;
+                    rv1Var.d = i4;
+                    rv1Var.f();
                 }
-                bw1Var.ec(s87Var, qv1Var);
+                cw1Var.dc(u87Var, rv1Var);
                 izbVar.b(false);
                 return;
             case 2:
-                z2c z2cVar = (z2c) this.b;
+                a3c a3cVar = (a3c) this.b;
                 ArrayList arrayList2 = (ArrayList) this.c;
                 TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats = (TLRPC.TL_messages_inactiveChats) this.d;
-                ArrayList arrayList3 = z2cVar.h;
+                ArrayList arrayList3 = a3cVar.h;
                 arrayList3.clear();
-                ArrayList arrayList4 = z2cVar.f;
+                ArrayList arrayList4 = a3cVar.f;
                 arrayList4.clear();
                 arrayList3.addAll(arrayList2);
                 arrayList4.addAll(tL_messages_inactiveChats.chats);
-                z2cVar.d.f();
-                if (z2cVar.a.getMeasuredHeight() > 0) {
+                a3cVar.d.f();
+                if (a3cVar.a.getMeasuredHeight() > 0) {
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    z2cVar.E = ofFloat;
-                    ofFloat.addUpdateListener(new s2c(z2cVar, false ? (byte) 1 : (byte) 0));
-                    z2cVar.E.setDuration(100L);
-                    z2cVar.E.start();
+                    a3cVar.E = ofFloat;
+                    ofFloat.addUpdateListener(new t2c(a3cVar, false ? (byte) 1 : (byte) 0));
+                    a3cVar.E.setDuration(100L);
+                    a3cVar.E.start();
                 } else {
-                    z2cVar.F = 1.0f;
+                    a3cVar.F = 1.0f;
                 }
-                ol.r(z2cVar.J);
-                if (z2cVar.G.getVisibility() == 0) {
-                    z2cVar.G.animate().alpha(0.0f).setListener(new v2c(z2cVar, c)).start();
+                pl.r(a3cVar.J);
+                if (a3cVar.G.getVisibility() == 0) {
+                    a3cVar.G.animate().alpha(0.0f).setListener(new w2c(a3cVar, c)).start();
                     return;
                 }
                 return;
             case 3:
-                q5c q5cVar = (q5c) this.b;
+                r5c r5cVar = (r5c) this.b;
                 ArrayList arrayList5 = (ArrayList) this.c;
                 Runnable runnable = (Runnable) this.d;
-                q5cVar.s.d(arrayList5, q5cVar.a);
+                r5cVar.s.d(arrayList5, r5cVar.a);
                 runnable.run();
                 return;
             case 4:
-                m5c m5cVar = (m5c) this.b;
+                n5c n5cVar = (n5c) this.b;
                 String str = (String) this.d;
                 TLObject tLObject2 = (TLObject) this.c;
-                ArrayList arrayList6 = m5cVar.g0;
-                if (str.equals(m5cVar.e0)) {
-                    int i5 = m5cVar.n0;
-                    m5cVar.s0 = false;
-                    m5cVar.o0 = false;
+                ArrayList arrayList6 = n5cVar.g0;
+                if (str.equals(n5cVar.e0)) {
+                    int i5 = n5cVar.n0;
+                    n5cVar.s0 = false;
+                    n5cVar.o0 = false;
                     if (tLObject2 instanceof TLRPC.messages_Messages) {
                         TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject2;
                         for (int i6 = 0; i6 < messages_messages.messages.size(); i6++) {
                             TLRPC.Message message2 = messages_messages.messages.get(i6);
-                            i = ((e) m5cVar.w0).currentAccount;
-                            s87 s87Var2 = new s87(i, message2, false, false);
-                            s87Var2.K5(str, true);
-                            arrayList6.add(s87Var2);
+                            i = ((e) n5cVar.w0).currentAccount;
+                            u87 u87Var2 = new u87(i, message2, false, false);
+                            u87Var2.L5(str, true);
+                            arrayList6.add(u87Var2);
                         }
-                        m5cVar.M();
+                        n5cVar.M();
                         if (arrayList6.size() < messages_messages.count && !messages_messages.messages.isEmpty()) {
                             z = true;
                         }
-                        m5cVar.p0 = z;
+                        n5cVar.p0 = z;
                     } else {
-                        m5cVar.p0 = false;
+                        n5cVar.p0 = false;
                     }
-                    if (m5cVar.n0 == 0) {
-                        m5cVar.q0.e(m5cVar.o0, true);
+                    if (n5cVar.n0 == 0) {
+                        n5cVar.q0.e(n5cVar.o0, true);
                     }
-                    m5cVar.r0.b(i5);
+                    n5cVar.r0.b(i5);
                     return;
                 }
                 return;
             case 5:
-                yac yacVar = (yac) this.b;
+                zac zacVar = (zac) this.b;
                 TL_stories.StoryItem storyItem = (TL_stories.StoryItem) this.c;
-                wac wacVar = (wac) this.d;
+                xac xacVar = (xac) this.d;
                 storyItem.detectedLng = "und";
-                yacVar.getMessagesController().O1().k.h(storyItem.dialogId, storyItem);
-                yacVar.J.remove(wacVar);
+                zacVar.getMessagesController().O1().k.h(storyItem.dialogId, storyItem);
+                zacVar.J.remove(xacVar);
                 return;
             case 6:
-                zbc zbcVar = (zbc) this.b;
+                acc accVar = (acc) this.b;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) this.d;
                 TLObject tLObject3 = (TLObject) this.c;
-                SparseArray sparseArray = zbcVar.f;
-                ArrayList arrayList7 = zbcVar.e;
-                ArrayList arrayList8 = zbcVar.n;
-                SparseArray sparseArray2 = zbcVar.d;
-                zbcVar.r = false;
+                SparseArray sparseArray = accVar.f;
+                ArrayList arrayList7 = accVar.e;
+                ArrayList arrayList8 = accVar.n;
+                SparseArray sparseArray2 = accVar.d;
+                accVar.r = false;
                 if (tL_error != null || !(tLObject3 instanceof TLRPC.TL_messages_featuredStickers)) {
-                    zbcVar.s = true;
+                    accVar.s = true;
                     return;
                 }
                 ArrayList<TLRPC.StickerSetCovered> arrayList9 = ((TLRPC.TL_messages_featuredStickers) tLObject3).sets;
                 if (arrayList9.size() < 40) {
-                    zbcVar.s = true;
+                    accVar.s = true;
                 }
                 if (arrayList9.isEmpty()) {
                     return;
                 }
                 if (arrayList8.isEmpty()) {
-                    int i7 = zbcVar.x;
-                    zbcVar.x = i7 + 1;
+                    int i7 = accVar.x;
+                    accVar.x = i7 + 1;
                     sparseArray2.put(i7, -1);
                 }
                 arrayList8.addAll(arrayList9);
@@ -221,74 +221,74 @@ public final /* synthetic */ class tyb implements Runnable {
                     TLRPC.StickerSetCovered stickerSetCovered = arrayList9.get(i8);
                     if (!stickerSetCovered.covers.isEmpty() || stickerSetCovered.cover != null) {
                         arrayList7.add(stickerSetCovered);
-                        sparseArray.put(zbcVar.x, stickerSetCovered);
-                        int i9 = zbcVar.x;
-                        zbcVar.x = i9 + 1;
+                        sparseArray.put(accVar.x, stickerSetCovered);
+                        int i9 = accVar.x;
+                        accVar.x = i9 + 1;
                         int i10 = size + 1;
                         sparseArray2.put(i9, Integer.valueOf(size));
                         if (stickerSetCovered.covers.isEmpty()) {
-                            sparseArray2.put(zbcVar.x, stickerSetCovered.cover);
+                            sparseArray2.put(accVar.x, stickerSetCovered.cover);
                             i2 = 1;
                         } else {
-                            i2 = (int) Math.ceil(stickerSetCovered.covers.size() / zbcVar.w);
+                            i2 = (int) Math.ceil(stickerSetCovered.covers.size() / accVar.w);
                             for (int i11 = 0; i11 < stickerSetCovered.covers.size(); i11++) {
-                                sparseArray2.put(zbcVar.x + i11, stickerSetCovered.covers.get(i11));
+                                sparseArray2.put(accVar.x + i11, stickerSetCovered.covers.get(i11));
                             }
                         }
                         int i12 = 0;
                         while (true) {
-                            int i13 = zbcVar.w * i2;
-                            int i14 = zbcVar.x;
+                            int i13 = accVar.w * i2;
+                            int i14 = accVar.x;
                             if (i12 < i13) {
                                 sparseArray.put(i14 + i12, stickerSetCovered);
                                 i12++;
                             } else {
-                                zbcVar.x = i13 + i14;
+                                accVar.x = i13 + i14;
                                 size = i10;
                             }
                         }
                     }
                 }
-                zbcVar.f();
+                accVar.f();
                 return;
             case 7:
-                bic bicVar = (bic) this.b;
+                cic cicVar = (cic) this.b;
                 ArrayList arrayList10 = (ArrayList) this.c;
                 ArrayList arrayList11 = (ArrayList) this.d;
-                b1a b1aVar = bicVar.f;
-                if (bicVar.n) {
-                    bicVar.h = null;
-                    bicVar.d = arrayList10;
-                    bicVar.e = arrayList11;
-                    b1aVar.f(arrayList10, null);
-                    if (bicVar.n && !b1aVar.e()) {
-                        bicVar.w.f.e(false, true);
+                c1a c1aVar = cicVar.f;
+                if (cicVar.n) {
+                    cicVar.h = null;
+                    cicVar.d = arrayList10;
+                    cicVar.e = arrayList11;
+                    c1aVar.f(arrayList10, null);
+                    if (cicVar.n && !c1aVar.e()) {
+                        cicVar.w.f.e(false, true);
                     }
-                    bicVar.f();
+                    cicVar.f();
                     return;
                 }
                 return;
             case 8:
-                ub6 ub6Var = (ub6) this.b;
-                sga sgaVar = (sga) this.c;
+                wb6 wb6Var = (wb6) this.b;
+                tga tgaVar = (tga) this.c;
                 try {
                     try {
-                        sgaVar.n(((yx) this.d).apply(due.a(ub6Var)));
+                        tgaVar.n(((zx) this.d).apply(due.a(wb6Var)));
                         return;
                     } catch (Throwable th) {
-                        sgaVar.m(th);
+                        tgaVar.m(th);
                         return;
                     }
                 } catch (Error e) {
                     e = e;
-                    sgaVar.m(e);
+                    tgaVar.m(e);
                     return;
                 } catch (CancellationException unused) {
-                    sgaVar.cancel(false);
+                    tgaVar.cancel(false);
                     return;
                 } catch (RuntimeException e2) {
                     e = e2;
-                    sgaVar.m(e);
+                    tgaVar.m(e);
                     return;
                 } catch (ExecutionException e3) {
                     e = e3;
@@ -296,41 +296,41 @@ public final /* synthetic */ class tyb implements Runnable {
                     if (cause != null) {
                         e = cause;
                     }
-                    sgaVar.m(e);
+                    tgaVar.m(e);
                     return;
                 }
             case 9:
-                sga sgaVar2 = (sga) this.b;
-                lr6 lr6Var = (lr6) this.c;
-                sfa sfaVar = (sfa) this.d;
+                tga tgaVar2 = (tga) this.b;
+                nr6 nr6Var = (nr6) this.c;
+                tfa tfaVar = (tfa) this.d;
                 try {
-                    if (sgaVar2.a instanceof i2) {
+                    if (tgaVar2.a instanceof i2) {
                         return;
                     }
-                    lr6Var.run();
-                    sgaVar2.l(sfaVar);
+                    nr6Var.run();
+                    tgaVar2.l(tfaVar);
                     return;
                 } catch (Throwable th2) {
-                    sgaVar2.m(th2);
+                    tgaVar2.m(th2);
                     return;
                 }
             case 10:
                 int[] iArr = (int[]) this.b;
-                pic[] picVarArr = (pic[]) this.c;
+                qic[] qicVarArr = (qic[]) this.c;
                 Runnable runnable2 = (Runnable) this.d;
                 Pattern pattern = Utilities.a;
                 int i15 = iArr[0] + 1;
                 iArr[0] = i15;
-                if (i15 == picVarArr.length) {
+                if (i15 == qicVarArr.length) {
                     runnable2.run();
                     return;
                 }
                 return;
             case 11:
-                ((VideoAds) this.b).lambda$show$3((t31) this.c, (TLRPC.TL_sponsoredMessage) this.d);
+                ((VideoAds) this.b).lambda$show$3((u31) this.c, (TLRPC.TL_sponsoredMessage) this.d);
                 return;
             case 12:
-                ((VideoAds) this.b).lambda$show$5((t31) this.c, (boolean[]) this.d);
+                ((VideoAds) this.b).lambda$show$5((u31) this.c, (boolean[]) this.d);
                 return;
             case 13:
                 ((VideoFileRenderer) this.b).lambda$renderFrameOnRenderThread$1((VideoFrame.I420Buffer) this.c, (VideoFrame) this.d);
@@ -339,25 +339,25 @@ public final /* synthetic */ class tyb implements Runnable {
                 ((VideoPlayerHolderBase) this.b).lambda$release$3((TLRPC.Document) this.c, (Runnable) this.d);
                 return;
             case 15:
-                pib pibVar = (pib) this.b;
-                cr4 cr4Var = (cr4) this.c;
-                vb3 vb3Var = (vb3) this.d;
-                wlc wlcVar = (wlc) pibVar.c;
-                String str2 = gic.a;
-                t84 t84Var = ((o84) wlcVar).a;
-                t84Var.S = cr4Var;
-                dc3 dc3Var = t84Var.s;
-                bk U = dc3Var.U();
-                dc3Var.V(U, 1017, new zb3(U, (Object) cr4Var, (Object) vb3Var, (byte) 19));
+                qib qibVar = (qib) this.b;
+                er4 er4Var = (er4) this.c;
+                wb3 wb3Var = (wb3) this.d;
+                xlc xlcVar = (xlc) qibVar.c;
+                String str2 = hic.a;
+                u84 u84Var = ((p84) xlcVar).a;
+                u84Var.S = er4Var;
+                ec3 ec3Var = u84Var.s;
+                ck U = ec3Var.U();
+                ec3Var.V(U, 1017, new ac3(U, (Object) er4Var, (Object) wb3Var, (byte) 19));
                 return;
             case 16:
-                final bh8 bh8Var = (bh8) this.b;
+                final ch8 ch8Var = (ch8) this.b;
                 Uri uri = (Uri) this.c;
-                s87 s87Var3 = (s87) this.d;
-                bh8Var.getClass();
+                u87 u87Var3 = (u87) this.d;
+                ch8Var.getClass();
                 if ("tg".equals(uri.getScheme())) {
                     int intValue = Utilities.z(uri.getQueryParameter("account")).intValue();
-                    Object obj2 = pe4.H(intValue).H.get(Utilities.z(uri.getQueryParameter("rid")));
+                    Object obj2 = qe4.H(intValue).H.get(Utilities.z(uri.getQueryParameter("rid")));
                     TLRPC.TL_document tL_document = new TLRPC.TL_document();
                     tL_document.access_hash = Utilities.A(uri.getQueryParameter("hash")).longValue();
                     tL_document.id = Utilities.A(uri.getQueryParameter("id")).longValue();
@@ -369,41 +369,41 @@ public final /* synthetic */ class tyb implements Runnable {
                     tL_documentAttributeFilename.file_name = uri.getQueryParameter("name");
                     tL_document.attributes.add(tL_documentAttributeFilename);
                     tL_document.attributes.add(new TLRPC.TL_documentAttributeVideo());
-                    if (pe4.H(intValue).U(pe4.s(null, tL_document))) {
-                        File A = pe4.A(4);
+                    if (qe4.H(intValue).U(qe4.s(null, tL_document))) {
+                        File A = qe4.A(4);
                         StringBuilder sb = new StringBuilder();
                         sb.append(tL_document.dc_id);
                         sb.append("_");
-                        absolutePath = new File(A, my6.p(sb, tL_document.id, ".temp")).getAbsolutePath();
+                        absolutePath = new File(A, x07.p(sb, tL_document.id, ".temp")).getAbsolutePath();
                     } else {
-                        pe4.H(intValue);
-                        absolutePath = pe4.L(tL_document, null, false, true).getAbsolutePath();
+                        qe4.H(intValue);
+                        absolutePath = qe4.L(tL_document, null, false, true).getAbsolutePath();
                     }
-                    smVar = new sm(new File(absolutePath), true, tL_document.size, 1, tL_document, null, obj2, 0L, intValue, true);
-                    bh8Var.b = smVar;
+                    tmVar = new tm(new File(absolutePath), true, tL_document.size, 1, tL_document, null, obj2, 0L, intValue, true);
+                    ch8Var.b = tmVar;
                 } else {
-                    smVar = new sm(new File(uri.getPath()), true, 0L, 0, null, null, null, 0L, 0, true, 0, 0, null, 0, true);
-                    bh8Var.b = smVar;
+                    tmVar = new tm(new File(uri.getPath()), true, 0L, 0, null, null, null, 0L, 0, true, 0, 0, null, 0, true);
+                    ch8Var.b = tmVar;
                 }
-                bh8Var.c = smVar.d[4];
-                float f = bh8Var.h;
+                ch8Var.c = tmVar.d[4];
+                float f = ch8Var.h;
                 if (f != 0.0f) {
-                    bh8Var.e(s87Var3, f, bh8Var.r);
-                    bh8Var.h = 0.0f;
+                    ch8Var.e(u87Var3, f, ch8Var.r);
+                    ch8Var.h = 0.0f;
                 }
                 final byte b2 = false ? (byte) 1 : (byte) 0;
-                ol.d3(new Runnable() { // from class: amc
+                pl.e3(new Runnable() { // from class: bmc
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b3 = b2;
-                        bh8 bh8Var2 = bh8Var;
+                        ch8 ch8Var2 = ch8Var;
                         switch (b3) {
                             case 0:
-                                bh8Var2.a = true;
-                                bh8Var2.e = null;
-                                if (bh8Var2.b != null) {
-                                    bh8Var2.s = true;
-                                    PhotoViewer photoViewer = bh8Var2.N.a;
+                                ch8Var2.a = true;
+                                ch8Var2.e = null;
+                                if (ch8Var2.b != null) {
+                                    ch8Var2.s = true;
+                                    PhotoViewer photoViewer = ch8Var2.N.a;
                                     Drawable[] drawableArr = PhotoViewer.e9;
                                     if (photoViewer.u3) {
                                         photoViewer.l2(true);
@@ -412,11 +412,11 @@ public final /* synthetic */ class tyb implements Runnable {
                                 }
                                 break;
                             default:
-                                bh8Var2.a = true;
-                                bh8Var2.e = null;
-                                if (bh8Var2.b != null) {
-                                    bh8Var2.s = true;
-                                    PhotoViewer photoViewer2 = bh8Var2.N.a;
+                                ch8Var2.a = true;
+                                ch8Var2.e = null;
+                                if (ch8Var2.b != null) {
+                                    ch8Var2.s = true;
+                                    PhotoViewer photoViewer2 = ch8Var2.N.a;
                                     Drawable[] drawableArr2 = PhotoViewer.e9;
                                     if (photoViewer2.u3) {
                                         photoViewer2.l2(true);
@@ -429,60 +429,60 @@ public final /* synthetic */ class tyb implements Runnable {
                 });
                 return;
             case 17:
-                final bh8 bh8Var2 = (bh8) this.b;
-                klc klcVar = (klc) this.c;
-                s87 s87Var4 = (s87) this.d;
-                bh8Var2.getClass();
-                if (klcVar.b()) {
-                    smVar2 = new sm(new File(klcVar.d.getPath()), true, 0L, 0, null, null, null, 0L, 0, true, 0, 0, null, 0, true);
-                    bh8Var2.b = smVar2;
+                final ch8 ch8Var2 = (ch8) this.b;
+                llc llcVar = (llc) this.c;
+                u87 u87Var4 = (u87) this.d;
+                ch8Var2.getClass();
+                if (llcVar.b()) {
+                    tmVar2 = new tm(new File(llcVar.d.getPath()), true, 0L, 0, null, null, null, 0L, 0, true, 0, 0, null, 0, true);
+                    ch8Var2.b = tmVar2;
                 } else {
-                    int i16 = xgc.t0;
+                    int i16 = ygc.t0;
                     try {
-                        i16 = Utilities.z(klcVar.d.getQueryParameter("account")).intValue();
+                        i16 = Utilities.z(llcVar.d.getQueryParameter("account")).intValue();
                     } catch (Exception e4) {
-                        ue4.g(e4, true);
+                        ve4.g(e4, true);
                     }
                     int i17 = i16;
                     try {
-                        obj = pe4.H(i17).H.get(Utilities.z(klcVar.d.getQueryParameter("rid")));
+                        obj = qe4.H(i17).H.get(Utilities.z(llcVar.d.getQueryParameter("rid")));
                     } catch (Exception e5) {
-                        ue4.g(e5, true);
+                        ve4.g(e5, true);
                         obj = null;
                     }
-                    TLRPC.Document document = klcVar.g;
-                    if (pe4.H(i17).U(pe4.s(null, document))) {
-                        File A2 = pe4.A(4);
+                    TLRPC.Document document = llcVar.g;
+                    if (qe4.H(i17).U(qe4.s(null, document))) {
+                        File A2 = qe4.A(4);
                         StringBuilder sb2 = new StringBuilder();
                         sb2.append(document.dc_id);
                         sb2.append("_");
-                        absolutePath2 = new File(A2, my6.p(sb2, document.id, ".temp")).getAbsolutePath();
+                        absolutePath2 = new File(A2, x07.p(sb2, document.id, ".temp")).getAbsolutePath();
                     } else {
-                        pe4.H(i17);
-                        absolutePath2 = pe4.L(document, null, false, true).getAbsolutePath();
+                        qe4.H(i17);
+                        absolutePath2 = qe4.L(document, null, false, true).getAbsolutePath();
                     }
-                    sm smVar3 = new sm(new File(absolutePath2), true, document.size, 1, document, null, obj, 0L, i17, true);
-                    bh8Var2.b = smVar3;
-                    smVar2 = smVar3;
+                    tm tmVar3 = new tm(new File(absolutePath2), true, document.size, 1, document, null, obj, 0L, i17, true);
+                    ch8Var2.b = tmVar3;
+                    tmVar2 = tmVar3;
                 }
-                bh8Var2.c = smVar2.d[4];
-                float f2 = bh8Var2.h;
+                ch8Var2.c = tmVar2.d[4];
+                float f2 = ch8Var2.h;
                 if (f2 != 0.0f) {
-                    bh8Var2.e(s87Var4, f2, bh8Var2.r);
-                    bh8Var2.h = 0.0f;
+                    ch8Var2.e(u87Var4, f2, ch8Var2.r);
+                    ch8Var2.h = 0.0f;
                 }
-                ol.d3(new Runnable() { // from class: amc
+                pl.e3(new Runnable() { // from class: bmc
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b3 = b;
-                        bh8 bh8Var22 = bh8Var2;
+                        ch8 ch8Var22 = ch8Var2;
                         switch (b3) {
                             case 0:
-                                bh8Var22.a = true;
-                                bh8Var22.e = null;
-                                if (bh8Var22.b != null) {
-                                    bh8Var22.s = true;
-                                    PhotoViewer photoViewer = bh8Var22.N.a;
+                                ch8Var22.a = true;
+                                ch8Var22.e = null;
+                                if (ch8Var22.b != null) {
+                                    ch8Var22.s = true;
+                                    PhotoViewer photoViewer = ch8Var22.N.a;
                                     Drawable[] drawableArr = PhotoViewer.e9;
                                     if (photoViewer.u3) {
                                         photoViewer.l2(true);
@@ -491,11 +491,11 @@ public final /* synthetic */ class tyb implements Runnable {
                                 }
                                 break;
                             default:
-                                bh8Var22.a = true;
-                                bh8Var22.e = null;
-                                if (bh8Var22.b != null) {
-                                    bh8Var22.s = true;
-                                    PhotoViewer photoViewer2 = bh8Var22.N.a;
+                                ch8Var22.a = true;
+                                ch8Var22.e = null;
+                                if (ch8Var22.b != null) {
+                                    ch8Var22.s = true;
+                                    PhotoViewer photoViewer2 = ch8Var22.N.a;
                                     Drawable[] drawableArr2 = PhotoViewer.e9;
                                     if (photoViewer2.u3) {
                                         photoViewer2.l2(true);
@@ -508,26 +508,26 @@ public final /* synthetic */ class tyb implements Runnable {
                 });
                 return;
             case 18:
-                ipc ipcVar = (ipc) this.b;
+                jpc jpcVar = (jpc) this.b;
                 TLObject tLObject4 = (TLObject) this.c;
                 TL_stories.TL_stories_getStoriesViews tL_stories_getStoriesViews = (TL_stories.TL_stories_getStoriesViews) this.d;
-                cyb cybVar = ipcVar.f;
-                int i18 = ipcVar.b;
-                ipc.g = System.currentTimeMillis();
+                byb bybVar = jpcVar.f;
+                int i18 = jpcVar.b;
+                jpc.g = System.currentTimeMillis();
                 if (tLObject4 != null) {
                     TL_stories.TL_stories_storyViews tL_stories_storyViews = (TL_stories.TL_stories_storyViews) tLObject4;
-                    yg7.s1(i18).i4(tL_stories_storyViews.users, false);
-                    if (!ipcVar.d(tL_stories_getStoriesViews.id, tL_stories_storyViews)) {
-                        ipcVar.d = 0;
-                        ipcVar.e = false;
+                    ah7.s1(i18).k4(tL_stories_storyViews.users, false);
+                    if (!jpcVar.d(tL_stories_getStoriesViews.id, tL_stories_storyViews)) {
+                        jpcVar.d = 0;
+                        jpcVar.e = false;
                         return;
                     }
-                    ds7.f(i18).k(ds7.y5, new Object[0]);
+                    es7.f(i18).k(es7.y5, new Object[0]);
                 }
-                ipcVar.d = 0;
-                if (ipcVar.e) {
-                    ol.r(cybVar);
-                    ol.e3(cybVar, 10000L);
+                jpcVar.d = 0;
+                if (jpcVar.e) {
+                    pl.r(bybVar);
+                    pl.f3(bybVar, 10000L);
                     return;
                 }
                 return;
@@ -535,21 +535,21 @@ public final /* synthetic */ class tyb implements Runnable {
                 ((VoIPDebugToSend) this.b).lambda$done$1((File) this.c, (TL_phone.saveCallDebug) this.d);
                 return;
             case 20:
-                xsb xsbVar = (xsb) this.b;
+                ysb ysbVar = (ysb) this.b;
                 EglBase.Context context = (EglBase.Context) this.c;
                 int[] iArr2 = (int[]) this.d;
                 StringBuilder sb3 = new StringBuilder("VoIPEglBase.create context, shared: ");
                 sb3.append(context != null);
-                xsbVar.c(sb3.toString());
+                ysbVar.c(sb3.toString());
                 if (context != null && !(context instanceof EglBase14.Context)) {
-                    nf6.i("Only an EGL 1.4 context can be shared");
+                    pf6.i("Only an EGL 1.4 context can be shared");
                     return;
                 }
                 EGLContext rawContext = context != null ? ((EglBase14.Context) context).getRawContext() : null;
-                opc opcVar = new opc();
+                ppc ppcVar = new ppc();
                 EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
-                opcVar.d = eGLSurface;
-                opcVar.e = eGLSurface;
+                ppcVar.d = eGLSurface;
+                ppcVar.e = eGLSurface;
                 EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
                 if (eglGetDisplay == EGL14.EGL_NO_DISPLAY) {
                     throw new GLException(EGL14.eglGetError(), "Unable to get EGL14 display: 0x" + Integer.toHexString(EGL14.eglGetError()));
@@ -558,22 +558,22 @@ public final /* synthetic */ class tyb implements Runnable {
                 if (!EGL14.eglInitialize(eglGetDisplay, iArr3, 0, iArr3, 1)) {
                     throw new GLException(EGL14.eglGetError(), "Unable to initialize EGL14: 0x" + Integer.toHexString(EGL14.eglGetError()));
                 }
-                opcVar.c = eglGetDisplay;
+                ppcVar.c = eglGetDisplay;
                 EGLConfig[] eGLConfigArr = new EGLConfig[1];
                 int[] iArr4 = new int[1];
                 if (!EGL14.eglChooseConfig(eglGetDisplay, iArr2, 0, eGLConfigArr, 0, 1, iArr4, 0)) {
                     throw new GLException(EGL14.eglGetError(), "eglChooseConfig failed: 0x" + Integer.toHexString(EGL14.eglGetError()));
                 }
                 if (iArr4[0] <= 0) {
-                    dl4.i("Unable to find any matching EGL config");
+                    el4.i("Unable to find any matching EGL config");
                     return;
                 }
                 EGLConfig eGLConfig = eGLConfigArr[0];
                 if (eGLConfig == null) {
-                    dl4.i("eglChooseConfig returned null");
+                    el4.i("eglChooseConfig returned null");
                     return;
                 }
-                opcVar.b = eGLConfig;
+                ppcVar.b = eGLConfig;
                 int i19 = 0;
                 while (true) {
                     if (i19 >= iArr2.length - 1) {
@@ -590,10 +590,10 @@ public final /* synthetic */ class tyb implements Runnable {
                     }
                 }
                 Logging.d("VoIPEglBase", "Using OpenGL ES version " + i3);
-                EGLDisplay eGLDisplay = opcVar.c;
-                EGLConfig eGLConfig2 = opcVar.b;
+                EGLDisplay eGLDisplay = ppcVar.c;
+                EGLConfig eGLConfig2 = ppcVar.b;
                 if (rawContext != null && rawContext == EGL14.EGL_NO_CONTEXT) {
-                    dl4.i("Invalid sharedContext");
+                    el4.i("Invalid sharedContext");
                     return;
                 }
                 int[] iArr5 = {12440, i3, 12344};
@@ -606,83 +606,83 @@ public final /* synthetic */ class tyb implements Runnable {
                 if (eglCreateContext == EGL14.EGL_NO_CONTEXT) {
                     throw new GLException(EGL14.eglGetError(), "Failed to create EGL context: 0x" + Integer.toHexString(EGL14.eglGetError()));
                 }
-                opcVar.a = eglCreateContext;
-                xsbVar.r = opcVar;
+                ppcVar.a = eglCreateContext;
+                ysbVar.r = ppcVar;
                 return;
             case 21:
                 ((VoIPService) this.b).lambda$startConferenceGroupCall$56((TLRPC.TL_error) this.c, (String) this.d);
                 return;
             case 22:
-                ((VoIPService) this.b).lambda$onBroadcastStateChanged$17((le2) this.c, (NativeInstance) this.d);
+                ((VoIPService) this.b).lambda$onBroadcastStateChanged$17((me2) this.c, (NativeInstance) this.d);
                 return;
             case 23:
-                lvc lvcVar = (lvc) this.b;
-                by5 by5Var = (by5) this.c;
-                by5 by5Var2 = (by5) this.d;
-                lvcVar.run();
-                by5Var.N(by5Var2);
+                mvc mvcVar = (mvc) this.b;
+                dy5 dy5Var = (dy5) this.c;
+                dy5 dy5Var2 = (dy5) this.d;
+                mvcVar.run();
+                dy5Var.N(dy5Var2);
                 return;
             case 24:
-                kic kicVar = (kic) this.b;
-                lp7[] lp7VarArr = (lp7[]) this.c;
+                lic licVar = (lic) this.b;
+                mp7[] mp7VarArr = (mp7[]) this.c;
                 TL_wallet.walletTransactionPeerUser wallettransactionpeeruser = (TL_wallet.walletTransactionPeerUser) this.d;
-                if (kicVar == null) {
-                    lp7 lp7Var = lp7VarArr[0];
-                    if (lp7Var != null) {
-                        lp7Var.dismiss();
+                if (licVar == null) {
+                    mp7 mp7Var = mp7VarArr[0];
+                    if (mp7Var != null) {
+                        mp7Var.dismiss();
                     }
                     e S = LaunchActivity.S();
                     if (S != null) {
-                        S.presentFragment(bw1.ga(wallettransactionpeeruser.user_id));
+                        S.presentFragment(cw1.ga(wallettransactionpeeruser.user_id));
                         return;
                     }
                     return;
                 }
                 return;
             case 25:
-                lp7[] lp7VarArr2 = (lp7[]) this.b;
-                lp7VarArr2[0].setOnDismissListener(new of((TLRPC.User) this.c, (TL_wallet.walletTransactionPeerUser) this.d, (byte) 18));
-                lp7VarArr2[0].dismiss();
+                mp7[] mp7VarArr2 = (mp7[]) this.b;
+                mp7VarArr2[0].setOnDismissListener(new pf((TLRPC.User) this.c, (TL_wallet.walletTransactionPeerUser) this.d, (byte) 18));
+                mp7VarArr2[0].dismiss();
                 return;
             case 26:
-                kic kicVar2 = (kic) this.b;
-                lp7[] lp7VarArr3 = (lp7[]) this.c;
+                lic licVar2 = (lic) this.b;
+                mp7[] mp7VarArr3 = (mp7[]) this.c;
                 TL_wallet.WalletTransactionPeer walletTransactionPeer = (TL_wallet.WalletTransactionPeer) this.d;
-                if (kicVar2 == null) {
-                    lp7 lp7Var2 = lp7VarArr3[0];
-                    if (lp7Var2 != null) {
-                        lp7Var2.dismiss();
+                if (licVar2 == null) {
+                    mp7 mp7Var2 = mp7VarArr3[0];
+                    if (mp7Var2 != null) {
+                        mp7Var2.dismiss();
                     }
                     e S2 = LaunchActivity.S();
                     if (S2 != null) {
-                        S2.presentFragment(bw1.ga(-walletTransactionPeer.channel_id));
+                        S2.presentFragment(cw1.ga(-walletTransactionPeer.channel_id));
                         return;
                     }
                     return;
                 }
                 return;
             case 27:
-                ((iic) this.b).a(((String[]) this.c)[0], Boolean.valueOf(((boolean[]) this.d)[0]));
+                ((jic) this.b).a(((String[]) this.c)[0], Boolean.valueOf(((boolean[]) this.d)[0]));
                 return;
             case 28:
-                exc excVar = (exc) this.b;
-                axc axcVar = (axc) this.c;
-                bxc bxcVar = (bxc) this.d;
-                excVar.b = axcVar;
-                axcVar.m(excVar.c);
-                excVar.h0 = Float.NaN;
-                excVar.b(excVar.d0, excVar.g0);
-                excVar.e.setVisibility(0);
-                bxcVar.run();
-                x09 x09Var = excVar.d;
-                if (x09Var != null) {
-                    excVar.d = null;
-                    x09Var.run();
+                fxc fxcVar = (fxc) this.b;
+                bxc bxcVar = (bxc) this.c;
+                cxc cxcVar = (cxc) this.d;
+                fxcVar.b = bxcVar;
+                bxcVar.m(fxcVar.c);
+                fxcVar.h0 = Float.NaN;
+                fxcVar.b(fxcVar.d0, fxcVar.g0);
+                fxcVar.e.setVisibility(0);
+                cxcVar.run();
+                y09 y09Var = fxcVar.d;
+                if (y09Var != null) {
+                    fxcVar.d = null;
+                    y09Var.run();
                     return;
                 }
                 return;
             default:
-                ((WalletEngine2) this.b).lambda$previewSignMessage$11((q85) this.c, (pic) this.d);
+                ((WalletEngine2) this.b).lambda$previewSignMessage$11((s85) this.c, (qic) this.d);
                 return;
         }
     }

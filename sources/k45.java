@@ -1,11 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class k45 extends Exception {
-    public final int a;
+public final /* synthetic */ class k45 {
+    public final /* synthetic */ sn2 a;
+    public final /* synthetic */ mv2 b;
 
-    public k45(int i) {
-        this.a = i;
+    public /* synthetic */ k45(sn2 sn2Var, mv2 mv2Var) {
+        this.a = sn2Var;
+        this.b = mv2Var;
     }
 }

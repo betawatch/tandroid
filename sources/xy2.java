@@ -1,59 +1,9 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class xy2 extends ng0 {
-    private final jz2 _context;
-    private transient wy2 intercepted;
+public interface xy2 {
+    kz2 getContext();
 
-    public xy2(wy2 wy2Var) {
-        this(wy2Var, wy2Var != null ? wy2Var.getContext() : null);
-    }
-
-    @Override // wy2
-    public jz2 getContext() {
-        jz2 jz2Var = this._context;
-        jz2Var.getClass();
-        return jz2Var;
-    }
-
-    public final wy2 intercepted() {
-        wy2 wy2Var = this.intercepted;
-        if (wy2Var != null) {
-            return wy2Var;
-        }
-        mz2 mz2Var = (mz2) getContext().get(gl2.b);
-        wy2 zq3Var = mz2Var != null ? new zq3(mz2Var, this) : this;
-        this.intercepted = zq3Var;
-        return zq3Var;
-    }
-
-    @Override // ng0
-    public void releaseIntercepted() {
-        Unsafe unsafe;
-        long j;
-        wy2 wy2Var = this.intercepted;
-        if (wy2Var != null && wy2Var != this) {
-            hz2 hz2Var = getContext().get(gl2.b);
-            hz2Var.getClass();
-            zq3 zq3Var = (zq3) wy2Var;
-            do {
-                unsafe = qx.a;
-                j = zq3.n;
-            } while (unsafe.getObjectVolatile(zq3Var, j) == qdc.b);
-            Object objectVolatile = unsafe.getObjectVolatile(zq3Var, j);
-            vb1 vb1Var = objectVolatile instanceof vb1 ? (vb1) objectVolatile : null;
-            if (vb1Var != null) {
-                vb1Var.n();
-            }
-        }
-        this.intercepted = nr2.b;
-    }
-
-    public xy2(wy2 wy2Var, jz2 jz2Var) {
-        super(wy2Var);
-        this._context = jz2Var;
-    }
+    void resumeWith(Object obj);
 }

@@ -1,7 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.io.Serializable;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class by9 {
-    public static final mo a = new mo("SafetyNet.API", new lv5((byte) 21), new ko());
+public final class by9 implements f66, Serializable {
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(by9.class, Object.class, "b");
+    public volatile lu4 a;
+    public volatile Object b;
+
+    @Override // f66
+    public final Object getValue() {
+        Object obj = this.b;
+        lj5 lj5Var = lj5.d;
+        if (obj != lj5Var) {
+            return obj;
+        }
+        lu4 lu4Var = this.a;
+        if (lu4Var != null) {
+            Object invoke = lu4Var.invoke();
+            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
+            while (!atomicReferenceFieldUpdater.compareAndSet(this, lj5Var, invoke)) {
+                if (atomicReferenceFieldUpdater.get(this) != lj5Var) {
+                }
+            }
+            this.a = null;
+            return invoke;
+        }
+        return this.b;
+    }
+
+    public final String toString() {
+        return this.b != lj5.d ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
+    }
 }

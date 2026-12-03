@@ -7,8 +7,8 @@ public final class zid extends qhd {
     public final /* synthetic */ byte i;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zid(xs9 xs9Var, String str, Object obj, byte b) {
-        super(xs9Var, str, obj);
+    public /* synthetic */ zid(ys9 ys9Var, String str, Object obj, byte b) {
+        super(ys9Var, str, obj);
         this.i = b;
     }
 

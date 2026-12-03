@@ -1,26 +1,35 @@
 // default package
 
-import java.util.List;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wi0 implements zi0, q39 {
+public final /* synthetic */ class wi0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ aj0 b;
+    public final /* synthetic */ bj0 b;
 
-    public /* synthetic */ wi0(aj0 aj0Var, byte b) {
+    public /* synthetic */ wi0(bj0 bj0Var, byte b) {
         this.a = b;
-        this.b = aj0Var;
+        this.b = bj0Var;
     }
 
-    @Override // q39
-    public final void a(ej0 ej0Var, List list) {
-        this.b.m(ej0Var, list, null);
-    }
-
-    @Override // zi0
-    public final void f(ej0 ej0Var, List list) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        this.b.n(ej0Var, list);
+        bj0 bj0Var = this.b;
+        switch (b) {
+            case 0:
+                bj0Var.getClass();
+                try {
+                    bj0Var.o(Collections.singletonList(bj0.k), new xi0(bj0Var, (byte) 0));
+                    break;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            default:
+                bj0Var.q();
+                break;
+        }
     }
 }

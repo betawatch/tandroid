@@ -2,16 +2,16 @@
 
 import android.os.Looper;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class gnd {
-    public static final ii6 c = new ii6("MediaRouterOPTListener", null);
+    public static final ki6 c = new ki6("MediaRouterOPTListener", null);
     public final ipd a;
-    public final ke9 b;
+    public final le9 b;
 
     public gnd(ipd ipdVar) {
         u2f.h(ipdVar);
         this.a = ipdVar;
-        this.b = new ke9(Looper.getMainLooper(), (byte) 3);
+        this.b = new le9(Looper.getMainLooper(), (byte) 3);
     }
 }

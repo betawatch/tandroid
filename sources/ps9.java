@@ -1,44 +1,126 @@
 // default package
 
 import android.os.Handler;
-import j$.util.Objects;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class ps9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zs9 b;
-    public final /* synthetic */ lu9 c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ at9 b;
 
-    public /* synthetic */ ps9(zs9 zs9Var, lu9 lu9Var, long j, byte b) {
+    public /* synthetic */ ps9(at9 at9Var, byte b) {
         this.a = b;
-        this.b = zs9Var;
-        this.c = lu9Var;
-        this.d = j;
+        this.b = at9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        jt9 jt9Var;
+        dt9 dt9Var;
+        boolean z;
+        byte b = this.a;
+        byte b2 = 0;
+        at9 at9Var = this.b;
+        switch (b) {
             case 0:
-                zs9 zs9Var = this.b;
-                zs9Var.c.post(new ps9(zs9Var, this.c, this.d, (byte) 1));
-                break;
-            default:
-                zs9 zs9Var2 = this.b;
-                lu9 lu9Var = this.c;
-                long j = this.d;
-                if (zs9Var2.U && zs9Var2.F == lu9Var) {
-                    zs9Var2.j.b("camera switch first preview frame: path=DUAL_ACTIVE, totalElapsedMs=" + zs9.x(j));
-                    su9 su9Var = (su9) zs9Var2.k.b;
-                    Handler handler = su9Var.i;
-                    bo4 bo4Var = su9Var.d;
-                    Objects.requireNonNull(bo4Var);
-                    handler.post(new ta9(bo4Var, (byte) 21));
-                    break;
+                at9Var.U = false;
+                at9Var.f();
+                dt9 dt9Var2 = at9Var.w;
+                if (dt9Var2 != null) {
+                    long p = dt9Var2.p();
+                    jt9 jt9Var2 = at9Var.v;
+                    if (jt9Var2 != null && p != Long.MAX_VALUE) {
+                        jt9Var2.q = Math.max(0L, p) * 1000;
+                        Handler handler = jt9Var2.u;
+                        if (handler != null) {
+                            handler.removeCallbacks(jt9Var2.y0);
+                        }
+                    }
                 }
-                break;
+                at9Var.j();
+                dt9 dt9Var3 = at9Var.w;
+                if (dt9Var3 != null) {
+                    dt9Var3.u();
+                    at9Var.w = null;
+                }
+                at9Var.Y = false;
+                tu9 tu9Var = (tu9) at9Var.k.b;
+                tu9Var.i.post(new eu9(tu9Var, (byte) 3));
+                return;
+            case 1:
+                at9Var.G();
+                return;
+            case 2:
+                at9Var.q();
+                return;
+            case 3:
+                int w = at9Var.w();
+                if (w == at9Var.B0 || (jt9Var = at9Var.v) == null) {
+                    return;
+                }
+                at9Var.B0 = w;
+                jt9Var.s0 = w;
+                Handler handler2 = jt9Var.u;
+                if (jt9Var.r0 && handler2 != null) {
+                    handler2.post(new oi7((Object) jt9Var, w, (byte) 16));
+                }
+                at9Var.j.b("display rotation applied: degrees=" + w);
+                return;
+            case 4:
+                at9Var.a0();
+                return;
+            case 5:
+                Handler handler3 = at9Var.n;
+                if (handler3 != null) {
+                    handler3.post(new ps9(at9Var, (byte) 6));
+                    return;
+                }
+                return;
+            case 6:
+                if (!at9Var.U || at9Var.z == null || (dt9Var = at9Var.w) == null) {
+                    return;
+                }
+                synchronized (dt9Var) {
+                    z = dt9Var.E;
+                }
+                if (z) {
+                    return;
+                }
+                try {
+                    dt9 dt9Var4 = at9Var.w;
+                    at9Var.x = dt9Var4;
+                    Handler handler4 = at9Var.n;
+                    if (handler4 != null) {
+                        handler4.removeCallbacks(at9Var.k1);
+                        handler4.postDelayed(at9Var.k1, 3000L);
+                    }
+                    dt9Var4.t(new ss9(at9Var, dt9Var4, b2), new ss9(at9Var, dt9Var4, (byte) 1));
+                    at9Var.j.b("first camera frame received; audio startup requested: segmentElapsedMs=" + at9.x(at9Var.C0));
+                    return;
+                } catch (RuntimeException e) {
+                    at9Var.f();
+                    at9Var.M(e);
+                    return;
+                }
+            case 7:
+                dt9 dt9Var5 = at9Var.x;
+                if (!at9Var.U || at9Var.Y || dt9Var5 == null || at9Var.w != dt9Var5) {
+                    return;
+                }
+                at9Var.x = null;
+                at9Var.M(new IllegalStateException("Timed out waiting for synchronized audio and video start"));
+                return;
+            default:
+                if (!at9Var.k0 || at9Var.M <= 0.0f) {
+                    at9Var.a();
+                    return;
+                } else {
+                    if (!at9Var.U || at9Var.V || at9Var.z == null || !at9Var.l0) {
+                        return;
+                    }
+                    at9Var.v("zoom requested", null, 5);
+                    return;
+                }
         }
     }
 }

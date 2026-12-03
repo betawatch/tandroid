@@ -1,39 +1,77 @@
 // default package
 
-import j$.util.Objects;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class i30 {
-    public static final i30 e = new i30(-1, -1, -1);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+    public final te9 a;
+    public final ArrayList b = new ArrayList();
+    public ByteBuffer[] c = new ByteBuffer[0];
+    public boolean d;
 
-    public i30(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = gic.N(i3) ? gic.u(i3) * i2 : -1;
+    public i30(te9 te9Var) {
+        this.a = te9Var;
+        j30 j30Var = j30.e;
+        this.d = false;
+    }
+
+    public final int a() {
+        return this.c.length - 1;
+    }
+
+    public final boolean b() {
+        return this.d && ((n30) this.b.get(a())).a() && !this.c[a()].hasRemaining();
+    }
+
+    public final boolean c() {
+        return !this.b.isEmpty();
+    }
+
+    public final void d(ByteBuffer byteBuffer) {
+        boolean z;
+        for (boolean z2 = true; z2; z2 = z) {
+            z = false;
+            int i = 0;
+            while (i <= a()) {
+                if (!this.c[i].hasRemaining()) {
+                    ArrayList arrayList = this.b;
+                    n30 n30Var = (n30) arrayList.get(i);
+                    if (!n30Var.a()) {
+                        ByteBuffer byteBuffer2 = i > 0 ? this.c[i - 1] : byteBuffer.hasRemaining() ? byteBuffer : n30.a;
+                        long remaining = byteBuffer2.remaining();
+                        n30Var.d(byteBuffer2);
+                        this.c[i] = n30Var.b();
+                        z |= remaining - ((long) byteBuffer2.remaining()) > 0 || this.c[i].hasRemaining();
+                    } else if (!this.c[i].hasRemaining() && i < a()) {
+                        ((n30) arrayList.get(i + 1)).f();
+                    }
+                }
+                i++;
+            }
+        }
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof i30)) {
-            return false;
+        if (obj instanceof i30) {
+            te9 te9Var = ((i30) obj).a;
+            te9 te9Var2 = this.a;
+            if (te9Var2.d == te9Var.d) {
+                for (int i = 0; i < te9Var2.d; i++) {
+                    if (te9Var2.get(i) == te9Var.get(i)) {
+                    }
+                }
+                return true;
+            }
         }
-        i30 i30Var = (i30) obj;
-        return this.a == i30Var.a && this.b == i30Var.b && this.c == i30Var.c;
+        return false;
     }
 
     public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        return "AudioFormat[sampleRate=" + this.a + ", channelCount=" + this.b + ", encoding=" + this.c + ']';
+        return this.a.hashCode();
     }
 }

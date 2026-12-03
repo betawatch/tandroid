@@ -1,61 +1,408 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class odb extends TLObject {
-    public final TL_stories.StoryItem a;
-    public int b;
+public final class odb extends View implements ptb {
+    public static Object J;
+    public static Vector K;
+    public float E;
+    public int F;
+    public CharSequence G;
+    public int H;
+    public ValueAnimator I;
+    public final x73 a;
+    public final TextPaint b;
+    public final PorterDuffColorFilter c;
+    public StaticLayout d;
+    public float e;
+    public lm f;
+    public final we6 h;
+    private final Path n;
+    public final ArrayList r;
+    public final ArrayList s;
+    public boolean w;
+    public boolean x;
+    public final Object y;
 
-    public odb(TL_stories.StoryItem storyItem) {
-        this.b = 0;
-        this.a = storyItem;
-        boolean z = storyItem.translated;
-        this.b = z ? 1 : 0;
-        int i = (z ? 1 : 0) + (storyItem.detectedLng != null ? 2 : 0);
-        this.b = i;
-        int i2 = i + (storyItem.translatedText != null ? 4 : 0);
-        this.b = i2;
-        this.b = i2 + (storyItem.translatedLng != null ? 8 : 0);
+    public odb(Context context, int i, TLObject tLObject, Object obj, boolean z, ArrayList arrayList, x73 x73Var) {
+        super(context);
+        Vector vector;
+        this.H = -12;
+        this.a = x73Var;
+        setMinimumWidth(pl.M(196.0f));
+        setPadding(pl.M(13.0f), pl.M(8.0f), pl.M(13.0f), pl.M(8.0f));
+        int i2 = wtb.i6;
+        fg0 Y = wtb.Y(wtb.v0(i2, x73Var), 0, 8);
+        qub M = uub.M(i2);
+        setBackground(Y);
+        uub.j(this, Y, null, M, x73Var);
+        setClickable(true);
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        textPaint.setTextSize(pl.M(13.0f));
+        int i3 = wtb.E8;
+        textPaint.setColor(wtb.v0(i3, x73Var));
+        this.c = new PorterDuffColorFilter(wtb.v0(i3, x73Var), PorterDuff.Mode.SRC_IN);
+        we6 we6Var = new we6(x73Var);
+        this.h = we6Var;
+        we6Var.setCallback(this);
+        we6Var.f(wtb.p1(0.2f, -1), wtb.p1(0.05f, -1));
+        Path path = new Path();
+        this.n = path;
+        we6Var.l(path);
+        we6Var.j(4.0f);
+        boolean[] zArr = {true};
+        this.y = obj;
+        if (!z) {
+            this.w = true;
+            this.x = false;
+            ArrayList arrayList2 = new ArrayList();
+            this.s = arrayList2;
+            arrayList2.addAll(arrayList);
+            if (this.s.size() == 1) {
+                iw6.d0(i).m0((TLRPC.InputStickerSet) this.s.get(0), 0, false, false, new ndb(this, (byte) 0));
+                return;
+            } else {
+                set(this.s.size());
+                a(false);
+                return;
+            }
+        }
+        this.r = new ArrayList();
+        this.s = new ArrayList();
+        this.w = false;
+        this.x = false;
+        TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers = new TLRPC.TL_messages_getAttachedStickers();
+        if (tLObject instanceof TLRPC.Photo) {
+            TLRPC.Photo photo = (TLRPC.Photo) tLObject;
+            TLRPC.TL_inputStickeredMediaPhoto tL_inputStickeredMediaPhoto = new TLRPC.TL_inputStickeredMediaPhoto();
+            TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+            tL_inputStickeredMediaPhoto.id = tL_inputPhoto;
+            tL_inputPhoto.id = photo.id;
+            tL_inputPhoto.access_hash = photo.access_hash;
+            byte[] bArr = photo.file_reference;
+            tL_inputPhoto.file_reference = bArr;
+            if (bArr == null) {
+                tL_inputPhoto.file_reference = new byte[0];
+            }
+            tL_messages_getAttachedStickers.media = tL_inputStickeredMediaPhoto;
+        } else if (tLObject instanceof TLRPC.Document) {
+            TLRPC.Document document = (TLRPC.Document) tLObject;
+            TLRPC.TL_inputStickeredMediaDocument tL_inputStickeredMediaDocument = new TLRPC.TL_inputStickeredMediaDocument();
+            TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+            tL_inputStickeredMediaDocument.id = tL_inputDocument;
+            tL_inputDocument.id = document.id;
+            tL_inputDocument.access_hash = document.access_hash;
+            byte[] bArr2 = document.file_reference;
+            tL_inputDocument.file_reference = bArr2;
+            if (bArr2 == null) {
+                tL_inputDocument.file_reference = new byte[0];
+            }
+            tL_messages_getAttachedStickers.media = tL_inputStickeredMediaDocument;
+        }
+        dv0 dv0Var = new dv0(this, obj, arrayList, zArr, i);
+        if (J != obj || (vector = K) == null) {
+            ConnectionsManager.getInstance(i).sendRequest(tL_messages_getAttachedStickers, new th(obj, i, (Object) tL_messages_getAttachedStickers, (Object) dv0Var, (byte) 10));
+        } else {
+            zArr[0] = false;
+            dv0Var.run(vector, null);
+        }
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(true);
-        this.b = readInt32;
-        boolean z2 = (readInt32 & 1) != 0;
-        TL_stories.StoryItem storyItem = this.a;
-        storyItem.translated = z2;
-        if ((readInt32 & 2) != 0) {
-            storyItem.detectedLng = inputSerializedData.readString(z);
+    private void set(TLRPC.StickerSetCovered stickerSetCovered) {
+        CharSequence charSequence;
+        SpannableString spannableString = new SpannableString("x " + stickerSetCovered.set.title);
+        spannableString.setSpan(new br4(wtb.Xc, this.h.a), 0, spannableString.length(), 33);
+        spannableString.setSpan(new zdc(pl.o()), 0, spannableString.length(), 33);
+        TLRPC.Document document = stickerSetCovered.cover;
+        if (document == null && (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered)) {
+            ArrayList<TLRPC.Document> arrayList = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (arrayList.get(i).id == stickerSetCovered.set.thumb_document_id) {
+                    document = arrayList.get(i);
+                }
+            }
+            if (document == null && !arrayList.isEmpty()) {
+                document = arrayList.get(0);
+            }
         }
-        if ((this.b & 4) != 0) {
-            storyItem.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (document != null) {
+            spannableString.setSpan(new pm(document, this.b.getFontMetricsInt()), 0, 1, 33);
+            charSequence = spannableString;
+        } else {
+            charSequence = spannableString.subSequence(2, spannableString.length());
         }
-        if ((this.b & 8) != 0) {
-            storyItem.translatedLng = inputSerializedData.readString(z);
+        setText(pl.I2(this.w ? this.x ? qf6.M0(2131744333, null) : qf6.M0(2131744338, null) : qf6.M0(2131744330, null), charSequence, "%s"));
+    }
+
+    public final void a(boolean z) {
+        ValueAnimator valueAnimator = this.I;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (!z) {
+            this.E = 1.0f;
+            invalidate();
+            post(new jcb(this, (byte) 3));
+        } else {
+            this.I = ValueAnimator.ofFloat(this.E, 1.0f);
+            this.I.addUpdateListener(new b30((byte) 9, this, this.d == null || Math.abs(getMeasuredHeight() - (getPaddingBottom() + (this.d.getHeight() + getPaddingTop()))) > pl.M(3.0f)));
+            this.I.setInterpolator(k63.h);
+            this.I.setStartDelay(150L);
+            this.I.setDuration(400L);
+            this.I.start();
         }
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1);
-        outputSerializedData.writeInt32(this.b);
-        int i = this.b & 2;
-        TL_stories.StoryItem storyItem = this.a;
-        if (i != 0) {
-            outputSerializedData.writeString(storyItem.detectedLng);
+    public final /* synthetic */ void b(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        set(tL_messages_stickerSet);
+        a(false);
+    }
+
+    public final void c(TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
+        ArrayList arrayList2;
+        ArrayList arrayList3;
+        if (tLObject instanceof Vector) {
+            Vector vector = (Vector) tLObject;
+            J = obj;
+            K = vector;
+            int i2 = 0;
+            while (true) {
+                int size = vector.objects.size();
+                arrayList2 = this.s;
+                arrayList3 = this.r;
+                if (i2 >= size) {
+                    break;
+                }
+                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) vector.objects.get(i2);
+                arrayList3.add(stickerSetCovered);
+                TLRPC.StickerSet stickerSet = stickerSetCovered.set;
+                if (stickerSet != null) {
+                    arrayList2.add(iw6.b0(stickerSet));
+                    TLRPC.StickerSet stickerSet2 = stickerSetCovered.set;
+                    if (stickerSet2.emojis) {
+                        this.w = true;
+                    } else if (!stickerSet2.masks) {
+                        this.x = true;
+                    }
+                }
+                i2++;
+            }
+            int size2 = (arrayList != null ? arrayList.size() : 0) + (arrayList3 == null ? 0 : arrayList3.size());
+            if (arrayList2 != null && arrayList != null && !arrayList.isEmpty()) {
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(i3);
+                    long j = inputStickerSet.id;
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 >= arrayList2.size()) {
+                            arrayList2.add(inputStickerSet);
+                            break;
+                        } else if (((TLRPC.InputStickerSet) arrayList2.get(i4)).id != j) {
+                            i4++;
+                        }
+                    }
+                }
+                this.w = true;
+            }
+            if (size2 != 1) {
+                set(size2);
+            } else if (arrayList3.size() >= 1) {
+                set((TLRPC.StickerSetCovered) arrayList3.get(0));
+            } else {
+                if (arrayList != null && arrayList.size() >= 1) {
+                    zArr[0] = false;
+                    iw6.d0(i).m0((TLRPC.InputStickerSet) arrayList.get(0), 0, false, false, new ndb(this, (byte) 1));
+                    return;
+                }
+                set(0);
+            }
+            a(zArr[0]);
         }
-        if ((this.b & 4) != 0) {
-            storyItem.translatedText.serializeToStream(outputSerializedData);
+    }
+
+    public final /* synthetic */ void d(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        set(tL_messages_stickerSet);
+        a(true);
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float f = this.E;
+        if (f < 1.0f) {
+            we6 we6Var = this.h;
+            we6Var.setAlpha((int) ((1.0f - f) * 255.0f));
+            this.n.rewind();
+            Path path = this.n;
+            float paddingLeft = getPaddingLeft();
+            float paddingTop = getPaddingTop();
+            float measuredWidth = getMeasuredWidth() - getPaddingRight();
+            float M = pl.M(12.0f) + getPaddingTop();
+            Path.Direction direction = Path.Direction.CW;
+            path.addRect(paddingLeft, paddingTop, measuredWidth, M, direction);
+            this.n.addRect(getPaddingLeft(), pl.M(16.0f) + getPaddingTop(), (((getMeasuredWidth() - getPaddingRight()) - getPaddingLeft()) * 0.46f) + getPaddingLeft(), pl.M(28.0f) + getPaddingTop(), direction);
+            we6Var.draw(canvas);
+            invalidate();
         }
-        if ((this.b & 8) != 0) {
-            outputSerializedData.writeString(storyItem.translatedLng);
+        if (this.d != null) {
+            if (this.E > 0.0f) {
+                canvas.save();
+                canvas.translate(getPaddingLeft() - (qf6.a0 ? 0.0f : this.e), getPaddingTop());
+                this.b.setAlpha((int) (this.E * 255.0f));
+                this.d.draw(canvas);
+                pm.drawAnimatedEmojis(canvas, this.d, this.f, 0.0f, null, 0.0f, 0.0f, 0.0f, this.E, this.c);
+                canvas.restore();
+            }
+        }
+    }
+
+    public p04 getAlert() {
+        ArrayList arrayList = this.s;
+        if (arrayList != null) {
+            return new p04(null, getContext(), this.a, arrayList);
+        }
+        int i = -this.H;
+        this.H = i;
+        pl.C3(i, this, null);
+        wx0.E.a();
+        return null;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        boolean z = View.MeasureSpec.getMode(i) == 1073741824;
+        int paddingTop = getPaddingTop();
+        int M = pl.M(29.0f);
+        StaticLayout staticLayout = this.d;
+        setMeasuredDimension(z ? View.MeasureSpec.getSize(i) : getMinimumWidth(), getPaddingBottom() + pl.W1(this.E, M, staticLayout == null ? pl.M(29.0f) : staticLayout.getHeight()) + paddingTop);
+        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+        if (z) {
+            CharSequence charSequence = this.G;
+            if (charSequence == null && (this.d == null || this.F == size)) {
+                return;
+            }
+            if (charSequence == null) {
+                charSequence = this.d.getText();
+            }
+            setText(charSequence);
+            this.G = null;
+            this.F = size;
+        }
+    }
+
+    public void setText(CharSequence charSequence) {
+        if (getMeasuredWidth() <= 0) {
+            this.G = charSequence;
+            return;
+        }
+        int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+        if (measuredWidth <= 0) {
+            this.G = charSequence;
+            return;
+        }
+        StaticLayout staticLayout = new StaticLayout(charSequence, this.b, measuredWidth, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.d = staticLayout;
+        this.e = staticLayout.getLineCount() > 0 ? this.d.getLineLeft(0) : 0.0f;
+        if (this.d.getLineCount() > 0) {
+            this.d.getLineWidth(0);
+        }
+        this.f = pm.update(0, this, this.f, this.d);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        try {
+            TextPaint textPaint = this.b;
+            if (textPaint != null) {
+                textPaint.setColor(wtb.v0(wtb.E8, this.a));
+                invalidate();
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.h || super.verifyDrawable(drawable);
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    private void set(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        TLRPC.Document document;
+        CharSequence charSequence;
+        String M0;
+        if (tL_messages_stickerSet == null) {
+            return;
+        }
+        SpannableString spannableString = new SpannableString("x " + tL_messages_stickerSet.set.title);
+        spannableString.setSpan(new br4(wtb.Xc, this.h.a), 0, spannableString.length(), 33);
+        spannableString.setSpan(new zdc(pl.o()), 0, spannableString.length(), 33);
+        ArrayList<TLRPC.Document> arrayList = tL_messages_stickerSet.documents;
+        int i = 0;
+        while (true) {
+            if (i >= arrayList.size()) {
+                document = null;
+                break;
+            } else {
+                if (arrayList.get(i).id == tL_messages_stickerSet.set.thumb_document_id) {
+                    document = arrayList.get(i);
+                    break;
+                }
+                i++;
+            }
+        }
+        if (document == null && !arrayList.isEmpty()) {
+            document = arrayList.get(0);
+        }
+        if (document != null) {
+            spannableString.setSpan(new pm(document, this.b.getFontMetricsInt()), 0, 1, 33);
+            charSequence = spannableString;
+        } else {
+            charSequence = spannableString.subSequence(2, spannableString.length());
+        }
+        if (!this.w) {
+            M0 = qf6.M0(2131744330, null);
+        } else if (this.x) {
+            M0 = qf6.M0(2131744333, null);
+        } else {
+            M0 = qf6.M0(2131744338, null);
+        }
+        setText(pl.I2(M0, charSequence, "%s"));
+    }
+
+    private void set(int i) {
+        boolean z = this.w;
+        we6 we6Var = this.h;
+        if (!z) {
+            setText(pl.P2(qf6.G(i, "StoryContainsStickers", new Object[0]), 0, wtb.v0(wtb.Xc, we6Var.a), null, null));
+        } else if (this.x) {
+            setText(pl.P2(qf6.G(i, "StoryContainsStickersEmoji", new Object[0]), 0, wtb.v0(wtb.Xc, we6Var.a), null, null));
+        } else {
+            setText(pl.P2(qf6.G(i, "StoryContainsEmoji", new Object[0]), 0, wtb.v0(wtb.Xc, we6Var.a), null, null));
         }
     }
 }

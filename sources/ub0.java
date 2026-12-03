@@ -1,149 +1,131 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class ub0 extends FrameLayout {
-    public final tra a;
-    public final af0 b;
-    public final Switch c;
-    public final di2 d;
-    public final View e;
-    public TLRPC.TL_availableReaction f;
-    public final boolean h;
-    public boolean n;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class ub0 {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final String e;
 
-    public ub0(Context context, boolean z, boolean z2) {
-        super(context);
-        this.h = z2;
-        tra traVar = new tra(context);
-        this.a = traVar;
-        ds7.i(traVar);
-        uub.W(traVar, wtb.G6, null);
-        traVar.setTextSize(16);
-        traVar.setTypeface(ol.o());
-        traVar.setMaxLines(1);
-        traVar.setMaxLines(1);
-        traVar.setGravity(sye.y() | 16);
-        addView(traVar, sye.i(-2.0f, -2.0f, 8388627, 81.0f, 0.0f, 61.0f, 0.0f));
-        af0 af0Var = new af0(context);
-        this.b = af0Var;
-        af0Var.setAspectFit(true);
-        af0Var.setLayerNum(1);
-        addView(af0Var, sye.i(32.0f, 32.0f, 8388627, 23.0f, 0.0f, 0.0f, 0.0f));
-        if (z) {
-            di2 di2Var = new di2(26, null, context);
-            this.d = di2Var;
-            di2Var.setDrawUnchecked(false);
-            di2Var.b(-1, -1, wtb.h7);
-            di2Var.setDrawBackgroundAsArc(-1);
-            addView(di2Var, sye.i(26.0f, 26.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
-        } else {
-            Switch r14 = new Switch(context, null);
-            this.c = r14;
-            r14.d(wtb.M6, wtb.N6, wtb.Q6, wtb.R6);
-            addView(r14, sye.i(37.0f, 20.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
-        }
-        View view = new View(context);
-        this.e = view;
-        view.setBackground(wtb.L0(false));
-        addView(view, sye.c(-1.0f, -1));
-        setWillNotDraw(false);
+    /* JADX WARN: Multi-variable type inference failed */
+    public ub0(int i, int i2, int i3, int i4, String str) {
+        this.a = i;
+        this.e = str;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    public final void a(TLRPC.TL_availableReaction tL_availableReaction, boolean z, int i) {
-        TLRPC.TL_availableReaction tL_availableReaction2 = this.f;
-        boolean z2 = tL_availableReaction2 != null && tL_availableReaction.reaction.equals(tL_availableReaction2.reaction);
-        this.f = tL_availableReaction;
-        String str = tL_availableReaction.title;
-        tra traVar = this.a;
-        traVar.l(z00.f(traVar, str, false, null, 0), false);
-        this.b.o(cr5.b(tL_availableReaction.activate_animation), "30_30_pcache", "tgs", mr3.f(tL_availableReaction.static_icon, wtb.a7, 1.0f, null), tL_availableReaction);
-        boolean z3 = this.h && tL_availableReaction.premium && !xgc.h(i).p();
-        this.n = z3;
-        if (z3) {
-            Drawable drawable = getContext().getDrawable(R.drawable.other_lockedfolders2);
-            uub.x(this, drawable, wtb.Li, null, PorterDuff.Mode.MULTIPLY);
-            traVar.i(drawable);
-        } else {
-            traVar.i(null);
-        }
-        Switch r1 = this.c;
-        if (r1 != null) {
-            r1.c(z, z2);
-        }
-        di2 di2Var = this.d;
-        if (di2Var != null) {
-            di2Var.a(z, z2);
-        }
+    public static String a(int i, int i2, int i3, boolean z) {
+        StringBuilder l = ep9.l(i, "av01.", ".");
+        Object[] objArr = {Integer.valueOf(i2)};
+        String str = hic.a;
+        Locale locale = Locale.US;
+        l.append(String.format(locale, "%02d", objArr));
+        l.append(z ? "H" : "M");
+        l.append(".");
+        l.append(String.format(locale, "%02d", Integer.valueOf(i3)));
+        return l.toString();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float strokeWidth = wtb.j0.getStrokeWidth();
-        int M = ol.M(81.0f);
-        int i = 0;
-        if (of6.a0) {
-            i = M;
-            M = 0;
-        }
-        canvas.drawLine(getPaddingLeft() + M, getHeight() - strokeWidth, (getWidth() - getPaddingRight()) - i, getHeight() - strokeWidth, wtb.j0);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setClickable(true);
-        boolean z = false;
-        di2 di2Var = this.d;
-        Switch r3 = this.c;
-        if (r3 != null) {
-            accessibilityNodeInfo.setCheckable(true);
-            if (r3 != null) {
-                z = r3.h;
-            } else if (di2Var != null) {
-                z = di2Var.a.q;
+    public static ub0 b(byte[] bArr) {
+        try {
+            af1 af1Var = new af1(bArr.length, bArr);
+            af1Var.m();
+            int f = af1Var.f(7);
+            if (f != 1) {
+                amd.f("Av1Config", "Unsupported av1C version: " + f);
+                return null;
             }
-            accessibilityNodeInfo.setChecked(z);
-            accessibilityNodeInfo.setClassName("android.widget.Switch");
-        } else {
-            if (r3 != null) {
-                z = r3.h;
-            } else if (di2Var != null) {
-                z = di2Var.a.q;
+            int f2 = af1Var.f(3);
+            int f3 = af1Var.f(5);
+            boolean e = af1Var.e();
+            int i = af1Var.e() ? af1Var.e() ? 12 : 10 : 8;
+            af1Var.n(13);
+            String a = a(f2, f3, i, e);
+            if (af1Var.b() <= 0) {
+                return new ub0(i, a);
             }
-            if (z) {
-                accessibilityNodeInfo.setSelected(true);
+            af1Var.m();
+            int f4 = af1Var.f(4);
+            if (f4 != 1) {
+                amd.e("Av1Config", "Unsupported obu_type: " + f4);
+                return new ub0(i, a);
             }
+            if (af1Var.e()) {
+                amd.e("Av1Config", "Unsupported obu_extension_flag");
+                return new ub0(i, a);
+            }
+            boolean e2 = af1Var.e();
+            af1Var.m();
+            if (e2 && af1Var.f(8) > 127) {
+                amd.e("Av1Config", "Excessive obu_size");
+                return new ub0(i, a);
+            }
+            int f5 = af1Var.f(3);
+            af1Var.m();
+            if (af1Var.e()) {
+                amd.e("Av1Config", "Unsupported reduced_still_picture_header");
+                return new ub0(i, a);
+            }
+            if (af1Var.e()) {
+                amd.e("Av1Config", "Unsupported timing_info_present_flag");
+                return new ub0(i, a);
+            }
+            if (af1Var.e()) {
+                amd.e("Av1Config", "Unsupported initial_display_delay_present_flag");
+                return new ub0(i, a);
+            }
+            int f6 = af1Var.f(5);
+            boolean z = false;
+            for (int i2 = 0; i2 <= f6; i2++) {
+                af1Var.n(12);
+                if (af1Var.f(5) > 7) {
+                    af1Var.m();
+                }
+            }
+            int f7 = af1Var.f(4);
+            int f8 = af1Var.f(4);
+            af1Var.n(f7 + 1);
+            af1Var.n(f8 + 1);
+            if (af1Var.e()) {
+                af1Var.n(7);
+            }
+            af1Var.n(7);
+            boolean e3 = af1Var.e();
+            if (e3) {
+                af1Var.n(2);
+            }
+            if ((af1Var.e() ? 2 : af1Var.f(1)) > 0 && !af1Var.e()) {
+                af1Var.n(1);
+            }
+            if (e3) {
+                af1Var.n(3);
+            }
+            af1Var.n(3);
+            boolean e4 = af1Var.e();
+            if (f5 == 2 && e4) {
+                af1Var.m();
+            }
+            if (f5 != 1 && af1Var.e()) {
+                z = true;
+            }
+            if (!af1Var.e()) {
+                return new ub0(i, a);
+            }
+            int f9 = af1Var.f(8);
+            int f10 = af1Var.f(8);
+            return new ub0(i, tn2.f(f9), ((z || f9 != 1 || f10 != 13 || af1Var.f(8) != 0) ? af1Var.f(1) : 1) == 1 ? 1 : 2, tn2.g(f10), a);
+        } catch (RuntimeException e5) {
+            throw g38.a("Error parsing AV1 config", e5);
         }
-        accessibilityNodeInfo.setContentDescription(this.a.getText());
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (wtb.j0.getStrokeWidth() + ol.M(58.0f)), TLObject.FLAG_30));
-    }
-
-    public void setChecked(boolean z) {
-        Switch r1 = this.c;
-        if (r1 != null) {
-            r1.c(z, false);
-        }
-        di2 di2Var = this.d;
-        if (di2Var != null) {
-            di2Var.a(z, false);
-        }
+    public ub0(int i, String str) {
+        this(i, -1, -1, -1, str);
     }
 }

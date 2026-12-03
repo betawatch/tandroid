@@ -1,74 +1,41 @@
 // default package
 
-import android.view.View;
+import android.text.style.ClickableSpan;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kq8 implements zb9 {
+public final /* synthetic */ class kq8 implements na6 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ e c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ mz0 b;
 
-    public /* synthetic */ kq8(Object obj, int i, e eVar, byte b) {
+    public /* synthetic */ kq8(mz0 mz0Var, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = eVar;
+        this.b = mz0Var;
     }
 
-    @Override // zb9
-    public final void c(int i, View view) {
+    @Override // na6
+    public final void a(ClickableSpan clickableSpan) {
         byte b = this.a;
-        e eVar = this.c;
-        int i2 = this.b;
-        Object obj = this.d;
+        mz0 mz0Var = this.b;
         switch (b) {
             case 0:
-                pq8 pq8Var = (pq8) obj;
-                if (view instanceof dq8) {
-                    dq8 dq8Var = (dq8) view;
-                    PremiumPreviewFragment.v0(i2, dq8Var.f.a);
-                    pq8Var.t(new cq8(eVar, (int) dq8Var.f.a, false));
-                    break;
+                qq8 qq8Var = (qq8) mz0Var;
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(qq8Var.t2);
+                pv0 pv0Var = new pv0(qq8Var, (byte) 10);
+                e eVar = qq8Var.k2;
+                if (eVar != null) {
+                    pv0Var.setParentFragment(eVar);
                 }
+                new nq8(qq8Var, pv0Var, qq8Var.getContext(), qq8Var.H0, arrayList).show();
                 break;
             default:
-                z1a z1aVar = (z1a) obj;
-                ArrayList arrayList = z1aVar.r;
-                r1a r1aVar = z1aVar.d;
-                if (i >= 0 && i < arrayList.size()) {
-                    if (!xgc.h(i2).p()) {
-                        new cq8(eVar, 24, true).show();
-                        break;
-                    } else {
-                        long j = ((w1a) arrayList.get(i)).a.h;
-                        if (z1aVar.f(z1aVar.h == j ? null : ((w1a) arrayList.get(i)).a)) {
-                            int i3 = 0;
-                            while (i3 < r1aVar.getChildCount()) {
-                                if (r1aVar.getChildAt(i3) == view) {
-                                    if (i3 <= 1) {
-                                        r1aVar.A0(-ol.M(i3 == 0 ? 90.0f : 50.0f), 0, null);
-                                    } else if (i3 >= r1aVar.getChildCount() - 2) {
-                                        r1aVar.A0(ol.M(i3 == r1aVar.getChildCount() - 1 ? 80.0f : 50.0f), 0, null);
-                                    }
-                                }
-                                i3++;
-                            }
-                            r1aVar.N(new d62((byte) 3));
-                            if (z1aVar.h != j) {
-                                z1aVar.h = j;
-                                ((y1a) view).a(true, true);
-                                break;
-                            } else {
-                                z1aVar.h = 0L;
-                                break;
-                            }
-                        }
-                    }
+                z9c z9cVar = (z9c) mz0Var;
+                if (clickableSpan != null) {
+                    clickableSpan.onClick(z9cVar.b);
+                    break;
                 }
                 break;
         }

@@ -1,27 +1,24 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class cd0 extends xc0 {
-    @Override // xc0
-    public final void a() {
-        yg7.s1(xgc.t0).n3(this.d, (TLRPC.User) this.c, false);
-    }
+public enum cd0 {
+    d(R.drawable.msg_openprofile, "OPEN_PROFILE", "OpenProfile"),
+    e(R.drawable.msg_channel, "OPEN_CHANNEL", "OpenChannel2"),
+    f(R.drawable.msg_discussion, "OPEN_GROUP", "OpenGroup2"),
+    h(R.drawable.msg_discussion, "SEND_MESSAGE", "SendMessage"),
+    n(R.drawable.msg_mention, "MENTION", "Mention"),
+    r(R.drawable.msg_search, "SEARCH_MESSAGES", "AvatarPreviewSearchMessages");
 
-    @Override // xc0
-    public final void b(Object... objArr) {
-        if (((Long) objArr[0]).longValue() == ((TLRPC.User) this.c).id) {
-            TLRPC.UserFull userFull = (TLRPC.UserFull) objArr[1];
-            boolean z = this.g;
-            if (z) {
-                if (z) {
-                    this.g = false;
-                    this.b.n(this.a, this.e);
-                }
-                this.f.accept(userFull);
-            }
-        }
+    public final String a;
+    public final int b;
+    public final int c;
+
+    cd0(int i, String str, String str2) {
+        this.a = str2;
+        this.b = r2;
+        this.c = i;
     }
 }

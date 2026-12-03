@@ -1,43 +1,41 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class li5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ni5 b;
-
-    public /* synthetic */ li5(ni5 ni5Var, byte b) {
-        this.a = b;
-        this.b = ni5Var;
+public final class li5 implements jna {
+    @Override // jna
+    public final boolean Y() {
+        return false;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        iw1 iw1Var;
-        ru ruVar;
-        byte b = this.a;
-        ni5 ni5Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ni5Var.x = floatValue;
-                ni5Var.e.setTranslationY(floatValue * ol.M(48.0f));
-                ni5Var.e.setPadding(0, 0, 0, (int) (ni5Var.x * ol.M(48.0f)));
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ni5Var.F = floatValue2;
-                ni5Var.n.setScaleX(ol.S1(0.95f, 1.0f, floatValue2));
-                ni5Var.n.setScaleY(ol.S1(0.95f, 1.0f, ni5Var.F));
-                js1 js1Var = ni5Var.f;
-                if (js1Var != null && (iw1Var = js1Var.a) != null && (ruVar = iw1Var.a4) != null) {
-                    ruVar.setScaleX(ol.S1(1.0f, 0.95f, ni5Var.F));
-                    ni5Var.f.a.a4.setScaleY(ol.S1(1.0f, 0.95f, ni5Var.F));
-                }
-                ni5Var.h.setAlpha(ni5Var.F);
-                break;
-        }
+    @Override // jna
+    public final mc9 e() {
+        return null;
+    }
+
+    @Override // jna
+    public final TLRPC.Chat f() {
+        return null;
+    }
+
+    @Override // jna
+    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override // jna
+    public final boolean u() {
+        return true;
+    }
+
+    @Override // jna
+    public final void K() {
+    }
+
+    @Override // jna
+    public final void W() {
     }
 }

@@ -1,9 +1,68 @@
 // default package
 
-import android.widget.TextView;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class dz6 extends od9 {
-    public TextView v;
+public final class dz6 {
+    public final Bundle a;
+    public a07 b;
+
+    public dz6(a07 a07Var, boolean z) {
+        if (a07Var == null) {
+            pf6.i("selector must not be null");
+            throw null;
+        }
+        Bundle bundle = new Bundle();
+        this.a = bundle;
+        this.b = a07Var;
+        bundle.putBundle("selector", a07Var.a);
+        bundle.putBoolean("activeScan", z);
+    }
+
+    public final void a() {
+        if (this.b == null) {
+            a07 b = a07.b(this.a.getBundle("selector"));
+            this.b = b;
+            if (b == null) {
+                this.b = a07.c;
+            }
+        }
+    }
+
+    public final boolean b() {
+        return this.a.getBoolean("activeScan");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof dz6) {
+            dz6 dz6Var = (dz6) obj;
+            a();
+            a07 a07Var = this.b;
+            dz6Var.a();
+            if (a07Var.equals(dz6Var.b) && b() == dz6Var.b()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        a();
+        return this.b.hashCode() ^ (b() ? 1 : 0);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
+        a();
+        sb.append(this.b);
+        sb.append(", activeScan=");
+        sb.append(b());
+        sb.append(", isValid=");
+        a();
+        this.b.a();
+        sb.append(!r2.b.contains(null));
+        sb.append(" }");
+        return sb.toString();
+    }
 }

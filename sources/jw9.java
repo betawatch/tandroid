@@ -1,31 +1,30 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class jw9 extends gm0 {
-    public final RectF j0;
+public final class jw9 extends zja {
+    public final /* synthetic */ ow9 Q2;
 
-    public jw9(kw9 kw9Var) {
-        super(kw9Var, kw9Var, kw9Var);
-        this.j0 = new RectF();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jw9(ow9 ow9Var, Context context, String str, String str2) {
+        super(context, null, str, null, false, str2, null, true);
+        this.Q2 = ow9Var;
     }
 
-    @Override // gm0, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        Rect rect = this.S.m;
-        if (rect.isEmpty() || this.c == 0) {
-            return;
+    @Override // zja
+    public final void G0(bm6 bm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            int m = bm6Var.m();
+            UndoView undoView = this.Q2.J;
+            if (m == 1) {
+                undoView.m(((TLRPC.Dialog) bm6Var.n(0)).id, Integer.valueOf(i), 41);
+            } else {
+                undoView.k(0L, 41, Integer.valueOf(i), Integer.valueOf(bm6Var.m()), null, null);
+            }
         }
-        RectF rectF = this.j0;
-        rectF.set(rect);
-        canvas.save();
-        canvas.clipPath(m());
-        n49.c(canvas, rectF, 0.0f, this.c / 255.0f);
-        canvas.restore();
     }
 }

@@ -1,61 +1,12 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class jl0 extends y1 {
+    public final hl0 a = new hl0();
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final class jl0 {
-    public static long u = 1;
-    public final long a;
-    public TL_iv.PageBlock b;
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public m47 g;
-    public ArrayList h;
-    public boolean i;
-    public final ArrayList j;
-    public final ArrayList k;
-    public int l;
-    public int m;
-    public boolean n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public long t;
-
-    public jl0(TL_iv.PageBlock pageBlock, int i, int i2, long j) {
-        this.j = new ArrayList();
-        this.k = new ArrayList();
-        this.b = pageBlock;
-        this.c = i;
-        this.d = i2;
-        this.a = j;
-    }
-
-    public final boolean a() {
-        return this.c > 0 && this.e;
-    }
-
-    public final boolean b() {
-        return this.c > 0;
-    }
-
-    public final boolean c() {
-        return this.d > 0;
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public jl0(TL_iv.PageBlock pageBlock, int i, int i2) {
-        this(pageBlock, i, i2, r4);
-        long j = u;
-        u = 1 + j;
+    @Override // y1
+    public final fl0 e() {
+        return this.a;
     }
 }

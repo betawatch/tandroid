@@ -1,36 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class c9c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iic b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class c9c extends zd3 {
+    public final /* synthetic */ p9c F;
 
-    public /* synthetic */ c9c(iic iicVar, String str, byte b) {
-        this.a = b;
-        this.b = iicVar;
-        this.c = str;
+    public c9c(p9c p9cVar) {
+        this.F = p9cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        iic iicVar = this.b;
-        switch (b) {
-            case 0:
-                iicVar.a(str, Boolean.FALSE);
-                break;
-            case 1:
-                iicVar.a(null, str);
-                break;
-            case 2:
-                iicVar.a(null, str);
-                break;
-            default:
-                iicVar.a(null, str);
-                break;
-        }
+    @Override // zd3
+    public final void O() {
+        this.F.b.invalidate();
+    }
+
+    @Override // zd3
+    public final void P(pd9 pd9Var) {
+        this.F.b.invalidate();
     }
 }

@@ -1,43 +1,48 @@
 // default package
 
 import android.content.pm.PackageInfo;
-import android.os.Build;
-import java.lang.reflect.InvocationTargetException;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.net.Uri;
+import android.webkit.WebView;
+import java.util.Set;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class q5d extends qo {
-    public final Pattern d;
+public abstract class q5d {
+    public static final boolean a;
+    public static final WeakHashMap b;
 
-    public q5d() {
-        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
-        this.d = Pattern.compile("\\A\\d+");
+    static {
+        Uri.parse("*");
+        Uri.parse("");
+        a = true;
+        b = new WeakHashMap();
     }
 
-    @Override // qo
-    public final boolean b() {
-        int i;
-        PackageInfo packageInfo;
-        boolean b = super.b();
-        if (!b || (i = Build.VERSION.SDK_INT) >= 29) {
-            return b;
+    public static void a(WebView webView, String str, Set set, p5d p5dVar) {
+        if (!t5d.c.b()) {
+            rkc.e("This method is not supported by the current version of the framework and the current WebView APK");
+            return;
         }
-        boolean z = p5d.a;
-        if (i >= 26) {
-            packageInfo = ju5.c();
-        } else {
-            try {
-                packageInfo = p5d.b();
-            } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
-                packageInfo = null;
-            }
+        v5d c = c(webView);
+        c.a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new nz0(new yt8(p5dVar, (byte) 27)));
+    }
+
+    public static PackageInfo b() {
+        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
+    }
+
+    public static v5d c(WebView webView) {
+        if (!t5d.e.b() || !a) {
+            return new v5d(u5d.a.createWebView(webView));
         }
-        if (packageInfo == null) {
-            return false;
+        WeakHashMap weakHashMap = b;
+        v5d v5dVar = (v5d) weakHashMap.get(webView);
+        if (v5dVar != null) {
+            return v5dVar;
         }
-        Matcher matcher = this.d.matcher(packageInfo.versionName);
-        return matcher.find() && Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) >= 105;
+        v5d v5dVar2 = new v5d(u5d.a.createWebView(webView));
+        weakHashMap.put(webView, v5dVar2);
+        return v5dVar2;
     }
 }

@@ -1,17 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final class k65 {
-    public final String a;
-    public int b;
-    public long c = -1;
-    public boolean d = true;
-    public boolean e = false;
-    public final c75 f;
+import org.telegram.tgnet.tl.TL_wallet;
 
-    public k65(c75 c75Var) {
-        this.f = c75Var;
-        this.a = c75Var.c;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class k65 implements AutoCloseable {
+    public TL_wallet.sendTransfer a;
+    public n65 b;
+    public byte[] c;
+
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        this.b.close();
     }
 }

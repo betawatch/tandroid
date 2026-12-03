@@ -2,26 +2,26 @@
 
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class orf extends vhd {
     public final AtomicReference c;
-    public final ke9 d;
+    public final le9 d;
 
     public orf(fsf fsfVar) {
         super((byte) 1);
         this.c = new AtomicReference(fsfVar);
-        this.d = new ke9(fsfVar.i, (byte) 3);
+        this.d = new le9(fsfVar.i, (byte) 3);
     }
 
     @Override // vhd
-    public final void T(is isVar, String str, String str2, boolean z) {
+    public final void T(js jsVar, String str, String str2, boolean z) {
         fsf fsfVar = (fsf) this.c.get();
         if (fsfVar == null) {
             return;
         }
-        fsfVar.F = isVar;
-        fsfVar.T = isVar.a;
+        fsfVar.F = jsVar;
+        fsfVar.T = jsVar.a;
         fsfVar.U = str2;
         fsfVar.L = str;
         synchronized (fsf.Y) {
@@ -45,7 +45,7 @@ public final class orf extends vhd {
             fsfVar.U = null;
             fsfVar.D(i);
             if (fsfVar.H != null) {
-                this.d.post(new dg0(fsfVar, i, (byte) 6));
+                this.d.post(new eg0(fsfVar, i, (byte) 6));
             }
         }
     }
@@ -151,6 +151,6 @@ public final class orf extends vhd {
             return;
         }
         fsf.X.b("Receive (type=text, ns=%s) %s", str, str2);
-        this.d.post(new wz1(fsfVar, str, str2, false, (byte) 10));
+        this.d.post(new xz1(fsfVar, str, str2, false, (byte) 10));
     }
 }

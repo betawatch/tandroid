@@ -1,63 +1,199 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.view.MotionEvent;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class seb extends noc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ rfb c;
+public abstract class seb extends FrameLayout implements jn4 {
+    public final reb a;
+    public final FrameLayout b;
+    public final TextView c;
+    public final FrameLayout d;
+    public final TextView e;
+    public final FrameLayout f;
+    public final TextView h;
+    public float n;
+    public float r;
+    public int s;
+    public ValueAnimator w;
+    public qic x;
+    public qic y;
 
-    public /* synthetic */ seb(rfb rfbVar, Context context, byte b) {
-        this.a = b;
-        this.c = rfbVar;
-        this.b = context;
-    }
+    public seb(Activity activity) {
+        super(activity);
+        reb rebVar = new reb(this, activity);
+        this.a = rebVar;
+        final byte b = 0;
+        rebVar.setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.b = frameLayout;
+        TextView textView = new TextView(activity);
+        this.c = textView;
+        final byte b2 = 1;
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(pl.o());
+        textView.setTextColor(-1);
+        textView.setText(qf6.M0(2131744269, null));
+        frameLayout.addView(textView, sye.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        rebVar.addView(frameLayout, sye.s(-2, -1, es7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: qeb
+            public final /* synthetic */ seb b;
 
-    @Override // noc
-    public final void b(View view, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                ((mfb) view).b(i2);
-                break;
-            default:
-                ((mfb) view).b(i2);
-                break;
-        }
-    }
+            {
+                this.b = this;
+            }
 
-    @Override // noc
-    public final View d(int i) {
-        byte b = this.a;
-        Context context = this.b;
-        rfb rfbVar = this.c;
-        switch (b) {
-        }
-        return new mfb(rfbVar, context);
-    }
-
-    @Override // noc
-    public final int e() {
-        switch (this.a) {
-            case 0:
-                return 2;
-            default:
-                return 1;
-        }
-    }
-
-    @Override // noc
-    public final int h(int i) {
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    return 0;
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                seb sebVar = this.b;
+                switch (b3) {
+                    case 0:
+                        sebVar.b(-1);
+                        break;
+                    case 1:
+                        sebVar.b(0);
+                        break;
+                    default:
+                        sebVar.b(1);
+                        break;
                 }
-                return this.c.C1;
-            default:
-                return 5;
+            }
+        });
+        d5f.a(frameLayout);
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        this.d = frameLayout2;
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(pl.o());
+        textView2.setTextColor(-1);
+        textView2.setText(qf6.M0(2131744223, null));
+        frameLayout2.addView(textView2, sye.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        rebVar.addView(frameLayout2, sye.s(-2, -1, es7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout2.setOnClickListener(new View.OnClickListener(this) { // from class: qeb
+            public final /* synthetic */ seb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                seb sebVar = this.b;
+                switch (b3) {
+                    case 0:
+                        sebVar.b(-1);
+                        break;
+                    case 1:
+                        sebVar.b(0);
+                        break;
+                    default:
+                        sebVar.b(1);
+                        break;
+                }
+            }
+        });
+        d5f.a(frameLayout2);
+        FrameLayout frameLayout3 = new FrameLayout(activity);
+        this.f = frameLayout3;
+        TextView textView3 = new TextView(activity);
+        this.h = textView3;
+        textView3.setTextSize(1, 14.0f);
+        textView3.setTypeface(pl.o());
+        textView3.setTextColor(-1);
+        textView3.setText(qf6.M0(2131744088, null));
+        frameLayout3.addView(textView3, sye.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        rebVar.addView(frameLayout3, sye.t(-2, -1, es7.w1, 0, 0, 0, 0));
+        final byte b3 = 2;
+        frameLayout3.setOnClickListener(new View.OnClickListener(this) { // from class: qeb
+            public final /* synthetic */ seb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b3;
+                seb sebVar = this.b;
+                switch (b32) {
+                    case 0:
+                        sebVar.b(-1);
+                        break;
+                    case 1:
+                        sebVar.b(0);
+                        break;
+                    default:
+                        sebVar.b(1);
+                        break;
+                }
+            }
+        });
+        d5f.a(frameLayout3);
+        addView(rebVar, sye.e(-2, -1, es7.x1));
+    }
+
+    public final void a(int i) {
+        if (this.s == i) {
+            return;
         }
+        this.s = i;
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.r, i);
+        this.w = ofFloat;
+        ofFloat.addUpdateListener(new dja(this, (byte) 21));
+        this.w.setDuration(320L);
+        this.w.setInterpolator(k63.h);
+        this.w.start();
+    }
+
+    public final void b(int i) {
+        if (this.s != i) {
+            a(i);
+            qic qicVar = this.x;
+            if (qicVar != null) {
+                qicVar.a(Integer.valueOf(i));
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (((lgb) this).E.H()) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View, jn4
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override // jn4
+    public void setInvert(float f) {
+        this.n = f;
+        this.c.setTextColor(mo2.f(f, -1, -16777216));
+        this.e.setTextColor(mo2.f(f, -1, -16777216));
+        this.h.setTextColor(mo2.f(f, -1, -16777216));
+    }
+
+    public void setOnSwitchModeListener(qic qicVar) {
+        this.x = qicVar;
+    }
+
+    public void setOnSwitchingModeListener(qic qicVar) {
+        this.y = qicVar;
     }
 }

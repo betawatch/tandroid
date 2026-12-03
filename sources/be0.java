@@ -1,16 +1,353 @@
 // default package
 
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class be0 {
-    public Class a;
-    public int b;
-    public TLRPC.Chat c;
-    public TLRPC.User d;
-    public TLRPC.TL_forumTopic e;
-    public long f;
-    public int g;
-    public int h;
+public final class be0 extends e implements as7 {
+    public int E;
+    public int F;
+    public int G;
+    public era a;
+    public qfc b;
+    public t51 c;
+    public boolean d;
+    public boolean e;
+    public int f;
+    public TL_account.TL_businessAwayMessage h;
+    public byte n;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public byte x;
+    public int y;
+
+    public final void Z(boolean z) {
+        if (this.a == null) {
+            return;
+        }
+        this.a.a(b0(), z);
+    }
+
+    public final void a0(ArrayList arrayList, lfc lfcVar) {
+        String M0 = qf6.M0(2131752811, null);
+        String M02 = qf6.M0(2131752808, null);
+        cec cecVar = new cec(2);
+        cecVar.m = M0;
+        cecVar.p = M02;
+        cecVar.n = "RestrictedEmoji";
+        cecVar.o = "💤";
+        arrayList.add(cecVar);
+        cec i = cec.i(1, qf6.M0(2131752794, null));
+        i.M(this.r);
+        arrayList.add(i);
+        arrayList.add(cec.D(null));
+        if (this.r) {
+            k69 d = l69.f(this.currentAccount).d("away");
+            if (d != null) {
+                cec cecVar2 = new cec(17);
+                cecVar2.H = d;
+                arrayList.add(cecVar2);
+            } else {
+                cec c = cec.c(2, R.drawable.msg2_chats_add, qf6.M0(2131752810, null));
+                c.r = true;
+                arrayList.add(c);
+            }
+            arrayList.add(cec.D(null));
+            arrayList.add(cec.v(qf6.M0(2131752803, null)));
+            cec y = cec.y(3, qf6.M0(2131752802, null));
+            y.M(this.x == 0);
+            arrayList.add(y);
+            if (this.d) {
+                cec y2 = cec.y(4, qf6.M0(2131752795, null));
+                y2.M(this.x == 1);
+                arrayList.add(y2);
+            }
+            cec y3 = cec.y(5, qf6.M0(2131752801, null));
+            y3.M(this.x == 2);
+            arrayList.add(y3);
+            if (this.x == 2) {
+                arrayList.add(cec.D(null));
+                arrayList.add(cec.v(qf6.M0(2131752803, null)));
+                arrayList.add(cec.f(qf6.M0(2131752797, null), qf6.Q(this.F), 8));
+                arrayList.add(cec.f(qf6.M0(2131752800, null), qf6.Q(this.G), 9));
+            }
+            arrayList.add(cec.D(null));
+            cec i2 = cec.i(10, qf6.M0(2131752805, null));
+            i2.M(this.w);
+            arrayList.add(i2);
+            arrayList.add(cec.D(qf6.M0(2131752804, null)));
+            arrayList.add(cec.v(qf6.M0(2131752661, null)));
+            cec y4 = cec.y(6, qf6.M0(2131752754, null));
+            y4.M(this.s);
+            arrayList.add(y4);
+            cec y5 = cec.y(7, qf6.M0(2131752749, null));
+            y5.M(!this.s);
+            arrayList.add(y5);
+            arrayList.add(cec.D(null));
+            this.c.a(arrayList, lfcVar, true);
+            arrayList.add(cec.D(null));
+        }
+    }
+
+    public final boolean b0() {
+        t51 t51Var;
+        if (this.e) {
+            boolean z = this.r;
+            TL_account.TL_businessAwayMessage tL_businessAwayMessage = this.h;
+            if (z == (tL_businessAwayMessage != null)) {
+                if (z && tL_businessAwayMessage != null) {
+                    if (tL_businessAwayMessage.recipients.exclude_selected == this.s && ((t51Var = this.c) == null || !t51Var.g())) {
+                        byte b = this.n;
+                        byte b2 = this.x;
+                        if (b != b2 || this.h.offline_only != this.w || (b2 == 2 && (this.y != this.F || this.E != this.G))) {
+                        }
+                    }
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final void c0() {
+        if (this.a.y.f) {
+            return;
+        }
+        if (!b0()) {
+            finishFragment();
+            return;
+        }
+        k69 d = l69.f(this.currentAccount).d("away");
+        byte b = 2;
+        if (this.r) {
+            if (d == null) {
+                wx0.E.a();
+                View I1 = this.b.I1(2);
+                int i = -this.f;
+                this.f = i;
+                pl.C3(i, I1, null);
+                qfc qfcVar = this.b;
+                qfcVar.C0(qfcVar.H1(2));
+                return;
+            }
+            if (!this.c.k(this.b)) {
+                return;
+            }
+        }
+        this.a.b(true);
+        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
+        TL_account.updateBusinessAwayMessage updatebusinessawaymessage = new TL_account.updateBusinessAwayMessage();
+        if (this.r) {
+            TL_account.TL_inputBusinessAwayMessage tL_inputBusinessAwayMessage = new TL_account.TL_inputBusinessAwayMessage();
+            updatebusinessawaymessage.message = tL_inputBusinessAwayMessage;
+            tL_inputBusinessAwayMessage.offline_only = this.w;
+            tL_inputBusinessAwayMessage.shortcut_id = d.a;
+            tL_inputBusinessAwayMessage.recipients = this.c.e();
+            byte b2 = this.x;
+            if (b2 == 0) {
+                updatebusinessawaymessage.message.schedule = new TL_account.TL_businessAwayMessageScheduleAlways();
+            } else if (b2 == 1) {
+                updatebusinessawaymessage.message.schedule = new TL_account.TL_businessAwayMessageScheduleOutsideWorkHours();
+            } else if (b2 == 2) {
+                TL_account.TL_businessAwayMessageScheduleCustom tL_businessAwayMessageScheduleCustom = new TL_account.TL_businessAwayMessageScheduleCustom();
+                tL_businessAwayMessageScheduleCustom.start_date = this.F;
+                tL_businessAwayMessageScheduleCustom.end_date = this.G;
+                updatebusinessawaymessage.message.schedule = tL_businessAwayMessageScheduleCustom;
+            }
+            updatebusinessawaymessage.flags |= 1;
+            if (Y1 != null) {
+                Y1.flags2 |= 8;
+                TL_account.TL_businessAwayMessage tL_businessAwayMessage = new TL_account.TL_businessAwayMessage();
+                Y1.business_away_message = tL_businessAwayMessage;
+                tL_businessAwayMessage.offline_only = this.w;
+                tL_businessAwayMessage.shortcut_id = d.a;
+                tL_businessAwayMessage.recipients = this.c.f();
+                Y1.business_away_message.schedule = updatebusinessawaymessage.message.schedule;
+            }
+        } else if (Y1 != null) {
+            Y1.flags2 &= -9;
+            Y1.business_away_message = null;
+        }
+        getConnectionsManager().sendRequest(updatebusinessawaymessage, new gf(this, b));
+        getMessagesStorage().m2(Y1, false);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(qf6.M0(2131752811, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 6));
+        this.a = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+        byte b = 0;
+        Z(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        t51 t51Var = new t51(this, new f00(this, (byte) 8));
+        this.c = t51Var;
+        t51Var.h = this.s;
+        TL_account.TL_businessAwayMessage tL_businessAwayMessage = this.h;
+        t51Var.j(tL_businessAwayMessage == null ? null : tL_businessAwayMessage.recipients);
+        qfc qfcVar = new qfc(this, new c(this, (byte) 14), new zd0(this, b), null);
+        this.b = qfcVar;
+        qfcVar.y1();
+        this.b.setSectionsDrawBackground(true);
+        qfc qfcVar2 = this.b;
+        qfcVar2.g3.r = false;
+        frameLayout.addView(qfcVar2, sye.c(-1.0f, -1));
+        d0();
+        this.fragmentView = frameLayout;
+        return frameLayout;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00b6  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d0() {
+        qfc qfcVar;
+        lfc lfcVar;
+        if (this.e) {
+            return;
+        }
+        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
+        if (Y1 == null) {
+            getMessagesController().o3(getClassGuid(), getUserConfig().f(), true);
+            return;
+        }
+        TL_account.TL_businessAwayMessage tL_businessAwayMessage = Y1.business_away_message;
+        this.h = tL_businessAwayMessage;
+        this.d = Y1.business_work_hours != null;
+        this.r = tL_businessAwayMessage != null;
+        this.s = tL_businessAwayMessage != null ? tL_businessAwayMessage.recipients.exclude_selected : true;
+        this.w = tL_businessAwayMessage != null ? tL_businessAwayMessage.offline_only : true;
+        t51 t51Var = this.c;
+        if (t51Var != null) {
+            t51Var.j(tL_businessAwayMessage == null ? null : tL_businessAwayMessage.recipients);
+        }
+        TL_account.TL_businessAwayMessage tL_businessAwayMessage2 = this.h;
+        if (tL_businessAwayMessage2 != null) {
+            TL_account.BusinessAwayMessageSchedule businessAwayMessageSchedule = tL_businessAwayMessage2.schedule;
+            if (businessAwayMessageSchedule instanceof TL_account.TL_businessAwayMessageScheduleCustom) {
+                this.n = (byte) 2;
+                this.x = (byte) 2;
+                TL_account.TL_businessAwayMessageScheduleCustom tL_businessAwayMessageScheduleCustom = (TL_account.TL_businessAwayMessageScheduleCustom) businessAwayMessageSchedule;
+                int i = tL_businessAwayMessageScheduleCustom.start_date;
+                this.y = i;
+                this.F = i;
+                int i2 = tL_businessAwayMessageScheduleCustom.end_date;
+                this.E = i2;
+                this.G = i2;
+                qfcVar = this.b;
+                if (qfcVar != null && (lfcVar = qfcVar.g3) != null) {
+                    lfcVar.O(true);
+                }
+                Z(true);
+                this.e = true;
+            }
+        }
+        this.F = getConnectionsManager().getCurrentTime();
+        this.G = getConnectionsManager().getCurrentTime() + 86400;
+        TL_account.TL_businessAwayMessage tL_businessAwayMessage3 = this.h;
+        if (tL_businessAwayMessage3 != null) {
+            TL_account.BusinessAwayMessageSchedule businessAwayMessageSchedule2 = tL_businessAwayMessage3.schedule;
+            if (businessAwayMessageSchedule2 instanceof TL_account.TL_businessAwayMessageScheduleAlways) {
+                this.n = (byte) 0;
+                this.x = (byte) 0;
+            } else if (businessAwayMessageSchedule2 instanceof TL_account.TL_businessAwayMessageScheduleOutsideWorkHours) {
+                this.n = (byte) 1;
+                this.x = (byte) 1;
+            }
+            qfcVar = this.b;
+            if (qfcVar != null) {
+                lfcVar.O(true);
+            }
+            Z(true);
+            this.e = true;
+        }
+        this.n = (byte) 0;
+        this.x = (byte) 0;
+        qfcVar = this.b;
+        if (qfcVar != null) {
+        }
+        Z(true);
+        this.e = true;
+    }
+
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        lfc lfcVar;
+        if (i != es7.F1) {
+            if (i == es7.E0) {
+                d0();
+            }
+        } else {
+            qfc qfcVar = this.b;
+            if (qfcVar != null && (lfcVar = qfcVar.g3) != null) {
+                lfcVar.O(true);
+            }
+            Z(true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final mc9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onBackPressed(boolean z) {
+        if (!b0()) {
+            return super.onBackPressed(z);
+        }
+        if (z) {
+            if (!this.r) {
+                c0();
+                return false;
+            }
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+            String M0 = qf6.M0(2131743474, null);
+            qd qdVar = alertDialog$Builder.a;
+            qdVar.S = M0;
+            qdVar.U = qf6.M0(2131752793, null);
+            alertDialog$Builder.j(qf6.M0(2131754201, null), new zd0(this, (byte) 1));
+            alertDialog$Builder.g(qf6.M0(2131747294, null), new zd0(this, (byte) 2));
+            showDialog(qdVar);
+        }
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, es7.F1);
+        getNotificationCenter().b(this, es7.E0);
+        l69.f(this.currentAccount).h();
+        d0();
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, es7.F1);
+        getNotificationCenter().n(this, es7.E0);
+        super.onFragmentDestroy();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
+    }
 }

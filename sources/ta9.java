@@ -1,272 +1,100 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.TransitionDrawable;
-import android.util.StateSet;
-import android.view.View;
 import android.view.ViewGroup;
-import org.telegram.ui.Components.r;
-import org.telegram.ui.SaveToGallerySettingsActivity;
-import org.webrtc.ScreenCapturerAndroid;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ta9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class ta9 extends mz0 {
+    public final ArrayList O1;
+    public final ArrayList P1;
+    public final TLRPC.Chat Q1;
+    public final t45 R1;
+    public sa9 S1;
+    public oa9 T1;
 
-    public /* synthetic */ ta9(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ta9(e eVar, TL_stories.TL_premium_myBoosts tL_premium_myBoosts, TLRPC.Chat chat) {
+        super(eVar, false);
+        this.O1 = new ArrayList();
+        this.P1 = new ArrayList();
+        this.q1 = 0.3f;
+        this.Q1 = chat;
+        ArrayList<TL_stories.TL_myBoost> arrayList = tL_premium_myBoosts.my_boosts;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            TL_stories.TL_myBoost tL_myBoost = arrayList.get(i);
+            i++;
+            TL_stories.TL_myBoost tL_myBoost2 = tL_myBoost;
+            TLRPC.Peer peer = tL_myBoost2.peer;
+            if (peer != null && vh3.n(peer) != (-chat.id)) {
+                this.P1.add(tL_myBoost2);
+            }
+        }
+        bs0 bs0Var = new bs0(getContext(), this.H0, this.j1);
+        bs0Var.setClickable(true);
+        bs0Var.setOrientation(1);
+        bs0Var.setPadding(pl.M(8.0f), pl.M(8.0f), pl.M(8.0f), pl.M(8.0f));
+        uub.h(wtb.h5, this.H0, bs0Var);
+        t45 t45Var = new t45(getContext(), this.H0);
+        this.R1 = t45Var;
+        t45Var.k();
+        t45Var.setCounterColor(-6785796);
+        t45Var.setOnClickListener(new w29(this, chat, (byte) 3));
+        bs0Var.addView(t45Var, sye.r(-1, 48, 87));
+        ViewGroup viewGroup = this.b;
+        int i2 = this.s0;
+        viewGroup.addView(bs0Var, sye.f(-2.0f, -1, 87, i2, 0, i2, 0));
+        mc9 mc9Var = this.j1;
+        int i3 = this.s0;
+        mc9Var.setPadding(i3, 0, i3, pl.M(64.0f));
+        this.j1.setOnItemClickListener(new l0(this, chat, (byte) 20));
+        F();
+        R0();
+        T0(false);
+        u31.a(this.c, new na9());
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:143:0x020e  */
-    /* JADX WARN: Removed duplicated region for block: B:146:0x0219  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        long cameraFlipElapsedMs;
-        byte b = this.a;
-        boolean z = false;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((ab9) obj).c.g3.O(true);
-                break;
-            case 1:
-                ((za9) obj).a();
-                break;
-            case 2:
-                db9 db9Var = (db9) ((az0) obj).q;
-                db9Var.R = System.currentTimeMillis();
-                db9Var.S = 0L;
-                db9Var.s0 = true;
-                ((ngb) db9Var.a).a.K0.a(0L, true);
-                db9Var.invalidate();
-                break;
-            case 3:
-                ((jy1) obj).a();
-                break;
-            case 4:
-                fb9 fb9Var = (fb9) obj;
-                llc llcVar = fb9Var.n;
-                if (llcVar != null) {
-                    boolean c0 = llcVar.c0();
-                    float S = fb9Var.n.S() / fb9Var.n.U();
-                    float f = fb9Var.s;
-                    if (S < f) {
-                        fb9Var.n.p0((long) (f * r1.U()), false);
-                    } else if (S > fb9Var.w || (fb9Var.d0 && !c0 && fb9Var.x && fb9Var.n.S() >= fb9Var.n.U() - 50)) {
-                        fb9Var.setPlaying(false);
-                        if (z) {
-                            ol.e3(fb9Var.y, 16L);
-                        }
-                        if (fb9Var.d0) {
-                            fb9Var.i(true);
-                        }
-                    }
-                    z = c0;
-                    if (z) {
-                    }
-                    if (fb9Var.d0) {
-                    }
-                }
-                fb9Var.invalidate();
-                break;
-            case 5:
-                lc9 lc9Var = (lc9) obj;
-                lc9Var.U1 = null;
-                lc9Var.T1 = null;
-                eg0 eg0Var = lc9Var.C1;
-                if (eg0Var != null) {
-                    Drawable current = eg0Var.getCurrent();
-                    if (current instanceof TransitionDrawable) {
-                        ((TransitionDrawable) current).resetTransition();
-                    }
-                }
-                eg0 eg0Var2 = lc9Var.C1;
-                if (eg0Var2 != null && eg0Var2.isStateful()) {
-                    lc9Var.C1.setState(StateSet.NOTHING);
-                    break;
-                }
-                break;
-            case 6:
-                ((wf9) ((y87) obj).b).E.a.g();
-                break;
-            case 7:
-                ((oi9) obj).d.a(Boolean.TRUE);
-                break;
-            case 8:
-                ol.F3(((fk9) obj).V1.d);
-                break;
-            case 9:
-                ((mk9) obj).invalidate();
-                break;
-            case 10:
-                n3c n3cVar = (n3c) obj;
-                n3cVar.c = null;
-                n3cVar.d = null;
-                n3cVar.e = null;
-                n3cVar.f = null;
-                n3cVar.c(null);
-                break;
-            case 11:
-                ((dm9) obj).invalidateSelf();
-                break;
-            case 12:
-                ((km9) obj).c();
-                break;
-            case 13:
-                ip9 ip9Var = (ip9) obj;
-                qq9 qq9Var = ip9Var.e;
-                if (qq9Var == null || !qq9Var.G()) {
-                    ip9Var.w.k0();
-                    break;
-                }
-                break;
-            case 14:
-                View view = ((op9) obj).Y;
-                if (view != null) {
-                    view.invalidate();
-                    break;
-                }
-                break;
-            case 15:
-                View view2 = ((pp9) obj).h;
-                if (view2 != null) {
-                    view2.invalidate();
-                    break;
-                }
-                break;
-            case 16:
-                fd2 fd2Var = ((qq9) obj).F;
-                if (fd2Var != null) {
-                    fd2Var.h();
-                    break;
-                }
-                break;
-            case 17:
-                pq9 pq9Var = (pq9) obj;
-                pq9Var.K = null;
-                if (pq9Var.R == null) {
-                    if (pq9Var.N != null) {
-                        pq9Var.L = true;
-                        View view3 = pq9Var.T;
-                        if (view3 != null) {
-                            try {
-                                view3.performHapticFeedback(0);
-                            } catch (Exception unused) {
-                            }
-                        }
-                        pq9Var.g(pq9Var.N, true);
-                        ja6 ja6Var = pq9Var.J;
-                        if (ja6Var != null) {
-                            ja6Var.e(true);
-                            break;
-                        }
-                    }
-                } else {
-                    pq9Var.L = true;
-                    View view4 = pq9Var.T;
-                    if (view4 != null) {
-                        try {
-                            view4.performHapticFeedback(0);
-                        } catch (Exception unused2) {
-                        }
-                    }
-                    pp9 pp9Var = pq9Var.R;
-                    qq9 qq9Var2 = pq9Var.a;
-                    ld2 ld2Var = qq9Var2.E;
-                    fd2 fd2Var2 = qq9Var2.F;
-                    pp9Var.getClass();
-                    if (ld2Var != null && fd2Var2 != null) {
-                        fd2Var2.l0(ld2Var, pp9Var.b);
-                        break;
-                    }
-                }
-                break;
-            case 18:
-                wr9 wr9Var = (wr9) obj;
-                if (wr9Var.h0 && wr9Var.l0() != wr9Var.l0) {
-                    wr9Var.r0("on screen, settled after start", true);
-                    break;
-                }
-                break;
-            case 19:
-                ((jk3) obj).invalidate();
-                break;
-            case 20:
-                wc1 wc1Var = (wc1) obj;
-                if (wc1Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) wc1Var.getParent()).removeView(wc1Var);
-                    break;
-                }
-                break;
-            case 21:
-                r rVar = (r) ((bo4) obj).b;
-                rVar.s0 = true;
-                StringBuilder sb = new StringBuilder("RoundVideo camera flip first frame: elapsedMs=");
-                cameraFlipElapsedMs = rVar.getCameraFlipElapsedMs();
-                sb.append(cameraFlipElapsedMs);
-                ue4.b(sb.toString());
-                rVar.n(true);
-                rVar.q();
-                break;
-            case 22:
-                ((jv9) obj).a.C(false);
-                break;
-            case 23:
-                mv9 mv9Var = ((lv9) obj).a;
-                if (!mv9Var.w && mv9Var.V != null) {
-                    ue4.b("[LivePlayer] stream asks to rejoin");
-                    mv9Var.X = true;
-                    mv9Var.n();
-                    break;
-                }
-                break;
-            case 24:
-                tv9 tv9Var = ((rv9) obj).a;
-                if (!tv9Var.w && tv9Var.O != null) {
-                    ue4.b("[LivePlayer] stream asks to rejoin");
-                    tv9Var.K();
-                    break;
-                }
-                break;
-            case 25:
-                yd6 yd6Var = ((sv9) obj).a.Y;
-                if (yd6Var != null) {
-                    yd6Var.run();
-                    break;
-                }
-                break;
-            case 26:
-                sw9 sw9Var = ((pw9) obj).h;
-                rj8 rj8Var = sw9Var.a;
-                if (rj8Var != null) {
-                    rj8Var.e();
-                }
-                rw9 rw9Var = sw9Var.f;
-                if (rw9Var != null) {
-                    rw9Var.a();
-                    break;
-                }
-                break;
-            case 27:
-                SaveToGallerySettingsActivity saveToGallerySettingsActivity = (SaveToGallerySettingsActivity) obj;
-                saveToGallerySettingsActivity.w.clear();
-                saveToGallerySettingsActivity.getUserConfig().z(saveToGallerySettingsActivity.a, saveToGallerySettingsActivity.w);
-                saveToGallerySettingsActivity.e0();
-                break;
-            case 28:
-                ((ScreenCapturerAndroid) obj).updateVirtualDisplay();
-                break;
-            default:
-                qh5 qh5Var = (qh5) obj;
-                qh5Var.dismiss();
-                k11.u(qh5Var.getContext(), of6.M0(2131746332, null));
-                break;
+    @Override // mz0
+    public final lc9 B0(mc9 mc9Var) {
+        return new pa9(this);
+    }
+
+    @Override // mz0
+    public final CharSequence E0() {
+        return qf6.M0(2131753306, null);
+    }
+
+    public final void T0(boolean z) {
+        t45 t45Var = this.R1;
+        t45Var.setShowZero(false);
+        ArrayList arrayList = this.O1;
+        if (arrayList.size() > 1) {
+            t45Var.i(qf6.M0(2131753301, null), z, true);
+        } else {
+            t45Var.i(qf6.M0(2131753306, null), z, true);
         }
+        t45Var.c(arrayList.size(), z);
+        t45Var.setEnabled(arrayList.size() > 0);
+    }
+
+    @Override // ly0
+    public final void i0() {
+        this.T1.start();
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.T1 = new oa9(this);
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.T1.cancel();
     }
 }

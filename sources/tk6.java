@@ -1,29 +1,30 @@
 // default package
 
-import java.util.TimerTask;
+import android.content.Context;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class tk6 extends TimerTask {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uk6 b;
+public final class tk6 extends rl2 {
+    public final /* synthetic */ byte h;
+    public final /* synthetic */ wk6 n;
 
-    public /* synthetic */ tk6(uk6 uk6Var, byte b) {
-        this.a = b;
-        this.b = uk6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tk6(wk6 wk6Var, Context context, byte b) {
+        super(context);
+        this.h = b;
+        this.n = wk6Var;
     }
 
-    @Override // java.util.TimerTask, java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // rl2
+    public final void a() {
+        byte b = this.h;
+        wk6 wk6Var = this.n;
+        switch (b) {
             case 0:
-                ol.d3(new pc6(this, (byte) 11));
+                wk6Var.h(null);
                 break;
             default:
-                if (this.b.U != null) {
-                    ol.d3(new pc6(this, (byte) 12));
-                    break;
-                }
+                wk6Var.h(null);
                 break;
         }
     }

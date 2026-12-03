@@ -1,27 +1,14 @@
 // default package
 
-import android.os.Message;
-import java.util.ArrayList;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class rmb {
-    public Message a;
+    public static final rmb a = new rmb();
 
-    public final void a() {
-        this.a = null;
-        ArrayList arrayList = smb.b;
-        synchronized (arrayList) {
-            if (arrayList.size() < 50) {
-                arrayList.add(this);
-            }
-        }
-    }
-
-    public final void b() {
-        Message message = this.a;
-        message.getClass();
-        message.sendToTarget();
-        a();
+    public final tmb a(Looper looper, Handler.Callback callback) {
+        return new tmb(new Handler(looper, callback));
     }
 }

@@ -1,40 +1,27 @@
 // default package
 
-import android.app.Activity;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class zh extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ii2[] b;
+public final class zh extends bf0 {
+    final Path H;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zh(Activity activity, ii2[] ii2VarArr, byte b) {
-        super(activity);
-        this.a = b;
-        this.b = ii2VarArr;
+    public zh(Context context) {
+        super(context);
+        this.H = new Path();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        ii2[] ii2VarArr = this.b;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, i2);
-                if (ii2VarArr[0] != null) {
-                    setMeasuredDimension(getMeasuredWidth(), ol.M(7.0f) + ii2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
-                    break;
-                }
-                break;
-            default:
-                super.onMeasure(i, i2);
-                if (ii2VarArr[0] != null) {
-                    setMeasuredDimension(getMeasuredWidth(), ol.M(7.0f) + ii2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
-                    break;
-                }
-                break;
-        }
+    @Override // bf0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.H.rewind();
+        this.H.addCircle(pl.M(54.0f), pl.M(53.0f), pl.M(14.0f), Path.Direction.CW);
+        canvas.clipPath(this.H, Region.Op.DIFFERENCE);
+        super.onDraw(canvas);
+        canvas.restore();
     }
 }

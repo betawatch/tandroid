@@ -1,48 +1,94 @@
 // default package
 
 import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class wt0 extends noc {
-    public final xt0[] a = new xt0[3];
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ pc9 c;
-    public final /* synthetic */ yt0 d;
+public final class wt0 extends EditTextBoldCursor {
+    public final /* synthetic */ byte N1;
 
-    public wt0(yt0 yt0Var, Context context, pc9 pc9Var) {
-        this.d = yt0Var;
-        this.b = context;
-        this.c = pc9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wt0(n1a n1aVar, Context context) {
+        super(context);
+        this.N1 = (byte) 5;
     }
 
-    @Override // noc
-    public final void b(View view, int i, int i2) {
-        this.c.K(view);
-    }
-
-    @Override // noc
-    public final View d(int i) {
-        xt0[] xt0VarArr = this.a;
-        if (xt0VarArr[i] == null) {
-            xt0VarArr[i] = new xt0(this.d, this.b, i);
+    @Override // ew3, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.N1) {
+            case 4:
+                return false;
+            default:
+                return super.dispatchTouchEvent(motionEvent);
         }
-        return xt0VarArr[i];
     }
 
-    @Override // noc
-    public final int e() {
-        return this.a.length;
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, ew3, android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.N1) {
+            case 0:
+                super.onDetachedFromWindow();
+                pl.v1(this);
+                break;
+            case 1:
+                super.onDetachedFromWindow();
+                pl.v1(this);
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
     }
 
-    @Override // noc
-    public final CharSequence g(int i) {
-        return of6.M0(i == 1 ? 2131744562 : i == 2 ? 2131744561 : 2131744563, null);
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.N1) {
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(64.0f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 
-    @Override // noc
-    public final int h(int i) {
-        return i;
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.N1) {
+            case 2:
+                if (isEnabled()) {
+                    break;
+                }
+                break;
+            case 5:
+                if (isEnabled()) {
+                    motionEvent.getAction();
+                    break;
+                }
+                break;
+            case 6:
+                if (motionEvent.getAction() == 0 && !pl.G3(this)) {
+                    clearFocus();
+                    requestFocus();
+                }
+                break;
+            case 7:
+                if (motionEvent.getAction() == 0 && !pl.G3(this)) {
+                    clearFocus();
+                    requestFocus();
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ wt0(Context context, byte b) {
+        super(context);
+        this.N1 = b;
     }
 }

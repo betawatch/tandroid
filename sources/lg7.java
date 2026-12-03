@@ -1,42 +1,19 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
 public final class lg7 {
-    public final String a;
-    public final String[] b;
-    public final String c;
-    public int d;
-
-    public lg7(String str, String[] strArr, String str2) {
-        this.a = str;
-        this.b = strArr;
-        this.c = str2;
-    }
+    public long a;
+    public long b;
+    public byte[] c;
 
     public final boolean equals(Object obj) {
-        if (obj instanceof lg7) {
-            return this.a.equals(((lg7) obj).a);
+        if (!(obj instanceof lg7)) {
+            return false;
         }
-        return false;
-    }
-
-    public final String toString() {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(this.d);
-        serializedData.writeInt32(0);
-        serializedData.writeString(this.a);
-        String[] strArr = this.b;
-        serializedData.writeInt32(strArr != null ? strArr.length : 0);
-        if (strArr != null) {
-            for (String str : strArr) {
-                serializedData.writeString(str);
-            }
-        }
-        serializedData.writeString(this.c);
-        return Utilities.f(serializedData.toByteArray());
+        lg7 lg7Var = (lg7) obj;
+        return this.a == lg7Var.a && this.b == lg7Var.b && Arrays.equals(this.c, lg7Var.c);
     }
 }

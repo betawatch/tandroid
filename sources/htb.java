@@ -1,40 +1,45 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class htb extends Drawable {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
+public final /* synthetic */ class htb implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ String c;
 
-    public htb(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public /* synthetic */ htb(boolean z, String str, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = str;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int max = Math.max(bounds.width(), bounds.height()) / 2;
-        int i = this.a;
-        int i2 = this.b;
-        canvas.drawCircle((bounds.centerX() - i) + i2, bounds.centerY(), max + i + i2, wtb.z);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        String str = this.c;
+        boolean z = this.b;
+        m1d m1dVar = (m1d) obj;
+        switch (b) {
+            case 0:
+                if (m1dVar != null && z && wtb.Dm.add(str)) {
+                    vtb vtbVar = wtb.I;
+                    utb i = vtbVar != null ? vtbVar.i(false) : null;
+                    if (i != null && str.equals(i.o)) {
+                        wtb.s1(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (m1dVar != null && z && wtb.Dm.add(str)) {
+                    vtb vtbVar2 = wtb.I;
+                    rtb rtbVar = vtbVar2 != null ? vtbVar2.j0 : null;
+                    if (rtbVar != null && str.equals(rtbVar.c)) {
+                        wtb.s1(true);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

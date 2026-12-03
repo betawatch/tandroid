@@ -7,16 +7,16 @@ import java.util.Iterator;
 import java.util.Map;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class fbf extends rga {
+public final class fbf extends sga {
     public final /* synthetic */ byte b = 1;
     public final AbstractMap c;
 
-    public fbf(ctf ctfVar, br2 br2Var) {
+    public fbf(ctf ctfVar, cr2 cr2Var) {
         super((byte) 1);
-        br2Var.getClass();
-        this.c = br2Var;
+        cr2Var.getClass();
+        this.c = cr2Var;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
@@ -46,12 +46,12 @@ public final class fbf extends rga {
         switch (b) {
             case 0:
                 try {
-                    return ((br2) ((e3) abstractMap).d).entrySet().contains(obj);
+                    return ((cr2) ((e3) abstractMap).d).entrySet().contains(obj);
                 } catch (ClassCastException | NullPointerException unused) {
                     return false;
                 }
             default:
-                return ((br2) abstractMap).containsKey(obj);
+                return ((cr2) abstractMap).containsKey(obj);
         }
     }
 
@@ -59,7 +59,7 @@ public final class fbf extends rga {
     public final boolean containsAll(Collection collection) {
         switch (this.b) {
             case 1:
-                return ((br2) this.c).keySet().containsAll(collection);
+                return ((cr2) this.c).keySet().containsAll(collection);
             default:
                 return super.containsAll(collection);
         }
@@ -69,7 +69,7 @@ public final class fbf extends rga {
     public final boolean equals(Object obj) {
         switch (this.b) {
             case 1:
-                return this == obj || ((br2) this.c).keySet().equals(obj);
+                return this == obj || ((cr2) this.c).keySet().equals(obj);
             default:
                 return super.equals(obj);
         }
@@ -79,7 +79,7 @@ public final class fbf extends rga {
     public final int hashCode() {
         switch (this.b) {
             case 1:
-                return ((br2) this.c).keySet().hashCode();
+                return ((cr2) this.c).keySet().hashCode();
             default:
                 return super.hashCode();
         }
@@ -93,7 +93,7 @@ public final class fbf extends rga {
             case 0:
                 return ((e3) abstractMap).isEmpty();
             default:
-                return ((br2) abstractMap).isEmpty();
+                return ((cr2) abstractMap).isEmpty();
         }
     }
 
@@ -105,7 +105,7 @@ public final class fbf extends rga {
             case 0:
                 return new d3((e3) abstractMap, (byte) 0);
             default:
-                return new oif(this, ((br2) abstractMap).entrySet().iterator());
+                return new oif(this, ((cr2) abstractMap).entrySet().iterator());
         }
     }
 
@@ -120,10 +120,10 @@ public final class fbf extends rga {
                     Map.Entry entry = (Map.Entry) obj;
                     entry.getClass();
                     Object key = entry.getKey();
-                    br2 br2Var = ((ctf) ((e3) abstractMap).e).c;
-                    br2Var.getClass();
+                    cr2 cr2Var = ((ctf) ((e3) abstractMap).e).c;
+                    cr2Var.getClass();
                     try {
-                        obj2 = br2Var.remove(key);
+                        obj2 = cr2Var.remove(key);
                     } catch (ClassCastException | NullPointerException unused) {
                         obj2 = null;
                     }
@@ -136,7 +136,7 @@ public final class fbf extends rga {
                 }
                 break;
             default:
-                Collection collection2 = (Collection) ((br2) abstractMap).remove(obj);
+                Collection collection2 = (Collection) ((cr2) abstractMap).remove(obj);
                 if (collection2 != null) {
                     int size = collection2.size();
                     collection2.clear();
@@ -149,7 +149,7 @@ public final class fbf extends rga {
         return true;
     }
 
-    @Override // rga, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // sga, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean removeAll(Collection collection) {
         switch (this.b) {
             case 0:
@@ -171,7 +171,7 @@ public final class fbf extends rga {
         }
     }
 
-    @Override // rga, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // sga, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean retainAll(Collection collection) {
         int ceil;
         switch (this.b) {
@@ -187,7 +187,7 @@ public final class fbf extends rga {
                         ceil = size < 1073741824 ? (int) Math.ceil(size / 0.75d) : ConnectionsManager.DEFAULT_DATACENTER_ID;
                     } else {
                         if (size < 0) {
-                            nf6.i(cn9.k(size, "expectedSize cannot be negative but was: "));
+                            pf6.i(ep9.j(size, "expectedSize cannot be negative but was: "));
                             return false;
                         }
                         ceil = size + 1;
@@ -217,9 +217,9 @@ public final class fbf extends rga {
         AbstractMap abstractMap = this.c;
         switch (b) {
             case 0:
-                return ((br2) ((e3) abstractMap).d).size();
+                return ((cr2) ((e3) abstractMap).d).size();
             default:
-                return ((br2) abstractMap).size();
+                return ((cr2) abstractMap).size();
         }
     }
 

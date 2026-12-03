@@ -1,29 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class xa6 {
-    public final ua6 a;
-    public final ajc b = new ajc(0.0f);
-    public final ajc c = new ajc(0.0f);
-    public final ajc d = new ajc(0.0f);
-    public final ajc e = new ajc(0.0f);
-    public final ajc f = new ajc(0.0f);
-    public final ajc g = new ajc(0.0f);
+import android.graphics.RectF;
 
-    public xa6(ya6 ya6Var, ua6 ua6Var) {
-        this.a = ua6Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class xa6 implements Comparable {
+    public final Object a;
+    public int b;
+    public final bjc c;
+    public final bjc d;
+    public final cjc e;
+    public final bjc f;
+    public boolean h = false;
+
+    public xa6(int i, Object obj, boolean z) {
+        this.a = obj;
+        this.b = i;
+        this.d = new bjc(z ? 1.0f : 0.0f);
+        this.c = new bjc(i);
+        this.e = new cjc();
+        this.f = new bjc(0.0f);
+        a(false);
     }
 
-    public final void a(int i, boolean z) {
-        ajc ajcVar = this.c;
-        ajc ajcVar2 = this.b;
-        if (z) {
-            ajcVar2.c = i;
-            ajcVar.c = i > 0 ? 1.0f : 0.0f;
-        } else {
-            ajcVar2.d(i);
-            ajcVar.d(i > 0 ? 1.0f : 0.0f);
+    public final void a(boolean z) {
+        this.c.c(z);
+        this.d.c(z);
+        this.e.c(z);
+        this.f.c(z);
+        Object obj = this.a;
+        if (obj instanceof cjc) {
+            ((cjc) obj).c(z);
         }
+    }
+
+    public final RectF b() {
+        cjc cjcVar = this.e;
+        RectF rectF = cjcVar.e;
+        rectF.set(cjcVar.a.a, cjcVar.b.a, cjcVar.c.a, cjcVar.d.a);
+        return rectF;
+    }
+
+    public final float c() {
+        return yze.a(this.d.a, 0.0f, 1.0f);
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.b, ((xa6) obj).b);
     }
 }

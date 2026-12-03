@@ -17,9 +17,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class oo9 extends jk9 implements otb, xrb, tk9 {
+public final class oo9 extends kk9 implements ptb, yrb, uk9 {
     public static final /* synthetic */ int N = 0;
     public final ImageReceiver E;
     public final Drawable F;
@@ -29,15 +29,15 @@ public final class oo9 extends jk9 implements otb, xrb, tk9 {
     public String J;
     public Drawable K;
     public int L;
-    public final sk9 M;
+    public final tk9 M;
     public final int n;
-    public final rtb r;
+    public final stb r;
     public final Paint s;
     public final Paint w;
     public final Paint x;
     public final TextPaint y;
 
-    public oo9(int i, rtb rtbVar, Context context) {
+    public oo9(int i, stb stbVar, Context context) {
         super(context);
         this.s = new Paint(1);
         this.w = new Paint(1);
@@ -45,41 +45,41 @@ public final class oo9 extends jk9 implements otb, xrb, tk9 {
         TextPaint textPaint = new TextPaint(1);
         this.y = textPaint;
         this.n = i;
-        this.r = rtbVar;
+        this.r = stbVar;
         setWillNotDraw(false);
-        textPaint.setTextSize(ol.M(15.0f));
+        textPaint.setTextSize(pl.M(15.0f));
         textPaint.setTextAlign(Paint.Align.CENTER);
         this.E = new ImageReceiver(this);
         this.F = getContext().getResources().getDrawable(R.drawable.msg_map).mutate();
-        f(ol.M(16.0f), ol.M(6.0f), ol.M(16.0f), ol.M(4.0f));
+        f(pl.M(16.0f), pl.M(6.0f), pl.M(16.0f), pl.M(4.0f));
         View view = new View(context);
         this.G = view;
-        view.setOnClickListener(new ws8(this, (byte) 10));
+        view.setOnClickListener(new xs8(this, (byte) 10));
         addView(view, sye.e(-1, -2, 51));
-        sk9 sk9Var = new sk9(context, rtbVar, new xt8(this, (byte) 9));
-        this.M = sk9Var;
-        addView(sk9Var.a, sye.e(-2, -2, 51));
+        tk9 tk9Var = new tk9(context, stbVar, new yt8(this, (byte) 9));
+        this.M = tk9Var;
+        addView(tk9Var.a, sye.e(-2, -2, 51));
         updateColors();
     }
 
     private TL_iv.pageBlockMap getMap() {
-        jl0 jl0Var = this.a;
-        if (jl0Var == null) {
+        kl0 kl0Var = this.a;
+        if (kl0Var == null) {
             return null;
         }
-        TL_iv.PageBlock pageBlock = jl0Var.b;
+        TL_iv.PageBlock pageBlock = kl0Var.b;
         if (pageBlock instanceof TL_iv.pageBlockMap) {
             return (TL_iv.pageBlockMap) pageBlock;
         }
         return null;
     }
 
-    @Override // tk9
+    @Override // uk9
     public final boolean a(int i, int i2) {
         return this.M.f(i, i2);
     }
 
-    @Override // otb
+    @Override // ptb
     public final void addColorKeys(HashSet hashSet) {
         hashSet.add(Integer.valueOf(wtb.gf));
         hashSet.add(Integer.valueOf(wtb.xe));
@@ -87,12 +87,12 @@ public final class oo9 extends jk9 implements otb, xrb, tk9 {
         hashSet.add(Integer.valueOf(wtb.G6));
     }
 
-    @Override // tk9
+    @Override // uk9
     public final void b() {
         this.M.i();
     }
 
-    @Override // jk9
+    @Override // kk9
     public final int d() {
         return 0;
     }
@@ -103,10 +103,10 @@ public final class oo9 extends jk9 implements otb, xrb, tk9 {
         this.M.c(canvas);
     }
 
-    public final void g(jl0 jl0Var, mo9 mo9Var) {
-        this.a = jl0Var;
+    public final void g(kl0 kl0Var, mo9 mo9Var) {
+        this.a = kl0Var;
         this.H = mo9Var;
-        c(jl0Var);
+        c(kl0Var);
         this.J = null;
         this.M.b();
         i();
@@ -114,13 +114,13 @@ public final class oo9 extends jk9 implements otb, xrb, tk9 {
         invalidate();
     }
 
-    @Override // tk9
-    public ml9 getCaptionEditText() {
+    @Override // uk9
+    public nl9 getCaptionEditText() {
         return this.M.a;
     }
 
-    @Override // tk9
-    public jl0 getRow() {
+    @Override // uk9
+    public kl0 getRow() {
         return this.a;
     }
 
@@ -137,7 +137,7 @@ public final class oo9 extends jk9 implements otb, xrb, tk9 {
         if (measuredWidth <= 0 || i <= 0) {
             return;
         }
-        float f = ol.p;
+        float f = pl.p;
         int i2 = (int) (measuredWidth / f);
         int i3 = (int) (i / f);
         String str = map.geo.lat + "_" + map.geo._long + "_" + i2 + "x" + i3;
@@ -145,17 +145,17 @@ public final class oo9 extends jk9 implements otb, xrb, tk9 {
             return;
         }
         this.J = str;
-        int i4 = yg7.s1(this.n).f3;
+        int i4 = ah7.s1(this.n).h3;
         this.I = i4;
         if (i4 == 2) {
-            imageReceiver.d0(cr5.p(a4d.b(map.geo, i2, i3, 15, Math.min(2, (int) Math.ceil(ol.p)))), null, null, null, null, 0);
+            imageReceiver.d0(er5.p(b4d.b(map.geo, i2, i3, 15, Math.min(2, (int) Math.ceil(pl.p)))), null, null, null, null, 0);
             return;
         }
         TLRPC.GeoPoint geoPoint = map.geo;
-        imageReceiver.e0(ol.f0(this.n, geoPoint.lat, geoPoint._long, i2, i3, true, 15, -1), null, null, null, 0L);
+        imageReceiver.e0(pl.f0(this.n, geoPoint.lat, geoPoint._long, i2, i3, true, 15, -1), null, null, null, 0L);
     }
 
-    @Override // xrb
+    @Override // yrb
     public final void k(ArrayList arrayList) {
         this.M.e(arrayList);
     }
@@ -177,7 +177,7 @@ public final class oo9 extends jk9 implements otb, xrb, tk9 {
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         Canvas canvas2;
-        yrb textSelectionHelper;
+        zrb textSelectionHelper;
         if (getMap() != null) {
             ImageReceiver imageReceiver = this.E;
             canvas2 = canvas;
@@ -186,8 +186,8 @@ public final class oo9 extends jk9 implements otb, xrb, tk9 {
             int s = (int) imageReceiver.s();
             Drawable drawable = this.F;
             if (drawable != null) {
-                int A = cq1.A(2, r, drawable);
-                int y = cq1.y(2, s, drawable);
+                int A = dq1.A(2, r, drawable);
+                int y = dq1.y(2, s, drawable);
                 drawable.setBounds(A, y, drawable.getIntrinsicWidth() + A, drawable.getIntrinsicHeight() + y);
                 drawable.draw(canvas2);
             }
@@ -244,28 +244,28 @@ public final class oo9 extends jk9 implements otb, xrb, tk9 {
         int max = Math.max(0, (size - paddingLeft) - paddingRight);
         TL_iv.pageBlockMap map = getMap();
         if (map == null || map.w <= 0 || map.h <= 0) {
-            this.L = (ol.M(200.0f) - getPaddingTop()) - getPaddingBottom();
+            this.L = (pl.M(200.0f) - getPaddingTop()) - getPaddingBottom();
         } else {
-            this.L = Math.max(Math.min((int) (((max - ol.M(32.0f)) * map.h) / map.w), ol.M(420.0f)), ol.M(120.0f));
+            this.L = Math.max(Math.min((int) (((max - pl.M(32.0f)) * map.h) / map.w), pl.M(420.0f)), pl.M(120.0f));
         }
         int h = this.M.h(paddingLeft, paddingRight, size);
         this.G.measure(View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.L, TLObject.FLAG_30));
         setMeasuredDimension(size, getPaddingBottom() + getPaddingTop() + this.L + h);
     }
 
-    @Override // otb
+    @Override // ptb
     public final void updateColors() {
         int i = wtb.gf;
-        rtb rtbVar = this.r;
-        this.s.setColor(wtb.v0(i, rtbVar));
-        this.w.setColor(wtb.v0(wtb.xe, rtbVar));
-        this.x.setColor(wtb.v0(wtb.lg, rtbVar));
+        stb stbVar = this.r;
+        this.s.setColor(wtb.v0(i, stbVar));
+        this.w.setColor(wtb.v0(wtb.xe, stbVar));
+        this.x.setColor(wtb.v0(wtb.lg, stbVar));
         int i2 = wtb.G6;
-        this.y.setColor(wtb.p1(0.5f, wtb.v0(i2, rtbVar)));
-        this.F.setColorFilter(new PorterDuffColorFilter(wtb.p1(0.5f, wtb.v0(i2, rtbVar)), PorterDuff.Mode.SRC_IN));
-        sk9 sk9Var = this.M;
-        if (sk9Var != null) {
-            sk9Var.a();
+        this.y.setColor(wtb.p1(0.5f, wtb.v0(i2, stbVar)));
+        this.F.setColorFilter(new PorterDuffColorFilter(wtb.p1(0.5f, wtb.v0(i2, stbVar)), PorterDuff.Mode.SRC_IN));
+        tk9 tk9Var = this.M;
+        if (tk9Var != null) {
+            tk9Var.a();
         }
     }
 }

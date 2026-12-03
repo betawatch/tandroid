@@ -1,12 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public abstract class u79 {
-    public static final s3 a;
+import java.io.Serializable;
 
-    static {
-        Integer num = oy5.a;
-        a = (num == null || num.intValue() >= 34) ? new qk8() : new wa4();
-    }
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class u79 extends v79 implements Serializable {
 }

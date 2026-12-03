@@ -1,34 +1,15 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class xk3 implements ValueAnimator.AnimatorUpdateListener {
-    public int a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ rl3 d;
-
-    public xk3(rl3 rl3Var, float f, boolean z, float f2) {
-        this.d = rl3Var;
-        this.b = f;
-        this.c = f2;
-        this.a = (int) f;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        ((Float) valueAnimator.getAnimatedValue()).getClass();
-        int S1 = (int) ol.S1(this.b, this.c, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-        int i = S1 - this.a;
-        this.a = S1;
-        rl3 rl3Var = this.d;
-        rl3Var.f0[0].a.scrollBy(0, i);
-        View view = rl3Var.fragmentView;
-        if (view != null) {
-            view.invalidate();
-        }
+public final class xk3 extends dm {
+    @Override // dm, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(pl.M(-2.0f), pl.M(1.0f));
+        super.draw(canvas);
+        canvas.restore();
     }
 }

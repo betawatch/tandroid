@@ -1,26 +1,173 @@
 // default package
 
-import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class zma extends noa {
-    public final /* synthetic */ toa h;
+public final class zma extends n7 {
+    public final /* synthetic */ uoa a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zma(toa toaVar, Context context) {
-        super(toaVar, context);
-        this.h = toaVar;
+    public zma(uoa uoaVar) {
+        this.a = uoaVar;
     }
 
-    @Override // rc9
-    public final void f() {
-        super.f();
-        toa toaVar = this.h;
-        nna P = toaVar.P(0);
-        if (P == null || P.n.getVisibility() != 0) {
+    @Override // n7
+    public final void g() {
+        this.a.q0.setTranslationX(((View) r2.getParent()).getMeasuredWidth() - r2.getRight());
+    }
+
+    @Override // n7
+    public final void h() {
+        uoa uoaVar = this.a;
+        oma omaVar = uoaVar.M0;
+        ImageView imageView = uoaVar.u0;
+        uoaVar.Y0 = false;
+        uoaVar.Z0 = null;
+        r7 r7Var = uoaVar.p0;
+        if (r7Var != null) {
+            r7Var.setVisibility(0);
+        }
+        if (imageView != null && uoaVar.W(0.0f) > 0.5f) {
+            imageView.setVisibility(0);
+        }
+        if (omaVar != null) {
+            omaVar.d.N(new e62((byte) 2));
+            omaVar.h = 0L;
+            omaVar.g(false);
+        }
+        cna cnaVar = uoaVar.W;
+        if (cnaVar != null) {
+            jw1 jw1Var = cnaVar.a;
+            tv1 tv1Var = jw1Var.nd;
+            if (tv1Var != null) {
+                tv1Var.h();
+            }
+            jw1Var.H3 = false;
+            jw1Var.r0 = false;
+            jw1Var.Oc(false);
+            jw1Var.qd();
+        }
+        uoaVar.X0 = false;
+        uoaVar.setSearchItemVisibility(0);
+        uoaVar.j0.G(null, true);
+        uoaVar.l0.G(null, true);
+        uoaVar.k0.G(null, true);
+        uoaVar.m0.F(null, true);
+        goa goaVar = uoaVar.V;
+        if (goaVar != null) {
+            goaVar.E(null, null);
+        }
+        uoaVar.V0(false);
+        o79 o79Var = uoaVar.v0;
+        if (o79Var != null) {
+            o79Var.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f).setDuration(320L).setInterpolator(k63.h).start();
+        }
+        if (uoaVar.C0) {
+            uoaVar.C0 = false;
+        } else {
+            uoaVar.E1(false);
+        }
+    }
+
+    @Override // n7
+    public final void i() {
+        uoa uoaVar = this.a;
+        uoaVar.Y0 = true;
+        oma omaVar = uoaVar.M0;
+        if (omaVar != null) {
+            omaVar.g((uoaVar.getSelectedTab() == 11 || uoaVar.getSelectedTab() == 12) && omaVar.a());
+        }
+        ImageView imageView = uoaVar.u0;
+        if (imageView != null) {
+            imageView.setVisibility(8);
+        }
+        r7 r7Var = uoaVar.p0;
+        if (r7Var != null) {
+            r7Var.setVisibility(8);
+        }
+        uoaVar.setSearchItemVisibility(8);
+        uoaVar.V0(true);
+        o79 o79Var = uoaVar.v0;
+        if (o79Var != null) {
+            o79Var.animate().scaleX(0.6f).scaleY(0.6f).alpha(0.0f).setDuration(320L).setInterpolator(k63.h).start();
+        }
+    }
+
+    @Override // n7
+    public final void k(EditTextBoldCursor editTextBoldCursor) {
+        cna cnaVar = this.a.W;
+        if (cnaVar != null) {
+            cnaVar.a.L7();
+        }
+    }
+
+    @Override // n7
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
+        goa goaVar;
+        String obj = editTextBoldCursor.getText().toString();
+        uoa uoaVar = this.a;
+        cna cnaVar = uoaVar.W;
+        if (cnaVar != null) {
+            jw1 jw1Var = cnaVar.a;
+            r7 r7Var = jw1Var.k0;
+            if (r7Var != null) {
+                jw1Var.I3 = obj;
+                r7Var.P(obj, false);
+            }
+            if (TextUtils.isEmpty(obj) && uoaVar.Z0 == null) {
+                jw1 jw1Var2 = cnaVar.a;
+                tv1 tv1Var = jw1Var2.nd;
+                if (tv1Var != null) {
+                    tv1Var.h();
+                }
+                jw1Var2.H3 = false;
+                jw1Var2.r0 = false;
+                jw1Var2.Oc(false);
+                jw1Var2.qd();
+            }
+        }
+        uoaVar.setSearchItemVisibility(8);
+        uoaVar.X0 = (obj.length() == 0 && uoaVar.Z0 == null) ? false : true;
+        uoaVar.post(new d1a(this, (byte) 27));
+        int i = uoaVar.n0[0].F;
+        if (i == 1) {
+            qna qnaVar = uoaVar.j0;
+            if (qnaVar != null) {
+                qnaVar.G(obj, true);
+                return;
+            }
             return;
         }
-        toaVar.L.f();
+        if (i == 3) {
+            qna qnaVar2 = uoaVar.l0;
+            if (qnaVar2 != null) {
+                qnaVar2.G(obj, true);
+                return;
+            }
+            return;
+        }
+        if (i == 4) {
+            qna qnaVar3 = uoaVar.k0;
+            if (qnaVar3 != null) {
+                qnaVar3.G(obj, true);
+                return;
+            }
+            return;
+        }
+        if (i == 7) {
+            nna nnaVar = uoaVar.m0;
+            if (nnaVar != null) {
+                nnaVar.F(obj, true);
+                return;
+            }
+            return;
+        }
+        if (i != 11 || (goaVar = uoaVar.V) == null) {
+            return;
+        }
+        goaVar.E(uoaVar.Z0, obj);
     }
 }

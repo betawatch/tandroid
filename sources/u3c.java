@@ -1,49 +1,104 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class u3c extends x6a {
-    public boolean f2;
-    public final /* synthetic */ v3c g2;
+public final class u3c extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public float b;
+    public boolean c;
+    public Object d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u3c(v3c v3cVar, v3c v3cVar2, Activity activity) {
-        super(v3cVar2, activity, false, null, 3, null);
-        this.g2 = v3cVar;
-        this.f2 = true;
+    public /* synthetic */ u3c(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    @Override // x6a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        int i2;
-        v3c v3cVar = this.g2;
-        i = ((e) v3cVar).currentAccount;
-        boolean z = false;
-        if (!TextUtils.isEmpty(xgc.h(i).f0)) {
-            gw6 mediaDataController = v3cVar.getMediaDataController();
-            i2 = ((e) v3cVar).currentAccount;
-            TLRPC.TL_messages_stickerSet o0 = mediaDataController.o0(xgc.h(i2).f0);
-            if ((o0 == null ? 0L : o0.set.id) == gw6.r0(document)) {
-                z = true;
-            }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = 1.0f;
+        switch (this.a) {
+            case 0:
+                float f2 = ((1.0f - this.b) * 0.2f) + 0.8f;
+                canvas.save();
+                canvas.scale(f2, f2, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f);
+                super.dispatchDraw(canvas);
+                canvas.restore();
+                if (isPressed()) {
+                    float f3 = this.b;
+                    if (f3 != 1.0f) {
+                        this.b = Utilities.i(f3 + 0.16f, 1.0f, 0.0f);
+                        invalidate();
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                boolean z = this.c;
+                float f4 = this.b;
+                if (z) {
+                    float f5 = f4 + 0.013333334f;
+                    this.b = f5;
+                    if (f5 > 1.0f) {
+                        this.c = false;
+                        this.b = 1.0f;
+                    } else {
+                        f = f5;
+                    }
+                } else {
+                    f = f4 - 0.013333334f;
+                    this.b = f;
+                    if (f < 0.0f) {
+                        this.c = true;
+                        this.b = 0.0f;
+                        f = 0.0f;
+                    }
+                }
+                ((TextView) this.d).setTranslationX(k63.f.getInterpolation(f) * pl.M(8.0f) * (qf6.a0 ? -1 : 1));
+                invalidate();
+                break;
         }
-        v3cVar.g0(l, z);
     }
 
-    @Override // x6a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.f2) {
-            this.f2 = false;
-            this.g2.f.r(null);
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        switch (this.a) {
+            case 0:
+                super.setPressed(z);
+                if (this.c != z) {
+                    this.c = z;
+                    invalidate();
+                    if (z && (valueAnimator = (ValueAnimator) this.d) != null) {
+                        valueAnimator.removeAllListeners();
+                        ((ValueAnimator) this.d).cancel();
+                    }
+                    if (!z) {
+                        float f = this.b;
+                        if (f != 0.0f) {
+                            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                            this.d = ofFloat;
+                            ofFloat.addUpdateListener(new t2c(this, (byte) 1));
+                            ((ValueAnimator) this.d).addListener(new kfb(this, (byte) 6));
+                            a10.o(5.0f, (ValueAnimator) this.d);
+                            ((ValueAnimator) this.d).setDuration(350L);
+                            ((ValueAnimator) this.d).start();
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                super.setPressed(z);
+                break;
         }
     }
 }

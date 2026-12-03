@@ -1,26 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class csa implements j4a {
-    @Override // j4a
+public final class csa extends oh0 {
+    public final int F;
+    public final er4 G;
+    public long H;
+    public boolean I;
+
+    public csa(h93 h93Var, n93 n93Var, er4 er4Var, int i, Object obj, long j, long j2, long j3, int i2, er4 er4Var2) {
+        super(h93Var, n93Var, er4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
+        this.F = i2;
+        this.G = er4Var2;
+    }
+
+    @Override // pe6
+    public final void a() {
+        u7b u7bVar = this.r;
+        bj2 bj2Var = this.y;
+        bj2Var.getClass();
+        int i = 0;
+        for (iy9 iy9Var : (iy9[]) bj2Var.c) {
+            if (iy9Var.I != 0) {
+                iy9Var.I = 0L;
+                iy9Var.C = true;
+            }
+        }
+        v7c R = bj2Var.R(this.F);
+        R.g(this.G);
+        try {
+            long open = u7bVar.open(this.b.b(this.H));
+            if (open != -1) {
+                open += this.H;
+            }
+            cd3 cd3Var = new cd3(u7bVar, this.H, open);
+            while (true) {
+                long j = this.H;
+                if (i == -1) {
+                    R.a(this.h, 1, (int) j, 0, null);
+                    boe.a(u7bVar);
+                    this.I = true;
+                    return;
+                }
+                this.H = j + i;
+                i = R.f(cd3Var, ConnectionsManager.DEFAULT_DATACENTER_ID, true);
+            }
+        } catch (Throwable th) {
+            boe.a(u7bVar);
+            throw th;
+        }
+    }
+
+    @Override // fq6
     public final boolean c() {
-        return true;
+        return this.I;
     }
 
-    @Override // j4a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // j4a
-    public final i4a e(long j) {
-        l4a l4aVar = new l4a(j, 0L);
-        return new i4a(l4aVar, l4aVar);
-    }
-
-    @Override // j4a
-    public final long h() {
-        return -9223372036854775807L;
+    @Override // pe6
+    public final void e() {
     }
 }

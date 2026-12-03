@@ -21,24 +21,24 @@ import java.util.concurrent.TimeUnit;
 import java.util.zip.ZipFile;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
 public class WidgetEngineService extends Service {
     public static volatile String b;
     public static String c;
-    public static final ThreadPoolExecutor d = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), new u30((byte) 11));
+    public static final ThreadPoolExecutor d = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), new v30((byte) 11));
     public static volatile boolean e;
     public static boolean f;
     public static volatile boolean h;
     public final n a = new n(this);
 
-    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
     public static final class Forked extends WidgetEngineService {
     }
 
     public static byte[] c(dzb dzbVar, String str) {
         if (str.contains("..") || str.startsWith("/")) {
-            nf6.i("Invalid bundle path");
+            pf6.i("Invalid bundle path");
             return null;
         }
         InputStream i = dzbVar.i("WidgetJS/".concat(str));
@@ -94,15 +94,22 @@ public class WidgetEngineService extends Service {
         return str.contains(":widgets");
     }
 
-    public static void e(String str) {
+    public static String e() {
+        return "Widget engine: libtwidget did not load: " + WidgetSandboxNative.loadError();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static native void exitNow(int i);
+
+    public static void f(String str) {
         SystemClock.uptimeMillis();
         if (!WidgetSandboxNative.available()) {
-            jnb.g("libtwidget is missing");
+            knb.g("libtwidget is missing");
             return;
         }
         ZipFile zipFile = new ZipFile(str);
         try {
-            f(new dzb(zipFile, (byte) 21));
+            g(new dzb(zipFile, (byte) 21));
             zipFile.close();
             String[] strArr = {"WidgetEngineBackend", "WidgetSandboxBackend", "WidgetSandboxIntl", "WidgetPng", "IWidgetEngine$Stub", "IWidgetEngineCallback$Stub$Proxy"};
             for (int i = 0; i < 6; i++) {
@@ -116,9 +123,9 @@ public class WidgetEngineService extends Service {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static native void exitNow(int i);
+    public static native void fileGate(IBinder iBinder);
 
-    public static synchronized String f(dzb dzbVar) {
+    public static synchronized String g(dzb dzbVar) {
         String[] strArr;
         int i;
         dzb dzbVar2 = dzbVar;
@@ -131,7 +138,7 @@ public class WidgetEngineService extends Service {
                 try {
                     InputStream i2 = dzbVar2.i("manifest.txt");
                     try {
-                        String a = o7d.a(i2);
+                        String a = p7d.a(i2);
                         i2.close();
                         String[] split = a.split("\n");
                         int length = split.length;
@@ -204,13 +211,13 @@ public class WidgetEngineService extends Service {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static native void fileGate(IBinder iBinder);
-
     private static native int installSeccomp(boolean z, boolean z2, boolean z3, int i);
 
     @Override // android.app.Service
     public final IBinder onBind(Intent intent) {
+        if (!WidgetSandboxNative.available()) {
+            return this.a;
+        }
         boolean z = Build.VERSION.SDK_INT < 29 || intent.getBooleanExtra("shared", true);
         AssetManager assets = getAssets();
         synchronized (WidgetEngineService.class) {
@@ -221,7 +228,7 @@ public class WidgetEngineService extends Service {
                 cpd.a();
                 d.prestartCoreThread();
                 try {
-                    f(new dzb(assets, (byte) 22));
+                    g(new dzb(assets, (byte) 22));
                 } catch (RuntimeException e2) {
                     Log.e("WidgetEngine", "bundles", e2);
                 }
@@ -250,11 +257,10 @@ public class WidgetEngineService extends Service {
     public final void onCreate() {
         super.onCreate();
         SystemClock.uptimeMillis();
-        if (WidgetSandboxNative.available()) {
-            SystemClock.uptimeMillis();
-        } else {
-            jnb.g("libtwidget is missing");
+        if (!WidgetSandboxNative.available()) {
+            Log.e("WidgetEngine", e());
         }
+        SystemClock.uptimeMillis();
     }
 
     @Override // android.app.Service

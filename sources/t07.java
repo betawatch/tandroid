@@ -1,49 +1,23 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class t07 {
-    public final n27 a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final s07 e;
-    public final Bundle f;
+public interface t07 {
+    void a(int i, uea ueaVar);
 
-    public t07(n27 n27Var, int i, int i2, boolean z, s07 s07Var, Bundle bundle) {
-        this.a = n27Var;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = s07Var;
-        this.f = bundle;
-    }
+    void b(int i);
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof t07)) {
-            return false;
-        }
-        if (this == obj) {
-            return true;
-        }
-        t07 t07Var = (t07) obj;
-        s07 s07Var = t07Var.e;
-        s07 s07Var2 = this.e;
-        return (s07Var2 == null && s07Var == null) ? this.a.equals(t07Var.a) : Objects.equals(s07Var2, s07Var);
-    }
+    void c(int i, int i2, int i3);
 
-    public final int hashCode() {
-        return Objects.hash(this.e, this.a);
-    }
+    void d(int i, s66 s66Var);
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("ControllerInfo {pkg=");
-        n27 n27Var = this.a;
-        sb.append(n27Var.a.a);
-        sb.append(", uid=");
-        return cn9.l(sb, n27Var.a.c, "}");
-    }
+    void e();
+
+    void f(int i, fl8 fl8Var);
+
+    void g(int i, tfa tfaVar);
+
+    void h(int i, ql8 ql8Var, fl8 fl8Var, boolean z, boolean z2);
+
+    void i(int i, qfa qfaVar, boolean z, boolean z2, int i2);
 }

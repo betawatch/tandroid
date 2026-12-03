@@ -1,139 +1,81 @@
 // default package
 
-import android.database.Cursor;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import android.widget.Filter;
-import android.widget.Filterable;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
+import android.database.DataSetObserver;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public abstract class u63 extends BaseAdapter implements Filterable {
-    public boolean a;
-    public boolean b;
-    public Cursor c;
-    public int d;
-    public s63 e;
-    public t63 f;
-    public v63 h;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class u63 extends DataSetObserver {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public abstract void a(View view, Cursor cursor);
+    public /* synthetic */ u63(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
-    public void b(Cursor cursor) {
-        Cursor cursor2 = this.c;
-        if (cursor == cursor2) {
-            cursor2 = null;
-        } else {
-            if (cursor2 != null) {
-                s63 s63Var = this.e;
-                if (s63Var != null) {
-                    cursor2.unregisterContentObserver(s63Var);
+    @Override // android.database.DataSetObserver
+    public final void onChanged() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                clb clbVar = (clb) obj;
+                clbVar.a = true;
+                clbVar.notifyDataSetChanged();
+                break;
+            case 1:
+                rb6 rb6Var = (rb6) obj;
+                if (rb6Var.P.isShowing()) {
+                    rb6Var.h();
+                    break;
                 }
-                t63 t63Var = this.f;
-                if (t63Var != null) {
-                    cursor2.unregisterDataSetObserver(t63Var);
+                break;
+            case 2:
+                ix8 ix8Var = (ix8) obj;
+                ProfileActivity profileActivity = ix8Var.n;
+                int realCount = profileActivity.o0.getRealCount();
+                if (profileActivity.B0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.N.F) {
+                    profileActivity.B0 = (byte) 1;
                 }
-            }
-            this.c = cursor;
-            if (cursor != null) {
-                s63 s63Var2 = this.e;
-                if (s63Var2 != null) {
-                    cursor.registerContentObserver(s63Var2);
+                ix8Var.a(false);
+                ix8Var.b(1.0f);
+                if (profileActivity.r0 != null) {
+                    if (!profileActivity.T0.y()) {
+                        ix8Var.c();
+                        break;
+                    } else {
+                        pl.f3(new rj8(ix8Var, (byte) 15), 500L);
+                        break;
+                    }
                 }
-                t63 t63Var2 = this.f;
-                if (t63Var2 != null) {
-                    cursor.registerDataSetObserver(t63Var2);
-                }
-                this.d = cursor.getColumnIndexOrThrow("_id");
-                this.a = true;
-                notifyDataSetChanged();
-            } else {
-                this.d = -1;
-                this.a = false;
-                notifyDataSetInvalidated();
-            }
-        }
-        if (cursor2 != null) {
-            cursor2.close();
+                break;
+            default:
+                ((goc) obj).f();
+                break;
         }
     }
 
-    public abstract String c(Cursor cursor);
-
-    @Override // android.widget.Adapter
-    public final int getCount() {
-        Cursor cursor;
-        if (!this.a || (cursor = this.c) == null) {
-            return 0;
+    @Override // android.database.DataSetObserver
+    public final void onInvalidated() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                clb clbVar = (clb) obj;
+                clbVar.a = false;
+                clbVar.notifyDataSetInvalidated();
+                break;
+            case 1:
+                ((rb6) obj).dismiss();
+                break;
+            case 2:
+            default:
+                super.onInvalidated();
+                break;
+            case 3:
+                ((goc) obj).f();
+                break;
         }
-        return cursor.getCount();
-    }
-
-    @Override // android.widget.BaseAdapter, android.widget.SpinnerAdapter
-    public View getDropDownView(int i, View view, ViewGroup viewGroup) {
-        if (!this.a) {
-            return null;
-        }
-        this.c.moveToPosition(i);
-        if (view == null) {
-            blb blbVar = (blb) this;
-            view = blbVar.s.inflate(blbVar.r, viewGroup, false);
-        }
-        a(view, this.c);
-        return view;
-    }
-
-    @Override // android.widget.Filterable
-    public final Filter getFilter() {
-        v63 v63Var = this.h;
-        if (v63Var != null) {
-            return v63Var;
-        }
-        v63 v63Var2 = new v63();
-        v63Var2.a = this;
-        this.h = v63Var2;
-        return v63Var2;
-    }
-
-    @Override // android.widget.Adapter
-    public final Object getItem(int i) {
-        Cursor cursor;
-        if (!this.a || (cursor = this.c) == null) {
-            return null;
-        }
-        cursor.moveToPosition(i);
-        return this.c;
-    }
-
-    @Override // android.widget.Adapter
-    public final long getItemId(int i) {
-        Cursor cursor;
-        if (this.a && (cursor = this.c) != null && cursor.moveToPosition(i)) {
-            return this.c.getLong(this.d);
-        }
-        return 0L;
-    }
-
-    @Override // android.widget.Adapter
-    public View getView(int i, View view, ViewGroup viewGroup) {
-        if (!this.a) {
-            jnb.g("this should only be called when the cursor is valid");
-            return null;
-        }
-        if (!this.c.moveToPosition(i)) {
-            jnb.g(cn9.k(i, "couldn't move cursor to position "));
-            return null;
-        }
-        if (view == null) {
-            blb blbVar = (blb) this;
-            view = blbVar.s.inflate(blbVar.n, viewGroup, false);
-            view.setTag(new alb(view));
-            ((ImageView) view.findViewById(R.id.edit_query)).setImageResource(blbVar.F);
-        }
-        a(view, this.c);
-        return view;
     }
 }

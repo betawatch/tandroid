@@ -1,97 +1,118 @@
 // default package
 
+import android.os.Bundle;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s36 implements pic {
-    public final /* synthetic */ byte a;
+public final /* synthetic */ class s36 implements Runnable {
+    public final /* synthetic */ byte a = 1;
     public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ nk5 c;
-    public final /* synthetic */ Long d;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ TLRPC.TL_error f;
+    public final /* synthetic */ pk5 h;
 
-    public /* synthetic */ s36(LaunchActivity launchActivity, nk5 nk5Var, Long l, byte b) {
-        this.a = b;
+    public /* synthetic */ s36(LaunchActivity launchActivity, TLObject tLObject, int i, String str, TLRPC.TL_error tL_error, pk5 pk5Var) {
         this.b = launchActivity;
-        this.c = nk5Var;
-        this.d = l;
+        this.c = tLObject;
+        this.d = i;
+        this.e = str;
+        this.f = tL_error;
+        this.h = pk5Var;
     }
 
-    @Override // pic
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        c41 b0;
+        int i;
+        int i2;
         byte b = this.a;
-        Long l = this.d;
-        nk5 nk5Var = this.c;
-        LaunchActivity launchActivity = this.b;
-        TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
+        pk5 pk5Var = this.h;
+        TLRPC.TL_error tL_error = this.f;
+        String str = this.e;
+        TLObject tLObject = this.c;
         switch (b) {
             case 0:
-                String str = LaunchActivity.C1;
-                try {
-                    nk5Var.run();
-                } catch (Exception e) {
-                    ue4.g(e, true);
+                String str2 = LaunchActivity.C1;
+                if (tL_error != null) {
+                    e S = LaunchActivity.S();
+                    if (S != null) {
+                        if ("STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
+                            b0 = c41.b0(S);
+                            i = R.raw.fire_on;
+                            i2 = 2131743519;
+                        } else {
+                            b0 = c41.b0(S);
+                            i = R.raw.error;
+                            i2 = 2131743520;
+                        }
+                        zt2.v(null, i2, b0, i, 36);
+                    }
+                } else if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
+                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+                    LaunchActivity launchActivity = this.b;
+                    ah7.s1(launchActivity.P).k4(tL_payments_uniqueStarGift.users, false);
+                    ah7.s1(launchActivity.P).d4(tL_payments_uniqueStarGift.chats, false);
+                    e S2 = LaunchActivity.S();
+                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
+                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                        q0b q0bVar = new q0b(launchActivity, this.d, 0L, null, null);
+                        q0bVar.h2(str, (TL_stars.TL_starGiftUnique) starGift, null);
+                        if (S2 == null) {
+                            q0bVar.show();
+                        } else if (S2.getLastStoryViewer() == null || !S2.getLastStoryViewer().K0) {
+                            S2.showDialog(q0bVar);
+                        } else {
+                            S2.getLastStoryViewer().t(q0bVar);
+                        }
+                    }
                 }
-                e Q = LaunchActivity.Q();
-                if (storyItem != null) {
-                    if (!(storyItem instanceof TL_stories.TL_storyItemDeleted)) {
-                        if (Q != null) {
-                            storyItem.dialogId = l.longValue();
-                            gib createOverlayStoryViewer = Q.createOverlayStoryViewer();
-                            createOverlayStoryViewer.z();
-                            createOverlayStoryViewer.J(launchActivity, storyItem, null);
-                            break;
-                        }
-                    } else {
-                        b41 Y = b41.Y();
-                        if (Y != null) {
-                            wt2.v(null, 2131744246, Y, R.raw.story_bomb1, 36);
-                            break;
-                        }
-                    }
-                } else {
-                    b41 Y2 = b41.Y();
-                    if (Y2 != null) {
-                        wt2.v(null, 2131744246, Y2, R.raw.story_bomb2, 36);
-                        break;
-                    }
+                try {
+                    pk5Var.run();
+                    break;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
                 }
                 break;
             default:
-                String str2 = LaunchActivity.C1;
-                try {
-                    nk5Var.run();
-                } catch (Exception e2) {
-                    ue4.g(e2, true);
-                }
-                e Q2 = LaunchActivity.Q();
-                if (storyItem != null) {
-                    if (!(storyItem instanceof TL_stories.TL_storyItemDeleted)) {
-                        if (Q2 != null) {
-                            storyItem.dialogId = l.longValue();
-                            gib createOverlayStoryViewer2 = Q2.createOverlayStoryViewer();
-                            createOverlayStoryViewer2.z();
-                            createOverlayStoryViewer2.J(launchActivity, storyItem, null);
-                            break;
-                        }
-                    } else {
-                        b41 Y3 = b41.Y();
-                        if (Y3 != null) {
-                            wt2.v(null, 2131744246, Y3, R.raw.story_bomb1, 36);
-                            break;
-                        }
-                    }
+                String str3 = LaunchActivity.C1;
+                boolean z = tLObject instanceof TLRPC.User;
+                LaunchActivity launchActivity2 = this.b;
+                if (z) {
+                    TLRPC.User user = (TLRPC.User) tLObject;
+                    ah7.s1(this.d).j4(user, false, false);
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("user_id", user.id);
+                    launchActivity2.t0(new cw1(bundle));
                 } else {
-                    b41 Y4 = b41.Y();
-                    if (Y4 != null) {
-                        wt2.v(null, 2131744246, Y4, R.raw.story_bomb2, 36);
-                        break;
-                    }
+                    StringBuilder p = op8.p("cant import contact token. token=", str, " err=");
+                    p.append(tL_error == null ? null : tL_error.text);
+                    ve4.d(p.toString());
+                    zzb.x(null, 2131747852, c41.b0((e) a10.g(1, launchActivity2.e0)), null);
                 }
-                break;
+                try {
+                    pk5Var.run();
+                    break;
+                } catch (Exception e2) {
+                    ve4.g(e2, true);
+                }
         }
+    }
+
+    public /* synthetic */ s36(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, String str, pk5 pk5Var) {
+        this.b = launchActivity;
+        this.f = tL_error;
+        this.c = tLObject;
+        this.d = i;
+        this.e = str;
+        this.h = pk5Var;
     }
 }

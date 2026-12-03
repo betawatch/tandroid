@@ -135,7 +135,7 @@ public final class u2e implements d6e {
         Field b2;
         Field b3;
         if (!(n5eVar instanceof n5e)) {
-            qkc.c();
+            rkc.c();
             return null;
         }
         o5e o5eVar = n5eVar.b;
@@ -175,8 +175,8 @@ public final class u2e implements d6e {
                         iArr = iArr2;
                         ysdVar = ysdVar2;
                         Field field = o5eVar.x;
-                        bgc bgcVar = cbe.d;
-                        int objectFieldOffset = (int) bgcVar.a.objectFieldOffset(field);
+                        cgc cgcVar = cbe.d;
+                        int objectFieldOffset = (int) cgcVar.a.objectFieldOffset(field);
                         if ((o5eVar.d & 1) == i18 && o5eVar.u <= ysd.d.a) {
                             int i20 = (o5eVar.w / 32) + (o5eVar.f << 1);
                             Object obj2 = objArr2[i20];
@@ -186,7 +186,7 @@ public final class u2e implements d6e {
                                 b = o5e.b(cls, (String) obj2);
                                 objArr2[i20] = b;
                             }
-                            i5 = (int) bgcVar.a.objectFieldOffset(b);
+                            i5 = (int) cgcVar.a.objectFieldOffset(b);
                             i6 = o5eVar.w % 32;
                             i4 = objectFieldOffset;
                             iArr[i15] = o5eVar.s;
@@ -249,10 +249,10 @@ public final class u2e implements d6e {
                             b2 = o5e.b(cls, (String) obj7);
                             objArr2[i27] = b2;
                         }
-                        bgc bgcVar2 = cbe.d;
+                        cgc cgcVar2 = cbe.d;
                         iArr = iArr2;
                         ysdVar = ysdVar2;
-                        int objectFieldOffset2 = (int) bgcVar2.a.objectFieldOffset(b2);
+                        int objectFieldOffset2 = (int) cgcVar2.a.objectFieldOffset(b2);
                         int i28 = (o5eVar.v << 1) + 1;
                         Object obj8 = objArr2[i28];
                         if (obj8 instanceof Field) {
@@ -261,7 +261,7 @@ public final class u2e implements d6e {
                             b3 = o5e.b(cls, (String) obj8);
                             objArr2[i28] = b3;
                         }
-                        i5 = (int) bgcVar2.a.objectFieldOffset(b3);
+                        i5 = (int) cgcVar2.a.objectFieldOffset(b3);
                         i4 = objectFieldOffset2;
                     }
                     i6 = 0;
@@ -654,8 +654,8 @@ public final class u2e implements d6e {
                     if (!r(i2, eudVar2)) {
                         break;
                     } else {
-                        bgc bgcVar = cbe.d;
-                        bgcVar.m(eudVar3, j, bgcVar.A(eudVar2, j));
+                        cgc cgcVar = cbe.d;
+                        cgcVar.m(eudVar3, j, cgcVar.A(eudVar2, j));
                         x(eudVar3, i2);
                         break;
                     }
@@ -664,8 +664,8 @@ public final class u2e implements d6e {
                     if (!r(i2, eudVar2)) {
                         break;
                     } else {
-                        bgc bgcVar2 = cbe.d;
-                        bgcVar2.n(eudVar3, j, bgcVar2.z(j, eudVar2));
+                        cgc cgcVar2 = cbe.d;
+                        cgcVar2.n(eudVar3, j, cgcVar2.z(j, eudVar2));
                         x(eudVar3, i2);
                         break;
                     }
@@ -720,8 +720,8 @@ public final class u2e implements d6e {
                     if (!r(i2, eudVar2)) {
                         break;
                     } else {
-                        bgc bgcVar3 = cbe.d;
-                        bgcVar3.o(eudVar3, j, bgcVar3.y(j, eudVar2));
+                        cgc cgcVar3 = cbe.d;
+                        cgcVar3.o(eudVar3, j, cgcVar3.y(j, eudVar2));
                         x(eudVar3, i2);
                         break;
                     }
@@ -814,7 +814,7 @@ public final class u2e implements d6e {
                 case 27:
                 case 28:
                 case 29:
-                case ds7.S /* 30 */:
+                case es7.S /* 30 */:
                 case 31:
                 case 32:
                 case 33:
@@ -845,15 +845,15 @@ public final class u2e implements d6e {
                     cbe.d(j, eudVar, g1e.a(l, l2));
                     eudVar3 = eudVar;
                     break;
-                case ds7.n0 /* 51 */:
-                case ds7.o0 /* 52 */:
-                case ds7.p0 /* 53 */:
-                case ds7.q0 /* 54 */:
-                case ds7.r0 /* 55 */:
+                case es7.n0 /* 51 */:
+                case es7.o0 /* 52 */:
+                case es7.p0 /* 53 */:
+                case es7.q0 /* 54 */:
+                case es7.r0 /* 55 */:
                 case 56:
-                case ds7.t0 /* 57 */:
-                case ds7.u0 /* 58 */:
-                case ds7.v0 /* 59 */:
+                case es7.t0 /* 57 */:
+                case es7.u0 /* 58 */:
+                case es7.v0 /* 59 */:
                     if (q(i3, i2, eudVar2)) {
                         cbe.d(j, eudVar, cbe.l(j, eudVar2));
                         i = iArr[i2 + 2];
@@ -861,18 +861,18 @@ public final class u2e implements d6e {
                     }
                     eudVar3 = eudVar;
                     break;
-                case ds7.w0 /* 60 */:
-                case ds7.E0 /* 68 */:
+                case es7.w0 /* 60 */:
+                case es7.E0 /* 68 */:
                     y(eudVar, eudVar2, i2);
                     eudVar3 = eudVar;
                     break;
-                case ds7.x0 /* 61 */:
-                case ds7.y0 /* 62 */:
-                case ds7.z0 /* 63 */:
+                case es7.x0 /* 61 */:
+                case es7.y0 /* 62 */:
+                case es7.z0 /* 63 */:
                 case 64:
                 case 65:
-                case ds7.C0 /* 66 */:
-                case ds7.D0 /* 67 */:
+                case es7.C0 /* 66 */:
+                case es7.D0 /* 67 */:
                     if (q(i3, i2, eudVar2)) {
                         cbe.d(j, eudVar, cbe.l(j, eudVar2));
                         i = iArr[i2 + 2];
@@ -995,7 +995,7 @@ public final class u2e implements d6e {
                 case 27:
                 case 28:
                 case 29:
-                case ds7.S /* 30 */:
+                case es7.S /* 30 */:
                 case 31:
                 case 32:
                 case 33:
@@ -1039,7 +1039,7 @@ public final class u2e implements d6e {
                 case 17:
                     l = cbe.l(j, eudVar);
                     break;
-                case ds7.n0 /* 51 */:
+                case es7.n0 /* 51 */:
                     if (q(i5, i4, eudVar)) {
                         i = i3 * 53;
                         k = Double.doubleToLongBits(((Double) cbe.l(j, eudVar)).doubleValue());
@@ -1049,7 +1049,7 @@ public final class u2e implements d6e {
                     } else {
                         break;
                     }
-                case ds7.o0 /* 52 */:
+                case es7.o0 /* 52 */:
                     if (q(i5, i4, eudVar)) {
                         i = i3 * 53;
                         floatToIntBits = Float.floatToIntBits(((Float) cbe.l(j, eudVar)).floatValue());
@@ -1058,7 +1058,7 @@ public final class u2e implements d6e {
                     } else {
                         break;
                     }
-                case ds7.p0 /* 53 */:
+                case es7.p0 /* 53 */:
                     if (!q(i5, i4, eudVar)) {
                         break;
                     }
@@ -1067,7 +1067,7 @@ public final class u2e implements d6e {
                     floatToIntBits = nud.b(k);
                     i3 = floatToIntBits + i;
                     break;
-                case ds7.q0 /* 54 */:
+                case es7.q0 /* 54 */:
                     if (!q(i5, i4, eudVar)) {
                         break;
                     }
@@ -1076,7 +1076,7 @@ public final class u2e implements d6e {
                     floatToIntBits = nud.b(k);
                     i3 = floatToIntBits + i;
                     break;
-                case ds7.r0 /* 55 */:
+                case es7.r0 /* 55 */:
                     if (!q(i5, i4, eudVar)) {
                         break;
                     }
@@ -1093,7 +1093,7 @@ public final class u2e implements d6e {
                     floatToIntBits = nud.b(k);
                     i3 = floatToIntBits + i;
                     break;
-                case ds7.t0 /* 57 */:
+                case es7.t0 /* 57 */:
                     if (!q(i5, i4, eudVar)) {
                         break;
                     }
@@ -1101,7 +1101,7 @@ public final class u2e implements d6e {
                     floatToIntBits = A(j, eudVar);
                     i3 = floatToIntBits + i;
                     break;
-                case ds7.u0 /* 58 */:
+                case es7.u0 /* 58 */:
                     if (q(i5, i4, eudVar)) {
                         i2 = i3 * 53;
                         boolean booleanValue = ((Boolean) cbe.l(j, eudVar)).booleanValue();
@@ -1110,7 +1110,7 @@ public final class u2e implements d6e {
                     } else {
                         break;
                     }
-                case ds7.v0 /* 59 */:
+                case es7.v0 /* 59 */:
                     if (!q(i5, i4, eudVar)) {
                         break;
                     }
@@ -1118,7 +1118,7 @@ public final class u2e implements d6e {
                     floatToIntBits = ((String) cbe.l(j, eudVar)).hashCode();
                     i3 = floatToIntBits + i;
                     break;
-                case ds7.w0 /* 60 */:
+                case es7.w0 /* 60 */:
                     if (!q(i5, i4, eudVar)) {
                         break;
                     }
@@ -1127,7 +1127,7 @@ public final class u2e implements d6e {
                     floatToIntBits = l2.hashCode();
                     i3 = floatToIntBits + i;
                     break;
-                case ds7.x0 /* 61 */:
+                case es7.x0 /* 61 */:
                     if (!q(i5, i4, eudVar)) {
                         break;
                     }
@@ -1136,7 +1136,7 @@ public final class u2e implements d6e {
                     floatToIntBits = l2.hashCode();
                     i3 = floatToIntBits + i;
                     break;
-                case ds7.y0 /* 62 */:
+                case es7.y0 /* 62 */:
                     if (!q(i5, i4, eudVar)) {
                         break;
                     }
@@ -1144,7 +1144,7 @@ public final class u2e implements d6e {
                     floatToIntBits = A(j, eudVar);
                     i3 = floatToIntBits + i;
                     break;
-                case ds7.z0 /* 63 */:
+                case es7.z0 /* 63 */:
                     if (!q(i5, i4, eudVar)) {
                         break;
                     }
@@ -1169,7 +1169,7 @@ public final class u2e implements d6e {
                     floatToIntBits = nud.b(k);
                     i3 = floatToIntBits + i;
                     break;
-                case ds7.C0 /* 66 */:
+                case es7.C0 /* 66 */:
                     if (!q(i5, i4, eudVar)) {
                         break;
                     }
@@ -1177,7 +1177,7 @@ public final class u2e implements d6e {
                     floatToIntBits = A(j, eudVar);
                     i3 = floatToIntBits + i;
                     break;
-                case ds7.D0 /* 67 */:
+                case es7.D0 /* 67 */:
                     if (!q(i5, i4, eudVar)) {
                         break;
                     }
@@ -1186,7 +1186,7 @@ public final class u2e implements d6e {
                     floatToIntBits = nud.b(k);
                     i3 = floatToIntBits + i;
                     break;
-                case ds7.E0 /* 68 */:
+                case es7.E0 /* 68 */:
                     if (!q(i5, i4, eudVar)) {
                         break;
                     }
@@ -1335,7 +1335,7 @@ public final class u2e implements d6e {
                         break;
                     case 7:
                         if (z(eudVar, eudVar2, i)) {
-                            bgc bgcVar = cbe.d;
+                            cgc cgcVar = cbe.d;
                             break;
                         }
                         z = false;
@@ -1412,7 +1412,7 @@ public final class u2e implements d6e {
                     case 27:
                     case 28:
                     case 29:
-                    case ds7.S /* 30 */:
+                    case es7.S /* 30 */:
                     case 31:
                     case 32:
                     case 33:
@@ -1435,24 +1435,24 @@ public final class u2e implements d6e {
                     case 50:
                         z = o6e.c(cbe.l(j, eudVar), cbe.l(j, eudVar2));
                         break;
-                    case ds7.n0 /* 51 */:
-                    case ds7.o0 /* 52 */:
-                    case ds7.p0 /* 53 */:
-                    case ds7.q0 /* 54 */:
-                    case ds7.r0 /* 55 */:
+                    case es7.n0 /* 51 */:
+                    case es7.o0 /* 52 */:
+                    case es7.p0 /* 53 */:
+                    case es7.q0 /* 54 */:
+                    case es7.r0 /* 55 */:
                     case 56:
-                    case ds7.t0 /* 57 */:
-                    case ds7.u0 /* 58 */:
-                    case ds7.v0 /* 59 */:
-                    case ds7.w0 /* 60 */:
-                    case ds7.x0 /* 61 */:
-                    case ds7.y0 /* 62 */:
-                    case ds7.z0 /* 63 */:
+                    case es7.t0 /* 57 */:
+                    case es7.u0 /* 58 */:
+                    case es7.v0 /* 59 */:
+                    case es7.w0 /* 60 */:
+                    case es7.x0 /* 61 */:
+                    case es7.y0 /* 62 */:
+                    case es7.z0 /* 63 */:
                     case 64:
                     case 65:
-                    case ds7.C0 /* 66 */:
-                    case ds7.D0 /* 67 */:
-                    case ds7.E0 /* 68 */:
+                    case es7.C0 /* 66 */:
+                    case es7.D0 /* 67 */:
+                    case es7.E0 /* 68 */:
                         long j2 = iArr[i + 2] & 1048575;
                         if (cbe.j(j2, eudVar) == cbe.j(j2, eudVar2)) {
                             break;
@@ -1579,7 +1579,7 @@ public final class u2e implements d6e {
         long j2 = this.a[i8 + 2] & 1048575;
         Unsafe unsafe = o;
         switch (i7) {
-            case ds7.n0 /* 51 */:
+            case es7.n0 /* 51 */:
                 i9 = i;
                 if (i5 != 1) {
                     return i9;
@@ -1589,7 +1589,7 @@ public final class u2e implements d6e {
                 e = i9 + 8;
                 unsafe.putInt(obj, j2, i4);
                 return e;
-            case ds7.o0 /* 52 */:
+            case es7.o0 /* 52 */:
                 i10 = i;
                 if (i5 != 5) {
                     return i10;
@@ -1599,8 +1599,8 @@ public final class u2e implements d6e {
                 e = i10 + 4;
                 unsafe.putInt(obj, j2, i4);
                 return e;
-            case ds7.p0 /* 53 */:
-            case ds7.q0 /* 54 */:
+            case es7.p0 /* 53 */:
+            case es7.q0 /* 54 */:
                 if (i5 != 0) {
                     return i;
                 }
@@ -1609,8 +1609,8 @@ public final class u2e implements d6e {
                 unsafe.putObject(obj, j, valueOf3);
                 unsafe.putInt(obj, j2, i4);
                 return e;
-            case ds7.r0 /* 55 */:
-            case ds7.y0 /* 62 */:
+            case es7.r0 /* 55 */:
+            case es7.y0 /* 62 */:
                 if (i5 != 0) {
                     return i;
                 }
@@ -1630,7 +1630,7 @@ public final class u2e implements d6e {
                 e = i9 + 8;
                 unsafe.putInt(obj, j2, i4);
                 return e;
-            case ds7.t0 /* 57 */:
+            case es7.t0 /* 57 */:
             case 64:
                 i10 = i;
                 if (i5 != 5) {
@@ -1641,7 +1641,7 @@ public final class u2e implements d6e {
                 e = i10 + 4;
                 unsafe.putInt(obj, j2, i4);
                 return e;
-            case ds7.u0 /* 58 */:
+            case es7.u0 /* 58 */:
                 if (i5 != 0) {
                     return i;
                 }
@@ -1650,7 +1650,7 @@ public final class u2e implements d6e {
                 unsafe.putObject(obj, j, valueOf3);
                 unsafe.putInt(obj, j2, i4);
                 return e;
-            case ds7.v0 /* 59 */:
+            case es7.v0 /* 59 */:
                 if (i5 != 2) {
                     return i;
                 }
@@ -1672,7 +1672,7 @@ public final class u2e implements d6e {
                 e += i11;
                 unsafe.putInt(obj, j2, i4);
                 return e;
-            case ds7.w0 /* 60 */:
+            case es7.w0 /* 60 */:
                 if (i5 != 2) {
                     return i;
                 }
@@ -1685,7 +1685,7 @@ public final class u2e implements d6e {
                 unsafe.putObject(obj, j, valueOf3);
                 unsafe.putInt(obj, j2, i4);
                 return e;
-            case ds7.x0 /* 61 */:
+            case es7.x0 /* 61 */:
                 if (i5 != 2) {
                     return i;
                 }
@@ -1702,7 +1702,7 @@ public final class u2e implements d6e {
                 e += i11;
                 unsafe.putInt(obj, j2, i4);
                 return e;
-            case ds7.z0 /* 63 */:
+            case es7.z0 /* 63 */:
                 if (i5 != 0) {
                     return i;
                 }
@@ -1713,7 +1713,7 @@ public final class u2e implements d6e {
                 e = d;
                 unsafe.putInt(obj, j2, i4);
                 return e;
-            case ds7.C0 /* 66 */:
+            case es7.C0 /* 66 */:
                 if (i5 != 0) {
                     return i;
                 }
@@ -1723,7 +1723,7 @@ public final class u2e implements d6e {
                 unsafe.putObject(obj, j, valueOf3);
                 unsafe.putInt(obj, j2, i4);
                 return e;
-            case ds7.D0 /* 67 */:
+            case es7.D0 /* 67 */:
                 if (i5 != 0) {
                     return i;
                 }
@@ -1733,7 +1733,7 @@ public final class u2e implements d6e {
                 unsafe.putObject(obj, j, valueOf3);
                 unsafe.putInt(obj, j2, i4);
                 return e;
-            case ds7.E0 /* 68 */:
+            case es7.E0 /* 68 */:
                 if (i5 == 3) {
                     e = l(s(i8), bArr, i, i2, (i3 & (-8)) | 4, dmdVar);
                     object = unsafe.getInt(obj, j2) == i4 ? unsafe.getObject(obj, j) : null;
@@ -1793,7 +1793,7 @@ public final class u2e implements d6e {
      */
     /* JADX WARN: Code restructure failed: missing block: B:29:0x017e, code lost:
     
-        qkc.c();
+        rkc.c();
      */
     /* JADX WARN: Code restructure failed: missing block: B:30:0x0181, code lost:
     
@@ -1870,13 +1870,13 @@ public final class u2e implements d6e {
             case 35:
                 if (i5 != 2) {
                 }
-                qkc.c();
+                rkc.c();
                 return 0;
             case 19:
             case 36:
                 if (i5 != 2) {
                 }
-                qkc.c();
+                rkc.c();
                 return 0;
             case 20:
             case 21:
@@ -1884,7 +1884,7 @@ public final class u2e implements d6e {
             case 38:
                 if (i5 != 2) {
                 }
-                qkc.c();
+                rkc.c();
                 return 0;
             case 22:
             case 29:
@@ -1892,7 +1892,7 @@ public final class u2e implements d6e {
             case 43:
                 if (i5 != 2) {
                 }
-                qkc.c();
+                rkc.c();
                 return 0;
             case 23:
             case 32:
@@ -1900,7 +1900,7 @@ public final class u2e implements d6e {
             case 46:
                 if (i5 != 2) {
                 }
-                qkc.c();
+                rkc.c();
                 return 0;
             case 24:
             case 31:
@@ -1908,13 +1908,13 @@ public final class u2e implements d6e {
             case 45:
                 if (i5 != 2) {
                 }
-                qkc.c();
+                rkc.c();
                 return 0;
             case 25:
             case 42:
                 if (i5 != 2) {
                 }
-                qkc.c();
+                rkc.c();
                 return 0;
             case 26:
                 if (i5 == 2) {
@@ -1991,23 +1991,23 @@ public final class u2e implements d6e {
                     break;
                 }
                 return i;
-            case ds7.S /* 30 */:
+            case es7.S /* 30 */:
             case 44:
                 if (i5 != 2) {
                 }
-                qkc.c();
+                rkc.c();
                 return 0;
             case 33:
             case 47:
                 if (i5 != 2) {
                 }
-                qkc.c();
+                rkc.c();
                 return 0;
             case 34:
             case 48:
                 if (i5 != 2) {
                 }
-                qkc.c();
+                rkc.c();
                 return 0;
             case 49:
                 if (i5 == 3) {
@@ -3076,7 +3076,7 @@ public final class u2e implements d6e {
                             if (!ood.c.equals(l)) {
                             }
                         }
-                        yf8.d();
+                        zf8.d();
                         return false;
                     }
                     if (!((String) l).isEmpty()) {
@@ -3119,7 +3119,7 @@ public final class u2e implements d6e {
                     }
                     break;
                 default:
-                    yf8.d();
+                    zf8.d();
                     return false;
             }
         } else {

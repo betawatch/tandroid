@@ -1,37 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class r9f implements e29 {
+public final /* synthetic */ class r9f implements f29 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dbc b;
+    public final /* synthetic */ ebc b;
 
-    public /* synthetic */ r9f(dbc dbcVar, byte b) {
+    public /* synthetic */ r9f(ebc ebcVar, byte b) {
         this.a = b;
-        this.b = dbcVar;
+        this.b = ebcVar;
     }
 
-    @Override // e29
+    @Override // f29
     public final Object get() {
         byte b = this.a;
-        dbc dbcVar = this.b;
+        ebc ebcVar = this.b;
         switch (b) {
             case 0:
-                return dbcVar.a("FIREBASE_ML_SDK", new q54("json"), qaf.y);
+                return ebcVar.a("FIREBASE_ML_SDK", new r54("json"), qaf.y);
             case 1:
-                return dbcVar.a("FIREBASE_ML_SDK", new q54("proto"), wk7.x);
+                return ebcVar.a("FIREBASE_ML_SDK", new r54("proto"), xk7.x);
             case 2:
-                return dbcVar.a("FIREBASE_ML_SDK", new q54("json"), lpf.y);
+                return ebcVar.a("FIREBASE_ML_SDK", new r54("json"), lpf.y);
             case 3:
-                return dbcVar.a("FIREBASE_ML_SDK", new q54("proto"), qdf.E);
+                return ebcVar.a("FIREBASE_ML_SDK", new r54("proto"), qdf.E);
             case 4:
-                return dbcVar.a("FIREBASE_ML_SDK", new q54("json"), jj5.E);
+                return ebcVar.a("FIREBASE_ML_SDK", new r54("json"), lj5.E);
             case 5:
-                return dbcVar.a("FIREBASE_ML_SDK", new q54("proto"), gl2.E);
+                return ebcVar.a("FIREBASE_ML_SDK", new r54("proto"), hl2.E);
             case 6:
-                return dbcVar.a("FIREBASE_ML_SDK", new q54("json"), khe.y);
+                return ebcVar.a("FIREBASE_ML_SDK", new r54("json"), khe.y);
             default:
-                return dbcVar.a("FIREBASE_ML_SDK", new q54("proto"), wk7.E);
+                return ebcVar.a("FIREBASE_ML_SDK", new r54("proto"), xk7.E);
         }
     }
 }

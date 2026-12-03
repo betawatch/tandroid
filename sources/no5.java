@@ -1,20 +1,27 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class no5 {
-    public final e a;
-    public boolean b;
-    public boolean c;
-    public boolean d = true;
-    public boolean e;
-    public ActionBarPopupWindow$ActionBarPopupWindowLayout f;
-    public boolean g;
+    public static final no5 a;
+    public static final no5 b;
+    public static final /* synthetic */ no5[] c;
 
-    public no5(e eVar) {
-        this.a = eVar;
+    static {
+        no5 no5Var = new no5("BACK", 0);
+        a = no5Var;
+        no5 no5Var2 = new no5("MENU", 1);
+        b = no5Var2;
+        c = new no5[]{no5Var, no5Var2};
+    }
+
+    public static no5 valueOf(String str) {
+        return (no5) Enum.valueOf(no5.class, str);
+    }
+
+    public static no5[] values() {
+        return (no5[]) c.clone();
     }
 }

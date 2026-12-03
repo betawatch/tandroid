@@ -1,32 +1,30 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f7c implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h7c b;
+public final class f7c {
+    public static final f7c a;
+    public static final f7c b;
+    public static final f7c c;
+    public static final /* synthetic */ f7c[] d;
 
-    public /* synthetic */ f7c(h7c h7cVar, byte b) {
-        this.a = b;
-        this.b = h7cVar;
+    static {
+        f7c f7cVar = new f7c("TOP", 0);
+        a = f7cVar;
+        f7c f7cVar2 = new f7c("LEFT", 1);
+        b = f7cVar2;
+        f7c f7cVar3 = new f7c("BOTTOM", 2);
+        c = f7cVar3;
+        d = new f7c[]{f7cVar, f7cVar2, f7cVar3};
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        h7c h7cVar = this.b;
-        switch (b) {
-            case 0:
-                h7cVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h7cVar.h();
-                h7cVar.g();
-                break;
-            default:
-                h7cVar.M = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                h7cVar.h.invalidate();
-                break;
-        }
+    public static f7c valueOf(String str) {
+        return (f7c) Enum.valueOf(f7c.class, str);
+    }
+
+    public static f7c[] values() {
+        return (f7c[]) d.clone();
     }
 }

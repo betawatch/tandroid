@@ -7,7 +7,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public class u1 extends LinearLayout {
     public final /* synthetic */ byte a;
@@ -23,23 +23,23 @@ public class u1 extends LinearLayout {
                 break;
             default:
                 setOrientation(1);
-                setPadding(ol.M(16.0f), ol.M(16.0f), ol.M(16.0f), ol.M(16.0f));
+                setPadding(pl.M(16.0f), pl.M(16.0f), pl.M(16.0f), pl.M(16.0f));
                 TextView textView = new TextView(context);
                 textView.setTextSize(1, 14.0f);
                 int i = wtb.G6;
                 uub.X(textView, i, null);
-                textView.setTypeface(ol.o());
-                textView.setText(of6.M0(2131754940, null));
+                textView.setTypeface(pl.o());
+                textView.setText(qf6.M0(2131754940, null));
                 addView(textView);
                 TextView textView2 = new TextView(context);
                 textView2.setTextSize(1, 14.0f);
                 uub.X(textView2, i, null);
-                textView2.setText(ol.T2(of6.M0(2131754942, null)));
+                textView2.setText(pl.U2(qf6.M0(2131754942, null)));
                 addView(textView2, sye.q(-1, -2, 0.0f, 0, 0, 0, 0, 0));
                 TextView textView3 = new TextView(context);
                 textView3.setTextSize(1, 14.0f);
                 uub.X(textView3, i, null);
-                textView3.setText(ol.T2(of6.M0(2131754941, null)));
+                textView3.setText(pl.U2(qf6.M0(2131754941, null)));
                 addView(textView3, sye.q(-1, -2, 0.0f, 0, 0, 24, 0, 0));
                 break;
         }
@@ -60,8 +60,8 @@ public class u1 extends LinearLayout {
         switch (this.a) {
             case 9:
                 super.onLayout(z, i, i2, i3, i4);
-                if (getParent() instanceof x3a) {
-                    ((x3a) getParent()).invalidate();
+                if (getParent() instanceof y3a) {
+                    ((y3a) getParent()).invalidate();
                     break;
                 }
                 break;
@@ -94,13 +94,13 @@ public class u1 extends LinearLayout {
                 super.onMeasure(i, i2);
                 break;
             case 7:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(220.0f), View.MeasureSpec.getSize(i)), View.MeasureSpec.getMode(i)), i2);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(pl.M(220.0f), View.MeasureSpec.getSize(i)), View.MeasureSpec.getMode(i)), i2);
                 break;
             case 10:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(400.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(pl.M(400.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
                 break;
             case 11:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), ol.M(600.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), ol.M(800.0f)), TLObject.FLAG_30));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), pl.M(600.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), pl.M(800.0f)), TLObject.FLAG_30));
                 break;
             case 12:
                 super.onMeasure(i, i2);

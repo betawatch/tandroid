@@ -1,20 +1,14 @@
 // default package
 
-import android.media.MediaDescription;
+import android.content.Context;
 import android.media.session.MediaSession;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class j17 {
-    public static MediaSession.QueueItem a(MediaDescription mediaDescription, long j) {
-        return new MediaSession.QueueItem(mediaDescription, j);
-    }
-
-    public static MediaDescription b(MediaSession.QueueItem queueItem) {
-        return queueItem.getDescription();
-    }
-
-    public static long c(MediaSession.QueueItem queueItem) {
-        return queueItem.getQueueId();
+public final class j17 extends h17 {
+    @Override // h17, e17
+    public final MediaSession a(Context context, String str, Bundle bundle) {
+        return xl1.f(context, str, bundle);
     }
 }

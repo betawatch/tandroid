@@ -5,61 +5,61 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.p;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class qvb implements yn2 {
+public final class qvb implements zn2 {
     public final /* synthetic */ mwb a;
 
     public qvb(mwb mwbVar) {
         this.a = mwbVar;
     }
 
-    @Override // yn2
+    @Override // zn2
     public final void a(boolean z) {
         int i;
         int i2;
         mwb mwbVar = this.a;
         utb utbVar = mwbVar.w;
         if (!z) {
-            qj.T(mwbVar, 1, null, null);
+            rj.T(mwbVar, 1, null, null);
             return;
         }
         if (utbVar.r == null) {
             mwbVar.finishFragment();
             i2 = ((e) mwbVar).currentAccount;
-            yg7.s1(i2).I4(utbVar.b, utbVar);
-            ds7.e().k(ds7.v4, utbVar.b, utbVar);
+            ah7.s1(i2).K4(utbVar.b, utbVar);
+            es7.e().k(es7.v4, utbVar.b, utbVar);
             return;
         }
         StringBuilder sb = new StringBuilder("https://");
         i = ((e) mwbVar).currentAccount;
-        sb.append(yg7.s1(i).N2);
+        sb.append(ah7.s1(i).P2);
         sb.append("/addtheme/");
         sb.append(utbVar.r.slug);
         String sb2 = sb.toString();
-        mwbVar.showDialog(new yja(mwbVar.getParentActivity(), null, sb2, false, sb2, false, null));
+        mwbVar.showDialog(new zja(mwbVar.getParentActivity(), null, sb2, false, sb2, false, null));
     }
 
-    @Override // yn2
+    @Override // zn2
     public final void b() {
         mwb mwbVar = this.a;
         if (mwbVar.getParentActivity() != null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(mwbVar.getParentActivity());
-            String M0 = of6.M0(2131751441, null);
-            pd pdVar = alertDialog$Builder.a;
-            pdVar.S = M0;
-            pdVar.U = of6.M0(2131751442, null);
-            alertDialog$Builder.j(of6.M0(2131751555, null), new woa(this, (byte) 28));
-            alertDialog$Builder.g(of6.M0(2131752562, null), null);
-            mwbVar.showDialog(pdVar);
-            TextView textView = (TextView) pdVar.c(-1);
+            String M0 = qf6.M0(2131751441, null);
+            qd qdVar = alertDialog$Builder.a;
+            qdVar.S = M0;
+            qdVar.U = qf6.M0(2131751442, null);
+            alertDialog$Builder.j(qf6.M0(2131751555, null), new xoa(this, (byte) 28));
+            alertDialog$Builder.g(qf6.M0(2131752562, null), null);
+            mwbVar.showDialog(qdVar);
+            TextView textView = (TextView) qdVar.c(-1);
             if (textView != null) {
                 uub.X(textView, wtb.q7, mwbVar.a);
             }
         }
     }
 
-    @Override // yn2
+    @Override // zn2
     public final void c(int i, int i2, boolean z) {
         mwb mwbVar = this.a;
         if (mwbVar.b == 2) {
@@ -188,7 +188,7 @@ public final class qvb implements yn2 {
         mwbVar.w0.m1();
     }
 
-    @Override // yn2
+    @Override // zn2
     public final int d(int i) {
         utb utbVar;
         mwb mwbVar = this.a;

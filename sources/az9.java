@@ -1,9 +1,54 @@
 // default package
 
-import java.util.LinkedHashMap;
+import android.os.Bundle;
+import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class az9 extends onc {
-    public final LinkedHashMap b = new LinkedHashMap();
+public final class az9 implements ez9 {
+    public final bp a;
+    public boolean b;
+    public Bundle c;
+    public final pmb d;
+
+    public az9(bp bpVar, unc uncVar) {
+        bpVar.getClass();
+        this.a = bpVar;
+        this.d = new pmb(new uf4(uncVar, (byte) 3));
+    }
+
+    public final void a() {
+        if (this.b) {
+            return;
+        }
+        Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
+        Bundle bundle = new Bundle();
+        Bundle bundle2 = this.c;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
+        }
+        if (c != null) {
+            bundle.putAll(c);
+        }
+        this.c = bundle;
+        this.b = true;
+    }
+
+    @Override // ez9
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        Bundle bundle2 = this.c;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
+        }
+        for (Map.Entry entry : ((bz9) this.d.getValue()).b.entrySet()) {
+            String str = (String) entry.getKey();
+            Bundle c = ((yy9) entry.getValue()).e.c();
+            if (!qv5.a(c, Bundle.EMPTY)) {
+                bundle.putBundle(str, c);
+            }
+        }
+        this.b = false;
+        return bundle;
+    }
 }

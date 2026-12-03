@@ -1,65 +1,33 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class xc5 extends kd5 {
-    public final /* synthetic */ byte h = 1;
-    public final /* synthetic */ kc9 n;
+public final class xc5 extends vf5 {
+    public final /* synthetic */ ad5 h0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xc5(mf5 mf5Var, Context context) {
-        super(context, true);
-        this.n = mf5Var;
+    public xc5(ad5 ad5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.h0 = ad5Var;
     }
 
-    @Override // kd5, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        byte b = this.h;
-        kc9 kc9Var = this.n;
-        switch (b) {
-            case 0:
-                super.onAttachedToWindow();
-                dd5 dd5Var = ((yc5) kc9Var).N;
-                if (dd5Var.F1.getVisibility() == 0 && dd5Var.B4) {
-                    dd5Var.z0(this, true);
-                    break;
-                }
-                break;
-            default:
-                super.onAttachedToWindow();
-                mf5 mf5Var = (mf5) kc9Var;
-                if (mf5Var.r && getParticipant() != null) {
-                    mf5Var.E(this, true);
-                    break;
-                }
-                break;
+    @Override // vf5
+    public final void d(vf5 vf5Var) {
+        fd5 fd5Var = this.h0.N;
+        fd5 fd5Var2 = fd5.o5;
+        fd5Var.v1(vf5Var);
+    }
+
+    @Override // vf5, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (pl.Q1()) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(pl.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
+        } else {
+            super.onMeasure(i, i2);
         }
-    }
-
-    @Override // kd5, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        byte b = this.h;
-        kc9 kc9Var = this.n;
-        switch (b) {
-            case 0:
-                super.onDetachedFromWindow();
-                dd5 dd5Var = ((yc5) kc9Var).N;
-                dd5 dd5Var2 = dd5.o5;
-                dd5Var.z0(this, false);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                ((mf5) kc9Var).E(this, false);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xc5(yc5 yc5Var, LaunchActivity launchActivity) {
-        super(launchActivity, false);
-        this.n = yc5Var;
     }
 }

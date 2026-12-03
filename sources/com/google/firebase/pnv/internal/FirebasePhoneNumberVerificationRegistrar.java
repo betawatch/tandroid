@@ -4,38 +4,38 @@ import android.content.Context;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class FirebasePhoneNumberVerificationRegistrar implements ComponentRegistrar {
     /* JADX INFO: Access modifiers changed from: private */
-    public static final rl4 getComponents$lambda$0(gs2 gs2Var) {
-        bl4 bl4Var = (bl4) gs2Var.b(bl4.class);
-        bl4Var.a();
-        Context context = bl4Var.a;
+    public static final sl4 getComponents$lambda$0(hs2 hs2Var) {
+        cl4 cl4Var = (cl4) hs2Var.b(cl4.class);
+        cl4Var.a();
+        Context context = cl4Var.a;
         context.getClass();
-        bl4Var.a();
-        Context context2 = bl4Var.a;
+        cl4Var.a();
+        Context context2 = cl4Var.a;
         context2.getClass();
-        kad kadVar = new kad(context2, ebd.a, jo.g, p35.c);
-        bl4Var.a();
-        Context context3 = bl4Var.a;
+        kad kadVar = new kad(context2, ebd.a, ko.g, r35.c);
+        cl4Var.a();
+        Context context3 = cl4Var.a;
         context3.getClass();
-        f43 f43Var = new f43(context3, (byte) 0);
+        g43 g43Var = new g43(context3, (byte) 0);
         ibd ibdVar = new ibd();
-        bl4Var.a();
-        String str = bl4Var.c.b;
+        cl4Var.a();
+        String str = cl4Var.c.b;
         str.getClass();
-        bl4Var.a();
-        String str2 = bl4Var.c.a;
+        cl4Var.a();
+        String str2 = cl4Var.c.a;
         str2.getClass();
-        return new pbd(context, kadVar, f43Var, ibdVar, str, str2);
+        return new pbd(context, kadVar, g43Var, ibdVar, str, str2);
     }
 
     @Override // com.google.firebase.components.ComponentRegistrar
-    public List<vr2> getComponents() {
-        ur2 b = vr2.b(rl4.class);
-        b.a(pg3.b(bl4.class));
-        b.f = new dl4((byte) 3);
-        return kn2.a(b.b());
+    public List<wr2> getComponents() {
+        vr2 b = wr2.b(sl4.class);
+        b.a(qg3.b(cl4.class));
+        b.f = new el4((byte) 3);
+        return ln2.a(b.b());
     }
 }

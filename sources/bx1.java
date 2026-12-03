@@ -1,73 +1,152 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import java.math.BigDecimal;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.NotificationsSettingsActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ProxyListActivity;
+import org.telegram.ui.StickersActivity;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bx1 implements InputFilter {
+public final /* synthetic */ class bx1 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
 
-    public /* synthetic */ bx1(byte b) {
+    public /* synthetic */ bx1(e eVar, byte b) {
         this.a = b;
+        this.b = eVar;
     }
 
-    @Override // android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        StringBuilder sb = null;
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
             case 0:
-                int i5 = ChatActivityEnterView.Y7;
-                for (int i6 = i; i6 < i2; i6++) {
-                    char charAt = charSequence.charAt(i6);
-                    if (charAt == '\n' || charAt == '\r') {
-                        sb = new StringBuilder(i2 - i);
-                        while (i < i2) {
-                            char charAt2 = charSequence.charAt(i);
-                            if (charAt2 != '\n' && charAt2 != '\r') {
-                                sb.append(charAt2);
-                            }
-                            i++;
+                int i = ChatActivityEnterView.Y7;
+                if (eVar == null) {
+                    if (eVar.getContext() instanceof LaunchActivity) {
+                        ((LaunchActivity) eVar.getContext()).t0(new PremiumPreviewFragment(0, null));
+                        break;
+                    }
+                } else {
+                    new dq8(eVar, 11, false).show();
+                    break;
+                }
+                break;
+            case 1:
+                eVar.presentFragment(new StickersActivity(0, null));
+                break;
+            case 2:
+                eVar.presentFragment(new ywc());
+                break;
+            case 3:
+                zg0 zg0Var = new zg0();
+                zg0Var.a = true;
+                eVar.showAsSheet(new PremiumPreviewFragment(0, "effect"), zg0Var);
+                break;
+            case 4:
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.V0 = true;
+                eVar.presentFragment(themeActivity);
+                break;
+            case 5:
+                if (eVar instanceof PremiumPreviewFragment) {
+                    PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) eVar;
+                    premiumPreviewFragment.q0 = true;
+                    premiumPreviewFragment.getMediaDataController().U0(false);
+                    premiumPreviewFragment.a.C0(0);
+                } else {
+                    PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, null);
+                    premiumPreviewFragment2.q0 = true;
+                    if (eVar != null) {
+                        eVar.presentFragment(premiumPreviewFragment2);
+                    } else {
+                        e S = LaunchActivity.S();
+                        if (S != null) {
+                            S.presentFragment(premiumPreviewFragment2);
                         }
-                        return sb;
                     }
                 }
-                return sb;
+                if (eVar != null && (eVar.getParentActivity() instanceof LaunchActivity)) {
+                    try {
+                        eVar.getFragmentView().performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    ((LaunchActivity) eVar.getParentActivity()).w0.c(false);
+                    break;
+                }
+                break;
+            case 6:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 7:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 8:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 9:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 10:
+                eVar.presentFragment(new NotificationsCustomSettingsActivity(0, new ArrayList(), null, true));
+                break;
+            case 11:
+                eVar.presentFragment(new ProxyListActivity());
+                break;
+            case 12:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 13:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 14:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 15:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 16:
+                eVar.presentFragment(new FiltersSetupActivity());
+                break;
+            case 17:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 18:
+            case 19:
+            case 24:
+            case 28:
             default:
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(spanned.subSequence(0, i3).toString());
-                sb2.append((Object) charSequence.subSequence(i, i2));
-                sb2.append((Object) spanned.subSequence(i4, spanned.length()));
-                String sb3 = sb2.toString();
-                int max = Math.max(sb3.indexOf(46), sb3.indexOf(44));
-                if (max >= 0 && (sb3.length() - max) - 1 > 9) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (y0d.l0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (i == i2) {
-                    return null;
-                }
-                boolean z = false;
-                for (int i7 = 0; i7 < sb3.length(); i7++) {
-                    char charAt3 = sb3.charAt(i7);
-                    if (charAt3 == '.' || charAt3 == ',') {
-                        if (z) {
-                            return spanned.subSequence(i3, i4);
-                        }
-                        z = true;
-                    }
-                }
-                if (i3 == 0 && (sb3.startsWith(".") || sb3.startsWith(","))) {
-                    return "0" + ((Object) charSequence.subSequence(i, i2));
-                }
-                if (sb3.startsWith("00")) {
-                    return spanned.subSequence(i3, i4);
-                }
-                return null;
+                ep9.n(0, eVar);
+                break;
+            case 20:
+                eVar.presentFragment(new WallpapersListActivity(0));
+                break;
+            case 21:
+                eVar.presentFragment(new WallpapersListActivity(1));
+                break;
+            case 22:
+                eVar.presentFragment(new NotificationsCustomSettingsActivity(2, new ArrayList(), null, true));
+                break;
+            case 23:
+                eVar.presentFragment(new WallpapersListActivity(0));
+                break;
+            case 25:
+            case 26:
+                ep9.n(3, eVar);
+                break;
+            case 27:
+                eVar.presentFragment(new NotificationsSettingsActivity());
+                break;
         }
     }
 }

@@ -1,71 +1,93 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.ViewGroup;
-import java.io.Serializable;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h54 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class h54 extends qfc {
+    public final /* synthetic */ byte n3;
 
-    public /* synthetic */ h54(uma umaVar, int i, xla xlaVar) {
-        this.a = (byte) 3;
-        this.c = umaVar;
-        this.b = i;
-        this.d = xlaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ h54(Context context, int i, int i2, boolean z, jic jicVar, oic oicVar, pic picVar, stb stbVar, int i3, int i4) {
+        super(context, i, i2, z, jicVar, oicVar, picVar, stbVar, i3, i4);
+        this.n3 = (byte) 9;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.d;
-        int i = this.b;
-        Object obj2 = this.c;
-        switch (b) {
+    @Override // mc9
+    public final boolean B1(View view) {
+        switch (this.n3) {
+            case 9:
+                if (view instanceof j8c) {
+                    j8c j8cVar = (j8c) view;
+                    if (j8cVar.K > 0.0f || j8cVar.N.d()) {
+                        return false;
+                    }
+                }
+                return true;
+            default:
+                return super.B1(view);
+        }
+    }
+
+    @Override // mc9
+    public final Integer a1(int i) {
+        switch (this.n3) {
             case 0:
-                j54 j54Var = (j54) obj2;
-                float[] fArr = (float[]) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int i2 = 0;
-                while (i2 < 3) {
-                    j54Var.f[i2] = ol.S1(fArr[i2], i2 == i ? 1.0f : 0.0f, floatValue);
-                    i2++;
+                cec G = this.g3.G(i);
+                if (G == null || G.d != 2) {
+                    return super.a1(i);
                 }
-                j54Var.a();
-                break;
+                return 0;
             case 1:
-                s26 s26Var = (s26) obj2;
-                s26Var.E1.a = lo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i);
-                o26 o26Var = s26Var.W0;
-                if (o26Var != null) {
-                    o26Var.invalidate();
-                    break;
-                }
+            default:
+                return super.a1(i);
+            case 2:
+                return 0;
+        }
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.n3) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (pl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
                 break;
             case 2:
-                b28 b28Var = (b28) obj2;
-                b28Var.u1.a = lo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i);
-                x18 x18Var = b28Var.N0;
-                if (x18Var != null) {
-                    x18Var.invalidate();
-                    break;
-                }
-                break;
             default:
-                ((uma) obj2).e.S1.put(i, (Float) valueAnimator.getAnimatedValue());
-                ((xla) obj).invalidate();
+                super.onMeasure(i, i2);
+                break;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (pl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 4:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (pl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 5:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (pl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 6:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (pl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 7:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (pl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 8:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (pl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
                 break;
         }
     }
 
-    public /* synthetic */ h54(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
-        this.a = b;
-        this.c = viewGroup;
-        this.d = serializable;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ h54(Context context, int i, int i2, boolean z, jic jicVar, oic oicVar, pic picVar, stb stbVar, byte b) {
+        super(context, i, i2, z, jicVar, oicVar, picVar, stbVar);
+        this.n3 = b;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ h54(e eVar, jic jicVar, oic oicVar, pic picVar, byte b) {
+        super(eVar, jicVar, oicVar, picVar);
+        this.n3 = b;
     }
 }

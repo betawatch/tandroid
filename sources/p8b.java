@@ -1,40 +1,149 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.SpannableStringBuilder;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class p8b extends ImageReceiver {
-    public final /* synthetic */ rtb K1;
-    public final /* synthetic */ q8b L1;
+public abstract class p8b extends b61 {
+    public final vm0 m0;
+    public final RectF n0;
+    public byte o0;
+    public final f9b p0;
+    public final stb q0;
+    public int r0;
+    public boolean s0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p8b(q8b q8bVar, rtb rtbVar) {
-        super(null);
-        this.L1 = q8bVar;
-        this.K1 = rtbVar;
+    public p8b(f9b f9bVar, ContextThemeWrapper contextThemeWrapper, stb stbVar, rm0 rm0Var) {
+        super(stbVar, contextThemeWrapper, false);
+        this.n0 = new RectF();
+        this.r0 = 8;
+        this.q0 = stbVar;
+        this.p0 = f9bVar;
+        this.m0 = new vm0(rm0Var, this, 0, true);
+        setWillNotDraw(false);
+        setTextColor(-1);
+        setFlickeringLoading(true);
+        this.d.x(pl.o());
+        removeView(this.r);
+        setForeground(wtb.Y(wtb.p1(0.08f, -1), 8, 8));
+        setPadding(pl.M(24.0f), 0, pl.M(24.0f), 0);
     }
 
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        q8b q8bVar = this.L1;
-        ImageView imageView = q8bVar.K;
-        if ((drawable instanceof BitmapDrawable) && q8bVar.L == 0) {
-            int J0 = ol.J0(((BitmapDrawable) drawable).getBitmap());
-            q8bVar.L = J0;
-            if (J0 == -1 || J0 == 0) {
-                int i3 = wtb.q5;
-                rtb rtbVar = this.K1;
-                q8bVar.L = wtb.v0(i3, rtbVar);
-                uub.B(imageView, wtb.b0(ol.M(12.0f), q8bVar.L), uub.M(i3), rtbVar);
-            } else {
-                imageView.setBackground(wtb.b0(ol.M(12.0f), q8bVar.L));
-            }
-            invalidate();
+    @Override // b61, android.view.View
+    public void onDraw(Canvas canvas) {
+        boolean z = this.i0;
+        RectF rectF = this.n0;
+        if (z) {
+            float c = this.d.c() + getPaddingLeft() + getPaddingRight();
+            rectF.set((getMeasuredWidth() - c) / 2.0f, 0.0f, (getMeasuredWidth() + c) / 2.0f, getMeasuredHeight());
+        } else {
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
         }
-        return super.h0(drawable, str, i, z, i2);
+        super.onDraw(canvas);
+    }
+
+    @Override // b61, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.s0) {
+            i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.d.c()), TLObject.FLAG_30);
+        }
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View
+    public void setAlpha(float f) {
+        c9b[] c9bVarArr;
+        f9b f9bVar = this.p0;
+        if (!f9bVar.E || (c9bVarArr = f9bVar.I) == null || c9bVarArr.length <= 0) {
+            f = 0.0f;
+        }
+        super.setAlpha(f);
+    }
+
+    public void setCancelState(boolean z) {
+        this.o0 = (byte) 2;
+        i(qf6.M0(2131752562, null), z, true);
+    }
+
+    public void setCutOutState(boolean z) {
+        this.o0 = (byte) 0;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        no2 no2Var = new no2(R.drawable.media_magic_cut, 0);
+        no2Var.c(pl.M(22.0f));
+        no2Var.r = pl.M(1.0f);
+        no2Var.s = pl.M(2.0f);
+        no2Var.H = 1.2f;
+        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qf6.M0(2131745393, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setEraseState(boolean z) {
+        this.o0 = (byte) 3;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        no2 no2Var = new no2(R.drawable.media_button_erase, 0);
+        no2Var.c(pl.M(20.0f));
+        no2Var.r = pl.M(-3.0f);
+        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qf6.M0(2131745391, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setOutlineState(boolean z) {
+        this.o0 = (byte) 6;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        no2 no2Var = new no2(R.drawable.media_sticker_stroke, 0);
+        no2Var.c(pl.M(20.0f));
+        no2Var.r = pl.M(-3.0f);
+        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qf6.M0(2131745390, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setRad(int i) {
+        this.r0 = i;
+        setForeground(wtb.Y(wtb.v0(wtb.i6, this.q0), i, i));
+    }
+
+    public void setRestoreState(boolean z) {
+        this.o0 = (byte) 4;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        no2 no2Var = new no2(R.drawable.media_button_restore, 0);
+        no2Var.c(pl.M(20.0f));
+        no2Var.r = pl.M(-3.0f);
+        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qf6.M0(2131745389, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setUndoCutState(boolean z) {
+        this.o0 = (byte) 1;
+    }
+
+    public void setUndoState(boolean z) {
+        this.o0 = (byte) 5;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        no2 no2Var = new no2(R.drawable.photo_undo2, 0);
+        no2Var.c(pl.M(20.0f));
+        no2Var.r = pl.M(-3.0f);
+        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qf6.M0(2131745387, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        if (Build.VERSION.SDK_INT < 24) {
+            super.setVisibility(8);
+        } else {
+            super.setVisibility(i);
+        }
     }
 }

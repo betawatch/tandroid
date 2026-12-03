@@ -1,63 +1,52 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public abstract class s15 extends Drawable {
-    public final Rect a = new Rect();
-    public u25 b = d25.f();
-    public int c = ds7.d4;
-    public float d;
-    public float e;
+public final class s15 implements x25, g25 {
+    public final int a;
+    public final /* synthetic */ t15 b;
 
-    public abstract void a();
-
-    public void b(Rect rect) {
-        rect.set(getBounds());
+    public s15(t15 t15Var, int i) {
+        this.b = t15Var;
+        this.a = i;
     }
 
-    public int c() {
-        return 0;
+    @Override // g25
+    public final int a() {
+        boolean c = en4.c(this.a);
+        t15 t15Var = this.b;
+        return c ? t15Var.s : t15Var.q;
     }
 
-    public int d() {
-        return 0;
+    @Override // g25
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        this.b.b(this.a, canvas, rectF, i, f, f2);
     }
 
-    public abstract boolean e();
-
-    public abstract void f(int i);
-
-    public abstract void g(u25 u25Var);
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.c;
+    @Override // x25
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        this.b.c(canvas, this.a, f, f2, f3, f4);
     }
 
-    public final void i(float f, float f2) {
-        if (this.d == f && this.e == f2) {
-            return;
-        }
-        this.d = f;
-        this.e = f2;
-        h();
+    @Override // g25
+    public final int f() {
+        boolean c = en4.c(this.a);
+        t15 t15Var = this.b;
+        return c ? t15Var.n : t15Var.m;
     }
 
-    public abstract boolean j();
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            f(i);
-        }
+    @Override // g25
+    public final int g() {
+        boolean c = en4.c(this.a);
+        t15 t15Var = this.b;
+        return c ? t15Var.r : t15Var.p;
     }
 
-    public abstract void updateColors();
-
-    public void h() {
+    @Override // g25
+    public final boolean h() {
+        return true;
     }
 }

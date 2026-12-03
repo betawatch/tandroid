@@ -1,27 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wn4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vtb b;
+public final class wn4 {
+    public final String a;
+    public final int b = 2;
+    public final Runnable c;
+    public final float d;
+    public final float e;
+    public final fo f;
 
-    public /* synthetic */ wn4(vtb vtbVar, byte b) {
-        this.a = b;
-        this.b = vtbVar;
+    public wn4(String str, float f, float f2, fo foVar) {
+        this.a = str;
+        this.d = f;
+        this.e = f2;
+        this.f = foVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vtb vtbVar = this.b;
-        switch (b) {
-            case 0:
-                ds7.e().k(ds7.w4, vtbVar, Boolean.TRUE, null, -1);
-                break;
-            default:
-                vtbVar.r();
-                break;
-        }
+    public wn4(String str) {
+        this.a = str;
+    }
+
+    public wn4(String str, Runnable runnable) {
+        this.a = str;
+        this.c = runnable;
     }
 }

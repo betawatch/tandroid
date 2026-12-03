@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public class b8d {
     public static final RectF e = new RectF();
@@ -19,11 +19,11 @@ public class b8d {
     public d9d a;
     public final FrameLayout b;
     public int c;
-    public final ae9 d = new ae9(0, false);
+    public final be9 d = new be9(0, false);
 
     public b8d(FrameLayout frameLayout) {
         this.b = frameLayout;
-        WeakHashMap weakHashMap = jnc.a;
+        WeakHashMap weakHashMap = knc.a;
         if (Build.VERSION.SDK_INT >= 30) {
             m8d.g(frameLayout, this);
             return;
@@ -41,7 +41,7 @@ public class b8d {
             return null;
         }
         RectF rectF = e;
-        if (!yoc.c(view, view2, rectF)) {
+        if (!zoc.c(view, view2, rectF)) {
             return null;
         }
         Rect rect = f;
@@ -88,7 +88,7 @@ public class b8d {
         }
     }
 
-    public ipb e(o8d o8dVar, ipb ipbVar) {
+    public jpb e(o8d o8dVar, jpb jpbVar) {
         if (this.c == 0) {
             Iterator it = this.d.iterator();
             while (it.hasNext()) {
@@ -96,7 +96,7 @@ public class b8d {
             }
         }
         this.c++;
-        return ipbVar;
+        return jpbVar;
     }
 
     public void c(o8d o8dVar) {

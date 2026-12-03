@@ -2,15 +2,15 @@
 
 import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class q8f implements Callable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zoa b;
+    public final /* synthetic */ apa b;
 
-    public /* synthetic */ q8f(zoa zoaVar, byte b) {
+    public /* synthetic */ q8f(apa apaVar, byte b) {
         this.a = b;
-        this.b = zoaVar;
+        this.b = apaVar;
     }
 
     @Override // java.util.concurrent.Callable

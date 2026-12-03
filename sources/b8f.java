@@ -4,7 +4,7 @@ import java.util.AbstractList;
 import java.util.Arrays;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class b8f extends vpe implements RandomAccess {
     public static final b8f d;
@@ -27,14 +27,14 @@ public final class b8f extends vpe implements RandomAccess {
         int i2;
         h();
         if (i < 0 || i > (i2 = this.c)) {
-            xt3.g(j(i));
+            yt3.g(j(i));
             return;
         }
         Object[] objArr = this.b;
         if (i2 < objArr.length) {
             System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
         } else {
-            Object[] objArr2 = new Object[my6.y(i2, 3, 2, 1)];
+            Object[] objArr2 = new Object[x07.y(i2, 3, 2, 1)];
             System.arraycopy(objArr, 0, objArr2, 0, i);
             System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
             this.b = objArr2;
@@ -52,7 +52,7 @@ public final class b8f extends vpe implements RandomAccess {
 
     public final void i(int i) {
         if (i < 0 || i >= this.c) {
-            xt3.g(j(i));
+            yt3.g(j(i));
         }
     }
 
@@ -101,7 +101,7 @@ public final class b8f extends vpe implements RandomAccess {
         if (i >= this.c) {
             return new b8f(this.c, Arrays.copyOf(this.b, i));
         }
-        yf8.d();
+        zf8.d();
         return null;
     }
 

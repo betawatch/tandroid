@@ -1,30 +1,54 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nw5 implements RequestDelegate {
+public final /* synthetic */ class nw5 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qw5 b;
+    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ lc9 h;
 
-    public /* synthetic */ nw5(qw5 qw5Var, byte b) {
+    public /* synthetic */ nw5(lc9 lc9Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
         this.a = b;
-        this.b = qw5Var;
+        this.h = lc9Var;
+        this.b = user;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        int i;
+        stb stbVar;
         byte b = this.a;
-        qw5 qw5Var = this.b;
+        lc9 lc9Var = this.h;
         switch (b) {
             case 0:
-                ol.d3(new ow5(qw5Var, tL_error, tLObject, (byte) 0));
+                yw5 yw5Var = ((tw5) lc9Var).c;
+                ppb.b(yw5Var.getContext(), yw5Var.a, -yw5Var.W1, this.b, this.c, this.d, this.e, this.f, yw5Var.H0);
+                break;
+            case 1:
+                ProfileActivity profileActivity = ((gx8) lc9Var).e;
+                Activity parentActivity = profileActivity.getParentActivity();
+                i = ((e) profileActivity).currentAccount;
+                long a = profileActivity.a();
+                stbVar = ((e) profileActivity).resourceProvider;
+                ppb.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, stbVar);
                 break;
             default:
-                ol.d3(new nk5(qw5Var, tL_error, (byte) 11));
+                uoa uoaVar = ((hna) lc9Var).f;
+                ppb.b(uoaVar.getContext(), uoaVar.y1.getCurrentAccount(), uoaVar.m1, this.b, this.c, this.d, this.e, this.f, uoaVar.I1);
                 break;
         }
     }

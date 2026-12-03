@@ -1,20 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class ua1 extends b4 {
-    public final /* synthetic */ va1 n;
+import java.io.Serializable;
 
-    public ua1(va1 va1Var) {
-        this.n = va1Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class ua1 {
+    public Serializable a;
+    public wa1 b;
+    public dj9 c;
+    public boolean d;
+
+    public final void a() {
+        this.d = true;
+        wa1 wa1Var = this.b;
+        if (wa1Var == null || !wa1Var.b.k(null)) {
+            return;
+        }
+        this.a = null;
+        this.b = null;
+        this.c = null;
     }
 
-    @Override // b4
-    public final String i() {
-        ta1 ta1Var = (ta1) this.n.a.get();
-        if (ta1Var == null) {
-            return "Completer object has been garbage collected, future will fail soon";
+    public final void finalize() {
+        dj9 dj9Var;
+        wa1 wa1Var = this.b;
+        if (wa1Var != null) {
+            va1 va1Var = wa1Var.b;
+            if (!va1Var.isDone()) {
+                va1Var.l(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
+            }
         }
-        return "tag=[" + ta1Var.a + "]";
+        if (this.d || (dj9Var = this.c) == null) {
+            return;
+        }
+        dj9Var.k(null);
     }
 }

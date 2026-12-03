@@ -1,101 +1,161 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x2c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y2c b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ int d;
+public final class x2c extends lc9 {
+    public int c;
+    public boolean d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public final /* synthetic */ a3c r;
 
-    public /* synthetic */ x2c(y2c y2cVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = y2cVar;
-        this.c = str;
-        this.d = i;
+    public x2c(a3c a3cVar) {
+        this.r = a3cVar;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0097 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00a6 A[SYNTHETIC] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                y2c y2cVar = this.b;
-                String str = this.c;
-                int i = this.d;
-                y2cVar.getClass();
-                Utilities.g.c(new x2c(y2cVar, str, i, (byte) 1));
-                break;
-            default:
-                y2c y2cVar2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                z2c z2cVar = y2cVar2.h;
-                ArrayList arrayList = z2cVar.f;
-                String lowerCase = str2.trim().toLowerCase();
-                String str3 = null;
-                if (lowerCase.length() == 0) {
-                    ol.d3(new ska((Object) y2cVar2, i2, (Object) str3, (Object) str3, (byte) 13));
-                    break;
-                } else {
-                    boolean z = false;
-                    String S0 = of6.D0().S0(lowerCase, true, false);
-                    if (!lowerCase.equals(S0) && S0.length() != 0) {
-                        str3 = S0;
-                    }
-                    int i3 = (str3 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i3];
-                    strArr[0] = lowerCase;
-                    if (str3 != null) {
-                        strArr[1] = str3;
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    int i4 = 0;
-                    while (i4 < arrayList.size()) {
-                        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i4);
-                        int i5 = z ? 1 : 0;
-                        int i6 = i5;
-                        boolean z2 = z;
-                        while (true) {
-                            if (i5 >= 2) {
-                                break;
-                            }
-                            String K = i5 == 0 ? chat.title : ne2.K(chat, z2);
-                            if (K != null) {
-                                String lowerCase2 = K.toLowerCase();
-                                for (int i7 = z2; i7 < i3; i7++) {
-                                    String str4 = strArr[i7];
-                                    if (lowerCase2.startsWith(str4) || cn9.t(" ", str4, lowerCase2)) {
-                                        i6 = 1;
-                                        if (i6 == 0) {
-                                            arrayList2.add(chat);
-                                            arrayList3.add((String) z2cVar.h.get(i4));
-                                        }
-                                    }
-                                }
-                                if (i6 == 0) {
-                                }
-                            }
-                            i5++;
-                            z2 = 0;
-                        }
-                        i4++;
-                        z = false;
-                    }
-                    ol.d3(new ska((Object) y2cVar2, i2, (Object) arrayList2, (Object) arrayList3, (byte) 13));
-                    break;
-                }
-                break;
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
+        return pd9Var.b() >= this.f && pd9Var.b() < this.h;
+    }
+
+    public final void E() {
+        this.e = -1;
+        this.f = -1;
+        this.h = -1;
+        this.n = -1;
+        this.c = 2;
+        this.d = true;
+        ArrayList arrayList = this.r.f;
+        if (arrayList.isEmpty()) {
+            return;
         }
+        int i = this.c;
+        int i2 = i + 1;
+        this.e = i;
+        int i3 = i + 2;
+        this.c = i3;
+        this.f = i2;
+        int size = (arrayList.size() - 1) + i3;
+        this.h = size;
+        this.c = size + 1;
+        this.n = size;
+    }
+
+    @Override // sc9
+    public final int b() {
+        return this.c;
+    }
+
+    @Override // sc9
+    public final int d(int i) {
+        if (i == 0) {
+            return 1;
+        }
+        if (i == this.d) {
+            return 2;
+        }
+        if (i == this.e) {
+            return 3;
+        }
+        return i == this.n ? 5 : 4;
+    }
+
+    @Override // sc9
+    public final void f() {
+        E();
+        super.f();
+    }
+
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        View view = pd9Var.a;
+        int i2 = this.e;
+        a3c a3cVar = this.r;
+        if (i < i2 || i2 <= 0) {
+            view.setAlpha(1.0f);
+        } else {
+            view.setAlpha(a3cVar.F);
+        }
+        if (d(i) == 4) {
+            wg5 wg5Var = (wg5) view;
+            TLRPC.Chat chat = (TLRPC.Chat) a3cVar.f.get(i - this.f);
+            wg5Var.e(chat, chat.title, (String) a3cVar.h.get(i - this.f), i != this.h - 1);
+            wg5Var.c(a3cVar.x.contains(Long.valueOf(chat.id)), false);
+        }
+    }
+
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        View view;
+        if (i == 1) {
+            Context context = viewGroup.getContext();
+            b3c b3cVar = new b3c(context);
+            ImageView imageView = new ImageView(context);
+            int i2 = wtb.m9;
+            uub.s(imageView, i2, null, PorterDuff.Mode.MULTIPLY);
+            TextView textView = new TextView(context);
+            zt2.t(textView, i2, null, 1, 20.0f);
+            textView.setGravity(17);
+            b3cVar.addView(textView, sye.d(-1, -2.0f, 51, 52.0f, 75.0f, 52.0f, 0.0f));
+            TextView textView2 = new TextView(context);
+            b3cVar.a = textView2;
+            uub.X(textView2, wtb.g9, null);
+            textView2.setTextSize(1, 14.0f);
+            textView2.setGravity(17);
+            b3cVar.addView(textView2, sye.d(-1, -2.0f, 51, 36.0f, 110.0f, 36.0f, 0.0f));
+            TextPaint textPaint = new TextPaint(1);
+            textPaint.setColor(-1);
+            textPaint.setTextSize(pl.M(12.0f));
+            textPaint.setTypeface(pl.o());
+            b91 b91Var = new b91(context, new Paint(1), textPaint);
+            b91Var.setWillNotDraw(false);
+            b91Var.addView(imageView, sye.e(-2, -2, 1));
+            b3cVar.addView(b91Var, sye.d(-2, -2.0f, 49, 0.0f, 12.0f, 0.0f, 6.0f));
+            textView.setText(qf6.M0(2131743678, null));
+            imageView.setImageResource(R.drawable.groups_limit1);
+            a3c a3cVar = this.r;
+            a3cVar.y = b3cVar;
+            int i3 = a3cVar.H;
+            a3cVar.y.setMessageText(i3 == 0 ? qf6.M0(2131743675, null) : i3 == 1 ? qf6.M0(2131743676, null) : qf6.M0(2131743677, null));
+            bd9 bd9Var = new bd9(-1, -2);
+            ((ViewGroup.MarginLayoutParams) bd9Var).bottomMargin = pl.M(16.0f);
+            ((ViewGroup.MarginLayoutParams) bd9Var).topMargin = pl.M(23.0f);
+            a3cVar.y.setLayoutParams(bd9Var);
+            view = b3cVar;
+        } else if (i == 2) {
+            fia fiaVar = new fia(viewGroup.getContext(), (ep9) null);
+            Drawable W0 = wtb.W0(viewGroup.getContext(), R.drawable.greydivider, wtb.b7);
+            int i4 = wtb.a7;
+            ColorDrawable colorDrawable = new ColorDrawable(wtb.w0(null, i4, false));
+            qo2 qo2Var = new qo2(colorDrawable, W0);
+            qo2Var.x = true;
+            fiaVar.setBackground(qo2Var);
+            uub.x(fiaVar, colorDrawable, i4, null, PorterDuff.Mode.SRC_IN);
+            view = fiaVar;
+        } else if (i != 3) {
+            view = i != 5 ? new wg5(viewGroup.getContext(), 1, 0, false) : new x44(viewGroup.getContext(), pl.M(12.0f));
+        } else {
+            hj5 hj5Var = new hj5(viewGroup.getContext(), wtb.L6, 21, 8, false, null);
+            hj5Var.setHeight(54);
+            hj5Var.setText(qf6.M0(2131748956, null));
+            view = hj5Var;
+        }
+        return new wb9(view);
     }
 }

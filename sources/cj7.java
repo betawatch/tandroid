@@ -2,28 +2,28 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class cj7 implements Runnable {
-    public final /* synthetic */ oj7 a;
+    public final /* synthetic */ pj7 a;
     public final /* synthetic */ String b;
     public final /* synthetic */ long c;
     public final /* synthetic */ TLRPC.Reaction d;
     public final /* synthetic */ short e;
     public final /* synthetic */ int f;
     public final /* synthetic */ boolean h;
-    public final /* synthetic */ mic n;
+    public final /* synthetic */ nic n;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ cj7(oj7 oj7Var, String str, long j, TLRPC.Reaction reaction, int i, int i2, boolean z, mic micVar) {
-        this.a = oj7Var;
+    public /* synthetic */ cj7(pj7 pj7Var, String str, long j, TLRPC.Reaction reaction, int i, int i2, boolean z, nic nicVar) {
+        this.a = pj7Var;
         this.b = str;
         this.c = j;
         this.d = reaction;
         this.e = i;
         this.f = i2;
         this.h = z;
-        this.n = micVar;
+        this.n = nicVar;
     }
 
     /*  JADX ERROR: Type inference failed

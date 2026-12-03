@@ -1,58 +1,10 @@
 // default package
 
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class nt3 {
-    public final int a;
-    public final r37 b;
-    public final CopyOnWriteArrayList c;
-
-    public nt3(CopyOnWriteArrayList copyOnWriteArrayList, int i, r37 r37Var) {
-        this.c = copyOnWriteArrayList;
-        this.a = i;
-        this.b = r37Var;
-    }
-
-    public final void a(gl2 gl2Var) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            mt3 mt3Var = (mt3) it.next();
-            gic.X(mt3Var.a, new dx2(this, mt3Var.b, gl2Var, (byte) 15));
-        }
-    }
-
-    public final void b() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            mt3 mt3Var = (mt3) it.next();
-            gic.X(mt3Var.a, new lt3(this, mt3Var.b, (byte) 1));
-        }
-    }
-
-    public final void c(int i) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            mt3 mt3Var = (mt3) it.next();
-            gic.X(mt3Var.a, new ke4((Object) this, (Object) mt3Var.b, i, (byte) 2));
-        }
-    }
-
-    public final void d(Exception exc) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            mt3 mt3Var = (mt3) it.next();
-            gic.X(mt3Var.a, new dx2(this, mt3Var.b, exc, (byte) 14));
-        }
-    }
-
-    public final void e() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            mt3 mt3Var = (mt3) it.next();
-            gic.X(mt3Var.a, new lt3(this, mt3Var.b, (byte) 0));
-        }
-    }
+    public Handler a;
+    public pt3 b;
 }

@@ -1,146 +1,111 @@
 // default package
 
-import android.os.StatFs;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import java.io.File;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.Collections;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c71 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x71 b;
+public class c71 extends e {
+    public a71 a;
+    public mc9 b;
+    public final ArrayList c;
+    public ArrayList d;
+    public int e;
 
-    public /* synthetic */ c71(x71 x71Var, byte b) {
-        this.a = b;
-        this.b = x71Var;
+    public c71(Bundle bundle) {
+        super(bundle);
+        this.c = new ArrayList();
+        this.d = new ArrayList();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        Object[] objArr = 0;
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                x71 x71Var = this.b;
-                x71Var.resumeDelayedFragmentAnimation();
-                x71Var.L = false;
-                x71Var.A0(true);
-                x71Var.y0();
-                break;
-            case 1:
-                x71 x71Var2 = this.b;
-                x71Var2.getFileLoader().d.c();
-                b81 b81Var = new b81(false);
-                LongSparseArray longSparseArray = new LongSparseArray();
-                x71Var2.k0(pe4.k(4), 6, longSparseArray, b81Var);
-                x71Var2.k0(pe4.k(0), 0, longSparseArray, b81Var);
-                x71Var2.k0(pe4.k(100), 0, longSparseArray, b81Var);
-                x71Var2.k0(pe4.k(2), 1, longSparseArray, b81Var);
-                x71Var2.k0(pe4.k(101), 1, longSparseArray, b81Var);
-                x71Var2.k0(pe4.k(1), 4, longSparseArray, b81Var);
-                x71Var2.k0(pe4.k(6), 6, longSparseArray, b81Var);
-                x71Var2.k0(pe4.k(3), 2, longSparseArray, b81Var);
-                x71Var2.k0(pe4.k(5), 2, longSparseArray, b81Var);
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                for (int i = 0; i < longSparseArray.size(); i++) {
-                    r71 r71Var = (r71) longSparseArray.valueAt(i);
-                    arrayList.add(r71Var);
-                    if (x71Var2.getMessagesController().b2(((r71) arrayList.get(i)).a) == null) {
-                        long j = r71Var.a;
-                        if (j > 0) {
-                            arrayList2.add(Long.valueOf(j));
-                        } else {
-                            arrayList3.add(Long.valueOf(j));
-                        }
-                    }
-                }
-                Collections.sort(b81Var.d, new ta((byte) 14));
-                Collections.sort(b81Var.e, new ta((byte) 14));
-                Collections.sort(b81Var.f, new ta((byte) 14));
-                Collections.sort(b81Var.g, new ta((byte) 14));
-                Collections.sort(b81Var.h, new ta((byte) 14));
-                x71Var2.getMessagesStorage().a.c(new e71(x71Var2, arrayList2, arrayList3, arrayList, b81Var, (byte) 0));
-                break;
-            default:
-                x71 x71Var3 = this.b;
-                x71Var3.f = x71.n0(pe4.k(4), 5);
-                if (!x71.i0) {
-                    x71Var3.n = x71.n0(pe4.k(4), 4);
-                    if (!x71.i0) {
-                        long n0 = x71.n0(pe4.k(0), 0);
-                        x71Var3.y = n0;
-                        x71Var3.y = x71.n0(pe4.k(100), 0) + n0;
-                        if (!x71.i0) {
-                            long n02 = x71.n0(pe4.k(2), 0);
-                            x71Var3.E = n02;
-                            x71Var3.E = x71.n0(pe4.k(101), 0) + n02;
-                            if (!x71.i0) {
-                                x71Var3.F = x71.n0(ol.P0(), 1);
-                                boolean z = d21.a;
-                                if (!x71.i0) {
-                                    long n03 = x71.n0(pe4.k(3), 1);
-                                    x71Var3.r = n03;
-                                    x71Var3.r = x71.n0(pe4.k(5), 1) + n03;
-                                    if (!x71.i0) {
-                                        long n04 = x71.n0(pe4.k(3), 2);
-                                        x71Var3.x = n04;
-                                        x71Var3.x = x71.n0(pe4.k(5), 2) + n04;
-                                        if (!x71.i0) {
-                                            x71Var3.G = x71.n0(new File(pe4.k(4), "acache"), 0);
-                                            if (!x71.i0) {
-                                                x71Var3.h = x71.n0(pe4.k(4), 3);
-                                                if (!x71.i0) {
-                                                    x71Var3.G += x71Var3.h;
-                                                    x71Var3.s = x71.n0(pe4.k(1), 0);
-                                                    x71Var3.w = x71.n0(pe4.k(6), 0);
-                                                    if (!x71.i0) {
-                                                        long j2 = x71Var3.f + x71Var3.n + x71Var3.E + x71Var3.F + x71Var3.s + x71Var3.y + x71Var3.r + x71Var3.x + x71Var3.w + x71Var3.G;
-                                                        x71.k0 = Long.valueOf(j2);
-                                                        x71Var3.H = j2;
-                                                        x71.j0 = System.currentTimeMillis();
-                                                        ArrayList d1 = ol.d1();
-                                                        File file = (File) d1.get(0);
-                                                        file.getAbsolutePath();
-                                                        if (!TextUtils.isEmpty(lka.d0)) {
-                                                            int size = d1.size();
-                                                            for (int i2 = 0; i2 < size; i2++) {
-                                                                File file2 = (File) d1.get(i2);
-                                                                if (file2.getAbsolutePath().startsWith(lka.d0)) {
-                                                                    file = file2;
-                                                                }
-                                                            }
-                                                        }
-                                                        try {
-                                                            StatFs statFs = new StatFs(file.getPath());
-                                                            long blockSizeLong = statFs.getBlockSizeLong();
-                                                            long availableBlocksLong = statFs.getAvailableBlocksLong();
-                                                            x71Var3.I = statFs.getBlockCountLong() * blockSizeLong;
-                                                            x71Var3.J = availableBlocksLong * blockSizeLong;
-                                                        } catch (Exception e) {
-                                                            ue4.g(e, true);
-                                                        }
-                                                        ol.d3(new c71(x71Var3, objArr == true ? 1 : 0));
-                                                        af4 af4Var = x71Var3.getFileLoader().d;
-                                                        af4Var.d();
-                                                        af4Var.a.c(new c71(x71Var3, b));
-                                                        break;
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                break;
+    public final void Z() {
+        ArrayList arrayList;
+        boolean z = this.isPaused;
+        ArrayList arrayList2 = this.c;
+        if (z || this.a == null) {
+            arrayList = null;
+        } else {
+            arrayList = new ArrayList();
+            arrayList.addAll(arrayList2);
         }
+        arrayList2.clear();
+        arrayList2.add(new b71(1, null));
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        boolean z2 = false;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList3.get(i);
+            i++;
+            arrayList2.add(new b71(2, (t61) obj));
+            z2 = true;
+        }
+        if (z2) {
+            arrayList2.add(new b71(3, null));
+            arrayList2.add(new b71(4, null));
+        }
+        arrayList2.add(new b71(3, null));
+        a71 a71Var = this.a;
+        if (a71Var != null) {
+            if (arrayList != null) {
+                a71Var.E(arrayList, arrayList2);
+            } else {
+                a71Var.f();
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        this.simpleActionBar.setBackButtonDrawable(new ee0(false));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 13));
+        this.simpleActionBar.setTitle(qf6.M0(2131747626, null));
+        mc9 mc9Var = new mc9(context, null);
+        this.b = mc9Var;
+        mc9Var.y1();
+        this.b.setSectionsDrawBackground(true);
+        zd3 zd3Var = new zd3();
+        zd3Var.C = false;
+        zd3Var.m = false;
+        this.b.setItemAnimator(zd3Var);
+        this.b.setLayoutManager(new w86());
+        mc9 mc9Var2 = this.b;
+        a71 a71Var = new a71(this);
+        this.a = a71Var;
+        mc9Var2.setAdapter(a71Var);
+        this.b.setOnItemClickListener(new bh0(this, (byte) 20));
+        frameLayout.addView(this.b);
+        Z();
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final mc9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.e = getArguments().getInt(TeXSymbolParser.TYPE_ATTR);
+        Z();
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

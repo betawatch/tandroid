@@ -1,11 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.graphics.Canvas;
+import android.graphics.RectF;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public interface cib {
-    void C(long j, int i, va8 va8Var);
-
-    void j(boolean z);
-
-    boolean m(long j, int i, int i2, int i3, dib dibVar);
+    void l(Canvas canvas, RectF rectF, float f);
 }

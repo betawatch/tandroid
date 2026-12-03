@@ -1,44 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class wa0 {
     public final String a;
-    public final long b;
-    public final long c;
+    public final String b;
+    public final String c;
+    public final qb0 d;
+    public final int e;
 
-    public wa0(long j, long j2, String str) {
+    public wa0(String str, String str2, String str3, qb0 qb0Var, int i) {
         this.a = str;
-        this.b = j;
-        this.c = j2;
+        this.b = str2;
+        this.c = str3;
+        this.d = qb0Var;
+        this.e = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof wa0) {
-            wa0 wa0Var = (wa0) obj;
-            if (this.a.equals(wa0Var.a) && this.b == wa0Var.b && this.c == wa0Var.c) {
-                return true;
-            }
+        if (!(obj instanceof wa0)) {
+            return false;
         }
-        return false;
+        wa0 wa0Var = (wa0) obj;
+        String str = wa0Var.a;
+        String str2 = this.a;
+        if (str2 == null) {
+            if (str != null) {
+                return false;
+            }
+        } else if (!str2.equals(str)) {
+            return false;
+        }
+        String str3 = wa0Var.b;
+        String str4 = this.b;
+        if (str4 == null) {
+            if (str3 != null) {
+                return false;
+            }
+        } else if (!str4.equals(str3)) {
+            return false;
+        }
+        String str5 = wa0Var.c;
+        String str6 = this.c;
+        if (str6 == null) {
+            if (str5 != null) {
+                return false;
+            }
+        } else if (!str6.equals(str5)) {
+            return false;
+        }
+        qb0 qb0Var = wa0Var.d;
+        qb0 qb0Var2 = this.d;
+        if (qb0Var2 == null) {
+            if (qb0Var != null) {
+                return false;
+            }
+        } else if (!qb0Var2.equals(qb0Var)) {
+            return false;
+        }
+        int i = wa0Var.e;
+        int i2 = this.e;
+        return i2 == 0 ? i == 0 : op8.c(i2, i);
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        long j = this.b;
-        long j2 = this.c;
-        return ((hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
+        String str = this.a;
+        int hashCode = ((str == null ? 0 : str.hashCode()) ^ 1000003) * 1000003;
+        String str2 = this.b;
+        int hashCode2 = (hashCode ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
+        String str3 = this.c;
+        int hashCode3 = (hashCode2 ^ (str3 == null ? 0 : str3.hashCode())) * 1000003;
+        qb0 qb0Var = this.d;
+        int hashCode4 = (hashCode3 ^ (qb0Var == null ? 0 : qb0Var.hashCode())) * 1000003;
+        int i = this.e;
+        return hashCode4 ^ (i != 0 ? op8.F(i) : 0);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("InstallationTokenResult{token=");
+        StringBuilder sb = new StringBuilder("InstallationResponse{uri=");
         sb.append(this.a);
-        sb.append(", tokenExpirationTimestamp=");
+        sb.append(", fid=");
         sb.append(this.b);
-        sb.append(", tokenCreationTimestamp=");
-        return my6.p(sb, this.c, "}");
+        sb.append(", refreshToken=");
+        sb.append(this.c);
+        sb.append(", authToken=");
+        sb.append(this.d);
+        sb.append(", responseCode=");
+        int i = this.e;
+        sb.append(i != 1 ? i != 2 ? "null" : "BAD_CONFIG" : "OK");
+        sb.append("}");
+        return sb.toString();
     }
 }

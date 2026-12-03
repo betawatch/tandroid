@@ -1,18 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class bdd implements me0 {
-    public final /* synthetic */ w35 a;
+public final class bdd implements ne0 {
+    public final /* synthetic */ y35 a;
 
-    public bdd(w35 w35Var) {
-        this.a = w35Var;
+    public bdd(y35 y35Var) {
+        this.a = y35Var;
     }
 
-    @Override // me0
+    @Override // ne0
     public final void a(boolean z) {
         Boolean valueOf = Boolean.valueOf(z);
-        ke9 ke9Var = this.a.y;
-        ke9Var.sendMessage(ke9Var.obtainMessage(1, valueOf));
+        le9 le9Var = this.a.y;
+        le9Var.sendMessage(le9Var.obtainMessage(1, valueOf));
     }
 }

@@ -1,10 +1,43 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public interface aib {
-    void h(float f, Canvas canvas, RectF rectF, boolean z);
+public final class aib extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qhb b;
+
+    public /* synthetic */ aib(qhb qhbVar, byte b) {
+        this.a = b;
+        this.b = qhbVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        qhb qhbVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                hib hibVar = qhbVar.b;
+                ck9 ck9Var = hibVar.u1;
+                if (ck9Var != null) {
+                    ck9Var.b();
+                    hibVar.w.removeView(hibVar.u1);
+                }
+                hibVar.u1 = null;
+                hibVar.U();
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                ck9 ck9Var2 = qhbVar.b.u1;
+                if (ck9Var2 != null) {
+                    ck9Var2.a(true);
+                    break;
+                }
+                break;
+        }
+    }
 }

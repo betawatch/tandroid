@@ -1,28 +1,38 @@
 // default package
 
-import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class m01 {
-    public final byte a;
-    public final byte[] b;
-    public final int c;
-    public final long d;
-    public final int e;
-    public final HashMap f;
+    public final long a;
+    public int b;
+    public k01 c;
+    public k01 d;
+    public int e;
+    public long f;
+    public boolean g;
+    public byte[] h;
+    public int i;
+    public int j;
+    public final LinkedHashMap k = new LinkedHashMap();
+    public long l;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public m01(int i, byte[] bArr, int i2, long j, int i3, HashMap hashMap) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = j;
-        this.e = i3;
-        this.f = hashMap;
+    public m01(long j) {
+        this.a = j;
     }
 
-    public m01(long j, byte[] bArr, int i, int i2) {
-        this(i, bArr, i2, j, 0, null);
+    public final boolean a() {
+        if (this.h == null) {
+            return false;
+        }
+        Iterator it = this.k.values().iterator();
+        while (it.hasNext()) {
+            if (((u01) it.next()).i == null) {
+                return false;
+            }
+        }
+        return true;
     }
 }

@@ -12,15 +12,15 @@ import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.messaging.FirebaseMessaging;
 import java.util.concurrent.ExecutionException;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class k0f {
     public static boolean a() {
         ApplicationInfo applicationInfo;
         Bundle bundle;
         try {
-            bl4.c();
-            bl4 c = bl4.c();
+            cl4.c();
+            cl4 c = cl4.c();
             c.a();
             Context context = c.a;
             SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.messaging", 0);
@@ -79,7 +79,7 @@ public abstract class k0f {
         String string3;
         String string4;
         long parseLong;
-        sj7 sj7Var;
+        tj7 tj7Var;
         String str;
         String str2;
         if (d(intent)) {
@@ -87,13 +87,13 @@ public abstract class k0f {
         }
         int i2 = 0;
         if ((intent == null || "com.google.firebase.messaging.RECEIVE_DIRECT_BOOT".equals(intent.getAction())) ? false : a()) {
-            cbc cbcVar = (cbc) FirebaseMessaging.m.get();
-            if (cbcVar == null) {
+            dbc dbcVar = (dbc) FirebaseMessaging.m.get();
+            if (dbcVar == null) {
                 Log.e("FirebaseMessaging", "TransportFactory is null. Skip exporting message delivery metrics to Big Query");
                 return;
             }
             if (intent == null) {
-                sj7Var = null;
+                tj7Var = null;
             } else {
                 Bundle extras = intent.getExtras();
                 if (extras == null) {
@@ -114,19 +114,19 @@ public abstract class k0f {
                     string = extras.getString("google.to");
                     if (TextUtils.isEmpty(string)) {
                         try {
-                            bl4 c2 = bl4.c();
-                            Object obj2 = jl4.l;
-                            string = (String) Tasks.await(((jl4) c2.b(kl4.class)).e());
+                            cl4 c2 = cl4.c();
+                            Object obj2 = kl4.l;
+                            string = (String) Tasks.await(((kl4) c2.b(ll4.class)).e());
                         } catch (InterruptedException | ExecutionException e) {
-                            jnb.h(e);
+                            knb.h(e);
                             return;
                         }
                     }
                     String str3 = string;
-                    bl4 c3 = bl4.c();
+                    cl4 c3 = cl4.c();
                     c3.a();
                     String packageName = c3.a.getPackageName();
-                    qj7 qj7Var = !kx6.f(extras) ? qj7.c : qj7.b;
+                    rj7 rj7Var = !mx6.f(extras) ? rj7.c : rj7.b;
                     string2 = extras.getString("google.delivered_priority");
                     if (string2 == null) {
                         if (!"1".equals(extras.getString("google.priority_reduced"))) {
@@ -161,22 +161,22 @@ public abstract class k0f {
                             } catch (NumberFormatException e2) {
                                 Log.w("FirebaseMessaging", "error parsing project number", e2);
                             }
-                            sj7Var = new sj7(parseLong > 0 ? parseLong : 0L, str4, str3, qj7Var, packageName, str6, i3, i, str5, str7, str8);
+                            tj7Var = new tj7(parseLong > 0 ? parseLong : 0L, str4, str3, rj7Var, packageName, str6, i3, i, str5, str7, str8);
                         }
-                        bl4 c4 = bl4.c();
-                        ql4 ql4Var = c4.c;
+                        cl4 c4 = cl4.c();
+                        rl4 rl4Var = c4.c;
                         c4.a();
-                        str = ql4Var.e;
+                        str = rl4Var.e;
                         if (str != null) {
                             try {
                                 parseLong = Long.parseLong(str);
                             } catch (NumberFormatException e3) {
                                 Log.w("FirebaseMessaging", "error parsing sender ID", e3);
                             }
-                            sj7Var = new sj7(parseLong > 0 ? parseLong : 0L, str4, str3, qj7Var, packageName, str6, i3, i, str5, str7, str8);
+                            tj7Var = new tj7(parseLong > 0 ? parseLong : 0L, str4, str3, rj7Var, packageName, str6, i3, i, str5, str7, str8);
                         }
                         c4.a();
-                        str2 = ql4Var.b;
+                        str2 = rl4Var.b;
                         if (str2.startsWith("1:")) {
                             String[] split = str2.split(":");
                             if (split.length >= 2) {
@@ -197,7 +197,7 @@ public abstract class k0f {
                                 Log.w("FirebaseMessaging", "error parsing app ID", e5);
                             }
                         }
-                        sj7Var = new sj7(parseLong > 0 ? parseLong : 0L, str4, str3, qj7Var, packageName, str6, i3, i, str5, str7, str8);
+                        tj7Var = new tj7(parseLong > 0 ? parseLong : 0L, str4, str3, rj7Var, packageName, str6, i3, i, str5, str7, str8);
                     }
                     if ("high".equals(string2)) {
                         if (!"normal".equals(string2)) {
@@ -232,27 +232,27 @@ public abstract class k0f {
                     }
                     if (extras.containsKey("google.c.sender.id")) {
                     }
-                    bl4 c42 = bl4.c();
-                    ql4 ql4Var2 = c42.c;
+                    cl4 c42 = cl4.c();
+                    rl4 rl4Var2 = c42.c;
                     c42.a();
-                    str = ql4Var2.e;
+                    str = rl4Var2.e;
                     if (str != null) {
                     }
                     c42.a();
-                    str2 = ql4Var2.b;
+                    str2 = rl4Var2.b;
                     if (str2.startsWith("1:")) {
                     }
-                    sj7Var = new sj7(parseLong > 0 ? parseLong : 0L, str4, str3, qj7Var, packageName, str6, i32, i, str5, str7, str8);
+                    tj7Var = new tj7(parseLong > 0 ? parseLong : 0L, str4, str3, rj7Var, packageName, str6, i32, i, str5, str7, str8);
                 }
                 i = parseInt;
                 string = extras.getString("google.to");
                 if (TextUtils.isEmpty(string)) {
                 }
                 String str32 = string;
-                bl4 c32 = bl4.c();
+                cl4 c32 = cl4.c();
                 c32.a();
                 String packageName2 = c32.a.getPackageName();
-                qj7 qj7Var2 = !kx6.f(extras) ? qj7.c : qj7.b;
+                rj7 rj7Var2 = !mx6.f(extras) ? rj7.c : rj7.b;
                 string2 = extras.getString("google.delivered_priority");
                 if (string2 == null) {
                 }
@@ -283,21 +283,21 @@ public abstract class k0f {
                 }
                 if (extras.containsKey("google.c.sender.id")) {
                 }
-                bl4 c422 = bl4.c();
-                ql4 ql4Var22 = c422.c;
+                cl4 c422 = cl4.c();
+                rl4 rl4Var22 = c422.c;
                 c422.a();
-                str = ql4Var22.e;
+                str = rl4Var22.e;
                 if (str != null) {
                 }
                 c422.a();
-                str2 = ql4Var22.b;
+                str2 = rl4Var22.b;
                 if (str2.startsWith("1:")) {
                 }
-                sj7Var = new sj7(parseLong > 0 ? parseLong : 0L, str4, str32, qj7Var2, packageName2, str6, i322, i, str5, str7, str8);
+                tj7Var = new tj7(parseLong > 0 ? parseLong : 0L, str4, str32, rj7Var2, packageName2, str6, i322, i, str5, str7, str8);
             }
-            if (sj7Var != null) {
+            if (tj7Var != null) {
                 try {
-                    ((dbc) cbcVar).a("FCM_CLIENT_EVENT_LOGGING", new q54("proto"), new a37((byte) 25)).a(new ma0(null, new tj7(sj7Var), vr8.a, new gb0(Integer.valueOf(intent.getIntExtra("google.product_id", 111881503)))), new jnb((byte) 20));
+                    ((ebc) dbcVar).a("FCM_CLIENT_EVENT_LOGGING", new r54("proto"), new c37((byte) 25)).a(new na0(null, new uj7(tj7Var), wr8.a, new hb0(Integer.valueOf(intent.getIntExtra("google.product_id", 111881503)))), new knb((byte) 20));
                 } catch (RuntimeException e6) {
                     Log.w("FirebaseMessaging", "Failed to send big query analytics payload.", e6);
                 }
@@ -307,7 +307,7 @@ public abstract class k0f {
 
     public static void c(String str, Bundle bundle) {
         try {
-            bl4.c();
+            cl4.c();
             if (bundle == null) {
                 bundle = new Bundle();
             }
@@ -351,17 +351,17 @@ public abstract class k0f {
                     Log.w("FirebaseMessaging", "Error while parsing use_device_time in GCM event", e2);
                 }
             }
-            String str2 = kx6.f(bundle) ? "display" : "data";
+            String str2 = mx6.f(bundle) ? "display" : "data";
             if ("_nr".equals(str) || "_nf".equals(str)) {
                 bundle2.putString("_nmc", str2);
             }
             if (Log.isLoggable("FirebaseMessaging", 3)) {
                 Log.d("FirebaseMessaging", "Logging to scion event=" + str + " scionPayload=" + bundle2);
             }
-            if (bl4.c().b(yj.class) == null) {
+            if (cl4.c().b(zj.class) == null) {
                 Log.w("FirebaseMessaging", "Unable to log event: analytics library is missing");
             } else {
-                qkc.c();
+                rkc.c();
             }
         } catch (IllegalStateException unused) {
             Log.e("FirebaseMessaging", "Default FirebaseApp has not been initialized. Skip logging event to GA.");

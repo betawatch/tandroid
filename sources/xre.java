@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public abstract class xre {
-    public static xc4 a(long j, int i, long j2, float f, float f2, float f3, float f4, wc4 wc4Var) {
+    public static yc4 a(long j, int i, long j2, float f, float f2, float f3, float f4, xc4 xc4Var) {
         float f5 = f4 - f3;
         float max = Math.max(f, f3);
         float min = Math.min(f2, f4);
@@ -12,7 +12,7 @@ public abstract class xre {
         }
         float f6 = f2 - f;
         if (min - max >= Math.min(f6, f5) / 2.0f) {
-            return new xc4(j, i, j2, max - f, min - f, f6, f5, wc4Var);
+            return new yc4(j, i, j2, max - f, min - f, f6, f5, xc4Var);
         }
         return null;
     }

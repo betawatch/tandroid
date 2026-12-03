@@ -2,7 +2,7 @@
 
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class cra {
     public static final cra a;
@@ -10,9 +10,9 @@ public final class cra {
     public static final /* synthetic */ cra[] c;
 
     static {
-        cra craVar = new cra("GLASS", 0);
+        cra craVar = new cra("ICON", 0);
         a = craVar;
-        cra craVar2 = new cra("ACCENT", 1);
+        cra craVar2 = new cra("TEXT", 1);
         b = craVar2;
         c = new cra[]{craVar, craVar2};
     }

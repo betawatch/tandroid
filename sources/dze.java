@@ -7,7 +7,7 @@ import java.util.Collection;
 import java.util.RandomAccess;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class dze extends vpe implements f7f, RandomAccess {
     public static final dze d;
@@ -31,14 +31,14 @@ public final class dze extends vpe implements f7f, RandomAccess {
         int intValue = ((Integer) obj).intValue();
         h();
         if (i < 0 || i > (i2 = this.c)) {
-            xt3.g(k(i));
+            yt3.g(k(i));
             return;
         }
         int[] iArr = this.b;
         if (i2 < iArr.length) {
             System.arraycopy(iArr, i, iArr, i + 1, i2 - i);
         } else {
-            int[] iArr2 = new int[my6.y(i2, 3, 2, 1)];
+            int[] iArr2 = new int[x07.y(i2, 3, 2, 1)];
             System.arraycopy(iArr, 0, iArr2, 0, i);
             System.arraycopy(this.b, i, iArr2, i + 1, this.c - i);
             this.b = iArr2;
@@ -123,7 +123,7 @@ public final class dze extends vpe implements f7f, RandomAccess {
         int i2 = this.c;
         int[] iArr = this.b;
         if (i2 == iArr.length) {
-            int[] iArr2 = new int[my6.y(i2, 3, 2, 1)];
+            int[] iArr2 = new int[x07.y(i2, 3, 2, 1)];
             System.arraycopy(iArr, 0, iArr2, 0, i2);
             this.b = iArr2;
             iArr = iArr2;
@@ -150,7 +150,7 @@ public final class dze extends vpe implements f7f, RandomAccess {
 
     public final void j(int i) {
         if (i < 0 || i >= this.c) {
-            xt3.g(k(i));
+            yt3.g(k(i));
         }
     }
 
@@ -182,7 +182,7 @@ public final class dze extends vpe implements f7f, RandomAccess {
     public final void removeRange(int i, int i2) {
         h();
         if (i2 < i) {
-            xt3.g("toIndex < fromIndex");
+            yt3.g("toIndex < fromIndex");
             return;
         }
         int[] iArr = this.b;
@@ -212,7 +212,7 @@ public final class dze extends vpe implements f7f, RandomAccess {
         if (i >= this.c) {
             return new dze(Arrays.copyOf(this.b, i), this.c);
         }
-        yf8.d();
+        zf8.d();
         return null;
     }
 

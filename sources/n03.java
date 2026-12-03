@@ -1,41 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class n03 extends aec {
-    public static final /* synthetic */ int b = 0;
+public final class n03 extends zc9 {
+    public final y45 a = new y45(2);
+    public final /* synthetic */ stb b;
+    public final /* synthetic */ p03 c;
 
-    static {
-        aec.h(new n03());
+    public n03(p03 p03Var, stb stbVar) {
+        this.c = p03Var;
+        this.b = stbVar;
     }
 
-    @Override // aec
-    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
-        f8a f8aVar = (f8a) view;
-        f8aVar.w = (TLRPC.TL_help_country) becVar.H;
-        f8aVar.f();
-        f8aVar.setDivider(z);
-        f8aVar.c(becVar.e, false);
-    }
-
-    @Override // aec
-    public final boolean c(bec becVar, bec becVar2) {
-        return becVar.J(becVar2);
-    }
-
-    @Override // aec
-    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
-        f8a f8aVar = new f8a(context, rtbVar);
-        f8aVar.setBackground(null);
-        return f8aVar;
-    }
-
-    @Override // aec
-    public final boolean e(bec becVar, bec becVar2) {
-        return becVar.K(becVar2);
+    @Override // zc9
+    public final void g(Canvas canvas, RecyclerView recyclerView) {
+        p03 p03Var = this.c;
+        int max = Math.max(0, pl.M(80.0f) + ((int) p03Var.X1.getTranslationY()) + ((int) p03Var.O1.f));
+        int v0 = wtb.v0(wtb.h5, this.b);
+        y45 y45Var = this.a;
+        y45Var.b(v0);
+        y45Var.setBounds(0, max, recyclerView.getWidth(), pl.M(8.0f) + max);
+        y45Var.draw(canvas);
+        p03Var.T0();
+        p03Var.U0();
     }
 }

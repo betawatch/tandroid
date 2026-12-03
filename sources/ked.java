@@ -3,17 +3,17 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class ked extends c4 {
     public static final Parcelable.Creator<ked> CREATOR = new jcd((byte) 12);
     public final int a;
-    public final ru2 b;
+    public final su2 b;
     public final ted c;
 
-    public ked(int i, ru2 ru2Var, ted tedVar) {
+    public ked(int i, su2 su2Var, ted tedVar) {
         this.a = i;
-        this.b = ru2Var;
+        this.b = su2Var;
         this.c = tedVar;
     }
 

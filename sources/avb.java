@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class avb implements Runnable {
     public final /* synthetic */ byte a;
@@ -99,23 +99,23 @@ public final /* synthetic */ class avb implements Runnable {
                 }
                 mwbVar.p0.m1();
                 mwbVar.w0.m1();
-                y81 y81Var = mwbVar.c0;
-                if (y81Var != null) {
-                    y81Var.invalidate();
+                z81 z81Var = mwbVar.c0;
+                if (z81Var != null) {
+                    z81Var.invalidate();
                 }
                 mwbVar.Z = -1;
                 break;
             case 1:
-                mwbVar.presentFragment(o7b.e0(mwbVar.getMessagesController().M0(Long.valueOf(-mwbVar.L1)), true));
+                mwbVar.presentFragment(p7b.e0(mwbVar.getMessagesController().M0(Long.valueOf(-mwbVar.L1)), true));
                 break;
             case 2:
                 mwbVar.r1.E(false);
                 boolean b2 = mwbVar.a.b();
-                k79 k79Var = mwbVar.P1;
-                k79Var.L(b2 ? k79Var.e[0] : 0);
-                k79 k79Var2 = mwbVar.P1;
-                if (k79Var2 != null) {
-                    k79Var2.start();
+                l79 l79Var = mwbVar.P1;
+                l79Var.L(b2 ? l79Var.e[0] : 0);
+                l79 l79Var2 = mwbVar.P1;
+                if (l79Var2 != null) {
+                    l79Var2.start();
                 }
                 mwbVar.g1(false);
                 mwbVar.X0();
@@ -140,35 +140,35 @@ public final /* synthetic */ class avb implements Runnable {
                     }
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(mwbVar.q1, mwbVar.r1.b() ? 1.0f : 0.0f);
                     mwbVar.R1 = ofFloat;
-                    ofFloat.addUpdateListener(new cja(mwbVar, (byte) 26));
+                    ofFloat.addUpdateListener(new dja(mwbVar, (byte) 26));
                     mwbVar.R1.addListener(new rvb(mwbVar, (byte) 5));
                     mwbVar.R1.setDuration(250L);
-                    mwbVar.R1.setInterpolator(j63.f);
+                    mwbVar.R1.setInterpolator(k63.f);
                     mwbVar.R1.start();
                     break;
                 }
                 break;
             default:
                 if (mwbVar.getParentActivity() != null && mwbVar.getParentActivity() != null) {
-                    boolean z = lka.a;
-                    SharedPreferences.Editor edit = yg7.e1().edit();
-                    int i8 = lka.Q + 1;
-                    lka.Q = i8;
+                    boolean z = mka.a;
+                    SharedPreferences.Editor edit = ah7.e1().edit();
+                    int i8 = mka.Q + 1;
+                    mka.Q = i8;
                     edit.putInt("dayNightWallpaperSwitchHint", i8);
                     edit.apply();
-                    fk5 fk5Var = new fk5(7, null, mwbVar.getParentActivity(), true);
-                    fk5Var.setAlpha(0.0f);
-                    fk5Var.setVisibility(4);
-                    fk5Var.setShowingDuration(4000L);
-                    mwbVar.m0.addView(fk5Var, sye.d(-2, -2.0f, 51, 4.0f, 0.0f, 4.0f, 0.0f));
+                    hk5 hk5Var = new hk5(7, null, mwbVar.getParentActivity(), true);
+                    hk5Var.setAlpha(0.0f);
+                    hk5Var.setVisibility(4);
+                    hk5Var.setShowingDuration(4000L);
+                    mwbVar.m0.addView(hk5Var, sye.d(-2, -2.0f, 51, 4.0f, 0.0f, 4.0f, 0.0f));
                     if (mwbVar.r1.b()) {
-                        fk5Var.setText(of6.M0(2131746594, null));
+                        hk5Var.setText(qf6.M0(2131746594, null));
                     } else {
-                        fk5Var.setText(of6.M0(2131746593, null));
+                        hk5Var.setText(qf6.M0(2131746593, null));
                     }
-                    fk5Var.b();
-                    fk5Var.c(mwbVar.Q1);
-                    fk5Var.setExtraTranslationY(-ol.M(14.0f));
+                    hk5Var.b();
+                    hk5Var.c(mwbVar.Q1);
+                    hk5Var.setExtraTranslationY(-pl.M(14.0f));
                     break;
                 }
                 break;

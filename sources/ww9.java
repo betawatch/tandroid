@@ -1,11 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ww9 extends iq6 {
-    @Override // iq6, oq6
-    public final vb3 M(lq6 lq6Var, cr4 cr4Var, cr4 cr4Var2, boolean z) {
-        vb3 M = super.M(lq6Var, cr4Var, cr4Var2, z);
-        return M.d == 1 ? new vb3(lq6Var.a, cr4Var, cr4Var2, 3, 0) : M;
+public final class ww9 extends sr4 {
+    @Override // sr4, v7c
+    public final void g(er4 er4Var) {
+        dr4 a = er4Var.a();
+        a.Q = 0;
+        a.R = 0;
+        a.t = TLObject.FLAG_13;
+        super.g(new er4(a));
     }
 }

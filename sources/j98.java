@@ -1,33 +1,48 @@
 // default package
 
+import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnection;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class j98 implements NativeLifecycleLock.NativeRunnable {
+public final /* synthetic */ class j98 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ MediaStream c;
 
-    public /* synthetic */ j98(PeerConnection peerConnection, boolean z, byte b) {
+    public /* synthetic */ j98(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
         this.a = b;
         this.b = peerConnection;
-        this.c = z;
+        this.c = mediaStream;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
+    public final Object call() {
+        Boolean lambda$addStream$17;
+        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
+        return lambda$addStream$17;
     }
 
     @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
     public final void run() {
         byte b = this.a;
-        boolean z = this.c;
+        MediaStream mediaStream = this.c;
         PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                peerConnection.lambda$setAudioRecording$11(z);
+                peerConnection.lambda$removeStream$19(mediaStream);
                 break;
             default:
-                peerConnection.lambda$setAudioPlayout$10(z);
+                peerConnection.lambda$dispose$47(mediaStream);
                 break;
         }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$addStream$16;
+        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
+        return lambda$addStream$16;
     }
 }

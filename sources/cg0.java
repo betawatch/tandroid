@@ -1,54 +1,112 @@
 // default package
 
-import android.content.Context;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class cg0 extends tra {
-    public final /* synthetic */ byte N0;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public abstract class cg0 implements n30 {
+    public j30 b;
+    public j30 c;
+    public j30 d;
+    public j30 e;
+    public ByteBuffer f;
+    public ByteBuffer g;
+    public boolean h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ cg0(Context context, byte b) {
-        super(context);
-        this.N0 = b;
+    public cg0() {
+        ByteBuffer byteBuffer = n30.a;
+        this.f = byteBuffer;
+        this.g = byteBuffer;
+        j30 j30Var = j30.e;
+        this.d = j30Var;
+        this.e = j30Var;
+        this.b = j30Var;
+        this.c = j30Var;
     }
 
-    @Override // tra
-    public final boolean k(CharSequence charSequence) {
-        switch (this.N0) {
-            case 0:
-                return l(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 4:
-                return l(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 5:
-                return l(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            default:
-                return super.k(charSequence);
-        }
+    @Override // n30
+    public boolean a() {
+        return this.h && this.g == n30.a;
     }
 
-    @Override // tra
-    public final boolean l(CharSequence charSequence, boolean z) {
-        switch (this.N0) {
-            case 1:
-                return super.l(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 2:
-                return super.l(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
-            default:
-                return super.l(charSequence, z);
-        }
+    @Override // n30
+    public ByteBuffer b() {
+        ByteBuffer byteBuffer = this.g;
+        this.g = n30.a;
+        return byteBuffer;
     }
 
-    @Override // tra, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.N0) {
-            case 3:
-                super.onMeasure(i, i2);
-                setPivotY(getMeasuredHeight() / 2.0f);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+    @Override // n30
+    public final void c(l30 l30Var) {
+        this.g = n30.a;
+        this.h = false;
+        this.b = this.d;
+        this.c = this.e;
+        i();
+    }
+
+    @Override // n30
+    public final j30 e(j30 j30Var) {
+        this.d = j30Var;
+        this.e = h(j30Var);
+        return isActive() ? this.e : j30.e;
+    }
+
+    @Override // n30
+    public final void f() {
+        this.h = true;
+        j();
+    }
+
+    public j30 h(j30 j30Var) {
+        if (j30Var.c == 2) {
+            return j30Var.a == -1 ? j30.e : j30Var;
         }
+        throw new m30(j30Var);
+    }
+
+    @Override // n30
+    public boolean isActive() {
+        return this.e != j30.e;
+    }
+
+    public final ByteBuffer l(int i) {
+        if (this.f.capacity() < i) {
+            this.f = ByteBuffer.allocateDirect(i).order(ByteOrder.nativeOrder());
+        } else {
+            this.f.clear();
+        }
+        ByteBuffer byteBuffer = this.f;
+        this.g = byteBuffer;
+        return byteBuffer;
+    }
+
+    @Override // n30
+    public final void reset() {
+        ByteBuffer byteBuffer = n30.a;
+        this.g = byteBuffer;
+        this.h = false;
+        this.f = byteBuffer;
+        j30 j30Var = j30.e;
+        this.d = j30Var;
+        this.e = j30Var;
+        this.b = j30Var;
+        this.c = j30Var;
+        k();
+    }
+
+    public void i() {
+    }
+
+    public void j() {
+    }
+
+    public void k() {
+    }
+
+    @Override // n30
+    public long g(long j) {
+        return j;
     }
 }

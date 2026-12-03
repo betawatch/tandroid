@@ -1,47 +1,174 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.net.Uri;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.URLSpan;
+import android.text.util.Linkify;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class zk extends CharacterStyle {
-    public final /* synthetic */ byte a;
-    public int b;
+public final /* synthetic */ class zk implements iic {
+    public final /* synthetic */ SpannableStringBuilder a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
 
-    public zk() {
-        this.a = (byte) 2;
-        this.b = 0;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ zk(SpannableStringBuilder spannableStringBuilder, int i, boolean z, boolean z2) {
+        this.a = spannableStringBuilder;
+        this.b = i;
+        this.c = z;
+        this.d = z2;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setUnderlineText(false);
-                textPaint.setTypeface(ol.o());
-                textPaint.setColor(this.b);
-                break;
-            case 1:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(this.b);
-                break;
-            case 2:
-                textPaint.setAlpha((int) ((this.b / 255.0f) * textPaint.getAlpha()));
-                break;
-            default:
-                textPaint.setColor(wtb.p1(textPaint.getAlpha() / 255.0f, this.b));
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // iic
+    public final Object run() {
+        int i;
+        boolean z;
+        boolean z2;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        boolean z3;
+        SpannableStringBuilder spannableStringBuilder = this.a;
+        String obj = spannableStringBuilder.toString();
+        int i7 = 0;
+        if (!obj.contains("\u202c") && !obj.contains("\u202d") && !obj.contains("\u202e")) {
+            if (!pl.T.matcher(obj).find()) {
+                URLSpan[] uRLSpanArr = (URLSpan[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), URLSpan.class);
+                boolean z4 = true;
+                int length = uRLSpanArr.length - 1;
+                while (true) {
+                    z2 = this.d;
+                    if (length < 0) {
+                        break;
+                    }
+                    URLSpan uRLSpan = uRLSpanArr[length];
+                    if (!(uRLSpan instanceof iec) || z2) {
+                        spannableStringBuilder.removeSpan(uRLSpan);
+                    }
+                    length--;
+                }
+                ArrayList arrayList = new ArrayList();
+                boolean z5 = this.c;
+                int i8 = 4;
+                if (!z5 && (this.b & 4) != 0) {
+                    Linkify.addLinks(spannableStringBuilder, 4);
+                }
+                Pattern pattern = ua6.a;
+                String[] strArr = {"http://", "https://", "tg://", "tonsite://"};
+                qk qkVar = pl.d0;
+                SpannableStringBuilder spannableStringBuilder2 = TextUtils.indexOf((CharSequence) spannableStringBuilder, (char) 9472) >= 0 ? new SpannableStringBuilder(spannableStringBuilder.toString().replace((char) 9472, ' ')) : spannableStringBuilder;
+                if (!TextUtils.isEmpty(spannableStringBuilder2) && TextUtils.lastIndexOf(spannableStringBuilder2, '_') == spannableStringBuilder2.length() - 1) {
+                    spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder2.toString()).replace(spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), (CharSequence) "a");
+                }
+                Matcher matcher = pattern.matcher(spannableStringBuilder2);
+                while (matcher.find()) {
+                    int start = matcher.start();
+                    int end = matcher.end();
+                    if (qkVar == null || qkVar.acceptMatch(spannableStringBuilder2, start, end)) {
+                        ml mlVar = new ml();
+                        String group = matcher.group(i7);
+                        i5 = i7;
+                        while (true) {
+                            if (i7 >= i8) {
+                                i6 = i5;
+                                break;
+                            }
+                            String str = strArr[i7];
+                            if (group.regionMatches(true, 0, str, 0, str.length())) {
+                                String str2 = strArr[i7];
+                                if (!group.regionMatches(false, 0, str2, 0, str2.length())) {
+                                    group = strArr[i7] + group.substring(strArr[i7].length());
+                                }
+                                i6 = 1;
+                            } else {
+                                i7++;
+                                i8 = 4;
+                            }
+                        }
+                        if (i6 == 0) {
+                            group = a10.k(new StringBuilder(), strArr[i5], group);
+                        }
+                        if (z5) {
+                            z3 = true;
+                            if (!l11.g(Uri.parse(group), true, null)) {
+                            }
+                        } else {
+                            z3 = true;
+                        }
+                        mlVar.a = group;
+                        mlVar.b = start;
+                        mlVar.c = end;
+                        arrayList.add(mlVar);
+                    } else {
+                        i5 = i7;
+                        z3 = z4;
+                    }
+                    z4 = z3;
+                    i7 = i5;
+                    i8 = 4;
+                }
+                i = i7;
+                boolean z6 = z4;
+                Collections.sort(arrayList, new ta((byte) 2));
+                int size = arrayList.size();
+                int i9 = i;
+                while (i9 < size - 1) {
+                    ml mlVar2 = (ml) arrayList.get(i9);
+                    int i10 = i9 + 1;
+                    ml mlVar3 = (ml) arrayList.get(i10);
+                    int i11 = mlVar2.b;
+                    int i12 = mlVar3.b;
+                    if (i11 <= i12 && (i2 = mlVar2.c) > i12) {
+                        int i13 = mlVar3.c;
+                        int i14 = (i13 <= i2 || (i3 = i2 - i11) > (i4 = i13 - i12)) ? i10 : i3 < i4 ? i9 : -1;
+                        if (i14 != -1) {
+                            arrayList.remove(i14);
+                            size--;
+                        }
+                    }
+                    i9 = i10;
+                }
+                if (arrayList.size() != 0) {
+                    int size2 = arrayList.size();
+                    for (int i15 = i; i15 < size2; i15++) {
+                        ml mlVar4 = (ml) arrayList.get(i15);
+                        URLSpan[] uRLSpanArr2 = (URLSpan[]) spannableStringBuilder.getSpans(mlVar4.b, mlVar4.c, URLSpan.class);
+                        if (uRLSpanArr2 != null && uRLSpanArr2.length > 0) {
+                            for (int i16 = i; i16 < uRLSpanArr2.length; i16++) {
+                                URLSpan uRLSpan2 = uRLSpanArr2[i16];
+                                spannableStringBuilder.removeSpan(uRLSpan2);
+                                if (!(uRLSpan2 instanceof iec) || z2) {
+                                    spannableStringBuilder.removeSpan(uRLSpan2);
+                                }
+                            }
+                        }
+                        String str3 = mlVar4.a;
+                        if (str3 != null) {
+                            str3 = str3.replaceAll("∕|⁄|%E2%81%84|%E2%88%95", "/");
+                        }
+                        if (!l11.l(str3)) {
+                            spannableStringBuilder.setSpan(new URLSpan(str3), mlVar4.b, mlVar4.c, 33);
+                        }
+                    }
+                    z = z6;
+                    return Boolean.valueOf(z);
+                }
+                z = i;
+                return Boolean.valueOf(z);
+            }
         }
-    }
-
-    public /* synthetic */ zk(int i, byte b) {
-        this.a = b;
-        this.b = i;
-    }
-
-    public /* synthetic */ zk(byte b, int i, boolean z) {
-        this.a = b;
-        this.b = i;
+        i = 0;
+        z = i;
+        return Boolean.valueOf(z);
     }
 }

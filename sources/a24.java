@@ -1,43 +1,79 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class a24 extends l95 {
-    public final /* synthetic */ r44 Q;
+public final class a24 extends pc9 {
+    public boolean g3;
+    public final /* synthetic */ s44 h3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a24(r44 r44Var) {
-        super(5);
-        this.Q = r44Var;
+    public a24(s44 s44Var, Context context) {
+        super(context, null);
+        this.h3 = s44Var;
     }
 
-    @Override // l95, u86, zc9
-    public final int n0(int i, dj2 dj2Var, ld9 ld9Var) {
-        int n0 = super.n0(i, dj2Var, ld9Var);
-        r44 r44Var = this.Q;
-        if (n0 != 0 && r44Var.E0.getScrollState() == 1) {
-            r44Var.Y1 = false;
-            r44Var.Z();
-        }
-        if (r44Var.U0 == null) {
-            k24 k24Var = new k24(r44Var, r44Var.d1, r44Var.u1.a(), r44Var.u1.f(), (byte) 0);
-            r44Var.U0 = k24Var;
-            k24Var.a();
-        }
-        r44Var.U0.b();
-        return n0;
+    @Override // pc9, mc9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.h3.n2.g();
     }
 
-    @Override // zc9
-    public final void u0(RecyclerView recyclerView, ld9 ld9Var, int i) {
-        try {
-            w86 w86Var = new w86(recyclerView.getContext(), 2);
-            w86Var.a = i;
-            v0(w86Var);
-        } catch (Exception e) {
-            ue4.g(e, true);
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void o0(int i) {
+        s44 s44Var = this.h3;
+        n44 n44Var = s44Var.A0;
+        byte b = 0;
+        if (s44Var.D0 != null) {
+            s44Var.C0.setUnderlineHeight(s44Var.E0.canScrollVertically(-1) ? pl.g1() : 0);
         }
+        if (n44Var != null && getAdapter() == n44Var && n44Var.d == 0) {
+            n44 n44Var2 = n44Var.P.x;
+            if (n44Var2.R.H0.G || n44Var2.E) {
+                return;
+            }
+            if (s44Var.F0.M0() + 50 > n44Var.b()) {
+                m44 m44Var = n44Var.P;
+                Objects.requireNonNull(m44Var);
+                pl.e3(new z14(m44Var, b));
+            }
+        }
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        s44 s44Var = this.h3;
+        if (s44Var.f) {
+            return false;
+        }
+        py2 e = py2.e();
+        a24 a24Var = s44Var.E0;
+        s44Var.getMeasuredHeight();
+        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, a24Var, s44Var.h2, this.o2);
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        s44 s44Var = this.h3;
+        if (s44Var.J0 && s44Var.z0.b() > 0) {
+            this.g3 = true;
+            s44Var.F0.g1(0, 0);
+            s44Var.J0 = false;
+            this.g3 = false;
+        }
+        super.onLayout(z, i, i2, i3, i4);
+        s44Var.n(true);
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.g3) {
+            return;
+        }
+        super.requestLayout();
     }
 }

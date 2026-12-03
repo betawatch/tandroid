@@ -1,14 +1,52 @@
 // default package
 
-import android.os.Binder;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.ArrayMap;
+import android.util.Log;
+import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class g41 extends Binder {
-    public static final /* synthetic */ int b = 0;
-    public final /* synthetic */ j41 a;
+public final class g41 implements Parcelable {
+    public static final Parcelable.Creator<g41> CREATOR = new f41(0);
+    public final Bundle a;
 
-    public g41(j41 j41Var) {
-        this.a = j41Var;
+    public g41(Object obj) {
+        ArrayMap arrayMap = u41.a;
+        String i = u41.i(obj.getClass());
+        if (Log.isLoggable("CarApp.Bun", 3)) {
+            Log.d("CarApp.Bun", "Bundling ".concat(i));
+        }
+        this.a = u41.o(obj, i, new s41(null, "", new ArrayDeque()));
+    }
+
+    public final Object a() {
+        ArrayMap arrayMap = u41.a;
+        boolean isLoggable = Log.isLoggable("CarApp.Bun", 3);
+        Bundle bundle = this.a;
+        if (isLoggable) {
+            String str = (String) u41.b.get(Integer.valueOf(bundle.getInt("tag_class_type")));
+            if (str == null) {
+                str = "unknown";
+            }
+            Log.d("CarApp.Bun", "Unbundling ".concat(str));
+        }
+        return u41.f(bundle, new s41(null, "", new ArrayDeque()));
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeBundle(this.a);
+    }
+
+    public g41(Bundle bundle) {
+        this.a = bundle;
     }
 }

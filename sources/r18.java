@@ -1,85 +1,114 @@
 // default package
 
 import android.app.Activity;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.os.Build;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class r18 extends bw1 {
-    public final /* synthetic */ iic Nd;
-    public final /* synthetic */ b28 Od;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class r18 extends dz3 {
+    public final /* synthetic */ c28 A1;
+    public final /* synthetic */ int z1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r18(b28 b28Var, iic iicVar) {
-        super(null);
-        this.Od = b28Var;
-        this.Nd = iicVar;
+    public r18(c28 c28Var, Context context, qo5 qo5Var, int i) {
+        super(qo5Var, context, false, false);
+        this.A1 = c28Var;
+        this.z1 = i;
     }
 
-    @Override // bw1
-    public final boolean X7() {
-        return false;
-    }
-
-    @Override // bw1, l02
-    public final long a() {
-        return 0L;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // bw1, qg6
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint;
-        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint2;
-        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
-            tL_mediaAreaGeoPoint2 = new TL_stories.TL_mediaAreaGeoPoint();
-            tL_mediaAreaGeoPoint2.geo = messageMedia.geo;
-        } else {
-            if (!(messageMedia instanceof TLRPC.TL_messageMediaVenue)) {
-                return;
-            }
-            TLRPC.TL_messageMediaVenue tL_messageMediaVenue = (TLRPC.TL_messageMediaVenue) messageMedia;
-            long j2 = tL_messageMediaVenue.query_id;
-            if (j2 == -1 || j2 == -2) {
-                TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint3 = new TL_stories.TL_mediaAreaGeoPoint();
-                tL_mediaAreaGeoPoint3.geo = messageMedia.geo;
-                TL_stories.TL_geoPointAddress tL_geoPointAddress = tL_messageMediaVenue.geoAddress;
-                tL_mediaAreaGeoPoint3.address = tL_geoPointAddress;
-                if (tL_geoPointAddress != null) {
-                    tL_mediaAreaGeoPoint3.flags |= 1;
-                }
-                Utilities.e.c(new rp7(messageMedia, tL_mediaAreaGeoPoint3, (byte) 19));
-                tL_mediaAreaGeoPoint = tL_mediaAreaGeoPoint3;
-            } else {
-                TL_stories.TL_inputMediaAreaVenue tL_inputMediaAreaVenue = new TL_stories.TL_inputMediaAreaVenue();
-                tL_inputMediaAreaVenue.query_id = tL_messageMediaVenue.query_id;
-                tL_inputMediaAreaVenue.result_id = tL_messageMediaVenue.result_id;
-                tL_mediaAreaGeoPoint = tL_inputMediaAreaVenue;
-            }
-            tL_mediaAreaGeoPoint2 = tL_mediaAreaGeoPoint;
+    @Override // dz3
+    public final boolean A0(Runnable runnable) {
+        ohb ohbVar = ((sgb) this.A1).y2;
+        Activity activity = ohbVar.b;
+        if (activity == null) {
+            return true;
         }
-        this.Nd.a(messageMedia, tL_mediaAreaGeoPoint2);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e, su5
-    public final Activity getParentActivity() {
-        return ol.X(this.Od.getContext());
-    }
-
-    @Override // bw1, org.telegram.ui.ActionBar.e
-    public final rtb getResourceProvider() {
-        return this.Od.A1;
-    }
-
-    @Override // bw1, l02
-    public final TLRPC.User i() {
-        return xgc.h(this.currentAccount).f();
-    }
-
-    @Override // bw1, org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (activity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) {
+                return true;
+            }
+            activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_AUDIO"}, es7.z1);
+            ohbVar.z2 = (fn3) runnable;
+            return false;
+        }
+        if (activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0) {
+            return true;
+        }
+        activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, es7.z1);
+        ohbVar.z2 = (fn3) runnable;
         return false;
+    }
+
+    @Override // ly0
+    public final void g0() {
+        this.A1.S0(this.z1);
+    }
+
+    @Override // dz3
+    public final boolean y0(Integer num) {
+        x18 x18Var = this.A1.L0;
+        if (num.intValue() == 3) {
+            byte b = 0;
+            int i = 0;
+            for (int i2 = 0; i2 < x18Var.getChildCount(); i2++) {
+                if (x18Var.getChildAt(i2) instanceof c99) {
+                    i++;
+                }
+            }
+            int f = ah7.s1(this.a).n4.H1.f();
+            cy0 cy0Var = this.c;
+            if (i >= f && !ygc.h(this.a).p()) {
+                String G = qf6.G(ah7.s1(this.a).n4.I1.f(), "StoryPremiumWidgets2", new Object[0]);
+                try {
+                    cy0Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+                new c41(cy0Var, this.H0).I(R.raw.star_premium_2, qf6.M0(2131748945, null), pl.P2(G, wtb.Xc, 0, new yx3(this, b), this.H0)).k(true);
+                return false;
+            }
+            if (i >= ah7.s1(this.a).n4.I1.f()) {
+                try {
+                    cy0Var.performHapticFeedback(3);
+                } catch (Exception unused2) {
+                }
+                new c41(cy0Var, this.H0).I(R.raw.chats_infotip, qf6.M0(2131748721, "LimitReached"), qf6.G(ah7.s1(this.a).n4.I1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:5:0x0040 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x0041 A[RETURN] */
+    @Override // dz3
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean z0(Integer num) {
+        gd1 gd1Var;
+        c28 c28Var = this.A1;
+        x18 x18Var = c28Var.L0;
+        boolean z = false;
+        if (c28Var.R1) {
+            return num.intValue() == 2;
+        }
+        if (num.intValue() == 5) {
+            int i = 0;
+            while (true) {
+                if (i >= x18Var.getChildCount()) {
+                    break;
+                }
+                if (x18Var.getChildAt(i) instanceof m3d) {
+                    z = true;
+                    break;
+                }
+                i++;
+            }
+            return !z;
+        }
+        if (num.intValue() != 6 || ((gd1Var = c28Var.e2) != null && gd1Var.c())) {
+        }
     }
 }

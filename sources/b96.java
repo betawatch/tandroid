@@ -1,30 +1,81 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class b96 extends yja {
-    public final /* synthetic */ f96 Q2;
+public final /* synthetic */ class b96 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h96 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b96(f96 f96Var, Context context, String str, String str2, rtb rtbVar) {
-        super(context, null, str, false, str2, false, rtbVar);
-        this.Q2 = f96Var;
+    public /* synthetic */ b96(h96 h96Var, byte b) {
+        this.a = b;
+        this.b = h96Var;
     }
 
-    @Override // yja
-    public final void G0(zl6 zl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        String a0;
-        if (z) {
-            if (zl6Var == null || zl6Var.m() != 1) {
-                a0 = of6.a0(null, null, 2131748933, of6.G(i, "Chats", new Object[0]));
-            } else {
-                long j = ((TLRPC.Dialog) zl6Var.n(0)).id;
-                a0 = (j == 0 || j == xgc.h(this.a).e()) ? of6.M0(2131748931, null) : of6.a0(null, null, 2131748930, yg7.s1(this.a).A1(j, true));
-            }
-            this.Q2.e(ol.T2(a0));
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        h96 h96Var = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                h96Var.r.h();
+                break;
+            case 1:
+                m8 m8Var = h96Var.s;
+                if (m8Var != null) {
+                    m8Var.d(true);
+                }
+                h96Var.r.b();
+                break;
+            case 2:
+                h96 h96Var2 = this.b;
+                String str = h96Var2.b;
+                boolean z = str != null && str.endsWith("?direct");
+                Context context = h96Var2.getContext();
+                String M0 = qf6.M0(2131748916, null);
+                String str2 = h96Var2.b;
+                String str3 = h96Var2.K;
+                if (str3 == null) {
+                    str3 = qf6.M0(h96Var2.I ? z ? 2131746221 : 2131746222 : 2131746219, null);
+                }
+                e96 e96Var = new e96(h96Var2, context, M0, str2, str3);
+                h96Var2.F = e96Var;
+                e96Var.y0();
+                h96Var2.F.show();
+                m8 m8Var2 = h96Var2.s;
+                if (m8Var2 != null) {
+                    m8Var2.d(true);
+                    break;
+                }
+                break;
+            default:
+                m8 m8Var3 = h96Var.s;
+                if (m8Var3 != null) {
+                    m8Var3.d(true);
+                }
+                e eVar = h96Var.c;
+                if (eVar.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getParentActivity());
+                    String M02 = qf6.M0(2131745735, null);
+                    qd qdVar = alertDialog$Builder.a;
+                    qdVar.S = M02;
+                    qdVar.U = qf6.M0(2131745738, null);
+                    alertDialog$Builder.j(qf6.M0(2131745736, null), new a96(h96Var, b2));
+                    alertDialog$Builder.g(qf6.M0(2131752562, null), null);
+                    TextView textView = (TextView) qdVar.c(-1);
+                    if (textView != null) {
+                        uub.X(textView, wtb.q7, null);
+                    }
+                    alertDialog$Builder.o();
+                    break;
+                }
+                break;
         }
     }
 }

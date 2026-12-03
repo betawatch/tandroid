@@ -2,119 +2,152 @@
 
 import android.content.Context;
 import android.content.IntentFilter;
-import android.util.SparseIntArray;
-import android.view.MenuItem;
+import android.location.Location;
+import android.location.LocationManager;
+import android.os.PowerManager;
+import android.util.Log;
+import java.util.Calendar;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class kp {
-    public Object a;
-    public Object b;
+public final class kp extends lp {
+    public final /* synthetic */ byte c = 0;
+    public final /* synthetic */ op d;
+    public final Object e;
 
-    public kp() {
-        this.a = new SparseIntArray();
-        this.b = new SparseIntArray();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kp(op opVar, Context context) {
+        super(opVar);
+        this.d = opVar;
+        this.e = (PowerManager) context.getApplicationContext().getSystemService("power");
     }
 
-    public final void c() {
-        hk hkVar = (hk) this.a;
-        if (hkVar != null) {
-            try {
-                ((np) this.b).e.unregisterReceiver(hkVar);
-            } catch (IllegalArgumentException unused) {
-            }
-            this.a = null;
+    @Override // lp
+    public final IntentFilter d() {
+        switch (this.c) {
+            case 0:
+                IntentFilter intentFilter = new IntentFilter();
+                intentFilter.addAction("android.os.action.POWER_SAVE_MODE_CHANGED");
+                return intentFilter;
+            default:
+                IntentFilter intentFilter2 = new IntentFilter();
+                intentFilter2.addAction("android.intent.action.TIME_SET");
+                intentFilter2.addAction("android.intent.action.TIMEZONE_CHANGED");
+                intentFilter2.addAction("android.intent.action.TIME_TICK");
+                return intentFilter2;
         }
     }
 
-    public abstract IntentFilter d();
-
-    public abstract int e();
-
-    public final MenuItem f(MenuItem menuItem) {
-        if (!(menuItem instanceof plb)) {
-            return menuItem;
-        }
-        plb plbVar = (plb) menuItem;
-        kra kraVar = (kra) this.b;
-        if (kraVar == null) {
-            kraVar = new kra(0);
-            this.b = kraVar;
-        }
-        MenuItem menuItem2 = (MenuItem) kraVar.get(plbVar);
-        if (menuItem2 != null) {
-            return menuItem2;
-        }
-        k67 k67Var = new k67((Context) this.a, plbVar);
-        ((kra) this.b).put(plbVar, k67Var);
-        return k67Var;
-    }
-
-    public final int g(int i, int i2) {
-        int i3 = i(i);
-        int i4 = 0;
-        int i5 = 0;
-        for (int i6 = 0; i6 < i; i6++) {
-            int i7 = i(i6);
-            i4 += i7;
-            if (i4 == i2) {
-                i5++;
-                i4 = 0;
-            } else if (i4 > i2) {
-                i5++;
-                i4 = i7;
-            }
-        }
-        return i4 + i3 > i2 ? i5 + 1 : i5;
-    }
-
-    public int h(int i, int i2) {
-        int i3 = i(i);
-        if (i3 != i2) {
-            int i4 = 0;
-            for (int i5 = 0; i5 < i; i5++) {
-                int i6 = i(i5);
-                i4 += i6;
-                if (i4 == i2) {
-                    i4 = 0;
-                } else if (i4 > i2) {
-                    i4 = i6;
+    @Override // lp
+    public final int e() {
+        Location location;
+        boolean z;
+        long j;
+        Location location2;
+        byte b = this.c;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                if (!((PowerManager) obj).isPowerSaveMode()) {
+                    break;
                 }
-            }
-            if (i3 + i4 <= i2) {
-                return i4;
-            }
+                break;
+            default:
+                ys9 ys9Var = (ys9) obj;
+                nkb nkbVar = (nkb) ys9Var.d;
+                LocationManager locationManager = (LocationManager) ys9Var.c;
+                if (nkbVar.a > System.currentTimeMillis()) {
+                    z = nkbVar.b;
+                } else {
+                    Context context = (Context) ys9Var.b;
+                    Location location3 = null;
+                    if (e2f.b(context, "android.permission.ACCESS_COARSE_LOCATION") == 0) {
+                        try {
+                        } catch (Exception e) {
+                            Log.d("TwilightManager", "Failed to get last known location", e);
+                        }
+                        if (locationManager.isProviderEnabled("network")) {
+                            location2 = locationManager.getLastKnownLocation("network");
+                            location = location2;
+                        }
+                        location2 = null;
+                        location = location2;
+                    } else {
+                        location = null;
+                    }
+                    if (e2f.b(context, "android.permission.ACCESS_FINE_LOCATION") == 0) {
+                        try {
+                            if (locationManager.isProviderEnabled("gps")) {
+                                location3 = locationManager.getLastKnownLocation("gps");
+                            }
+                        } catch (Exception e2) {
+                            Log.d("TwilightManager", "Failed to get last known location", e2);
+                        }
+                    }
+                    if (location3 != null && (location == null || location3.getTime() > location.getTime())) {
+                        location = location3;
+                    }
+                    if (location != null) {
+                        long currentTimeMillis = System.currentTimeMillis();
+                        qcc qccVar = qcc.d;
+                        if (qccVar == null) {
+                            qccVar = new qcc();
+                            qcc.d = qccVar;
+                        }
+                        qcc qccVar2 = qccVar;
+                        qccVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis - 86400000);
+                        qccVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis);
+                        z = qccVar2.c;
+                        long j2 = qccVar2.b;
+                        long j3 = qccVar2.a;
+                        qccVar2.a(location.getLatitude(), location.getLongitude(), currentTimeMillis + 86400000);
+                        long j4 = qccVar2.b;
+                        if (j2 == -1 || j3 == -1) {
+                            j = currentTimeMillis + 43200000;
+                        } else {
+                            if (currentTimeMillis > j3) {
+                                j2 = j4;
+                            } else if (currentTimeMillis > j2) {
+                                j2 = j3;
+                            }
+                            j = j2 + 60000;
+                        }
+                        nkbVar.b = z;
+                        nkbVar.a = j;
+                    } else {
+                        Log.i("TwilightManager", "Could not get last known location. This is probably because the app does not have any location permissions. Falling back to hardcoded sunrise/sunset values.");
+                        int i = Calendar.getInstance().get(11);
+                        if (i < 6 || i >= 22) {
+                            z = true;
+                        }
+                    }
+                }
+                if (!z) {
+                    break;
+                }
+                break;
         }
-        return 0;
+        return 1;
     }
 
-    public abstract int i(int i);
-
-    public final void j() {
-        ((SparseIntArray) this.a).clear();
-    }
-
-    public abstract void k();
-
-    public final void l() {
-        c();
-        IntentFilter d = d();
-        if (d.countActions() == 0) {
-            return;
+    @Override // lp
+    public final void k() {
+        byte b = this.c;
+        op opVar = this.d;
+        switch (b) {
+            case 0:
+                opVar.d(true);
+                break;
+            default:
+                opVar.d(true);
+                break;
         }
-        hk hkVar = (hk) this.a;
-        if (hkVar == null) {
-            hkVar = new hk(this, (byte) 1);
-            this.a = hkVar;
-        }
-        ((np) this.b).e.registerReceiver(hkVar, d);
     }
 
-    public kp(Context context) {
-        this.a = context;
-    }
-
-    public kp(np npVar) {
-        this.b = npVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kp(op opVar, ys9 ys9Var) {
+        super(opVar);
+        this.d = opVar;
+        this.e = ys9Var;
     }
 }

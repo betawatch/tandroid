@@ -12,7 +12,7 @@ import java.util.Iterator;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class gjd extends c4 {
     public static final Parcelable.Creator<gjd> CREATOR = new dgd((byte) 21);
@@ -81,7 +81,7 @@ public final class gjd extends c4 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static byte[] d(byte[] bArr) {
-        cjc cjcVar;
+        djc djcVar;
         int i = jge.a;
         phe pheVar = ige.a;
         int i2 = pheVar.b;
@@ -89,42 +89,42 @@ public final class gjd extends c4 {
         try {
             if (pheVar.c) {
                 try {
-                    cjcVar = new cjc((MessageDigest) messageDigest.clone(), i2);
+                    djcVar = new djc((MessageDigest) messageDigest.clone(), i2);
                 } catch (CloneNotSupportedException unused) {
                 }
-                MessageDigest messageDigest2 = (MessageDigest) cjcVar.c;
+                MessageDigest messageDigest2 = (MessageDigest) djcVar.c;
                 byte[] bArr2 = b;
                 bArr2.getClass();
                 int length = bArr2.length;
-                if (!cjcVar.a) {
-                    jnb.g("Cannot re-use a Hasher after calling hash() on it");
+                if (!djcVar.a) {
+                    knb.g("Cannot re-use a Hasher after calling hash() on it");
                     return null;
                 }
                 messageDigest2.update(bArr2, 0, length);
                 bArr.getClass();
                 int length2 = bArr.length;
-                if (cjcVar.a) {
-                    jnb.g("Cannot re-use a Hasher after calling hash() on it");
+                if (djcVar.a) {
+                    knb.g("Cannot re-use a Hasher after calling hash() on it");
                     return null;
                 }
                 messageDigest2.update(bArr, 0, length2);
-                if (cjcVar.a) {
-                    jnb.g("Cannot re-use a Hasher after calling hash() on it");
+                if (djcVar.a) {
+                    knb.g("Cannot re-use a Hasher after calling hash() on it");
                     return null;
                 }
-                cjcVar.a = true;
-                int i3 = cjcVar.b;
+                djcVar.a = true;
+                int i3 = djcVar.b;
                 return (byte[]) (i3 == messageDigest2.getDigestLength() ? new jfe(messageDigest2.digest()) : new jfe(Arrays.copyOf(messageDigest2.digest(), i3))).b.clone();
             }
-            cjcVar = new cjc(MessageDigest.getInstance(messageDigest.getAlgorithm()), i2);
-            MessageDigest messageDigest22 = (MessageDigest) cjcVar.c;
+            djcVar = new djc(MessageDigest.getInstance(messageDigest.getAlgorithm()), i2);
+            MessageDigest messageDigest22 = (MessageDigest) djcVar.c;
             byte[] bArr22 = b;
             bArr22.getClass();
             int length3 = bArr22.length;
-            if (!cjcVar.a) {
+            if (!djcVar.a) {
             }
         } catch (NoSuchAlgorithmException e) {
-            a37.c(e);
+            c37.c(e);
             return null;
         }
     }
@@ -184,7 +184,7 @@ public final class gjd extends c4 {
             }
             return "PrfExtension{" + jSONObject.toString() + "}";
         } catch (JSONException e) {
-            return ig4.y("PrfExtension{Exception:", e.getMessage(), "}");
+            return en4.x("PrfExtension{Exception:", e.getMessage(), "}");
         }
     }
 

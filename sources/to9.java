@@ -5,40 +5,40 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class to9 extends aec {
+public final class to9 extends bec {
     public static final /* synthetic */ int b = 0;
 
     static {
-        aec.h(new to9());
+        bec.h(new to9());
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:8:0x0021, code lost:
     
         if ((r2 instanceof org.telegram.tgnet.tl.TL_iv.pageBlockSlideshow) == false) goto L10;
      */
-    @Override // aec
+    @Override // bec
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
         uo9 uo9Var = (uo9) view;
-        jl0 jl0Var = (jl0) becVar.H;
-        qn9 qn9Var = (qn9) becVar.I;
+        kl0 kl0Var = (kl0) cecVar.H;
+        qn9 qn9Var = (qn9) cecVar.I;
         ArrayList arrayList = uo9Var.E;
-        uo9Var.a = jl0Var;
+        uo9Var.a = kl0Var;
         uo9Var.O = qn9Var;
-        uo9Var.c(jl0Var);
-        if (jl0Var != null) {
-            jl0 jl0Var2 = uo9Var.a;
-            if (jl0Var2 != null) {
-                TL_iv.PageBlock pageBlock = jl0Var2.b;
+        uo9Var.c(kl0Var);
+        if (kl0Var != null) {
+            kl0 kl0Var2 = uo9Var.a;
+            if (kl0Var2 != null) {
+                TL_iv.PageBlock pageBlock = kl0Var2.b;
                 if (!(pageBlock instanceof TL_iv.pageBlockCollage)) {
                 }
             }
-            if (jl0Var.g == null) {
-                jl0Var.g = new m47();
+            if (kl0Var.g == null) {
+                kl0Var.g = new o47();
             }
         }
         uo9Var.p();
@@ -53,24 +53,24 @@ public final class to9 extends aec {
         uo9Var.invalidate();
     }
 
-    @Override // aec
-    public final boolean c(bec becVar, bec becVar2) {
-        return becVar.d == becVar2.d;
+    @Override // bec
+    public final boolean c(cec cecVar, cec cecVar2) {
+        return cecVar.d == cecVar2.d;
     }
 
-    @Override // aec
-    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
-        uo9 uo9Var = new uo9(context, rtbVar);
-        uo9Var.setBackground(new dm9(wtb.v0(wtb.d6, rtbVar)));
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        uo9 uo9Var = new uo9(context, stbVar);
+        uo9Var.setBackground(new em9(wtb.v0(wtb.d6, stbVar)));
         return uo9Var;
     }
 
-    @Override // aec
-    public final boolean e(bec becVar, bec becVar2) {
-        return becVar.d == becVar2.d;
+    @Override // bec
+    public final boolean e(cec cecVar, cec cecVar2) {
+        return cecVar.d == cecVar2.d;
     }
 
-    @Override // aec
+    @Override // bec
     public final boolean f() {
         return false;
     }

@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-final class zzet extends tlb implements zu4 {
+final class zzet extends ulb implements bv4 {
     int zza;
     final /* synthetic */ zzfp zzb;
     final /* synthetic */ String zzc;
@@ -10,23 +10,23 @@ final class zzet extends tlb implements zu4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzet(zzfp zzfpVar, String str, long j, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzet(zzfp zzfpVar, String str, long j, xy2 xy2Var) {
+        super(2, xy2Var);
         this.zzb = zzfpVar;
         this.zzc = str;
         this.zzd = j;
     }
 
-    @Override // ng0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        zzet zzetVar = new zzet(this.zzb, this.zzc, this.zzd, wy2Var);
+    @Override // og0
+    public final xy2 create(Object obj, xy2 xy2Var) {
+        zzet zzetVar = new zzet(this.zzb, this.zzc, this.zzd, xy2Var);
         zzetVar.zze = obj;
         return zzetVar;
     }
 
-    @Override // zu4
+    @Override // bv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzet) create((zzgr) obj, (wy2) obj2)).invokeSuspend(ffc.a);
+        return ((zzet) create((zzgr) obj, (xy2) obj2)).invokeSuspend(gfc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0041, code lost:
@@ -41,14 +41,14 @@ final class zzet extends tlb implements zu4 {
     
         if (r8 != r2) goto L13;
      */
-    @Override // ng0
+    @Override // og0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         zzgr zzgrVar;
         int i = this.zza;
-        sz2 sz2Var = sz2.a;
+        tz2 tz2Var = tz2.a;
         try {
             if (i == 0) {
                 j4f.b(obj);

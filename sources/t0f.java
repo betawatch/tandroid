@@ -3,7 +3,7 @@
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class t0f {
     public static String a(ArrayList arrayList) {
@@ -14,13 +14,13 @@ public abstract class t0f {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            String str2 = ((v7c) obj).a.g.t;
-            if (ik7.m(str2)) {
+            String str2 = ((w7c) obj).a.g.t;
+            if (jk7.m(str2)) {
                 return "video/mp4";
             }
-            if (ik7.i(str2)) {
+            if (jk7.i(str2)) {
                 z = true;
-            } else if (ik7.k(str2)) {
+            } else if (jk7.k(str2)) {
                 if (Objects.equals(str2, "image/heic")) {
                     str = "image/heif";
                 } else if (Objects.equals(str2, "image/avif")) {

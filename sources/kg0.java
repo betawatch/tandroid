@@ -1,6 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public interface kg0 {
+public final class kg0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ng0 b;
+
+    public /* synthetic */ kg0(ng0 ng0Var, byte b) {
+        this.a = b;
+        this.b = ng0Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ng0 ng0Var = this.b;
+        switch (b) {
+            case 0:
+                ng0Var.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ng0Var.I = true;
+                ng0Var.invalidate();
+                break;
+            case 1:
+                ng0Var.l0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ng0Var.I = true;
+                ng0Var.invalidate();
+                break;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ng0Var.w0 = floatValue;
+                ng0Var.u0.setAlpha(floatValue);
+                ng0Var.invalidate();
+                break;
+        }
+    }
 }

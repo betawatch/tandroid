@@ -1,46 +1,73 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class q92 implements w70 {
-    public final /* synthetic */ m8[] a;
-    public final /* synthetic */ t92 b;
+public final class q92 extends bf0 {
+    public final p92 H;
+    public final /* synthetic */ e I;
+    public final /* synthetic */ boolean J;
+    public final /* synthetic */ stb K;
+    public final /* synthetic */ u92 L;
 
-    public q92(t92 t92Var, m8[] m8VarArr) {
-        this.b = t92Var;
-        this.a = m8VarArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q92(u92 u92Var, Context context, e eVar, boolean z, stb stbVar) {
+        super(context);
+        this.L = u92Var;
+        this.I = eVar;
+        this.J = z;
+        this.K = stbVar;
+        this.H = new p92(this);
     }
 
-    @Override // w70
-    public final void N(int i, int i2) {
-        bw1 bw1Var = this.b.H;
-        if (bw1Var != null) {
-            bw1Var.getMessagesController().U4(i, bw1Var.a());
-            TLRPC.ChatFull chatFull = bw1Var.s8;
-            TLRPC.UserFull userFull = bw1Var.t8;
-            if (userFull == null && chatFull == null) {
-                return;
-            }
-            bw1Var.i6();
-            UndoView undoView = bw1Var.N3;
-            if (undoView != null) {
-                undoView.k(bw1Var.a(), i2, bw1Var.i(), Integer.valueOf(userFull != null ? userFull.ttl_period : chatFull.ttl_period), null, null);
-            }
+    @Override // bf0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        long j;
+        u92 u92Var = this.L;
+        if (!u92Var.b || this.e != null) {
+            super.onDraw(canvas);
+            return;
+        }
+        p92 p92Var = this.H;
+        p92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        p92Var.a = true;
+        p92Var.v = true;
+        p92Var.J = this.K;
+        Integer num = u92Var.c;
+        if (num != null) {
+            p92Var.z = num.intValue();
+        }
+        cw1 cw1Var = u92Var.H;
+        if (cw1Var != null) {
+            j = cw1Var.a();
+        } else {
+            e eVar = this.I;
+            j = eVar instanceof r5c ? -((r5c) eVar).a : 0L;
+        }
+        ocb.h(j, canvas, this.a, p92Var);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (!this.J || !getImageReceiver().E()) {
+            accessibilityNodeInfo.setVisibleToUser(false);
+        } else {
+            accessibilityNodeInfo.setText(qf6.M0(2131754793, null));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, qf6.M0(2131747531, null)));
         }
     }
 
-    @Override // w70
-    public final void dismiss() {
-        m8 m8Var = this.a[0];
-        if (m8Var != null) {
-            m8Var.dismiss();
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.L.b && this.H.a(this, motionEvent)) {
+            return true;
         }
-    }
-
-    @Override // w70
-    public final void Q() {
+        return super.onTouchEvent(motionEvent);
     }
 }

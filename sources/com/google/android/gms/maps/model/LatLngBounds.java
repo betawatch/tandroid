@@ -5,7 +5,7 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class LatLngBounds extends c4 implements ReflectedParcelable {
     public static final Parcelable.Creator<LatLngBounds> CREATOR = new z0e(29);
@@ -38,10 +38,10 @@ public final class LatLngBounds extends c4 implements ReflectedParcelable {
     }
 
     public final String toString() {
-        sp4 sp4Var = new sp4(this);
-        sp4Var.a(this.a, "southwest");
-        sp4Var.a(this.b, "northeast");
-        return sp4Var.toString();
+        up4 up4Var = new up4(this);
+        up4Var.a(this.a, "southwest");
+        up4Var.a(this.b, "northeast");
+        return up4Var.toString();
     }
 
     @Override // android.os.Parcelable

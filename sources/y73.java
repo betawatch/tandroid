@@ -1,138 +1,35 @@
 // default package
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedList;
-import java.util.List;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class y73 implements aj4 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final boolean d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final long h;
-    public final w23 i;
-    public final uw6 j;
-    public final c19 k;
-    public final List l;
-    public final is5 m;
+public final class y73 extends s68 {
+    public final /* synthetic */ byte c;
+    public final float d;
 
-    public y73(long j, long j2, long j3, boolean z, long j4, long j5, long j6, long j7, c19 c19Var, w23 w23Var, uw6 uw6Var, ArrayList arrayList, List list) {
-        is5 q;
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = z;
-        this.e = j4;
-        this.f = j5;
-        this.g = j6;
-        this.h = j7;
-        this.k = c19Var;
-        this.i = w23Var;
-        this.j = uw6Var;
-        this.l = arrayList;
-        if (list == null) {
-            gs5 gs5Var = is5.b;
-            q = se9.e;
-        } else {
-            q = is5.q(list);
-        }
-        this.m = q;
-        if (list == null || list.isEmpty()) {
-            return;
-        }
-        Uri uri = ((wf6) xwe.b(list)).a;
-    }
-
-    @Override // aj4
-    public final Object a(List list) {
-        int i;
-        long j;
-        LinkedList linkedList = new LinkedList(list);
-        Collections.sort(linkedList);
-        linkedList.add(new nib(-1, -1, -1));
-        ArrayList arrayList = new ArrayList();
-        long j2 = 0;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= this.l.size()) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y73(float f, byte b) {
+        super(0, Float.valueOf(Math.max(f, 0.0f)));
+        this.c = b;
+        switch (b) {
+            case 1:
+                super(2, Float.valueOf(Math.max(f, 0.0f)));
+                this.d = Math.max(f, 0.0f);
                 break;
-            }
-            nib nibVar = (nib) linkedList.peek();
-            nibVar.getClass();
-            if (nibVar.a != i2) {
-                long c = c(i2);
-                if (c != -9223372036854775807L) {
-                    j2 += c;
-                }
-            } else {
-                ub8 b = b(i2);
-                List list2 = b.c;
-                nib nibVar2 = (nib) linkedList.poll();
-                nibVar2.getClass();
-                int i3 = nibVar2.a;
-                ArrayList arrayList2 = new ArrayList();
-                while (true) {
-                    int i4 = nibVar2.b;
-                    fa faVar = (fa) list2.get(i4);
-                    List list3 = faVar.c;
-                    ArrayList arrayList3 = new ArrayList();
-                    while (true) {
-                        arrayList3.add((eh9) list3.get(nibVar2.c));
-                        nibVar2 = (nib) linkedList.poll();
-                        nibVar2.getClass();
-                        i = nibVar2.a;
-                        j = j2;
-                        if (i != i3 || nibVar2.b != i4) {
-                            break;
-                        }
-                        j2 = j;
-                    }
-                    arrayList2.add(new fa(faVar.a, faVar.b, arrayList3, faVar.d, faVar.e, faVar.f));
-                    if (i != i3) {
-                        break;
-                    }
-                    j2 = j;
-                }
-                linkedList.addFirst(nibVar2);
-                arrayList.add(new ub8(b.a, b.b - j, arrayList2, b.d));
-                j2 = j;
-            }
-            i2++;
+            default:
+                this.d = Math.max(f, 0.0f);
+                break;
         }
-        long j3 = j2;
-        long j4 = this.b;
-        return new y73(this.a, j4 != -9223372036854775807L ? j4 - j3 : -9223372036854775807L, this.c, this.d, this.e, this.f, this.g, this.h, this.k, this.i, this.j, arrayList, this.m);
     }
 
-    public final ub8 b(int i) {
-        return (ub8) this.l.get(i);
-    }
-
-    public final long c(int i) {
-        long j;
-        long j2;
-        List list = this.l;
-        if (i == list.size() - 1) {
-            j = this.b;
-            if (j == -9223372036854775807L) {
-                return -9223372036854775807L;
-            }
-            j2 = ((ub8) list.get(i)).b;
-        } else {
-            j = ((ub8) list.get(i + 1)).b;
-            j2 = ((ub8) list.get(i)).b;
+    @Override // s68
+    public final String toString() {
+        byte b = this.c;
+        float f = this.d;
+        switch (b) {
+            case 0:
+                return "[Dash: length=" + f + "]";
+            default:
+                return "[Gap: length=" + f + "]";
         }
-        return j - j2;
-    }
-
-    public final long d(int i) {
-        return gic.T(c(i));
     }
 }

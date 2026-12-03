@@ -5,12 +5,12 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public abstract class i7f {
     public static int a(jqf jqfVar) {
         jqfVar.getClass();
-        return Math.max(1, (int) Math.ceil(0.5f * ol.p)) + (((int) Math.ceil(1.9f * ol.p)) << 1);
+        return Math.max(1, (int) Math.ceil(0.5f * pl.p)) + (((int) Math.ceil(1.9f * pl.p)) << 1);
     }
 
     public static void b(Canvas canvas, Bitmap bitmap, int i, float f, float f2, int i2, int i3, Paint paint) {

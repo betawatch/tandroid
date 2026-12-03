@@ -1,57 +1,197 @@
 // default package
 
-import android.util.Log;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.icu.text.DecimalFormatSymbols;
+import android.icu.text.RelativeDateTimeFormatter;
+import android.os.LocaleList;
+import android.os.UserManager;
+import android.os.storage.StorageManager;
+import android.os.storage.StorageVolume;
+import android.view.PointerIcon;
+import android.view.View;
+import j$.util.stream.IntStream;
+import java.io.File;
 import java.util.Locale;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ji0 {
-    public int a;
-    public String b;
-    public String c;
+public abstract class ji0 {
+    public static boolean a(NotificationManager notificationManager) {
+        return notificationManager.areNotificationsEnabled();
+    }
 
-    public ji0(String str, String... strArr) {
-        String sb;
-        if (strArr.length == 0) {
-            sb = "";
-        } else {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append('[');
-            for (String str2 : strArr) {
-                if (sb2.length() > 1) {
-                    sb2.append(",");
-                }
-                sb2.append(str2);
+    public static IntStream b(CharSequence charSequence) {
+        IntStream convert;
+        convert = IntStream.VivifiedWrapper.convert(charSequence.chars());
+        return convert;
+    }
+
+    public static IntStream c(CharSequence charSequence) {
+        IntStream convert;
+        convert = IntStream.VivifiedWrapper.convert(charSequence.codePoints());
+        return convert;
+    }
+
+    public static Context d(Context context) {
+        return context.createDeviceProtectedStorageContext();
+    }
+
+    public static LocaleList e(Locale... localeArr) {
+        return new LocaleList(localeArr);
+    }
+
+    public static String f(File file) {
+        try {
+            StorageManager storageManager = (StorageManager) a.b.getSystemService("storage");
+            StorageVolume storageVolume = storageManager != null ? storageManager.getStorageVolume(file) : null;
+            if (storageVolume != null) {
+                return storageVolume.getDescription(a.b);
             }
-            sb2.append("] ");
-            sb = sb2.toString();
-        }
-        this.c = sb;
-        this.b = str;
-        int i = 2;
-        u2f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-        while (i <= 7 && !Log.isLoggable(this.b, i)) {
-            i++;
-        }
-        this.a = i;
-    }
-
-    public final void a(String str, Object... objArr) {
-        if (this.a <= 3) {
-            Log.d(this.b, b(str, objArr));
+            return null;
+        } catch (Exception e) {
+            ve4.g(e, true);
+            return null;
         }
     }
 
-    public final String b(String str, Object... objArr) {
-        if (objArr.length > 0) {
-            str = String.format(Locale.US, str, objArr);
+    public static String g(long j, Locale locale) {
+        RelativeDateTimeFormatter.RelativeUnit relativeUnit;
+        RelativeDateTimeFormatter relativeDateTimeFormatter = RelativeDateTimeFormatter.getInstance(locale);
+        boolean z = j > 0;
+        long max = Math.max(1L, Math.round(Math.abs(j) / 1000.0d));
+        if (max < 60) {
+            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.SECONDS;
+        } else if (max < 3600) {
+            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.MINUTES;
+            max = Math.round(max / 60.0d);
+        } else if (max < 86400) {
+            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.HOURS;
+            max = Math.round(max / 3600.0d);
+        } else if (max < 2592000) {
+            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.DAYS;
+            max = Math.round(max / 86400.0d);
+        } else if (max < 31536000) {
+            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.MONTHS;
+            max = Math.round(max / 2592000.0d);
+        } else {
+            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.YEARS;
+            max = Math.round(max / 3.1536E7d);
         }
-        return this.c.concat(str);
+        return relativeDateTimeFormatter.format(max, z ? RelativeDateTimeFormatter.Direction.NEXT : RelativeDateTimeFormatter.Direction.LAST, relativeUnit);
     }
 
-    public ji0(String str, int i, String str2) {
-        this.b = str;
-        this.a = i;
-        this.c = str2;
+    public static File h(Context context) {
+        return context.createDeviceProtectedStorageContext().getCodeCacheDir();
+    }
+
+    public static DecimalFormatSymbols i(Locale locale) {
+        return DecimalFormatSymbols.getInstance(locale);
+    }
+
+    public static LocaleList j(Configuration configuration) {
+        return configuration.getLocales();
+    }
+
+    public static boolean k(Context context) {
+        return ((UserManager) context.getSystemService(UserManager.class)).isUserUnlocked();
+    }
+
+    public static void l(View view, String str) {
+        int i;
+        str.getClass();
+        i = 0;
+        switch (str) {
+            case "col-resize":
+            case "ew-resize":
+            case "e-resize":
+            case "w-resize":
+                i = 1014;
+                break;
+            case "se-resize":
+            case "nw-resize":
+            case "nwse-resize":
+                i = 1017;
+                break;
+            case "n-resize":
+            case "s-resize":
+            case "row-resize":
+            case "ns-resize":
+                i = 1015;
+                break;
+            case "vertical-text":
+                i = 1009;
+                break;
+            case "progress":
+            case "wait":
+                i = 1004;
+                break;
+            case "ne-resize":
+            case "sw-resize":
+            case "nesw-resize":
+                i = 1016;
+                break;
+            case "pointer":
+                i = 1002;
+                break;
+            case "zoom-in":
+                i = 1018;
+                break;
+            case "cell":
+                i = 1006;
+                break;
+            case "copy":
+                i = 1011;
+                break;
+            case "grab":
+                i = 1020;
+                break;
+            case "help":
+                i = 1003;
+                break;
+            case "move":
+            case "all-scroll":
+                i = 1013;
+                break;
+            case "none":
+                break;
+            case "text":
+                i = 1008;
+                break;
+            case "grabbing":
+                i = 1021;
+                break;
+            case "alias":
+                i = 1010;
+                break;
+            case "not-allowed":
+            case "no-drop":
+                i = 1012;
+                break;
+            case "zoom-out":
+                i = 1019;
+                break;
+            case "context-menu":
+                i = 1001;
+                break;
+            case "crosshair":
+                i = 1007;
+                break;
+            default:
+                view.setPointerIcon(null);
+                return;
+        }
+        view.setPointerIcon(PointerIcon.getSystemIcon(view.getContext(), i));
+    }
+
+    public static void m(Notification.Action.Builder builder, boolean z) {
+        builder.setAllowGeneratedReplies(z);
+    }
+
+    public static void n(Notification.Builder builder) {
+        builder.setRemoteInputHistory(null);
     }
 }

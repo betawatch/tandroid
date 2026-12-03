@@ -1,81 +1,81 @@
 // default package
 
-import android.os.SystemClock;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class jt2 {
-    public final qmb a;
-    public boolean b;
+public abstract class jt2 {
+    public static final /* synthetic */ long a;
+    public static final /* synthetic */ long b;
+    public static final /* synthetic */ int c = 0;
+    private volatile /* synthetic */ Object _next$volatile;
+    private volatile /* synthetic */ Object _prev$volatile;
 
-    public jt2() {
-        this(qmb.a);
+    static {
+        Unsafe unsafe = rx.a;
+        a = unsafe.objectFieldOffset(jt2.class.getDeclaredField("_next$volatile"));
+        b = unsafe.objectFieldOffset(jt2.class.getDeclaredField("_prev$volatile"));
     }
 
-    public final synchronized void a() {
-        while (!this.b) {
-            this.a.getClass();
-            wait();
+    public jt2(s4a s4aVar) {
+        this._prev$volatile = s4aVar;
+    }
+
+    public final void b() {
+        rx.a.putObjectVolatile(this, b, (Object) null);
+    }
+
+    public final jt2 c() {
+        Object objectVolatile = rx.a.getObjectVolatile(this, a);
+        if (objectVolatile == uf3.a) {
+            return null;
         }
+        return (jt2) objectVolatile;
     }
 
-    public final synchronized void b() {
-        boolean z = false;
-        while (!this.b) {
-            try {
-                this.a.getClass();
-                wait();
-            } catch (InterruptedException unused) {
-                z = true;
+    public abstract boolean d();
+
+    public final void e() {
+        jt2 jt2Var;
+        Unsafe unsafe;
+        if (c() == null) {
+            return;
+        }
+        while (true) {
+            Unsafe unsafe2 = rx.a;
+            long j = b;
+            jt2 jt2Var2 = (jt2) unsafe2.getObjectVolatile(this, j);
+            while (jt2Var2 != null && jt2Var2.d()) {
+                jt2Var2 = (jt2) rx.a.getObjectVolatile(jt2Var2, j);
             }
-        }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public final synchronized boolean c(long j) {
-        if (j <= 0) {
-            return this.b;
-        }
-        this.a.getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = j + elapsedRealtime;
-        if (j2 < elapsedRealtime) {
-            b();
-        } else {
-            boolean z = false;
-            while (!this.b && elapsedRealtime < j2) {
-                try {
-                    this.a.getClass();
-                    wait(j2 - elapsedRealtime);
-                } catch (InterruptedException unused) {
-                    z = true;
+            jt2 c2 = c();
+            c2.getClass();
+            do {
+                jt2Var = c2;
+                if (!jt2Var.d()) {
+                    break;
+                } else {
+                    c2 = jt2Var.c();
                 }
-                this.a.getClass();
-                elapsedRealtime = SystemClock.elapsedRealtime();
+            } while (c2 != null);
+            while (true) {
+                Object objectVolatile = rx.a.getObjectVolatile(jt2Var, j);
+                jt2 jt2Var3 = ((jt2) objectVolatile) == null ? null : jt2Var2;
+                do {
+                    unsafe = rx.a;
+                    if (unsafe.compareAndSwapObject(jt2Var, b, objectVolatile, jt2Var3)) {
+                        break;
+                    }
+                } while (unsafe.getObjectVolatile(jt2Var, j) == objectVolatile);
             }
-            if (z) {
-                Thread.currentThread().interrupt();
+            if (jt2Var2 != null) {
+                unsafe.putObjectVolatile(jt2Var2, a, jt2Var);
+            }
+            if (!jt2Var.d() || jt2Var.c() == null) {
+                if (jt2Var2 == null || !jt2Var2.d()) {
+                    return;
+                }
             }
         }
-        return this.b;
-    }
-
-    public final synchronized void d() {
-        this.b = false;
-    }
-
-    public final synchronized boolean e() {
-        if (this.b) {
-            return false;
-        }
-        this.b = true;
-        notifyAll();
-        return true;
-    }
-
-    public jt2(qmb qmbVar) {
-        this.a = qmbVar;
     }
 }

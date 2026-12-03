@@ -1,35 +1,30 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class n26 extends d08 {
-    private Path o3;
-    public final /* synthetic */ jh8 p3;
+public final class n26 extends zf9 {
+    public final /* synthetic */ Bitmap F;
+    public final /* synthetic */ kh8 G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n26(jh8 jh8Var, Context context) {
-        super(context);
-        this.p3 = jh8Var;
-        this.o3 = new Path();
+    public n26(kh8 kh8Var, Context context, m28 m28Var, Bitmap bitmap, Bitmap bitmap2) {
+        super(context, m28Var, bitmap, null, null);
+        this.G = kh8Var;
+        this.F = bitmap2;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        barView = this.p3.getBarView();
-        RectF rectF = ol.P;
-        rectF.set(ol.V1(r0.H1, barView.getLeft() - getLeft(), 0), ol.V1(r0.H1, barView.getTop() - getTop(), 0), ol.V1(r0.H1, barView.getRight() - getLeft(), getWidth()), ol.V1(r0.H1, barView.getBottom() - getTop(), getHeight()));
-        this.o3.rewind();
-        this.o3.addRoundRect(rectF, ol.M(32.0f), ol.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.o3);
-        super.draw(canvas);
-        canvas.restore();
+    @Override // zf9
+    public final void g(u11 u11Var) {
+        int indexOf = u11.a.indexOf(u11Var);
+        int i = indexOf + 1;
+        if (i <= 1 || this.F != null) {
+            indexOf = i;
+        }
+        kh8 kh8Var = this.G;
+        kh8Var.n1.b(indexOf);
+        kh8Var.s(u11Var);
     }
 }

@@ -10,7 +10,7 @@ import android.os.Build;
 import androidx.core.graphics.drawable.IconCompat;
 import java.io.InputStream;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class iwe {
     public static Icon a(IconCompat iconCompat, Context context) {
@@ -20,7 +20,7 @@ public abstract class iwe {
                 return (Icon) iconCompat.b;
             case 0:
             default:
-                nf6.i("Unknown type");
+                pf6.i("Unknown type");
                 return null;
             case 1:
                 createWithBitmap = Icon.createWithBitmap((Bitmap) iconCompat.b);
@@ -41,29 +41,29 @@ public abstract class iwe {
                     createWithBitmap = Icon.createWithBitmap(IconCompat.b((Bitmap) obj, false));
                     break;
                 } else {
-                    createWithBitmap = g10.b((Bitmap) obj);
+                    createWithBitmap = h10.b((Bitmap) obj);
                     break;
                 }
             case 6:
                 int i2 = Build.VERSION.SDK_INT;
                 if (i2 >= 30) {
-                    createWithBitmap = cqa.d(iconCompat.j());
+                    createWithBitmap = dqa.d(iconCompat.j());
                     break;
                 } else {
                     if (context == null) {
-                        k32.b(iconCompat.j(), "Context is required to resolve the file uri of the icon: ");
+                        l32.b(iconCompat.j(), "Context is required to resolve the file uri of the icon: ");
                         return null;
                     }
                     InputStream k = iconCompat.k(context);
                     if (k == null) {
-                        u95.o(iconCompat.j(), "Cannot load adaptive icon from uri: ");
+                        w95.p(iconCompat.j(), "Cannot load adaptive icon from uri: ");
                         return null;
                     }
                     if (i2 < 26) {
                         createWithBitmap = Icon.createWithBitmap(IconCompat.b(BitmapFactory.decodeStream(k), false));
                         break;
                     } else {
-                        createWithBitmap = g10.b(BitmapFactory.decodeStream(k));
+                        createWithBitmap = h10.b(BitmapFactory.decodeStream(k));
                         break;
                     }
                 }

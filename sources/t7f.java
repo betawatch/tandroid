@@ -3,7 +3,7 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class t7f extends c4 {
     public static final Parcelable.Creator<t7f> CREATOR = new kbf((byte) 0);
@@ -65,11 +65,11 @@ public final class t7f extends c4 {
     }
 
     public final int hashCode() {
-        int j = wt2.j((this.a + 31) * 31, 31, this.b);
+        int i = zt2.i((this.a + 31) * 31, 31, this.b);
         String str = this.c;
-        int j2 = wt2.j(wt2.j(wt2.j((j + (str != null ? str.hashCode() : 0)) * 31, 31, this.d), 31, this.e), 31, this.f);
+        int i2 = zt2.i(zt2.i(zt2.i((i + (str != null ? str.hashCode() : 0)) * 31, 31, this.d), 31, this.e), 31, this.f);
         String str2 = this.h;
-        int hashCode = (((((((((j2 + (str2 != null ? str2.hashCode() : 0)) * 31) + this.n) * 31) + this.r) * 31) + this.s) * 31) + this.w) * 31;
+        int hashCode = (((((((((i2 + (str2 != null ? str2.hashCode() : 0)) * 31) + this.n) * 31) + this.r) * 31) + this.s) * 31) + this.w) * 31;
         String str3 = this.x;
         return hashCode + (str3 != null ? str3.hashCode() : 0);
     }
@@ -84,7 +84,7 @@ public final class t7f extends c4 {
         sb.append("', eventId=");
         sb.append((int) this.n);
         sb.append(", eventFlags=");
-        wt2.w(sb, this.r, ", categoryId=", this.s, ", categoryCount=");
+        zt2.w(sb, this.r, ", categoryId=", this.s, ", categoryCount=");
         sb.append((int) this.w);
         sb.append(", packageName='");
         sb.append(this.x);

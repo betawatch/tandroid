@@ -1,26 +1,63 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class n6b extends lc9 {
-    public int f3;
-    public final /* synthetic */ o7b g3;
+public final class n6b extends ooc {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ FrameLayout d;
+    public final /* synthetic */ p7b e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n6b(o7b o7bVar, Context context) {
-        super(context, null);
-        this.g3 = o7bVar;
+    public n6b(p7b p7bVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
+        this.e = p7bVar;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = frameLayout;
     }
 
-    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        t6b t6bVar;
-        super.onMeasure(i, i2);
-        if (this.f3 != getMeasuredHeight() && (t6bVar = this.g3.X) != null) {
-            t6bVar.f();
+    @Override // ooc
+    public final View d(int i) {
+        p7b p7bVar = this.e;
+        if (p7bVar.o0) {
+            return p7bVar.j0;
         }
-        this.f3 = getMeasuredHeight();
+        if (this.a) {
+            if (i != 0) {
+                i--;
+            }
+            return this.d;
+        }
+        if (this.b) {
+            if (i == 0) {
+                return p7bVar.j0;
+            }
+            i--;
+        }
+        if (this.c && i == 0) {
+            return p7bVar.k0;
+        }
+        return this.d;
+    }
+
+    @Override // ooc
+    public final int e() {
+        if (this.e.o0) {
+            return 1;
+        }
+        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
+    }
+
+    @Override // ooc
+    public final int h(int i) {
+        return i;
+    }
+
+    @Override // ooc
+    public final void b(View view, int i, int i2) {
     }
 }

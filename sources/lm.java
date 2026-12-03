@@ -1,7 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.ArrayList;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public interface lm {
-    void invalidate();
+public final class lm {
+    public ArrayList a;
+    public HashMap b;
+    public ArrayList c;
+
+    public final void a() {
+        ArrayList arrayList = this.a;
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((km) arrayList.get(i)).d.spanDrawn = false;
+        }
+    }
+
+    public final void b(int i) {
+        km kmVar = (km) this.a.remove(i);
+        HashMap hashMap = this.b;
+        nm nmVar = (nm) hashMap.get(kmVar.c);
+        if (nmVar == null) {
+            el4.i("!!!");
+            return;
+        }
+        ArrayList arrayList = nmVar.b;
+        arrayList.remove(kmVar);
+        nmVar.a();
+        if (arrayList.isEmpty()) {
+            hashMap.remove(kmVar.c);
+            this.c.remove(nmVar);
+        }
+        em emVar = kmVar.f;
+        if (emVar != null) {
+            emVar.n(kmVar);
+        }
+    }
 }

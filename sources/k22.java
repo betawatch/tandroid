@@ -1,369 +1,42 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
 import android.graphics.RectF;
-import android.text.Editable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public abstract class k22 extends FrameLayout {
-    public boolean E;
-    public int F;
-    public final j22 G;
-    public final j22 H;
-    public final j22 I;
-    public CharSequence a;
-    public int b;
-    public final rtb c;
-    public final w22 d;
-    public lc9 e;
-    public int f;
-    public int h;
-    public boolean n;
-    public boolean r;
-    public final ArrayList s;
-    public final ArrayList w;
-    public final RectF x;
-    public View y;
+public final /* synthetic */ class k22 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l22 b;
 
-    public k22(w22 w22Var, rtb rtbVar, Context context) {
-        super(context);
-        this.s = new ArrayList();
-        this.w = new ArrayList();
-        this.x = new RectF();
-        this.G = new j22(this, (byte) 0);
-        this.H = new j22(this, (byte) 1);
-        this.I = new j22(this, (byte) 2);
-        this.c = rtbVar;
-        this.d = w22Var;
+    public /* synthetic */ k22(l22 l22Var, byte b) {
+        this.a = b;
+        this.b = l22Var;
     }
 
-    public abstract void N(int i, int i2);
-
-    public boolean Q(int i) {
-        return false;
-    }
-
-    public boolean W(boolean z, int i, int i2, long j, boolean z2) {
-        return false;
-    }
-
-    public boolean X() {
-        return !(this instanceof c62);
-    }
-
-    public boolean Y() {
-        return true;
-    }
-
-    public boolean Z() {
-        return !(this instanceof t82);
-    }
-
-    public final void a(lc9 lc9Var) {
-        w22 w22Var = this.d;
-        if (w22Var.H4 != null) {
-            w22Var.e.b(lc9Var);
+    public final void a(Canvas canvas, RectF rectF) {
+        byte b = this.a;
+        l22 l22Var = this.b;
+        switch (b) {
+            case 0:
+                l22Var.g(canvas, rectF);
+                break;
+            case 1:
+                mc9 mc9Var = (mc9) l22Var.y;
+                int width = mc9Var.getWidth();
+                int height = mc9Var.getHeight();
+                if ((mc9Var.getParent() instanceof ViewGroup) && ((ViewGroup) mc9Var.getParent()).getClipChildren()) {
+                    canvas.clipRect(0, 0, width, height);
+                }
+                if (mc9Var.getClipToPadding()) {
+                    canvas.clipRect(mc9Var.getPaddingLeft(), mc9Var.getPaddingTop(), width - mc9Var.getPaddingRight(), height - mc9Var.getPaddingBottom());
+                }
+                mc9Var.e(canvas, rectF);
+                break;
+            default:
+                l22Var.f(canvas, rectF);
+                break;
         }
-    }
-
-    public boolean a0() {
-        return !(this instanceof p52);
-    }
-
-    public boolean b() {
-        return getImeMode() == 0;
-    }
-
-    public boolean d() {
-        return true;
-    }
-
-    public boolean e() {
-        return true;
-    }
-
-    public void f(Canvas canvas, RectF rectF) {
-        ArrayList arrayList = this.s;
-        arrayList.clear();
-        j(arrayList);
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            h(canvas, rectF, (View) arrayList.get(i), false);
-        }
-        arrayList.clear();
-    }
-
-    public final void g(Canvas canvas, RectF rectF) {
-        int i = this.F;
-        if (i >= 0) {
-            this.F = i - 1;
-            rl0.c(canvas, rectF, (View) this.w.get(i), this.G);
-            return;
-        }
-        View view = this.y;
-        float width = view.getWidth();
-        float height = view.getHeight();
-        RectF rectF2 = this.x;
-        rectF2.set(0.0f, 0.0f, width, height);
-        Matrix matrix = view.getMatrix();
-        if (!matrix.isIdentity()) {
-            matrix.mapRect(rectF2);
-        }
-        rectF2.offset(view.getLeft(), view.getTop());
-        if (RectF.intersects(rectF2, rectF)) {
-            if (this.E) {
-                rl0.c(canvas, rectF, view, this.H);
-            } else {
-                drawChild(canvas, view, getDrawingTime());
-            }
-        }
-    }
-
-    public int getButtonsHideOffset() {
-        return ol.M(q() != 0 ? 12.0f : 17.0f);
-    }
-
-    public int getCurrentItemTop() {
-        return 0;
-    }
-
-    public int getCustomActionBarBackground() {
-        return 0;
-    }
-
-    public int getCustomBackground() {
-        return 0;
-    }
-
-    public int getFirstOffset() {
-        return 0;
-    }
-
-    public r22 getHeaderSpec() {
-        r22 r22Var = new r22();
-        r22Var.a = this.a;
-        r22Var.f = this.b;
-        r22Var.j = this instanceof o82;
-        r22Var.k = o();
-        return r22Var;
-    }
-
-    public final CharSequence getHeaderTitle() {
-        return this.a;
-    }
-
-    public int getImeMode() {
-        return 0;
-    }
-
-    public RecyclerView getKeyboardList() {
-        return this.e;
-    }
-
-    public int getListTopPadding() {
-        return 0;
-    }
-
-    public int getOwnEmojiPadding() {
-        return 0;
-    }
-
-    public View getOwnEmojiPanelView() {
-        return null;
-    }
-
-    public int getOwnEmojiSearchPadding() {
-        return 0;
-    }
-
-    public int getSelectedItemsCount() {
-        return 0;
-    }
-
-    public int getSheetTopMoveDelta() {
-        return ol.M(4.0f);
-    }
-
-    public ArrayList<wub> getThemeDescriptions() {
-        return null;
-    }
-
-    public final void h(Canvas canvas, RectF rectF, View view, boolean z) {
-        if (view == null || view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
-            return;
-        }
-        ArrayList arrayList = this.w;
-        arrayList.clear();
-        ViewParent parent = view.getParent();
-        while ((parent instanceof View) && parent != this) {
-            arrayList.add((View) parent);
-            parent = parent.getParent();
-        }
-        if (parent != this) {
-            arrayList.clear();
-            return;
-        }
-        boolean z2 = d21.a;
-        this.y = view;
-        this.E = z;
-        this.F = arrayList.size() - 1;
-        try {
-            g(canvas, rectF);
-        } finally {
-            this.y = null;
-            arrayList.clear();
-        }
-    }
-
-    public void j(ArrayList arrayList) {
-        lc9 lc9Var = this.e;
-        if (lc9Var != null) {
-            arrayList.add(lc9Var);
-        }
-    }
-
-    public boolean k() {
-        return this instanceof p52;
-    }
-
-    public boolean l() {
-        return this instanceof p52;
-    }
-
-    public boolean m() {
-        return false;
-    }
-
-    public boolean o() {
-        return false;
-    }
-
-    public boolean p() {
-        return false;
-    }
-
-    public int q() {
-        return 0;
-    }
-
-    public boolean r() {
-        return false;
-    }
-
-    public void setBlur3Capture(lc9 lc9Var) {
-        w22 w22Var = this.d;
-        if (w22Var.H4 != null) {
-            w22Var.e.b(lc9Var);
-        }
-        this.e = lc9Var;
-    }
-
-    public final void setHeaderBackIcon(int i) {
-        this.b = i;
-        this.d.E(true);
-    }
-
-    public final void setHeaderTitle(CharSequence charSequence) {
-        this.a = charSequence;
-        this.d.E(true);
-    }
-
-    public boolean u(MotionEvent motionEvent) {
-        return false;
-    }
-
-    public boolean w() {
-        return false;
-    }
-
-    public boolean y() {
-        return true;
-    }
-
-    public void A() {
-    }
-
-    public void B() {
-    }
-
-    public void C(float f) {
-    }
-
-    public void E() {
-    }
-
-    public void H() {
-    }
-
-    public void I(boolean z) {
-    }
-
-    public void J(int i) {
-    }
-
-    public void K() {
-    }
-
-    public void L() {
-    }
-
-    public void O() {
-    }
-
-    public void P(int i) {
-    }
-
-    public void R(xy xyVar) {
-    }
-
-    public void S() {
-    }
-
-    public void T(k22 k22Var) {
-    }
-
-    public void U() {
-    }
-
-    public void V() {
-    }
-
-    public void b0(uq uqVar) {
-    }
-
-    public void c(Editable editable) {
-    }
-
-    public void i() {
-    }
-
-    public void n() {
-    }
-
-    public void s() {
-    }
-
-    public void t() {
-    }
-
-    public void v() {
-    }
-
-    public void x(int i) {
-    }
-
-    public void z(boolean z) {
-    }
-
-    public void F(float f, float f2) {
     }
 }

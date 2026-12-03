@@ -1,7 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class qm6 extends ps2 {
-    public abstract Object h(cu5 cu5Var);
+public final class qm6 {
+    public String a;
+    public final HashMap b = new HashMap();
 }

@@ -1,6 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class wk2 {
+public final class wk2 {
+    public static final wk2 a;
+    public static final /* synthetic */ wk2[] b;
+
+    /* JADX INFO: Fake field, exist only in values array */
+    wk2 EF0;
+
+    static {
+        wk2 wk2Var = new wk2("UNKNOWN", 0);
+        wk2 wk2Var2 = new wk2("ANDROID_FIREBASE", 1);
+        a = wk2Var2;
+        b = new wk2[]{wk2Var, wk2Var2};
+    }
+
+    public static wk2 valueOf(String str) {
+        return (wk2) Enum.valueOf(wk2.class, str);
+    }
+
+    public static wk2[] values() {
+        return (wk2[]) b.clone();
+    }
 }

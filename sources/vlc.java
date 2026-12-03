@@ -1,43 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class vlc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pib b;
-    public final /* synthetic */ ob3 c;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ qib b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ vlc(pib pibVar, ob3 ob3Var, byte b) {
-        this.a = b;
-        this.b = pibVar;
-        this.c = ob3Var;
+    public /* synthetic */ vlc(qib qibVar, int i, long j) {
+        this.b = qibVar;
+        this.d = i;
+        this.c = j;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        qib qibVar = this.b;
+        switch (b) {
             case 0:
-                pib pibVar = this.b;
-                ob3 ob3Var = this.c;
-                wlc wlcVar = (wlc) pibVar.c;
-                String str = gic.a;
-                dc3 dc3Var = ((o84) wlcVar).a.s;
-                bk U = dc3Var.U();
-                dc3Var.V(U, 1015, new zb3(U, ob3Var, (byte) 24));
+                xlc xlcVar = (xlc) qibVar.c;
+                String str = hic.a;
+                ec3 ec3Var = ((p84) xlcVar).a.s;
+                ck R = ec3Var.R((t37) ec3Var.d.e);
+                ec3Var.V(R, 1018, new ac3(R, i, j));
                 break;
             default:
-                pib pibVar2 = this.b;
-                ob3 ob3Var2 = this.c;
-                synchronized (ob3Var2) {
-                }
-                wlc wlcVar2 = (wlc) pibVar2.c;
-                String str2 = gic.a;
-                t84 t84Var = ((o84) wlcVar2).a;
-                dc3 dc3Var2 = t84Var.s;
-                bk R = dc3Var2.R((r37) dc3Var2.d.e);
-                dc3Var2.V(R, 1020, new dv2(R, ob3Var2, (byte) 17));
-                t84Var.S = null;
+                xlc xlcVar2 = (xlc) qibVar.c;
+                String str2 = hic.a;
+                ec3 ec3Var2 = ((p84) xlcVar2).a.s;
+                ck R2 = ec3Var2.R((t37) ec3Var2.d.e);
+                ec3Var2.V(R2, 1021, new ac3(R2, j, i));
                 break;
         }
+    }
+
+    public /* synthetic */ vlc(qib qibVar, long j, int i) {
+        this.b = qibVar;
+        this.c = j;
+        this.d = i;
     }
 }

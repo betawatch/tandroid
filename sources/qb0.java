@@ -1,64 +1,61 @@
 // default package
 
-import android.util.Base64;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class qb0 {
     public final String a;
-    public final byte[] b;
-    public final vr8 c;
+    public final long b;
+    public final int c;
 
-    public qb0(String str, byte[] bArr, vr8 vr8Var) {
+    public qb0(String str, long j, int i) {
         this.a = str;
-        this.b = bArr;
-        this.c = vr8Var;
-    }
-
-    public static n17 a() {
-        n17 n17Var = new n17((byte) 8);
-        n17Var.d = vr8.a;
-        return n17Var;
-    }
-
-    public final qb0 b(vr8 vr8Var) {
-        n17 a = a();
-        a.o0(this.a);
-        if (vr8Var == null) {
-            g7d.j("Null priority");
-            return null;
-        }
-        a.d = vr8Var;
-        a.c = this.b;
-        return a.v();
+        this.b = j;
+        this.c = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof qb0) {
-            qb0 qb0Var = (qb0) obj;
-            if (this.a.equals(qb0Var.a) && Arrays.equals(this.b, qb0Var.b) && this.c.equals(qb0Var.c)) {
-                return true;
-            }
+        if (!(obj instanceof qb0)) {
+            return false;
         }
-        return false;
+        qb0 qb0Var = (qb0) obj;
+        String str = qb0Var.a;
+        String str2 = this.a;
+        if (str2 == null) {
+            if (str != null) {
+                return false;
+            }
+        } else if (!str2.equals(str)) {
+            return false;
+        }
+        if (this.b != qb0Var.b) {
+            return false;
+        }
+        int i = qb0Var.c;
+        int i2 = this.c;
+        return i2 == 0 ? i == 0 : op8.c(i2, i);
     }
 
     public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b)) * 1000003) ^ this.c.hashCode();
+        String str = this.a;
+        int hashCode = str == null ? 0 : str.hashCode();
+        long j = this.b;
+        int i = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        int i2 = this.c;
+        return i ^ (i2 != 0 ? op8.F(i2) : 0);
     }
 
     public final String toString() {
-        byte[] bArr = this.b;
-        String encodeToString = bArr == null ? "" : Base64.encodeToString(bArr, 2);
-        StringBuilder sb = new StringBuilder("TransportContext(");
+        StringBuilder sb = new StringBuilder("TokenResult{token=");
         sb.append(this.a);
-        sb.append(", ");
-        sb.append(this.c);
-        sb.append(", ");
-        return z00.k(sb, encodeToString, ")");
+        sb.append(", tokenExpirationTimestamp=");
+        sb.append(this.b);
+        sb.append(", responseCode=");
+        int i = this.c;
+        sb.append(i != 1 ? i != 2 ? i != 3 ? "null" : "AUTH_ERROR" : "BAD_CONFIG" : "OK");
+        sb.append("}");
+        return sb.toString();
     }
 }

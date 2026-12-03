@@ -1,25 +1,36 @@
 // default package
 
 import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ir1 extends o04 {
-    public final /* synthetic */ bw1 M1;
+public final class ir1 extends FrameLayout {
+    public final /* synthetic */ cw1 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ir1(bw1 bw1Var, e eVar, Activity activity, rtb rtbVar, ArrayList arrayList) {
-        super(eVar, activity, rtbVar, arrayList);
-        this.M1 = bw1Var;
+    public ir1(cw1 cw1Var, Activity activity) {
+        super(activity);
+        this.a = cw1Var;
     }
 
-    @Override // o04, ky0, android.app.Dialog, android.content.DialogInterface, xg0
-    public final void dismiss() {
-        super.dismiss();
-        bw1 bw1Var = this.M1;
-        bw1Var.getClass();
-        bw1Var.y6(false, true, 0.0f);
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            this.a.M5(true);
+        }
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(View.MeasureSpec.getSize(i2), pl.M(300.0f));
+        if (min == 0) {
+            min = pl.M(300.0f);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_31));
     }
 }

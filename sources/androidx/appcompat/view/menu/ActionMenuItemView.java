@@ -13,18 +13,18 @@ import android.view.View;
 import android.widget.Button;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public class ActionMenuItemView extends er implements y67, View.OnClickListener, c9 {
+public class ActionMenuItemView extends fr implements a77, View.OnClickListener, c9 {
     public boolean E;
     public boolean F;
     public final int G;
     public int H;
     public final int I;
-    public g67 n;
+    public i67 n;
     public CharSequence r;
     public Drawable s;
-    public b67 w;
+    public d67 w;
     public w8 x;
     public x8 y;
 
@@ -32,7 +32,7 @@ public class ActionMenuItemView extends er implements y67, View.OnClickListener,
         super(context, attributeSet, 0);
         Resources resources = context.getResources();
         this.E = f();
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, f79.c, 0, 0);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, g79.c, 0, 0);
         this.G = obtainStyledAttributes.getDimensionPixelSize(0, 0);
         obtainStyledAttributes.recycle();
         this.I = (int) ((resources.getDisplayMetrics().density * 32.0f) + 0.5f);
@@ -41,15 +41,15 @@ public class ActionMenuItemView extends er implements y67, View.OnClickListener,
         setSaveEnabled(false);
     }
 
-    @Override // y67
-    public final void a(g67 g67Var) {
-        this.n = g67Var;
-        setIcon(g67Var.getIcon());
-        setTitle(g67Var.getTitleCondensed());
-        setId(g67Var.a);
-        setVisibility(g67Var.isVisible() ? 0 : 8);
-        setEnabled(g67Var.isEnabled());
-        if (g67Var.hasSubMenu() && this.x == null) {
+    @Override // a77
+    public final void a(i67 i67Var) {
+        this.n = i67Var;
+        setIcon(i67Var.getIcon());
+        setTitle(i67Var.getTitleCondensed());
+        setId(i67Var.a);
+        setVisibility(i67Var.isVisible() ? 0 : 8);
+        setEnabled(i67Var.isEnabled());
+        if (i67Var.hasSubMenu() && this.x == null) {
             this.x = new w8(this);
         }
     }
@@ -101,16 +101,16 @@ public class ActionMenuItemView extends er implements y67, View.OnClickListener,
         return Button.class.getName();
     }
 
-    @Override // y67
-    public g67 getItemData() {
+    @Override // a77
+    public i67 getItemData() {
         return this.n;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
-        b67 b67Var = this.w;
-        if (b67Var != null) {
-            b67Var.a(this.n);
+        d67 d67Var = this.w;
+        if (d67Var != null) {
+            d67Var.a(this.n);
         }
     }
 
@@ -121,7 +121,7 @@ public class ActionMenuItemView extends er implements y67, View.OnClickListener,
         g();
     }
 
-    @Override // er, android.widget.TextView, android.view.View
+    @Override // fr, android.widget.TextView, android.view.View
     public final void onMeasure(int i, int i2) {
         int i3;
         boolean isEmpty = TextUtils.isEmpty(getText());
@@ -160,11 +160,11 @@ public class ActionMenuItemView extends er implements y67, View.OnClickListener,
     public void setExpandedFormat(boolean z) {
         if (this.F != z) {
             this.F = z;
-            g67 g67Var = this.n;
-            if (g67Var != null) {
-                c67 c67Var = g67Var.n;
-                c67Var.k = true;
-                c67Var.p(true);
+            i67 i67Var = this.n;
+            if (i67Var != null) {
+                e67 e67Var = i67Var.n;
+                e67Var.k = true;
+                e67Var.p(true);
             }
         }
     }
@@ -190,8 +190,8 @@ public class ActionMenuItemView extends er implements y67, View.OnClickListener,
         g();
     }
 
-    public void setItemInvoker(b67 b67Var) {
-        this.w = b67Var;
+    public void setItemInvoker(d67 d67Var) {
+        this.w = d67Var;
     }
 
     @Override // android.widget.TextView, android.view.View

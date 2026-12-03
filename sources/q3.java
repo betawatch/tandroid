@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class q3 extends AbstractCollection {
     public final /* synthetic */ byte a;
@@ -27,19 +27,19 @@ public final class q3 extends AbstractCollection {
                 ((r3) obj).b();
                 break;
             case 1:
-                ((gn7) obj).b();
+                ((hn7) obj).b();
                 break;
             case 2:
-                ((br2) obj).clear();
+                ((cr2) obj).clear();
                 break;
             case 3:
                 ((AbstractMap) obj).clear();
                 break;
             case 4:
-                ((br2) obj).clear();
+                ((cr2) obj).clear();
                 break;
             case 5:
-                ((br2) obj).clear();
+                ((cr2) obj).clear();
                 break;
             case 6:
                 ((e3) obj).clear();
@@ -65,7 +65,7 @@ public final class q3 extends AbstractCollection {
                 Collection collection = (Collection) ((r3) obj2).a().get(key);
                 return collection != null && collection.contains(value);
             case 1:
-                return ((gn7) obj2).c(obj);
+                return ((hn7) obj2).c(obj);
             case 2:
             case 4:
             case 5:
@@ -105,21 +105,21 @@ public final class q3 extends AbstractCollection {
             case 0:
                 return ((r3) obj).h();
             case 1:
-                return new b3((gn7) obj, (byte) 0);
+                return new b3((hn7) obj, (byte) 0);
             case 2:
-                br2 br2Var = (br2) obj;
-                Map d = br2Var.d();
-                return d != null ? d.values().iterator() : new xq2(br2Var, b2);
+                cr2 cr2Var = (cr2) obj;
+                Map d = cr2Var.d();
+                return d != null ? d.values().iterator() : new yq2(cr2Var, b2);
             case 3:
-                return new po6(((AbstractMap) obj).entrySet().iterator());
+                return new ro6(((AbstractMap) obj).entrySet().iterator());
             case 4:
-                br2 br2Var2 = (br2) obj;
-                Map m = br2Var2.m();
-                return m != null ? m.values().iterator() : new dhd(br2Var2, b2);
+                cr2 cr2Var2 = (cr2) obj;
+                Map m = cr2Var2.m();
+                return m != null ? m.values().iterator() : new dhd(cr2Var2, b2);
             case 5:
-                br2 br2Var3 = (br2) obj;
-                Map n = br2Var3.n();
-                return n != null ? n.values().iterator() : new tjd(br2Var3, b2);
+                cr2 cr2Var3 = (cr2) obj;
+                Map n = cr2Var3.n();
+                return n != null ? n.values().iterator() : new tjd(cr2Var3, b2);
             case 6:
                 return new ond(((e3) obj).entrySet().iterator(), (byte) 0);
             default:

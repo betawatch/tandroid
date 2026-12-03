@@ -9,7 +9,7 @@ import j$.util.Objects;
 import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class j8d implements View.OnApplyWindowInsetsListener {
     public final b8d a;
@@ -18,8 +18,8 @@ public final class j8d implements View.OnApplyWindowInsetsListener {
     public j8d(FrameLayout frameLayout, b8d b8dVar) {
         d9d d9dVar;
         this.a = b8dVar;
-        WeakHashMap weakHashMap = jnc.a;
-        d9d a = cnc.a(frameLayout);
+        WeakHashMap weakHashMap = knc.a;
+        d9d a = dnc.a(frameLayout);
         if (a != null) {
             int i = Build.VERSION.SDK_INT;
             d9dVar = (i >= 34 ? new s8d(a) : i >= 30 ? new r8d(a) : i >= 29 ? new q8d(a) : new p8d(a)).b();
@@ -41,8 +41,8 @@ public final class j8d implements View.OnApplyWindowInsetsListener {
         a9d a9dVar = h.a;
         d9d d9dVar = this.b;
         if (d9dVar == null) {
-            WeakHashMap weakHashMap = jnc.a;
-            d9dVar = cnc.a(view);
+            WeakHashMap weakHashMap = knc.a;
+            d9dVar = dnc.a(view);
             this.b = d9dVar;
         }
         if (d9dVar == null) {
@@ -58,8 +58,8 @@ public final class j8d implements View.OnApplyWindowInsetsListener {
                 d9d d9dVar2 = this.b;
                 int i2 = 1;
                 while (i2 <= 512) {
-                    eu5 f = a9dVar.f(i2);
-                    eu5 f2 = d9dVar2.a.f(i2);
+                    gu5 f = a9dVar.f(i2);
+                    gu5 f2 = d9dVar2.a.f(i2);
                     int i3 = f.a;
                     int i4 = f.d;
                     int i5 = f.c;
@@ -99,8 +99,8 @@ public final class j8d implements View.OnApplyWindowInsetsListener {
                     o8d o8dVar = new o8d(i13, (i11 & 8) != 0 ? k8d.e : (i12 & 8) != 0 ? k8d.f : (i11 & 519) != 0 ? k8d.g : (i12 & 519) != 0 ? k8d.h : null, (i13 & 8) != 0 ? 160L : 250L);
                     o8dVar.a.d(0.0f);
                     ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(o8dVar.a.a());
-                    eu5 f3 = a9dVar.f(i13);
-                    eu5 f4 = d9dVar3.a.f(i13);
+                    gu5 f3 = a9dVar.f(i13);
+                    gu5 f4 = d9dVar3.a.f(i13);
                     int min = Math.min(f3.a, f4.a);
                     int i14 = f3.b;
                     int i15 = f4.b;
@@ -110,17 +110,17 @@ public final class j8d implements View.OnApplyWindowInsetsListener {
                     int min3 = Math.min(i16, i17);
                     int i18 = f3.d;
                     int i19 = f4.d;
-                    ipb ipbVar = new ipb(eu5.b(min, min2, min3, Math.min(i18, i19)), eu5.b(Math.max(f3.a, f4.a), Math.max(i14, i15), Math.max(i16, i17), Math.max(i18, i19)), z2, (byte) 5);
+                    jpb jpbVar = new jpb(gu5.b(min, min2, min3, Math.min(i18, i19)), gu5.b(Math.max(f3.a, f4.a), Math.max(i14, i15), Math.max(i16, i17), Math.max(i18, i19)), z2, (byte) 5);
                     k8d.f(view, o8dVar, h, false);
                     duration.addUpdateListener(new i8d(o8dVar, h, d9dVar3, i13, view));
-                    duration.addListener(new zi8((Object) o8dVar, view, (byte) 25));
-                    de1 de1Var = new de1(view, o8dVar, ipbVar, duration, (byte) 1);
+                    duration.addListener(new aj8((Object) o8dVar, view, (byte) 25));
+                    ee1 ee1Var = new ee1(view, o8dVar, jpbVar, duration, (byte) 1);
                     if (view != null) {
-                        ny7 ny7Var = new ny7(view, de1Var);
-                        view.getViewTreeObserver().addOnPreDrawListener(ny7Var);
-                        view.addOnAttachStateChangeListener(ny7Var);
+                        oy7 oy7Var = new oy7(view, ee1Var);
+                        view.getViewTreeObserver().addOnPreDrawListener(oy7Var);
+                        view.addOnAttachStateChangeListener(oy7Var);
                     } else {
-                        g7d.j("view == null");
+                        h7d.j("view == null");
                     }
                     this.b = h;
                     if (view.getTag(R.id.tag_on_apply_window_listener) == null) {

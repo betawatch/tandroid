@@ -1,50 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.os.SystemClock;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ujb extends IllegalStateException {
-    public final byte a;
-    public final int b;
+public final class ujb {
+    public final int a;
+    public int b;
+    public boolean c;
+    public long d;
+    public final /* synthetic */ oa0 e;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ujb(int i, int i2) {
-        super(r0);
-        String n;
-        if (i == 0) {
-            n = ig4.n(i2, "Player stuck buffering and not loading for ", " ms");
-        } else if (i == 1) {
-            n = ig4.n(i2, "Player stuck buffering with no progress for ", " ms");
-        } else if (i == 2) {
-            n = ig4.n(i2, "Player stuck playing with no progress for ", " ms");
-        } else if (i == 3) {
-            n = ig4.n(i2, "Player stuck playing without ending for ", " ms");
-        } else {
-            if (i != 4) {
-                jnb.c();
-                throw null;
-            }
-            n = ig4.n(i2, "Player stuck suppressed for ", " ms");
-        }
+    public ujb(oa0 oa0Var, int i) {
+        this.e = oa0Var;
         this.a = i;
-        this.b = i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a() {
+        oa0 oa0Var = this.e;
+        tmb tmbVar = (tmb) oa0Var.f;
+        u84 u84Var = (u84) oa0Var.a;
+        int v0 = u84Var.v0();
+        if (!u84Var.s() || u84Var.h() == 1 || u84Var.h() == 4 || v0 == 0 || v0 == 1) {
+            if (this.c) {
+                tmbVar.g(4);
+            }
+            this.c = false;
+            return;
         }
-        if (obj == null || ujb.class != obj.getClass()) {
-            return false;
+        ((rmb) oa0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.c;
+        int i = this.a;
+        if (z && this.b == v0) {
+            if (elapsedRealtime - this.d >= i) {
+                ((p84) oa0Var.c).a.t1(new g84(2, new vjb(4, i), 1003));
+                return;
+            }
+            return;
         }
-        ujb ujbVar = (ujb) obj;
-        return this.a == ujbVar.a && this.b == ujbVar.b;
-    }
-
-    public final int hashCode() {
-        return ((527 + this.a) * 31) + this.b;
+        this.c = true;
+        this.d = elapsedRealtime;
+        this.b = v0;
+        tmbVar.g(4);
+        tmbVar.a.sendEmptyMessageDelayed(4, i);
     }
 }

@@ -12,7 +12,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class rad {
     public static final ybd a = new ybd("PhoneskyVerificationUtils");
@@ -67,7 +67,7 @@ public abstract class rad {
                 sb.append((CharSequence) ", ");
             }
         }
-        ybdVar.c(ig4.y("Play Store package certs are not valid. Found these sha256 certs: [", sb.toString(), "]."), new Object[0]);
+        ybdVar.c(en4.x("Play Store package certs are not valid. Found these sha256 certs: [", sb.toString(), "]."), new Object[0]);
         return false;
     }
 }

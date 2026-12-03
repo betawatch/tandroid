@@ -1,226 +1,68 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class b01 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v01 b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public abstract class b01 extends FrameLayout {
+    public final byte a;
+    public final ImageView b;
+    public final ImageView c;
+    public final a01 d;
 
-    public /* synthetic */ b01(v01 v01Var, int i, byte b) {
-        this.a = b;
-        this.b = v01Var;
-        this.c = i;
+    public b01(Context context) {
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, sye.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
+        a01 a01Var = new a01(context, true, null, (byte) 0);
+        this.d = a01Var;
+        a01Var.setReportChanges(true);
+        a01Var.setDelegate(new if9(this, (byte) 12));
+        a01Var.setImportantForAccessibility(2);
+        addView(a01Var, sye.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        addView(imageView2, sye.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
+        imageView.setImageResource(R.drawable.msg_brightness_low);
+        imageView2.setImageResource(R.drawable.msg_brightness_high);
+        this.a = (byte) 48;
     }
 
-    public final void a(final long j) {
-        switch (this.a) {
-            case 0:
-                final v01 v01Var = this.b;
-                k01 k01Var = v01Var.a;
-                final byte b = 1;
-                final int i = this.c;
-                k01Var.j(new Runnable() { // from class: d01
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = b;
-                        long j2 = j;
-                        int i2 = i;
-                        v01 v01Var2 = v01Var;
-                        byte b3 = 0;
-                        switch (b2) {
-                            case 0:
-                                ArrayList arrayList = v01Var2.P;
-                                k01 k01Var2 = v01Var2.a;
-                                if (i2 == v01Var2.b && v01Var2.c == 1) {
-                                    if (j2 > 0) {
-                                        v01Var2.j = j2;
-                                        v01Var2.k = k01Var2.h();
-                                        long min = Math.min(Math.max(j2 - 30000, j2 - (Math.min(v01Var2.i * 1000, 1000L) + 3000)), j2 - 1000);
-                                        if (min > 0) {
-                                            v01Var2.c = (byte) 2;
-                                            long j3 = v01Var2.f;
-                                            if (j3 < 0) {
-                                                StringBuilder o = np8.o(j2, "edge ", ", starting at ");
-                                                o.append(min);
-                                                k01Var2.c(o.toString());
-                                                v01Var2.g = min;
-                                                v01Var2.e = v01.m(min);
-                                            } else if (!v01Var2.F && j2 < j3 - 30000) {
-                                                StringBuilder o2 = np8.o(j2, "edge ", " behind the buffer at ");
-                                                o2.append(v01Var2.f);
-                                                o2.append(": a new timeline, starting at ");
-                                                o2.append(min);
-                                                k01Var2.c(o2.toString());
-                                                v01Var2.e(true);
-                                                int size = arrayList.size();
-                                                int i3 = 0;
-                                                while (i3 < size) {
-                                                    Object obj = arrayList.get(i3);
-                                                    i3++;
-                                                    v01Var2.f((q01) obj);
-                                                }
-                                                arrayList.clear();
-                                                v01Var2.h = false;
-                                                v01Var2.g = min;
-                                                v01Var2.e = v01.m(min);
-                                            } else if (min <= j3) {
-                                                v01Var2.e = Math.max(v01Var2.e, v01Var2.b());
-                                                StringBuilder o3 = np8.o(j2, "edge ", ", anchor ");
-                                                o3.append(min);
-                                                o3.append(" inside the buffer, continuing at ");
-                                                o3.append(v01Var2.e);
-                                                k01Var2.c(o3.toString());
-                                            } else {
-                                                StringBuilder o4 = np8.o(j2, "edge ", ", jumping to ");
-                                                o4.append(min);
-                                                k01Var2.c(o4.toString());
-                                                v01Var2.e(true);
-                                                int size2 = arrayList.size();
-                                                int i4 = 0;
-                                                while (i4 < size2) {
-                                                    Object obj2 = arrayList.get(i4);
-                                                    i4++;
-                                                    v01Var2.f((q01) obj2);
-                                                }
-                                                arrayList.clear();
-                                                v01Var2.h = false;
-                                                v01Var2.g = min;
-                                                v01Var2.e = v01.m(min);
-                                            }
-                                            v01Var2.w();
-                                            break;
-                                        } else {
-                                            v01.d(v01Var2.m);
-                                            v01Var2.m = k01Var2.j(new e01(v01Var2, b3), 1000L);
-                                            break;
-                                        }
-                                    } else {
-                                        v01.d(v01Var2.m);
-                                        v01Var2.m = k01Var2.j(new e01(v01Var2, b3), 1000L);
-                                        break;
-                                    }
-                                }
-                                break;
-                            default:
-                                if (i2 == v01Var2.b) {
-                                    v01Var2.s = false;
-                                    if (v01Var2.c == 2 && j2 > 0) {
-                                        v01Var2.j = j2;
-                                        v01Var2.k = v01Var2.a.h();
-                                        v01Var2.E();
-                                        break;
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                }, 0L);
-                break;
-            default:
-                final v01 v01Var2 = this.b;
-                k01 k01Var2 = v01Var2.a;
-                final byte b2 = 0;
-                final int i2 = this.c;
-                k01Var2.j(new Runnable() { // from class: d01
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b22 = b2;
-                        long j2 = j;
-                        int i22 = i2;
-                        v01 v01Var22 = v01Var2;
-                        byte b3 = 0;
-                        switch (b22) {
-                            case 0:
-                                ArrayList arrayList = v01Var22.P;
-                                k01 k01Var22 = v01Var22.a;
-                                if (i22 == v01Var22.b && v01Var22.c == 1) {
-                                    if (j2 > 0) {
-                                        v01Var22.j = j2;
-                                        v01Var22.k = k01Var22.h();
-                                        long min = Math.min(Math.max(j2 - 30000, j2 - (Math.min(v01Var22.i * 1000, 1000L) + 3000)), j2 - 1000);
-                                        if (min > 0) {
-                                            v01Var22.c = (byte) 2;
-                                            long j3 = v01Var22.f;
-                                            if (j3 < 0) {
-                                                StringBuilder o = np8.o(j2, "edge ", ", starting at ");
-                                                o.append(min);
-                                                k01Var22.c(o.toString());
-                                                v01Var22.g = min;
-                                                v01Var22.e = v01.m(min);
-                                            } else if (!v01Var22.F && j2 < j3 - 30000) {
-                                                StringBuilder o2 = np8.o(j2, "edge ", " behind the buffer at ");
-                                                o2.append(v01Var22.f);
-                                                o2.append(": a new timeline, starting at ");
-                                                o2.append(min);
-                                                k01Var22.c(o2.toString());
-                                                v01Var22.e(true);
-                                                int size = arrayList.size();
-                                                int i3 = 0;
-                                                while (i3 < size) {
-                                                    Object obj = arrayList.get(i3);
-                                                    i3++;
-                                                    v01Var22.f((q01) obj);
-                                                }
-                                                arrayList.clear();
-                                                v01Var22.h = false;
-                                                v01Var22.g = min;
-                                                v01Var22.e = v01.m(min);
-                                            } else if (min <= j3) {
-                                                v01Var22.e = Math.max(v01Var22.e, v01Var22.b());
-                                                StringBuilder o3 = np8.o(j2, "edge ", ", anchor ");
-                                                o3.append(min);
-                                                o3.append(" inside the buffer, continuing at ");
-                                                o3.append(v01Var22.e);
-                                                k01Var22.c(o3.toString());
-                                            } else {
-                                                StringBuilder o4 = np8.o(j2, "edge ", ", jumping to ");
-                                                o4.append(min);
-                                                k01Var22.c(o4.toString());
-                                                v01Var22.e(true);
-                                                int size2 = arrayList.size();
-                                                int i4 = 0;
-                                                while (i4 < size2) {
-                                                    Object obj2 = arrayList.get(i4);
-                                                    i4++;
-                                                    v01Var22.f((q01) obj2);
-                                                }
-                                                arrayList.clear();
-                                                v01Var22.h = false;
-                                                v01Var22.g = min;
-                                                v01Var22.e = v01.m(min);
-                                            }
-                                            v01Var22.w();
-                                            break;
-                                        } else {
-                                            v01.d(v01Var22.m);
-                                            v01Var22.m = k01Var22.j(new e01(v01Var22, b3), 1000L);
-                                            break;
-                                        }
-                                    } else {
-                                        v01.d(v01Var22.m);
-                                        v01Var22.m = k01Var22.j(new e01(v01Var22, b3), 1000L);
-                                        break;
-                                    }
-                                }
-                                break;
-                            default:
-                                if (i22 == v01Var22.b) {
-                                    v01Var22.s = false;
-                                    if (v01Var22.c == 2 && j2 > 0) {
-                                        v01Var22.j = j2;
-                                        v01Var22.k = v01Var22.a.h();
-                                        v01Var22.E();
-                                        break;
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                }, 0L);
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = wtb.m6;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        uub.s(this.b, i, null, mode);
+        uub.s(this.c, i, null, mode);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.d.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(this.a), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return super.performAccessibilityAction(i, bundle) || this.d.getSeekBarAccessibilityDelegate().g(this, i, bundle);
+    }
+
+    public void setProgress(float f) {
+        this.d.setProgress(f);
     }
 }

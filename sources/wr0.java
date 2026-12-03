@@ -1,69 +1,83 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class wr0 extends yc9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ds0 b;
+public final class wr0 extends koa {
+    public final /* synthetic */ es0 v3;
 
-    public /* synthetic */ wr0(ds0 ds0Var, byte b) {
-        this.a = b;
-        this.b = ds0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wr0(es0 es0Var, Context context) {
+        super(context);
+        this.v3 = es0Var;
     }
 
-    @Override // yc9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ld9 ld9Var) {
-        byte b = this.a;
-        ds0 ds0Var = this.b;
-        switch (b) {
-            case 0:
-                if (!(view instanceof xoa)) {
-                    rect.left = 0;
-                    rect.top = 0;
-                    rect.bottom = 0;
-                    rect.right = 0;
-                    break;
-                } else {
-                    xoa xoaVar = (xoa) view;
-                    ds0Var.f.getClass();
-                    int S = RecyclerView.S(xoaVar);
-                    int i = ds0Var.h.J;
-                    xoaVar.b0 = S < i;
-                    int i2 = S % i;
-                    xoaVar.W = i2 == 0;
-                    xoaVar.a0 = i2 == i - 1;
-                    rect.left = 0;
-                    rect.top = 0;
-                    rect.bottom = 0;
-                    rect.right = 0;
-                    break;
-                }
-            default:
-                if (!(view instanceof xoa)) {
-                    rect.left = 0;
-                    rect.top = 0;
-                    rect.bottom = 0;
-                    rect.right = 0;
-                    break;
-                } else {
-                    xoa xoaVar2 = (xoa) view;
-                    ds0Var.r.getClass();
-                    int S2 = RecyclerView.S(xoaVar2);
-                    int i3 = ds0Var.s.J;
-                    xoaVar2.b0 = S2 < i3;
-                    int i4 = S2 % i3;
-                    xoaVar2.W = i4 == 0;
-                    xoaVar2.a0 = i4 == i3 - 1;
-                    rect.left = 0;
-                    rect.top = 0;
-                    rect.bottom = 0;
-                    rect.right = 0;
-                    break;
-                }
+    @Override // koa
+    public final boolean H1() {
+        return this.v3.b;
+    }
+
+    @Override // koa, mc9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int i = 0;
+        for (int i2 = 0; i2 < getChildCount(); i2++) {
+            int bottom = getChildAt(i2).getBottom() - getPaddingTop();
+            if (bottom > i) {
+                i = bottom;
+            }
         }
+        float f = i;
+        es0 es0Var = this.v3;
+        bs0 bs0Var = es0Var.K;
+        if (es0Var.b) {
+            ona onaVar = es0Var.r;
+            int i3 = 0;
+            for (int i4 = 0; i4 < onaVar.getChildCount(); i4++) {
+                int bottom2 = onaVar.getChildAt(i4).getBottom() - onaVar.getPaddingTop();
+                if (bottom2 > i3) {
+                    i3 = bottom2;
+                }
+            }
+            f = pl.T1(f, i3, es0Var.c);
+        }
+        bs0Var.setVisibility(es0Var.w.b() <= 0 ? 8 : 0);
+        bs0Var.setTranslationY(f);
+    }
+
+    @Override // koa
+    public final int getAnimateToColumnsCount() {
+        return this.v3.e;
+    }
+
+    @Override // koa
+    public final float getChangeColumnsProgress() {
+        return this.v3.c;
+    }
+
+    @Override // koa
+    public final int getColumnsCount() {
+        return this.v3.d;
+    }
+
+    @Override // koa
+    public final ub9 getMovingAdapter() {
+        es0 es0Var = this.v3;
+        if (es0Var.H.E != 0 || es0Var.a0.H.F1) {
+            return null;
+        }
+        return es0Var.w;
+    }
+
+    @Override // koa
+    public final ub9 getSupportingAdapter() {
+        return this.v3.x;
+    }
+
+    @Override // koa
+    public final ona getSupportingListView() {
+        return this.v3.r;
     }
 }

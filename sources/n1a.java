@@ -1,309 +1,103 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class n1a extends Drawable {
-    public final Paint b;
-    public boolean f;
-    public byte j;
-    public boolean m;
-    public sv6 o;
-    public float p;
-    public float q;
-    public float r;
-    public int a = ds7.d4;
-    private Path c = new Path();
-    public final RectF d = new RectF();
-    public long e = -1;
-    public float g = 0.0f;
-    public float h = 0.0f;
-    public final float[] i = new float[2];
-    public byte k = 0;
-    public boolean l = false;
-    public final tm n = new tm(1.0f, new e1a(this, 1), 0, 350, j63.h);
+public abstract class n1a extends FrameLayout implements ptb {
+    public final View a;
+    public final ImageView b;
+    public final d7 c;
+    public final wt0 d;
+    public final stb e;
 
-    public n1a() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(ol.M(1.333f));
+    public n1a(Context context, float f, stb stbVar) {
+        super(context);
+        this.e = stbVar;
+        View view = new View(context);
+        this.a = view;
+        view.setBackgroundDrawable(wtb.b0(pl.M(18.0f), wtb.v0(wtb.O5, stbVar)));
+        addView(view, sye.i(-1.0f, 36.0f, 8388659, f, 11.0f, f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(R.drawable.smiles_inputsearch);
+        uub.s(imageView, wtb.Q5, stbVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, sye.i(36.0f, 36.0f, 8388659, f + 2.0f, 11.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.b = imageView2;
+        imageView2.setScaleType(scaleType);
+        d7 d7Var = new d7(this, (byte) 3);
+        this.c = d7Var;
+        imageView2.setImageDrawable(d7Var);
+        d7Var.f = pl.M(7.0f);
+        imageView2.setScaleX(0.1f);
+        imageView2.setScaleY(0.1f);
+        imageView2.setAlpha(0.0f);
+        addView(imageView2, sye.i(36.0f, 36.0f, 8388661, f, 11.0f, f, 0.0f));
+        imageView2.setOnClickListener(new xs8(this, (byte) 16));
+        wt0 wt0Var = new wt0(this, context);
+        this.d = wt0Var;
+        wt0Var.setTextSize(1, 16.0f);
+        uub.D(wt0Var, wtb.P5, stbVar);
+        uub.X(wt0Var, wtb.R5, stbVar);
+        wt0Var.setBackgroundDrawable(null);
+        wt0Var.setPadding(0, 0, 0, 0);
+        wt0Var.setMaxLines(1);
+        wt0Var.setLines(1);
+        wt0Var.setSingleLine(true);
+        wt0Var.setGravity(sye.y() | 16);
+        wt0Var.setImeOptions(268435459);
+        uub.l(wt0Var, 30, wtb.Di, stbVar);
+        wt0Var.setCursorSize(pl.M(20.0f));
+        wt0Var.setCursorWidth(1.5f);
+        float f2 = f + 2.0f;
+        addView(wt0Var, sye.i(-1.0f, 40.0f, 8388659, f2 + 38.0f, 9.0f, f2 + 30.0f, 0.0f));
+        wt0Var.addTextChangedListener(new ql6(this, (byte) 8));
+        wt0Var.setOnEditorActionListener(new j(this, (byte) 22));
     }
 
-    public final void a(int i) {
-        Paint paint = this.b;
-        paint.setColor(i);
-        this.a = paint.getAlpha();
-        paint.setAlpha(ds7.d4);
+    public abstract void a(String str);
+
+    public il2 getProgressDrawable() {
+        return this.c;
     }
 
-    public final void b(int i) {
-        c(i, true, false);
+    public View getSearchBackground() {
+        return this.a;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void c(int i, boolean z, boolean z2) {
-        if (this.k == i) {
-            if (i != 2) {
-                ol.r(this.o);
-                this.o = null;
+    public EditTextBoldCursor getSearchEditText() {
+        return this.d;
+    }
+
+    public void setHint(String str) {
+        this.d.setHint(str);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        View view = this.a;
+        if (view != null) {
+            try {
+                wtb.A1(wtb.v0(wtb.O5, this.e), view.getBackground());
+                view.invalidate();
+            } catch (Exception e) {
+                ve4.g(e, true);
                 return;
             }
-            return;
         }
-        if (!z2 && i == 2) {
-            if (this.o == null) {
-                sv6 sv6Var = new sv6(this, i, z);
-                this.o = sv6Var;
-                ol.e3(sv6Var, 65L);
-                return;
-            }
-            return;
-        }
-        sv6 sv6Var2 = this.o;
-        if (sv6Var2 != null) {
-            ol.r(sv6Var2);
-        }
-        tm tmVar = this.n;
-        boolean z3 = false;
-        if (tmVar.c < 1.0f && z) {
-            c(this.k, false, false);
-        }
-        if (i == 2) {
-            this.g = 180.0f;
-            this.e = -1L;
-        } else if (this.k == 2) {
-            if (i == 0) {
-                this.h = -45.0f;
-            } else {
-                this.h = 0.0f;
-            }
-        }
-        if (z) {
-            byte b = this.k;
-            this.j = b;
-            this.k = i;
-            if (b == 2 && i != 2) {
-                z3 = true;
-            }
-            this.l = z3;
-            tmVar.e(true, 0.0f);
-        } else {
-            this.k = i;
-            this.j = i;
-            this.l = false;
-            tmVar.e(true, 1.0f);
-        }
-        invalidateSelf();
+        invalidate();
     }
 
-    public final float d(float f) {
-        return my6.B(0.5f, f, this.p, this.q);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r19v0 */
-    /* JADX WARN: Type inference failed for: r19v1 */
-    /* JADX WARN: Type inference failed for: r19v3 */
-    /* JADX WARN: Type inference failed for: r19v4 */
-    /* JADX WARN: Type inference failed for: r23v0 */
-    /* JADX WARN: Type inference failed for: r23v1 */
-    /* JADX WARN: Type inference failed for: r23v2 */
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        ?? r19;
-        float f;
-        ?? r23;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        boolean z;
-        Rect bounds = getBounds();
-        this.p = Math.min(bounds.width(), bounds.height());
-        this.q = bounds.centerX();
-        this.r = bounds.centerY();
-        int i = this.a;
-        if (i < 255) {
-            float f6 = bounds.left;
-            float f7 = bounds.top;
-            float f8 = bounds.right;
-            float f9 = bounds.bottom;
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(f6, f7, f8, f9, i, 31);
-        } else {
-            canvas2 = canvas;
-        }
-        float e = this.n.e(false, this.l ? 0.0f : 1.0f);
-        byte b = this.k;
-        byte b2 = this.j;
-        float f10 = b == 0 ? b2 == 0 ? 1.0f : e : b2 == 0 ? 1.0f - e : 0.0f;
-        float f11 = b == 1 ? b2 == 1 ? 1.0f : e : b2 == 1 ? 1.0f - e : 0.0f;
-        float f12 = b == 2 ? b2 == 2 ? 1.0f : e : b2 == 2 ? 1.0f - e : 0.0f;
-        Paint paint = this.b;
-        if (f10 > 0.0f) {
-            boolean z2 = true;
-            float S1 = ol.S1(d(0.25f), d(0.444f), f10);
-            float S12 = ol.S1(e(0.5f), e(0.444f), f10);
-            float S13 = ol.S1(0.0f, this.p * 0.208f, f10);
-            r19 = z2;
-            if (S13 >= this.p * 0.075f) {
-                canvas2.drawCircle(S1, S12, S13, paint);
-                r19 = z2;
-            }
-        } else {
-            r19 = 1;
-        }
-        if (f10 > 0.0f || f11 > 0.0f) {
-            canvas2.save();
-            f = 45.0f;
-            canvas2.rotate(f10 * 45.0f, this.q, this.r);
-            float d = ((this.j == 2 ? d(0.75f) : d(0.2409f)) * f12) + (d(0.7638f) * f11) + (d(0.914f) * f10);
-            float e2 = e(0.5f);
-            r23 = 0;
-            float d2 = ((this.j == 2 ? d(0.75f) : d(0.2409f)) * f12) + (d(0.2409f) * f11) + (d(0.658f) * f10);
-            float e3 = e(0.5f);
-            if (xze.a(d, e2, d2, e3) <= this.p * 0.075f) {
-                f2 = f12;
-                f3 = 0.0f;
-                f4 = 0.5f;
-                f5 = 0.25f;
-            } else {
-                f2 = f12;
-                f3 = 0.0f;
-                f4 = 0.5f;
-                f5 = 0.25f;
-                canvas2.drawLine(d, e2, d2, e3, paint);
-            }
-            canvas2.restore();
-        } else {
-            f = 45.0f;
-            f3 = 0.0f;
-            r23 = 0;
-            f5 = 0.25f;
-            f2 = f12;
-            f4 = 0.5f;
-        }
-        if (f11 > f3) {
-            float S14 = this.j == 2 ? ol.S1(d(0.75f), d(0.2409f), f11) : d(0.2409f);
-            canvas2.save();
-            canvas2.rotate(f10 * f, this.q, this.r);
-            float d3 = (d(0.2452f) * f11) + S14;
-            float S15 = ol.S1(e(f4), e(f5), f11);
-            float e4 = e(f4);
-            float d4 = (d(0.2452f) * f11) + S14;
-            float S16 = ol.S1(e(f4), e(0.75f), f11);
-            if (Math.max(xze.a(d3, S15, S14, e4), xze.a(d4, S16, S14, e4)) > this.p * 0.075f) {
-                this.c.rewind();
-                this.c.moveTo(d3, S15);
-                this.c.lineTo(S14, e4);
-                this.c.lineTo(d4, S16);
-                canvas2.drawPath(this.c, paint);
-            }
-            canvas2.restore();
-        }
-        if (f2 > f3) {
-            long j = this.e;
-            if (j < 0 && f2 > 0.8f) {
-                j = System.currentTimeMillis();
-                this.e = j;
-                this.m = this.l;
-            }
-            if (j > 0) {
-                float[] fArr = this.i;
-                sj2.a((System.currentTimeMillis() - this.e) % 5400.0f, fArr);
-                float f13 = fArr[r23];
-                float f14 = fArr[r19];
-                if (this.k != 2 && !this.l) {
-                    float max = Math.max(f3, (((float) Math.floor((f13 - 180.0f) / 360.0f)) * 360.0f) + 180.0f);
-                    f14 = Math.min(f14, this.h + max);
-                    f13 = ol.S1(f14, Math.min(f13, max + this.h), f2);
-                }
-                float f15 = this.h;
-                float f16 = this.g;
-                float f17 = f16 + f13;
-                float f18 = f16 + f14;
-                float f19 = f17 % 360.0f;
-                if (f19 < 0.0f) {
-                    f19 += 360.0f;
-                }
-                float f20 = f18 % 360.0f;
-                if (f20 < 0.0f) {
-                    f20 += 360.0f;
-                }
-                boolean z3 = (f19 <= f20 ? f15 < f19 || f15 > f20 : f15 < f19 && f15 > f20) ? r23 : r19;
-                boolean z4 = this.l;
-                if (z4 && !this.m) {
-                    this.m = z4;
-                    this.f = z3;
-                }
-                boolean z5 = this.f;
-                if (!z5 || z3) {
-                    z = r23;
-                } else {
-                    z = r23;
-                    this.f = z;
-                    z5 = z;
-                }
-                if (z4 && z3 && !z5) {
-                    this.l = z;
-                }
-                float d5 = d(f5);
-                float e5 = e(f5);
-                float d6 = d(0.75f);
-                float e6 = e(0.75f);
-                float f21 = f13;
-                RectF rectF = this.d;
-                rectF.set(d5, e5, d6, e6);
-                canvas2.drawArc(rectF, this.g + f21, f14 - f21, false, paint);
-                invalidateSelf();
-            }
-        }
-        if (this.a < 255) {
-            canvas.restore();
-        }
-        if (e < 1.0f) {
-            invalidateSelf();
-        }
-    }
-
-    public final float e(float f) {
-        return my6.B(0.5f, f, this.p, this.r);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return ol.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return ol.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

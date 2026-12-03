@@ -1,86 +1,39 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class br3 extends rpb {
-    public int c;
+public final class br3 extends tz9 {
+    public static final /* synthetic */ long f = rx.a.objectFieldOffset(br3.class.getDeclaredField("_decision$volatile"));
+    private volatile /* synthetic */ int _decision$volatile;
 
-    public br3(int i) {
-        super(0L, false);
-        this.c = i;
+    @Override // tz9, qz5
+    public final void f(Object obj) {
+        g(obj);
     }
 
-    public abstract wy2 d();
-
-    public Throwable f(Object obj) {
-        or2 or2Var = obj instanceof or2 ? (or2) obj : null;
-        if (or2Var != null) {
-            return or2Var.a;
-        }
-        return null;
-    }
-
-    public final void h(Throwable th) {
-        zke.a(d().getContext(), new vz2("Fatal exception in coroutines machinery for " + this + ". Please read KDoc to 'handleFatalException' method and report this incident to maintainers", th));
-    }
-
-    public abstract Object i();
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            wy2 d = d();
-            d.getClass();
-            zq3 zq3Var = (zq3) d;
-            xy2 xy2Var = zq3Var.e;
-            Object obj = zq3Var.h;
-            jz2 context = xy2Var.getContext();
-            Object c = wod.c(context, obj);
-            az5 az5Var = null;
-            xec c2 = c != wod.a ? oke.c(xy2Var, context, c) : null;
-            try {
-                jz2 context2 = xy2Var.getContext();
-                Object i = i();
-                Throwable f = f(i);
-                if (f == null) {
-                    int i2 = this.c;
-                    boolean z = true;
-                    if (i2 != 1 && i2 != 2) {
-                        z = false;
-                    }
-                    if (z) {
-                        az5Var = (az5) context2.get(jj5.c);
-                    }
-                }
-                if (az5Var != null && !az5Var.isActive()) {
-                    CancellationException cancellationException = az5Var.getCancellationException();
-                    c(cancellationException);
-                    xy2Var.resumeWith(j4f.a(cancellationException));
-                } else if (f != null) {
-                    xy2Var.resumeWith(new qj9(f));
+    @Override // tz9, qz5
+    public final void g(Object obj) {
+        while (true) {
+            Unsafe unsafe = rx.a;
+            long j = f;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile != 0) {
+                if (intVolatile == 1) {
+                    rdc.c(qwe.a(this.e), l5e.a(obj));
+                    return;
                 } else {
-                    xy2Var.resumeWith(g(i));
+                    knb.g("Already resumed");
+                    return;
                 }
-                if (c2 == null || c2.S()) {
-                    wod.a(context, c);
-                }
-            } catch (Throwable th) {
-                if (c2 == null || c2.S()) {
-                    wod.a(context, c);
-                }
-                throw th;
             }
-        } catch (Throwable th2) {
-            h(th2);
+            br3 br3Var = this;
+            if (unsafe.compareAndSwapInt(br3Var, j, 0, 2)) {
+                return;
+            } else {
+                this = br3Var;
+            }
         }
-    }
-
-    public void c(CancellationException cancellationException) {
-    }
-
-    public Object g(Object obj) {
-        return obj;
     }
 }

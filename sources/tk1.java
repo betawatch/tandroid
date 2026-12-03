@@ -1,62 +1,6 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class tk1 extends qp5 implements sk1 {
-    public final String b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final qp5[] g;
-
-    public tk1(String str, int i, int i2, long j, long j2, qp5[] qp5VarArr) {
-        super("CHAP");
-        String str2;
-        v2f.f(i <= i2);
-        this.b = str;
-        this.c = i;
-        this.d = i2;
-        int length = qp5VarArr.length;
-        int i3 = 0;
-        while (true) {
-            if (i3 >= length) {
-                str2 = null;
-                break;
-            }
-            qp5 qp5Var = qp5VarArr[i3];
-            if (qp5Var instanceof grb) {
-                grb grbVar = (grb) qp5Var;
-                is5 is5Var = grbVar.c;
-                if (grbVar.a.equals("TIT2") && !is5Var.isEmpty()) {
-                    str2 = (String) is5Var.get(0);
-                    break;
-                }
-            }
-            i3++;
-        }
-        if (str2 != null) {
-            new t26(null, str2);
-        }
-        this.e = j;
-        this.f = j2;
-        this.g = qp5VarArr;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || tk1.class != obj.getClass()) {
-            return false;
-        }
-        tk1 tk1Var = (tk1) obj;
-        return this.c == tk1Var.c && this.d == tk1Var.d && this.e == tk1Var.e && this.f == tk1Var.f && this.b.equals(tk1Var.b) && Arrays.equals(this.g, tk1Var.g);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((((((((527 + this.c) * 31) + this.d) * 31) + ((int) this.e)) * 31) + ((int) this.f)) * 31);
-    }
+public interface tk1 extends yj7 {
 }

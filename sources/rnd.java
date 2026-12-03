@@ -5,7 +5,7 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.Arrays;
 
 /* loaded from: classes.dex */
-public final class rnd implements bod, gqf, bf9 {
+public final class rnd implements bod, gqf, cf9 {
     public static final yie a(Object obj, Object obj2) {
         yie yieVar = (yie) obj;
         yie yieVar2 = (yie) obj2;
@@ -27,7 +27,7 @@ public final class rnd implements bod, gqf, bf9 {
         return yieVar;
     }
 
-    @Override // bf9
+    @Override // cf9
     public final void accept(Object obj, Object obj2) {
         tne tneVar = (tne) ((hsf) obj).k();
         dae daeVar = new dae((TaskCompletionSource) obj2, (byte) 2);

@@ -1,46 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class pq1 extends i77 {
-    public final /* synthetic */ bw1 f;
+public final class pq1 implements View.OnClickListener {
+    public final /* synthetic */ ea7 a;
+    public final /* synthetic */ mc9 b;
+    public final /* synthetic */ LinearLayout c;
+    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout d;
+    public final /* synthetic */ int[] e;
+    public final /* synthetic */ cw1 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pq1(bw1 bw1Var, Context context, int i, s87 s87Var) {
-        super(context);
-        this.f = bw1Var;
-        this.a = null;
-        if (!s87Var.g4()) {
-            s87Var.O4();
+    public pq1(cw1 cw1Var, ea7 ea7Var, mc9 mc9Var, LinearLayout linearLayout, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+        this.f = cw1Var;
+        this.a = ea7Var;
+        this.b = mc9Var;
+        this.c = linearLayout;
+        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.e = iArr;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        ea7 ea7Var = this.a;
+        ArrayList arrayList = ea7Var.b;
+        ArrayList arrayList2 = ea7Var.c;
+        cw1 cw1Var = this.f;
+        if (cw1Var.i9 == null || arrayList2.isEmpty()) {
+            return;
         }
-        kn4 kn4Var = new kn4(context, null);
-        this.c = kn4Var;
-        kn4Var.e(wtb.G8, wtb.i6, -1);
-        kn4Var.setViewType(13);
-        kn4Var.setIsSingleCell(false);
-        addView(kn4Var, sye.c(-1.0f, -2));
-        ma6 ma6Var = new ma6(context, null);
-        this.b = ma6Var;
-        ma6Var.setTextSize(1, 14.0f);
-        ma6Var.setGravity(19);
-        uub.X(ma6Var, wtb.E8, null);
-        uub.G(ma6Var, wtb.Xc, null);
-        ma6Var.setEllipsize(TextUtils.TruncateAt.END);
-        ma6Var.setSingleLine();
-        ma6Var.setLines(1);
-        ma6Var.setMaxLines(1);
-        addView(ma6Var, sye.d(-1, -2.0f, 19, 12.0f, 0.0f, 12.0f, 0.0f));
-        TLRPC.TL_channels_getMessageAuthor tL_channels_getMessageAuthor = new TLRPC.TL_channels_getMessageAuthor();
-        tL_channels_getMessageAuthor.channel = yg7.s1(i).h1(-s87.B0(s87Var.k));
-        tL_channels_getMessageAuthor.id = s87Var.e1();
-        ma6Var.setAlpha(0.0f);
-        ConnectionsManager.getInstance(i).sendRequest(tL_channels_getMessageAuthor, new j32(this, i, (byte) 3));
-        setBackground(wtb.Y(wtb.w0(null, wtb.I5, false), 6, 0));
-        setEnabled(false);
+        if (arrayList2.size() == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
+            TLObject tLObject = (TLObject) arrayList2.get(0);
+            if (tLObject != null) {
+                Bundle bundle = new Bundle();
+                if (tLObject instanceof TLRPC.User) {
+                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
+                } else if (tLObject instanceof TLRPC.Chat) {
+                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
+                }
+                cw1Var.presentFragment(new ProfileActivity(bundle, null));
+                cw1Var.M5(true);
+                return;
+            }
+            return;
+        }
+        if (mka.X0 > 0 && cw1Var.m1.getKeyboardHeight() < pl.M(20.0f)) {
+            u31 t = new c41(n21.a(cw1Var.getParentActivity()), cw1Var.Da).t(pl.U2(qf6.M0(2131748231, null)), null);
+            cw1Var.C1 = t;
+            t.j = 4000;
+            t.j();
+            mka.P(mka.X0 - 1);
+        }
+        mc9 mc9Var = this.b;
+        mc9Var.requestLayout();
+        this.c.requestLayout();
+        mc9Var.getAdapter().f();
+        this.d.getSwipeBack().e(this.e[0]);
     }
 }

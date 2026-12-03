@@ -7,16 +7,16 @@ import android.os.Looper;
 import android.os.Message;
 import android.util.Log;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class tdd extends ke9 {
+public final class tdd extends le9 {
     public final Context a;
-    public final /* synthetic */ r35 b;
+    public final /* synthetic */ t35 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tdd(r35 r35Var, Context context) {
+    public tdd(t35 t35Var, Context context) {
         super(Looper.myLooper() == null ? Looper.getMainLooper() : Looper.myLooper(), (byte) 1);
-        this.b = r35Var;
+        this.b = t35Var;
         this.a = context.getApplicationContext();
     }
 
@@ -30,14 +30,14 @@ public final class tdd extends ke9 {
             Log.w("GoogleApiAvailability", sb.toString());
             return;
         }
-        int i2 = s35.a;
-        r35 r35Var = this.b;
+        int i2 = u35.a;
+        t35 t35Var = this.b;
         Context context = this.a;
-        int c = r35Var.c(context, i2);
-        int i3 = l45.e;
+        int c = t35Var.c(context, i2);
+        int i3 = n45.e;
         if (c == 1 || c == 2 || c == 3 || c == 9) {
-            Intent a = r35Var.a(c, context, "n");
-            r35Var.g(context, c, a == null ? null : PendingIntent.getActivity(context, 0, a, 201326592));
+            Intent a = t35Var.a(c, context, "n");
+            t35Var.g(context, c, a == null ? null : PendingIntent.getActivity(context, 0, a, 201326592));
         }
     }
 }

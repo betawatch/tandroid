@@ -1,132 +1,93 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ax5 extends kc9 {
-    public final /* synthetic */ gx5 c;
+public final class ax5 extends whc {
+    public float f;
+    public float h;
+    public final Paint n;
+    public float r;
+    public ys9 s;
+    public final /* synthetic */ ix5 w;
 
-    public ax5(gx5 gx5Var) {
-        this.c = gx5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ax5(ix5 ix5Var, Context context) {
+        super(ix5Var, context);
+        this.w = ix5Var;
+        this.n = new Paint();
     }
 
-    @Override // kc9
-    public final boolean D(od9 od9Var) {
-        int i = od9Var.f;
-        return i == 3 || i == 1;
-    }
-
-    public final TLObject E(int i) {
-        gx5 gx5Var = this.c;
-        if (gx5Var.c2 == null) {
-            return (TLObject) gx5Var.U1.get(i - gx5Var.O1);
-        }
-        TLRPC.Dialog dialog = (TLRPC.Dialog) gx5Var.d2.get(i - gx5Var.O1);
-        boolean D = uh3.D(dialog.id);
-        int i2 = gx5Var.a;
-        return D ? yg7.s1(i2).X1(Long.valueOf(dialog.id)) : yg7.s1(i2).M0(Long.valueOf(-dialog.id));
-    }
-
-    @Override // rc9
-    public final int b() {
-        return this.c.S1;
-    }
-
-    @Override // rc9
-    public final int d(int i) {
-        gx5 gx5Var = this.c;
-        if (i == gx5Var.N1) {
-            return 1;
-        }
-        if (i == 0) {
-            return 2;
-        }
-        if (i >= gx5Var.O1 && i < gx5Var.P1) {
-            return 3;
-        }
-        if (i == gx5Var.R1) {
-            return 4;
-        }
-        return i == gx5Var.Q1 ? 5 : 0;
-    }
-
-    @Override // rc9
-    public final void t(od9 od9Var, int i) {
-        int i2 = od9Var.f;
-        View view = od9Var.a;
-        if (i2 == 2) {
-            view.requestLayout();
-            return;
-        }
-        if (i2 == 3) {
-            ug5 ug5Var = (ug5) view;
-            TLObject E = E(i);
-            Object object = ug5Var.getObject();
-            long j = object instanceof TLRPC.User ? ((TLRPC.User) object).id : object instanceof TLRPC.Chat ? -((TLRPC.Chat) object).id : 0L;
-            gx5 gx5Var = this.c;
-            ug5Var.e(E, null, null, i != gx5Var.P1);
-            long j2 = E instanceof TLRPC.User ? ((TLRPC.User) E).id : E instanceof TLRPC.Chat ? -((TLRPC.Chat) E).id : 0L;
-            if (j2 != 0) {
-                zl6 zl6Var = gx5Var.J1;
-                if (zl6Var == null || zl6Var.h(j2) < 0) {
-                    ug5Var.c(gx5Var.V1.h(j2) >= 0, j == j2);
-                    ug5Var.setCheckBoxEnabled(true);
-                } else {
-                    ug5Var.c(true, false);
-                    ug5Var.setCheckBoxEnabled(false);
-                }
-            }
-        }
-    }
-
-    @Override // rc9
-    public final od9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View view2;
-        Context context = viewGroup.getContext();
-        if (i != 2) {
-            gx5 gx5Var = this.c;
-            int i2 = 0;
-            if (i != 3) {
-                if (i != 4) {
-                    View view3 = null;
-                    boolean z = false;
-                    if (i != 5) {
-                        hn6 hn6Var = new hn6(context);
-                        hn6Var.b(R.drawable.msg_link, 7, of6.M0(2131743028, null), true);
-                        int i3 = wtb.n5;
-                        hn6Var.a(i3, i3);
-                        view2 = hn6Var;
-                    } else {
-                        ig5 ig5Var = new ig5(context, view3, i2, z ? 1 : 0, (byte) 1);
-                        ig5Var.setLayoutParams(new ad9(-1, -1));
-                        ig5Var.e.setVisibility(8);
-                        iw3 iw3Var = gx5Var.c2;
-                        kva kvaVar = ig5Var.d;
-                        if (iw3Var != null) {
-                            kvaVar.setText(of6.M0(2131750683, null));
-                        } else {
-                            kvaVar.setText(of6.M0(2131747941, null));
-                        }
-                        ig5Var.setAnimateLayoutChange(true);
-                        view2 = ig5Var;
-                    }
-                } else {
-                    view2 = new View(context);
-                }
-                return new vb9(view2);
-            }
-            view = new ug5(context, 1, 0, gx5Var.c2 != null);
+    @Override // whc, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ix5 ix5Var = this.w;
+        ix5Var.L1.setTranslationY(pl.M(64.0f) + pl.M(6.0f) + (ix5Var.t1 - ix5Var.r0));
+        float f = ix5Var.e2 + ix5Var.k2;
+        t8b t8bVar = ix5Var.p1;
+        if (t8bVar.getVisibility() != 0) {
+            this.f = f;
+            this.h = f;
         } else {
-            view = new tb((byte) 17, context, this);
+            float f2 = this.h;
+            if (f2 != f) {
+                this.h = f;
+                this.r = (f - this.f) * 0.10666667f;
+            } else {
+                f = f2;
+            }
         }
-        view2 = view;
-        return new vb9(view2);
+        float f3 = this.f;
+        if (f3 != f) {
+            float f4 = this.r;
+            float f5 = f3 + f4;
+            this.f = f5;
+            if (f4 > 0.0f && f5 > f) {
+                this.f = f;
+            } else if (f4 >= 0.0f || f5 >= f) {
+                invalidate();
+            } else {
+                this.f = f;
+            }
+        }
+        t8bVar.setTranslationY(ix5Var.t1 + this.f);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        ix5 ix5Var = this.w;
+        if (view != ix5Var.L1) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        canvas.clipRect(0.0f, view.getY() - pl.M(4.0f), getMeasuredWidth(), view.getY() + ix5Var.a2 + 1.0f);
+        canvas.drawColor(mo2.o(wtb.w0(null, wtb.d6, false), (int) (ix5Var.X1 * 255.0f)));
+        int o = mo2.o(wtb.w0(null, wtb.d7, false), (int) (ix5Var.X1 * 255.0f));
+        Paint paint = this.n;
+        paint.setColor(o);
+        canvas.drawRect(0.0f, view.getY() + ix5Var.a2, getMeasuredWidth(), view.getY() + ix5Var.a2 + 1.0f, paint);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ys9 ys9Var = this.s;
+        if (ys9Var != null) {
+            ((ckc) ys9Var.b).b = true;
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final void onViewAdded(View view) {
+        if (view == this.w.j2 && this.s == null) {
+            this.s = new ys9(view);
+        }
     }
 }

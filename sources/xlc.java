@@ -1,45 +1,6 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class xlc extends ux {
-    private final Path h;
-    public final /* synthetic */ zlc n;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xlc(zlc zlcVar, Context context) {
-        super(context);
-        this.n = zlcVar;
-        this.h = new Path();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.h);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // ux, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        RectF rectF;
-        super.onMeasure(i, i2);
-        this.h.reset();
-        zlc zlcVar = this.n;
-        if (zlcVar.d) {
-            rectF = ol.P;
-            rectF.set(0.0f, -zlcVar.N, getMeasuredWidth(), getMeasuredHeight());
-        } else {
-            rectF = ol.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), (int) (getMeasuredHeight() + zlcVar.N));
-        }
-        float M = zlcVar.N - ol.M(3.0f);
-        this.h.addRoundRect(rectF, M, M, Path.Direction.CW);
-    }
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public interface xlc {
 }

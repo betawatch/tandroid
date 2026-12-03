@@ -1,35 +1,66 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class yt1 extends j15 {
-    public final /* synthetic */ bw1 i1;
+public final class yt1 extends bi8 {
+    public final /* synthetic */ u87 a;
+    public final /* synthetic */ ms6 b;
+    public final /* synthetic */ cw1 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yt1(bw1 bw1Var, Activity activity, e eVar) {
-        super(activity, eVar);
-        this.i1 = bw1Var;
+    public yt1(cw1 cw1Var, u87 u87Var, ms6 ms6Var) {
+        this.c = cw1Var;
+        this.a = u87Var;
+        this.b = ms6Var;
     }
 
-    @Override // j15
-    public final void y0() {
-        bw1 bw1Var = this.i1;
-        bw1Var.i6();
-        UndoView undoView = bw1Var.N3;
-        if (undoView == null) {
+    @Override // bi8, hi8
+    public final void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
+        cw1 cw1Var = this.c;
+        if (cw1Var.H5 != this.a) {
             return;
         }
-        undoView.j(75, 0L, null);
-        bw1Var.getMessagesController().u4(bw1Var.l6, "CONVERT_GIGAGROUP");
+        ms6 ms6Var = this.b;
+        if (ms6Var.w || ms6Var.v || ms6Var.u || pkcVar != null) {
+            cw1Var.I(ms6Var, pkcVar, z, i2, z2, 0L);
+        } else {
+            cw1Var.a0.v0();
+        }
     }
 
-    @Override // j15
-    public final void z0() {
-        bw1 bw1Var = this.i1;
-        bw1Var.getMessagesController().Q(bw1Var.getParentActivity(), bw1Var.e, bw1Var, new re1(this, (byte) 10));
+    @Override // bi8, hi8
+    public final ii8 M(u87 u87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.c7(this.a, null, i, z, true);
+    }
+
+    @Override // bi8, hi8
+    public final boolean P() {
+        cw1 cw1Var = this.c;
+        if (cw1Var.a0 == null || !cw1Var.X7()) {
+            return false;
+        }
+        cw1Var.a0.V();
+        return true;
+    }
+
+    @Override // bi8, hi8
+    public final u87 V() {
+        u87 u87Var = this.c.H5;
+        u87 u87Var2 = this.a;
+        if (u87Var == u87Var2) {
+            return u87Var2;
+        }
+        return null;
+    }
+
+    @Override // bi8, hi8
+    public final void f(CharSequence charSequence) {
+        this.c.a0.P1(charSequence, false);
+    }
+
+    @Override // bi8, hi8
+    public final boolean h() {
+        return false;
     }
 }

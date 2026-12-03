@@ -1,94 +1,47 @@
 // default package
 
-import android.os.SystemClock;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class rz0 implements iw7 {
-    public long a;
-    public long b;
-    public Object c;
-    public Object d;
+public final class rz0 {
+    public final int a;
+    public int b;
+    public int c;
+    public long d;
+    public final boolean e;
+    public final d38 f;
+    public final d38 g;
+    public int h;
+    public int i;
 
-    public rz0(long j, int i) {
-        v2f.p(((uj) this.c) == null);
-        this.a = j;
-        this.b = j + i;
+    public rz0(d38 d38Var, d38 d38Var2, boolean z) {
+        this.g = d38Var;
+        this.f = d38Var2;
+        this.e = z;
+        d38Var2.N(12);
+        this.a = d38Var2.E();
+        d38Var.N(12);
+        this.i = d38Var.E();
+        pre.a("first_chunk must be 1", d38Var.m() == 1);
+        this.b = -1;
     }
 
-    @Override // iw7
-    public final j4a D() {
-        v2f.p(this.a != -1);
-        return new nd0((ym4) this.c, this.a, (byte) 1);
-    }
-
-    public final wc4 a(int i, long j) {
-        boolean z = j != 0 && j == this.a;
-        for (int i2 : (int[]) this.d) {
-            z |= i2 == i;
+    public final boolean a() {
+        int i = this.b + 1;
+        this.b = i;
+        if (i == this.a) {
+            return false;
         }
-        wc4 wc4Var = (wc4) this.c;
-        return new wc4(wc4Var.a, wc4Var.b, z ? "opened" : "neighbour");
-    }
-
-    public final void b(Exception exc) {
-        boolean z;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (((Exception) this.c) == null) {
-            this.c = exc;
+        boolean z = this.e;
+        d38 d38Var = this.f;
+        this.d = z ? d38Var.G() : d38Var.C();
+        if (this.b == this.h) {
+            d38 d38Var2 = this.g;
+            this.c = d38Var2.E();
+            d38Var2.O(4);
+            int i2 = this.i - 1;
+            this.i = i2;
+            this.h = i2 > 0 ? d38Var2.E() - 1 : -1;
         }
-        if (this.a == -9223372036854775807L) {
-            ((j50) ((ic3) this.d).r).getClass();
-            synchronized (h50.s) {
-                z = h50.u > 0;
-            }
-            if (!z) {
-                this.a = 200 + elapsedRealtime;
-            }
-        }
-        long j = this.a;
-        if (j == -9223372036854775807L || elapsedRealtime < j) {
-            this.b = elapsedRealtime + 50;
-            return;
-        }
-        Exception exc2 = (Exception) this.c;
-        if (exc2 != exc) {
-            exc2.addSuppressed(exc);
-        }
-        Exception exc3 = (Exception) this.c;
-        this.c = null;
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
-        throw exc3;
-    }
-
-    @Override // iw7
-    public final long o(bd3 bd3Var) {
-        long j = this.b;
-        if (j < 0) {
-            return -1L;
-        }
-        long j2 = -(j + 2);
-        this.b = -1L;
-        return j2;
-    }
-
-    @Override // iw7
-    public final void p0(long j) {
-        long[] jArr = (long[]) ((m17) this.d).b;
-        this.b = jArr[gic.f(jArr, j, true)];
-    }
-
-    public /* synthetic */ rz0(Object obj, Object obj2, long j, long j2) {
-        this.c = obj;
-        this.d = obj2;
-        this.a = j;
-        this.b = j2;
-    }
-
-    public rz0(ic3 ic3Var) {
-        this.d = ic3Var;
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+        return true;
     }
 }

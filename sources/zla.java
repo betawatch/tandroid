@@ -1,184 +1,287 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.util.SparseArray;
+import android.view.MotionEvent;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class zla extends ai8 {
-    public final /* synthetic */ toa a;
+public final class zla extends koa {
+    public float v3;
+    public float w3;
+    public final /* synthetic */ wla x3;
+    public final /* synthetic */ xla y3;
+    public final /* synthetic */ uoa z3;
 
-    public zla(toa toaVar) {
-        this.a = toaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zla(uoa uoaVar, Context context, stb stbVar, wla wlaVar, xla xlaVar) {
+        super(context, stbVar);
+        this.z3 = uoaVar;
+        this.x3 = wlaVar;
+        this.y3 = xlaVar;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x01c5  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0116 A[SYNTHETIC] */
-    @Override // ai8, gi8
+    @Override // koa
+    public final void G1(yoa yoaVar) {
+        int messageId = yoaVar.getMessageId();
+        wla wlaVar = this.x3;
+        if (messageId != wlaVar.J || !yoaVar.c.B()) {
+            yoaVar.setHighlightProgress(0.0f);
+            return;
+        }
+        if (!wlaVar.K) {
+            wlaVar.L = 0.0f;
+            wlaVar.K = true;
+        }
+        float f = wlaVar.L;
+        yoaVar.setHighlightProgress(f < 0.3f ? f / 0.3f : f > 0.7f ? (1.0f - f) / 0.3f : 1.0f);
+    }
+
+    @Override // koa
+    public final boolean H1() {
+        return this.z3.r1;
+    }
+
+    @Override // koa
+    public final boolean I1() {
+        return uoa.m0(this.z3.s1);
+    }
+
+    @Override // koa
+    public final boolean J1() {
+        return this == this.x3.h;
+    }
+
+    public final View K1() {
+        try {
+            for (Object parent = getParent(); parent instanceof View; parent = ((View) parent).getParent()) {
+                if (parent != this && (parent instanceof RecyclerView)) {
+                    return (View) parent;
+                }
+            }
+            return null;
+        } catch (Exception e) {
+            ve4.g(e, true);
+            return null;
+        }
+    }
+
+    @Override // mc9
+    public final Integer a1(int i) {
+        sc9 adapter = getAdapter();
+        gna gnaVar = this.z3.T;
+        if (adapter == gnaVar && gnaVar.e > 0 && i == gnaVar.d.size() - 1) {
+            return 0;
+        }
+        return super.a1(i);
+    }
+
+    @Override // koa, mc9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        View childAt;
+        View childAt2;
+        sc9 adapter = getAdapter();
+        uoa uoaVar = this.z3;
+        e eVar = uoaVar.y1;
+        ena enaVar = uoaVar.f0;
+        qla qlaVar = uoaVar.h0;
+        wla wlaVar = this.x3;
+        if ((adapter == qlaVar || getAdapter() == enaVar) && getChildCount() > 0 && (childAt = getChildAt(0)) != null && RecyclerView.S(childAt) == 0) {
+            int top = childAt.getTop();
+            if (uoaVar.r1) {
+                if (uoaVar.s1 == (getAdapter() == enaVar ? 8 : 9) && wlaVar.n.getChildCount() > 0 && (childAt2 = wlaVar.n.getChildAt(0)) != null) {
+                    wlaVar.n.getClass();
+                    if (RecyclerView.S(childAt2) == 0) {
+                        top = pl.W1(uoaVar.q1, top, childAt2.getTop());
+                    }
+                }
+            }
+            if (getAdapter() != enaVar && getMeasuredWidth() > pl.M(60.0f)) {
+                if (this.o3 == null) {
+                    TextPaint textPaint = new TextPaint(1);
+                    this.o3 = textPaint;
+                    textPaint.setTextSize(pl.M(14.0f));
+                    this.o3.setColor(wtb.v0(wtb.z6, this.o2));
+                }
+                int measuredWidth = getMeasuredWidth() - pl.M(60.0f);
+                StaticLayout staticLayout = this.p3;
+                if (staticLayout == null || staticLayout.getWidth() != measuredWidth) {
+                    this.p3 = new StaticLayout(qf6.M0(uoaVar.n0() ? eVar != null && oe2.V(eVar.getMessagesController().M0(Long.valueOf(-uoaVar.m1))) ? 2131746347 : 2131746343 : 2131746342, null), this.o3, measuredWidth, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+                    this.q3 = 0.0f;
+                    this.r3 = measuredWidth;
+                    for (int i = 0; i < this.p3.getLineCount(); i++) {
+                        this.q3 = Math.max(this.q3, this.p3.getLineWidth(i));
+                        this.r3 = Math.min(this.r3, this.p3.getLineLeft(i));
+                    }
+                }
+                canvas.save();
+                ep9.m(this.p3.getHeight() + pl.M(64.0f), 2.0f, top, ((getWidth() - this.q3) / 2.0f) - this.r3, canvas);
+                this.p3.draw(canvas);
+                canvas.restore();
+            }
+        }
+        super.dispatchDraw(canvas);
+        if (wlaVar.K) {
+            float f = wlaVar.L + 0.010666667f;
+            wlaVar.L = f;
+            if (f >= 1.0f) {
+                wlaVar.L = 0.0f;
+                wlaVar.K = false;
+                wlaVar.J = 0;
+            }
+            invalidate();
+        }
+        ihc ihcVar = this.s3;
+        if (ihcVar == null) {
+            int currentAccount = eVar.getCurrentAccount();
+            ihc[] ihcVarArr = ihc.f;
+            if (ihcVarArr[currentAccount] == null) {
+                ihcVarArr[currentAccount] = new ihc(currentAccount);
+            }
+            ihcVar = ihcVarArr[currentAccount];
+            this.s3 = ihcVar;
+        }
+        ihcVar.a(this);
+        if (uoaVar.r1) {
+            return;
+        }
+        uoaVar.s1 = -1;
+    }
+
+    @Override // mc9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        e eVar = this.z3.y1;
+        if (eVar == null || !eVar.isInPreviewMode()) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        this.v3 = motionEvent.getY();
+        if (motionEvent.getAction() == 1) {
+            eVar.finishPreviewFragment();
+            return true;
+        }
+        if (motionEvent.getAction() == 2) {
+            float f = this.w3 - this.v3;
+            eVar.movePreviewFragment(f);
+            if (f < 0.0f) {
+                this.w3 = this.v3;
+            }
+        }
+        return true;
+    }
+
+    @Override // koa
+    public final int getAnimateToColumnsCount() {
+        return this.z3.t1;
+    }
+
+    @Override // koa
+    public final float getChangeColumnsProgress() {
+        return this.z3.q1;
+    }
+
+    @Override // koa
+    public final int getColumnsCount() {
+        uoa uoaVar = this.z3;
+        boolean m0 = uoa.m0(uoaVar.s1);
+        int[] iArr = uoaVar.p1;
+        return m0 ? iArr[1] : iArr[0];
+    }
+
+    @Override // koa
+    public final SparseArray getMessageAlphaEnter() {
+        return this.z3.U1;
+    }
+
+    @Override // koa
+    public final ub9 getMovingAdapter() {
+        uoa uoaVar = this.z3;
+        return uoa.m0(uoaVar.s1) ? uoaVar.A1(uoaVar.s1) : uoaVar.K;
+    }
+
+    @Override // koa
+    public final ub9 getSupportingAdapter() {
+        uoa uoaVar = this.z3;
+        return uoa.m0(uoaVar.s1) ? uoaVar.B1(uoaVar.s1) : uoaVar.L;
+    }
+
+    @Override // koa
+    public final ona getSupportingListView() {
+        return this.x3.n;
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void o0(int i) {
+        e eVar;
+        boolean z = this.J1;
+        uoa uoaVar = this.z3;
+        if (z && uoaVar.getSelectedTab() == 11 && (eVar = uoaVar.y1) != null) {
+            pl.v1(eVar.getParentActivity().getCurrentFocus());
+        }
+        uoaVar.D();
+        sc9 adapter = getAdapter();
+        coa coaVar = uoaVar.Q;
+        if (adapter == coaVar) {
+            ArrayList arrayList = coaVar.h;
+            arrayList.clear();
+            for (int i2 = 0; i2 < getChildCount(); i2++) {
+                View childAt = getChildAt(i2);
+                if (childAt instanceof md2) {
+                    arrayList.add(((md2) childAt).getMessageObject());
+                }
+            }
+            ah7.s1(coaVar.d).i(arrayList, coaVar.s.m1);
+        }
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        wla wlaVar = this.x3;
+        this.z3.A(wlaVar, wlaVar.h, this.y3);
+        if (wlaVar.F == 0) {
+            PhotoViewer.r0().r();
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x0033, code lost:
+    
+        if (r2.performAccessibilityAction(r4, r5) != false) goto L26;
+     */
+    @Override // android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final hi8 M(s87 s87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver imageReceiver;
-        int i2;
-        int i3;
-        qka qkaVar;
-        s87 message;
-        ImageReceiver linkImageView;
-        ImageReceiver photoImage;
-        View pinnedHeader;
-        toa toaVar = this.a;
-        hna hnaVar = toaVar.G1;
-        lma lmaVar = toaVar.U0;
-        nna[] nnaVarArr = toaVar.n0;
-        if (s87Var != null) {
-            int i4 = 0;
-            nna nnaVar = nnaVarArr[0];
-            int i5 = nnaVar.F;
-            if (i5 == 0 || i5 == 1 || i5 == 3 || i5 == 5) {
-                xla xlaVar = nnaVar.h;
-                int childCount = xlaVar.getChildCount();
-                int i6 = -1;
-                int i7 = 0;
-                int i8 = -1;
-                int i9 = -1;
-                while (i7 < childCount) {
-                    View childAt = xlaVar.getChildAt(i7);
-                    int measuredHeight = nnaVarArr[i4].h.getMeasuredHeight();
-                    View view = (View) toaVar.getParent();
-                    if (view != null) {
-                        imageReceiver = null;
-                        if (toaVar.getY() + toaVar.getMeasuredHeight() > view.getMeasuredHeight()) {
-                            measuredHeight -= toaVar.getBottom() - view.getMeasuredHeight();
-                        }
-                    } else {
-                        imageReceiver = null;
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        try {
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+        if (i == 4096) {
+            View K1 = K1();
+            if (K1 != null && K1.canScrollVertically(1) && K1.performAccessibilityAction(i, bundle)) {
+            }
+            return super.performAccessibilityAction(i, bundle);
+        }
+        if (i == 8192) {
+            if (!canScrollVertically(-1)) {
+                View K12 = K1();
+                if (K12 != null) {
+                    if (K12.canScrollVertically(-1)) {
                     }
-                    if (childAt.getTop() < measuredHeight) {
-                        int S = RecyclerView.S(childAt);
-                        if (S < i8 || i8 == i6) {
-                            i8 = S;
-                        }
-                        if (S > i9 || i9 == i6) {
-                            i9 = S;
-                        }
-                        int[] iArr = new int[2];
-                        if (childAt instanceof xoa) {
-                            xoa xoaVar = (xoa) childAt;
-                            linkImageView = xoaVar.c;
-                            s87 messageObject = xoaVar.getMessageObject();
-                            if (messageObject != null) {
-                                i3 = i4;
-                                if (messageObject.e1() == s87Var.e1()) {
-                                    xoaVar.getLocationInWindow(iArr);
-                                    iArr[i3] = Math.round(linkImageView.L0) + iArr[i3];
-                                    iArr[1] = Math.round(linkImageView.M0) + iArr[1];
-                                    if (linkImageView != null) {
-                                        hi8 hi8Var = new hi8();
-                                        hi8Var.b = iArr[i3];
-                                        hi8Var.c = iArr[1];
-                                        hi8Var.d = xlaVar;
-                                        nna nnaVar2 = nnaVarArr[i3];
-                                        hi8Var.m = nnaVar2.y;
-                                        nnaVar2.h.getLocationInWindow(iArr);
-                                        hi8Var.n = -iArr[1];
-                                        hi8Var.a = linkImageView;
-                                        hi8Var.o = true;
-                                        hi8Var.h = linkImageView.z();
-                                        hi8Var.e = hi8Var.a.p();
-                                        hi8Var.d.getLocationInWindow(iArr);
-                                        int i10 = i3;
-                                        hi8Var.j = i10;
-                                        hi8Var.q = toaVar.w1[i10].m;
-                                        if (lmaVar != null && lmaVar.getVisibility() == 0) {
-                                            hi8Var.j = ol.M(36.0f) + hi8Var.j;
-                                        }
-                                        if (PhotoViewer.P0(s87Var) && (pinnedHeader = xlaVar.getPinnedHeader()) != null) {
-                                            int height = (lmaVar == null || lmaVar.getVisibility() != 0) ? 0 : lmaVar.getHeight() - ol.M(2.5f);
-                                            boolean z3 = childAt instanceof nka;
-                                            if (z3) {
-                                                height += ol.M(8.0f);
-                                            }
-                                            int i11 = height - hi8Var.c;
-                                            if (i11 > childAt.getHeight()) {
-                                                xlaVar.scrollBy(0, -(pinnedHeader.getHeight() + i11));
-                                                return hi8Var;
-                                            }
-                                            int height2 = hi8Var.c - xlaVar.getHeight();
-                                            if (z3) {
-                                                height2 -= ol.M(8.0f);
-                                            }
-                                            if (height2 >= 0) {
-                                                xlaVar.scrollBy(0, childAt.getHeight() + height2);
-                                            }
-                                        }
-                                        return hi8Var;
-                                    }
-                                    i2 = i3;
-                                    i7++;
-                                    i4 = i2;
-                                    i6 = -1;
-                                }
-                                linkImageView = imageReceiver;
-                                if (linkImageView != null) {
-                                }
-                            }
-                        } else {
-                            i3 = i4;
-                            if (childAt instanceof nka) {
-                                nka nkaVar = (nka) childAt;
-                                if (nkaVar.getMessage().e1() == s87Var.e1()) {
-                                    af0 imageView = nkaVar.getImageView();
-                                    photoImage = imageView.getImageReceiver();
-                                    imageView.getLocationInWindow(iArr);
-                                    linkImageView = photoImage;
-                                }
-                                linkImageView = imageReceiver;
-                            } else {
-                                if (childAt instanceof sy2) {
-                                    sy2 sy2Var = (sy2) childAt;
-                                    s87 s87Var2 = (s87) sy2Var.getParentObject();
-                                    if (s87Var2 != null && s87Var2.e1() == s87Var.e1()) {
-                                        photoImage = sy2Var.getPhotoImage();
-                                        sy2Var.getLocationInWindow(iArr);
-                                        linkImageView = photoImage;
-                                    }
-                                } else if ((childAt instanceof qka) && (message = (qkaVar = (qka) childAt).getMessage()) != null && message.e1() == s87Var.e1()) {
-                                    linkImageView = qkaVar.getLinkImageView();
-                                    qkaVar.getLocationInWindow(iArr);
-                                }
-                                linkImageView = imageReceiver;
-                            }
-                            if (linkImageView != null) {
-                            }
-                        }
-                    }
-                    i2 = i4;
-                    i7++;
-                    i4 = i2;
-                    i6 = -1;
                 }
-                int i12 = i4;
-                if (nnaVarArr[i12].F != 0 || i8 < 0 || i9 < 0) {
-                    return null;
-                }
-                int L = toaVar.K.L(i);
-                if (L <= i8) {
-                    nnaVarArr[i12].x.g1(L, i12);
-                    hnaVar.K();
-                    return null;
-                }
-                if (L < i9 || i9 < 0) {
-                    return null;
-                }
-                nnaVarArr[i12].x.h1(L, i12, true);
-                hnaVar.K();
-                return null;
             }
         }
-        return null;
+        return super.performAccessibilityAction(i, bundle);
+        return true;
     }
 }

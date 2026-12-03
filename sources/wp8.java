@@ -1,11 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import androidx.recyclerview.widget.RecyclerView;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class wp8 extends jr8 {
-    @Override // jr8, tz7
-    public final void setOffset(float f) {
-        setAutoPlayEnabled(f == 0.0f);
-        super.setOffset(f);
+public final class wp8 extends fd9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dq8 b;
+
+    public /* synthetic */ wp8(dq8 dq8Var, byte b) {
+        this.a = b;
+        this.b = dq8Var;
+    }
+
+    @Override // fd9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        dq8 dq8Var = this.b;
+        switch (b) {
+            case 0:
+                dq8Var.b.invalidate();
+                dq8Var.y0();
+                break;
+            default:
+                dq8Var.b.invalidate();
+                dq8Var.y0();
+                break;
+        }
     }
 }

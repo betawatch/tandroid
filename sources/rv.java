@@ -1,103 +1,53 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.text.StaticLayout;
-import android.text.TextUtils;
-import android.view.MotionEvent;
 import android.view.View;
-import java.util.HashSet;
+import android.view.ViewGroup;
+import android.widget.HorizontalScrollView;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class rv extends View {
-    public final /* synthetic */ rm5 a;
-    public final /* synthetic */ px b;
-    public final /* synthetic */ sv c;
+public final class rv extends HorizontalScrollView {
+    public final /* synthetic */ tm5 a;
+    public final /* synthetic */ tv b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rv(sv svVar, Activity activity, rm5 rm5Var, px pxVar) {
+    public rv(tv tvVar, Activity activity, tm5 tm5Var) {
         super(activity);
-        this.c = svVar;
-        this.a = rm5Var;
-        this.b = pxVar;
+        this.b = tvVar;
+        this.a = tm5Var;
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        sv svVar = this.c;
-        if (svVar.c != null) {
-            canvas.save();
-            o.s(this.a, canvas, svVar, 0);
-            svVar.c.d(canvas, this);
-            canvas.restore();
-            svVar.c.s = (int) getX();
-            svVar.c.w = (int) getY();
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        tv tvVar;
+        TL_iv.pageBlockPreformatted pageblockpreformatted;
+        super.onScrollChanged(i, i2, i3, i4);
+        tm5 tm5Var = this.a;
+        if (tm5Var.d != null) {
+            tm5Var.d = null;
+            tm5Var.f = null;
         }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        StaticLayout staticLayout;
-        StaticLayout staticLayout2;
-        sv svVar = this.c;
-        TL_iv.pageBlockPreformatted pageblockpreformatted = svVar.f;
-        int i4 = 1;
-        if (pageblockpreformatted != null) {
-            CharSequence charSequence = svVar.h;
-            px pxVar = this.b;
-            rm5 rm5Var = this.a;
-            if (charSequence == null) {
-                TL_iv.RichText richText = pageblockpreformatted.text;
-                int M = ol.M(5000.0f);
-                HashSet hashSet = o.d1;
-                CharSequence z = o.z(rm5Var, pxVar.F, this, richText, richText, pageblockpreformatted, M);
-                svVar.h = z;
-                TL_iv.pageBlockPreformatted pageblockpreformatted2 = svVar.f;
-                boolean z2 = pageblockpreformatted2.diff;
-                String str = pageblockpreformatted2.language;
-                if (z2) {
-                    svVar.h = svVar.a(z, str);
-                } else if (!TextUtils.isEmpty(str)) {
-                    svVar.h = cm2.b(svVar.h, svVar.f.language);
+        tv tvVar2 = this.b;
+        TL_iv.pageBlockPreformatted pageblockpreformatted2 = tvVar2.f;
+        if (pageblockpreformatted2 == null || !pageblockpreformatted2.diff || tvVar2.n) {
+            return;
+        }
+        qx qxVar = tvVar2.b;
+        if (qxVar != null) {
+            qxVar.I = i;
+        }
+        if (tvVar2.getParent() instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) tvVar2.getParent();
+            for (int i5 = 0; i5 < viewGroup.getChildCount(); i5++) {
+                View childAt = viewGroup.getChildAt(i5);
+                if (childAt != tvVar2 && (childAt instanceof tv) && (pageblockpreformatted = (tvVar = (tv) childAt).f) != null && pageblockpreformatted.diff) {
+                    tvVar.n = true;
+                    tvVar.d.scrollTo(i, 0);
+                    tvVar.n = false;
                 }
             }
-            nw m = o.m(rm5Var, this, svVar.h, null, ol.M(5000.0f), 0, svVar.f, pxVar);
-            svVar.c = m;
-            if (m != null) {
-                i3 = m.d.getHeight();
-                int lineCount = svVar.c.d.getLineCount();
-                int i5 = 1;
-                for (int i6 = 0; i6 < lineCount; i6++) {
-                    i5 = Math.max((int) Math.ceil(svVar.c.d.getLineWidth(i6)), i5);
-                }
-                if (svVar.f.diff && (staticLayout2 = svVar.c.d) != null) {
-                    i5 = Math.max((int) Math.ceil(staticLayout2.getPaint().measureText("m") * svVar.f.diffColumns), i5);
-                }
-                svVar.r = 0;
-                if (svVar.f.continuesNext && (staticLayout = svVar.c.d) != null && staticLayout.getLineCount() > 1) {
-                    StaticLayout staticLayout3 = svVar.c.d;
-                    int lineCount2 = staticLayout3.getLineCount() - 1;
-                    int max = Math.max(0, (staticLayout3.getLineBottom(0) - staticLayout3.getLineTop(0)) - (staticLayout3.getLineBottom(lineCount2) - staticLayout3.getLineTop(lineCount2)));
-                    svVar.r = max;
-                    i3 += max;
-                }
-                i4 = i5;
-            } else {
-                i3 = 0;
-            }
-        } else {
-            i3 = 1;
         }
-        setMeasuredDimension(ol.M(32.0f) + i4, i3);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        sv svVar = this.c;
-        return o.i(this.a, this.b, motionEvent, svVar, svVar.c, 0, 0) || super.onTouchEvent(motionEvent);
     }
 }

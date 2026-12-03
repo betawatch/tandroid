@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class etf {
     public final Integer a;
@@ -9,9 +9,9 @@ public final class etf {
     public long d;
     public final byte e;
 
-    public etf(uj8 uj8Var) {
-        this.e = uj8Var.a;
-        this.a = (Integer) uj8Var.b;
-        this.c = (Boolean) uj8Var.c;
+    public etf(vj8 vj8Var) {
+        this.e = vj8Var.a;
+        this.a = (Integer) vj8Var.b;
+        this.c = (Boolean) vj8Var.c;
     }
 }

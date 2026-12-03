@@ -4,9 +4,9 @@ import android.content.Context;
 import java.lang.ref.ReferenceQueue;
 import java.util.Set;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wmd implements js2, sje, wu3 {
+public final /* synthetic */ class wmd implements ks2, sje, xu3 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ wmd(byte b) {
@@ -33,7 +33,7 @@ public final /* synthetic */ class wmd implements js2, sje, wu3 {
                                     int i5 = i3 + 2;
                                     int i6 = bArr[i4];
                                     if (i6 <= -65) {
-                                        if ((((i6 + ds7.w1) + (i2 << 28)) >> 30) == 0) {
+                                        if ((((i6 + es7.w1) + (i2 << 28)) >> 30) == 0) {
                                             int i7 = i3 + 3;
                                             if (bArr[i5] <= 65471) {
                                                 i3 += 4;
@@ -81,45 +81,45 @@ public final /* synthetic */ class wmd implements js2, sje, wu3 {
         return i2 == 0;
     }
 
-    @Override // js2
-    public final Object X(rn2 rn2Var) {
+    @Override // ks2
+    public final Object X(sn2 sn2Var) {
         switch (this.a) {
             case 0:
-                return new qk7();
+                return new rk7();
             default:
-                ek2 ek2Var = new ek2();
-                ew ewVar = new ew((byte) 15);
-                ReferenceQueue referenceQueue = ek2Var.a;
-                Set set = ek2Var.b;
-                set.add(new syd(ek2Var, referenceQueue, set, ewVar));
+                fk2 fk2Var = new fk2();
+                fw fwVar = new fw((byte) 15);
+                ReferenceQueue referenceQueue = fk2Var.a;
+                Set set = fk2Var.b;
+                set.add(new syd(fk2Var, referenceQueue, set, fwVar));
                 Thread thread = new Thread(new cxd(referenceQueue, set, (byte) 16), "MlKitCleaner");
                 thread.setDaemon(true);
                 thread.start();
-                return ek2Var;
+                return fk2Var;
         }
     }
 
-    @Override // wu3
-    public final od0 a(Context context, String str, vu3 vu3Var) {
-        od0 od0Var = new od0();
-        od0Var.a = vu3Var.b(context, str);
+    @Override // xu3
+    public final pd0 a(Context context, String str, wu3 wu3Var) {
+        pd0 pd0Var = new pd0();
+        pd0Var.a = wu3Var.b(context, str);
         int i = 1;
-        int a = vu3Var.a(context, str, true);
-        od0Var.b = a;
-        int i2 = od0Var.a;
+        int a = wu3Var.a(context, str, true);
+        pd0Var.b = a;
+        int i2 = pd0Var.a;
         if (i2 == 0) {
             i2 = 0;
             if (a == 0) {
                 i = 0;
-                od0Var.c = i;
-                return od0Var;
+                pd0Var.c = i;
+                return pd0Var;
             }
         }
         if (a < i2) {
             i = -1;
         }
-        od0Var.c = i;
-        return od0Var;
+        pd0Var.c = i;
+        return pd0Var;
     }
 
     @Override // sje

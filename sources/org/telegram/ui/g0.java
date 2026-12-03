@@ -6,9 +6,9 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class g0 extends kc9 {
+public final class g0 extends lc9 {
     public final Context c;
     public vtb d;
     public ArrayList e;
@@ -20,12 +20,12 @@ public final class g0 extends kc9 {
         f();
     }
 
-    @Override // kc9
-    public final boolean D(od9 od9Var) {
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
         return false;
     }
 
-    @Override // rc9
+    @Override // sc9
     public final int b() {
         if (this.e.isEmpty()) {
             return 0;
@@ -33,21 +33,21 @@ public final class g0 extends kc9 {
         return this.e.size() + 1;
     }
 
-    @Override // rc9
+    @Override // sc9
     public final int d(int i) {
         return i == b() - 1 ? 1 : 0;
     }
 
-    @Override // rc9
+    @Override // sc9
     public final void f() {
         this.d = this.f.f == 1 ? wtb.J : wtb.B0();
         this.e = new ArrayList(this.d.c0);
         super.f();
     }
 
-    @Override // rc9
-    public final void t(od9 od9Var, int i) {
-        View view = od9Var.a;
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        View view = pd9Var.a;
         int d = d(i);
         if (d == 0) {
             ThemeActivity.InnerAccentView innerAccentView = (ThemeActivity.InnerAccentView) view;
@@ -72,9 +72,9 @@ public final class g0 extends kc9 {
         }
     }
 
-    @Override // rc9
-    public final od9 x(ViewGroup viewGroup, int i) {
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
         Context context = this.c;
-        return i != 0 ? new vb9(new iub(context)) : new vb9(new ThemeActivity.InnerAccentView(context));
+        return i != 0 ? new wb9(new iub(context)) : new wb9(new ThemeActivity.InnerAccentView(context));
     }
 }

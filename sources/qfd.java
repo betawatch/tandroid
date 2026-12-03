@@ -9,10 +9,10 @@ import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
 import java.util.Iterator;
 import java.util.Set;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class qfd {
-    public static final ji0 a = new ji0("GoogleSignInCommon", new String[0]);
+    public static final ki0 a = new ki0("GoogleSignInCommon", new String[0]);
 
     public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
         a.a("getSignInIntent()", new Object[0]);
@@ -28,13 +28,13 @@ public abstract class qfd {
 
     public static void b(Context context) {
         rfd.c1(context).d1();
-        Set set = v35.a;
+        Set set = x35.a;
         synchronized (set) {
         }
         Iterator it = set.iterator();
         while (it.hasNext()) {
-            ((v35) it.next()).b();
+            ((x35) it.next()).b();
         }
-        w35.a();
+        y35.a();
     }
 }

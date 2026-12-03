@@ -1,112 +1,30 @@
 // default package
 
-import java.util.LinkedList;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v21 implements ru3 {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class v21 implements tu3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ y21 b;
+    public final /* synthetic */ mv2 c;
 
-    public /* synthetic */ v21(Object obj, Object obj2, byte b) {
+    public /* synthetic */ v21(mv2 mv2Var, y21 y21Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.c = mv2Var;
+        this.b = y21Var;
     }
 
-    @Override // ru3
-    public final void a(mva mvaVar, boolean z, float f, float f2) {
+    @Override // tu3
+    public final void a(nva nvaVar, float f, float f2) {
         byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        y21 y21Var = this.b;
+        mv2 mv2Var = this.c;
         switch (b) {
             case 0:
-                ss0 ss0Var = (ss0) obj;
-                ((x21) obj2).setInOutOffset(0.0f);
-                if (!z) {
-                    ss0Var.run();
-                    break;
-                }
-                break;
-            case 1:
-                w22 w22Var = (w22) obj2;
-                sr0 sr0Var = (sr0) obj;
-                if (w22Var.z2 == mvaVar) {
-                    w22Var.H1.C(1.0f);
-                    w22Var.I1.C(1.0f);
-                    w22Var.H1.t();
-                    w22Var.I1.t();
-                    w22Var.d.invalidate();
-                    sr0Var.run();
-                    break;
-                }
-                break;
-            case 2:
-                q32 q32Var = (q32) obj2;
-                Runnable runnable = (Runnable) obj;
-                if (mvaVar == q32Var.H) {
-                    q32Var.H = null;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                    Runnable runnable2 = q32Var.F;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                    }
-                    float f3 = q32Var.h;
-                    if (f3 != -1.0f) {
-                        boolean z2 = q32Var.s;
-                        q32Var.s = true;
-                        q32Var.setOffsetY(f3);
-                        q32Var.h = -1.0f;
-                        q32Var.s = z2;
-                    }
-                    q32Var.n = -2.1474836E9f;
-                    break;
-                }
-                break;
-            case 3:
-                ((hz4) obj2).b(0.0f);
-                ((ul4) obj).run();
-                break;
-            case 4:
-                d48 d48Var = (d48) obj2;
-                ml7 ml7Var = (ml7) obj;
-                LinkedList linkedList = d48Var.V;
-                d48Var.U = null;
-                ml7Var.w = null;
-                ml7Var.z();
-                if (!z) {
-                    ml7Var.f = 1.0f;
-                    ml7Var.z();
-                    if (!linkedList.isEmpty()) {
-                        ((Runnable) linkedList.poll()).run();
-                        d48Var.W.poll();
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                mda mdaVar = (mda) obj2;
-                mva mvaVar2 = (mva) obj;
-                if (!z) {
-                    mdaVar.z.remove(mvaVar2);
-                    mvaVar.d();
-                    break;
-                }
+                ((tw) mv2Var).accept(Float.valueOf(y21Var.getTranslationY()));
                 break;
             default:
-                ky1 ky1Var = (ky1) obj2;
-                mva mvaVar3 = (mva) obj;
-                if (!z) {
-                    ky1Var.z.remove(mvaVar3);
-                    mvaVar.d();
-                    break;
-                } else {
-                    ky1Var.getClass();
-                    break;
-                }
+                ((k62) mv2Var).accept(Float.valueOf(y21Var.getTranslationY()));
+                break;
         }
     }
 }

@@ -1,43 +1,109 @@
 // default package
 
-import android.content.DialogInterface;
+import android.app.Dialog;
+import android.graphics.Paint;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowManager;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ry0 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ pic b;
-    public final /* synthetic */ boolean[] c;
+public final class ry0 extends Dialog {
+    public final cz0 a;
+    public final qy0 b;
+    public final py0 c;
+    public final Paint d;
+    public boolean e;
 
-    public /* synthetic */ ry0(pic picVar, boolean[] zArr) {
-        this.b = picVar;
-        this.c = zArr;
+    public ry0(cz0 cz0Var) {
+        super(cz0Var.d().getContext(), R.style.TransparentDialog);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.a = cz0Var;
+        dz0 d = cz0Var.d();
+        py0 py0Var = new py0(this, getContext());
+        this.c = py0Var;
+        paint.setColor(wtb.w0(null, wtb.a7, false));
+        qy0 qy0Var = new qy0(d);
+        this.b = qy0Var;
+        setContentView(qy0Var, new ViewGroup.LayoutParams(-1, -1));
+        qy0Var.addView(py0Var, sye.e(-1, -2, 80));
+        qy0Var.setClipToPadding(false);
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        boolean[] zArr = this.c;
-        pic picVar = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    picVar.a(Boolean.FALSE);
-                    zArr[0] = true;
-                    break;
+    public static void a(cz0 cz0Var) {
+        e S = LaunchActivity.S();
+        if (S != null) {
+            if (pl.Q1() || cz0Var.h() || pl.u1(S)) {
+                ry0 ry0Var = new ry0(cz0Var);
+                if (cz0Var.k(ry0Var)) {
+                    qy0 qy0Var = ry0Var.b;
+                    View view = (View) qy0Var.a;
+                    pl.D2(view);
+                    qy0Var.addView(view, sye.e(-1, -1, es7.D1));
                 }
-                break;
-            default:
-                if (!zArr[0]) {
-                    picVar.a(Boolean.FALSE);
-                    break;
-                }
-                break;
+            }
         }
     }
 
-    public /* synthetic */ ry0(boolean[] zArr, pic picVar) {
-        this.c = zArr;
-        this.b = picVar;
+    public static /* synthetic */ WindowInsets c(View view, WindowInsets windowInsets) {
+        WindowInsets windowInsets2;
+        view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
+        if (Build.VERSION.SDK_INT < 30) {
+            return windowInsets.consumeSystemWindowInsets();
+        }
+        windowInsets2 = WindowInsets.CONSUMED;
+        return windowInsets2;
+    }
+
+    public final void b() {
+        this.a.k(null);
+        if (this.e) {
+            this.e = false;
+            try {
+                super.dismiss();
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
+    }
+
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        this.a.a(false);
+    }
+
+    @Override // android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        if (Build.VERSION.SDK_INT >= 30) {
+            window.addFlags(-2147483392);
+        } else {
+            window.addFlags(-2147417856);
+        }
+        window.setWindowAnimations(R.style.DialogNoAnimation);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.gravity = 51;
+        attributes.dimAmount = 0.0f;
+        attributes.flags &= -3;
+        attributes.softInputMode = 16;
+        attributes.height = -1;
+        pl.m(attributes);
+        window.setAttributes(attributes);
+        window.setStatusBarColor(0);
+        qy0 qy0Var = this.b;
+        qy0Var.setFitsSystemWindows(true);
+        qy0Var.setSystemUiVisibility(1792);
+        qy0Var.setPadding(0, 0, 0, 0);
+        qy0Var.setOnApplyWindowInsetsListener(new gt((byte) 1));
     }
 }

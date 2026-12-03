@@ -1,18 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public enum k1c extends p2c {
+public enum k1c extends q2c {
     public k1c() {
-        super("BogusComment", 42);
+        super("SelfClosingStartTag", 41);
     }
 
-    @Override // p2c
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        jl1Var.q();
-        pzb pzbVar = new pzb();
-        pzbVar.e.append(jl1Var.f('>'));
-        zzbVar.g(pzbVar);
-        zzbVar.a(p2c.a);
+    @Override // q2c
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        char d = kl1Var.d();
+        l0c l0cVar = q2c.a;
+        if (d == '>') {
+            a0cVar.i.l = true;
+            a0cVar.k();
+            a0cVar.c = l0cVar;
+        } else if (d == 65535) {
+            a0cVar.l(this);
+            a0cVar.c = l0cVar;
+        } else {
+            a0cVar.m(this);
+            kl1Var.q();
+            a0cVar.c = q2c.X;
+        }
     }
 }

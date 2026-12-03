@@ -1,39 +1,31 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class vb5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ee5 b;
-    public final /* synthetic */ dd5 c;
+public final class vb5 implements fj8 {
+    public final /* synthetic */ fd5 a;
 
-    public /* synthetic */ vb5(dd5 dd5Var, ee5 ee5Var, byte b) {
-        this.a = b;
-        this.c = dd5Var;
-        this.b = ee5Var;
+    public vb5(fd5 fd5Var) {
+        this.a = fd5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        dd5 dd5Var = this.c;
-        ee5 ee5Var = this.b;
-        switch (b) {
-            case 0:
-                if (ee5Var.getParent() != null) {
-                    dd5Var.b.removeView(ee5Var);
-                    break;
-                }
-                break;
-            default:
-                if (ee5Var.getParent() != null) {
-                    dd5Var.b.removeView(ee5Var);
-                    break;
-                }
-                break;
-        }
+    @Override // fj8
+    public final void J(u87 u87Var) {
+        this.a.b.invalidate();
+    }
+
+    @Override // fj8
+    public final void o(u87 u87Var) {
+        fd5 fd5Var = this.a;
+        fd5Var.F1.M0(true);
+        fd5Var.R3.f.r0(pl.M(13.0f), pl.M(13.0f), 0, 0);
+        fd5Var.b.invalidate();
+    }
+
+    @Override // fj8
+    public final TextureView t() {
+        return null;
     }
 }

@@ -1,107 +1,410 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import org.telegram.ui.Dictation.DictationLid;
+import android.graphics.SurfaceTexture;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.TimeZone;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class rc6 {
-    public final int a;
-    public int c;
-    public ro3 d;
-    public long e;
-    public long f;
-    public int g;
-    public int h;
-    public boolean i;
-    public String k;
-    public int l;
-    public String m;
-    public int n;
-    public int o;
-    public int r;
-    public int s;
-    public int t;
-    public boolean u;
-    public boolean v;
-    public int w;
-    public final /* synthetic */ sc6 x;
-    public final byte[] b = new byte[od1.AUDIO_CONTENT_SAMPLING_RATE];
-    public String j = "";
-    public final ByteArrayOutputStream p = new ByteArrayOutputStream();
-    public final ByteArrayOutputStream q = new ByteArrayOutputStream();
+public final /* synthetic */ class rc6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public rc6(sc6 sc6Var, int i) {
-        this.x = sc6Var;
-        this.a = i;
+    public /* synthetic */ rc6(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        ByteArrayOutputStream byteArrayOutputStream = this.p;
-        if (this.s < 0 || this.u || this.d == null || DictationLid.c == 0) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        float f;
+        int i;
+        nva nvaVar;
+        byte b = this.a;
+        Integer num = null;
+        byte b2 = 2;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                DictationAsr.t0((mo3) ((oo3) obj).b, false, new sc6());
+                break;
+            case 1:
+                xc6 xc6Var = (xc6) obj;
+                long uptimeMillis = SystemClock.uptimeMillis();
+                ArrayList arrayList = xc6Var.a;
+                ArrayList arrayList2 = new ArrayList(arrayList);
+                int size = arrayList2.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj2 = arrayList2.get(i2);
+                    i2++;
+                    wc6 wc6Var = (wc6) obj2;
+                    if (wc6Var.b && uptimeMillis - wc6Var.c > 5000) {
+                        arrayList.remove(wc6Var);
+                        xc6Var.removeView(wc6Var);
+                    }
+                }
+                rc6 rc6Var = xc6Var.h;
+                xc6Var.removeCallbacks(rc6Var);
+                if (!arrayList.isEmpty()) {
+                    xc6Var.postDelayed(rc6Var, 500L);
+                    break;
+                }
+                break;
+            case 2:
+                qd6 qd6Var = (qd6) obj;
+                ArrayList arrayList3 = qd6Var.s;
+                rc6 rc6Var2 = qd6Var.F;
+                if (rc6Var2 != null) {
+                    pl.r(rc6Var2);
+                    qd6Var.F = null;
+                }
+                int currentTime = ConnectionsManager.getInstance(qd6Var.O).getCurrentTime();
+                for (int size2 = arrayList3.size() - 1; size2 >= 0; size2--) {
+                    pd6 pd6Var = (pd6) arrayList3.get(size2);
+                    ArrayList arrayList4 = pd6Var.f;
+                    int size3 = arrayList4.size();
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 < size3) {
+                            Object obj3 = arrayList4.get(i3);
+                            i3++;
+                            od6 od6Var = (od6) obj3;
+                            long j = od6Var.g;
+                            if (j <= 0 || currentTime - od6Var.d > zj5.b(pd6Var.a, (int) j, 0)) {
+                            }
+                        } else {
+                            arrayList3.remove(size2);
+                        }
+                    }
+                }
+                Collections.sort(arrayList3, new c23(qd6Var, (byte) 29));
+                qd6Var.n.O(true);
+                qd6Var.t(true);
+                qd6Var.l();
+                break;
+            case 3:
+                sj8 sj8Var = ((be6) obj).e.a;
+                if (sj8Var != null) {
+                    sj8Var.e();
+                    break;
+                }
+                break;
+            case 4:
+                ((SurfaceTexture) obj).release();
+                break;
+            case 5:
+                if (!((qf6) ((ik) obj).b).p0().getTimeZone().equals(TimeZone.getDefault())) {
+                    qf6.D0().Y0();
+                    break;
+                }
+                break;
+            case 6:
+                try {
+                    mc9 currentListView = ((wg6) ((ug6) obj).t0).R0.getCurrentListView();
+                    if (currentListView != null && currentListView.getAdapter() != null) {
+                        currentListView.getAdapter().f();
+                        break;
+                    }
+                } catch (Throwable unused) {
+                    return;
+                }
+                break;
+            case 7:
+                EditTextBoldCursor[] editTextBoldCursorArr = ((lj6) obj).b;
+                if (editTextBoldCursorArr != null) {
+                    editTextBoldCursorArr[0].requestFocus();
+                    EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[0];
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                    pl.G3(editTextBoldCursorArr[0]);
+                    break;
+                }
+                break;
+            case 8:
+                oj6 oj6Var = (oj6) obj;
+                o79 o79Var = oj6Var.e;
+                EditTextBoldCursor editTextBoldCursor2 = oj6Var.a;
+                if (editTextBoldCursor2 != null) {
+                    editTextBoldCursor2.requestFocus();
+                    editTextBoldCursor2.setSelection(editTextBoldCursor2.length());
+                    oj6Var.E.M1(editTextBoldCursor2);
+                    o79Var.getAnimatedDrawable().J(0, false, false);
+                    o79Var.d();
+                    break;
+                }
+                break;
+            case 9:
+                ((o79) obj).d();
+                break;
+            case 10:
+                double currentTimeMillis = System.currentTimeMillis();
+                vj6 vj6Var = (vj6) ((zy3) obj).b;
+                double d = vj6Var.R;
+                uk6 uk6Var = vj6Var.w;
+                vj6Var.R = currentTimeMillis;
+                int i4 = (int) (vj6Var.Q - (currentTimeMillis - d));
+                vj6Var.Q = i4;
+                if (i4 >= 1000) {
+                    int i5 = i4 / 1000;
+                    int i6 = i5 / 60;
+                    int i7 = i5 - (i6 * 60);
+                    uk6Var.setTextSize(1, 13.0f);
+                    int i8 = vj6Var.F;
+                    if (i8 != 4 && i8 != 3 && i8 != 11) {
+                        if (i8 == 2) {
+                            uk6Var.setText(qf6.a0(null, null, 2131745009, Integer.valueOf(i6), Integer.valueOf(i7)));
+                            break;
+                        }
+                    } else {
+                        uk6Var.setText(qf6.a0(null, null, 2131752602, Integer.valueOf(i6), Integer.valueOf(i7)));
+                        break;
+                    }
+                } else {
+                    vj6Var.q();
+                    int i9 = vj6Var.F;
+                    if (i9 == 3 || i9 == 4 || i9 == 2 || i9 == 11) {
+                        uk6Var.setTextSize(1, 15.0f);
+                        int i10 = vj6Var.F;
+                        if (i10 == 4) {
+                            uk6Var.setText(qf6.M0(2131745889, null));
+                        } else if (i10 == 15) {
+                            uk6Var.setText(qf6.M0(2131751404, null));
+                        } else if (i10 == 11 || i10 == 3) {
+                            uk6Var.setText(qf6.M0(2131745888, null));
+                        } else {
+                            uk6Var.setText(pl.G2(qf6.M0(2131745890, null), true, 0.0f, 0.0f));
+                        }
+                        int i11 = wtb.P9;
+                        uub.X(uk6Var, i11, null);
+                        uk6Var.setTag(R.id.color_key_tag, Integer.valueOf(i11));
+                        break;
+                    }
+                }
+                break;
+            case 11:
+                double currentTimeMillis2 = System.currentTimeMillis();
+                wk6 wk6Var = ((vk6) obj).b;
+                double d2 = currentTimeMillis2 - wk6Var.e0;
+                wk6Var.e0 = currentTimeMillis2;
+                int i12 = (int) (wk6Var.c0 - d2);
+                wk6Var.c0 = i12;
+                if (i12 <= 1000) {
+                    wk6Var.setProblemTextVisible(true);
+                    wk6Var.w.setVisibility(8);
+                    uk6 uk6Var2 = wk6Var.y;
+                    if (uk6Var2 != null) {
+                        uk6Var2.setVisibility(0);
+                    }
+                    wk6Var.s();
+                    break;
+                }
+                break;
+            case 12:
+                double currentTimeMillis3 = System.currentTimeMillis();
+                wk6 wk6Var2 = ((vk6) obj).b;
+                double d3 = wk6Var2.d0;
+                uk6 uk6Var3 = wk6Var2.w;
+                wk6Var2.d0 = currentTimeMillis3;
+                int i13 = (int) (wk6Var2.b0 - (currentTimeMillis3 - d3));
+                wk6Var2.b0 = i13;
+                if (i13 >= 1000) {
+                    int i14 = i13 / 1000;
+                    int i15 = i14 / 60;
+                    int i16 = i14 - (i15 * 60);
+                    int i17 = wk6Var2.j0;
+                    if (i17 != 4 && i17 != 3 && i17 != 11) {
+                        if (wk6Var2.i0 != 2 || (i17 != 2 && i17 != 17 && i17 != 16)) {
+                            if (i17 == 2 || i17 == 17 || i17 == 16) {
+                                uk6Var3.setText(qf6.a0("SmsAvailableIn", null, 2131745010, Integer.valueOf(i15), Integer.valueOf(i16)));
+                                break;
+                            }
+                        } else {
+                            uk6Var3.setText(qf6.a0("ResendSmsAvailableIn", null, 2131745831, Integer.valueOf(i15), Integer.valueOf(i16)));
+                            break;
+                        }
+                    } else {
+                        uk6Var3.setText(qf6.a0("CallAvailableIn", null, 2131752603, Integer.valueOf(i15), Integer.valueOf(i16)));
+                        break;
+                    }
+                } else {
+                    wk6Var2.t();
+                    int i18 = wk6Var2.j0;
+                    if (i18 == 3 || i18 == 4 || i18 == 2 || i18 == 17 || i18 == 16 || i18 == 11) {
+                        if (i18 == 4) {
+                            uk6Var3.setText(qf6.M0(2131745889, "RequestCallButton"));
+                        } else if (i18 == 11 || i18 == 3) {
+                            uk6Var3.setText(qf6.M0(2131745888, null));
+                        } else {
+                            uk6Var3.setText(qf6.M0(2131745887, "RequestSmsButton"));
+                        }
+                        int i19 = wtb.P9;
+                        uub.X(uk6Var3, i19, null);
+                        uk6Var3.setTag(R.id.color_key_tag, Integer.valueOf(i19));
+                        break;
+                    }
+                }
+            case 13:
+                ((aa5) obj).run();
+                break;
+            case 14:
+                ((in6) obj).q();
+                break;
+            case 15:
+                ko6 ko6Var = (ko6) obj;
+                ko6Var.k = false;
+                ko6Var.e();
+                break;
+            case 16:
+                hp6 hp6Var = (hp6) obj;
+                if (hp6Var.d) {
+                    hp6Var.e = true;
+                    hp6Var.r = false;
+                    hp6Var.f = 0.0f;
+                    hp6Var.h = SystemClock.uptimeMillis();
+                    hp6Var.invalidate();
+                    break;
+                }
+                break;
+            case 17:
+                ((ks6) obj).d();
+                break;
+            case 18:
+                rs6 rs6Var = (rs6) obj;
+                try {
+                    gw3 gw3Var = new gw3();
+                    gw3Var.b = rs6Var;
+                    Thread thread = new Thread(gw3Var, "VideoConvertRunnable");
+                    thread.start();
+                    thread.join();
+                    break;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            case 19:
+                ((s31) obj).f();
+                break;
+            case 20:
+                bd7 bd7Var = (bd7) obj;
+                if (bd7Var != null) {
+                    bd7Var.a(null);
+                    break;
+                }
+                break;
+            case 21:
+                es7.e().k(es7.S4, 0, (TLRPC.Document) obj, 7);
+                break;
+            case 22:
+                ((ey6) obj).n = -1;
+                break;
+            case 23:
+                c57 c57Var = (c57) obj;
+                c57Var.f();
+                c57Var.e(true);
+                break;
+            case 24:
+                final a67 a67Var = (a67) obj;
+                boolean z = a67Var.K;
+                boolean z2 = !z;
+                sz7 sz7Var = a67Var.e;
+                z57 z57Var = a67Var.b;
+                if (z57Var == null || sz7Var == null) {
+                    a67Var.Q = 0;
+                    break;
+                } else if (a67Var.N && (nvaVar = a67Var.M) != null && nvaVar.f && !z) {
+                    a67Var.Q = 0;
+                    break;
+                } else {
+                    boolean g = a67Var.g();
+                    if (z) {
+                        int computeVerticalScrollRange = z57Var.computeVerticalScrollRange();
+                        f = (computeVerticalScrollRange - sz7Var.h) + a67Var.s;
+                        if (computeVerticalScrollRange <= 0 && a67Var.f.K() > 0 && (i = a67Var.Q) < 3) {
+                            a67Var.Q = i + 1;
+                            a67Var.o(true);
+                            break;
+                        }
+                    } else {
+                        f = (-a67Var.s) - pl.M(6.0f);
+                    }
+                    a67Var.Q = 0;
+                    float f2 = a67Var.w;
+                    float max = g ? -Math.max(0.0f, f2 - f) : Math.max(0.0f, f2 - f) + (-f2);
+                    if (!z && !g) {
+                        max += z57Var.computeVerticalScrollOffset();
+                    }
+                    final float f3 = max;
+                    nva nvaVar2 = a67Var.M;
+                    if (nvaVar2 != null) {
+                        nvaVar2.d();
+                    }
+                    a67Var.N = z2;
+                    final float translationY = z57Var.getTranslationY();
+                    final float f4 = a67Var.O;
+                    float f5 = z ? 0.0f : 1.0f;
+                    if (translationY == f3) {
+                        a67Var.M = null;
+                        num = Integer.valueOf(z ? 0 : 8);
+                        if (a67Var.P && !z) {
+                            a67Var.P = false;
+                            z57Var.setLayoutManager(a67Var.getNeededLayoutManager());
+                            a67Var.K = true;
+                            a67Var.o(true);
+                        }
+                    } else {
+                        nva nvaVar3 = new nva(new qn4(translationY));
+                        ova ovaVar = new ova(f3);
+                        ovaVar.a(1.0f);
+                        ovaVar.b(550.0f);
+                        nvaVar3.m = ovaVar;
+                        a67Var.M = nvaVar3;
+                        final float f6 = f5;
+                        nvaVar3.b(new tu3() { // from class: r57
+                            @Override // tu3
+                            public final void a(nva nvaVar4, float f7, float f8) {
+                                a67 a67Var2 = a67.this;
+                                a67Var2.b.setTranslationY(f7);
+                                a67Var2.i();
+                                float f9 = translationY;
+                                a67Var2.O = pl.T1(f4, f6, (f7 - f9) / (f3 - f9));
+                            }
+                        });
+                        if (!z) {
+                            a67Var.M.a(new c26(a67Var, z2, b2));
+                        }
+                        a67Var.M.a(new s57());
+                        a67Var.M.h();
+                    }
+                    if (num != null && a67Var.getVisibility() != num.intValue()) {
+                        a67Var.setVisibility(num.intValue());
+                        break;
+                    }
+                }
+                break;
+            case 25:
+                ((v77) obj).setVisibility(8);
+                break;
+            case 26:
+                t18 t18Var = (t18) obj;
+                t18Var.z0 = true;
+                t18Var.s();
+                break;
+            case 27:
+                ((q97) ((b87) obj).T).n.f();
+                break;
+            case 28:
+                ((y97) obj).a();
+                break;
+            default:
+                pl.G3(((eb7) obj).l1);
+                break;
         }
-        int size = byteArrayOutputStream.size();
-        if (size - this.t >= 16000) {
-            this.t = size;
-            this.u = true;
-            int i = this.r;
-            DictationLid.i(DictationLid.j[this.s], new dh((Object) this, i, (byte) 12), null, byteArrayOutputStream.toByteArray());
-        }
-    }
-
-    public final void b() {
-        rc6 rc6Var;
-        if (this.j.isEmpty()) {
-            rc6Var = this;
-        } else {
-            rc6Var = this;
-            ol.d3(new h71((Object) rc6Var, this.f, (Object) this.j, true, (byte) 2));
-            rc6Var.j = "";
-        }
-        sc6 sc6Var = rc6Var.x;
-        long j = sc6Var.f;
-        sc6Var.f = 1 + j;
-        rc6Var.f = j;
-        rc6Var.q.reset();
-    }
-
-    public final void c(int i, int i2, byte[] bArr) {
-        ByteArrayOutputStream byteArrayOutputStream = this.q;
-        ByteArrayOutputStream byteArrayOutputStream2 = this.p;
-        if (this.s < 0 || DictationLid.c == 0) {
-            return;
-        }
-        if (byteArrayOutputStream2.size() <= 1920000) {
-            byteArrayOutputStream2.write(bArr, i, i2);
-            byteArrayOutputStream.write(bArr, i, i2);
-        } else {
-            this.s = -1;
-            byteArrayOutputStream2.reset();
-            byteArrayOutputStream.reset();
-        }
-    }
-
-    public final void d(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = this.b;
-        if (i2 >= 16000) {
-            System.arraycopy(bArr, (i + i2) - od1.AUDIO_CONTENT_SAMPLING_RATE, bArr2, 0, od1.AUDIO_CONTENT_SAMPLING_RATE);
-            this.c = od1.AUDIO_CONTENT_SAMPLING_RATE;
-        } else {
-            int min = Math.min(this.c, 16000 - i2);
-            System.arraycopy(bArr2, this.c - min, bArr2, 0, min);
-            System.arraycopy(bArr, i, bArr2, min, i2);
-            this.c = min + i2;
-        }
-    }
-
-    public final void e() {
-        this.r++;
-        this.p.reset();
-        this.q.reset();
-        this.s = this.x.c ? 0 : -1;
-        this.t = 0;
-        this.o = 0;
-        this.v = false;
     }
 }

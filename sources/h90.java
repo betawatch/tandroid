@@ -1,29 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class h90 extends d13 {
-    public final i90 a;
+import java.util.Arrays;
 
-    public h90(i90 i90Var) {
-        this.a = i90Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class h90 extends b13 {
+    public final String a;
+    public final byte[] b;
+
+    public h90(String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof d13)) {
+        if (!(obj instanceof b13)) {
             return false;
         }
-        return this.a.equals(((h90) ((d13) obj)).a);
+        b13 b13Var = (b13) obj;
+        h90 h90Var = (h90) b13Var;
+        if (!this.a.equals(h90Var.a)) {
+            return false;
+        }
+        if (b13Var instanceof h90) {
+            h90Var = (h90) b13Var;
+        }
+        return Arrays.equals(this.b, h90Var.b);
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
     }
 
     public final String toString() {
-        return "ProfilingManagerInfo{profilingTrigger=" + this.a + "}";
+        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
     }
 }

@@ -5,15 +5,15 @@ import android.os.IBinder;
 import android.os.Parcel;
 import android.util.Log;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class xyd extends lad {
-    public fh0 b;
+    public gh0 b;
     public final int c;
 
-    public xyd(fh0 fh0Var, int i) {
+    public xyd(gh0 gh0Var, int i) {
         super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
-        this.b = fh0Var;
+        this.b = gh0Var;
         this.c = i;
     }
 
@@ -46,23 +46,23 @@ public final class xyd extends lad {
             IBinder readStrongBinder2 = parcel.readStrongBinder();
             eye eyeVar = (eye) vrd.a(parcel, eye.CREATOR);
             vrd.c(parcel);
-            fh0 fh0Var = this.b;
-            u2f.i(fh0Var, "onPostInitCompleteWithConnectionInfo can be called only once per call togetRemoteService");
+            gh0 gh0Var = this.b;
+            u2f.i(gh0Var, "onPostInitCompleteWithConnectionInfo can be called only once per call togetRemoteService");
             u2f.h(eyeVar);
-            fh0Var.B = eyeVar;
-            if (fh0Var.x()) {
-                tu2 tu2Var = eyeVar.d;
-                ks9 D = ks9.D();
-                ls9 ls9Var = tu2Var == null ? null : tu2Var.a;
+            gh0Var.B = eyeVar;
+            if (gh0Var.x()) {
+                uu2 uu2Var = eyeVar.d;
+                ls9 D = ls9.D();
+                ms9 ms9Var = uu2Var == null ? null : uu2Var.a;
                 synchronized (D) {
-                    if (ls9Var == null) {
-                        ls9Var = ks9.d;
+                    if (ms9Var == null) {
+                        ms9Var = ls9.d;
                     } else {
-                        ls9 ls9Var2 = (ls9) D.b;
-                        if (ls9Var2 != null) {
+                        ms9 ms9Var2 = (ms9) D.b;
+                        if (ms9Var2 != null) {
                         }
                     }
-                    D.b = ls9Var;
+                    D.b = ms9Var;
                 }
             }
             Bundle bundle2 = eyeVar.a;

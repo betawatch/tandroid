@@ -1,81 +1,12 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class it2 {
-    public static final /* synthetic */ long a;
-    public static final /* synthetic */ long b;
-    public static final /* synthetic */ int c = 0;
-    private volatile /* synthetic */ Object _next$volatile;
-    private volatile /* synthetic */ Object _prev$volatile;
-
-    static {
-        Unsafe unsafe = qx.a;
-        a = unsafe.objectFieldOffset(it2.class.getDeclaredField("_next$volatile"));
-        b = unsafe.objectFieldOffset(it2.class.getDeclaredField("_prev$volatile"));
-    }
-
-    public it2(r4a r4aVar) {
-        this._prev$volatile = r4aVar;
-    }
-
-    public final void b() {
-        qx.a.putObjectVolatile(this, b, (Object) null);
-    }
-
-    public final it2 c() {
-        Object objectVolatile = qx.a.getObjectVolatile(this, a);
-        if (objectVolatile == tf3.a) {
-            return null;
-        }
-        return (it2) objectVolatile;
-    }
-
-    public abstract boolean d();
-
-    public final void e() {
-        it2 it2Var;
-        Unsafe unsafe;
-        if (c() == null) {
-            return;
-        }
-        while (true) {
-            Unsafe unsafe2 = qx.a;
-            long j = b;
-            it2 it2Var2 = (it2) unsafe2.getObjectVolatile(this, j);
-            while (it2Var2 != null && it2Var2.d()) {
-                it2Var2 = (it2) qx.a.getObjectVolatile(it2Var2, j);
-            }
-            it2 c2 = c();
-            c2.getClass();
-            do {
-                it2Var = c2;
-                if (!it2Var.d()) {
-                    break;
-                } else {
-                    c2 = it2Var.c();
-                }
-            } while (c2 != null);
-            while (true) {
-                Object objectVolatile = qx.a.getObjectVolatile(it2Var, j);
-                it2 it2Var3 = ((it2) objectVolatile) == null ? null : it2Var2;
-                do {
-                    unsafe = qx.a;
-                    if (unsafe.compareAndSwapObject(it2Var, b, objectVolatile, it2Var3)) {
-                        break;
-                    }
-                } while (unsafe.getObjectVolatile(it2Var, j) == objectVolatile);
-            }
-            if (it2Var2 != null) {
-                unsafe.putObjectVolatile(it2Var2, a, it2Var);
-            }
-            if (!it2Var.d() || it2Var.c() == null) {
-                if (it2Var2 == null || !it2Var2.d()) {
-                    return;
-                }
-            }
-        }
+    public static Handler a(Looper looper) {
+        return Handler.createAsync(looper);
     }
 }

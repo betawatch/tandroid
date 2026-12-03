@@ -1,37 +1,42 @@
 // default package
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.Choreographer;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class fi5 {
-    private static volatile Choreographer choreographer;
+public final /* synthetic */ class fi5 implements gr3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    static {
-        Object qj9Var;
-        try {
-            qj9Var = new ei5(a(Looper.getMainLooper()), false);
-        } catch (Throwable th) {
-            qj9Var = new qj9(th);
-        }
-        if (qj9Var instanceof qj9) {
-            qj9Var = null;
-        }
+    public /* synthetic */ fi5(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public static final Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT < 28) {
-            try {
-                return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-            } catch (NoSuchMethodException unused) {
-                return new Handler(looper);
-            }
+    @Override // gr3
+    public final void dispose() {
+        switch (this.a) {
+            case 0:
+                gi5 gi5Var = (gi5) this.b;
+                gi5Var.c.removeCallbacks((kyb) this.c);
+                return;
+            default:
+                String str = (String) this.b;
+                en7 en7Var = (en7) this.c;
+                synchronized (fn7.b) {
+                    LinkedHashMap linkedHashMap = fn7.c;
+                    fn7 fn7Var = (fn7) linkedHashMap.get(str);
+                    if (fn7Var != null) {
+                        fn7Var.a.remove(en7Var);
+                        if (fn7Var.a.isEmpty()) {
+                            linkedHashMap.remove(str);
+                            fn7Var.stopWatching();
+                        }
+                    }
+                }
+                return;
         }
-        Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
-        invoke.getClass();
-        return (Handler) invoke;
     }
 }

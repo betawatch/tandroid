@@ -1,65 +1,125 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class oq9 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ pq9 b;
-    public final /* synthetic */ qq9 c;
-    public final /* synthetic */ View d;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class oq9 extends MetricAffectingSpan {
+    public final rq9 a;
+    public final int b;
+    public final boolean c;
+    public boolean d;
+    public int e;
 
-    public /* synthetic */ oq9(pq9 pq9Var, qq9 qq9Var, View view) {
-        this.b = pq9Var;
-        this.c = qq9Var;
-        this.d = view;
+    public oq9(rq9 rq9Var, int i, boolean z) {
+        this.a = rq9Var;
+        this.b = i;
+        this.c = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        View view = this.d;
-        qq9 qq9Var = this.c;
-        pq9 pq9Var = this.b;
-        switch (b) {
-            case 0:
-                pq9Var.getClass();
-                if (view != null) {
-                    view.post(new oq9(pq9Var, qq9Var, view));
+    public final void a(TextPaint textPaint) {
+        Typeface p1;
+        int M;
+        int v0;
+        int i = this.b;
+        int i2 = i & 15;
+        if (i2 == 8) {
+            p1 = Typeface.MONOSPACE;
+        } else if (i2 == 11) {
+            p1 = pl.o();
+        } else if (i2 >= 1 && i2 <= 6) {
+            p1 = TLObject.hasFlag(i, 32) ? pl.p1("fonts/rmediumitalic.ttf") : pl.o();
+        } else if (TLObject.hasFlag(i, 256)) {
+            p1 = Typeface.MONOSPACE;
+        } else {
+            boolean hasFlag = TLObject.hasFlag(i, 16);
+            boolean z = TLObject.hasFlag(i, 32) || i2 == 12;
+            p1 = hasFlag ? z ? pl.p1("fonts/rmediumitalic.ttf") : pl.o() : z ? pl.p1("fonts/ritalic.ttf") : null;
+        }
+        if (p1 != null) {
+            textPaint.setTypeface(p1);
+        }
+        int i3 = mka.R0;
+        if (i2 != 14 || !this.d) {
+            switch (i2) {
+                case 1:
+                    M = pl.M(i3 + 4);
                     break;
-                }
-                break;
-            default:
-                if (qq9Var != null) {
-                    pq9Var.getClass();
-                    s87 s87Var = qq9Var.b;
-                    if (s87Var != null) {
-                        s87Var.N0 = true;
-                    }
-                    ArrayList arrayList = qq9Var.n;
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        isb isbVar = (isb) obj;
-                        if (isbVar instanceof pq9) {
-                            ((pq9) isbVar).x.clear();
-                        }
-                    }
+                case 2:
+                    M = pl.M(i3 + 2);
+                    break;
+                case 3:
+                    M = pl.M(i3 + 1);
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                    M = pl.M(i3);
+                    break;
+                case 7:
+                case 13:
+                    M = pl.M(i3 - 2);
+                    break;
+                case 8:
+                    int i4 = i3 - 2;
+                    M = pl.M(Math.max(Math.min(10, i4), i4 - this.e));
+                    break;
+                case 9:
+                case 11:
+                case 12:
+                    M = pl.M(i3 - 2);
+                    break;
+                case 10:
+                    M = pl.M(i3 - 2);
+                    break;
+                case 14:
+                    M = pl.M(Math.max(8, i3 - 2));
+                    break;
+                case 15:
+                    M = pl.M(i3 - 2);
+                    break;
+                default:
+                    M = pl.M(i3);
+                    break;
+            }
+        } else {
+            M = pl.M(i3);
+        }
+        if (TLObject.hasFlag(i, 6144)) {
+            M -= pl.M(4.0f);
+        }
+        textPaint.setTextSize(M);
+        if (!this.c) {
+            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i, 64)), 16, TLObject.hasFlag(i, 128)));
+            if (i2 != 8) {
+                rq9 rq9Var = this.a;
+                if (i2 == 11) {
+                    v0 = wtb.v0(rq9Var.D() ? wtb.Tb : wtb.Nd, rq9Var.D);
+                } else if (i2 == 10) {
+                    v0 = wtb.p1(0.5f, wtb.v0(rq9Var.D() ? wtb.Wc : wtb.Vc, rq9Var.D));
                 } else {
-                    pq9Var.x.clear();
+                    v0 = wtb.v0(rq9Var.D() ? wtb.Wc : wtb.Vc, rq9Var.D);
                 }
-                view.invalidate();
-                break;
+                textPaint.setColor(v0);
+            }
+        }
+        if (TLObject.hasFlag(i, TLObject.FLAG_12)) {
+            textPaint.baselineShift -= pl.M(6.0f);
+        } else if (TLObject.hasFlag(i, 2048)) {
+            textPaint.baselineShift = pl.M(2.0f) + textPaint.baselineShift;
         }
     }
 
-    public /* synthetic */ oq9(pq9 pq9Var, View view, qq9 qq9Var) {
-        this.b = pq9Var;
-        this.d = view;
-        this.c = qq9Var;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
     }
 }

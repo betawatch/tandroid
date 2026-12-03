@@ -1,14 +1,17 @@
 // default package
 
-import android.graphics.Path;
-import android.graphics.RectF;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class or7 extends la9 {
+    public static final or7 c;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class or7 {
-    public byte a;
-    public boolean b;
-    public boolean c;
-    public Path d;
-    public RectF e;
+    static {
+        or7 or7Var = new or7();
+        c = or7Var;
+        or7Var.setStackTrace(la9.b);
+    }
+
+    public static or7 a() {
+        return la9.a ? new or7() : c;
+    }
 }

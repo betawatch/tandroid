@@ -1,16 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class g60 implements wv7 {
+public final class g60 implements xv7 {
     public static final g60 a = new g60();
-    public static final kd4 b = kd4.c("privacyContext");
-    public static final kd4 c = kd4.c("productIdOrigin");
+    public static final ld4 b = ld4.c("clientType");
+    public static final ld4 c = ld4.c("androidClientInfo");
 
-    @Override // o54
+    @Override // p54
     public final void a(Object obj, Object obj2) {
-        xv7 xv7Var = (xv7) obj2;
-        xv7Var.a(b, ((x80) ((rr2) obj)).a);
-        xv7Var.a(c, qr2.a);
+        xk2 xk2Var = (xk2) obj;
+        yv7 yv7Var = (yv7) obj2;
+        ((x80) xk2Var).getClass();
+        yv7Var.a(b, wk2.a);
+        yv7Var.a(c, ((x80) xk2Var).a);
     }
 }

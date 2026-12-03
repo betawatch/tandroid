@@ -1,8 +1,25 @@
 // default package
 
-import android.support.v4.media.session.a;
+import android.content.Context;
+import android.media.session.MediaController;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ws6 extends a {
+public class ws6 {
+    public final MediaController a;
+    public final Object b = new Object();
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final n17 e;
+
+    public ws6(Context context, n17 n17Var) {
+        this.e = n17Var;
+        MediaController mediaController = new MediaController(context, n17Var.b);
+        this.a = mediaController;
+        if (n17Var.a() == null) {
+            mediaController.sendCommand("android.support.v4.media.session.command.GET_EXTRA_BINDER", null, new o33(this));
+        }
+    }
 }

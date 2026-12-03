@@ -1,41 +1,22 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hz implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sz b;
+public final /* synthetic */ class hz implements ta4, yz2 {
+    public final /* synthetic */ tz a;
 
-    public /* synthetic */ hz(sz szVar, byte b) {
-        this.a = b;
-        this.b = szVar;
+    @Override // ta4
+    public final void D(int i, float f, float f2, ua4 ua4Var) {
+        this.a.Z0();
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        sz szVar = this.b;
-        switch (b) {
-            case 0:
-                szVar.dismiss();
-                break;
-            case 1:
-                int value = szVar.T1.getValue();
-                int e = (int) szVar.c2.e();
-                if (value >= e) {
-                    szVar.W0(value);
-                    break;
-                } else {
-                    ol.A3(szVar.R1);
-                    z00.v(of6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new b41(szVar.c, szVar.H0), R.raw.info, 36);
-                    break;
-                }
-            default:
-                szVar.T1.setValueAnimated((int) szVar.c2.e());
-                break;
-        }
+    @Override // yz2
+    public final void k(long j) {
+        tz tzVar = this.a;
+        tzVar.a1(j, tzVar.n2);
+    }
+
+    @Override // ta4
+    public final void G(float f, int i) {
     }
 }

@@ -1,6 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.content.SharedPreferences;
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class fl4 {
+    public final ae1 a;
+
+    public fl4(ae1 ae1Var) {
+        this.a = ae1Var;
+    }
+
+    public final void a() {
+        ae1 ae1Var = this.a;
+        Boolean bool = Boolean.TRUE;
+        p83 p83Var = (p83) ae1Var.b;
+        synchronized (p83Var) {
+            p83Var.f = false;
+            p83Var.g = bool;
+            SharedPreferences.Editor edit = p83Var.a.edit();
+            edit.putBoolean("firebase_crashlytics_collection_enabled", true);
+            edit.apply();
+            synchronized (p83Var.c) {
+                try {
+                    boolean a = p83Var.a();
+                    boolean z = p83Var.e;
+                    if (a) {
+                        if (!z) {
+                            p83Var.d.trySetResult(null);
+                            p83Var.e = true;
+                        }
+                    } else if (z) {
+                        p83Var.d = new TaskCompletionSource();
+                        p83Var.e = false;
+                    }
+                } finally {
+                }
+            }
+        }
+    }
+
+    public final void b(String str, String str2) {
+        ae1 ae1Var = this.a;
+        ((f23) ((p17) ae1Var.n).b).a(new ex2(ae1Var, str, str2, (byte) 1));
+    }
 }

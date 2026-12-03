@@ -1,70 +1,9 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class mr2 {
-    public final Object a;
-    public final rb1 b;
-    public final bv4 c;
-    public final Object d;
-    public final Throwable e;
-
-    public /* synthetic */ mr2(Object obj, rb1 rb1Var, bv4 bv4Var, CancellationException cancellationException, int i) {
-        this(obj, (i & 2) != 0 ? null : rb1Var, (i & 4) != 0 ? null : bv4Var, (Object) null, (i & 16) != 0 ? null : cancellationException);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r8v2, types: [java.lang.Throwable] */
-    public static mr2 a(mr2 mr2Var, rb1 rb1Var, CancellationException cancellationException, int i) {
-        Object obj = mr2Var.a;
-        if ((i & 2) != 0) {
-            rb1Var = mr2Var.b;
-        }
-        rb1 rb1Var2 = rb1Var;
-        bv4 bv4Var = mr2Var.c;
-        Object obj2 = mr2Var.d;
-        CancellationException cancellationException2 = cancellationException;
-        if ((i & 16) != 0) {
-            cancellationException2 = mr2Var.e;
-        }
-        return new mr2(obj, rb1Var2, bv4Var, obj2, cancellationException2);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof mr2)) {
-            return false;
-        }
-        mr2 mr2Var = (mr2) obj;
-        return ov5.a(this.a, mr2Var.a) && ov5.a(this.b, mr2Var.b) && ov5.a(this.c, mr2Var.c) && ov5.a(this.d, mr2Var.d) && ov5.a(this.e, mr2Var.e);
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = (obj == null ? 0 : obj.hashCode()) * 31;
-        rb1 rb1Var = this.b;
-        int hashCode2 = (hashCode + (rb1Var == null ? 0 : rb1Var.hashCode())) * 31;
-        bv4 bv4Var = this.c;
-        int hashCode3 = (hashCode2 + (bv4Var == null ? 0 : bv4Var.hashCode())) * 31;
-        Object obj2 = this.d;
-        int hashCode4 = (hashCode3 + (obj2 == null ? 0 : obj2.hashCode())) * 31;
-        Throwable th = this.e;
-        return hashCode4 + (th != null ? th.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "CompletedContinuation(result=" + this.a + ", cancelHandler=" + this.b + ", onCancellation=" + this.c + ", idempotentResume=" + this.d + ", cancelCause=" + this.e + ')';
-    }
-
-    public mr2(Object obj, rb1 rb1Var, bv4 bv4Var, Object obj2, Throwable th) {
-        this.a = obj;
-        this.b = rb1Var;
-        this.c = bv4Var;
-        this.d = obj2;
-        this.e = th;
+public final class mr2 extends qz5 implements lr2 {
+    public final boolean P(Throwable th) {
+        return B(new pr2(th, false));
     }
 }

@@ -1,166 +1,211 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.content.res.Resources;
-import android.os.StatFs;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ix1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ix1(Object obj, int i, byte b) {
+    public /* synthetic */ ix1(ChatActivityEnterView chatActivityEnterView, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = i;
+        this.b = chatActivityEnterView;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x007a  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0083  */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        int i;
-        File A;
-        boolean z;
-        NativeByteBuffer byteBufferValue;
         byte b = this.a;
-        byte b2 = 2;
-        byte b3 = 1;
-        byte b4 = this.b;
-        Object obj = this.c;
+        byte b2 = 1;
+        ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                int i2 = ChatActivityEnterView.Y7;
-                if (b4 == 0) {
-                    chatActivityEnterView.p3 = 0;
-                }
-                chatActivityEnterView.W0 = null;
-                oz1 oz1Var = chatActivityEnterView.V0;
-                if (oz1Var != null) {
-                    if (chatActivityEnterView.J7 == null) {
-                        oz1Var.setTranslationY(0.0f);
-                    }
-                    chatActivityEnterView.V0.setVisibility(8);
-                    chatActivityEnterView.c2.removeView(chatActivityEnterView.V0);
-                    if (chatActivityEnterView.v4) {
-                        chatActivityEnterView.v4 = false;
-                        chatActivityEnterView.V0 = null;
-                    }
-                }
-                zz1 zz1Var = chatActivityEnterView.O3;
-                if (zz1Var != null) {
-                    zz1Var.n(0.0f);
+                int i = ChatActivityEnterView.Y7;
+                a02 a02Var = chatActivityEnterView.O3;
+                if (a02Var != null) {
+                    a02Var.n(0.0f);
                 }
                 chatActivityEnterView.requestLayout();
                 break;
             case 1:
-                dd5 dd5Var = (dd5) obj;
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    sharedInstance.setAudioOutput(b4);
-                    dd5Var.j5 = Integer.valueOf(b4);
-                }
-                b41 b41Var = new b41(dd5Var.E, new v73());
-                Resources resources = dd5Var.getContext().getResources();
-                if (b4 == 2) {
-                    i = R.drawable.msg_voice_bluetooth;
-                } else if (b4 == 0) {
-                    i = R.drawable.msg_voice_speaker;
-                } else {
-                    VoIPService sharedInstance2 = VoIPService.getSharedInstance();
-                    i = (sharedInstance2 == null || !sharedInstance2.isHeadsetPlugged()) ? R.drawable.msg_voice_phone : R.drawable.msg_voice_headphones;
-                }
-                b41Var.M(resources.getDrawable(i).mutate(), dd5.S0(b4)).k(dd5Var.a1());
+            case 23:
+                chatActivityEnterView.p2();
                 break;
             case 2:
-                LaunchActivity launchActivity = (LaunchActivity) obj;
-                String str = LaunchActivity.C1;
-                if (xgc.h(launchActivity.P).o()) {
-                    try {
-                        SharedPreferences e1 = yg7.e1();
-                        if ((((b4 == 2 || b4 == 1) && Math.abs(launchActivity.x1 - System.currentTimeMillis()) > 240000) || Math.abs(e1.getLong("last_space_check", 0L) - System.currentTimeMillis()) >= 259200000) && (A = pe4.A(4)) != null) {
-                            StatFs statFs = new StatFs(A.getAbsolutePath());
-                            long availableBlocksLong = statFs.getAvailableBlocksLong() * statFs.getBlockSizeLong();
-                            if (b4 > 0) {
-                                launchActivity.x1 = System.currentTimeMillis();
-                            } else if (availableBlocksLong < 52428800) {
-                            }
-                            e1.edit().putLong("last_space_check", System.currentTimeMillis()).commit();
-                            ol.d3(new o36(launchActivity, b2));
-                            break;
-                        }
-                    } catch (Throwable unused) {
-                        return;
-                    }
-                }
+                int i2 = ChatActivityEnterView.Y7;
+                pl.D2(chatActivityEnterView.O);
                 break;
             case 3:
-                ug6 ug6Var = (ug6) obj;
-                ug6Var.V.g1(0, -ol.M(b4));
-                ug6Var.N0(false);
+                int i3 = ChatActivityEnterView.Y7;
+                if (!chatActivityEnterView.Y2 && !chatActivityEnterView.N2 && chatActivityEnterView.Q3 != null) {
+                    chatActivityEnterView.D0().t();
+                    break;
+                }
                 break;
             case 4:
-                MediaController mediaController = (MediaController) obj;
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                ds7.f(mediaController.i1).k(ds7.n2, Integer.valueOf(mediaController.h1), Integer.valueOf(b4 == 2 ? 1 : 0));
+                int i4 = ChatActivityEnterView.Y7;
+                chatActivityEnterView.a4 = false;
+                chatActivityEnterView.o1();
+                break;
+            case 5:
+                int i5 = ChatActivityEnterView.Y7;
+                c41.b0(chatActivityEnterView.E3).T(qf6.M0(2131752684, null)).j();
+                break;
+            case 6:
+                int i6 = ChatActivityEnterView.Y7;
+                if (chatActivityEnterView.l7 != 0 && !chatActivityEnterView.u1()) {
+                    chatActivityEnterView.Q(true);
+                    break;
+                }
+                break;
+            case 7:
+                int i7 = ChatActivityEnterView.Y7;
+                wy1 wy1Var = chatActivityEnterView.F0;
+                if (wy1Var != null) {
+                    wy1Var.setText("");
+                    break;
+                }
+                break;
+            case 8:
+                int i8 = ChatActivityEnterView.Y7;
+                wy1 wy1Var2 = chatActivityEnterView.F0;
+                if (wy1Var2 != null) {
+                    wy1Var2.setText("");
+                }
+                chatActivityEnterView.Q(true);
+                break;
+            case 9:
+                int i9 = ChatActivityEnterView.Y7;
+                cw1 cw1Var = chatActivityEnterView.E3;
+                if (cw1Var == null || cw1Var.isLastFragment()) {
+                    chatActivityEnterView.V();
+                }
+                chatActivityEnterView.j7 = null;
+                break;
+            case 10:
+                int i10 = ChatActivityEnterView.Y7;
+                ua7 ua7Var = chatActivityEnterView.M0;
+                if (ua7Var != null) {
+                    ua7Var.f(false);
+                    chatActivityEnterView.M0 = null;
+                }
+                pl.f3(new pw1(chatActivityEnterView, b2), 120L);
+                break;
+            case 11:
+                int i11 = ChatActivityEnterView.Y7;
+                rj.I(chatActivityEnterView.D3, chatActivityEnterView.E3.a(), new iy1(chatActivityEnterView), chatActivityEnterView.K4);
+                break;
+            case 12:
+                int i12 = ChatActivityEnterView.Y7;
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                chatActivityEnterView2.E1(true, 2147483646, 0, 0L, true);
+                ua7 ua7Var2 = chatActivityEnterView2.M0;
+                if (ua7Var2 != null) {
+                    ua7Var2.f(false);
+                    chatActivityEnterView2.M0 = null;
+                    break;
+                }
+                break;
+            case 13:
+                int i13 = ChatActivityEnterView.Y7;
+                ua7 ua7Var3 = chatActivityEnterView.M0;
+                if (ua7Var3 != null) {
+                    ua7Var3.f(false);
+                    chatActivityEnterView.M0 = null;
+                }
+                pl.f3(new pw1(chatActivityEnterView, (byte) 6), 600L);
+                break;
+            case 14:
+                int i14 = ChatActivityEnterView.Y7;
+                ua7 ua7Var4 = chatActivityEnterView.M0;
+                if (ua7Var4 != null) {
+                    ua7Var4.f(false);
+                    chatActivityEnterView.M0 = null;
+                }
+                nc.e(chatActivityEnterView.R, chatActivityEnterView.l(), null);
+                chatActivityEnterView.p2();
+                pl.f3(new pw1(chatActivityEnterView, (byte) 2), 320L);
+                break;
+            case 15:
+                int i15 = ChatActivityEnterView.Y7;
+                cw1 cw1Var2 = chatActivityEnterView.E3;
+                TL_iv.RichMessage richMessage = chatActivityEnterView.t2;
+                if (richMessage != null && chatActivityEnterView.F0 != null && cw1Var2 != null) {
+                    ah7.s1(chatActivityEnterView.R);
+                    boolean z = e21.a;
+                    hm9 hm9Var = new hm9(richMessage);
+                    hm9Var.e = true;
+                    hm9Var.setResourceProvider(chatActivityEnterView.K4);
+                    hm9Var.K = cw1Var2;
+                    hm9Var.s = cw1Var2.U;
+                    hm9Var.w = cw1Var2.a0;
+                    hm9Var.M = new ix1(chatActivityEnterView, (byte) 21);
+                    hm9Var.L = new ix1(chatActivityEnterView, (byte) 22);
+                    cw1Var2.presentFragment(hm9Var);
+                    break;
+                }
+                break;
+            case 16:
+                int i16 = ChatActivityEnterView.Y7;
+                cw1 cw1Var3 = chatActivityEnterView.E3;
+                if (cw1Var3 != null) {
+                    cw1Var3.showDialog(new dq8((e) cw1Var3, 43, true));
+                    break;
+                }
+                break;
+            case 17:
+                int i17 = ChatActivityEnterView.Y7;
+                if (!chatActivityEnterView.N2 && !chatActivityEnterView.u3) {
+                    chatActivityEnterView.Q(true);
+                    break;
+                }
+                break;
+            case 18:
+                int i18 = ChatActivityEnterView.Y7;
+                chatActivityEnterView.m2(true, true);
+                chatActivityEnterView.W = null;
+                break;
+            case 19:
+                int i19 = ChatActivityEnterView.Y7;
+                chatActivityEnterView.r1();
+                break;
+            case 20:
+                int i20 = ChatActivityEnterView.Y7;
+                chatActivityEnterView.z0(false);
+                break;
+            case 21:
+                int i21 = ChatActivityEnterView.Y7;
+                wy1 wy1Var3 = chatActivityEnterView.F0;
+                if (wy1Var3 != null) {
+                    wy1Var3.setText("");
+                    break;
+                }
+                break;
+            case 22:
+                int i22 = ChatActivityEnterView.Y7;
+                wy1 wy1Var4 = chatActivityEnterView.F0;
+                if (wy1Var4 != null) {
+                    wy1Var4.setText("");
+                }
+                chatActivityEnterView.Q(true);
+                break;
+            case 24:
+                int i23 = ChatActivityEnterView.Y7;
+                chatActivityEnterView.removeView(chatActivityEnterView.M);
+                break;
+            case 25:
+                int i24 = ChatActivityEnterView.Y7;
+                chatActivityEnterView.I();
+                break;
+            case 26:
+                int i25 = ChatActivityEnterView.Y7;
+                chatActivityEnterView.m();
                 break;
             default:
-                gw6 gw6Var = (gw6) obj;
-                try {
-                    SQLiteCursor queryFinalized = gw6Var.getMessagesStorage().b.queryFinalized("SELECT data FROM emoji_statuses WHERE type = " + ((int) b4) + " LIMIT 1", new Object[0]);
-                    if (!queryFinalized.next() || queryFinalized.getColumnCount() <= 0 || queryFinalized.isNull(0) || (byteBufferValue = queryFinalized.byteBufferValue(0)) == null) {
-                        z = false;
-                    } else {
-                        TL_account.EmojiStatuses TLdeserialize = TL_account.EmojiStatuses.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                        if (TLdeserialize instanceof TL_account.TL_emojiStatuses) {
-                            gw6Var.E0[b4] = TLdeserialize.hash;
-                            gw6Var.F0[b4] = TLdeserialize.statuses;
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        try {
-                            byteBufferValue.reuse();
-                        } catch (Exception e) {
-                            e = e;
-                            ue4.g(e, true);
-                            gw6Var.H0[b4] = true;
-                            gw6Var.I0[b4] = false;
-                            if (!z) {
-                            }
-                        }
-                    }
-                    queryFinalized.dispose();
-                } catch (Exception e2) {
-                    e = e2;
-                    z = false;
-                }
-                gw6Var.H0[b4] = true;
-                gw6Var.I0[b4] = false;
-                if (!z) {
-                    ol.d3(new ft6(gw6Var, b3));
-                    break;
-                } else {
-                    gw6Var.N(b4, false);
-                    break;
-                }
+                int i26 = ChatActivityEnterView.Y7;
+                chatActivityEnterView.s0();
                 break;
         }
     }

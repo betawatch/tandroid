@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.Set;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class vtd extends sad implements Set, j$.util.Set {
     public static final /* synthetic */ int r = 0;
@@ -28,7 +28,7 @@ public abstract class vtd extends sad implements Set, j$.util.Set {
         for (int i5 = 0; i5 < i; i5++) {
             Object obj2 = objArr[i5];
             if (obj2 == null) {
-                g7d.j(cn9.k(i5, "at index "));
+                h7d.j(ep9.j(i5, "at index "));
                 return null;
             }
             int hashCode = obj2.hashCode();
@@ -75,7 +75,7 @@ public abstract class vtd extends sad implements Set, j$.util.Set {
         if (max < 1073741824) {
             return TLObject.FLAG_30;
         }
-        nf6.i("collection too large");
+        pf6.i("collection too large");
         return 0;
     }
 

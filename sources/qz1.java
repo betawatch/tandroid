@@ -1,299 +1,53 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class qz1 implements gi8 {
-    public boolean a;
-    public final /* synthetic */ Object b;
+public final /* synthetic */ class qz1 implements pj, nd {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
-    public final /* synthetic */ ks6 d;
-    public final /* synthetic */ sz1 e;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public qz1(sz1 sz1Var, Object obj, Object obj2, ks6 ks6Var) {
-        this.e = sz1Var;
-        this.b = obj;
-        this.c = obj2;
-        this.d = ks6Var;
+    public /* synthetic */ qz1(tz1 tz1Var, View view, Object obj, String str, Object obj2, ms6 ms6Var, boolean z) {
+        this.c = tz1Var;
+        this.d = view;
+        this.e = obj;
+        this.a = str;
+        this.f = obj2;
+        this.h = ms6Var;
+        this.b = z;
     }
 
-    @Override // gi8
-    public final CharSequence B(int i) {
-        return null;
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        sh2 sh2Var = (sh2) this.c;
+        TLRPC.User user = (TLRPC.User) this.d;
+        TLObject tLObject = (TLObject) this.e;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.f;
+        TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) this.h;
+        sh2Var.getClass();
+        sh2Var.x0(user.id, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, sh2Var.e1 == 1 ? 0 : 1, false);
     }
 
-    @Override // gi8
-    public final int D(int i, okc okcVar) {
-        return 0;
+    @Override // pj
+    public final void y(int i, int i2, boolean z) {
+        ((tz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (ms6) this.h, this.b);
     }
 
-    @Override // gi8
-    public final void E(boolean z) {
-        this.a = z;
-    }
-
-    @Override // gi8
-    public final int G() {
-        return 0;
-    }
-
-    @Override // gi8
-    public final boolean H() {
-        return true;
-    }
-
-    @Override // gi8
-    public final boolean J() {
-        return false;
-    }
-
-    @Override // gi8
-    public final boolean K() {
-        return false;
-    }
-
-    @Override // gi8
-    public final void L(int i, okc okcVar, boolean z, int i2, int i3, boolean z2) {
-        this.e.B(null, this.b, null, this.c, z, i2, i3, this.d, this.a);
-    }
-
-    @Override // gi8
-    public final hi8 M(s87 s87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return null;
-    }
-
-    @Override // gi8
-    public final boolean N() {
-        return true;
-    }
-
-    @Override // gi8
-    public final boolean O() {
-        return false;
-    }
-
-    @Override // gi8
-    public final boolean P() {
-        return false;
-    }
-
-    @Override // gi8
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override // gi8
-    public final int R(Object obj) {
-        return 0;
-    }
-
-    @Override // gi8
-    public final int S(int i) {
-        return 0;
-    }
-
-    @Override // gi8
-    public final boolean T() {
-        return false;
-    }
-
-    @Override // gi8
-    public final boolean U() {
-        return true;
-    }
-
-    @Override // gi8
-    public final s87 V() {
-        return null;
-    }
-
-    @Override // gi8
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // gi8
-    public final boolean a0() {
-        return false;
-    }
-
-    @Override // gi8
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // gi8
-    public final String c0() {
-        return "";
-    }
-
-    @Override // gi8
-    public final ArrayList d() {
-        return null;
-    }
-
-    @Override // gi8
-    public final CharSequence d0(int i) {
-        return null;
-    }
-
-    @Override // gi8
-    public final void e() {
-        jc1 jc1Var;
-        tc1 d0 = PhotoViewer.r0().d0();
-        if (d0 == null || (jc1Var = d0.f) == null) {
-            return;
-        }
-        gw3 gw3Var = jc1Var.a;
-        gw3Var.requestFocus();
-        mw3 mw3Var = jc1Var.Q;
-        if (mw3Var != null) {
-            ((w22) ((rfd) mw3Var).a).v(gw3Var);
-        } else {
-            ol.F3(gw3Var);
-        }
-    }
-
-    @Override // gi8
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // gi8
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // gi8
-    public final fr5 k(int i) {
-        return null;
-    }
-
-    @Override // gi8
-    public final boolean l() {
-        return true;
-    }
-
-    @Override // gi8
-    public final boolean o() {
-        return false;
-    }
-
-    @Override // gi8
-    public final boolean p() {
-        return false;
-    }
-
-    @Override // gi8
-    public final boolean q() {
-        return false;
-    }
-
-    @Override // gi8
-    public final boolean s() {
-        return true;
-    }
-
-    @Override // gi8
-    public final boolean t() {
-        return false;
-    }
-
-    @Override // gi8
-    public final HashMap u() {
-        return null;
-    }
-
-    @Override // gi8
-    public final boolean v() {
-        return false;
-    }
-
-    @Override // gi8
-    public final boolean w(int i) {
-        return false;
-    }
-
-    @Override // gi8
-    public final int x() {
-        return 0;
-    }
-
-    @Override // gi8
-    public final boolean y() {
-        return true;
-    }
-
-    @Override // gi8
-    public final boolean z() {
-        return this.a;
-    }
-
-    @Override // gi8
-    public final void A(int i) {
-    }
-
-    @Override // gi8
-    public final void C() {
-    }
-
-    @Override // gi8
-    public final void F() {
-    }
-
-    @Override // gi8
-    public final void I() {
-    }
-
-    @Override // gi8
-    public final void W() {
-    }
-
-    @Override // gi8
-    public final void X(int i) {
-    }
-
-    @Override // gi8
-    public final void Y(bw1 bw1Var) {
-    }
-
-    @Override // gi8
-    public final void Z(int i) {
-    }
-
-    @Override // gi8
-    public final void b0(int i) {
-    }
-
-    @Override // gi8
-    public final void c(okc okcVar) {
-    }
-
-    @Override // gi8
-    public final void f(CharSequence charSequence) {
-    }
-
-    @Override // gi8
-    public final void j() {
-    }
-
-    @Override // gi8
-    public final void m() {
-    }
-
-    @Override // gi8
-    public final void n() {
-    }
-
-    @Override // gi8
-    public final void r() {
-    }
-
-    @Override // gi8
-    public final void g(String str, String str2, boolean z) {
+    public /* synthetic */ qz1(sh2 sh2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
+        this.c = sh2Var;
+        this.d = user;
+        this.e = tLObject;
+        this.f = tL_chatAdminRights;
+        this.h = tL_chatBannedRights;
+        this.a = str;
+        this.b = z;
     }
 }

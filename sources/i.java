@@ -3,32 +3,32 @@
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class i implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b41 b;
+    public final /* synthetic */ c41 b;
 
-    public /* synthetic */ i(b41 b41Var, byte b) {
+    public /* synthetic */ i(c41 c41Var, byte b) {
         this.a = b;
-        this.b = b41Var;
+        this.b = c41Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        b41 b41Var = this.b;
+        c41 c41Var = this.b;
         switch (b) {
             case 0:
-                new cq8(42, b41Var.c, b41Var.X()).show();
+                new dq8(42, c41Var.c, c41Var.X()).show();
                 break;
             default:
                 if (LaunchActivity.S() != null) {
-                    if (b41Var == null) {
-                        b41Var = b41.b0(LaunchActivity.S());
+                    if (c41Var == null) {
+                        c41Var = c41.b0(LaunchActivity.S());
                     }
-                    if (b41Var != null) {
-                        t31 I = b41Var.I(R.raw.msg_antispam, of6.M0(2131745936, null), of6.M0(2131745899, null));
+                    if (c41Var != null) {
+                        u31 I = c41Var.I(R.raw.msg_antispam, qf6.M0(2131745934, null), qf6.M0(2131745897, null));
                         I.j = 5000;
                         I.j();
                         break;

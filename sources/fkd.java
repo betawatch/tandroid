@@ -4,7 +4,7 @@ import j$.util.Objects;
 import java.util.Arrays;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class fkd extends pid {
     public static final fkd n = new fkd(null, new Object[0], 0);
@@ -31,7 +31,7 @@ public final class fkd extends pid {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static fkd c(int i, Object[] objArr, wp wpVar) {
+    public static fkd c(int i, Object[] objArr, xp xpVar) {
         int i2;
         boolean z;
         int i3;
@@ -68,7 +68,7 @@ public final class fkd extends pid {
         } else {
             i2 = TLObject.FLAG_30;
             if (max >= 1073741824) {
-                nf6.i("collection too large");
+                pf6.i("collection too large");
                 return null;
             }
         }
@@ -134,10 +134,10 @@ public final class fkd extends pid {
                     if (z3) {
                         Object[] objArr3 = (Object[]) obj;
                         fid fidVar = (fid) objArr3[c];
-                        if (wpVar == null) {
+                        if (xpVar == null) {
                             throw fidVar.a();
                         }
-                        wpVar.d = fidVar;
+                        xpVar.d = fidVar;
                         Object obj7 = objArr3[r16];
                         int intValue = ((Integer) objArr3[i3]).intValue();
                         objArr2 = Arrays.copyOf(objArr2, intValue << 1);

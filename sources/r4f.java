@@ -10,15 +10,15 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public abstract class r4f {
-    public static bu9 a(File file, mt9 mt9Var, long j, long j2, boolean z, au9 au9Var) {
+    public static cu9 a(File file, nt9 nt9Var, long j, long j2, boolean z, bu9 bu9Var) {
         long j3;
         long j4;
         String str;
         String str2;
-        mt9 mt9Var2 = mt9Var;
+        nt9 nt9Var2 = nt9Var;
         long max = Math.max(0L, j * 1000);
         long max2 = Math.max(max, j2 * 1000);
         MediaExtractor mediaExtractor = new MediaExtractor();
@@ -32,12 +32,12 @@ public abstract class r4f {
             MediaFormat trackFormat = mediaExtractor.getTrackFormat(d);
             MediaFormat trackFormat2 = z ? mediaExtractor.getTrackFormat(d2) : null;
             mediaExtractor.release();
-            int i = au9Var.c;
-            synchronized (mt9Var) {
-                mt9Var2.t = i;
+            int i = bu9Var.c;
+            synchronized (nt9Var) {
+                nt9Var2.t = i;
             }
             if (trackFormat2 != null) {
-                mt9Var2.n(trackFormat2, false);
+                nt9Var2.n(trackFormat2, false);
             }
             mediaExtractor = new MediaExtractor();
             try {
@@ -73,39 +73,39 @@ public abstract class r4f {
                 long j6 = jArr[0];
                 long j7 = jArr[1];
                 if (j6 == Long.MIN_VALUE) {
-                    xt3.e("Trim range has no video sync sample");
+                    yt3.e("Trim range has no video sync sample");
                     return null;
                 }
                 if (j6 == max) {
-                    mt9Var2.n(trackFormat, true);
-                    b(file, mt9Var2, max, max, max2);
+                    nt9Var2.n(trackFormat, true);
+                    b(file, nt9Var2, max, max, max2);
                     str2 = "copy";
                     j4 = 0;
                 } else {
                     long min = Math.min(j7, max2);
-                    xs9 xs9Var = new xs9((byte) 2);
+                    ys9 ys9Var = new ys9((byte) 2);
                     j4 = 0;
-                    t4f.c(file, j6, max, min, au9Var.a, au9Var.b, au9Var.c, xs9Var);
-                    if (((MediaFormat) xs9Var.d) == null || ((ArrayList) xs9Var.b).isEmpty()) {
-                        xt3.e("Re-encoded trim start produced no frames");
+                    t4f.c(file, j6, max, min, bu9Var.a, bu9Var.b, bu9Var.c, ys9Var);
+                    if (((MediaFormat) ys9Var.d) == null || ((ArrayList) ys9Var.b).isEmpty()) {
+                        yt3.e("Re-encoded trim start produced no frames");
                         return null;
                     }
-                    boolean m = mt9.m(trackFormat, (MediaFormat) xs9Var.d, "csd-0", "csd-1");
+                    boolean m = nt9.m(trackFormat, (MediaFormat) ys9Var.d, "csd-0", "csd-1");
                     if (min >= max2) {
-                        mt9Var2.n(m ? trackFormat : (MediaFormat) xs9Var.d, true);
-                        e(mt9Var2, xs9Var, max);
+                        nt9Var2.n(m ? trackFormat : (MediaFormat) ys9Var.d, true);
+                        e(nt9Var2, ys9Var, max);
                         str2 = "reencode-range-in-gop";
                         max = max;
                     } else {
                         if (m) {
-                            mt9Var2.n(trackFormat, true);
-                            e(mt9Var2, xs9Var, max);
-                            b(file, mt9Var2, j7, max, max2);
+                            nt9Var2.n(trackFormat, true);
+                            e(nt9Var2, ys9Var, max);
+                            b(file, nt9Var2, j7, max, max2);
                             max = max;
                             str = "reencode-head";
                         } else {
                             max = max;
-                            t4f.c(file, j6, max, max2, au9Var.a, au9Var.b, au9Var.c, new oi2(mt9Var2, max, (byte) 6));
+                            t4f.c(file, j6, max, max2, bu9Var.a, bu9Var.b, bu9Var.c, new pi2(nt9Var2, max, (byte) 6));
                             str = "reencode-all";
                         }
                         str2 = str;
@@ -133,24 +133,24 @@ public abstract class r4f {
                                 break;
                             }
                             bufferInfo.set(0, readSampleData, mediaExtractor.getSampleTime(), mediaExtractor.getSampleFlags());
-                            mt9Var2.q(false, allocateDirect, bufferInfo, -max);
+                            nt9Var2.q(false, allocateDirect, bufferInfo, -max);
                             mediaExtractor.advance();
-                            mt9Var2 = mt9Var;
+                            nt9Var2 = nt9Var;
                         }
                     } finally {
                     }
                 }
-                return new bu9(max / 1000, mt9Var.h(), str2);
+                return new cu9(max / 1000, nt9Var.h(), str2);
             } finally {
             }
         } finally {
         }
     }
 
-    public static void b(File file, mt9 mt9Var, long j, long j2, long j3) {
+    public static void b(File file, nt9 nt9Var, long j, long j2, long j3) {
         ByteBuffer byteBuffer;
         MediaCodec.BufferInfo bufferInfo;
-        mt9 mt9Var2;
+        nt9 nt9Var2;
         MediaExtractor mediaExtractor = new MediaExtractor();
         MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
         ByteBuffer allocateDirect = ByteBuffer.allocateDirect(TLObject.FLAG_21);
@@ -176,15 +176,15 @@ public abstract class r4f {
                     bufferInfo2.set(0, readSampleData, sampleTime, mediaExtractor.getSampleFlags());
                     byteBuffer = allocateDirect;
                     bufferInfo = bufferInfo2;
-                    mt9Var2 = mt9Var;
-                    mt9Var2.q(true, byteBuffer, bufferInfo, -j2);
+                    nt9Var2 = nt9Var;
+                    nt9Var2.q(true, byteBuffer, bufferInfo, -j2);
                 } else {
                     byteBuffer = allocateDirect;
                     bufferInfo = bufferInfo2;
-                    mt9Var2 = mt9Var;
+                    nt9Var2 = nt9Var;
                 }
                 mediaExtractor.advance();
-                mt9Var = mt9Var2;
+                nt9Var = nt9Var2;
                 allocateDirect = byteBuffer;
                 bufferInfo2 = bufferInfo;
             }
@@ -219,10 +219,10 @@ public abstract class r4f {
         return -1;
     }
 
-    public static void e(mt9 mt9Var, xs9 xs9Var, long j) {
-        ArrayList arrayList = (ArrayList) xs9Var.b;
+    public static void e(nt9 nt9Var, ys9 ys9Var, long j) {
+        ArrayList arrayList = (ArrayList) ys9Var.b;
         for (int i = 0; i < arrayList.size(); i++) {
-            mt9Var.q(true, (ByteBuffer) arrayList.get(i), (MediaCodec.BufferInfo) ((ArrayList) xs9Var.c).get(i), -j);
+            nt9Var.q(true, (ByteBuffer) arrayList.get(i), (MediaCodec.BufferInfo) ((ArrayList) ys9Var.c).get(i), -j);
         }
     }
 }

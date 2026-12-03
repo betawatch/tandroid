@@ -10,7 +10,7 @@ import android.util.Log;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class lad extends Binder implements IInterface {
     public final /* synthetic */ byte a;
@@ -59,7 +59,7 @@ public abstract class lad extends Binder implements IInterface {
         throw new BadParcelableException(sb.toString());
     }
 
-    public abstract void P(Status status, jt5 jt5Var);
+    public abstract void P(Status status, lt5 lt5Var);
 
     @Override // android.os.IInterface
     public final IBinder asBinder() {
@@ -77,12 +77,12 @@ public abstract class lad extends Binder implements IInterface {
 
     public abstract boolean e(Parcel parcel, int i);
 
-    public abstract void f(Status status, o74 o74Var);
+    public abstract void f(Status status, p74 p74Var);
 
     @Override // android.os.Binder
     public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
         boolean z;
-        uo createFromParcel;
+        vo createFromParcel;
         boolean z2;
         boolean z3;
         boolean z4;
@@ -103,19 +103,19 @@ public abstract class lad extends Binder implements IInterface {
                     int i3 = abd.a;
                     Status createFromParcel2 = parcel.readInt() == 0 ? null : creator.createFromParcel(parcel);
                     nbd createFromParcel3 = parcel.readInt() == 0 ? null : nbd.CREATOR.createFromParcel(parcel);
-                    createFromParcel = parcel.readInt() != 0 ? uo.CREATOR.createFromParcel(parcel) : null;
+                    createFromParcel = parcel.readInt() != 0 ? vo.CREATOR.createFromParcel(parcel) : null;
                     int dataAvail = parcel.dataAvail();
                     if (dataAvail > 0) {
-                        throw new BadParcelableException(cn9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+                        throw new BadParcelableException(ep9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
                     }
                     createFromParcel2.getClass();
                     if (!createFromParcel2.b() || createFromParcel3 == null) {
-                        ji0 ji0Var = kad.l;
-                        Log.w(ji0Var.b, ji0Var.b("Failed to get verification support info. Status: " + createFromParcel2, new Object[0]));
+                        ki0 ki0Var = kad.l;
+                        Log.w(ki0Var.b, ki0Var.b("Failed to get verification support info. Status: " + createFromParcel2, new Object[0]));
                     } else {
-                        ji0 ji0Var2 = kad.l;
-                        Log.i(ji0Var2.b, ji0Var2.b("Verification support info received.", new Object[0]));
-                        ji0Var2.a("result: " + createFromParcel3, new Object[0]);
+                        ki0 ki0Var2 = kad.l;
+                        Log.i(ki0Var2.b, ki0Var2.b("Verification support info received.", new Object[0]));
+                        ki0Var2.a("result: " + createFromParcel3, new Object[0]);
                     }
                     p6f.a(createFromParcel2, createFromParcel3, fcdVar.b);
                     return true;
@@ -125,25 +125,25 @@ public abstract class lad extends Binder implements IInterface {
                     int i4 = abd.a;
                     Status createFromParcel4 = parcel.readInt() == 0 ? null : creator2.createFromParcel(parcel);
                     fbd createFromParcel5 = parcel.readInt() == 0 ? null : fbd.CREATOR.createFromParcel(parcel);
-                    createFromParcel = parcel.readInt() != 0 ? uo.CREATOR.createFromParcel(parcel) : null;
+                    createFromParcel = parcel.readInt() != 0 ? vo.CREATOR.createFromParcel(parcel) : null;
                     int dataAvail2 = parcel.dataAvail();
                     if (dataAvail2 > 0) {
-                        throw new BadParcelableException(cn9.k(dataAvail2, "Parcel data not fully consumed, unread size: "));
+                        throw new BadParcelableException(ep9.j(dataAvail2, "Parcel data not fully consumed, unread size: "));
                     }
                     createFromParcel4.getClass();
-                    g7d.b();
+                    h7d.b();
                 } else if (i == 5) {
                     Parcelable.Creator<Status> creator3 = Status.CREATOR;
                     int i5 = abd.a;
                     Status createFromParcel6 = parcel.readInt() == 0 ? null : creator3.createFromParcel(parcel);
                     rbd createFromParcel7 = parcel.readInt() == 0 ? null : rbd.CREATOR.createFromParcel(parcel);
-                    createFromParcel = parcel.readInt() != 0 ? uo.CREATOR.createFromParcel(parcel) : null;
+                    createFromParcel = parcel.readInt() != 0 ? vo.CREATOR.createFromParcel(parcel) : null;
                     int dataAvail3 = parcel.dataAvail();
                     if (dataAvail3 > 0) {
-                        throw new BadParcelableException(cn9.k(dataAvail3, "Parcel data not fully consumed, unread size: "));
+                        throw new BadParcelableException(ep9.j(dataAvail3, "Parcel data not fully consumed, unread size: "));
                     }
                     createFromParcel6.getClass();
-                    g7d.b();
+                    h7d.b();
                 }
                 return false;
             case 1:
@@ -174,7 +174,7 @@ public abstract class lad extends Binder implements IInterface {
                 int i6 = mkd.a;
                 int dataAvail4 = parcel.dataAvail();
                 if (dataAvail4 > 0) {
-                    throw new BadParcelableException(cn9.k(dataAvail4, "Parcel data not fully consumed, unread size: "));
+                    throw new BadParcelableException(ep9.j(dataAvail4, "Parcel data not fully consumed, unread size: "));
                 }
                 etdVar.b.a(Integer.valueOf(readInt));
                 return true;
@@ -201,30 +201,30 @@ public abstract class lad extends Binder implements IInterface {
                         bteVar.b.a((Status) trd.a(parcel, Status.CREATOR));
                         return true;
                     case 2:
-                        g7d.b();
+                        h7d.b();
                         break;
                     case 3:
                         parcel.readLong();
-                        g7d.b();
+                        h7d.b();
                         break;
                     case 4:
-                        g7d.b();
+                        h7d.b();
                         break;
                     case 5:
                         parcel.readLong();
-                        g7d.b();
+                        h7d.b();
                         break;
                     case 6:
-                        g7d.b();
+                        h7d.b();
                         break;
                     case 7:
-                        g7d.b();
+                        h7d.b();
                         break;
                     case 8:
-                        g7d.b();
+                        h7d.b();
                         break;
                     case 9:
-                        g7d.b();
+                        h7d.b();
                         break;
                 }
                 return false;
@@ -245,18 +245,18 @@ public abstract class lad extends Binder implements IInterface {
                 if (z3) {
                     return true;
                 }
-                mv5 mv5Var = (mv5) this;
-                TaskCompletionSource taskCompletionSource = mv5Var.c;
-                byte b = mv5Var.b;
+                ov5 ov5Var = (ov5) this;
+                TaskCompletionSource taskCompletionSource = ov5Var.c;
+                byte b = ov5Var.b;
                 switch (i) {
                     case 1:
                         Status status = (Status) zrd.a(parcel, Status.CREATOR);
-                        ob8 ob8Var = (ob8) zrd.a(parcel, ob8.CREATOR);
+                        pb8 pb8Var = (pb8) zrd.a(parcel, pb8.CREATOR);
                         a(parcel);
                         status.getClass();
                         switch (b) {
                             case 1:
-                                p6f.a(status, ob8Var, taskCompletionSource);
+                                p6f.a(status, pb8Var, taskCompletionSource);
                                 return true;
                             default:
                                 throw new UnsupportedOperationException();
@@ -265,40 +265,40 @@ public abstract class lad extends Binder implements IInterface {
                         Status status2 = (Status) zrd.a(parcel, Status.CREATOR);
                         a(parcel);
                         status2.getClass();
-                        g7d.b();
+                        h7d.b();
                         break;
                     case 3:
                         Status status3 = (Status) zrd.a(parcel, Status.CREATOR);
                         a(parcel);
                         status3.getClass();
-                        g7d.b();
+                        h7d.b();
                         break;
                     case 4:
                         Status status4 = (Status) zrd.a(parcel, Status.CREATOR);
                         a(parcel);
                         status4.getClass();
-                        g7d.b();
+                        h7d.b();
                         break;
                     case 5:
                         Status status5 = (Status) zrd.a(parcel, Status.CREATOR);
                         a(parcel);
                         status5.getClass();
-                        g7d.b();
+                        h7d.b();
                         break;
                     case 6:
                         Status status6 = (Status) zrd.a(parcel, Status.CREATOR);
                         a(parcel);
                         status6.getClass();
-                        g7d.b();
+                        h7d.b();
                         break;
                     case 7:
                         Status status7 = (Status) zrd.a(parcel, Status.CREATOR);
-                        t23 t23Var = (t23) zrd.a(parcel, t23.CREATOR);
+                        u23 u23Var = (u23) zrd.a(parcel, u23.CREATOR);
                         a(parcel);
                         status7.getClass();
                         switch (b) {
                             case 0:
-                                p6f.a(status7, t23Var, taskCompletionSource);
+                                p6f.a(status7, u23Var, taskCompletionSource);
                                 return true;
                             default:
                                 throw new UnsupportedOperationException();
@@ -307,7 +307,7 @@ public abstract class lad extends Binder implements IInterface {
                         Status status8 = (Status) zrd.a(parcel, Status.CREATOR);
                         a(parcel);
                         status8.getClass();
-                        g7d.b();
+                        h7d.b();
                         break;
                     case 9:
                         Status status9 = (Status) zrd.a(parcel, Status.CREATOR);
@@ -323,31 +323,31 @@ public abstract class lad extends Binder implements IInterface {
                         Status status11 = (Status) zrd.a(parcel, Status.CREATOR);
                         a(parcel);
                         status11.getClass();
-                        g7d.b();
+                        h7d.b();
                         break;
                     case 12:
                         Status status12 = (Status) zrd.a(parcel, Status.CREATOR);
                         a(parcel);
                         status12.getClass();
-                        g7d.b();
+                        h7d.b();
                         break;
                     case 13:
                         Status status13 = (Status) zrd.a(parcel, Status.CREATOR);
                         a(parcel);
                         status13.getClass();
-                        g7d.b();
+                        h7d.b();
                         break;
                     case 14:
                         Status status14 = (Status) zrd.a(parcel, Status.CREATOR);
                         a(parcel);
                         status14.getClass();
-                        g7d.b();
+                        h7d.b();
                         break;
                     case 15:
                         Status status15 = (Status) zrd.a(parcel, Status.CREATOR);
                         a(parcel);
                         status15.getClass();
-                        g7d.b();
+                        h7d.b();
                         break;
                 }
                 return false;
@@ -381,27 +381,27 @@ public abstract class lad extends Binder implements IInterface {
                 }
                 if (i == 2) {
                     parcel.readString();
-                    g7d.b();
+                    h7d.b();
                 } else if (i == 3) {
-                    g7d.b();
+                    h7d.b();
                 } else if (i == 4) {
                     parcel.readInt();
-                    g7d.b();
+                    h7d.b();
                 } else if (i == 6) {
-                    g7d.b();
+                    h7d.b();
                 } else if (i == 8) {
-                    g7d.b();
+                    h7d.b();
                 } else if (i == 10) {
                     parcel.readInt();
-                    g7d.b();
+                    h7d.b();
                 } else if (i == 11) {
-                    g7d.b();
+                    h7d.b();
                 } else if (i == 15) {
-                    g7d.b();
+                    h7d.b();
                 } else if (i == 16) {
                     parcel.readString();
                     parcel.readInt();
-                    g7d.b();
+                    h7d.b();
                 }
                 return false;
             case 12:
@@ -419,24 +419,24 @@ public abstract class lad extends Binder implements IInterface {
                 }
                 if (i == 1) {
                     Status status16 = (Status) hsd.a(parcel, Status.CREATOR);
-                    jt5 jt5Var = (jt5) hsd.a(parcel, jt5.CREATOR);
+                    lt5 lt5Var = (lt5) hsd.a(parcel, lt5.CREATOR);
                     int dataAvail5 = parcel.dataAvail();
                     if (dataAvail5 > 0) {
-                        throw new BadParcelableException(cn9.k(dataAvail5, "Parcel data not fully consumed, unread size: "));
+                        throw new BadParcelableException(ep9.j(dataAvail5, "Parcel data not fully consumed, unread size: "));
                     }
-                    P(status16, jt5Var);
+                    P(status16, lt5Var);
                     return true;
                 }
                 if (i != 2) {
                     return false;
                 }
                 Status status17 = (Status) hsd.a(parcel, Status.CREATOR);
-                o74 o74Var = (o74) hsd.a(parcel, o74.CREATOR);
+                p74 p74Var = (p74) hsd.a(parcel, p74.CREATOR);
                 int dataAvail6 = parcel.dataAvail();
                 if (dataAvail6 > 0) {
-                    throw new BadParcelableException(cn9.k(dataAvail6, "Parcel data not fully consumed, unread size: "));
+                    throw new BadParcelableException(ep9.j(dataAvail6, "Parcel data not fully consumed, unread size: "));
                 }
-                f(status17, o74Var);
+                f(status17, p74Var);
                 return true;
             case 14:
                 if (i <= 16777215) {
@@ -487,8 +487,8 @@ public abstract class lad extends Binder implements IInterface {
                         return true;
                     case 14:
                         Status status19 = (Status) jsd.a(parcel, Status.CREATOR);
-                        t68 t68Var = (t68) jsd.a(parcel, t68.CREATOR);
-                        R(status19, t68Var);
+                        u68 u68Var = (u68) jsd.a(parcel, u68.CREATOR);
+                        R(status19, u68Var);
                         return true;
                     case 15:
                         return true;
@@ -508,7 +508,7 @@ public abstract class lad extends Binder implements IInterface {
     public void Q(Status status, boolean z) {
     }
 
-    public void R(Status status, t68 t68Var) {
+    public void R(Status status, u68 u68Var) {
     }
 
     public void S(int i, boolean z) {

@@ -1,29 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class k31 extends o21 {
-    public float a;
-    public j31 b;
-    public af0 c;
-    public un d;
-    public boolean e;
+public final class k31 extends FrameLayout {
+    public final um a;
+    public final um b;
+    public final Paint c;
+    public final RectF d;
+    public final long e;
+    public final /* synthetic */ l31 f;
 
-    @Override // x21
-    public CharSequence getAccessibilityText() {
-        return this.d.getText();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k31(l31 l31Var, Activity activity) {
+        super(activity);
+        this.f = l31Var;
+        k63 k63Var = k63.h;
+        this.a = new um(320L, this, k63Var);
+        this.b = new um(320L, this, k63Var);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(268435455);
+        paint.setStrokeWidth(pl.M(1.66f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.d = new RectF();
+        this.e = System.currentTimeMillis();
     }
 
-    public void setProgress(float f) {
-        if (this.e != (f < 1.0f)) {
-            this.e = f < 1.0f;
-            this.c.animate().scaleX(this.e ? 0.78f : 1.0f).scaleY(this.e ? 0.78f : 1.0f).setDuration(320L).setInterpolator(j63.h).start();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        l31 l31Var = this.f;
+        float e = this.a.e(false, l31Var.a);
+        float d = this.b.d(l31Var.a >= 1.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float O = width - pl.O(13.0f);
+        float O2 = height - pl.O(13.0f);
+        float O3 = pl.O(13.0f) + width;
+        float O4 = pl.O(13.0f) + height;
+        RectF rectF = this.d;
+        rectF.set(O, O2, O3, O4);
+        float currentTimeMillis = ((System.currentTimeMillis() - this.e) * 0.45f) % 5400.0f;
+        float max = Math.max(0.0f, ((1520.0f * currentTimeMillis) / 5400.0f) - 20.0f);
+        for (int i = 0; i < 4; i++) {
+            ya4 ya4Var = tj2.h;
+            ya4Var.getInterpolation((currentTimeMillis - (i * 1350)) / 667.0f);
+            max += ya4Var.getInterpolation((currentTimeMillis - (r8 + 667)) / 667.0f) * 250.0f;
         }
-        this.a = f;
-        this.b.invalidate();
-    }
-
-    public void setTextColor(int i) {
-        this.d.setTextColor(i);
+        int p1 = wtb.p1((1.0f - d) * 1.0f, -1);
+        Paint paint = this.c;
+        paint.setColor(p1);
+        canvas.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, e) * (-360.0f), false, paint);
+        if (e < 1.0f && d < 1.0f) {
+            invalidate();
+        }
+        super.onDraw(canvas);
     }
 }

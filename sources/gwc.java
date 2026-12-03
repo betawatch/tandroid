@@ -1,18 +1,41 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class gwc {
-    public final /* synthetic */ TL_stars.TL_starGiftUnique a;
-    public final /* synthetic */ TL_wallet.nftItem b;
-    public final /* synthetic */ xwc c;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class gwc extends TextView {
+    public final hqc a;
+    public final /* synthetic */ a75 b;
 
-    public gwc(xwc xwcVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem) {
-        this.c = xwcVar;
-        this.a = tL_starGiftUnique;
-        this.b = nftitem;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gwc(Context context, a75 a75Var) {
+        super(context);
+        this.b = a75Var;
+        this.a = new hqc(this, (byte) 13);
+    }
+
+    public final void a() {
+        hqc hqcVar = this.a;
+        removeCallbacks(hqcVar);
+        int k = this.b.k();
+        setText(k > 0 ? qf6.a0(null, null, 2131742575, a75.a(k)) : qf6.M0(2131742574, null));
+        if (k <= 0 || !isAttachedToWindow()) {
+            return;
+        }
+        postDelayed(hqcVar, 1000L);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        removeCallbacks(this.a);
+        super.onDetachedFromWindow();
     }
 }

@@ -1,41 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class fwc extends TextView {
-    public final hqc a;
-    public final /* synthetic */ y65 b;
+public final class fwc implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ xj5 a;
+    public final /* synthetic */ TL_wallet.walletTransaction[] b;
+    public final /* synthetic */ ewc c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ jic e;
+    public final /* synthetic */ mp7[] f;
+    public final /* synthetic */ String[] h;
+    public final /* synthetic */ boolean[] n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fwc(Context context, y65 y65Var) {
-        super(context);
-        this.b = y65Var;
-        this.a = new hqc(this, (byte) 12);
+    public fwc(xj5 xj5Var, TL_wallet.walletTransaction[] wallettransactionArr, ewc ewcVar, int i, jic jicVar, mp7[] mp7VarArr, String[] strArr, boolean[] zArr) {
+        this.a = xj5Var;
+        this.b = wallettransactionArr;
+        this.c = ewcVar;
+        this.d = i;
+        this.e = jicVar;
+        this.f = mp7VarArr;
+        this.h = strArr;
+        this.n = zArr;
     }
 
-    public final void a() {
-        hqc hqcVar = this.a;
-        removeCallbacks(hqcVar);
-        int k = this.b.k();
-        setText(k > 0 ? of6.a0(null, null, 2131742577, y65.a(k)) : of6.M0(2131742576, null));
-        if (k <= 0 || !isAttachedToWindow()) {
-            return;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.a.a(this.b[0]);
+        ewc ewcVar = this.c;
+        if (ewcVar != null) {
+            int i = this.d;
+            es7.f(i).b(ewcVar, es7.c4);
+            es7.f(i).b(ewcVar, es7.d4);
         }
-        postDelayed(hqcVar, 1000L);
+        jic jicVar = this.e;
+        if (jicVar != null) {
+            this.f[0].n(new tyb((Object) jicVar, (Object) this.h, (Object) this.n, (byte) 27));
+        }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.a);
-        super.onDetachedFromWindow();
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        ewc ewcVar = this.c;
+        if (ewcVar != null) {
+            int i = this.d;
+            es7.f(i).n(ewcVar, es7.c4);
+            es7.f(i).n(ewcVar, es7.d4);
+        }
     }
 }

@@ -1,157 +1,82 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class lna extends kc9 {
-    public final Context c;
-    public final b1a e;
-    public kna f;
-    public final TLRPC.Chat n;
-    public final /* synthetic */ toa s;
-    public ArrayList d = new ArrayList();
-    public int h = 0;
-    public int r = 0;
+public final /* synthetic */ class lna implements b1a, ln6 {
+    public final /* synthetic */ nna a;
 
-    public lna(toa toaVar, Context context) {
-        this.s = toaVar;
-        this.c = context;
-        b1a b1aVar = new b1a(true);
-        this.e = b1aVar;
-        b1aVar.a = new jna(this);
-        this.n = toaVar.G1.f();
+    public /* synthetic */ lna(nna nnaVar) {
+        this.a = nnaVar;
     }
 
-    @Override // rc9
-    public final void A(od9 od9Var) {
-        View view = od9Var.a;
-        if (view instanceof kn6) {
-            ((kn6) view).a();
-        }
-    }
-
-    @Override // kc9
-    public final boolean D(od9 od9Var) {
+    @Override // b1a
+    public final boolean C1(int i) {
         return true;
     }
 
-    public final TLObject E(int i) {
-        b1a b1aVar = this.e;
-        int size = b1aVar.g.size();
-        if (i < 0 || i >= size) {
-            return null;
-        }
-        return (TLObject) b1aVar.g.get(i);
+    @Override // b1a
+    public final bm6 D0() {
+        return null;
     }
 
-    public final void F(String str, boolean z) {
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
+    @Override // ln6
+    public final boolean a(mn6 mn6Var, boolean z) {
+        int intValue = ((Integer) mn6Var.getTag()).intValue();
+        nna nnaVar = this.a;
+        TLObject E = nnaVar.E(intValue);
+        if (!(E instanceof TLRPC.ChannelParticipant)) {
+            return false;
         }
-        this.d.clear();
-        this.e.f(null, null);
-        this.e.g(null, true, false, true, false, ne2.T(this.n) ? this.n.id : 0L, false, 2, 0);
-        f();
-        byte b = 0;
-        int i = 0;
-        while (true) {
-            nna[] nnaVarArr = this.s.n0;
-            if (i >= nnaVarArr.length) {
-                break;
-            }
-            if (nnaVarArr[i].F == 7 && !TextUtils.isEmpty(str)) {
-                this.s.n0[i].w.e(true, z);
-            }
-            i++;
-        }
-        if (TextUtils.isEmpty(str)) {
+        TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
+        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
+        tL_chatChannelParticipant.channelParticipant = channelParticipant;
+        tL_chatChannelParticipant.user_id = u87.C1(channelParticipant.peer);
+        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
+        tL_chatChannelParticipant.date = channelParticipant.date;
+        return nnaVar.s.G1.g(tL_chatChannelParticipant, true, !z, mn6Var);
+    }
+
+    @Override // b1a
+    public final bm6 a1() {
+        return null;
+    }
+
+    @Override // b1a
+    public final void o(int i) {
+        nna nnaVar = this.a;
+        nnaVar.f();
+        if (i != 1) {
             return;
         }
-        uq3 uq3Var = Utilities.g;
-        kna knaVar = new kna(this, str, b);
-        this.f = knaVar;
-        uq3Var.d(knaVar, 300L);
-    }
-
-    @Override // rc9
-    public final int b() {
-        return this.h;
-    }
-
-    @Override // rc9
-    public final int d(int i) {
-        return 22;
-    }
-
-    @Override // rc9
-    public final void f() {
-        int size = this.e.g.size();
-        this.h = size;
-        if (size > 0) {
-            toa toaVar = this.s;
-            if (toaVar.Y0) {
-                nna nnaVar = toaVar.n0[0];
-                if (nnaVar.F == 7 && nnaVar.h.getAdapter() != this) {
-                    toaVar.z1(false);
+        int i2 = nnaVar.r - 1;
+        nnaVar.r = i2;
+        if (i2 != 0) {
+            return;
+        }
+        int i3 = 0;
+        while (true) {
+            uoa uoaVar = nnaVar.s;
+            pna[] pnaVarArr = uoaVar.n0;
+            if (i3 >= pnaVarArr.length) {
+                return;
+            }
+            pna pnaVar = pnaVarArr[i3];
+            if (pnaVar.F == 7) {
+                if (nnaVar.h == 0) {
+                    pnaVar.w.e(false, true);
+                } else {
+                    uoaVar.j(pnaVar.h, 0, null);
                 }
             }
-        }
-        super.f();
-    }
-
-    @Override // rc9
-    public final void t(od9 od9Var, int i) {
-        TLRPC.User X1;
-        SpannableStringBuilder spannableStringBuilder;
-        toa toaVar = this.s;
-        e eVar = toaVar.y1;
-        TLObject E = E(i);
-        if (E instanceof TLRPC.ChannelParticipant) {
-            X1 = eVar.getMessagesController().X1(Long.valueOf(s87.B1(((TLRPC.ChannelParticipant) E).peer)));
-        } else if (!(E instanceof TLRPC.ChatParticipant)) {
-            return;
-        } else {
-            X1 = eVar.getMessagesController().X1(Long.valueOf(((TLRPC.ChatParticipant) E).user_id));
-        }
-        lhc.p(X1);
-        b1a b1aVar = this.e;
-        b1aVar.g.size();
-        String str = b1aVar.n;
-        if (str != null) {
-            String r = lhc.r(X1);
-            spannableStringBuilder = new SpannableStringBuilder(r);
-            int z1 = ol.z1(r, str);
-            if (z1 != -1) {
-                spannableStringBuilder.setSpan(new zq4(wtb.q6, toaVar.I1), z1, str.length() + z1, 33);
-            }
-        } else {
-            spannableStringBuilder = null;
-        }
-        View view = od9Var.a;
-        if (view instanceof kn6) {
-            kn6 kn6Var = (kn6) view;
-            kn6Var.setTag(Integer.valueOf(i));
-            kn6Var.c(X1, spannableStringBuilder, null, false);
+            i3++;
         }
     }
 
-    @Override // rc9
-    public final od9 x(ViewGroup viewGroup, int i) {
-        toa toaVar = this.s;
-        kn6 kn6Var = new kn6(this.c, 9, 5, true, toaVar.I1);
-        uub.h(wtb.d6, toaVar.I1, kn6Var);
-        kn6Var.setDelegate(new jna(this));
-        return new vb9(kn6Var);
+    @Override // b1a
+    public final void X1(ArrayList arrayList) {
     }
 }

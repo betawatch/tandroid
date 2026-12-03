@@ -1,79 +1,491 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.media.MediaMetadataRetriever;
+import android.os.AsyncTask;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final class tmc extends View implements hn4 {
-    public Paint a;
-    public Paint b;
-    public tn c;
-    public boolean d;
-    public tm e;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class tmc extends View {
+    public static final Object U = new Object();
+    public int E;
+    public int F;
+    public int G;
+    public float H;
+    public float I;
+    public boolean J;
+    public Rect K;
+    public Rect L;
+    public int M;
+    public Bitmap N;
+    public final ArrayList O;
+    public boolean P;
+    public rmc Q;
+    Path R;
+    public final Paint S;
+    public boolean T;
+    public long a;
+    public float b;
+    public float c;
+    public final Paint d;
+    public final Paint e;
+    public boolean f;
+    public boolean h;
+    public float n;
+    public MediaMetadataRetriever r;
+    public smc s;
+    public final ArrayList w;
+    public qmc x;
+    public long y;
 
-    public final void a(long j, boolean z) {
-        long j2 = j % 60;
-        long j3 = (j - j2) / 60;
-        StringBuilder sb = new StringBuilder(5);
-        if (j3 < 10) {
-            sb.append('0');
+    public tmc(Context context) {
+        super(context);
+        this.c = 1.0f;
+        Paint paint = new Paint();
+        this.d = paint;
+        Paint paint2 = new Paint();
+        this.e = paint2;
+        this.w = new ArrayList();
+        this.H = 1.0f;
+        this.I = 0.0f;
+        this.O = new ArrayList();
+        Paint paint3 = new Paint(1);
+        this.S = paint3;
+        paint.setColor(2130706432);
+        paint3.setColor(-1);
+        paint3.setStrokeWidth(pl.O(2.0f));
+        paint3.setStyle(Paint.Style.STROKE);
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setColor(wtb.w0(null, wtb.a7, false));
+        this.M = 0;
+        rmc rmcVar = this.Q;
+        if (rmcVar != null) {
+            rmcVar.b();
         }
-        sb.append(j3);
-        sb.append(':');
-        if (j2 < 10) {
-            sb.append('0');
-        }
-        sb.append(j2);
-        this.c.t(sb, z, true);
     }
 
-    public final void b(boolean z, boolean z2) {
-        this.d = z;
-        if (!z2) {
-            this.e.e(true, z ? 1.0f : 0.0f);
+    public final void a(boolean z) {
+        synchronized (U) {
+            try {
+                MediaMetadataRetriever mediaMetadataRetriever = this.r;
+                if (mediaMetadataRetriever != null) {
+                    mediaMetadataRetriever.release();
+                    this.r = null;
+                }
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
         }
-        invalidate();
+        if (z) {
+            int i = 0;
+            if (this.O.isEmpty()) {
+                while (i < this.w.size()) {
+                    Bitmap bitmap = (Bitmap) this.w.get(i);
+                    if (bitmap != null) {
+                        bitmap.recycle();
+                    }
+                    i++;
+                }
+            } else {
+                while (i < this.O.size()) {
+                    Bitmap bitmap2 = (Bitmap) this.O.get(i);
+                    if (bitmap2 != null) {
+                        bitmap2.recycle();
+                    }
+                    i++;
+                }
+            }
+        }
+        this.O.clear();
+        this.w.clear();
+        qmc qmcVar = this.x;
+        if (qmcVar != null) {
+            qmcVar.cancel(true);
+            this.x = null;
+        }
+    }
+
+    public final void b(int i) {
+        if (this.r != null) {
+            if (i == 0) {
+                if (this.J) {
+                    int M = pl.M(56.0f);
+                    this.E = M;
+                    this.F = M;
+                    this.G = Math.max(1, (int) Math.ceil((getMeasuredWidth() - pl.M(16.0f)) / (this.F / 2.0f)));
+                } else {
+                    this.F = pl.M(40.0f);
+                    this.G = Math.max(1, (getMeasuredWidth() - pl.M(16.0f)) / this.F);
+                    this.E = (int) Math.ceil((getMeasuredWidth() - pl.M(16.0f)) / this.G);
+                }
+                this.y = this.a / this.G;
+                ArrayList arrayList = this.O;
+                if (!arrayList.isEmpty()) {
+                    float size = arrayList.size() / this.G;
+                    float f = 0.0f;
+                    for (int i2 = 0; i2 < this.G; i2++) {
+                        this.w.add((Bitmap) arrayList.get((int) f));
+                        f += size;
+                    }
+                    return;
+                }
+            }
+            this.P = false;
+            qmc qmcVar = new qmc(this);
+            this.x = qmcVar;
+            qmcVar.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, Integer.valueOf(i), null, null);
+        }
+    }
+
+    public float getLeftProgress() {
+        return this.b;
+    }
+
+    public float getRightProgress() {
+        return this.c;
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        Paint paint = this.b;
-        tn tnVar = this.c;
-        super.onDraw(canvas);
-        float e = this.e.e(false, this.d ? 1.0f : 0.0f);
-        float M = ol.M(12.66f) * e;
-        float c = tnVar.c() + M;
-        RectF rectF = ol.P;
-        rectF.set(((getWidth() - c) / 2.0f) - ol.M(8.0f), ol.M(18.0f), ((getWidth() + c) / 2.0f) + ol.M(8.0f), ol.M(40.0f));
-        canvas.drawRoundRect(rectF, ol.M(18.0f), ol.M(18.0f), this.a);
-        if (e > 0.0f) {
-            paint.setAlpha((int) (Utilities.i((((float) Math.sin(((System.currentTimeMillis() % 2000) / 1000.0f) * 3.141592653589793d)) / 4.0f) + 0.75f, 1.0f, 0.0f) * 255.0f));
-            invalidate();
-            canvas.drawCircle(rectF.left + ol.M(10.66f), rectF.centerY(), ol.M(4.0f) * e, paint);
+        if (this.T) {
+            canvas.save();
+            Path path = this.R;
+            if (path != null) {
+                canvas.clipPath(path);
+            }
         }
-        tnVar.setBounds((int) (rectF.left + M), ((int) rectF.top) - ol.M(1.0f), (int) rectF.right, (int) rectF.bottom);
-        tnVar.draw(canvas);
+        float measuredWidth = getMeasuredWidth() - pl.M(24.0f);
+        int M = pl.M(12.0f) + ((int) (this.b * measuredWidth));
+        int M2 = pl.M(12.0f) + ((int) (measuredWidth * this.c));
+        float f = 32.0f;
+        int measuredHeight = (getMeasuredHeight() - pl.M(32.0f)) >> 1;
+        ArrayList arrayList = this.w;
+        if (arrayList.isEmpty() && this.x == null) {
+            b(0);
+        }
+        if (arrayList.isEmpty()) {
+            if (this.T) {
+                canvas.restore();
+                return;
+            }
+            return;
+        }
+        if (!this.P) {
+            canvas.drawRect(0.0f, measuredHeight, getMeasuredWidth(), getMeasuredHeight() - measuredHeight, this.e);
+        }
+        int i = 0;
+        int i2 = 0;
+        while (i < arrayList.size()) {
+            Bitmap bitmap = (Bitmap) arrayList.get(i);
+            if (bitmap != null && !bitmap.isRecycled()) {
+                boolean z = this.J;
+                int i3 = this.E;
+                if (z) {
+                    i3 /= 2;
+                }
+                int i4 = i3 * i2;
+                if (z) {
+                    this.L.set(i4, measuredHeight, pl.M(28.0f) + i4, pl.M(f) + measuredHeight);
+                    canvas.drawBitmap(bitmap, this.K, this.L, (Paint) null);
+                } else {
+                    canvas.drawBitmap(bitmap, i4, measuredHeight, (Paint) null);
+                }
+            }
+            i2++;
+            i++;
+            f = 32.0f;
+        }
+        float f2 = measuredHeight;
+        float measuredHeight2 = getMeasuredHeight() - measuredHeight;
+        Paint paint = this.d;
+        canvas.drawRect(0.0f, f2, M, measuredHeight2, paint);
+        canvas.drawRect(M2, f2, getMeasuredWidth(), getMeasuredHeight() - measuredHeight, paint);
+        float M3 = M - pl.M(4.0f);
+        float M4 = pl.M(10.0f) + measuredHeight;
+        float M5 = M - pl.M(4.0f);
+        float x = x07.x(10.0f, getMeasuredHeight(), measuredHeight);
+        Paint paint2 = this.S;
+        canvas.drawLine(M3, M4, M5, x, paint2);
+        canvas.drawLine(pl.M(4.0f) + M2, pl.M(10.0f) + measuredHeight, pl.M(4.0f) + M2, x07.x(10.0f, getMeasuredHeight(), measuredHeight), paint2);
+        if (this.T) {
+            canvas.restore();
+            return;
+        }
+        int measuredHeight3 = getMeasuredHeight() - (measuredHeight << 1);
+        int measuredWidth2 = getMeasuredWidth();
+        if (pl.M(6.0f) != this.M) {
+            this.M = pl.M(6.0f);
+            this.N = Bitmap.createBitmap(pl.M(6.0f), pl.M(6.0f), Bitmap.Config.ARGB_8888);
+            Canvas canvas2 = new Canvas(this.N);
+            Paint paint3 = new Paint(1);
+            paint3.setColor(0);
+            paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+            canvas2.drawColor(wtb.w0(null, wtb.Je, false));
+            float f3 = this.M;
+            canvas2.drawCircle(f3, f3, f3, paint3);
+        }
+        int i5 = this.M >> 1;
+        canvas.save();
+        canvas.drawBitmap(this.N, 0.0f, f2, (Paint) null);
+        float f4 = (measuredHeight3 + measuredHeight) - i5;
+        canvas.rotate(-90.0f, i5, f4);
+        canvas.drawBitmap(this.N, 0.0f, r2 - this.M, (Paint) null);
+        canvas.restore();
+        canvas.save();
+        float f5 = measuredWidth2 - i5;
+        canvas.rotate(180.0f, f5, f4);
+        Bitmap bitmap2 = this.N;
+        int i6 = this.M;
+        canvas.drawBitmap(bitmap2, measuredWidth2 - i6, r2 - i6, (Paint) null);
+        canvas.restore();
+        canvas.save();
+        canvas.rotate(90.0f, f5, measuredHeight + i5);
+        canvas.drawBitmap(this.N, measuredWidth2 - this.M, f2, (Paint) null);
+        canvas.restore();
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(45.0f), TLObject.FLAG_30));
+        super.onMeasure(i, i2);
+        if (this.T) {
+            Path path = this.R;
+            if (path == null) {
+                path = new Path();
+                this.R = path;
+            }
+            path.rewind();
+            int measuredHeight = (getMeasuredHeight() - pl.M(32.0f)) >> 1;
+            RectF rectF = pl.P;
+            rectF.set(0.0f, measuredHeight, getMeasuredWidth(), getMeasuredHeight() - measuredHeight);
+            this.R.addRoundRect(rectF, pl.M(7.0f), pl.M(7.0f), Path.Direction.CCW);
+        }
     }
 
-    @Override // hn4
-    public void setInvert(float f) {
-        this.a.setColor(lo2.f(f, 1056964608, TLObject.FLAG_28));
-        this.c.u(lo2.f(f, -1, -16777216));
-    }
-
+    /* JADX WARN: Removed duplicated region for block: B:53:0x017d  */
     @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.c == drawable || super.verifyDrawable(drawable);
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        smc smcVar;
+        if (motionEvent != null) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            int measuredWidth = getMeasuredWidth() - pl.M(24.0f);
+            float f = measuredWidth;
+            int M = pl.M(12.0f) + ((int) (this.b * f));
+            int M2 = pl.M(12.0f) + ((int) (this.c * f));
+            float f2 = 0.0f;
+            if (motionEvent.getAction() == 0) {
+                getParent().requestDisallowInterceptTouchEvent(true);
+                if (this.r != null) {
+                    int M3 = pl.M(24.0f);
+                    if (M - M3 <= x && x <= M + M3 && y >= 0.0f && y <= getMeasuredHeight()) {
+                        smc smcVar2 = this.s;
+                        if (smcVar2 != null) {
+                            ((hy1) smcVar2).b.O3.y(0.0f, 1);
+                        }
+                        this.f = true;
+                        this.n = (int) (x - M);
+                        this.Q.setTime((int) ((this.a / 1000.0f) * this.b));
+                        this.Q.setCx(pl.M(4.0f) + getLeft() + M);
+                        this.Q.a(true);
+                        invalidate();
+                        return true;
+                    }
+                    if (M2 - M3 > x || x > M3 + M2 || y < 0.0f || y > getMeasuredHeight()) {
+                        this.Q.a(false);
+                        return false;
+                    }
+                    smc smcVar3 = this.s;
+                    if (smcVar3 != null) {
+                        ((hy1) smcVar3).b.O3.y(0.0f, 1);
+                    }
+                    this.h = true;
+                    this.n = (int) (x - M2);
+                    this.Q.setTime((int) ((this.a / 1000.0f) * this.c));
+                    this.Q.setCx((getLeft() + M2) - pl.M(4.0f));
+                    this.Q.a(true);
+                    invalidate();
+                    return true;
+                }
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                if (this.f) {
+                    smc smcVar4 = this.s;
+                    if (smcVar4 != null) {
+                        ((hy1) smcVar4).b.O3.y(0.0f, 0);
+                    }
+                    this.f = false;
+                    invalidate();
+                    this.Q.a(false);
+                    return true;
+                }
+                if (this.h) {
+                    smc smcVar5 = this.s;
+                    if (smcVar5 != null) {
+                        ((hy1) smcVar5).b.O3.y(0.0f, 0);
+                    }
+                    this.h = false;
+                    invalidate();
+                    this.Q.a(false);
+                    return true;
+                }
+            } else if (motionEvent.getAction() == 2) {
+                if (this.f) {
+                    int i = (int) (x - this.n);
+                    if (i < pl.M(16.0f)) {
+                        M2 = pl.M(16.0f);
+                    } else if (i <= M2) {
+                        M2 = i;
+                    }
+                    float M4 = (M2 - pl.M(16.0f)) / f;
+                    this.b = M4;
+                    float f3 = this.c;
+                    float f4 = f3 - M4;
+                    float f5 = this.H;
+                    if (f4 > f5) {
+                        this.c = f5 + M4;
+                    } else {
+                        float f6 = this.I;
+                        if (f6 != 0.0f && f4 < f6) {
+                            float f7 = f3 - f6;
+                            this.b = f7;
+                            if (f7 < 0.0f) {
+                                this.b = 0.0f;
+                            } else {
+                                f2 = f7;
+                            }
+                            this.Q.setCx(((pl.O(12.0f) + (f * f2)) + getLeft()) - pl.M(4.0f));
+                            this.Q.setTime((int) ((this.a / 1000.0f) * this.b));
+                            this.Q.a(true);
+                            smcVar = this.s;
+                            if (smcVar != null) {
+                                float f8 = this.b;
+                                ChatActivityEnterView chatActivityEnterView = ((hy1) smcVar).b;
+                                pkc pkcVar = chatActivityEnterView.T3;
+                                if (pkcVar != null) {
+                                    pkcVar.a = (long) (pkcVar.r * f8);
+                                    chatActivityEnterView.O3.y(f8, 2);
+                                }
+                            }
+                            invalidate();
+                            return true;
+                        }
+                    }
+                    f2 = M4;
+                    this.Q.setCx(((pl.O(12.0f) + (f * f2)) + getLeft()) - pl.M(4.0f));
+                    this.Q.setTime((int) ((this.a / 1000.0f) * this.b));
+                    this.Q.a(true);
+                    smcVar = this.s;
+                    if (smcVar != null) {
+                    }
+                    invalidate();
+                    return true;
+                }
+                if (this.h) {
+                    int i2 = (int) (x - this.n);
+                    if (i2 >= M) {
+                        M = i2 > pl.M(16.0f) + measuredWidth ? pl.M(16.0f) + measuredWidth : i2;
+                    }
+                    float M5 = (M - pl.M(16.0f)) / f;
+                    this.c = M5;
+                    float f9 = this.b;
+                    float f10 = M5 - f9;
+                    float f11 = this.H;
+                    if (f10 > f11) {
+                        this.b = M5 - f11;
+                    } else {
+                        float f12 = this.I;
+                        if (f12 != 0.0f && f10 < f12) {
+                            M5 = f9 + f12;
+                            this.c = M5;
+                            if (M5 > 1.0f) {
+                                this.c = 1.0f;
+                                M5 = 1.0f;
+                            }
+                        }
+                    }
+                    this.Q.setCx(pl.O(12.0f) + (f * M5) + getLeft() + pl.M(4.0f));
+                    this.Q.a(true);
+                    this.Q.setTime((int) ((this.a / 1000.0f) * this.c));
+                    smc smcVar6 = this.s;
+                    if (smcVar6 != null) {
+                        float f13 = this.c;
+                        ChatActivityEnterView chatActivityEnterView2 = ((hy1) smcVar6).b;
+                        pkc pkcVar2 = chatActivityEnterView2.T3;
+                        if (pkcVar2 != null) {
+                            pkcVar2.b = (long) (pkcVar2.r * f13);
+                            chatActivityEnterView2.O3.y(f13, 2);
+                        }
+                    }
+                    invalidate();
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public void setDelegate(smc smcVar) {
+        this.s = smcVar;
+    }
+
+    public void setKeyframes(ArrayList<Bitmap> arrayList) {
+        ArrayList arrayList2 = this.O;
+        arrayList2.clear();
+        arrayList2.addAll(arrayList);
+    }
+
+    public void setMaxProgressDiff(float f) {
+        this.H = f;
+        float f2 = this.c;
+        float f3 = this.b;
+        if (f2 - f3 > f) {
+            this.c = f3 + f;
+            invalidate();
+        }
+    }
+
+    public void setMinProgressDiff(float f) {
+        this.I = f;
+    }
+
+    public void setRoundFrames(boolean z) {
+        this.J = z;
+        if (z) {
+            this.K = new Rect(pl.M(14.0f), pl.M(14.0f), pl.M(42.0f), pl.M(42.0f));
+            this.L = new Rect();
+        }
+    }
+
+    public void setTimeHintView(rmc rmcVar) {
+        this.Q = rmcVar;
+    }
+
+    public void setVideoPath(String str) {
+        a(false);
+        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
+        this.r = mediaMetadataRetriever;
+        this.b = 0.0f;
+        this.c = 1.0f;
+        try {
+            mediaMetadataRetriever.setDataSource(str);
+            this.a = Long.parseLong(this.r.extractMetadata(9));
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+        invalidate();
     }
 }

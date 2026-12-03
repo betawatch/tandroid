@@ -6,17 +6,17 @@ import java.util.Set;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Semaphore;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class efd {
-    public re6 a;
+    public te6 a;
     public boolean b = false;
     public boolean c = false;
     public boolean d = true;
     public boolean e = false;
     public Executor f;
-    public volatile zx g;
-    public volatile zx h;
+    public volatile ay g;
+    public volatile ay h;
     public final Semaphore i;
     public final Set j;
 
@@ -34,20 +34,20 @@ public final class efd {
         if (this.f == null) {
             this.f = AsyncTask.THREAD_POOL_EXECUTOR;
         }
-        zx zxVar = this.g;
+        ay ayVar = this.g;
         Executor executor = this.f;
-        if (zxVar.b == 1) {
-            zxVar.b = 2;
-            executor.execute(zxVar.a);
+        if (ayVar.b == 1) {
+            ayVar.b = 2;
+            executor.execute(ayVar.a);
             return;
         }
-        int F = np8.F(zxVar.b);
+        int F = op8.F(ayVar.b);
         if (F == 1) {
-            jnb.g("Cannot execute task: the task is already running.");
+            knb.g("Cannot execute task: the task is already running.");
         } else if (F != 2) {
-            jnb.g("We should never reach this state");
+            knb.g("We should never reach this state");
         } else {
-            jnb.g("Cannot execute task: the task has already been executed (a task can be executed only once)");
+            knb.g("Cannot execute task: the task has already been executed (a task can be executed only once)");
         }
     }
 
@@ -63,17 +63,17 @@ public final class efd {
                 this.e = true;
             }
         }
-        zx zxVar = this.h;
-        zx zxVar2 = this.g;
-        if (zxVar != null) {
-            zxVar2.getClass();
+        ay ayVar = this.h;
+        ay ayVar2 = this.g;
+        if (ayVar != null) {
+            ayVar2.getClass();
             this.g = null;
             return false;
         }
-        zxVar2.getClass();
-        zx zxVar3 = this.g;
-        zxVar3.c.set(true);
-        boolean cancel = zxVar3.a.cancel(false);
+        ayVar2.getClass();
+        ay ayVar3 = this.g;
+        ayVar3.c.set(true);
+        boolean cancel = ayVar3.a.cancel(false);
         if (cancel) {
             this.h = this.g;
         }
@@ -83,7 +83,7 @@ public final class efd {
 
     public final void c() {
         b();
-        this.g = new zx(this);
+        this.g = new ay(this);
         a();
     }
 

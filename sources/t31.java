@@ -1,267 +1,78 @@
 // default package
 
-import android.view.View;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import j$.util.Objects;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public class t31 {
-    public static t31 x;
-    public int a;
-    public int b;
-    public g21 c;
-    public mva d;
-    public final x21 e;
-    public final j21 f;
-    public final e g;
-    public final FrameLayout h;
-    public final Runnable i;
-    public int j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public int p;
-    public p21 q;
-    public w21 r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public Runnable w;
+public final class t31 extends p21 {
+    public final hd0 a;
+    public final oa6 b;
+    public final oa6 c;
+    public final LinearLayout d;
 
-    public t31(e eVar, FrameLayout frameLayout, x21 x21Var, int i) {
-        this.i = new i21(this, (byte) 2);
-        this.s = true;
-        this.v = true;
-        this.e = x21Var;
-        this.o = !(x21Var instanceof y21);
-        this.f = new j21(this, x21Var, frameLayout);
-        this.g = eVar;
-        this.h = frameLayout;
-        this.j = i;
+    public t31(stb stbVar, Context context, boolean z) {
+        super(context, stbVar);
+        a31 a31Var;
+        hd0 hd0Var = new hd0(context, false);
+        this.a = hd0Var;
+        hd0Var.setStyle(11);
+        hd0Var.setAvatarsTextSize(pl.M(18.0f));
+        addView(hd0Var, sye.i(56.0f, 48.0f, 8388627, 12.0f, 0.0f, 0.0f, 0.0f));
+        if (z) {
+            LinearLayout linearLayout = new LinearLayout(getContext());
+            this.d = linearLayout;
+            linearLayout.setOrientation(1);
+            addView(linearLayout, sye.i(-1.0f, -2.0f, 8388627, 76.0f, 6.0f, 12.0f, 6.0f));
+            a31 a31Var2 = new a31(context, null, (byte) 2);
+            this.b = a31Var2;
+            es7.i(a31Var2);
+            Typeface typeface = Typeface.SANS_SERIF;
+            a31Var2.setTypeface(typeface);
+            a31Var2.setTextSize(1, 14.0f);
+            a31Var2.setTypeface(pl.o());
+            TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+            a31Var2.setEllipsize(truncateAt);
+            a31Var2.setMaxLines(1);
+            linearLayout.addView(a31Var2);
+            oa6 oa6Var = new oa6(context, null);
+            this.c = oa6Var;
+            oa6Var.setTypeface(typeface);
+            oa6Var.setTextSize(1, 12.0f);
+            oa6Var.setEllipsize(truncateAt);
+            oa6Var.setSingleLine(false);
+            oa6Var.setMaxLines(3);
+            uub.G(oa6Var, wtb.xj, stbVar);
+            linearLayout.addView(oa6Var, sye.t(-2, -2, 0, 0, 0, 0, 0));
+            a31Var = a31Var2;
+        } else {
+            a31Var = new a31(context, null, (byte) 1);
+            this.b = a31Var;
+            es7.i(a31Var);
+            a31Var.setTypeface(Typeface.SANS_SERIF);
+            a31Var.setTextSize(1, 15.0f);
+            a31Var.setEllipsize(TextUtils.TruncateAt.END);
+            a31Var.setPadding(0, pl.M(8.0f), 0, pl.M(8.0f));
+            a31Var.setGravity(qf6.a0 ? 5 : 3);
+            addView(a31Var, sye.i(-2.0f, -2.0f, 8388627, 70.0f, 0.0f, 12.0f, 0.0f));
+        }
+        uub.G(a31Var, wtb.xj, stbVar);
+        setTextColor(getThemedColor(wtb.yj));
+        setBackground(getThemedColor(wtb.wj));
     }
 
-    public static void a(FrameLayout frameLayout, p21 p21Var) {
-        if (frameLayout != null) {
-            frameLayout.setTag(R.id.bulletin_delegate_tag, p21Var);
-        }
+    @Override // y21
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
     }
 
-    public static void d(FrameLayout frameLayout) {
-        t31 t31Var;
-        int childCount = frameLayout.getChildCount();
-        int i = 0;
-        while (true) {
-            if (i >= childCount) {
-                t31Var = null;
-                break;
-            }
-            View childAt = frameLayout.getChildAt(i);
-            if (childAt instanceof x21) {
-                t31Var = ((x21) childAt).bulletin;
-                break;
-            }
-            i++;
+    public void setTextColor(int i) {
+        this.b.setTextColor(i);
+        oa6 oa6Var = this.c;
+        if (oa6Var != null) {
+            oa6Var.setTextColor(i);
         }
-        if (t31Var != null) {
-            t31Var.c(0L, yg7.e1().getBoolean("view_animations", true));
-        }
-    }
-
-    public static void e() {
-        t31 t31Var = x;
-        if (t31Var != null) {
-            t31Var.b();
-        }
-    }
-
-    public static t31 f(FrameLayout frameLayout, x21 x21Var, int i) {
-        return frameLayout == null ? new q21() : new t31(null, frameLayout, x21Var, i);
-    }
-
-    public static t31 g(e eVar, x21 x21Var, int i) {
-        if (eVar == null) {
-            return new q21();
-        }
-        if (eVar instanceof bw1) {
-            mn4 mn4Var = x21.IN_OUT_OFFSET_Y;
-            x21Var.e(-2, 1);
-        } else if (eVar instanceof rl3) {
-            mn4 mn4Var2 = x21.IN_OUT_OFFSET_Y;
-            x21Var.e(-1, 0);
-        }
-        return new t31(eVar, eVar.getBulletinLayoutContainer(), x21Var, i);
-    }
-
-    public static void h(FrameLayout frameLayout) {
-        if (frameLayout != null) {
-            frameLayout.setTag(R.id.bulletin_delegate_tag, null);
-        }
-    }
-
-    public final void b() {
-        c(0L, yg7.e1().getBoolean("view_animations", true));
-    }
-
-    public final void c(long j, boolean z) {
-        x21 x21Var = this.e;
-        if (x21Var == null || !this.m) {
-            return;
-        }
-        byte b = 0;
-        this.m = false;
-        if (x == this) {
-            x = null;
-        }
-        WeakHashMap weakHashMap = jnc.a;
-        byte b2 = 1;
-        if (x21Var.isLaidOut() || this.u) {
-            x21Var.removeCallbacks(this.i);
-            if (z) {
-                x21Var.transitionRunningExit = true;
-                x21Var.delegate = this.q;
-                x21Var.invalidate();
-                if (j >= 0 && !this.l) {
-                    t21 t21Var = new t21();
-                    t21Var.a = j;
-                    this.r = t21Var;
-                } else if (x21Var != null && this.r == null) {
-                    this.r = x21Var.createTransition();
-                }
-                w21 w21Var = this.r;
-                Objects.requireNonNull(x21Var);
-                w21Var.q(x21Var, new h21(x21Var, b), new i21(this, b), new sw(this, (byte) 2));
-                return;
-            }
-        }
-        p21 p21Var = this.q;
-        if (p21Var != null && !x21Var.top) {
-            p21Var.b(0.0f);
-            this.q.c(this);
-        }
-        x21Var.onExitTransitionStart();
-        x21Var.onExitTransitionEnd();
-        x21Var.onHide();
-        if (this.h != null) {
-            ol.d3(new i21(this, b2));
-        }
-        x21Var.onDetach();
-        Runnable runnable = this.w;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    public final void i(boolean z) {
-        x21 x21Var;
-        boolean z2 = z && this.o;
-        if (this.n == z2 || (x21Var = this.e) == null) {
-            return;
-        }
-        this.n = z2;
-        Runnable runnable = this.i;
-        if (!z2) {
-            x21Var.removeCallbacks(runnable);
-            return;
-        }
-        int i = this.j;
-        if (i >= 0) {
-            x21Var.postDelayed(runnable, i);
-        }
-    }
-
-    public t31 j() {
-        k(false);
-        return this;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v3, types: [android.view.View$OnLayoutChangeListener, g21] */
-    public final void k(final boolean z) {
-        FrameLayout frameLayout;
-        if (this.m || (frameLayout = this.h) == 0) {
-            return;
-        }
-        this.m = true;
-        x21 x21Var = this.e;
-        x21Var.setTop(z);
-        CharSequence accessibilityText = x21Var.getAccessibilityText();
-        if (accessibilityText != null) {
-            ol.h2(accessibilityText);
-        }
-        ViewParent parent = x21Var.getParent();
-        j21 j21Var = this.f;
-        if (parent != j21Var) {
-            jnb.g("Layout has incorrect parent");
-            return;
-        }
-        t31 t31Var = x;
-        if (t31Var != null) {
-            t31Var.b();
-        }
-        x = this;
-        x21Var.onAttach(this);
-        ?? r2 = new View.OnLayoutChangeListener() { // from class: g21
-            @Override // android.view.View.OnLayoutChangeListener
-            public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-                t31 t31Var2 = t31.this;
-                p21 p21Var = t31Var2.q;
-                if ((p21Var == null || p21Var.a()) && !z) {
-                    p21 p21Var2 = t31Var2.q;
-                    int e = p21Var2 != null ? p21Var2.e(t31Var2.a) : 0;
-                    int i9 = t31Var2.p;
-                    if (i9 != e) {
-                        mva mvaVar = t31Var2.d;
-                        if (mvaVar == null || !mvaVar.f) {
-                            mva mvaVar2 = new mva(new on4(i9));
-                            nva nvaVar = new nva();
-                            nvaVar.i = e;
-                            nvaVar.b(900.0f);
-                            nvaVar.a(1.0f);
-                            mvaVar2.m = nvaVar;
-                            t31Var2.d = mvaVar2;
-                            byte b = 1;
-                            mvaVar2.b(new f20(t31Var2, b));
-                            t31Var2.d.a(new fx0(t31Var2, b));
-                        } else {
-                            mvaVar.m.i = e;
-                        }
-                        t31Var2.d.h();
-                    }
-                }
-            }
-        };
-        this.c = r2;
-        frameLayout.addOnLayoutChangeListener(r2);
-        x21Var.addOnLayoutChangeListener(new k21(this, z));
-        if (!this.u) {
-            x21Var.addOnAttachStateChangeListener(new ed(this, (byte) 4));
-        }
-        frameLayout.addView(j21Var);
-    }
-
-    public final void l() {
-        x21 x21Var = this.e;
-        if (x21Var != null) {
-            x21Var.updatePosition();
-        }
-    }
-
-    public t31() {
-        this.i = new i21(this, (byte) 2);
-        this.o = true;
-        this.s = true;
-        this.v = true;
-        this.e = null;
-        this.f = null;
-        this.g = null;
-        this.h = null;
     }
 }

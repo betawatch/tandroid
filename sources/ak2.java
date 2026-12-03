@@ -1,53 +1,83 @@
 // default package
 
-import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ak2 {
-    public final HashMap a = new HashMap();
-    public final HashMap b;
+public final class ak2 implements yj2, b16, z06 {
+    public static final Map b;
+    public final Class a;
 
-    public ak2(HashMap hashMap) {
-        this.b = hashMap;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            u66 u66Var = (u66) entry.getValue();
-            List list = (List) this.a.get(u66Var);
-            if (list == null) {
-                list = new ArrayList();
-                this.a.put(u66Var, list);
+    static {
+        int i = 0;
+        List b2 = ln2.b(lu4.class, nu4.class, bv4.class, dv4.class, ev4.class, fv4.class, gv4.class, hv4.class, iv4.class, jv4.class, mu4.class, ou4.class, pu4.class, qu4.class, ru4.class, su4.class, tu4.class, uu4.class, vu4.class, wu4.class, yu4.class, zu4.class, av4.class);
+        ArrayList arrayList = new ArrayList(mn2.c(b2, 10));
+        for (Object obj : b2) {
+            int i2 = i + 1;
+            if (i < 0) {
+                throw new ArithmeticException("Index overflow has happened.");
             }
-            list.add((bk2) entry.getKey());
+            arrayList.add(new q28((Class) obj, Integer.valueOf(i)));
+            i = i2;
         }
+        b = vo6.e(arrayList);
     }
 
-    public static void a(List list, e76 e76Var, u66 u66Var, Object obj) {
-        if (list != null) {
-            for (int size = list.size() - 1; size >= 0; size--) {
-                bk2 bk2Var = (bk2) list.get(size);
-                Method method = bk2Var.b;
-                try {
-                    byte b = bk2Var.a;
-                    if (b == 0) {
-                        method.invoke(obj, null);
-                    } else if (b == 1) {
-                        method.invoke(obj, e76Var);
-                    } else if (b == 2) {
-                        method.invoke(obj, e76Var, u66Var);
-                    }
-                } catch (IllegalAccessException e) {
-                    jnb.h(e);
-                    return;
-                } catch (InvocationTargetException e2) {
-                    qkc.f("Failed to call observer method", e2.getCause());
-                    return;
-                }
-            }
+    public ak2(Class cls) {
+        cls.getClass();
+        this.a = cls;
+    }
+
+    @Override // yj2
+    public final Class a() {
+        return this.a;
+    }
+
+    public final String b() {
+        String b2;
+        Class cls = this.a;
+        cls.getClass();
+        String str = null;
+        if (cls.isAnonymousClass()) {
+            return null;
         }
+        if (!cls.isLocalClass()) {
+            if (!cls.isArray()) {
+                String b3 = s2e.b(cls.getName());
+                return b3 == null ? cls.getSimpleName() : b3;
+            }
+            Class<?> componentType = cls.getComponentType();
+            if (componentType.isPrimitive() && (b2 = s2e.b(componentType.getName())) != null) {
+                str = b2.concat("Array");
+            }
+            return str == null ? "Array" : str;
+        }
+        String simpleName = cls.getSimpleName();
+        Method enclosingMethod = cls.getEnclosingMethod();
+        if (enclosingMethod != null) {
+            return ajb.j(simpleName, enclosingMethod.getName() + '$', simpleName);
+        }
+        Constructor<?> enclosingConstructor = cls.getEnclosingConstructor();
+        if (enclosingConstructor == null) {
+            int g = ajb.g(simpleName, '$', 0, 6);
+            return g == -1 ? simpleName : simpleName.substring(g + 1, simpleName.length());
+        }
+        return ajb.j(simpleName, enclosingConstructor.getName() + '$', simpleName);
+    }
+
+    public final boolean equals(Object obj) {
+        return (obj instanceof ak2) && jxe.a(this).equals(jxe.a((ak2) obj));
+    }
+
+    public final int hashCode() {
+        return jxe.a(this).hashCode();
+    }
+
+    public final String toString() {
+        return this.a + " (Kotlin reflection is not available)";
     }
 }

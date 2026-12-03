@@ -12,7 +12,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class qxe {
     public static boolean a = false;
@@ -25,13 +25,13 @@ public abstract class qxe {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static boolean a(k16 k16Var, View view, Window.Callback callback, KeyEvent keyEvent) {
+    public static boolean a(m16 m16Var, View view, Window.Callback callback, KeyEvent keyEvent) {
         DialogInterface.OnKeyListener onKeyListener;
         Window window;
         boolean z = false;
-        if (k16Var != null) {
+        if (m16Var != null) {
             if (Build.VERSION.SDK_INT >= 28) {
-                return k16Var.i(keyEvent);
+                return m16Var.i(keyEvent);
             }
             if (callback instanceof Activity) {
                 Activity activity = (Activity) callback;
@@ -66,7 +66,7 @@ public abstract class qxe {
                     return true;
                 }
                 View decorView = window2.getDecorView();
-                if (jnc.c(decorView, keyEvent)) {
+                if (knc.c(decorView, keyEvent)) {
                     return true;
                 }
                 return keyEvent.dispatch(activity, decorView != null ? decorView.getKeyDispatcherState() : null, activity);
@@ -96,7 +96,7 @@ public abstract class qxe {
                         return true;
                     }
                     View decorView2 = window.getDecorView();
-                    if (jnc.c(decorView2, keyEvent)) {
+                    if (knc.c(decorView2, keyEvent)) {
                         return true;
                     }
                     return keyEvent.dispatch(dialog, decorView2 != null ? decorView2.getKeyDispatcherState() : null, dialog);
@@ -107,7 +107,7 @@ public abstract class qxe {
                 window = dialog.getWindow();
                 if (!window.superDispatchKeyEvent(keyEvent)) {
                 }
-            } else if ((view != null && jnc.c(view, keyEvent)) || k16Var.i(keyEvent)) {
+            } else if ((view != null && knc.c(view, keyEvent)) || m16Var.i(keyEvent)) {
                 return true;
             }
         }

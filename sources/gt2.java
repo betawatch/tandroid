@@ -1,29 +1,50 @@
 // default package
 
-import java.util.concurrent.ThreadFactory;
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gt2 implements ThreadFactory {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+public final class gt2 extends cz7 implements Serializable {
+    public final Comparator[] a;
 
-    public /* synthetic */ gt2(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    public gt2(c61 c61Var, c61 c61Var2) {
+        this.a = new Comparator[]{c61Var, c61Var2};
     }
 
-    @Override // java.util.concurrent.ThreadFactory
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                Thread thread = new Thread(runnable, str);
-                thread.setPriority(10);
-                return thread;
-            default:
-                return new Thread(runnable, str);
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int i = 0;
+        while (true) {
+            Comparator[] comparatorArr = this.a;
+            if (i >= comparatorArr.length) {
+                return 0;
+            }
+            int compare = comparatorArr[i].compare(obj, obj2);
+            if (compare != 0) {
+                return compare;
+            }
+            i++;
         }
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof gt2) {
+            return Arrays.equals(this.a, ((gt2) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return a10.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

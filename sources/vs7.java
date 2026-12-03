@@ -1,16 +1,16 @@
 // default package
 
 import android.app.Notification;
-import android.net.Uri;
+import android.app.Person;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class vs7 {
-    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
-        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
+    public static Notification.MessagingStyle a(Person person) {
+        return new Notification.MessagingStyle(person);
     }
 
-    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
-        return message.setData(str, uri);
+    public static Notification.MessagingStyle b(Notification.MessagingStyle messagingStyle, boolean z) {
+        return messagingStyle.setGroupConversation(z);
     }
 }

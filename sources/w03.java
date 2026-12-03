@@ -1,40 +1,30 @@
 // default package
 
-import android.util.Log;
-import java.util.concurrent.atomic.AtomicReference;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class w03 {
-    public static final khe c = new khe();
-    public final xy7 a;
-    public final AtomicReference b = new AtomicReference(null);
+public final /* synthetic */ class w03 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ae1 b;
+    public final /* synthetic */ hd1 c;
 
-    public w03(xy7 xy7Var) {
-        this.a = xy7Var;
-        xy7Var.a(new dv2(this, (byte) 3));
+    public /* synthetic */ w03(ae1 ae1Var, hd1 hd1Var, byte b) {
+        this.a = b;
+        this.b = ae1Var;
+        this.c = hd1Var;
     }
 
-    public final khe a() {
-        w03 w03Var = (w03) this.b.get();
-        return w03Var == null ? c : w03Var.a();
-    }
-
-    public final boolean b() {
-        w03 w03Var = (w03) this.b.get();
-        return w03Var != null && w03Var.b();
-    }
-
-    public final boolean c() {
-        w03 w03Var = (w03) this.b.get();
-        return w03Var != null && w03Var.c();
-    }
-
-    public final void d(String str, long j, lb0 lb0Var) {
-        String i = z00.i("Deferring native open session: ", str);
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", i, null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hd1 hd1Var = this.c;
+        ae1 ae1Var = this.b;
+        switch (b) {
+            case 0:
+                ae1Var.a(hd1Var);
+                break;
+            default:
+                ae1Var.a(hd1Var);
+                break;
         }
-        this.a.a(new nt0((Object) str, j, (Object) lb0Var, (byte) 1));
     }
 }

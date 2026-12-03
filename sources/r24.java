@@ -1,38 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class r24 extends FrameLayout {
-    public final /* synthetic */ r44 a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r24(r44 r44Var, Context context) {
-        super(context);
-        this.a = r44Var;
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        r44 r44Var = this.a;
-        w24 w24Var = r44Var.J;
-        r14 r14Var = r44Var.W;
-        e34 e34Var = r44Var.Q;
-        if (view != e34Var && view != r14Var) {
-            return super.drawChild(canvas, view, j);
+public final class r24 extends cw1 {
+    @Override // cw1, org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        os1 os1Var;
+        super.onTransitionAnimationEnd(z, z2);
+        if (!z || (os1Var = this.a0) == null) {
+            return;
         }
-        canvas.save();
-        float y = w24Var.getY() + w24Var.getMeasuredHeight() + 1.0f;
-        if (view == e34Var && r14Var != null) {
-            y = Math.max(y, r14Var.getY() + r14Var.getMeasuredHeight() + 1.0f);
-        }
-        canvas.clipRect(0.0f, y - (ol.M(16.0f) * r44Var.b.e), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
+        os1Var.g2();
+        this.a0.postDelayed(new yx3(this, (byte) 6), 100L);
     }
 }

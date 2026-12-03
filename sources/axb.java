@@ -2,38 +2,38 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class axb {
-    public static final /* synthetic */ long b = qx.a.objectFieldOffset(axb.class.getDeclaredField("_size$volatile"));
+    public static final /* synthetic */ long b = rx.a.objectFieldOffset(axb.class.getDeclaredField("_size$volatile"));
     private volatile /* synthetic */ int _size$volatile;
-    public d74[] a;
+    public e74[] a;
 
-    public final void a(d74 d74Var) {
-        d74Var.d((e74) this);
-        d74[] d74VarArr = this.a;
-        if (d74VarArr == null) {
-            d74VarArr = new d74[4];
-            this.a = d74VarArr;
-        } else if (b() >= d74VarArr.length) {
-            d74VarArr = (d74[]) Arrays.copyOf(d74VarArr, b() << 1);
-            this.a = d74VarArr;
+    public final void a(e74 e74Var) {
+        e74Var.d((f74) this);
+        e74[] e74VarArr = this.a;
+        if (e74VarArr == null) {
+            e74VarArr = new e74[4];
+            this.a = e74VarArr;
+        } else if (b() >= e74VarArr.length) {
+            e74VarArr = (e74[]) Arrays.copyOf(e74VarArr, b() << 1);
+            this.a = e74VarArr;
         }
         int b2 = b();
-        qx.a.putIntVolatile(this, b, b2 + 1);
-        d74VarArr[b2] = d74Var;
-        d74Var.b = b2;
+        rx.a.putIntVolatile(this, b, b2 + 1);
+        e74VarArr[b2] = e74Var;
+        e74Var.b = b2;
         e(b2);
     }
 
     public final int b() {
-        return qx.a.getIntVolatile(this, b);
+        return rx.a.getIntVolatile(this, b);
     }
 
-    public final void c(d74 d74Var) {
+    public final void c(e74 e74Var) {
         synchronized (this) {
-            if (d74Var.b() != null) {
-                d(d74Var.b);
+            if (e74Var.b() != null) {
+                d(e74Var.b);
             }
         }
     }
@@ -45,19 +45,19 @@ public abstract class axb {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final d74 d(int i) {
+    public final e74 d(int i) {
         Object[] objArr = this.a;
         objArr.getClass();
-        qx.a.putIntVolatile(this, b, b() - 1);
+        rx.a.putIntVolatile(this, b, b() - 1);
         if (i < b()) {
             f(i, b());
             int i2 = (i - 1) / 2;
             if (i > 0) {
-                d74 d74Var = objArr[i];
-                d74Var.getClass();
+                e74 e74Var = objArr[i];
+                e74Var.getClass();
                 Object obj = objArr[i2];
                 obj.getClass();
-                if (d74Var.compareTo(obj) < 0) {
+                if (e74Var.compareTo(obj) < 0) {
                     f(i, i2);
                     e(i2);
                 }
@@ -89,24 +89,24 @@ public abstract class axb {
                 i = i5;
             }
         }
-        d74 d74Var2 = objArr[b()];
-        d74Var2.getClass();
-        d74Var2.d(null);
-        d74Var2.b = -1;
+        e74 e74Var2 = objArr[b()];
+        e74Var2.getClass();
+        e74Var2.d(null);
+        e74Var2.b = -1;
         objArr[b()] = null;
-        return d74Var2;
+        return e74Var2;
     }
 
     public final void e(int i) {
         while (i > 0) {
-            d74[] d74VarArr = this.a;
-            d74VarArr.getClass();
+            e74[] e74VarArr = this.a;
+            e74VarArr.getClass();
             int i2 = (i - 1) / 2;
-            d74 d74Var = d74VarArr[i2];
-            d74Var.getClass();
-            d74 d74Var2 = d74VarArr[i];
-            d74Var2.getClass();
-            if (d74Var.compareTo(d74Var2) <= 0) {
+            e74 e74Var = e74VarArr[i2];
+            e74Var.getClass();
+            e74 e74Var2 = e74VarArr[i];
+            e74Var2.getClass();
+            if (e74Var.compareTo(e74Var2) <= 0) {
                 return;
             }
             f(i, i2);
@@ -115,15 +115,15 @@ public abstract class axb {
     }
 
     public final void f(int i, int i2) {
-        d74[] d74VarArr = this.a;
-        d74VarArr.getClass();
-        d74 d74Var = d74VarArr[i2];
-        d74Var.getClass();
-        d74 d74Var2 = d74VarArr[i];
-        d74Var2.getClass();
-        d74VarArr[i] = d74Var;
-        d74VarArr[i2] = d74Var2;
-        d74Var.b = i;
-        d74Var2.b = i2;
+        e74[] e74VarArr = this.a;
+        e74VarArr.getClass();
+        e74 e74Var = e74VarArr[i2];
+        e74Var.getClass();
+        e74 e74Var2 = e74VarArr[i];
+        e74Var2.getClass();
+        e74VarArr[i] = e74Var;
+        e74VarArr[i2] = e74Var2;
+        e74Var.b = i;
+        e74Var2.b = i2;
     }
 }

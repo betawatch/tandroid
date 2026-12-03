@@ -1,16 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class t40 extends Exception {
-    public final int a;
-    public final boolean b;
-    public final cr4 c;
-
-    public t40(int i, cr4 cr4Var, boolean z) {
-        super(cn9.k(i, "AudioTrack write failed: "));
-        this.b = z;
-        this.a = i;
-        this.c = cr4Var;
+public class t40 extends Exception {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t40(String str) {
+        super(str);
+        u2f.g(str, "Detail message must not be empty");
     }
 }

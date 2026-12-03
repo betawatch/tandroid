@@ -1,44 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class iz0 extends tc9 {
-    public final /* synthetic */ tc9 a;
-    public final /* synthetic */ jz0 b;
+public final class iz0 extends a {
+    public final /* synthetic */ psa I1;
+    public final /* synthetic */ mz0 J1;
 
-    public iz0(jz0 jz0Var, tc9 tc9Var) {
-        this.b = jz0Var;
-        this.a = tc9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iz0(mz0 mz0Var, Context context, psa psaVar) {
+        super(context, null);
+        this.J1 = mz0Var;
+        this.I1 = psaVar;
     }
 
-    @Override // tc9
-    public final void a() {
-        this.a.a();
+    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        mz0 mz0Var = this.J1;
+        if (mz0Var.B1 && mz0Var.C1) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // tc9
-    public final void b(int i, int i2) {
-        this.a.b(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2);
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.I1.invalidate();
+        }
     }
 
-    @Override // tc9
-    public final void c(int i, int i2, Object obj) {
-        this.a.c(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2, obj);
-    }
-
-    @Override // tc9
-    public final void d(int i, int i2) {
-        this.a.d(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2);
-    }
-
-    @Override // tc9
-    public final void e(int i, int i2) {
-        int i3 = !((lz0) this.b.f).F1 ? 1 : 0;
-        this.a.e(i + i3, i2 + i3);
-    }
-
-    @Override // tc9
-    public final void f(int i, int i2) {
-        this.a.f(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2);
+    @Override // android.view.View
+    public final void setTag(Object obj) {
+        super.setTag(obj);
+        this.J1.Q0();
     }
 }

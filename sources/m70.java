@@ -1,13 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class m70 implements wv7 {
+public final class m70 implements xv7 {
     public static final m70 a = new m70();
-    public static final kd4 b = kd4.c("assignments");
+    public static final ld4 b = ld4.c("rolloutId");
+    public static final ld4 c = ld4.c("variantId");
 
-    @Override // o54
+    @Override // p54
     public final void a(Object obj, Object obj2) {
-        ((xv7) obj2).a(b, ((ha0) ((t13) obj)).a);
+        s13 s13Var = (s13) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, ((ha0) s13Var).a);
+        yv7Var.a(c, ((ha0) s13Var).b);
     }
 }

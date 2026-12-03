@@ -1,95 +1,96 @@
 // default package
 
+import java.util.AbstractSet;
 import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ys implements Iterator {
-    public int a;
-    public int b;
-    public boolean c;
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ Object e;
+public final class ys extends AbstractSet {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Map b;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public ys(bt btVar, byte b) {
-        this(btVar.c);
-        this.d = b;
-        switch (b) {
+    public /* synthetic */ ys(Map map, byte b) {
+        this.a = b;
+        this.b = map;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean add(Object obj) {
+        switch (this.a) {
             case 1:
-                this.e = btVar;
-                this(btVar.c);
+                Map.Entry entry = (Map.Entry) obj;
+                if (contains(entry)) {
+                    return false;
+                }
+                ((hta) this.b).put((Comparable) entry.getKey(), entry.getValue());
+                return true;
+            default:
+                return super.add(obj);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        switch (this.a) {
+            case 1:
+                ((hta) this.b).clear();
                 break;
             default:
-                this.e = btVar;
+                super.clear();
                 break;
         }
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b < this.a;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        Object f;
-        if (!hasNext()) {
-            u95.m();
-            return null;
-        }
-        int i = this.b;
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                f = ((bt) obj).f(i);
-                break;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        switch (this.a) {
             case 1:
-                f = ((bt) obj).i(i);
-                break;
+                Map.Entry entry = (Map.Entry) obj;
+                Object obj2 = ((hta) this.b).get(entry.getKey());
+                Object value = entry.getValue();
+                return obj2 == value || (obj2 != null && obj2.equals(value));
             default:
-                f = ((dt) obj).b[i];
-                break;
+                return super.contains(obj);
         }
-        this.b++;
-        this.c = true;
-        return f;
     }
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        if (!this.c) {
-            jnb.g("Call next() before removing an element.");
-            return;
-        }
-        int i = this.b - 1;
-        this.b = i;
-        byte b = this.d;
-        Object obj = this.e;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        byte b = this.a;
+        Map map = this.b;
         switch (b) {
             case 0:
-                ((bt) obj).g(i);
-                break;
-            case 1:
-                ((bt) obj).g(i);
-                break;
+                return new bt((ct) map);
             default:
-                ((dt) obj).h(i);
-                break;
+                return new jta((hta) map);
         }
-        this.a--;
-        this.c = false;
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public ys(dt dtVar) {
-        this(dtVar.c);
-        this.d = (byte) 2;
-        this.e = dtVar;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        switch (this.a) {
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                if (!contains(entry)) {
+                    return false;
+                }
+                ((hta) this.b).remove(entry.getKey());
+                return true;
+            default:
+                return super.remove(obj);
+        }
     }
 
-    public ys(int i) {
-        this.a = i;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.a;
+        Map map = this.b;
+        switch (b) {
+            case 0:
+                return ((ct) map).c;
+            default:
+                return ((hta) map).size();
+        }
     }
 }

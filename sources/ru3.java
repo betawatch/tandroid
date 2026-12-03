@@ -1,7 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.view.View;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface ru3 {
-    void a(mva mvaVar, boolean z, float f, float f2);
+public final class ru3 extends on4 {
+    public final /* synthetic */ byte a;
+
+    @Override // on4
+    public final float a(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((View) obj).getAlpha();
+            case 1:
+                return ((View) obj).getTranslationX();
+            case 2:
+                return ((View) obj).getTranslationY();
+            case 3:
+                return ((View) obj).getScaleX();
+            case 4:
+                return ((View) obj).getScaleY();
+            case 5:
+                return ((View) obj).getRotation();
+            case 6:
+                return ((View) obj).getRotationX();
+            default:
+                return ((View) obj).getRotationY();
+        }
+    }
+
+    @Override // on4
+    public final void b(Object obj, float f) {
+        switch (this.a) {
+            case 0:
+                ((View) obj).setAlpha(f);
+                break;
+            case 1:
+                ((View) obj).setTranslationX(f);
+                break;
+            case 2:
+                ((View) obj).setTranslationY(f);
+                break;
+            case 3:
+                ((View) obj).setScaleX(f);
+                break;
+            case 4:
+                ((View) obj).setScaleY(f);
+                break;
+            case 5:
+                ((View) obj).setRotation(f);
+                break;
+            case 6:
+                ((View) obj).setRotationX(f);
+                break;
+            default:
+                ((View) obj).setRotationY(f);
+                break;
+        }
+    }
 }

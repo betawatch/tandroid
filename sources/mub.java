@@ -7,9 +7,9 @@ import android.view.View;
 import android.view.ViewParent;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class mub extends lc9 {
+public final class mub extends mc9 {
     public final /* synthetic */ byte f3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -18,7 +18,7 @@ public final class mub extends lc9 {
         this.f3 = (byte) 12;
     }
 
-    @Override // lc9
+    @Override // mc9
     public final Integer a1(int i) {
         switch (this.f3) {
             case 1:
@@ -36,7 +36,7 @@ public final class mub extends lc9 {
         }
     }
 
-    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         switch (this.f3) {
             case 0:
@@ -73,12 +73,12 @@ public final class mub extends lc9 {
         return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.f3) {
             case 4:
                 int size = View.MeasureSpec.getSize(i2);
-                int b = (getAdapter().b() * ol.M(50.0f)) + ol.M(4.0f);
+                int b = (getAdapter().b() * pl.M(50.0f)) + pl.M(4.0f);
                 if (b <= size) {
                     size = b;
                 }
@@ -86,7 +86,7 @@ public final class mub extends lc9 {
                 break;
             case 9:
                 int size2 = View.MeasureSpec.getSize(i2);
-                int b2 = (getAdapter().b() * ol.M(50.0f)) + ol.M(4.0f);
+                int b2 = (getAdapter().b() * pl.M(50.0f)) + pl.M(4.0f);
                 if (b2 <= size2) {
                     size2 = b2;
                 }
@@ -98,7 +98,7 @@ public final class mub extends lc9 {
         }
     }
 
-    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         switch (this.f3) {
             case 12:
@@ -114,10 +114,10 @@ public final class mub extends lc9 {
     public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
         switch (this.f3) {
             case 3:
-                rect.bottom = ol.M(60.0f) + rect.bottom;
+                rect.bottom = pl.M(60.0f) + rect.bottom;
                 break;
             case 10:
-                rect.bottom = ol.M(60.0f) + rect.bottom;
+                rect.bottom = pl.M(60.0f) + rect.bottom;
                 break;
         }
         return super.requestChildRectangleOnScreen(view, rect, z);
@@ -137,13 +137,13 @@ public final class mub extends lc9 {
     public final void v0(View view, View view2) {
         switch (this.f3) {
             case 3:
-                if (view instanceof en8) {
+                if (view instanceof fn8) {
                     super.v0(view, view2);
                     break;
                 }
                 break;
             case 10:
-                if (view instanceof en8) {
+                if (view instanceof fn8) {
                     super.v0(view, view2);
                     break;
                 }
@@ -155,8 +155,8 @@ public final class mub extends lc9 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mub(Context context, rtb rtbVar, byte b) {
-        super(context, rtbVar);
+    public /* synthetic */ mub(Context context, stb stbVar, byte b) {
+        super(context, stbVar);
         this.f3 = b;
     }
 }

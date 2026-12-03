@@ -1,15 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class hz8 extends dm {
-    @Override // dm, android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return ol.M(24.0f);
+public final class hz8 extends zd3 {
+    public final /* synthetic */ sla F;
+
+    public hz8(sla slaVar) {
+        this.F = slaVar;
     }
 
-    @Override // dm, android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return ol.M(24.0f);
+    @Override // zd3
+    public final void M() {
+        this.F.r();
+    }
+
+    @Override // zd3
+    public final void O() {
+        this.F.r();
+    }
+
+    @Override // zd3
+    public final void P(pd9 pd9Var) {
+        this.F.r();
+    }
+
+    @Override // zd3
+    public final void Q() {
+        this.F.r();
     }
 }

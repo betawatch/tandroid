@@ -1,222 +1,207 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.content.Intent;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Point;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
 import android.view.MotionEvent;
-import android.view.VelocityTracker;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.widget.OverScroller;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class xp9 extends mp9 {
-    public final TL_iv.pageBlockMath Z;
-    public final Bitmap a0;
+public final class xp9 extends np9 {
+    public static Paint g0;
+    public final TL_iv.pageBlockMap Z;
+    public final ImageReceiver a0;
     public final int b0;
     public final int c0;
     public final int d0;
-    public final int e0;
-    public final int f0;
-    public int g0;
-    public float h0;
-    public int i0;
-    public boolean j0;
-    public int k0;
-    public final Paint l0;
-    public int m0;
-    public int n0;
-    public VelocityTracker o0;
-    public OverScroller p0;
-    public final y87 q0;
+    public boolean e0;
+    public Drawable f0;
 
-    public xp9(qq9 qq9Var, Rect rect, int i, TL_iv.pageBlockMath pageblockmath) {
-        super(qq9Var, rect, i);
-        this.l0 = new Paint(3);
-        this.q0 = new y87(this, (byte) 20);
-        this.Z = pageblockmath;
-        int i2 = this.c;
-        this.d0 = i2;
-        m36 a = !TextUtils.isEmpty(pageblockmath.source) ? m36.a(pageblockmath.source, ol.M(qq9Var.M + 4), false) : null;
-        if (a != null) {
-            this.a0 = a.a;
-            this.b0 = a.b;
-            this.c0 = a.c;
+    public xp9(rq9 rq9Var, Rect rect, int i, TL_iv.pageBlockMap pageblockmap) {
+        super(rq9Var, rect, i);
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.a0 = imageReceiver;
+        this.Z = pageblockmap;
+        imageReceiver.A1 = true;
+        int i2 = pageblockmap.w;
+        i2 = i2 <= 0 ? 100 : i2;
+        int i3 = pageblockmap.h;
+        int i4 = i3 > 0 ? i3 : 100;
+        int i5 = this.c;
+        int max = (int) ((i5 / Math.max(1, i2)) * i4);
+        Point point = pl.q;
+        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
+        if (max > max2) {
+            i5 = (int) ((max2 / Math.max(1, i4)) * i2);
+            max = max2;
         }
-        int M = this.b0 + (ol.M(0.0f) << 1);
-        this.e0 = M;
-        this.f0 = Math.max(0, M - i2);
+        this.b0 = i5;
+        this.c0 = max;
+        float f = i5;
+        float f2 = max;
+        imageReceiver.i0(0.0f, 0.0f, f, f2);
+        rq9 rq9Var2 = this.a;
+        if (pageblockmap.geo == null) {
+            return;
+        }
+        int i6 = rq9Var2.a;
+        int i7 = ah7.s1(i6).h3;
+        this.d0 = i7;
+        float f3 = pl.p;
+        int i8 = (int) (f / f3);
+        int i9 = (int) (f2 / f3);
+        int i10 = pageblockmap.zoom;
+        int i11 = i10 <= 0 ? 15 : i10;
+        TLRPC.GeoPoint geoPoint = pageblockmap.geo;
+        if (i7 == 2) {
+            imageReceiver.d0(er5.p(b4d.b(geoPoint, i8, i9, i11, Math.min(2, (int) Math.ceil(f3)))), null, null, null, rq9Var2.b, 0);
+        } else {
+            imageReceiver.e0(pl.f0(i6, geoPoint.lat, geoPoint._long, i8, i9, true, i11, -1), null, null, null, 0L);
+        }
     }
 
-    @Override // mp9
+    @Override // np9
     public final int J() {
         Rect rect = this.b;
-        return rect.top + this.c0 + (ol.M(8.0f) << 1) + rect.bottom;
+        return rect.top + this.c0 + rect.bottom;
     }
 
-    @Override // mp9
+    @Override // np9
     public final int K() {
         return L();
     }
 
-    @Override // mp9
+    @Override // np9
     public final int L() {
         Rect rect = this.b;
-        return Math.min(this.d0, this.e0) + rect.left + rect.right;
+        return rect.left + this.b0 + rect.right;
     }
 
-    @Override // mp9
-    public final boolean R() {
-        if (this.j0) {
-            return true;
-        }
-        OverScroller overScroller = this.p0;
-        return (overScroller == null || overScroller.isFinished()) ? false : true;
+    @Override // np9
+    public final void U() {
+        View view = this.Y;
+        ImageReceiver imageReceiver = this.a0;
+        imageReceiver.p0(view);
+        imageReceiver.I();
     }
 
-    @Override // mp9
+    @Override // np9
+    public final void W() {
+        this.a0.K();
+    }
+
+    @Override // np9
     public final void X(Canvas canvas) {
-        float f;
         Canvas canvas2;
-        Bitmap bitmap = this.a0;
-        if (bitmap == null) {
-            return;
+        View view;
+        Paint paint = g0;
+        if (paint == null) {
+            paint = new Paint(1);
+            g0 = paint;
         }
-        qq9 qq9Var = this.a;
-        boolean D = qq9Var.D();
-        no3 no3Var = qq9Var.z;
-        int v0 = wtb.v0(D ? wtb.Wc : wtb.Vc, qq9Var.D);
-        Paint paint = this.l0;
-        paint.setColor(v0);
-        int M = this.c0 + (ol.M(8.0f) << 1);
-        int i = this.f0;
-        Rect rect = this.b;
-        if (i > 0) {
-            f = 0.0f;
+        int i = wtb.gf;
+        rq9 rq9Var = this.a;
+        paint.setColor(wtb.v0(i, rq9Var.D));
+        boolean S = S();
+        boolean C = rq9Var.C();
+        int i2 = 0;
+        int i3 = (S || C) ? 0 : rq9Var.S;
+        if (!S && !C) {
+            i2 = rq9Var.T;
+        }
+        ImageReceiver imageReceiver = this.a0;
+        int i4 = this.c0;
+        int i5 = this.b0;
+        if (C) {
+            RectF rectF = pl.P;
+            rectF.set(0.0f, 0.0f, i5, i4);
+            canvas.drawRoundRect(rectF, pl.M(12.0f), pl.M(12.0f), g0);
+            imageReceiver.q0(pl.M(12.0f));
             canvas2 = canvas;
-            canvas2.saveLayerAlpha(-qq9Var.S, 0.0f, ((qq9Var.C + qq9Var.T) - rect.left) - rect.right, M, ds7.d4, 31);
-            canvas2.save();
-            canvas2.translate(ol.M(0.0f) - this.g0, ol.M(8.0f));
         } else {
-            f = 0.0f;
             canvas2 = canvas;
-            canvas2.save();
-            canvas2.translate(((qq9Var.C / 2.0f) - rect.left) - (this.b0 / 2.0f), ol.M(8.0f));
+            canvas2.drawRect(-i3, 0.0f, i5 + i2, i4, g0);
         }
-        float f2 = f;
-        canvas2.drawBitmap(bitmap, f2, f2, paint);
-        if (i > 0) {
-            canvas2.restore();
-            RectF rectF = ol.P;
-            float f3 = M;
-            rectF.set(-qq9Var.S, f2, ol.M(12.0f) + r3, f3);
-            no3Var.r(canvas2, rectF, 0, 1.0f);
-            rectF.set(r3 - ol.M(12.0f), f2, ((qq9Var.C + qq9Var.T) - rect.left) - rect.right, f3);
-            no3Var.r(canvas2, rectF, 2, 1.0f);
+        Drawable drawable = wtb.S4[rq9Var.D() ? 1 : 0];
+        if (drawable != null) {
+            int intrinsicWidth = drawable.getIntrinsicWidth();
+            int intrinsicHeight = drawable.getIntrinsicHeight();
+            int i6 = (i5 - intrinsicWidth) / 2;
+            int i7 = (i4 - intrinsicHeight) / 2;
+            drawable.setBounds(i6, i7, intrinsicWidth + i6, intrinsicHeight + i7);
+            drawable.draw(canvas2);
         }
-        canvas2.restore();
+        imageReceiver.i0(-i3, 0.0f, i3 + i5 + i2, i4);
+        imageReceiver.h(canvas2, null);
+        if (this.d0 == 2 && imageReceiver.E()) {
+            Drawable drawable2 = this.f0;
+            if (drawable2 == null && (view = this.Y) != null) {
+                drawable2 = view.getContext().getDrawable(R.drawable.map_pin).mutate();
+                this.f0 = drawable2;
+            }
+            if (drawable2 != null) {
+                int intrinsicWidth2 = (int) (drawable2.getIntrinsicWidth() * 0.8f);
+                int intrinsicHeight2 = (int) (this.f0.getIntrinsicHeight() * 0.8f);
+                int i8 = (i5 - intrinsicWidth2) / 2;
+                int i9 = (i4 / 2) - intrinsicHeight2;
+                this.f0.setAlpha((int) (imageReceiver.i1 * 255.0f));
+                this.f0.setBounds(i8, i9, intrinsicWidth2 + i8, intrinsicHeight2 + i9);
+                this.f0.draw(canvas2);
+            }
+        }
     }
 
-    @Override // mp9
+    @Override // np9
     public final boolean Z(MotionEvent motionEvent) {
-        VelocityTracker velocityTracker;
         View view;
-        int i = this.f0;
-        if (i > 0) {
-            int actionMasked = motionEvent.getActionMasked();
-            if (actionMasked == 0) {
-                if (this.k0 == 0 && (view = this.Y) != null) {
-                    ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());
-                    this.k0 = viewConfiguration.getScaledTouchSlop();
-                    this.m0 = viewConfiguration.getScaledMinimumFlingVelocity();
-                    this.n0 = viewConfiguration.getScaledMaximumFlingVelocity();
-                }
-                OverScroller overScroller = this.p0;
-                if (overScroller == null && this.Y != null) {
-                    overScroller = new OverScroller(this.Y.getContext());
-                    this.p0 = overScroller;
-                }
-                if (overScroller != null && !overScroller.isFinished()) {
-                    this.p0.forceFinished(true);
-                }
-                this.h0 = motionEvent.getX();
-                this.i0 = this.g0;
-                this.j0 = false;
-                VelocityTracker velocityTracker2 = this.o0;
-                if (velocityTracker2 == null) {
-                    this.o0 = VelocityTracker.obtain();
-                } else {
-                    velocityTracker2.clear();
-                }
-                this.o0.addMovement(motionEvent);
+        int actionMasked = motionEvent.getActionMasked();
+        float x = motionEvent.getX();
+        Rect rect = this.b;
+        float f = x - rect.left;
+        float y = motionEvent.getY() - rect.top;
+        boolean z = f >= 0.0f && f <= ((float) this.b0) && y >= 0.0f && y <= ((float) this.c0);
+        if (actionMasked == 0) {
+            if (z) {
+                this.e0 = true;
                 return true;
             }
-            if (actionMasked == 2) {
-                VelocityTracker velocityTracker3 = this.o0;
-                if (velocityTracker3 != null) {
-                    velocityTracker3.addMovement(motionEvent);
+        } else {
+            if (actionMasked != 1) {
+                if (actionMasked == 3) {
+                    this.e0 = false;
                 }
-                float x = motionEvent.getX() - this.h0;
-                if (!this.j0 && Math.abs(x) > this.k0) {
-                    this.j0 = true;
-                    b0(true);
-                }
-                if (this.j0) {
-                    int i2 = (int) (this.i0 - x);
-                    int i3 = i2 >= 0 ? i2 : 0;
-                    if (i3 <= i) {
-                        i = i3;
-                    }
-                    if (i != this.g0) {
-                        this.g0 = i;
-                        View view2 = this.Y;
-                        if (view2 != null) {
-                            view2.invalidate();
+                return this.e0;
+            }
+            if (this.e0) {
+                this.e0 = false;
+                if (z) {
+                    TL_iv.pageBlockMap pageblockmap = this.Z;
+                    if (pageblockmap.geo != null && (view = this.Y) != null) {
+                        view.playSoundEffect(0);
+                        try {
+                            TLRPC.GeoPoint geoPoint = pageblockmap.geo;
+                            double d = geoPoint.lat;
+                            double d2 = geoPoint._long;
+                            this.Y.getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+                            return true;
+                        } catch (Exception e) {
+                            ve4.g(e, true);
                             return true;
                         }
                     }
-                    return true;
-                }
-            } else if (actionMasked == 1 || actionMasked == 3) {
-                boolean z = this.j0;
-                this.j0 = false;
-                if (z) {
-                    b0(false);
-                    if (actionMasked == 1 && (velocityTracker = this.o0) != null && this.p0 != null && this.Y != null) {
-                        velocityTracker.addMovement(motionEvent);
-                        this.o0.computeCurrentVelocity(1000, this.n0);
-                        float f = -this.o0.getXVelocity();
-                        if (Math.abs(f) > this.m0) {
-                            this.p0.fling(this.g0, 0, (int) f, 0, 0, this.f0, 0, 0);
-                            this.Y.postOnAnimation(this.q0);
-                        }
-                    }
-                }
-                VelocityTracker velocityTracker4 = this.o0;
-                if (velocityTracker4 != null) {
-                    velocityTracker4.recycle();
-                    this.o0 = null;
-                }
-                if (z || actionMasked == 1) {
-                    return true;
                 }
             }
         }
         return false;
-    }
-
-    @Override // mp9
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        TL_iv.pageBlockMath pageblockmath = this.Z;
-        if (pageblockmath == null || TextUtils.isEmpty(pageblockmath.source)) {
-            return;
-        }
-        spannableStringBuilder.append((CharSequence) pageblockmath.source);
     }
 }

@@ -1,233 +1,177 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.io.File;
-import java.io.RandomAccessFile;
-import java.lang.reflect.Array;
-import org.telegram.messenger.a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class s7b extends og0 {
-    public final byte[] a;
-    public long b;
-    public final long[][] c;
-    public final long[][] d;
-    public final int[][] e;
-    public final int[][] f;
-    public final long[] h;
-    public final int[] n;
-    public final RandomAccessFile r;
-    public final zr5 s;
-    public final opa w;
-    public static final uq3 x = new uq3("statsSaveQueue");
-    public static final va4 y = new va4((byte) 2);
-    public static volatile s7b[] E = new s7b[4];
+public abstract class s7b extends FrameLayout {
+    public final q7b a;
+    public final r7b b;
+    public final TextView c;
+    public final TextView d;
+    public final TextView e;
+    public final TextView f;
+    public final Paint h;
+    public final pc0 n;
+    public final lcb r;
+    public final stb s;
+    public m7b w;
+    public final TLRPC.ChatFull x;
+    public boolean y;
 
-    public s7b(int i) {
-        super(i);
-        RandomAccessFile randomAccessFile;
-        byte[] bArr;
-        this.a = new byte[8];
-        Class cls = Long.TYPE;
-        this.c = (long[][]) Array.newInstance((Class<?>) cls, 3, 8);
-        this.d = (long[][]) Array.newInstance((Class<?>) cls, 3, 8);
-        Class cls2 = Integer.TYPE;
-        this.e = (int[][]) Array.newInstance((Class<?>) cls2, 3, 8);
-        this.f = (int[][]) Array.newInstance((Class<?>) cls2, 3, 8);
-        this.h = new long[3];
-        this.n = new int[3];
-        this.s = new zr5(32);
-        this.w = new opa((Object) this, (byte) 5);
-        File h = a.h();
-        if (i != 0) {
-            h = new File(a.h(), ig4.n(i, "account", "/"));
-            h.mkdirs();
+    public s7b(Context context, TLRPC.ChatFull chatFull, stb stbVar) {
+        super(context);
+        this.h = new Paint(1);
+        this.n = new pc0((stb) null);
+        this.r = new lcb(null, false);
+        this.x = chatFull;
+        this.s = stbVar;
+        q7b q7bVar = new q7b(this, context, stbVar);
+        this.a = q7bVar;
+        setClipChildren(false);
+        boolean z = qf6.a0;
+        addView(q7bVar, sye.d(46, 46.0f, (!z ? 8388611 : 8388613) | 16, !z ? 12.0f : 16.0f, 0.0f, !z ? 16.0f : 12.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        LinearLayout i = ep9.i(context, 0);
+        r7b r7bVar = new r7b(context);
+        this.b = r7bVar;
+        es7.i(r7bVar);
+        r7bVar.setTypeface(pl.o());
+        r7bVar.setTextSize(16);
+        r7bVar.setMaxLines(1);
+        r7bVar.setTextColor(-16777216);
+        r7bVar.setGravity(qf6.a0 ? 5 : 3);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTextColor(-16777216);
+        if (qf6.a0) {
+            i.addView(textView, sye.r(-2, -2, 80));
+            i.addView(r7bVar, sye.q(0, -2, 1.0f, 0, 16, 0, 0, 0));
+        } else {
+            i.addView(r7bVar, sye.q(0, -2, 1.0f, 0, 0, 0, 16, 0));
+            i.addView(textView, sye.r(-2, -2, 80));
         }
-        try {
-            RandomAccessFile randomAccessFile2 = new RandomAccessFile(new File(h, "stats2.dat"), "rw");
-            this.r = randomAccessFile2;
-            if (randomAccessFile2.length() > 0) {
-                boolean z = false;
-                for (int i2 = 0; i2 < 3; i2++) {
-                    int i3 = 0;
-                    while (true) {
-                        randomAccessFile = this.r;
-                        bArr = this.a;
-                        if (i3 >= 7) {
-                            break;
-                        }
-                        randomAccessFile.readFully(bArr, 0, 8);
-                        this.c[i2][i3] = b(this.a);
-                        this.r.readFully(this.a, 0, 8);
-                        this.d[i2][i3] = b(this.a);
-                        this.r.readFully(this.a, 0, 4);
-                        this.e[i2][i3] = a(this.a);
-                        this.r.readFully(this.a, 0, 4);
-                        this.f[i2][i3] = a(this.a);
-                        i3++;
-                    }
-                    randomAccessFile.readFully(bArr, 0, 4);
-                    this.n[i2] = a(this.a);
-                    this.r.readFully(this.a, 0, 8);
-                    this.h[i2] = b(this.a);
-                    long[] jArr = this.h;
-                    if (jArr[i2] == 0) {
-                        jArr[i2] = System.currentTimeMillis();
-                        z = true;
-                    }
-                }
-                for (int i4 = 0; i4 < 3; i4++) {
-                    this.r.readFully(this.a, 0, 8);
-                    this.c[i4][7] = b(this.a);
-                    this.r.readFully(this.a, 0, 8);
-                    this.d[i4][7] = b(this.a);
-                    this.r.readFully(this.a, 0, 4);
-                    this.e[i4][7] = a(this.a);
-                    this.r.readFully(this.a, 0, 4);
-                    this.f[i4][7] = a(this.a);
-                }
-                if (z) {
-                    m();
-                    return;
-                }
-                return;
-            }
-        } catch (Exception unused) {
+        linearLayout.addView(i, sye.d(-1, -2.0f, 8388659, 0.0f, 7.0f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 13.0f);
+        textView2.setTextColor(-16777216);
+        textView2.setLines(1);
+        textView2.setEllipsize(TextUtils.TruncateAt.END);
+        TextView textView3 = new TextView(context);
+        this.d = textView3;
+        textView3.setTextSize(1, 13.0f);
+        textView3.setTextColor(-16777216);
+        textView3.setGravity(16);
+        TextView textView4 = new TextView(context);
+        this.f = textView4;
+        textView4.setTextSize(1, 13.0f);
+        textView4.setTextColor(-16777216);
+        textView4.setGravity(16);
+        LinearLayout i2 = ep9.i(context, 0);
+        if (qf6.a0) {
+            i2.addView(textView3, sye.t(-2, -2, 16, 0, 0, 10, 0));
+            i2.addView(textView4, sye.r(-2, -2, 16));
+            i2.addView(textView2, sye.q(0, -2, 1.0f, 0, 8, 0, 0, 0));
+        } else {
+            i2.addView(textView2, sye.q(0, -2, 1.0f, 0, 0, 0, 8, 0));
+            i2.addView(textView4, sye.r(-2, -2, 16));
+            i2.addView(textView3, sye.t(-2, -2, 16, 10, 0, 0, 0));
         }
-        SharedPreferences sharedPreferences = i == 0 ? a.b.getSharedPreferences("stats", 0) : a.b.getSharedPreferences("stats" + i, 0);
-        boolean z2 = false;
-        for (int i5 = 0; i5 < 3; i5++) {
-            this.n[i5] = sharedPreferences.getInt("callsTotalTime" + i5, 0);
-            this.h[i5] = sharedPreferences.getLong("resetStatsDate" + i5, 0L);
-            for (int i6 = 0; i6 < 8; i6++) {
-                this.c[i5][i6] = sharedPreferences.getLong(z00.h(i5, i6, "sentBytes", "_"), 0L);
-                this.d[i5][i6] = sharedPreferences.getLong(z00.h(i5, i6, "receivedBytes", "_"), 0L);
-                this.e[i5][i6] = sharedPreferences.getInt(z00.h(i5, i6, "sentItems", "_"), 0);
-                this.f[i5][i6] = sharedPreferences.getInt(z00.h(i5, i6, "receivedItems", "_"), 0);
-            }
-            long[] jArr2 = this.h;
-            if (jArr2[i5] == 0) {
-                jArr2[i5] = System.currentTimeMillis();
-                z2 = true;
-            }
-        }
-        if (z2) {
-            m();
-        }
+        linearLayout.addView(i2, sye.d(-1, -2.0f, 8388659, 0.0f, 3.0f, 0.0f, 9.0f));
+        boolean z2 = qf6.a0;
+        addView(linearLayout, sye.d(-1, -2.0f, 0, !z2 ? 72.0f : 18.0f, 0.0f, !z2 ? 18.0f : 72.0f, 0.0f));
+        int i3 = wtb.j5;
+        uub.W(r7bVar, i3, null);
+        uub.X(textView, i3, null);
+        int i4 = wtb.A6;
+        uub.X(textView2, i4, null);
+        uub.X(textView3, i4, null);
+        uub.X(textView4, i4, null);
+        Drawable mutate = context.getDrawable(R.drawable.mini_stats_likes).mutate();
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        uub.x(textView4, mutate, i4, null, mode);
+        Drawable mutate2 = context.getDrawable(R.drawable.mini_stats_shares).mutate();
+        uub.x(textView3, mutate2, i4, null, mode);
+        qo2 qo2Var = new qo2(null, mutate, 0, pl.M(1.0f));
+        int intrinsicWidth = mutate2.getIntrinsicWidth();
+        int intrinsicHeight = mutate2.getIntrinsicHeight();
+        qo2Var.h = intrinsicWidth;
+        qo2Var.n = intrinsicHeight;
+        textView4.setCompoundDrawablesWithIntrinsicBounds(qo2Var, (Drawable) null, (Drawable) null, (Drawable) null);
+        textView4.setCompoundDrawablePadding(pl.M(2.0f));
+        qo2 qo2Var2 = new qo2(null, mutate2, 0, pl.M(1.0f));
+        int intrinsicWidth2 = mutate2.getIntrinsicWidth();
+        int intrinsicHeight2 = mutate2.getIntrinsicHeight();
+        qo2Var2.h = intrinsicWidth2;
+        qo2Var2.n = intrinsicHeight2;
+        textView3.setCompoundDrawablesWithIntrinsicBounds(qo2Var2, (Drawable) null, (Drawable) null, (Drawable) null);
+        textView3.setCompoundDrawablePadding(pl.M(2.0f));
+        setWillNotDraw(false);
     }
 
-    public static int a(byte[] bArr) {
-        return (bArr[0] << 24) | ((bArr[1] & 255) << 16) | ((bArr[2] & 255) << 8) | (bArr[3] & 255);
-    }
-
-    public static long b(byte[] bArr) {
-        return ((bArr[0] & 255) << 56) | ((bArr[1] & 255) << 48) | ((bArr[2] & 255) << 40) | ((bArr[3] & 255) << 32) | ((bArr[4] & 255) << 24) | ((bArr[5] & 255) << 16) | ((bArr[6] & 255) << 8) | (bArr[7] & 255);
-    }
-
-    public static s7b c(int i) {
-        s7b s7bVar;
-        s7b s7bVar2 = E[i];
-        if (s7bVar2 != null) {
-            return s7bVar2;
-        }
-        synchronized (s7b.class) {
-            s7bVar = E[i];
-            if (s7bVar == null) {
-                s7b[] s7bVarArr = E;
-                s7b s7bVar3 = new s7b(i);
-                s7bVarArr[i] = s7bVar3;
-                s7bVar = s7bVar3;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.y) {
+            int v0 = wtb.v0(wtb.d7, this.s);
+            Paint paint = this.h;
+            paint.setColor(v0);
+            if (qf6.a0) {
+                canvas.drawRect(0.0f, getHeight() - 1, getWidth() - pl.M(72.0f), getHeight(), paint);
+            } else {
+                canvas.drawRect(pl.M(72.0f), getHeight() - 1, getWidth(), getHeight(), paint);
             }
         }
-        return s7bVar;
     }
 
-    public final long d(int i, int i2) {
-        long[][] jArr = this.d;
-        if (i2 != 1) {
-            return jArr[i][i2];
-        }
-        long[] jArr2 = jArr[i];
-        return ((((jArr2[6] - jArr2[5]) - jArr2[3]) - jArr2[2]) - jArr2[4]) - jArr2[7];
+    public bf0 getImageView() {
+        return this.a;
     }
 
-    public final long e(int i, int i2) {
-        long[][] jArr = this.c;
-        if (i2 != 1) {
-            return jArr[i][i2];
-        }
-        long[] jArr2 = jArr[i];
-        return ((((jArr2[6] - jArr2[5]) - jArr2[3]) - jArr2[2]) - jArr2[4]) - jArr2[7];
+    public m7b getPostInfo() {
+        return this.w;
     }
 
-    public final void f(int i, int i2, long j) {
-        long[] jArr = this.d[i];
-        jArr[i2] = jArr[i2] + j;
-        m();
+    public lcb getStoryAvatarParams() {
+        return this.r;
     }
 
-    public final void g(int i, int i2, int i3) {
-        int[] iArr = this.f[i];
-        iArr[i2] = iArr[i2] + i3;
-        m();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.r.g();
     }
 
-    public final void h(int i, int i2, long j) {
-        long[] jArr = this.c[i];
-        jArr[i2] = jArr[i2] + j;
-        m();
+    public void setData(i7b i7bVar) {
+        TLRPC.User user = i7bVar.a;
+        pc0 pc0Var = this.n;
+        pc0Var.q(user);
+        TLRPC.User user2 = i7bVar.a;
+        q7b q7bVar = this.a;
+        q7bVar.g(user2, pc0Var);
+        q7bVar.setRoundRadius(pl.M(46.0f) >> 1);
+        this.b.k(i7bVar.a.first_name);
+        this.e.setText(i7bVar.b);
+        this.c.setVisibility(8);
+        this.d.setVisibility(8);
+        this.f.setVisibility(8);
     }
 
-    public final void i(int i, int i2, int i3) {
-        int[] iArr = this.e[i];
-        iArr[i2] = iArr[i2] + i3;
-        m();
-    }
-
-    public final byte[] j(int i) {
-        byte[] bArr = this.a;
-        bArr[0] = (byte) (i >>> 24);
-        bArr[1] = (byte) (i >>> 16);
-        bArr[2] = (byte) (i >>> 8);
-        bArr[3] = (byte) i;
-        return bArr;
-    }
-
-    public final byte[] k(long j) {
-        byte[] bArr = this.a;
-        bArr[0] = (byte) (j >>> 56);
-        bArr[1] = (byte) (j >>> 48);
-        bArr[2] = (byte) (j >>> 40);
-        bArr[3] = (byte) (j >>> 32);
-        bArr[4] = (byte) (j >>> 24);
-        bArr[5] = (byte) (j >>> 16);
-        bArr[6] = (byte) (j >>> 8);
-        bArr[7] = (byte) j;
-        return bArr;
-    }
-
-    public final void l(int i) {
-        this.h[i] = System.currentTimeMillis();
-        for (int i2 = 0; i2 < 8; i2++) {
-            this.c[i][i2] = 0;
-            this.d[i][i2] = 0;
-            this.e[i][i2] = 0;
-            this.f[i][i2] = 0;
-        }
-        this.n[i] = 0;
-        m();
-    }
-
-    public final void m() {
-        long currentTimeMillis = System.currentTimeMillis();
-        va4 va4Var = y;
-        if (Math.abs(currentTimeMillis - ((Long) va4Var.get()).longValue()) >= 2000) {
-            va4Var.set(Long.valueOf(currentTimeMillis));
-            uq3 uq3Var = x;
-            opa opaVar = this.w;
-            uq3Var.a(opaVar);
-            uq3Var.c(opaVar);
-        }
+    public void setImageViewAction(View.OnClickListener onClickListener) {
+        this.a.setOnClickListener(onClickListener);
     }
 }

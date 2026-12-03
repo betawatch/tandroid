@@ -1,49 +1,94 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class xa7 extends t92 {
-    public final /* synthetic */ bb7 B0;
+public final /* synthetic */ class xa7 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ db7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xa7(bb7 bb7Var, Context context) {
-        super(context, null, false, null);
-        this.B0 = bb7Var;
+    public /* synthetic */ xa7(db7 db7Var, byte b) {
+        this.a = b;
+        this.b = db7Var;
     }
 
-    @Override // t92, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        bb7 bb7Var = this.B0;
-        bb7Var.X.i0(bb7Var.c0.getAvatarImageView().getX(), bb7Var.c0.getAvatarImageView().getY(), bb7Var.c0.getAvatarImageView().getWidth(), bb7Var.c0.getAvatarImageView().getHeight());
-        if (bb7Var.Z) {
-            canvas.save();
-            canvas.scale(0.9f, 0.9f, bb7Var.X.r(), bb7Var.X.s());
-            bb7Var.X.h(canvas, null);
-            canvas.restore();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final db7 db7Var = this.b;
+        switch (b) {
+            case 0:
+                final byte b2 = 0;
+                pl.e3(new Runnable() { // from class: wa7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        db7 db7Var2 = db7Var;
+                        switch (b3) {
+                            case 0:
+                                db7Var2.g0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                db7Var2.e0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                db7Var2.f0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                final byte b3 = 1;
+                pl.e3(new Runnable() { // from class: wa7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        db7 db7Var2 = db7Var;
+                        switch (b32) {
+                            case 0:
+                                db7Var2.g0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                db7Var2.e0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                db7Var2.f0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b4 = 2;
+                pl.e3(new Runnable() { // from class: wa7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        db7 db7Var2 = db7Var;
+                        switch (b32) {
+                            case 0:
+                                db7Var2.g0(tLObject2, tL_error2);
+                                break;
+                            case 1:
+                                db7Var2.e0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                db7Var2.f0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        if (bb7Var.Y) {
-            int r = (int) (bb7Var.X.r() - (wtb.T0.getIntrinsicWidth() / 2));
-            int s = (int) (bb7Var.X.s() - (wtb.T0.getIntrinsicHeight() / 2));
-            Drawable drawable = wtb.T0;
-            drawable.setBounds(r, s, drawable.getIntrinsicWidth() + r, wtb.T0.getIntrinsicHeight() + s);
-            wtb.T0.draw(canvas);
-        }
-    }
-
-    @Override // t92, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.B0.X.I();
-    }
-
-    @Override // t92, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.B0.X.K();
     }
 }

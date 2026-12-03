@@ -1,290 +1,87 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.style.CharacterStyle;
-import android.widget.ImageView;
-import java.util.Arrays;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class f85 implements pic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class f85 implements qic {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ b61 b;
+    public final /* synthetic */ b61 c;
+    public final /* synthetic */ vo7 d;
+    public final /* synthetic */ stb e;
+    public final /* synthetic */ p85 f;
     public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ f85(a61 a61Var, a61 a61Var2, uo7 uo7Var, rtb rtbVar, oh4 oh4Var, n85 n85Var) {
-        this.a = (byte) 1;
-        this.b = a61Var;
-        this.c = a61Var2;
-        this.e = uo7Var;
-        this.d = rtbVar;
-        this.f = oh4Var;
-        this.g = n85Var;
+    public /* synthetic */ f85(b61 b61Var, b61 b61Var2, t85 t85Var, p85 p85Var, vo7 vo7Var, stb stbVar, ph4 ph4Var) {
+        this.b = b61Var;
+        this.c = b61Var2;
+        this.g = t85Var;
+        this.f = p85Var;
+        this.d = vo7Var;
+        this.e = stbVar;
+        this.h = ph4Var;
     }
 
-    @Override // pic
+    @Override // qic
     public final void a(Object obj) {
-        jk3 jk3Var;
-        SpannableString spannableString;
-        final byte b;
-        byte b2 = this.a;
-        byte b3 = 1;
-        Object obj2 = this.g;
-        Object obj3 = this.d;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        Object obj6 = this.c;
-        Object obj7 = this.b;
+        byte b = this.a;
         boolean z = false;
-        z = false;
-        z = false;
-        z = false;
-        switch (b2) {
+        Object obj2 = this.h;
+        Object obj3 = this.g;
+        switch (b) {
             case 0:
-                lp7 lp7Var = (lp7) obj4;
-                rtb rtbVar = (rtb) obj3;
-                ku6 ku6Var = (ku6) obj2;
-                String str = (String) obj;
-                ((a61) obj7).setLoading(false);
-                ((a61) obj6).setEnabled(true);
-                ((ImageView) obj5).setEnabled(true);
-                if (str != null) {
-                    b41.d0(str, lp7Var.E, rtbVar);
-                    ku6Var.run();
-                    break;
-                } else {
-                    lp7Var.dismiss();
-                    break;
-                }
-            case 1:
-                a61 a61Var = (a61) obj6;
-                uo7 uo7Var = (uo7) obj5;
-                rtb rtbVar2 = (rtb) obj3;
-                oh4 oh4Var = (oh4) obj4;
-                n85 n85Var = (n85) obj2;
-                String str2 = (String) obj;
-                ((a61) obj7).setLoading(false);
-                a61Var.setLoading(false);
-                if (str2 != null) {
-                    b41.d0(str2, uo7Var.E, rtbVar2);
-                    oh4Var.run();
-                    a61Var.setEnabled((n85Var.n || n85Var.o) ? false : true);
-                    break;
-                } else {
-                    uo7Var.dismiss();
-                    break;
-                }
-                break;
-            case 2:
-                LaunchActivity launchActivity = (LaunchActivity) obj7;
-                j11 j11Var = (j11) obj6;
-                nk5 nk5Var = (nk5) obj5;
-                yh1 yh1Var = (yh1) obj4;
-                Long l = (Long) obj3;
-                ld2 ld2Var = (ld2) obj2;
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
-                String str3 = LaunchActivity.C1;
-                if (tL_premium_boostsStatus != null) {
-                    yh1Var.b(l.longValue(), tL_premium_boostsStatus, new f85(launchActivity, j11Var, l, tL_premium_boostsStatus, ld2Var, nk5Var, (byte) 3));
-                    break;
-                } else {
-                    if (j11Var != null) {
-                        j11Var.b();
-                    }
-                    if (nk5Var != null) {
-                        nk5Var.run();
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                LaunchActivity launchActivity2 = (LaunchActivity) obj7;
-                j11 j11Var2 = (j11) obj6;
-                Long l2 = (Long) obj5;
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus2 = (TL_stories.TL_premium_boostsStatus) obj4;
-                ld2 ld2Var2 = (ld2) obj3;
-                nk5 nk5Var2 = (nk5) obj2;
-                xh1 xh1Var = (xh1) obj;
-                String str4 = LaunchActivity.C1;
-                if (j11Var2 != null) {
-                    j11Var2.b();
-                }
-                e Q = LaunchActivity.Q();
-                if (Q instanceof en6) {
-                    Q = ((en6) Q).c0();
-                }
-                e eVar = Q;
-                if (eVar != null) {
-                    rtb resourceProvider = eVar.getResourceProvider();
-                    if (eVar.getLastStoryViewer() != null && eVar.getLastStoryViewer().K0) {
-                        resourceProvider = eVar.getLastStoryViewer().E;
-                    }
-                    i86 i86Var = new i86(19, launchActivity2.P, resourceProvider, launchActivity2, eVar);
-                    i86Var.m1(xh1Var);
-                    if (!(eVar instanceof bw1) ? !(!(eVar instanceof rl3) || (jk3Var = ((rl3) eVar).H3) == null || jk3Var.getCurrentFragmetDialogId() != l2.longValue()) : ((bw1) eVar).a() == l2.longValue()) {
-                        z = true;
-                    }
-                    i86Var.l1(tL_premium_boostsStatus2, z);
-                    i86Var.n1(l2.longValue());
-                    i86Var.X1 = ld2Var2;
-                    eVar.showDialog(i86Var);
-                    if (nk5Var2 != null) {
-                        try {
-                            nk5Var2.run();
-                            break;
-                        } catch (Exception e) {
-                            ue4.g(e, true);
-                            return;
-                        }
-                    }
-                }
-                break;
-            case 4:
-                final fr7 fr7Var = (fr7) obj7;
-                ma6 ma6Var = (ma6) obj6;
-                String str5 = (String) obj5;
-                TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) obj4;
-                ix2 ix2Var = (ix2) obj3;
-                CharacterStyle characterStyle = (CharacterStyle) obj2;
-                final TLRPC.User user = (TLRPC.User) obj;
-                wq7 wq7Var = fr7Var.a;
-                if (wq7Var.getParentActivity() != null) {
-                    final TLRPC.UserFull Y1 = user != null ? fr7Var.a().Y1(user.id) : null;
-                    by5 L = by5.L(wq7Var, ma6Var);
-                    vz9 vz9Var = new vz9(wq7Var.getParentActivity(), fr7Var.b);
-                    L.p = new en1(vz9Var, b3);
-                    br7 br7Var = new br7(fr7Var, user, str5, z ? (byte) 1 : (byte) 0);
-                    by5 M = L.M();
-                    M.b(R.drawable.ic_ab_back, of6.M0(2131753741, null), new wo1(L, z ? (byte) 1 : (byte) 0), false);
-                    M.k();
-                    M.b(R.drawable.msg_addbot, of6.M0(2131751674, null), new th7(fr7Var, L, str5, (byte) 13), false);
-                    M.b(R.drawable.menu_contact_existing, of6.M0(2131754368, null), new nf7(br7Var, (byte) 12), false);
-                    if (tL_contact == null && (user == null || !ix2Var.g0.containsKey(Long.valueOf(user.id)))) {
-                        L.b(R.drawable.msg_contact_add, of6.M0(2131754370, null), new z10(L, M, (byte) 7), false);
-                        L.k();
-                    }
-                    if (user == null) {
-                        L.b(R.drawable.menu_invit_telegram, of6.M0(2131748853, null), new th7(fr7Var, str5, ix2Var, (byte) 14), false);
-                        L.b(R.drawable.msg_calls_regular, of6.M0(2131743160, null), new ar7(fr7Var, str5, (byte) 2), false);
-                        L.b(R.drawable.msg_copy, of6.M0(2131751717, null), new ar7(fr7Var, str5, (byte) 3), false);
-                        L.k();
-                        L.p(13, -1, of6.M0(2131747547, null));
-                        spannableString = null;
-                    } else {
-                        spannableString = null;
-                        L.b(R.drawable.msg_discussion, of6.M0(2131745316, null), new rp7(fr7Var, user, (byte) 4), false);
-                        if (lhc.D(user)) {
-                            b = 1;
-                        } else {
-                            CharSequence M0 = of6.M0(2131743159, null);
-                            final byte b4 = z ? (byte) 1 : (byte) 0;
-                            L.b(R.drawable.msg_calls, M0, new Runnable() { // from class: zq7
-                                @Override // java.lang.Runnable
-                                public final void run() {
-                                    byte b5 = b4;
-                                    fr7 fr7Var2 = fr7Var;
-                                    switch (b5) {
-                                        case 0:
-                                            wq7 wq7Var2 = fr7Var2.a;
-                                            TLRPC.UserFull userFull = Y1;
-                                            arc.m(user, false, userFull != null && userFull.video_calls_available, wq7Var2.getParentActivity(), userFull, wq7Var2.getAccountInstance());
-                                            break;
-                                        default:
-                                            wq7 wq7Var3 = fr7Var2.a;
-                                            TLRPC.UserFull userFull2 = Y1;
-                                            arc.m(user, true, userFull2 != null && userFull2.video_calls_available, wq7Var3.getParentActivity(), userFull2, wq7Var3.getAccountInstance());
-                                            break;
-                                    }
-                                }
-                            }, false);
-                            b = 1;
-                            L.b(R.drawable.msg_videocall, of6.M0(2131743249, null), new Runnable() { // from class: zq7
-                                @Override // java.lang.Runnable
-                                public final void run() {
-                                    byte b5 = b;
-                                    fr7 fr7Var2 = fr7Var;
-                                    switch (b5) {
-                                        case 0:
-                                            wq7 wq7Var2 = fr7Var2.a;
-                                            TLRPC.UserFull userFull = Y1;
-                                            arc.m(user, false, userFull != null && userFull.video_calls_available, wq7Var2.getParentActivity(), userFull, wq7Var2.getAccountInstance());
-                                            break;
-                                        default:
-                                            wq7 wq7Var3 = fr7Var2.a;
-                                            TLRPC.UserFull userFull2 = Y1;
-                                            arc.m(user, true, userFull2 != null && userFull2.video_calls_available, wq7Var3.getParentActivity(), userFull2, wq7Var3.getAccountInstance());
-                                            break;
-                                    }
-                                }
-                            }, false);
-                        }
-                        L.b(R.drawable.msg_calls_regular, of6.M0(2131743160, null), new ar7(fr7Var, str5, z ? (byte) 1 : (byte) 0), false);
-                        L.b(R.drawable.msg_copy, of6.M0(2131751717, null), new ar7(fr7Var, str5, b), false);
-                        L.k();
-                        L.n(user, of6.M0(2131743184, null), new th7(fr7Var, vz9Var, user, (byte) 12));
-                    }
-                    if (characterStyle instanceof hec) {
-                        String url = ((hec) characterStyle).getURL();
-                        if (url == null) {
-                            url = "";
-                        }
-                        String trim = url.trim();
-                        if (trim.startsWith("tel:")) {
-                            trim = trim.substring(4);
-                        }
-                        if (trim.length() > 204) {
-                            trim = trim.substring(0, ds7.h3).concat("…");
-                        }
-                        spannableString = new SpannableString(trim);
-                        spannableString.setSpan(characterStyle, 0, spannableString.length(), 33);
-                    }
-                    fr7Var.h(vz9Var, L, ma6Var, characterStyle, spannableString);
-                    break;
-                }
+                t85 t85Var = (t85) obj3;
+                ph4 ph4Var = (ph4) obj2;
+                Boolean bool = (Boolean) obj;
+                b61 b61Var = this.b;
+                b61Var.setEnabled(false);
+                b61 b61Var2 = this.c;
+                b61Var2.setEnabled(false);
+                (bool.booleanValue() ? b61Var2 : b61Var).setLoading(true);
+                boolean booleanValue = bool.booleanValue();
+                vo7 vo7Var = this.d;
+                stb stbVar = this.e;
+                p85 p85Var = this.f;
+                t85Var.e(p85Var, booleanValue, new h85(b61Var, b61Var2, vo7Var, stbVar, ph4Var, p85Var));
                 break;
             default:
-                TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr = (TL_wallet.inputTonConnectOauthSession[]) obj5;
-                TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest = (TLRPC.TL_urlAuthResultRequest) obj4;
-                ky0 ky0Var = (ky0) obj3;
-                af afVar = (af) obj2;
-                TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession = (TL_wallet.inputTonConnectOauthSession) obj;
-                ((ky0[]) obj7)[0] = null;
-                rv7.a = null;
-                if (!((boolean[]) obj6)[0]) {
-                    inputtonconnectoauthsessionArr[0] = inputtonconnectoauthsession;
-                    if (!tL_urlAuthResultRequest.request_write_access && !tL_urlAuthResultRequest.request_phone_number) {
-                        afVar.run();
+                boolean[] zArr = (boolean[]) obj3;
+                boolean[] zArr2 = (boolean[]) obj2;
+                String str = (String) obj;
+                b61 b61Var3 = this.b;
+                b61Var3.setLoading(false);
+                b61 b61Var4 = this.c;
+                b61Var4.setLoading(false);
+                vo7 vo7Var2 = this.d;
+                if (str != null) {
+                    if (!zArr[0]) {
+                        c41.d0(str, vo7Var2.E, this.e);
+                        p85 p85Var2 = this.f;
+                        b61Var3.setEnabled(!p85Var2.n && zArr2[0]);
+                        if (!p85Var2.n && !p85Var2.o) {
+                            z = true;
+                        }
+                        b61Var4.setEnabled(z);
                         break;
                     } else {
-                        rv7.a = ky0Var;
-                        ky0Var.show();
+                        c41.c0(str);
                         break;
                     }
                 } else {
-                    Arrays.fill(inputtonconnectoauthsession.challenge_answer, (byte) 0);
+                    vo7Var2.dismiss();
                     break;
                 }
                 break;
         }
     }
 
-    public /* synthetic */ f85(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.e = obj3;
-        this.f = obj4;
-        this.d = obj5;
-        this.g = obj6;
+    public /* synthetic */ f85(b61 b61Var, b61 b61Var2, vo7 vo7Var, boolean[] zArr, stb stbVar, p85 p85Var, boolean[] zArr2) {
+        this.b = b61Var;
+        this.c = b61Var2;
+        this.d = vo7Var;
+        this.g = zArr;
+        this.e = stbVar;
+        this.f = p85Var;
+        this.h = zArr2;
     }
 }

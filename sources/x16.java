@@ -1,28 +1,27 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x16 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class x16 implements mv2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ s26 b;
+    public final /* synthetic */ kh8 b;
 
-    public /* synthetic */ x16(s26 s26Var, byte b) {
+    public /* synthetic */ x16(kh8 kh8Var, byte b) {
         this.a = b;
-        this.b = s26Var;
+        this.b = kh8Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // mv2
+    public final void accept(Object obj) {
         byte b = this.a;
-        s26 s26Var = this.b;
+        kh8 kh8Var = this.b;
+        Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                s26Var.d2.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                kh8Var.o0(num);
                 break;
             default:
-                s26Var.d2.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                kh8Var.n0(num);
                 break;
         }
     }

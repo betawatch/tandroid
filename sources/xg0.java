@@ -1,36 +1,87 @@
 // default package
 
-import android.app.Dialog;
-import android.view.View;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public interface xg0 {
-    void a(boolean z);
+public final class xg0 implements q21 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
 
-    void b(boolean z);
+    public /* synthetic */ xg0(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
+    }
 
-    View d();
+    @Override // q21
+    public final boolean a() {
+        byte b = this.a;
+        return true;
+    }
 
-    void dismiss();
+    @Override // q21
+    public final void b(float f) {
+        byte b = this.a;
+    }
 
-    int e(int i);
+    @Override // q21
+    public final void c(u31 u31Var) {
+        byte b = this.a;
+    }
 
-    boolean f();
+    @Override // q21
+    public final boolean d() {
+        byte b = this.a;
+        return true;
+    }
 
-    void g(int i);
+    @Override // q21
+    public final int e(int i) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                if (eVar.isSupportEdgeToEdge()) {
+                    return pl.n;
+                }
+                return 0;
+            default:
+                return eVar.getBottomInset();
+        }
+    }
 
-    boolean i();
+    @Override // q21
+    public final boolean f(int i) {
+        byte b = this.a;
+        return false;
+    }
 
-    b41 j();
+    @Override // q21
+    public final void g(u31 u31Var) {
+        byte b = this.a;
+    }
 
-    void n(Runnable runnable);
+    @Override // q21
+    public final int h(int i) {
+        byte b = this.a;
+        return 0;
+    }
 
-    void p();
+    private final void i(float f) {
+    }
 
-    boolean s();
+    private final void j(float f) {
+    }
 
-    boolean t(Dialog dialog);
+    private final void k(u31 u31Var) {
+    }
 
-    boolean w();
+    private final void l(u31 u31Var) {
+    }
+
+    private final void m(u31 u31Var) {
+    }
+
+    private final void n(u31 u31Var) {
+    }
 }

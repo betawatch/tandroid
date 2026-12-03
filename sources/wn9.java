@@ -5,36 +5,36 @@ import android.text.SpannableStringBuilder;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public final class wn9 {
-    public final ml9 a;
+    public final nl9 a;
     public final int b;
     public final int c;
     public final lo9 d;
     public final TL_iv.RichText e;
     public final /* synthetic */ xn9 f;
 
-    public wn9(xn9 xn9Var, ml9 ml9Var, int i, int i2, lo9 lo9Var) {
+    public wn9(xn9 xn9Var, nl9 nl9Var, int i, int i2, lo9 lo9Var) {
         TL_iv.textButton textbutton;
         this.f = xn9Var;
-        this.a = ml9Var;
+        this.a = nl9Var;
         this.b = i;
         this.c = i2;
         this.d = lo9Var;
         if (lo9Var == null || (textbutton = lo9Var.a) == null) {
-            this.e = vr9.f(new SpannableStringBuilder(ml9Var.getText().subSequence(i, i2)));
+            this.e = wr9.f(new SpannableStringBuilder(nl9Var.getText().subSequence(i, i2)));
         } else {
             this.e = textbutton.text;
         }
     }
 
     public final void a(TL_keyboard.InlineButtonType inlineButtonType) {
-        ml9 ml9Var;
+        nl9 nl9Var;
         Editable text;
         int i;
         TL_iv.textButton textbutton;
-        if (!lo9.c(inlineButtonType) || (text = (ml9Var = this.a).getText()) == null || (i = this.b) < 0) {
+        if (!lo9.c(inlineButtonType) || (text = (nl9Var = this.a).getText()) == null || (i = this.b) < 0) {
             return;
         }
         int length = text.length();
@@ -43,20 +43,20 @@ public final class wn9 {
             return;
         }
         xn9 xn9Var = this.f;
-        km9 km9Var = xn9Var.R3;
-        if (km9Var != null) {
-            km9Var.d();
+        lm9 lm9Var = xn9Var.R3;
+        if (lm9Var != null) {
+            lm9Var.d();
         }
         ln9 ln9Var = xn9Var.v3;
         if (ln9Var != null) {
             ln9Var.e(false);
         }
-        ml9Var.setLocked(false);
+        nl9Var.setLocked(false);
         for (lo9 lo9Var : (lo9[]) text.getSpans(i, i2, lo9.class)) {
             text.removeSpan(lo9Var);
         }
-        vr9.n(text, i, i2);
-        vr9.m(text, i, i2);
+        wr9.n(text, i, i2);
+        wr9.m(text, i, i2);
         lo9 lo9Var2 = this.d;
         if (lo9Var2 == null || (textbutton = lo9Var2.a) == null) {
             textbutton = new TL_iv.textButton();
@@ -67,24 +67,24 @@ public final class wn9 {
             textbutton.style = new TL_keyboard.RichButtonStyle();
         }
         lo9 lo9Var3 = new lo9(textbutton);
-        lo9Var3.a(xn9Var.n3, xn9Var.o3, ml9Var);
+        lo9Var3.a(xn9Var.n3, xn9Var.o3, nl9Var);
         text.setSpan(lo9Var3, i, i2, 33);
         lo9Var3.d(text);
-        ml9Var.setSelection(Math.min(i2, ml9Var.length()));
+        nl9Var.setSelection(Math.min(i2, nl9Var.length()));
         xn9Var.Q3 = true;
         try {
-            xv3 xv3Var = ml9Var.U1;
-            if (xv3Var != null) {
-                xv3Var.o();
+            yv3 yv3Var = nl9Var.U1;
+            if (yv3Var != null) {
+                yv3Var.o();
             }
-            ml9Var.w2 = true;
-            ml9Var.invalidate();
-            ml9Var.requestLayout();
-            ml9Var.f();
+            nl9Var.w2 = true;
+            nl9Var.invalidate();
+            nl9Var.requestLayout();
+            nl9Var.f();
             xn9Var.Q3 = false;
-            km9 km9Var2 = xn9Var.R3;
-            if (km9Var2 != null) {
-                km9Var2.h();
+            lm9 lm9Var2 = xn9Var.R3;
+            if (lm9Var2 != null) {
+                lm9Var2.h();
             }
             xn9Var.p3.onContentChanged();
         } catch (Throwable th) {

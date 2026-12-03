@@ -1,76 +1,153 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class mn8 extends ld2 {
-    private final Path Pd;
-    public final Paint Qd;
-    public final /* synthetic */ byte[] Rd;
-    public final /* synthetic */ int Sd;
-    public final /* synthetic */ int Td;
-    public final /* synthetic */ on8 Ud;
+public final class mn8 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pn8 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mn8(on8 on8Var, Context context, int i, rtb rtbVar, byte[] bArr, int i2, int i3) {
-        super(context, i, false, null, rtbVar);
-        this.Ud = on8Var;
-        this.Rd = bArr;
-        this.Sd = i2;
-        this.Td = i3;
-        this.Pd = new Path();
-        this.Qd = new Paint(1);
+    public /* synthetic */ mn8(pn8 pn8Var, Activity activity, byte b) {
+        super(activity);
+        this.a = b;
+        this.b = pn8Var;
     }
 
-    @Override // ld2
-    public final void j1(Canvas canvas) {
-        this.V4 = 0;
-        this.W4 = this.T4.size() - 1;
-        this.X4 = (-ol.M(7.0f)) * this.Ud.E;
-        super.j1(canvas);
-    }
-
-    @Override // ld2, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        int Y1 = Y1(this.Rd);
-        float X1 = X1(Y1);
-        float W1 = W1(Y1);
-        RectF rectF = ol.P;
-        rectF.set(getPollButtonsLeft(), X1, getPollButtonsRight(), W1);
-        float f = rectF.top;
-        float M = ol.M(3.0f);
-        on8 on8Var = this.Ud;
-        rectF.top = ol.S1(M, on8Var.W ? -ol.M(3.0f) : 0.0f, on8Var.E) + f;
-        float f2 = rectF.bottom;
-        boolean z = on8Var.W;
-        float M2 = ol.M(3.0f);
-        if (!z) {
-            M2 = ol.S1(M2, 0.0f, on8Var.E);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        md2 md2Var;
+        switch (this.a) {
+            case 0:
+                pn8 pn8Var = this.b;
+                if (pn8Var.E <= 0.0f || pn8Var.x == null) {
+                    canvas2 = canvas;
+                } else {
+                    pn8Var.y.reset();
+                    float width = getWidth() / pn8Var.s.getWidth();
+                    pn8Var.y.postScale(width, width);
+                    pn8Var.w.setLocalMatrix(pn8Var.y);
+                    pn8Var.x.setAlpha((int) (pn8Var.E * 255.0f));
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), pn8Var.x);
+                }
+                if (pn8Var.P && (md2Var = pn8Var.M) != null) {
+                    md2Var.g6 = pn8Var.Q;
+                    md2Var.invalidate();
+                    pn8Var.P = false;
+                }
+                super.dispatchDraw(canvas2);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
-        rectF.bottom = f2 + M2;
-        this.Pd.rewind();
-        this.Pd.addRoundRect(rectF, ol.M(8.0f), ol.M(8.0f), Path.Direction.CW);
-        Paint paint = this.Qd;
-        paint.setColor(0);
-        paint.setShadowLayer(ol.M(2.0f), 0.0f, ol.M(0.66f), wtb.p1(on8Var.E * 0.2f, -16777216));
-        canvas.drawRoundRect(rectF, ol.M(8.0f), ol.M(8.0f), paint);
-        canvas.clipPath(this.Pd);
-        d1(canvas);
-        canvas.restore();
     }
 
-    @Override // ld2, android.view.View
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
+        switch (this.a) {
+            case 0:
+                if (keyEvent == null || keyEvent.getKeyCode() != 4 || keyEvent.getAction() != 1) {
+                    return super.dispatchKeyEventPreIme(keyEvent);
+                }
+                this.b.b(true);
+                return true;
+            default:
+                return super.dispatchKeyEventPreIme(keyEvent);
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 1:
+                pn8 pn8Var = this.b;
+                if (view != pn8Var.L && view != pn8Var.K) {
+                    return super.drawChild(canvas, view, j);
+                }
+                canvas.save();
+                canvas.clipRect(0.0f, pl.T1(pn8Var.N, 0.0f, pn8Var.E), getWidth(), pl.T1(pn8Var.O, getHeight(), pn8Var.E));
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                this.b.d();
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(this.Sd, this.Td);
+        switch (this.a) {
+            case 2:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                pn8 pn8Var = this.b;
+                pn8Var.e();
+                for (int i3 = 0; i3 < getChildCount(); i3++) {
+                    View childAt = getChildAt(i3);
+                    ViewGroup viewGroup = pn8Var.U;
+                    if (childAt == viewGroup) {
+                        float f = pn8Var.V;
+                        if (f > 0.0f) {
+                            viewGroup.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
+                        }
+                    }
+                    ViewGroup viewGroup2 = pn8Var.S;
+                    if (childAt == viewGroup2) {
+                        float f2 = pn8Var.T;
+                        if (f2 > 0.0f) {
+                            viewGroup2.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f2), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
+                        }
+                    }
+                    s99 s99Var = pn8Var.R;
+                    if (childAt == s99Var) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(s99Var.getTotalWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
+                    }
+                }
+                setMeasuredDimension(size, size2);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 
-    @Override // ld2, android.view.View
-    public final void setPressed(boolean z) {
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onSizeChanged(i, i2, i3, i4);
+                pn8 pn8Var = this.b;
+                sl0.d(pn8Var.G, pn8Var.c);
+                pn8Var.H.d();
+                break;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                break;
+        }
     }
 }

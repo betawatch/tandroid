@@ -14,7 +14,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class Tasks {
     private Tasks() {
@@ -22,12 +22,12 @@ public final class Tasks {
 
     public static <TResult> TResult await(Task<TResult> task, long j, TimeUnit timeUnit) {
         if (Looper.getMainLooper() == Looper.myLooper()) {
-            jnb.g("Must not be called on the main application thread");
+            knb.g("Must not be called on the main application thread");
             return null;
         }
         Looper myLooper = Looper.myLooper();
         if (myLooper != null && Objects.equals(myLooper.getThread().getName(), "GoogleApiHandler")) {
-            jnb.g("Must not be called on GoogleApiHandler thread.");
+            knb.g("Must not be called on GoogleApiHandler thread.");
             return null;
         }
         u2f.i(task, "Task must not be null");
@@ -77,7 +77,7 @@ public final class Tasks {
         Iterator<? extends Task<?>> it = collection.iterator();
         while (it.hasNext()) {
             if (it.next() == null) {
-                g7d.j("null tasks are not accepted");
+                h7d.j("null tasks are not accepted");
                 return null;
             }
         }
@@ -201,7 +201,7 @@ public final class Tasks {
         if (Looper.getMainLooper() != Looper.myLooper()) {
             Looper myLooper = Looper.myLooper();
             if (myLooper != null && Objects.equals(myLooper.getThread().getName(), "GoogleApiHandler")) {
-                jnb.g("Must not be called on GoogleApiHandler thread.");
+                knb.g("Must not be called on GoogleApiHandler thread.");
                 return null;
             }
             u2f.i(task, "Task must not be null");
@@ -213,7 +213,7 @@ public final class Tasks {
             zzaaVar.zza();
             return (TResult) zza(task);
         }
-        jnb.g("Must not be called on the main application thread");
+        knb.g("Must not be called on the main application thread");
         return null;
     }
 }

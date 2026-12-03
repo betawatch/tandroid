@@ -1,21 +1,28 @@
 // default package
 
-import android.os.Looper;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class xb6 {
-    public final gi5 a;
-    public volatile vb6 b;
+    public final Object a;
+    public final String b;
 
-    public xb6(Looper looper, Object obj, String str) {
-        this.a = new gi5(looper);
-        u2f.i(obj, "Listener must not be null");
-        u2f.f(str);
-        this.b = new vb6(obj, str);
+    public xb6(Object obj, String str) {
+        this.a = obj;
+        this.b = str;
     }
 
-    public final void a(wb6 wb6Var) {
-        this.a.execute(new ov4((Object) this, (Object) wb6Var, (byte) 15));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof xb6)) {
+            return false;
+        }
+        xb6 xb6Var = (xb6) obj;
+        return this.a == xb6Var.a && this.b.equals(xb6Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (System.identityHashCode(this.a) * 31);
     }
 }

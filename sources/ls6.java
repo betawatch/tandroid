@@ -1,23 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class ls6 {
-    public final String a;
-    public final jk4 b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public int f;
-    public boolean g;
-    public int h;
-    public boolean i;
+import java.util.ArrayList;
 
-    public ls6(String str, long j, long j2, long j3, jk4 jk4Var) {
-        this.b = jk4Var;
-        this.a = str;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ls6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ms6 b;
+
+    public /* synthetic */ ls6(ms6 ms6Var, byte b) {
+        this.a = b;
+        this.b = ms6Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ms6 ms6Var = this.b;
+        switch (b) {
+            case 0:
+                ms6Var.d();
+                pl.e3(new ls6(ms6Var, (byte) 1));
+                break;
+            default:
+                ms6Var.X = false;
+                ms6Var.Y = false;
+                ms6Var.Z = null;
+                ArrayList arrayList = ms6Var.a0;
+                ms6Var.a0 = null;
+                if (arrayList != null) {
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        ((Runnable) arrayList.get(i)).run();
+                    }
+                    break;
+                }
+                break;
+        }
     }
 }

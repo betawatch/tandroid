@@ -1,29 +1,43 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bq7 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class bq7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wq7 b;
+    public final /* synthetic */ xq7 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ bq7(wq7 wq7Var, byte b) {
+    public /* synthetic */ bq7(xq7 xq7Var, int i, byte b) {
         this.a = b;
-        this.b = wq7Var;
+        this.b = xq7Var;
+        this.c = i;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        tq7 tq7Var;
         byte b = this.a;
-        wq7 wq7Var = this.b;
+        int i = this.c;
+        xq7 xq7Var = this.b;
         switch (b) {
             case 0:
-                wq7Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wq7Var.x1();
+                if (!xq7Var.h && (tq7Var = xq7Var.b[i].g) != null) {
+                    tq7Var.post(new bq7(xq7Var, i, (byte) 2));
+                    break;
+                }
+                break;
+            case 1:
+                xq7Var.b1(i);
+                xq7Var.Z0(i);
+                break;
+            case 2:
+                xq7Var.Z0(i);
                 break;
             default:
-                wq7Var.Q0();
+                xq7Var.b1(i);
+                xq7Var.Z0(i);
+                xq7Var.x1();
+                xq7Var.u1(i, false);
                 break;
         }
     }

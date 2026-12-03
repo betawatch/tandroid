@@ -7,9 +7,9 @@ import com.google.android.gms.tasks.Continuation;
 import com.google.android.gms.tasks.Task;
 import java.io.IOException;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class phd implements Continuation, wb6, js2, vse {
+public final /* synthetic */ class phd implements Continuation, yb6, ks2, vse {
     public static final /* synthetic */ phd b = new phd(0);
     public final /* synthetic */ byte a;
 
@@ -17,13 +17,13 @@ public final /* synthetic */ class phd implements Continuation, wb6, js2, vse {
         this.a = b2;
     }
 
-    @Override // wb6
+    @Override // yb6
     public final void R(Object obj) {
-        ((a45) obj).getClass();
+        ((c45) obj).getClass();
     }
 
-    @Override // js2
-    public final Object X(rn2 rn2Var) {
+    @Override // ks2
+    public final Object X(sn2 sn2Var) {
         switch (this.a) {
             case 2:
                 synchronized (gpf.class) {
@@ -31,7 +31,7 @@ public final /* synthetic */ class phd implements Continuation, wb6, js2, vse {
                 }
                 return new khe();
             default:
-                return new zoa((Context) rn2Var.b(Context.class));
+                return new apa((Context) sn2Var.b(Context.class));
         }
     }
 

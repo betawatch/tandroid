@@ -6,9 +6,9 @@ import java.util.Iterator;
 import java.util.Map;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class dsf extends rga {
+public final class dsf extends sga {
     public final /* synthetic */ e3 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -25,7 +25,7 @@ public final class dsf extends rga {
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean contains(Object obj) {
         try {
-            return ((br2) this.b.d).entrySet().contains(obj);
+            return ((cr2) this.b.d).entrySet().contains(obj);
         } catch (ClassCastException | NullPointerException unused) {
             return false;
         }
@@ -51,10 +51,10 @@ public final class dsf extends rga {
         entry.getClass();
         tid tidVar = (tid) this.b.e;
         Object key = entry.getKey();
-        br2 br2Var = tidVar.c;
-        br2Var.getClass();
+        cr2 cr2Var = tidVar.c;
+        cr2Var.getClass();
         try {
-            obj2 = br2Var.remove(key);
+            obj2 = cr2Var.remove(key);
         } catch (ClassCastException | NullPointerException unused) {
             obj2 = null;
         }
@@ -68,7 +68,7 @@ public final class dsf extends rga {
         return true;
     }
 
-    @Override // rga, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // sga, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean removeAll(Collection collection) {
         try {
             if (collection != null) {
@@ -85,7 +85,7 @@ public final class dsf extends rga {
         }
     }
 
-    @Override // rga, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // sga, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean retainAll(Collection collection) {
         int ceil;
         try {
@@ -99,7 +99,7 @@ public final class dsf extends rga {
                 ceil = size < 1073741824 ? (int) Math.ceil(size / 0.75d) : ConnectionsManager.DEFAULT_DATACENTER_ID;
             } else {
                 if (size < 0) {
-                    nf6.i(cn9.k(size, "expectedSize cannot be negative but was: "));
+                    pf6.i(ep9.j(size, "expectedSize cannot be negative but was: "));
                     return false;
                 }
                 ceil = size + 1;
@@ -122,6 +122,6 @@ public final class dsf extends rga {
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
-        return ((br2) this.b.d).size();
+        return ((cr2) this.b.d).size();
     }
 }

@@ -1,497 +1,68 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.Bundle;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.Components.c;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.NotificationsSettingsActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.SessionsActivity;
-import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class mi7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ int E;
+    public final /* synthetic */ boolean F;
+    public final /* synthetic */ boolean G;
+    public final /* synthetic */ pj7 a;
+    public final /* synthetic */ myb b;
+    public final /* synthetic */ nyb c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ int h;
+    public final /* synthetic */ int n;
+    public final /* synthetic */ int r;
+    public final /* synthetic */ int s;
+    public final /* synthetic */ int w;
+    public final /* synthetic */ int x;
+    public final /* synthetic */ long y;
 
-    public /* synthetic */ mi7(int i, Object obj, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
+    public /* synthetic */ mi7(pj7 pj7Var, myb mybVar, nyb nybVar, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, long j3, int i8, boolean z, boolean z2) {
+        this.a = pj7Var;
+        this.b = mybVar;
+        this.c = nybVar;
+        this.d = j;
+        this.e = j2;
+        this.f = i;
+        this.h = i2;
+        this.n = i3;
+        this.r = i4;
+        this.s = i5;
+        this.w = i6;
+        this.x = i7;
+        this.y = j3;
+        this.E = i8;
+        this.F = z;
+        this.G = z2;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // java.lang.Runnable
     public final void run() {
-        ci8 ci8Var;
-        int i;
-        ytc ytcVar;
-        byte b = 2;
-        int i2 = 0;
-        byte b2 = 1;
-        switch (this.a) {
-            case 0:
-                ((sa) this.c).a(Integer.valueOf(this.b));
-                break;
-            case 1:
-                ((do1) this.c).a(this.b);
-                break;
-            case 2:
-                yn0 yn0Var = (yn0) this.c;
-                int i3 = this.b;
-                wq7 wq7Var = (wq7) yn0Var.c;
-                wq7Var.S0(i3, true);
-                if (i3 == 0) {
-                    wq7Var.R0();
-                    break;
-                }
-                break;
-            case 3:
-                NotificationsSettingsActivity notificationsSettingsActivity = (NotificationsSettingsActivity) this.c;
-                int i4 = this.b;
-                notificationsSettingsActivity.W = true;
-                notificationsSettingsActivity.c.g(i4);
-                break;
-            case 4:
-                ((ov7) this.c).a(Integer.valueOf(this.b));
-                break;
-            case 5:
-                ((ly7) this.c).A0(this.b);
-                break;
-            case 6:
-                int i5 = this.b;
-                qo5 qo5Var = (qo5) this.c;
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", xgc.h(i5).n);
-                qo5Var.getLastFragment().presentFragment(new ProfileActivity(bundle, null));
-                break;
-            case 7:
-                PhotoViewer photoViewer = (PhotoViewer) this.c;
-                int i6 = this.b;
-                Drawable[] drawableArr = PhotoViewer.e9;
-                int i7 = i6 + 1;
-                if (i7 < 6 && (ci8Var = photoViewer.f0) != null) {
-                    ci8Var.invalidate();
-                    ol.e3(new mi7((Object) photoViewer, i7, (byte) 7), 100L);
-                    break;
-                }
-                break;
-            case 8:
-                ri8 ri8Var = (ri8) this.c;
-                int i8 = this.b;
-                ph8 ph8Var = ri8Var.a;
-                TextView textView = ph8Var.e;
-                tb tbVar = ph8Var.h;
-                RadialProgressView radialProgressView = ph8Var.n;
-                TextView textView2 = ph8Var.d;
-                textView.setVisibility(8);
-                ph8Var.f.setVisibility(8);
-                LinearLayout linearLayout = ph8Var.c;
-                if (linearLayout.getVisibility() == 8) {
-                    linearLayout.setVisibility(0);
-                    linearLayout.animate().cancel();
-                    linearLayout.animate().alpha(1.0f).setDuration(150L).start();
-                }
-                if (radialProgressView.getAlpha() == 1.0f) {
-                    radialProgressView.animate().cancel();
-                    radialProgressView.animate().alpha(0.0f).setDuration(150L).setListener(new qi8(ri8Var, null == true ? 1 : 0));
-                }
-                if (tbVar.getAlpha() == 1.0f) {
-                    tbVar.animate().cancel();
-                    tbVar.animate().alpha(0.0f).setDuration(150L).setListener(new qi8(ri8Var, b2));
-                }
-                if (i8 != 2) {
-                    if (i8 != 5) {
-                        if (i8 != 150) {
-                            if (i8 == 100) {
-                                textView2.setText(of6.M0(2131742375, null));
-                                break;
-                            } else if (i8 != 101) {
-                            }
-                        }
-                        textView2.setText(of6.M0(2131742376, null));
-                        textView.setText(of6.M0(2131742374, null));
-                        textView.setVisibility(0);
-                        textView.setOnClickListener(new nv7(ri8Var, (byte) 17));
-                        break;
-                    } else {
-                        textView2.setText(of6.M0(2131742378, null));
-                        break;
-                    }
-                } else {
-                    textView2.setText(of6.M0(2131742377, null));
-                    break;
-                }
-            case 9:
-                ProfileActivity profileActivity = (ProfileActivity) this.c;
-                int i9 = this.b;
-                RectF rectF = ProfileActivity.Z6;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.A0, profileActivity.getParentActivity());
-                alertDialog$Builder.a.S = of6.M0(2131746361, null);
-                alertDialog$Builder.a.U = of6.M0(2131746362, null);
-                alertDialog$Builder.j(of6.M0(2131751555, null), new dh((Object) profileActivity, i9, (byte) 19));
-                alertDialog$Builder.g(of6.M0(2131752562, null), null);
-                alertDialog$Builder.c(-1);
-                alertDialog$Builder.o();
-                break;
-            case 10:
-                ex8 ex8Var = (ex8) this.c;
-                int i10 = this.b;
-                ex8Var.h.e.getNotificationCenter().n(ex8Var.h.e, ds7.s1);
-                ProfileActivity profileActivity2 = ex8Var.h.e;
-                if (i10 == 2) {
-                    profileActivity2.getMessagesController().u4(0L, "PREMIUM_GRACE");
-                    k11.u(ex8Var.getContext(), ex8Var.h.e.getMessagesController().l4.y2.f);
-                } else {
-                    profileActivity2.getMessagesController().u4(0L, i10 == 0 ? "VALIDATE_PHONE_NUMBER" : "VALIDATE_PASSWORD");
-                }
-                ex8Var.h.e.getNotificationCenter().b(ex8Var.h.e, ds7.s1);
-                ex8Var.h.e.Z3(false, false);
-                break;
-            case 11:
-                y29 y29Var = (y29) this.c;
-                int i11 = this.b;
-                ol.u1(y29Var.d.findFocus());
-                while (true) {
-                    EditTextBoldCursor[] editTextBoldCursorArr = y29Var.a;
-                    if (i2 >= editTextBoldCursorArr.length) {
-                        break;
-                    } else {
-                        if (i2 != 0 && ((i11 != 3 || i2 != 4) && ((i11 != 2 || (i2 != 4 && i2 != 1)) && (i11 != 1 || (i2 != 1 && i2 != 2 && i2 != 3))))) {
-                            editTextBoldCursorArr[i2].setText((CharSequence) null);
-                        }
-                        i2++;
-                    }
-                }
-                break;
-            case 12:
-                PushListenerController.lambda$processRemoteMessage$2(this.b, (TLRPC.TL_updates) this.c);
-                break;
-            case 13:
-                j79 j79Var = (j79) this.c;
-                int i12 = this.b;
-                j79Var.W0 = false;
-                if (j79Var.X0) {
-                    j79Var.y(true);
-                    break;
-                } else {
-                    j79Var.b1 = i12;
-                    j79Var.E();
-                    j79Var.t();
-                    break;
-                }
-            case 14:
-                qa9 qa9Var = (qa9) this.c;
-                int i13 = this.b;
-                ma6 ma6Var = qa9Var.e;
-                try {
-                    if (ma6Var.getLayout().getLineForOffset(i13) == 0) {
-                        ma6Var.getEditableText().insert(i13, "\n");
-                        break;
-                    }
-                } catch (Exception e) {
-                    ue4.g(e, true);
-                    return;
-                }
-                break;
-            case 15:
-                mk9 mk9Var = (mk9) this.c;
-                int i14 = this.b;
-                pk9 pk9Var = mk9Var.f;
-                if (mk9Var.c && pk9Var.F != null && pk9Var.a != null) {
-                    mk9Var.d = true;
-                    mk9Var.a.m(false);
-                    try {
-                        mk9Var.performHapticFeedback(0);
-                    } catch (Exception unused) {
-                    }
-                    nk9 nk9Var = pk9Var.F;
-                    jl0 jl0Var = pk9Var.a;
-                    xn9 xn9Var = ((pn9) nk9Var).a;
-                    xn9Var.r3(false);
-                    xn9Var.p3.U(new un9(xn9Var, jl0Var, i14), mk9Var);
-                    break;
-                }
-                break;
-            case 16:
-                it9 it9Var = (it9) this.c;
-                int i15 = this.b;
-                st9 st9Var = it9Var.N;
-                if (st9Var != null && st9Var.s != (i = ((i15 % 360) + 360) % 360)) {
-                    st9Var.s = i;
-                    st9Var.v();
-                    break;
-                }
-                break;
-            case 17:
-                int i16 = this.b;
-                k5 k5Var = (k5) this.c;
-                try {
-                    if (i16 == 1) {
-                        ds7.e().k(ds7.S4, 1, of6.M0(2131743474, null));
-                    } else if (i16 == 2) {
-                        ds7.f(k5Var.a).k(ds7.l5, 6);
-                    }
-                    break;
-                } catch (Exception e2) {
-                    ue4.g(e2, true);
-                    return;
-                }
-            case 18:
-                SessionsActivity sessionsActivity = (SessionsActivity) this.c;
-                sessionsActivity.f.remove(this.b);
-                sessionsActivity.r0();
-                jga jgaVar = sessionsActivity.a;
-                if (jgaVar != null) {
-                    jgaVar.f();
-                    break;
-                }
-                break;
-            case 19:
-                nua nuaVar = (nua) this.c;
-                int i17 = this.b;
-                wa waVar = nuaVar.a;
-                if (waVar != null) {
-                    waVar.j1(new dh((Object) nuaVar, i17, (byte) 20));
-                    break;
-                }
-                break;
-            case 20:
-                ConnectionsManager.getInstance(((b3b) this.c).a).cancelRequest(this.b, true);
-                break;
-            case 21:
-                e9b e9bVar = (e9b) this.c;
-                ds7.f(this.b).k(ds7.t3, Boolean.FALSE);
-                e9bVar.i();
-                break;
-            case 22:
-                wbb wbbVar = (wbb) this.c;
-                int i18 = this.b;
-                ArrayList arrayList = wbbVar.g;
-                wbbVar.u(arrayList);
-                h01 h01Var = wbbVar.J;
-                Collections.sort(arrayList, h01Var);
-                ArrayList arrayList2 = wbbVar.h;
-                wbbVar.u(arrayList2);
-                Collections.sort(arrayList2, h01Var);
-                ds7.f(i18).k(ds7.y5, new Object[0]);
-                break;
-            case 23:
-                nhb nhbVar = (nhb) this.c;
-                int i19 = this.b;
-                int i20 = nhbVar.c;
-                nhbVar.k();
-                nhbVar.Y1 = false;
-                vdb vdbVar = nhbVar.L1;
-                File file = vdbVar.O0;
-                if (file != null) {
-                    file.delete();
-                    vdbVar = nhbVar.L1;
-                    vdbVar.O0 = null;
-                }
-                nhbVar.W(vdbVar, true);
-                CharSequence[] charSequenceArr = {nhbVar.d1.getText()};
-                ArrayList Y = yg7.s1(i20).k5() ? gw6.d0(i20).Y(charSequenceArr, true, true) : new ArrayList();
-                ArrayList Y2 = yg7.s1(i20).k5() ? gw6.d0(i20).Y(new CharSequence[]{nhbVar.L1.C0}, true, true) : new ArrayList();
-                vdb vdbVar2 = nhbVar.L1;
-                vdbVar2.k = (TextUtils.equals(vdbVar2.C0, charSequenceArr[0]) && gw6.M(Y, Y2)) ? false : true;
-                nhbVar.L1.C0 = new SpannableString(nhbVar.d1.getText());
-                nhbVar.y();
-                nhbVar.x();
-                vdb vdbVar3 = nhbVar.L1;
-                nhbVar.P1 = (vdbVar3 == null || !vdbVar3.K) ? 0 : 1;
-                nhbVar.L1 = (vdb) nhbVar.I1.get(i19);
-                nhbVar.N(0, 1);
-                nhbVar.M(0, 1);
-                nhbVar.e1.b.g3.O(false);
-                nhbVar.d1.setText(nhbVar.L1.C0);
-                break;
-            case 24:
-                ((SurfaceTextureHelper) this.c).lambda$setFrameRotation$4(this.b);
-                break;
-            case 25:
-                y9c y9cVar = (y9c) this.c;
-                int i21 = this.b;
-                y9cVar.U0();
-                y9cVar.X1 = i21;
-                o9c.J0(y9cVar.W1);
-                y9cVar.V0();
-                break;
-            case 26:
-                Utilities.u(this.b + 1, (pic[]) this.c);
-                break;
-            case 27:
-                ((uoc) this.c).w.C0(this.b);
-                break;
-            case 28:
-                pqc pqcVar = (pqc) this.c;
-                int i22 = this.b;
-                pqcVar.G.setSignalBarCount(i22);
-                ysc yscVar = pqcVar.w;
-                if (i22 <= 1) {
-                    if (yscVar.W != 3) {
-                        yscVar.W = 3;
-                        ValueAnimator ofInt = ValueAnimator.ofInt(yscVar.I, ds7.d4);
-                        yscVar.P = ofInt;
-                        ofInt.addUpdateListener(new wsc(yscVar, b));
-                        yscVar.P.setDuration(500L);
-                        yscVar.P.start();
-                    }
-                    pqcVar.G.c(true);
-                    break;
-                } else {
-                    if (yscVar.W != 2) {
-                        yscVar.W = 2;
-                        yscVar.c();
-                        ValueAnimator valueAnimator = yscVar.P;
-                        if (valueAnimator != null) {
-                            valueAnimator.removeAllUpdateListeners();
-                            yscVar.P.cancel();
-                        }
-                        ValueAnimator ofInt2 = ValueAnimator.ofInt(yscVar.I, 0);
-                        yscVar.P = ofInt2;
-                        ofInt2.addUpdateListener(new wsc(yscVar, null == true ? 1 : 0));
-                        yscVar.P.setDuration(500L);
-                        yscVar.P.start();
-                    }
-                    pqcVar.G.c(false);
-                    break;
-                }
-            default:
-                ytc ytcVar2 = (ytc) this.c;
-                int i23 = this.b;
-                vtc vtcVar = ytcVar2.a;
-                if (ytcVar2.s0) {
-                    if (i23 == 0) {
-                        String trim = vtcVar.n.trim();
-                        if (!trim.isEmpty()) {
-                            ue4.b("VoiceLive: Edit: " + trim.length() + " chars → field");
-                            c cVar = vtcVar.b;
-                            vtcVar.k("edit", true);
-                            ChatActivityEnterView chatActivityEnterView = cVar.a;
-                            int i24 = ChatActivityEnterView.Y7;
-                            chatActivityEnterView.M2(trim, null);
-                            break;
-                        }
-                    } else if (i23 == 1) {
-                        String trim2 = vtcVar.n.trim();
-                        if (!trim2.isEmpty()) {
-                            ue4.b("VoiceLive: Send: " + trim2.length() + " chars as text");
-                            c cVar2 = vtcVar.b;
-                            vtcVar.k("send", true);
-                            ChatActivityEnterView chatActivityEnterView2 = cVar2.a;
-                            int i25 = ChatActivityEnterView.Y7;
-                            chatActivityEnterView2.M2(trim2, new ow1(chatActivityEnterView2, (byte) 21));
-                            break;
-                        }
-                    } else if (i23 != 3) {
-                        if (i23 != 4) {
-                            if (i23 == 5) {
-                                c cVar3 = vtcVar.b;
-                                if (vtcVar.c == 2) {
-                                    cVar3.e();
-                                    bw1 bw1Var = cVar3.a.E3;
-                                    if (bw1Var != null) {
-                                        bw1Var.presentFragment(new nua());
-                                        break;
-                                    }
-                                }
-                            } else {
-                                RectF rectF2 = ytcVar2.i1;
-                                float f = rectF2.left;
-                                float f2 = rectF2.top;
-                                float f3 = ytcVar2.m1;
-                                new RectF(f, f2 + f3, rectF2.right, rectF2.bottom + f3);
-                                if (!vtcVar.n.trim().isEmpty() && (ytcVar = vtcVar.h) != null) {
-                                    c cVar4 = vtcVar.b;
-                                    ptc ptcVar = new ptc(vtcVar, b2);
-                                    ChatActivityEnterView chatActivityEnterView3 = cVar4.a;
-                                    if (chatActivityEnterView3.E3 != null) {
-                                        RectF rectF3 = new RectF();
-                                        ytcVar.l(rectF3);
-                                        wtc wtcVar = new wtc(ytcVar, ytcVar.getContext(), b2);
-                                        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams((int) rectF3.width(), (int) rectF3.height());
-                                        layoutParams.gravity = 51;
-                                        layoutParams.leftMargin = (int) (rectF3.left + ytcVar.getLeft());
-                                        layoutParams.topMargin = (int) (rectF3.top + ytcVar.getTop());
-                                        wtcVar.setAlpha(0.0f);
-                                        chatActivityEnterView3.b2.addView(wtcVar, layoutParams);
-                                        wtcVar.post(new oe7((Object) cVar4, (Object) wtcVar, (Object) new ks9((Object) ytcVar, (byte) 18), (Object) ptcVar, (Object) ytcVar, (byte) 21));
-                                        break;
-                                    }
-                                }
-                            }
-                        } else if (vtcVar.h != null && vtcVar.c == 2) {
-                            String[] L = DictationAsr.L();
-                            ArrayList arrayList3 = new ArrayList();
-                            arrayList3.add(of6.M0(2131744977, null));
-                            boolean y = DictationAsr.y();
-                            int i26 = y ? 0 : -1;
-                            for (int i27 = 0; i27 < L.length; i27++) {
-                                arrayList3.add(cp3.t(L[i27]));
-                                if (!y && i26 < 0 && DictationAsr.C(L[i27])) {
-                                    i26 = i27 + 1;
-                                }
-                            }
-                            qtc qtcVar = new qtc(vtcVar, L, b2);
-                            c cVar5 = vtcVar.b;
-                            ytc ytcVar3 = vtcVar.h;
-                            ArrayList w = vtc.w(L, y, qtcVar);
-                            ChatActivityEnterView chatActivityEnterView4 = cVar5.a;
-                            if (chatActivityEnterView4.E3 != null) {
-                                RectF rectF4 = new RectF();
-                                rectF4.set(ytcVar3.T);
-                                if (!rectF4.isEmpty()) {
-                                    wtc wtcVar2 = new wtc(ytcVar3, ytcVar3.getContext(), null == true ? 1 : 0);
-                                    FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams((int) rectF4.width(), (int) rectF4.height());
-                                    layoutParams2.gravity = 51;
-                                    layoutParams2.leftMargin = (int) (rectF4.left + ytcVar3.getLeft());
-                                    layoutParams2.topMargin = (int) (rectF4.top + ytcVar3.getTop());
-                                    wtcVar2.setAlpha(0.0f);
-                                    chatActivityEnterView4.b2.addView(wtcVar2, layoutParams2);
-                                    wtcVar2.post(new du(cVar5, wtcVar2, new uu2(ytcVar3), arrayList3, w, i26, qtcVar));
-                                    break;
-                                }
-                            }
-                        }
-                    } else if (vtcVar.c == 3 && vtcVar.h != null && vtcVar.H != null) {
-                        ue4.b("VoiceLive: review: back to the text before the style");
-                        vtcVar.n = vtcVar.H;
-                        vtcVar.H = null;
-                        vtcVar.h.setStyleIcon(null);
-                        vtcVar.h.setStyleLabel(null);
-                        vtcVar.h.r(vtcVar.n);
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ mi7(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+        pj7 pj7Var = this.a;
+        myb mybVar = this.b;
+        nyb nybVar = this.c;
+        long j = this.d;
+        long j2 = this.e;
+        int i = this.f;
+        int i2 = this.h;
+        int i3 = this.n;
+        int i4 = this.r;
+        int i5 = this.s;
+        int i6 = this.w;
+        int i7 = this.x;
+        long j3 = this.y;
+        int i8 = this.E;
+        boolean z = this.F;
+        boolean z2 = this.G;
+        nyb.a(mybVar);
+        myb d = nyb.d(nybVar, "MessagesStorage.getMessages");
+        ti7 f0 = pj7Var.f0(j, j2, i, i2, i3, i4, i5, i6, i7, j3, i8, z, z2, nybVar);
+        nyb.a(d);
+        Utilities.d.b(new hd7(nyb.d(nybVar, "MessagesStorage.getMessages: stageQueue.postRunnable"), f0, (byte) 20));
     }
 }

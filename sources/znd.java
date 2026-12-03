@@ -15,7 +15,7 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class znd implements Runnable {
     public final /* synthetic */ byte a;
@@ -39,11 +39,11 @@ public final /* synthetic */ class znd implements Runnable {
         switch (this.a) {
             case 0:
                 god godVar = (god) this.b;
-                si0 si0Var = godVar.e;
-                si0Var.k(0);
-                ej0 ej0Var = zud.i;
-                si0Var.j(24, godVar.d, ej0Var);
-                godVar.c(ej0Var);
+                ti0 ti0Var = godVar.e;
+                ti0Var.k(0);
+                fj0 fj0Var = zud.i;
+                ti0Var.j(24, godVar.d, fj0Var);
+                godVar.c(fj0Var);
                 return;
             case 1:
                 b0e b0eVar = (b0e) this.b;
@@ -120,7 +120,7 @@ public final /* synthetic */ class znd implements Runnable {
                 l3f l3fVar = (l3f) this.b;
                 u7f u7fVar = l3fVar.g;
                 if (u7fVar != null) {
-                    l3fVar.a.a((gff) l3fVar.c.b(u7fVar).a(), ds7.z3);
+                    l3fVar.a.a((gff) l3fVar.c.b(u7fVar).a(), es7.z3);
                 }
                 l3fVar.e();
                 return;
@@ -156,7 +156,7 @@ public final /* synthetic */ class znd implements Runnable {
                     eff m = gff.m();
                     m.c();
                     gff.s((gff) m.b, ydfVar);
-                    qgfVar.a.a((gff) m.a(), ds7.R3);
+                    qgfVar.a.a((gff) m.a(), es7.R3);
                     SharedPreferences.Editor edit = sharedPreferences.edit();
                     if (!hashSet2.equals(hashSet)) {
                         hashSet2.clear();
@@ -164,11 +164,11 @@ public final /* synthetic */ class znd implements Runnable {
                         Iterator it = hashSet2.iterator();
                         while (it.hasNext()) {
                             String num = Integer.toString(((scf) it.next()).a);
-                            String i2 = z00.i("feature_usage_timestamp_reported_feature_", num);
+                            String i2 = a10.i("feature_usage_timestamp_reported_feature_", num);
                             if (!sharedPreferences.contains(i2)) {
-                                i2 = z00.i("feature_usage_timestamp_detected_feature_", num);
+                                i2 = a10.i("feature_usage_timestamp_detected_feature_", num);
                             }
-                            String i3 = z00.i("feature_usage_timestamp_reported_feature_", num);
+                            String i3 = a10.i("feature_usage_timestamp_reported_feature_", num);
                             if (!TextUtils.equals(i2, i3)) {
                                 long j4 = j;
                                 long j5 = sharedPreferences.getLong(i2, j4);
@@ -226,14 +226,14 @@ public final /* synthetic */ class znd implements Runnable {
                         o0fVar.b = Long.valueOf(hff.a(arrayList2, 0.0d) & Long.MAX_VALUE);
                         a1f a1fVar = new a1f(o0fVar);
                         int size2 = arrayList2.size();
-                        qp qpVar = new qp();
-                        qpVar.c = a4f.b;
+                        rp rpVar = new rp();
+                        rpVar.c = a4f.b;
                         myd mydVar = new myd((byte) 1);
                         mydVar.c = Integer.valueOf(size2 & ConnectionsManager.DEFAULT_DATACENTER_ID);
                         mydVar.b = (k0e) next;
                         mydVar.d = a1fVar;
-                        qpVar.f = new w0e(mydVar);
-                        ttb.c(1, new de1(hffVar, new dy(qpVar, 0), l4fVar, hffVar.b(), (byte) 4));
+                        rpVar.f = new w0e(mydVar);
+                        zzb.c(1, new ee1(hffVar, new ey(rpVar, 0), l4fVar, hffVar.b(), (byte) 4));
                         d = 75.0d;
                     }
                     hashMap.remove(l4fVar);
@@ -289,16 +289,16 @@ public final /* synthetic */ class znd implements Runnable {
                         o0fVar2.b = Long.valueOf(zpf.a(arrayList3, 0.0d) & Long.MAX_VALUE);
                         lef lefVar = new lef(o0fVar2);
                         int size4 = arrayList3.size();
-                        yf4 yf4Var = new yf4();
-                        yf4Var.c = dgf.b;
+                        ag4 ag4Var = new ag4();
+                        ag4Var.c = dgf.b;
                         myd mydVar2 = new myd((byte) 3);
                         mydVar2.c = Integer.valueOf(size4 & ConnectionsManager.DEFAULT_DATACENTER_ID);
                         mydVar2.b = (q3e) next2;
                         mydVar2.d = lefVar;
-                        yf4Var.h = new a4e(mydVar2);
+                        ag4Var.h = new a4e(mydVar2);
                         zpf zpfVar2 = zpfVar;
                         xgf xgfVar2 = xgfVar;
-                        ttb.c(1, new de1(zpfVar2, new dy(yf4Var, 0), xgfVar2, zpfVar.c(), (byte) 5));
+                        zzb.c(1, new ee1(zpfVar2, new ey(ag4Var, 0), xgfVar2, zpfVar.c(), (byte) 5));
                         xgfVar = xgfVar2;
                         zpfVar = zpfVar2;
                         i = 3;

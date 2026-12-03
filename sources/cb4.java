@@ -1,28 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class cb4 extends aec {
-    public static final /* synthetic */ int b = 0;
+public final class cb4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ eb4 a;
 
-    static {
-        aec.h(new cb4());
+    public cb4(eb4 eb4Var) {
+        this.a = eb4Var;
     }
 
-    @Override // aec
-    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
-        db4 db4Var = (db4) view;
-        db4Var.a((TLRPC.StickerSetCovered) becVar.H, z, becVar.u, false);
-        db4Var.f.a(becVar.u, false);
-        db4Var.setAddOnClickListener(becVar.E);
-    }
-
-    @Override // aec
-    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
-        return new db4(context, rtbVar);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        eb4 eb4Var = this.a;
+        up8 up8Var = eb4Var.n;
+        TextView textView = eb4Var.h;
+        e19 e19Var = eb4Var.f;
+        if (eb4Var.x) {
+            e19Var.setVisibility(4);
+            textView.setVisibility(4);
+            up8Var.setVisibility(0);
+        } else {
+            if (eb4Var.w) {
+                e19Var.setVisibility(4);
+            } else {
+                textView.setVisibility(4);
+            }
+            up8Var.setVisibility(8);
+        }
     }
 }

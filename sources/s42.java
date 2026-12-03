@@ -1,15 +1,28 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public interface s42 {
-    void T();
+public final class s42 extends x86 {
+    public final /* synthetic */ z32 r;
 
-    void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s42(z32 z32Var, Context context) {
+        super(context);
+        this.r = z32Var;
+    }
 
-    void n(ArrayList arrayList, boolean z, int i, long j);
+    @Override // x86
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        d52 d52Var = (d52) this.r.V;
+        return ep9.f(56.0f, d52Var.K.getPaddingTop() - d52Var.d.T.c, k);
+    }
 
-    void z();
+    @Override // x86
+    public final int m(int i) {
+        return super.m(i) << 1;
+    }
 }

@@ -26,7 +26,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class b0 extends FrameLayout {
     public LinearGradient E;
@@ -53,7 +53,7 @@ public final class b0 extends FrameLayout {
     public b0(ThemeEditorView.EditorAlert editorAlert, Context context) {
         super(context);
         this.J = editorAlert;
-        this.b = ol.M(20.0f);
+        this.b = pl.M(20.0f);
         this.n = new EditTextBoldCursor[4];
         this.s = new float[]{0.0f, 0.0f, 1.0f};
         this.w = 1.0f;
@@ -61,7 +61,7 @@ public final class b0 extends FrameLayout {
         this.I = new DecelerateInterpolator();
         setWillNotDraw(false);
         this.e = new Paint(1);
-        this.f = z00.e(context, R.drawable.knob_shadow);
+        this.f = a10.e(context, R.drawable.knob_shadow);
         Paint paint = new Paint();
         this.c = paint;
         paint.setAntiAlias(true);
@@ -80,7 +80,7 @@ public final class b0 extends FrameLayout {
             this.n[i].setInputType(2);
             this.n[i].setTextColor(-14606047);
             this.n[i].setCursorColor(-14606047);
-            this.n[i].setCursorSize(ol.M(20.0f));
+            this.n[i].setCursorSize(pl.M(20.0f));
             this.n[i].setCursorWidth(1.5f);
             this.n[i].setTextSize(1, 18.0f);
             this.n[i].setBackground(null);
@@ -102,13 +102,13 @@ public final class b0 extends FrameLayout {
             this.n[i].setFilters(new InputFilter[]{new InputFilter.LengthFilter(3)});
             this.a.addView(this.n[i], sye.k(0.0f, 0.0f, i != 3 ? 16.0f : 0.0f, 0.0f, 55, 36));
             this.n[i].addTextChangedListener(new a0(this, i));
-            this.n[i].setOnEditorActionListener(new th(b));
+            this.n[i].setOnEditorActionListener(new uh(b));
             i++;
         }
     }
 
     public final void a(Canvas canvas, int i, int i2, int i3) {
-        int M = ol.M(13.0f);
+        int M = pl.M(13.0f);
         Drawable drawable = this.f;
         drawable.setBounds(i - M, i2 - M, i + M, M + i2);
         drawable.draw(canvas);
@@ -116,9 +116,9 @@ public final class b0 extends FrameLayout {
         paint.setColor(-1);
         float f = i;
         float f2 = i2;
-        canvas.drawCircle(f, f2, ol.M(11.0f), paint);
+        canvas.drawCircle(f, f2, pl.M(11.0f), paint);
         paint.setColor(i3);
-        canvas.drawCircle(f, f2, ol.M(9.0f), paint);
+        canvas.drawCircle(f, f2, pl.M(9.0f), paint);
     }
 
     public final int b() {
@@ -163,7 +163,7 @@ public final class b0 extends FrameLayout {
         editorAlert.z1 = z;
         AnimatorSet animatorSet2 = new AnimatorSet();
         editorAlert.y1 = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofInt(editorAlert.Y, fo.d, z ? 0 : 51), ObjectAnimator.ofFloat(editorAlert.b, (Property<ViewGroup, Float>) View.ALPHA, z ? 0.2f : 1.0f));
+        animatorSet2.playTogether(ObjectAnimator.ofInt(editorAlert.Y, go.d, z ? 0 : 51), ObjectAnimator.ofFloat(editorAlert.b, (Property<ViewGroup, Float>) View.ALPHA, z ? 0.2f : 1.0f));
         editorAlert.y1.setDuration(150L);
         editorAlert.y1.setInterpolator(this.I);
         editorAlert.y1.start();
@@ -175,7 +175,7 @@ public final class b0 extends FrameLayout {
         int width = getWidth() / 2;
         int i = this.b;
         int i2 = width - (i << 1);
-        int height = (getHeight() / 2) - ol.M(8.0f);
+        int height = (getHeight() / 2) - pl.M(8.0f);
         Bitmap bitmap = this.h;
         int i3 = this.r;
         canvas.drawBitmap(bitmap, i2 - i3, height - i3, (Paint) null);
@@ -193,7 +193,7 @@ public final class b0 extends FrameLayout {
         int i5 = this.r;
         int i6 = i2 + i5 + i;
         int i7 = height - i5;
-        int M = ol.M(9.0f);
+        int M = pl.M(9.0f);
         int i8 = this.r << 1;
         LinearGradient linearGradient = this.y;
         if (linearGradient == null) {
@@ -220,7 +220,7 @@ public final class b0 extends FrameLayout {
         }
         paint.setShader(linearGradient2);
         canvas.drawRect(i10, f3, M + i10, f4, paint);
-        a(canvas, i10 + i9, (int) ig4.A(1.0f, this.w, f5, f3), (Color.HSVToColor(fArr) & 16777215) | (((int) (this.w * 255.0f)) << 24));
+        a(canvas, i10 + i9, (int) en4.z(1.0f, this.w, f5, f3), (Color.HSVToColor(fArr) & 16777215) | (((int) (this.w * 255.0f)) << 24));
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -232,7 +232,7 @@ public final class b0 extends FrameLayout {
 
     @Override // android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        int d = z00.d(20.0f, (i / 2) - (this.b << 1), 1);
+        int d = a10.d(20.0f, (i / 2) - (this.b << 1), 1);
         this.r = d;
         int i5 = d << 1;
         int i6 = d << 1;
@@ -240,7 +240,7 @@ public final class b0 extends FrameLayout {
         int[] iArr = new int[13];
         float[] fArr = {0.0f, 1.0f, 1.0f};
         for (int i7 = 0; i7 < 13; i7++) {
-            fArr[0] = ((i7 * 30) + ds7.J2) % 360;
+            fArr[0] = ((i7 * 30) + es7.J2) % 360;
             iArr[i7] = Color.HSVToColor(fArr);
         }
         iArr[12] = iArr[0];
@@ -313,7 +313,7 @@ public final class b0 extends FrameLayout {
         int i4 = this.b;
         int i5 = i4 << 1;
         int i6 = width - i5;
-        int height = (getHeight() / 2) - ol.M(8.0f);
+        int height = (getHeight() / 2) - pl.M(8.0f);
         int i7 = x - i6;
         int i8 = y - height;
         double sqrt = Math.sqrt((i8 * i8) + (i7 * i7));

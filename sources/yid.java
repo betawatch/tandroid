@@ -4,14 +4,14 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class yid extends mad {
-    public final pjd Z(le1 le1Var, uo5 uo5Var, bhd bhdVar) {
+    public final pjd Z(me1 me1Var, wo5 wo5Var, bhd bhdVar) {
         pjd ejdVar;
         Parcel R = R();
-        srd.c(R, le1Var);
-        srd.d(R, uo5Var);
+        srd.c(R, me1Var);
+        srd.d(R, wo5Var);
         srd.d(R, bhdVar);
         Parcel T = T(R, 3);
         IBinder readStrongBinder = T.readStrongBinder();
@@ -26,12 +26,12 @@ public final class yid extends mad {
         return ejdVar;
     }
 
-    public final ykd a0(yv7 yv7Var, uo5 uo5Var, uo5 uo5Var2) {
+    public final ykd a0(zv7 zv7Var, wo5 wo5Var, wo5 wo5Var2) {
         ykd nkdVar;
         Parcel R = R();
-        srd.d(R, yv7Var);
-        srd.d(R, uo5Var);
-        srd.d(R, uo5Var2);
+        srd.d(R, zv7Var);
+        srd.d(R, wo5Var);
+        srd.d(R, wo5Var2);
         Parcel T = T(R, 5);
         IBinder readStrongBinder = T.readStrongBinder();
         int i = pkd.b;
@@ -64,17 +64,17 @@ public final class yid extends mad {
         return eldVar;
     }
 
-    public final ete c0(yv7 yv7Var, bhd bhdVar, int i, int i2) {
+    public final ete c0(zv7 zv7Var, bhd bhdVar, int i, int i2) {
         ete jheVar;
         Parcel R = R();
-        srd.d(R, yv7Var);
+        srd.d(R, zv7Var);
         srd.d(R, bhdVar);
         R.writeInt(i);
         R.writeInt(i2);
         R.writeInt(0);
         R.writeLong(2097152L);
         R.writeInt(5);
-        R.writeInt(ds7.D5);
+        R.writeInt(es7.D5);
         R.writeInt(10000);
         Parcel T = T(R, 6);
         IBinder readStrongBinder = T.readStrongBinder();
@@ -89,18 +89,18 @@ public final class yid extends mad {
         return jheVar;
     }
 
-    public final ete d0(yv7 yv7Var, yv7 yv7Var2, bhd bhdVar, int i, int i2) {
+    public final ete d0(zv7 zv7Var, zv7 zv7Var2, bhd bhdVar, int i, int i2) {
         ete jheVar;
         Parcel R = R();
-        srd.d(R, yv7Var);
-        srd.d(R, yv7Var2);
+        srd.d(R, zv7Var);
+        srd.d(R, zv7Var2);
         srd.d(R, bhdVar);
         R.writeInt(i);
         R.writeInt(i2);
         R.writeInt(0);
         R.writeLong(2097152L);
         R.writeInt(5);
-        R.writeInt(ds7.D5);
+        R.writeInt(es7.D5);
         R.writeInt(10000);
         Parcel T = T(R, 7);
         IBinder readStrongBinder = T.readStrongBinder();

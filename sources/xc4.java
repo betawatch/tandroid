@@ -1,36 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class xc4 {
-    public long a;
-    public int b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final wc4 j;
+    public final Long a;
+    public final int b;
+    public final String c;
 
-    public xc4(long j, int i, long j2, float f, float f2, float f3, float f4, wc4 wc4Var) {
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = f;
-        this.g = f2;
-        this.h = f3;
-        this.i = f4;
-        this.j = wc4Var;
+    public xc4(Long l, int i, String str) {
+        this.a = l;
+        this.b = i;
+        this.c = str;
     }
 
-    public final String a() {
+    public final boolean equals(Object obj) {
+        return (obj instanceof xc4) && obj.toString().equals(toString());
+    }
+
+    public final int hashCode() {
+        return toString().hashCode();
+    }
+
+    public final String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append(this.c);
-        sb.append(":");
-        long j = this.d;
-        sb.append(j != 0 ? my6.n(j, "g") : Integer.valueOf(this.e));
+        Long l = this.a;
+        sb.append(l == null ? "-" : l.toString());
+        sb.append("#");
+        sb.append(this.b);
+        sb.append(" ");
+        String str = this.c;
+        sb.append(str != null ? str : "-");
         return sb.toString();
     }
 }

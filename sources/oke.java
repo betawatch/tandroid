@@ -1,48 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class oke {
-    public static final jz2 a(jz2 jz2Var, jz2 jz2Var2, boolean z) {
+    public static final kz2 a(kz2 kz2Var, kz2 kz2Var2, boolean z) {
         Boolean bool = Boolean.FALSE;
-        boolean booleanValue = ((Boolean) jz2Var.fold(bool, new no2((byte) 2))).booleanValue();
-        boolean booleanValue2 = ((Boolean) jz2Var2.fold(bool, new no2((byte) 2))).booleanValue();
+        boolean booleanValue = ((Boolean) kz2Var.fold(bool, new oo2((byte) 2))).booleanValue();
+        boolean booleanValue2 = ((Boolean) kz2Var2.fold(bool, new oo2((byte) 2))).booleanValue();
         if (!booleanValue && !booleanValue2) {
-            return jz2Var.plus(jz2Var2);
+            return kz2Var.plus(kz2Var2);
         }
-        no2 no2Var = new no2((byte) 3);
-        x44 x44Var = x44.a;
-        jz2 jz2Var3 = (jz2) jz2Var.fold(x44Var, no2Var);
-        Object obj = jz2Var2;
+        oo2 oo2Var = new oo2((byte) 3);
+        y44 y44Var = y44.a;
+        kz2 kz2Var3 = (kz2) kz2Var.fold(y44Var, oo2Var);
+        Object obj = kz2Var2;
         if (booleanValue2) {
-            obj = jz2Var2.fold(x44Var, new no2((byte) 4));
+            obj = kz2Var2.fold(y44Var, new oo2((byte) 4));
         }
-        return jz2Var3.plus((jz2) obj);
+        return kz2Var3.plus((kz2) obj);
     }
 
-    public static final jz2 b(rz2 rz2Var, jz2 jz2Var) {
-        jz2 a = a(rz2Var.c(), jz2Var, true);
-        pe3 pe3Var = cr3.a;
-        return (a == pe3Var || a.get(gl2.b) != null) ? a : a.plus(pe3Var);
+    public static final kz2 b(sz2 sz2Var, kz2 kz2Var) {
+        kz2 a = a(sz2Var.c(), kz2Var, true);
+        qe3 qe3Var = dr3.a;
+        return (a == qe3Var || a.get(hl2.b) != null) ? a : a.plus(qe3Var);
     }
 
-    public static final xec c(wy2 wy2Var, jz2 jz2Var, Object obj) {
-        xec xecVar = null;
-        if ((wy2Var instanceof tz2) && jz2Var.get(yec.a) != null) {
-            tz2 tz2Var = (tz2) wy2Var;
+    public static final yec c(xy2 xy2Var, kz2 kz2Var, Object obj) {
+        yec yecVar = null;
+        if ((xy2Var instanceof uz2) && kz2Var.get(zec.a) != null) {
+            uz2 uz2Var = (uz2) xy2Var;
             while (true) {
-                if ((tz2Var instanceof ar3) || (tz2Var = tz2Var.getCallerFrame()) == null) {
+                if ((uz2Var instanceof br3) || (uz2Var = uz2Var.getCallerFrame()) == null) {
                     break;
                 }
-                if (tz2Var instanceof xec) {
-                    xecVar = (xec) tz2Var;
+                if (uz2Var instanceof yec) {
+                    yecVar = (yec) uz2Var;
                     break;
                 }
             }
-            if (xecVar != null) {
-                xecVar.T(jz2Var, obj);
+            if (yecVar != null) {
+                yecVar.T(kz2Var, obj);
             }
         }
-        return xecVar;
+        return yecVar;
     }
 }

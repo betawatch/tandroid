@@ -11,7 +11,7 @@ import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.vision.face.internal.client.LandmarkParcel;
 import com.google.android.gms.wallet.FullWallet;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class yse implements Parcelable.Creator {
     public final /* synthetic */ byte a;
@@ -106,34 +106,34 @@ public final class yse implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z3);
-                cp6 cp6Var = new cp6();
-                cp6Var.e = 0.5f;
-                cp6Var.f = 1.0f;
-                cp6Var.n = true;
-                cp6Var.r = false;
-                cp6Var.s = 0.0f;
-                cp6Var.w = 0.5f;
-                cp6Var.x = 0.0f;
-                cp6Var.y = 1.0f;
-                cp6Var.a = latLng;
-                cp6Var.b = str;
-                cp6Var.c = str2;
+                ep6 ep6Var = new ep6();
+                ep6Var.e = 0.5f;
+                ep6Var.f = 1.0f;
+                ep6Var.n = true;
+                ep6Var.r = false;
+                ep6Var.s = 0.0f;
+                ep6Var.w = 0.5f;
+                ep6Var.x = 0.0f;
+                ep6Var.y = 1.0f;
+                ep6Var.a = latLng;
+                ep6Var.b = str;
+                ep6Var.c = str2;
                 if (iBinder == null) {
-                    cp6Var.d = null;
+                    ep6Var.d = null;
                 } else {
-                    cp6Var.d = new ks9(yv7.T(iBinder));
+                    ep6Var.d = new ls9(zv7.T(iBinder));
                 }
-                cp6Var.e = f3;
-                cp6Var.f = f4;
-                cp6Var.h = z4;
-                cp6Var.n = z5;
-                cp6Var.r = z6;
-                cp6Var.s = f5;
-                cp6Var.w = f;
-                cp6Var.x = f6;
-                cp6Var.y = f2;
-                cp6Var.E = f7;
-                return cp6Var;
+                ep6Var.e = f3;
+                ep6Var.f = f4;
+                ep6Var.h = z4;
+                ep6Var.n = z5;
+                ep6Var.r = z6;
+                ep6Var.s = f5;
+                ep6Var.w = f;
+                ep6Var.x = f6;
+                ep6Var.y = f2;
+                ep6Var.E = f7;
+                return ep6Var;
             case 1:
                 int z7 = u4f.z(parcel);
                 boolean z8 = false;
@@ -189,15 +189,15 @@ public final class yse implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z9);
-                rf0 rf0Var = new rf0();
-                rf0Var.a = str9;
-                rf0Var.b = str3;
-                rf0Var.c = str4;
-                rf0Var.d = str5;
-                rf0Var.e = str6;
-                rf0Var.f = str7;
-                rf0Var.h = str8;
-                return rf0Var;
+                sf0 sf0Var = new sf0();
+                sf0Var.a = str9;
+                sf0Var.b = str3;
+                sf0Var.c = str4;
+                sf0Var.d = str5;
+                sf0Var.e = str6;
+                sf0Var.f = str7;
+                sf0Var.h = str8;
+                return sf0Var;
             case 3:
                 int z10 = u4f.z(parcel);
                 String str10 = null;
@@ -229,14 +229,14 @@ public final class yse implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z10);
-                hm6 hm6Var = new hm6();
-                hm6Var.a = i11;
-                hm6Var.b = str11;
-                hm6Var.c = d;
-                hm6Var.d = str10;
-                hm6Var.e = j;
-                hm6Var.f = i;
-                return hm6Var;
+                jm6 jm6Var = new jm6();
+                jm6Var.a = i11;
+                jm6Var.b = str11;
+                jm6Var.c = d;
+                jm6Var.d = str10;
+                jm6Var.e = j;
+                jm6Var.f = i;
+                return jm6Var;
             case 4:
                 int z11 = u4f.z(parcel);
                 byte[] bArr = null;
@@ -300,7 +300,7 @@ public final class yse implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z15);
-                return new r68(i9, f8);
+                return new s68(i9, f8);
             case 8:
                 int z16 = u4f.z(parcel);
                 DataHolder dataHolder = null;
@@ -325,13 +325,13 @@ public final class yse implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z16);
-                ox9 ox9Var = new ox9();
-                ox9Var.a = str12;
-                ox9Var.b = dataHolder;
-                ox9Var.c = parcelFileDescriptor;
-                ox9Var.d = j;
-                ox9Var.e = bArr3;
-                return ox9Var;
+                px9 px9Var = new px9();
+                px9Var.a = str12;
+                px9Var.b = dataHolder;
+                px9Var.c = parcelFileDescriptor;
+                px9Var.d = j;
+                px9Var.e = bArr3;
+                return px9Var;
             case 9:
                 int z17 = u4f.z(parcel);
                 double d2 = 0.0d;
@@ -347,13 +347,13 @@ public final class yse implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z17);
-                qf0 qf0Var = new qf0();
-                qf0Var.a = d;
-                qf0Var.b = d2;
-                return qf0Var;
+                rf0 rf0Var = new rf0();
+                rf0Var.a = d;
+                rf0Var.b = d2;
+                return rf0Var;
             case 10:
                 int z18 = u4f.z(parcel);
-                hm6 hm6Var2 = null;
+                jm6 jm6Var2 = null;
                 lxb lxbVar = null;
                 String str13 = null;
                 while (parcel.dataPosition() < z18) {
@@ -362,7 +362,7 @@ public final class yse implements Parcelable.Creator {
                     if (c7 == 2) {
                         str13 = u4f.h(parcel, readInt11);
                     } else if (c7 == 3) {
-                        hm6Var2 = (hm6) u4f.g(parcel, readInt11, hm6.CREATOR);
+                        jm6Var2 = (jm6) u4f.g(parcel, readInt11, jm6.CREATOR);
                     } else if (c7 != 5) {
                         u4f.y(parcel, readInt11);
                     } else {
@@ -370,11 +370,11 @@ public final class yse implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z18);
-                gm6 gm6Var = new gm6();
-                gm6Var.a = str13;
-                gm6Var.b = hm6Var2;
-                gm6Var.c = lxbVar;
-                return gm6Var;
+                im6 im6Var = new im6();
+                im6Var.a = str13;
+                im6Var.b = jm6Var2;
+                im6Var.c = lxbVar;
+                return im6Var;
             case 11:
                 int z19 = u4f.z(parcel);
                 byte b2 = 0;
@@ -419,7 +419,7 @@ public final class yse implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z20);
-                return new x50(bArr4, bArr5, bArr6, bArr7, bArr8);
+                return new y50(bArr4, bArr5, bArr6, bArr7, bArr8);
             case 13:
                 int z21 = u4f.z(parcel);
                 String str15 = null;
@@ -478,10 +478,10 @@ public final class yse implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z23);
-                tf0 tf0Var = new tf0();
-                tf0Var.a = str19;
-                tf0Var.b = str18;
-                return tf0Var;
+                uf0 uf0Var = new uf0();
+                uf0Var.a = str19;
+                uf0Var.b = str18;
+                return uf0Var;
             case 16:
                 int z24 = u4f.z(parcel);
                 String str20 = null;
@@ -498,14 +498,14 @@ public final class yse implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z24);
-                irb irbVar = new irb();
-                irbVar.a = str21;
-                irbVar.b = str20;
-                return irbVar;
+                jrb jrbVar = new jrb();
+                jrbVar.a = str21;
+                jrbVar.b = str20;
+                return jrbVar;
             case 17:
                 int z25 = u4f.z(parcel);
-                ab4[] ab4VarArr = null;
-                tu2 tu2Var = null;
+                bb4[] bb4VarArr = null;
+                uu2 uu2Var = null;
                 Bundle bundle = null;
                 while (parcel.dataPosition() < z25) {
                     int readInt18 = parcel.readInt();
@@ -513,21 +513,21 @@ public final class yse implements Parcelable.Creator {
                     if (c14 == 1) {
                         bundle = u4f.a(parcel, readInt18);
                     } else if (c14 == 2) {
-                        ab4VarArr = (ab4[]) u4f.k(parcel, readInt18, ab4.CREATOR);
+                        bb4VarArr = (bb4[]) u4f.k(parcel, readInt18, bb4.CREATOR);
                     } else if (c14 == 3) {
                         i7 = u4f.u(parcel, readInt18);
                     } else if (c14 != 4) {
                         u4f.y(parcel, readInt18);
                     } else {
-                        tu2Var = (tu2) u4f.g(parcel, readInt18, tu2.CREATOR);
+                        uu2Var = (uu2) u4f.g(parcel, readInt18, uu2.CREATOR);
                     }
                 }
                 u4f.m(parcel, z25);
                 eye eyeVar = new eye();
                 eyeVar.a = bundle;
-                eyeVar.b = ab4VarArr;
+                eyeVar.b = bb4VarArr;
                 eyeVar.c = i7;
-                eyeVar.d = tu2Var;
+                eyeVar.d = uu2Var;
                 return eyeVar;
             case 18:
                 int z26 = u4f.z(parcel);
@@ -551,7 +551,7 @@ public final class yse implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z26);
-                return new y50(bArr11, bArr9, bArr10, strArr);
+                return new z50(bArr11, bArr9, bArr10, strArr);
             case 19:
                 int z27 = u4f.z(parcel);
                 while (parcel.dataPosition() < z27) {
@@ -592,10 +592,10 @@ public final class yse implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z29);
-                sf0 sf0Var = new sf0();
-                sf0Var.a = i6;
-                sf0Var.b = str22;
-                return sf0Var;
+                tf0 tf0Var = new tf0();
+                tf0Var.a = i6;
+                tf0Var.b = str22;
+                return tf0Var;
             case 22:
                 int z30 = u4f.z(parcel);
                 String str23 = null;
@@ -606,8 +606,8 @@ public final class yse implements Parcelable.Creator {
                 String[] strArr2 = null;
                 UserAddress userAddress = null;
                 UserAddress userAddress2 = null;
-                xu5[] xu5VarArr = null;
-                b88 b88Var = null;
+                zu5[] zu5VarArr = null;
+                c88 c88Var = null;
                 String str25 = null;
                 while (parcel.dataPosition() < z30) {
                     int readInt23 = parcel.readInt();
@@ -640,10 +640,10 @@ public final class yse implements Parcelable.Creator {
                             userAddress2 = (UserAddress) u4f.g(parcel, readInt23, UserAddress.CREATOR);
                             break;
                         case 11:
-                            xu5VarArr = (xu5[]) u4f.k(parcel, readInt23, xu5.CREATOR);
+                            zu5VarArr = (zu5[]) u4f.k(parcel, readInt23, zu5.CREATOR);
                             break;
                         case '\f':
-                            b88Var = (b88) u4f.g(parcel, readInt23, b88.CREATOR);
+                            c88Var = (c88) u4f.g(parcel, readInt23, c88.CREATOR);
                             break;
                         default:
                             u4f.y(parcel, readInt23);
@@ -661,8 +661,8 @@ public final class yse implements Parcelable.Creator {
                 fullWallet.h = strArr2;
                 fullWallet.n = userAddress;
                 fullWallet.r = userAddress2;
-                fullWallet.s = xu5VarArr;
-                fullWallet.w = b88Var;
+                fullWallet.s = zu5VarArr;
+                fullWallet.w = c88Var;
                 return fullWallet;
             case 23:
                 int z31 = u4f.z(parcel);
@@ -688,14 +688,14 @@ public final class yse implements Parcelable.Creator {
                 boolean z33 = false;
                 boolean z34 = false;
                 int i14 = 0;
-                ls9 ls9Var = null;
+                ms9 ms9Var = null;
                 int[] iArr = null;
                 int[] iArr2 = null;
                 while (parcel.dataPosition() < z32) {
                     int readInt25 = parcel.readInt();
                     switch ((char) readInt25) {
                         case 1:
-                            ls9Var = (ls9) u4f.g(parcel, readInt25, ls9.CREATOR);
+                            ms9Var = (ms9) u4f.g(parcel, readInt25, ms9.CREATOR);
                             break;
                         case 2:
                             z33 = u4f.n(parcel, readInt25);
@@ -718,7 +718,7 @@ public final class yse implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z32);
-                return new tu2(ls9Var, z33, z34, iArr, i14, iArr2);
+                return new uu2(ms9Var, z33, z34, iArr, i14, iArr2);
             case 25:
                 int z35 = u4f.z(parcel);
                 int i15 = 0;
@@ -737,7 +737,7 @@ public final class yse implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z35);
-                return new z50(i5, i15, str26);
+                return new a60(i5, i15, str26);
             case 26:
                 int z36 = u4f.z(parcel);
                 ynf ynfVar = null;
@@ -778,11 +778,11 @@ public final class yse implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z37);
-                vf0 vf0Var = new vf0();
-                vf0Var.a = str29;
-                vf0Var.b = str28;
-                vf0Var.c = i4;
-                return vf0Var;
+                wf0 wf0Var = new wf0();
+                wf0Var.a = str29;
+                wf0Var.b = str28;
+                wf0Var.c = i4;
+                return wf0Var;
             case 28:
                 int z38 = u4f.z(parcel);
                 int i16 = 0;
@@ -821,10 +821,10 @@ public final class yse implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z39);
-                qgc qgcVar = new qgc();
-                qgcVar.a = str31;
-                qgcVar.b = str30;
-                return qgcVar;
+                rgc rgcVar = new rgc();
+                rgcVar.a = str31;
+                rgcVar.b = str30;
+                return rgcVar;
         }
     }
 
@@ -832,13 +832,13 @@ public final class yse implements Parcelable.Creator {
     public final /* synthetic */ Object[] newArray(int i) {
         switch (this.a) {
             case 0:
-                return new cp6[i];
+                return new ep6[i];
             case 1:
                 return new pne[i];
             case 2:
-                return new rf0[i];
+                return new sf0[i];
             case 3:
-                return new hm6[i];
+                return new jm6[i];
             case 4:
                 return new sne[i];
             case 5:
@@ -846,51 +846,51 @@ public final class yse implements Parcelable.Creator {
             case 6:
                 return new xse[i];
             case 7:
-                return new r68[i];
+                return new s68[i];
             case 8:
-                return new ox9[i];
+                return new px9[i];
             case 9:
-                return new qf0[i];
+                return new rf0[i];
             case 10:
-                return new gm6[i];
+                return new im6[i];
             case 11:
                 return new ate[i];
             case 12:
-                return new x50[i];
+                return new y50[i];
             case 13:
                 return new cte[i];
             case 14:
                 return new xxe[i];
             case 15:
-                return new tf0[i];
+                return new uf0[i];
             case 16:
-                return new irb[i];
+                return new jrb[i];
             case 17:
                 return new eye[i];
             case 18:
-                return new y50[i];
+                return new z50[i];
             case 19:
                 return new iye[i];
             case 20:
                 return new h3f[i];
             case 21:
-                return new sf0[i];
+                return new tf0[i];
             case 22:
                 return new FullWallet[i];
             case 23:
                 return new lxb[i];
             case 24:
-                return new tu2[i];
+                return new uu2[i];
             case 25:
-                return new z50[i];
+                return new a60[i];
             case 26:
                 return new m3f[i];
             case 27:
-                return new vf0[i];
+                return new wf0[i];
             case 28:
                 return new LandmarkParcel[i];
             default:
-                return new qgc[i];
+                return new rgc[i];
         }
     }
 }

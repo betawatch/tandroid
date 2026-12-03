@@ -2,13 +2,13 @@
 
 import java.io.IOException;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class boe {
-    public static void a(g93 g93Var) {
-        if (g93Var != null) {
+    public static void a(h93 h93Var) {
+        if (h93Var != null) {
             try {
-                g93Var.close();
+                h93Var.close();
             } catch (IOException unused) {
             }
         }

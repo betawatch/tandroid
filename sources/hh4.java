@@ -1,26 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hh4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gi4 b;
+import org.telegram.tgnet.tl.TL_chatlists;
 
-    public /* synthetic */ hh4(gi4 gi4Var, byte b) {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hh4 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hi4 b;
+
+    public /* synthetic */ hh4(hi4 hi4Var, byte b) {
         this.a = b;
-        this.b = gi4Var;
+        this.b = hi4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qic
+    public final void a(Object obj) {
         byte b = this.a;
-        gi4 gi4Var = this.b;
+        hi4 hi4Var = this.b;
         switch (b) {
             case 0:
-                gi4Var.p0();
+                hi4Var.finishFragment();
                 break;
+            case 1:
+            case 3:
+                hi4Var.s0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                break;
+            case 2:
             default:
-                gi4Var.o0();
+                hi4Var.r0((TL_chatlists.TL_exportedChatlistInvite) obj);
                 break;
         }
     }

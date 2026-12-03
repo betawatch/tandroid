@@ -5,11 +5,11 @@ import java.io.Closeable;
 import java.io.EOFException;
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class ore implements Closeable {
     public final ByteArrayInputStream a;
-    public wjc b;
+    public xjc b;
     public final byte[] c = new byte[8];
     public final gxd d;
 
@@ -25,7 +25,7 @@ public final class ore implements Closeable {
         g();
         long f = f();
         if (f < 0) {
-            qkc.e("the maximum supported array length is 9223372036854775807");
+            rkc.e("the maximum supported array length is 9223372036854775807");
             return 0L;
         }
         if (f > 0) {
@@ -42,7 +42,7 @@ public final class ore implements Closeable {
             z = true;
         } else {
             if (b != 32) {
-                jnb.g(cn9.k((b >> 5) & 7, "expected major type 0 or 1 but found "));
+                knb.g(ep9.j((b >> 5) & 7, "expected major type 0 or 1 but found "));
                 return 0L;
             }
             z = false;
@@ -51,7 +51,7 @@ public final class ore implements Closeable {
         if (f >= 0) {
             return z ? f : ~f;
         }
-        qkc.e("the maximum supported unsigned/negative integer is 9223372036854775807");
+        rkc.e("the maximum supported unsigned/negative integer is 9223372036854775807");
         return 0L;
     }
 
@@ -60,7 +60,7 @@ public final class ore implements Closeable {
         g();
         long f = f();
         if (f < 0 || f > 4611686018427387903L) {
-            qkc.e("the maximum supported map length is 4611686018427387903L");
+            rkc.e("the maximum supported map length is 4611686018427387903L");
             return 0L;
         }
         if (f > 0) {
@@ -82,7 +82,7 @@ public final class ore implements Closeable {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final wjc d() {
+    public final xjc d() {
         gxd gxdVar = this.d;
         ArrayDeque arrayDeque = (ArrayDeque) gxdVar.a;
         if (this.b == null) {
@@ -91,10 +91,10 @@ public final class ore implements Closeable {
                 gxdVar.a();
                 return null;
             }
-            wjc wjcVar = new wjc(read);
-            this.b = wjcVar;
+            xjc xjcVar = new xjc(read);
+            this.b = xjcVar;
             long j = -2;
-            byte b = wjcVar.a;
+            byte b = xjcVar.a;
             if (b != Byte.MIN_VALUE && b != -96 && b != -64) {
                 if (b != -32) {
                     if (b != 0 && b != 32) {
@@ -102,7 +102,7 @@ public final class ore implements Closeable {
                             gxdVar.b(-1L);
                         } else {
                             if (b != 96) {
-                                jnb.g(cn9.k((b >> 5) & 7, "invalid major type: "));
+                                knb.g(ep9.j((b >> 5) & 7, "invalid major type: "));
                                 return null;
                             }
                             gxdVar.b(-2L);
@@ -121,14 +121,14 @@ public final class ore implements Closeable {
                             arrayDeque.push(-4L);
                         }
                     }
-                } else if (wjcVar.b == 31) {
+                } else if (xjcVar.b == 31) {
                     long c2 = gxdVar.c();
                     if (c2 >= 0) {
-                        xt3.e(my6.n(c2, "expected indefinite length scope but found "));
+                        yt3.e(x07.n(c2, "expected indefinite length scope but found "));
                         return null;
                     }
                     if (c2 == -5) {
-                        xt3.e("expected a value for dangling key in indefinite-length map");
+                        yt3.e("expected a value for dangling key in indefinite-length map");
                         return null;
                     }
                     arrayDeque.pop();
@@ -138,7 +138,7 @@ public final class ore implements Closeable {
             if (c3 == -1) {
                 j = c3;
             }
-            xt3.e(my6.n(j, "expected non-string scope but found "));
+            yt3.e(x07.n(j, "expected non-string scope but found "));
             return null;
         }
         return this.b;
@@ -147,7 +147,7 @@ public final class ore implements Closeable {
     public final boolean e() {
         h((byte) -32);
         if (this.b.b > 24) {
-            jnb.g("expected simple value");
+            knb.g("expected simple value");
             return false;
         }
         int f = (int) f();
@@ -157,13 +157,13 @@ public final class ore implements Closeable {
         if (f == 21) {
             return true;
         }
-        jnb.g("expected FALSE or TRUE");
+        knb.g("expected FALSE or TRUE");
         return false;
     }
 
     public final long f() {
-        wjc wjcVar = this.b;
-        byte b = wjcVar.b;
+        xjc xjcVar = this.b;
+        byte b = xjcVar.b;
         if (b < 24) {
             long j = b;
             this.b = null;
@@ -187,7 +187,7 @@ public final class ore implements Closeable {
             return ((bArr[0] & 255) << 24) | ((bArr[1] & 255) << 16) | ((bArr[2] & 255) << 8) | (bArr[3] & 255);
         }
         if (b != 27) {
-            xt3.e(z00.h(b, (wjcVar.a >> 5) & 7, "invalid additional information ", " for major type "));
+            yt3.e(a10.h(b, (xjcVar.a >> 5) & 7, "invalid additional information ", " for major type "));
             return 0L;
         }
         i(8, bArr);
@@ -200,7 +200,7 @@ public final class ore implements Closeable {
         if (b != 31) {
             return;
         }
-        jnb.g(cn9.k(b, "expected definite length but found "));
+        knb.g(ep9.j(b, "expected definite length but found "));
     }
 
     public final void h(byte b) {
@@ -209,7 +209,7 @@ public final class ore implements Closeable {
         if (b2 == b) {
             return;
         }
-        jnb.g(z00.h((b >> 5) & 7, (b2 >> 5) & 7, "expected major type ", " but found "));
+        knb.g(a10.h((b >> 5) & 7, (b2 >> 5) & 7, "expected major type ", " but found "));
     }
 
     public final void i(int i, byte[] bArr) {
@@ -228,7 +228,7 @@ public final class ore implements Closeable {
         g();
         long f = f();
         if (f < 0 || f > 2147483647L) {
-            qkc.e("the maximum supported byte/text string length is 2147483647 bytes");
+            rkc.e("the maximum supported byte/text string length is 2147483647 bytes");
             return null;
         }
         if (this.a.available() < f) {

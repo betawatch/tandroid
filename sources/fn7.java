@@ -1,13 +1,27 @@
 // default package
 
-import java.io.Serializable;
-import java.util.ArrayList;
+import android.os.FileObserver;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class fn7 implements hlb, Serializable {
-    @Override // hlb
-    public final Object get() {
-        return new ArrayList(2);
+public final class fn7 extends FileObserver {
+    public static final Object b = new Object();
+    public static final LinkedHashMap c = new LinkedHashMap();
+    public final CopyOnWriteArrayList a;
+
+    public fn7(String str) {
+        super(str, 128);
+        this.a = new CopyOnWriteArrayList();
+    }
+
+    @Override // android.os.FileObserver
+    public final void onEvent(int i, String str) {
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            ((nu4) it.next()).invoke(str);
+        }
     }
 }

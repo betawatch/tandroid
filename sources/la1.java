@@ -1,142 +1,109 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
-import android.os.SystemClock;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class la1 extends View {
-    public final ImageReceiver a;
-    public final ImageReceiver b;
-    public final oc0 c;
-    public final dl0 d;
-    public final dl0 e;
-    public final Paint f;
-    public final Paint h;
-    public float n;
-    public float r;
-    public float s;
-    public boolean w;
-    public long x;
+public abstract class la1 {
+    public static boolean a;
 
-    public la1(Context context) {
-        super(context);
-        this.a = new ImageReceiver(this);
-        this.b = new ImageReceiver(this);
-        this.c = new oc0((rtb) null);
-        dl0 dl0Var = new dl0(9);
-        this.d = dl0Var;
-        dl0 dl0Var2 = new dl0(12);
-        this.e = dl0Var2;
-        Paint paint = new Paint(1);
-        this.f = paint;
-        Paint paint2 = new Paint();
-        this.h = paint2;
-        paint2.setColor(TLObject.FLAG_31);
-        paint.setColor(wtb.w0(null, wtb.hh, false));
-        dl0Var.a = 48.0f;
-        dl0Var.b = 58.999996f;
-        dl0Var2.a = 51.0f;
-        dl0Var2.b = 61.0f;
-        dl0Var.b();
-        dl0Var2.b();
+    public static void a(int i, ArrayList arrayList, boolean z) {
+        me2 me2Var;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null || i <= 0) {
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList(3);
+        int i2 = 0;
+        if (z && sharedInstance.mutedByAdmin()) {
+            me2 me2Var2 = sharedInstance.groupCall;
+            TLRPC.GroupCallParticipant groupCallParticipant = me2Var2 != null ? (TLRPC.GroupCallParticipant) me2Var2.d.f(sharedInstance.getSelfId()) : null;
+            boolean z2 = (groupCallParticipant == null || groupCallParticipant.raise_hand_rating == 0) ? false : true;
+            arrayList2.add(new ka1(new nj8(1, R.drawable.msg_voice_muted, qf6.M0(z2 ? 2131743030 : 2131742926, null), !z2), 100, 0));
+        } else if (sharedInstance.isMicMute()) {
+            arrayList2.add(new ka1(new nj8(1, R.drawable.msg_voice_muted, qf6.M0(2131742866, null), true), 100, 0));
+        } else {
+            arrayList2.add(new ka1(new nj8(1, R.drawable.msg_voice_unmuted, qf6.M0(2131742929, null), true), 100, 0));
+        }
+        int videoState = sharedInstance.getVideoState(false);
+        if (videoState == 2) {
+            arrayList2.add(new ka1(new nj8(2, R.drawable.pip_camera_on, qf6.M0(2131742873, null), true), 90, 1));
+        } else if (a || videoState == 1) {
+            arrayList2.add(new ka1(new nj8(2, R.drawable.pip_camera_off, qf6.M0(2131742874, null), a.b.checkSelfPermission("android.permission.CAMERA") == 0 && (!z || ((me2Var = sharedInstance.groupCall) != null && me2Var.c()))), 60, 1));
+        }
+        arrayList2.add(new ka1(new nj8(3, R.drawable.msg_endcall, qf6.M0(z ? 2131743000 : 2131743048, null), true), 80, 2));
+        Collections.sort(arrayList2, new ta((byte) 15));
+        while (arrayList2.size() > i) {
+            en4.v(1, arrayList2);
+        }
+        Collections.sort(arrayList2, new ta((byte) 16));
+        int size = arrayList2.size();
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            arrayList.add(((ka1) obj).a);
+        }
     }
 
-    public final void a(TLObject tLObject) {
-        cr5 cr5Var;
-        cr5 a;
-        oc0 oc0Var = this.c;
-        oc0Var.o(tLObject);
-        this.a.U(tLObject, oc0Var, null);
-        if (tLObject instanceof TLRPC.User) {
-            a = cr5.l(xgc.t0, 1, (TLRPC.User) tLObject);
-        } else {
-            if (!(tLObject instanceof TLRPC.Chat)) {
-                cr5Var = null;
-                this.b.d0(cr5Var, "50_50_b", new ColorDrawable(wtb.w0(null, wtb.kh, false)), null, tLObject, 0);
-                invalidate();
+    public static void b(int i, boolean z) {
+        me2 me2Var;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            if (e21.a) {
+                StringBuilder l = ep9.l(i, "call pip: action ", ", camera ");
+                l.append(sharedInstance.getVideoState(false));
+                l.append(", mic muted ");
+                l.append(sharedInstance.isMicMute());
+                ve4.b(l.toString());
             }
-            a = cr5.a(1, (TLRPC.Chat) tLObject);
+            if (i == 1) {
+                if (z && sharedInstance.mutedByAdmin()) {
+                    sharedInstance.editCallMember(ygc.h(sharedInstance.getAccount()).f(), null, null, null, Boolean.TRUE, null);
+                    return;
+                } else {
+                    sharedInstance.setMicMute(!sharedInstance.isMicMute(), false, true);
+                    return;
+                }
+            }
+            if (i != 2) {
+                if (i == 3) {
+                    if (z) {
+                        fd5.g1(a.b, null, false, true);
+                        return;
+                    } else {
+                        sharedInstance.hangUp();
+                        return;
+                    }
+                }
+                return;
+            }
+            int videoState = sharedInstance.getVideoState(false);
+            if (videoState == 2) {
+                sharedInstance.setVideoState(false, 0);
+                return;
+            }
+            if (a.b.checkSelfPermission("android.permission.CAMERA") == 0) {
+                if (!z || ((me2Var = sharedInstance.groupCall) != null && me2Var.c())) {
+                    if (videoState == 0) {
+                        sharedInstance.createCaptureDevice(false);
+                        sharedInstance.requestVideoCall(false);
+                    }
+                    sharedInstance.setVideoState(false, 2);
+                }
+            }
         }
-        cr5Var = a;
-        this.b.d0(cr5Var, "50_50_b", new ColorDrawable(wtb.w0(null, wtb.kh, false)), null, tLObject, 0);
-        invalidate();
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
-        this.b.I();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-        this.b.K();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int width = getWidth();
-        float f = width;
-        float height = getHeight();
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.i0(0.0f, 0.0f, f, height);
-        imageReceiver.h(canvas, null);
-        canvas.drawRect(0.0f, 0.0f, f, height, this.h);
-        long uptimeMillis = SystemClock.uptimeMillis();
-        long j = this.x;
-        long min = j == 0 ? 16L : Math.min(48L, uptimeMillis - j);
-        this.x = uptimeMillis;
-        float f2 = this.n;
-        float f3 = min;
-        this.n = (Math.min(1.0f, f3 / 120.0f) * (this.r - f2)) + f2;
-        float f4 = this.s;
-        this.s = (Math.min(1.0f, f3 / 200.0f) * ((this.w ? 1.0f : 0.0f) - f4)) + f4;
-        float min2 = Math.min(width, r7) * 0.42f;
-        float f5 = f / 2.0f;
-        float min3 = (height / 2.0f) - (Math.min(width, r7) * 0.04f);
-        if (this.s > 0.01f) {
-            float f6 = this.n;
-            dl0 dl0Var = this.e;
-            dl0Var.e(f6, 1.0f);
-            float f7 = this.n;
-            dl0 dl0Var2 = this.d;
-            dl0Var2.e(f7, 1.0f);
-            float f8 = (((this.n * 0.8f) + 1.0f) * min2) / 100.0f;
-            canvas.save();
-            canvas.translate(f5, min3);
-            canvas.scale(f8, f8);
-            int i = (int) (this.s * 76.0f);
-            Paint paint = this.f;
-            paint.setAlpha(i);
-            dl0Var.a(0.0f, 0.0f, canvas, paint);
-            paint.setAlpha((int) (this.s * 110.0f));
-            dl0Var2.a(0.0f, 0.0f, canvas, paint);
-            canvas.restore();
+    public static long c() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null) {
+            return 0L;
         }
-        float f9 = (this.n * 0.2f * this.s) + 1.0f;
-        float f10 = min2 / 2.0f;
-        ImageReceiver imageReceiver2 = this.a;
-        imageReceiver2.q0((int) f10);
-        imageReceiver2.i0(f5 - f10, min3 - f10, min2, min2);
-        canvas.save();
-        canvas.scale(f9, f9, f5, min3);
-        imageReceiver2.h(canvas, null);
-        canvas.restore();
-        if (this.s > 0.01f || Math.abs(this.r - this.n) > 0.005f) {
-            invalidate();
-        } else {
-            this.x = 0L;
-        }
+        return (((sharedInstance.getVideoState(false) << 1) + (sharedInstance.isMicMute() ? 1L : 0L)) << 1) + (sharedInstance.mutedByAdmin() ? 1L : 0L);
     }
 }

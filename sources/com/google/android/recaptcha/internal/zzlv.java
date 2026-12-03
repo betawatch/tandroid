@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import android.webkit.WebView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-final class zzlv extends tlb implements zu4 {
+final class zzlv extends ulb implements bv4 {
     Object zza;
     Object zzb;
     Object zzc;
@@ -14,29 +14,29 @@ final class zzlv extends tlb implements zu4 {
     final /* synthetic */ zzgr zzg;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzlv(zzly zzlyVar, zzgr zzgrVar, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzlv(zzly zzlyVar, zzgr zzgrVar, xy2 xy2Var) {
+        super(2, xy2Var);
         this.zzf = zzlyVar;
         this.zzg = zzgrVar;
     }
 
-    @Override // ng0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        return new zzlv(this.zzf, this.zzg, wy2Var);
+    @Override // og0
+    public final xy2 create(Object obj, xy2 xy2Var) {
+        return new zzlv(this.zzf, this.zzg, xy2Var);
     }
 
-    @Override // zu4
+    @Override // bv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlv) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffc.a);
+        return ((zzlv) create((sz2) obj, (xy2) obj2)).invokeSuspend(gfc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x00e1, code lost:
     
-        return ffc.a;
+        return gfc.a;
      */
     /* JADX WARN: Code restructure failed: missing block: B:15:0x00cc, code lost:
     
-        if (((lr2) r10).h(r9) != r6) goto L30;
+        if (((mr2) r10).h(r9) != r6) goto L30;
      */
     /* JADX WARN: Code restructure failed: missing block: B:18:0x00b1, code lost:
     
@@ -60,7 +60,7 @@ final class zzlv extends tlb implements zu4 {
     
         if (r10.zzc(r0, r9) == r6) goto L34;
      */
-    @Override // ng0
+    @Override // og0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -76,7 +76,7 @@ final class zzlv extends tlb implements zu4 {
         zzgr zzgrVar;
         zzxn zzxnVar4;
         int i = this.zze;
-        sz2 sz2Var = sz2.a;
+        tz2 tz2Var = tz2.a;
         if (i == 0) {
             j4f.b(obj);
             zzlyVar = this.zzf;
@@ -95,12 +95,12 @@ final class zzlv extends tlb implements zu4 {
             this.zzd = zzdoVar;
             this.zze = 1;
             Object zzv = zzlyVar.zzv(this);
-            if (zzv != sz2Var) {
+            if (zzv != tz2Var) {
                 zzxnVar3 = zzxnVar;
                 obj = zzv;
                 zzlyVar2 = zzlyVar;
             }
-            return sz2Var;
+            return tz2Var;
         }
         if (i == 1) {
             zzdoVar = (zzdo) this.zzd;
@@ -114,7 +114,7 @@ final class zzlv extends tlb implements zu4 {
             }
             zzly zzlyVar3 = this.zzf;
             q0e.a(zzlyVar3.zzz().hashCode());
-            kr2 zzz = zzlyVar3.zzz();
+            lr2 zzz = zzlyVar3.zzz();
             this.zze = 4;
         } else {
             zzgrVar = (zzgr) this.zza;

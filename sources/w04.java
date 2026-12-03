@@ -1,11 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class w04 extends hq8 {
+public final class w04 extends iq8 {
     @Override // android.view.View
     public final void invalidate() {
-        if (lm5.b(this)) {
+        if (nm5.b(this)) {
             return;
         }
         super.invalidate();
@@ -13,7 +13,7 @@ public final class w04 extends hq8 {
 
     @Override // android.view.View
     public final void invalidate(int i, int i2, int i3, int i4) {
-        if (lm5.b(this)) {
+        if (nm5.b(this)) {
             return;
         }
         super.invalidate(i, i2, i3, i4);

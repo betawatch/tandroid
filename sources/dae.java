@@ -10,7 +10,7 @@ import android.os.Parcelable;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class dae extends Binder implements IInterface {
     public final /* synthetic */ byte a;
@@ -69,7 +69,7 @@ public final class dae extends Binder implements IInterface {
                 PendingIntent pendingIntent = (PendingIntent) (parcel.readInt() != 0 ? (Parcelable) PendingIntent.CREATOR.createFromParcel(parcel) : null);
                 int dataAvail = parcel.dataAvail();
                 if (dataAvail > 0) {
-                    throw new BadParcelableException(cn9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+                    throw new BadParcelableException(ep9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
                 }
                 p6f.a(createFromParcel, pendingIntent, this.b);
                 return true;
@@ -109,14 +109,14 @@ public final class dae extends Binder implements IInterface {
                 Status createFromParcel3 = parcel.readInt() == 0 ? null : creator3.createFromParcel(parcel);
                 int dataAvail3 = parcel.dataAvail();
                 if (dataAvail3 > 0) {
-                    throw new BadParcelableException(cn9.k(dataAvail3, "Parcel data not fully consumed, unread size: "));
+                    throw new BadParcelableException(ep9.j(dataAvail3, "Parcel data not fully consumed, unread size: "));
                 }
                 p6f.a(createFromParcel3, null, this.b);
                 return true;
         }
     }
 
-    public dae(id4 id4Var, TaskCompletionSource taskCompletionSource) {
+    public dae(jd4 jd4Var, TaskCompletionSource taskCompletionSource) {
         this.a = (byte) 1;
         this.b = taskCompletionSource;
         attachInterface(this, "com.google.android.gms.cloudmessaging.internal.IRegisterCallback");

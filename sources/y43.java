@@ -1,36 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class y43 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e43 b;
-    public final /* synthetic */ gy4 c;
+import android.content.Context;
+import android.credentials.CreateCredentialRequest;
+import android.credentials.CredentialManager;
+import android.credentials.CredentialOption;
+import android.credentials.GetCredentialRequest;
+import android.graphics.drawable.Icon;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.text.TextUtils;
+import java.util.concurrent.Executor;
+import org.telegram.messenger.beta.R;
 
-    public /* synthetic */ y43(e43 e43Var, gy4 gy4Var, byte b) {
-        this.a = b;
-        this.b = e43Var;
-        this.c = gy4Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class y43 implements j43 {
+    public final CredentialManager a;
+
+    public y43(Context context) {
+        context.getClass();
+        this.a = (CredentialManager) context.getSystemService("credential");
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        e43 e43Var = this.b;
-        switch (b) {
-            case 0:
-                e43Var.a(obj);
-                break;
-            case 1:
-                if (obj == null) {
-                    obj = new fy4("No provider data returned", (byte) 2);
-                }
-                e43Var.a(obj);
-                break;
-            default:
-                e43Var.a(obj);
-                break;
+    @Override // j43
+    public final boolean isAvailableOnDevice() {
+        return Build.VERSION.SDK_INT >= 34 && this.a != null;
+    }
+
+    @Override // j43
+    public final void onCreateCredential(Context context, z23 z23Var, CancellationSignal cancellationSignal, Executor executor, f43 f43Var) {
+        context.getClass();
+        if9 if9Var = (if9) f43Var;
+        CredentialManager credentialManager = this.a;
+        if (credentialManager == null) {
+            if9Var.a(new s23("Your device doesn't support credential manager", (byte) 3));
+            return;
         }
+        x43 x43Var = new x43(if9Var, (r33) z23Var, this);
+        credentialManager.getClass();
+        Bundle bundle = z23Var.a;
+        x23 x23Var = z23Var.c;
+        Bundle bundle2 = new Bundle();
+        bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_ID", x23Var.b);
+        String str = x23Var.c;
+        if (!TextUtils.isEmpty(str)) {
+            bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_DISPLAY_NAME", str);
+        }
+        bundle2.putParcelable("androidx.credentials.BUNDLE_KEY_CREDENTIAL_TYPE_ICON", Icon.createWithResource(context, R.drawable.adx_ic_passkey));
+        bundle.putBundle("androidx.credentials.BUNDLE_KEY_REQUEST_DISPLAY_INFO", bundle2);
+        CreateCredentialRequest.Builder alwaysSendAppInfoToProvider = new CreateCredentialRequest.Builder("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle, z23Var.b).setIsSystemProviderRequired(false).setAlwaysSendAppInfoToProvider(true);
+        alwaysSendAppInfoToProvider.getClass();
+        CreateCredentialRequest build = alwaysSendAppInfoToProvider.build();
+        build.getClass();
+        credentialManager.createCredential(context, build, cancellationSignal, executor, x43Var);
+    }
+
+    @Override // j43
+    public final void onGetCredential(Context context, ky4 ky4Var, CancellationSignal cancellationSignal, Executor executor, f43 f43Var) {
+        executor.getClass();
+        CredentialManager credentialManager = this.a;
+        if (credentialManager == null) {
+            f43Var.a(new hy4("Your device doesn't support credential manager", (byte) 3));
+            return;
+        }
+        x43 x43Var = new x43(f43Var, this);
+        credentialManager.getClass();
+        Bundle k = zt2.k("androidx.credentials.BUNDLE_KEY_PREFER_IDENTITY_DOC_UI", false);
+        k.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", ky4Var.b);
+        k.putParcelable("androidx.credentials.BUNDLE_KEY_PREFER_UI_BRANDING_COMPONENT_NAME", null);
+        GetCredentialRequest.Builder builder = new GetCredentialRequest.Builder(k);
+        for (i43 i43Var : ky4Var.a) {
+            builder.addCredentialOption(new CredentialOption.Builder(i43Var.a, i43Var.b, i43Var.c).setIsSystemProviderRequired(false).setAllowedProviders(i43Var.d).build());
+        }
+        GetCredentialRequest build = builder.build();
+        build.getClass();
+        credentialManager.getCredential(context, build, cancellationSignal, executor, x43Var);
     }
 }

@@ -2,9 +2,9 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class zyb extends bg0 {
+public final class zyb extends cg0 {
     public final /* synthetic */ byte i;
 
     public /* synthetic */ zyb(byte b) {
@@ -19,7 +19,7 @@ public final class zyb extends bg0 {
     /* JADX WARN: Removed duplicated region for block: B:20:0x0058  */
     /* JADX WARN: Removed duplicated region for block: B:62:0x0180 A[ADDED_TO_REGION, LOOP:9: B:62:0x0180->B:63:0x0182, LOOP_START, PHI: r2
       0x0180: PHI (r2v24 int) = (r2v23 int), (r2v25 int) binds: [B:19:0x0056, B:63:0x0182] A[DONT_GENERATE, DONT_INLINE]] */
-    @Override // m30
+    @Override // n30
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -87,7 +87,7 @@ public final class zyb extends bg0 {
                         position += 4;
                     }
                 } else if (i3 != 1912602624) {
-                    jnb.c();
+                    knb.c();
                     break;
                 } else {
                     l = l(i2 / 2);
@@ -114,7 +114,7 @@ public final class zyb extends bg0 {
                                             if (i5 != 1879048192) {
                                                 if (i5 != 1895825408) {
                                                     if (i5 != 1912602624) {
-                                                        jnb.c();
+                                                        knb.c();
                                                         break;
                                                     }
                                                 }
@@ -133,9 +133,9 @@ public final class zyb extends bg0 {
                                     }
                                 } else if (i == 4) {
                                     while (position2 < limit2) {
-                                        short h = (short) (gic.h(byteBuffer.getFloat(position2), -1.0f, 1.0f) * 32767.0f);
+                                        short h = (short) (hic.h(byteBuffer.getFloat(position2), -1.0f, 1.0f) * 32767.0f);
                                         l2.put((byte) (h & 255));
-                                        l2.put((byte) ((h >> 8) & ds7.d4));
+                                        l2.put((byte) ((h >> 8) & es7.d4));
                                         position2 += 4;
                                     }
                                 } else if (i == 21) {
@@ -172,24 +172,24 @@ public final class zyb extends bg0 {
                                     while (position2 < limit2) {
                                         short max = (short) (Math.max(-1.0d, Math.min(byteBuffer.getDouble(position2), 1.0d)) * 32767.0d);
                                         l2.put((byte) (max & 255));
-                                        l2.put((byte) ((max >> 8) & ds7.d4));
+                                        l2.put((byte) ((max >> 8) & es7.d4));
                                         position2 += 8;
                                     }
                                 } else if (i == 1895825408) {
                                     while (position2 < limit2) {
-                                        short h2 = (short) (gic.h(Float.intBitsToFloat(Integer.reverseBytes(byteBuffer.getInt(position2))), -1.0f, 1.0f) * 32767.0f);
+                                        short h2 = (short) (hic.h(Float.intBitsToFloat(Integer.reverseBytes(byteBuffer.getInt(position2))), -1.0f, 1.0f) * 32767.0f);
                                         l2.put((byte) (h2 & 255));
-                                        l2.put((byte) ((h2 >> 8) & ds7.d4));
+                                        l2.put((byte) ((h2 >> 8) & es7.d4));
                                         position2 += 4;
                                     }
                                 } else if (i != 1912602624) {
-                                    jnb.c();
+                                    knb.c();
                                     break;
                                 } else {
                                     while (position2 < limit2) {
                                         short max2 = (short) (Math.max(-1.0d, Math.min(Double.longBitsToDouble(Long.reverseBytes(byteBuffer.getLong(position2))), 1.0d)) * 32767.0d);
                                         l2.put((byte) (max2 & 255));
-                                        l2.put((byte) ((max2 >> 8) & ds7.d4));
+                                        l2.put((byte) ((max2 >> 8) & es7.d4));
                                         position2 += 8;
                                     }
                                 }
@@ -218,21 +218,21 @@ public final class zyb extends bg0 {
         }
     }
 
-    @Override // bg0
-    public final i30 h(i30 i30Var) {
+    @Override // cg0
+    public final j30 h(j30 j30Var) {
         switch (this.i) {
             case 0:
-                int i = i30Var.c;
-                if (gic.N(i)) {
-                    return i != 4 ? new i30(i30Var.a, i30Var.b, 4) : i30.e;
+                int i = j30Var.c;
+                if (hic.N(i)) {
+                    return i != 4 ? new j30(j30Var.a, j30Var.b, 4) : j30.e;
                 }
-                throw new l30(i30Var);
+                throw new m30(j30Var);
             default:
-                int i2 = i30Var.c;
-                if (gic.N(i2)) {
-                    return i2 != 2 ? new i30(i30Var.a, i30Var.b, 2) : i30.e;
+                int i2 = j30Var.c;
+                if (hic.N(i2)) {
+                    return i2 != 2 ? new j30(j30Var.a, j30Var.b, 2) : j30.e;
                 }
-                throw new l30(i30Var);
+                throw new m30(j30Var);
         }
     }
 }

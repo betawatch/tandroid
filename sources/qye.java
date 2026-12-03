@@ -2,7 +2,7 @@
 
 import java.io.IOException;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class qye implements Cloneable {
     public final uye a;
@@ -45,7 +45,7 @@ public abstract class qye implements Cloneable {
         } catch (m0f e) {
             throw e;
         } catch (IOException e2) {
-            qkc.f("Reading from byte array should not throw IOException.", e2);
+            rkc.f("Reading from byte array should not throw IOException.", e2);
         } catch (IndexOutOfBoundsException unused) {
             throw m0f.a();
         }
@@ -93,6 +93,6 @@ public abstract class qye implements Cloneable {
         if (z) {
             return e;
         }
-        throw new pr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+        throw new qr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

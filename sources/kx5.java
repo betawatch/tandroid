@@ -1,31 +1,25 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class kx5 extends c4 {
-    public static final Parcelable.Creator<kx5> CREATOR = new kbf((byte) 16);
-    public ArrayList a;
-    public String b;
-    public String c;
-    public ArrayList d;
-    public boolean e;
-    public String f;
+public final class kx5 extends gz5 {
+    public static final /* synthetic */ long f = rx.a.objectFieldOffset(kx5.class.getDeclaredField("_invoked$volatile"));
+    private volatile /* synthetic */ int _invoked$volatile = 0;
+    public final nu4 e;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.h(parcel, 2, this.a);
-        v4f.l(parcel, 4, this.b);
-        v4f.l(parcel, 5, this.c);
-        v4f.h(parcel, 6, this.d);
-        boolean z = this.e;
-        v4f.q(parcel, 7, 4);
-        parcel.writeInt(z ? 1 : 0);
-        v4f.l(parcel, 8, this.f);
-        v4f.s(parcel, r);
+    public kx5(nu4 nu4Var) {
+        this.e = nu4Var;
+    }
+
+    @Override // gz5
+    public final boolean k() {
+        return true;
+    }
+
+    @Override // gz5
+    public final void l(Throwable th) {
+        if (rx.a.compareAndSwapInt(this, f, 0, 1)) {
+            this.e.invoke(th);
+        }
     }
 }

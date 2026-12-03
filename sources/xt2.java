@@ -2,9 +2,9 @@
 
 import java.util.function.IntSupplier;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class xt2 extends qt2 {
+public final class xt2 extends rt2 {
     public int d;
     public IntSupplier e;
     public int f;
@@ -15,18 +15,18 @@ public final class xt2 extends qt2 {
         this.h = 25;
     }
 
-    public final yt2 v(eu2 eu2Var) {
-        IntSupplier xv9Var;
+    public final yt2 v(fu2 fu2Var) {
+        IntSupplier yv9Var;
         IntSupplier intSupplier = this.e;
         if (intSupplier != null) {
-            xv9Var = intSupplier;
+            yv9Var = intSupplier;
         } else {
             int i = this.d;
             r(i >= this.f && i <= this.g, Integer.valueOf(i));
-            xv9Var = new xv9(this.d);
+            yv9Var = new yv9(this.d);
         }
-        yt2 yt2Var = new yt2(s(), xv9Var, this.f, this.g, this.h, this.a);
-        q(eu2Var, yt2Var);
+        yt2 yt2Var = new yt2(s(), yv9Var, this.f, this.g, this.h, this.a);
+        q(fu2Var, yt2Var);
         return yt2Var;
     }
 
@@ -37,7 +37,7 @@ public final class xt2 extends qt2 {
 
     public final void x(int i, int i2) {
         if (i > i2) {
-            nf6.i(z00.h(i, i2, "range ", ".."));
+            pf6.i(a10.h(i, i2, "range ", ".."));
         } else {
             this.f = i;
             this.g = i2;

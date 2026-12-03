@@ -1,11 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class tj7 {
-    public final sj7 a;
+    public final long a;
+    public final String b;
+    public final String c;
+    public final rj7 d;
+    public final String e;
+    public final String f;
+    public final byte g;
+    public final int h;
+    public final String i;
+    public final String j;
+    public final String k;
 
-    public tj7(sj7 sj7Var) {
-        this.a = sj7Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public tj7(long j, String str, String str2, rj7 rj7Var, String str3, String str4, int i, int i2, String str5, String str6, String str7) {
+        this.a = j;
+        this.b = str;
+        this.c = str2;
+        this.d = rj7Var;
+        this.e = str3;
+        this.f = str4;
+        this.g = i;
+        this.h = i2;
+        this.i = str5;
+        this.j = str6;
+        this.k = str7;
     }
 }

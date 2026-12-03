@@ -1,12 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class yhd extends Exception {
-    public final ru2 a;
+    public final su2 a;
 
-    public yhd(ru2 ru2Var) {
-        u2f.a("ResolvableConnectionException can only be created with a connection result containing a resolution.", ru2Var.b());
-        this.a = ru2Var;
+    public yhd(su2 su2Var) {
+        u2f.a("ResolvableConnectionException can only be created with a connection result containing a resolution.", su2Var.b());
+        this.a = su2Var;
     }
 }

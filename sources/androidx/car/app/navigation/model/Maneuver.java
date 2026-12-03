@@ -3,7 +3,7 @@ package androidx.car.app.navigation.model;
 import androidx.car.app.model.CarIcon;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class Maneuver {
     public static final int TYPE_DEPART = 1;
@@ -64,7 +64,7 @@ public final class Maneuver {
         this.mType = i;
         this.mRoundaboutExitNumber = i2;
         this.mRoundaboutExitAngle = i3;
-        td1.c.d(carIcon);
+        ud1.c.d(carIcon);
         this.mIcon = carIcon;
     }
 

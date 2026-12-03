@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class bqf implements Cloneable {
     public final cqf a;
@@ -9,7 +9,7 @@ public abstract class bqf implements Cloneable {
     public bqf(cqf cqfVar) {
         this.a = cqfVar;
         if (cqfVar.g()) {
-            nf6.i("Default instance must be immutable.");
+            pf6.i("Default instance must be immutable.");
             throw null;
         }
         this.b = (cqf) cqfVar.h(4, null);
@@ -30,7 +30,7 @@ public abstract class bqf implements Cloneable {
                 boolean f = xrf.c.a(b.getClass()).f(b);
                 b.h(2, true == f ? b : null);
             }
-            throw new pr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+            throw new qr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
         }
         return b;
     }

@@ -1,21 +1,74 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class dj extends ev7 {
-    public final /* synthetic */ int[] z0;
+public final class dj extends gec {
+    public final /* synthetic */ byte e;
+    public Object f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dj(Context context, rtb rtbVar, int[] iArr) {
-        super(context, rtbVar);
-        this.z0 = iArr;
+    public /* synthetic */ dj(Object obj, byte b) {
+        super("@stickers", (psb) null);
+        this.e = b;
+        this.f = obj;
     }
 
-    @Override // ev7
-    public final CharSequence d(int i) {
-        int i2 = this.z0[i];
-        return i2 == 0 ? of6.M0(2131748050, null) : i2 < 60 ? of6.G(i2, "Minutes", new Object[0]) : i2 < 1440 ? of6.G(i2 / 60, "Hours", new Object[0]) : i2 < 10080 ? of6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? of6.G(i2 / 10080, "Weeks", new Object[0]) : i2 < 525600 ? of6.G(i2 / 44640, "Months", new Object[0]) : of6.G(i2 / 525600, "Years", new Object[0]);
+    @Override // gec, android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        int i;
+        int i2;
+        switch (this.e) {
+            case 0:
+                ((e) this.f).dismissCurrentDialog();
+                super.onClick(view);
+                break;
+            case 1:
+                ih5 ih5Var = ((gh5) this.f).d;
+                i = ((e) ih5Var).currentAccount;
+                ah7.s1(i).I3("stickers", ih5Var, 1, null);
+                break;
+            case 2:
+                ((l58) this.f).a.dismissCurrentDialog();
+                super.onClick(view);
+                break;
+            case 3:
+                StickersActivity stickersActivity = (StickersActivity) this.f;
+                i2 = ((e) stickersActivity).currentAccount;
+                ah7.s1(i2).I3("stickers", stickersActivity, 3, null);
+                break;
+            case 4:
+                nab nabVar = (nab) this.f;
+                ah7.s1(nabVar.a).I3(getURL(), nabVar.B1, 1, null);
+                nabVar.dismiss();
+                break;
+            default:
+                pl.g(getURL());
+                c41.b0((m51) this.f).k(false).j();
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ dj(Object obj, String str, byte b) {
+        super(str, (psb) null);
+        this.e = b;
+        this.f = obj;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ dj(String str, psb psbVar) {
+        super(str, psbVar);
+        this.e = (byte) 5;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dj(String str, e eVar) {
+        super(str, (psb) null);
+        this.e = (byte) 0;
+        this.f = eVar;
     }
 }

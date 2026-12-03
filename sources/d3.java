@@ -8,7 +8,7 @@ import java.util.ListIterator;
 import java.util.Map;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class d3 implements Iterator {
     public final /* synthetic */ byte a;
@@ -30,7 +30,7 @@ public class d3 implements Iterator {
         if (m3Var.c == ((Collection) this.c)) {
             return;
         }
-        ig.b();
+        jg.b();
     }
 
     public final void b() {
@@ -41,7 +41,7 @@ public class d3 implements Iterator {
                 m3 m3Var = (m3) obj;
                 m3Var.zzb();
                 if (m3Var.c != ((Collection) this.c)) {
-                    ig.b();
+                    jg.b();
                     break;
                 }
                 break;
@@ -49,7 +49,7 @@ public class d3 implements Iterator {
                 m3 m3Var2 = (m3) obj;
                 m3Var2.zzb();
                 if (m3Var2.c != ((Collection) this.c)) {
-                    ig.b();
+                    jg.b();
                     break;
                 }
                 break;
@@ -126,7 +126,7 @@ public class d3 implements Iterator {
             case 0:
                 v2f.o("no calls to next() since the last call to remove()", ((Collection) this.c) != null);
                 it.remove();
-                ((gn7) ((e3) obj).e).f -= ((Collection) this.c).size();
+                ((hn7) ((e3) obj).e).f -= ((Collection) this.c).size();
                 ((Collection) this.c).clear();
                 this.c = null;
                 break;
@@ -141,7 +141,7 @@ public class d3 implements Iterator {
             case 2:
                 it.remove();
                 m3 m3Var = (m3) obj;
-                ((gn7) m3Var.f).f--;
+                ((hn7) m3Var.f).f--;
                 m3Var.j();
                 break;
             case 3:
@@ -153,7 +153,7 @@ public class d3 implements Iterator {
                 break;
             case 4:
                 if (!(((Collection) this.c) != null)) {
-                    jnb.g("no calls to next() since the last call to remove()");
+                    knb.g("no calls to next() since the last call to remove()");
                     break;
                 } else {
                     it.remove();
@@ -168,7 +168,7 @@ public class d3 implements Iterator {
                 break;
             case 6:
                 if (!(((Collection) this.c) != null)) {
-                    jnb.g("no calls to next() since the last call to remove()");
+                    knb.g("no calls to next() since the last call to remove()");
                     break;
                 } else {
                     it.remove();
@@ -180,7 +180,7 @@ public class d3 implements Iterator {
             default:
                 Map.Entry entry = (Map.Entry) this.c;
                 if (!(entry != null)) {
-                    jnb.g("no calls to next() since the last call to remove()");
+                    knb.g("no calls to next() since the last call to remove()");
                     break;
                 } else {
                     Collection collection2 = (Collection) entry.getValue();
@@ -209,13 +209,13 @@ public class d3 implements Iterator {
     public d3(e3 e3Var, byte b) {
         this.a = (byte) 4;
         this.d = e3Var;
-        this.b = ((br2) e3Var.d).entrySet().iterator();
+        this.b = ((cr2) e3Var.d).entrySet().iterator();
     }
 
     public d3(e3 e3Var, char c) {
         this.a = (byte) 6;
         this.d = e3Var;
-        this.b = ((br2) e3Var.d).entrySet().iterator();
+        this.b = ((cr2) e3Var.d).entrySet().iterator();
     }
 
     public d3(m3 m3Var, ListIterator listIterator, byte b) {

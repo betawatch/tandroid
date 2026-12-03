@@ -2,19 +2,19 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class emd {
     public static final int[][] a = {new int[]{1, 1, 1, 1, 1, 1, 1}, new int[]{1, 0, 0, 0, 0, 0, 1}, new int[]{1, 0, 1, 1, 1, 0, 1}, new int[]{1, 0, 1, 1, 1, 0, 1}, new int[]{1, 0, 1, 1, 1, 0, 1}, new int[]{1, 0, 0, 0, 0, 0, 1}, new int[]{1, 1, 1, 1, 1, 1, 1}};
     public static final int[][] b = {new int[]{1, 1, 1, 1, 1}, new int[]{1, 0, 0, 0, 1}, new int[]{1, 0, 1, 0, 1}, new int[]{1, 0, 0, 0, 1}, new int[]{1, 1, 1, 1, 1}};
-    public static final int[][] c = {new int[]{-1, -1, -1, -1, -1, -1, -1}, new int[]{6, 18, -1, -1, -1, -1, -1}, new int[]{6, 22, -1, -1, -1, -1, -1}, new int[]{6, 26, -1, -1, -1, -1, -1}, new int[]{6, 30, -1, -1, -1, -1, -1}, new int[]{6, 34, -1, -1, -1, -1, -1}, new int[]{6, 22, 38, -1, -1, -1, -1}, new int[]{6, 24, 42, -1, -1, -1, -1}, new int[]{6, 26, 46, -1, -1, -1, -1}, new int[]{6, 28, 50, -1, -1, -1, -1}, new int[]{6, 30, 54, -1, -1, -1, -1}, new int[]{6, 32, 58, -1, -1, -1, -1}, new int[]{6, 34, 62, -1, -1, -1, -1}, new int[]{6, 26, 46, 66, -1, -1, -1}, new int[]{6, 26, 48, 70, -1, -1, -1}, new int[]{6, 26, 50, 74, -1, -1, -1}, new int[]{6, 30, 54, 78, -1, -1, -1}, new int[]{6, 30, 56, 82, -1, -1, -1}, new int[]{6, 30, 58, 86, -1, -1, -1}, new int[]{6, 34, 62, 90, -1, -1, -1}, new int[]{6, 28, 50, 72, 94, -1, -1}, new int[]{6, 26, 50, 74, 98, -1, -1}, new int[]{6, 30, 54, 78, ds7.m1, -1, -1}, new int[]{6, 28, 54, 80, ds7.q1, -1, -1}, new int[]{6, 32, 58, 84, ds7.u1, -1, -1}, new int[]{6, 30, 58, 86, ds7.y1, -1, -1}, new int[]{6, 34, 62, 90, ds7.C1, -1, -1}, new int[]{6, 26, 50, 74, 98, ds7.F1, -1}, new int[]{6, 30, 54, 78, ds7.m1, ds7.J1, -1}, new int[]{6, 26, 52, 78, ds7.o1, ds7.N1, -1}, new int[]{6, 30, 56, 82, ds7.s1, 134, -1}, new int[]{6, 34, 60, 86, ds7.w1, ds7.T1, -1}, new int[]{6, 30, 58, 86, ds7.y1, ds7.X1, -1}, new int[]{6, 34, 62, 90, ds7.C1, ds7.b2, -1}, new int[]{6, 30, 54, 78, ds7.m1, ds7.J1, ds7.f2}, new int[]{6, 24, 50, 76, ds7.m1, 128, ds7.j2}, new int[]{6, 28, 54, 80, ds7.q1, ds7.P1, ds7.n2}, new int[]{6, 32, 58, 84, ds7.u1, ds7.R1, ds7.r2}, new int[]{6, 26, 54, 82, ds7.u1, ds7.T1, ds7.v2}, new int[]{6, 30, 58, 86, ds7.y1, ds7.X1, ds7.z2}};
+    public static final int[][] c = {new int[]{-1, -1, -1, -1, -1, -1, -1}, new int[]{6, 18, -1, -1, -1, -1, -1}, new int[]{6, 22, -1, -1, -1, -1, -1}, new int[]{6, 26, -1, -1, -1, -1, -1}, new int[]{6, 30, -1, -1, -1, -1, -1}, new int[]{6, 34, -1, -1, -1, -1, -1}, new int[]{6, 22, 38, -1, -1, -1, -1}, new int[]{6, 24, 42, -1, -1, -1, -1}, new int[]{6, 26, 46, -1, -1, -1, -1}, new int[]{6, 28, 50, -1, -1, -1, -1}, new int[]{6, 30, 54, -1, -1, -1, -1}, new int[]{6, 32, 58, -1, -1, -1, -1}, new int[]{6, 34, 62, -1, -1, -1, -1}, new int[]{6, 26, 46, 66, -1, -1, -1}, new int[]{6, 26, 48, 70, -1, -1, -1}, new int[]{6, 26, 50, 74, -1, -1, -1}, new int[]{6, 30, 54, 78, -1, -1, -1}, new int[]{6, 30, 56, 82, -1, -1, -1}, new int[]{6, 30, 58, 86, -1, -1, -1}, new int[]{6, 34, 62, 90, -1, -1, -1}, new int[]{6, 28, 50, 72, 94, -1, -1}, new int[]{6, 26, 50, 74, 98, -1, -1}, new int[]{6, 30, 54, 78, es7.m1, -1, -1}, new int[]{6, 28, 54, 80, es7.q1, -1, -1}, new int[]{6, 32, 58, 84, es7.u1, -1, -1}, new int[]{6, 30, 58, 86, es7.y1, -1, -1}, new int[]{6, 34, 62, 90, es7.C1, -1, -1}, new int[]{6, 26, 50, 74, 98, es7.F1, -1}, new int[]{6, 30, 54, 78, es7.m1, es7.J1, -1}, new int[]{6, 26, 52, 78, es7.o1, es7.N1, -1}, new int[]{6, 30, 56, 82, es7.s1, 134, -1}, new int[]{6, 34, 60, 86, es7.w1, es7.T1, -1}, new int[]{6, 30, 58, 86, es7.y1, es7.X1, -1}, new int[]{6, 34, 62, 90, es7.C1, es7.b2, -1}, new int[]{6, 30, 54, 78, es7.m1, es7.J1, es7.f2}, new int[]{6, 24, 50, 76, es7.m1, 128, es7.j2}, new int[]{6, 28, 54, 80, es7.q1, es7.P1, es7.n2}, new int[]{6, 32, 58, 84, es7.u1, es7.R1, es7.r2}, new int[]{6, 26, 54, 82, es7.u1, es7.T1, es7.v2}, new int[]{6, 30, 58, 86, es7.y1, es7.X1, es7.z2}};
     public static final int[][] d = {new int[]{8, 0}, new int[]{8, 1}, new int[]{8, 2}, new int[]{8, 3}, new int[]{8, 4}, new int[]{8, 5}, new int[]{8, 7}, new int[]{8, 8}, new int[]{7, 8}, new int[]{5, 8}, new int[]{4, 8}, new int[]{3, 8}, new int[]{2, 8}, new int[]{1, 8}, new int[]{0, 8}};
 
     /* JADX WARN: Removed duplicated region for block: B:85:0x0222  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void a(ok0 ok0Var, t64 t64Var, xjc xjcVar, int i, qk0 qk0Var) {
+    public static void a(pk0 pk0Var, u64 u64Var, yjc yjcVar, int i, rk0 rk0Var) {
         int i2;
         char c2;
         byte[][] bArr;
@@ -26,31 +26,31 @@ public abstract class emd {
         int i8;
         int i9;
         int i10;
-        byte[][] bArr2 = (byte[][]) qk0Var.d;
-        int i11 = qk0Var.b;
-        int i12 = qk0Var.c;
+        byte[][] bArr2 = (byte[][]) rk0Var.d;
+        int i11 = rk0Var.b;
+        int i12 = rk0Var.c;
         for (byte[] bArr3 : bArr2) {
             Arrays.fill(bArr3, (byte) -1);
         }
         int length = a[0].length;
-        d(0, 0, qk0Var);
+        d(0, 0, rk0Var);
         int i13 = i11 - length;
-        d(i13, 0, qk0Var);
-        d(0, i13, qk0Var);
-        c(0, 7, qk0Var);
+        d(i13, 0, rk0Var);
+        d(0, i13, rk0Var);
+        c(0, 7, rk0Var);
         int i14 = i11 - 8;
-        c(i14, 7, qk0Var);
-        c(0, i14, qk0Var);
-        e(7, 0, qk0Var);
+        c(i14, 7, rk0Var);
+        c(0, i14, rk0Var);
+        e(7, 0, rk0Var);
         int i15 = i12 - 8;
-        e(i15, 0, qk0Var);
+        e(i15, 0, rk0Var);
         int i16 = i12 - 7;
-        e(7, i16, qk0Var);
-        if (qk0Var.e(8, i15) == 0) {
-            throw new s40();
+        e(7, i16, rk0Var);
+        if (rk0Var.e(8, i15) == 0) {
+            throw new t40();
         }
-        qk0Var.g(8, i15, 1);
-        byte b2 = xjcVar.a;
+        rk0Var.g(8, i15, 1);
+        byte b2 = yjcVar.a;
         if (b2 < 2) {
             i2 = 0;
             c2 = 1;
@@ -67,7 +67,7 @@ public abstract class emd {
                     int i19 = 0;
                     while (i19 < length3) {
                         int i20 = iArr[i19];
-                        if (i20 >= 0 && f(qk0Var.e(i20, i18))) {
+                        if (i20 >= 0 && f(rk0Var.e(i20, i18))) {
                             int i21 = i20 - 2;
                             int i22 = i18 - 2;
                             bArr = bArr2;
@@ -82,7 +82,7 @@ public abstract class emd {
                                 int i25 = 0;
                                 for (int i26 = 5; i25 < i26; i26 = 5) {
                                     int i27 = i25;
-                                    qk0Var.g(i21 + i25, i22 + i24, iArr2[i27]);
+                                    rk0Var.g(i21 + i25, i22 + i24, iArr2[i27]);
                                     i25 = i27 + 1;
                                     length3 = length3;
                                 }
@@ -109,46 +109,46 @@ public abstract class emd {
         while (i29 < i14) {
             int i30 = i29 + 1;
             int i31 = i30 % 2;
-            if (f(qk0Var.e(i29, 6))) {
-                qk0Var.g(i29, 6, i31);
+            if (f(rk0Var.e(i29, 6))) {
+                rk0Var.g(i29, 6, i31);
             }
-            if (f(qk0Var.e(6, i29))) {
-                qk0Var.g(6, i29, i31);
+            if (f(rk0Var.e(6, i29))) {
+                rk0Var.g(6, i29, i31);
             }
             i29 = i30;
         }
-        ok0 ok0Var2 = new ok0();
+        pk0 pk0Var2 = new pk0();
         if (i < 0 || i >= 8) {
-            throw new s40("Invalid mask pattern");
+            throw new t40("Invalid mask pattern");
         }
-        int i32 = (t64Var.a << 3) | i;
-        ok0Var2.b(i32, 5);
-        ok0Var2.b(b(i32, 1335), 10);
-        ok0 ok0Var3 = new ok0();
-        ok0Var3.b(21522, 15);
-        if (ok0Var2.b != ok0Var3.b) {
-            nf6.i("Sizes don't match");
+        int i32 = (u64Var.a << 3) | i;
+        pk0Var2.b(i32, 5);
+        pk0Var2.b(b(i32, 1335), 10);
+        pk0 pk0Var3 = new pk0();
+        pk0Var3.b(21522, 15);
+        if (pk0Var2.b != pk0Var3.b) {
+            pf6.i("Sizes don't match");
             return;
         }
         int i33 = i2;
         while (true) {
-            int[] iArr3 = ok0Var2.a;
+            int[] iArr3 = pk0Var2.a;
             if (i33 >= iArr3.length) {
                 break;
             }
-            iArr3[i33] = iArr3[i33] ^ ok0Var3.a[i33];
+            iArr3[i33] = iArr3[i33] ^ pk0Var3.a[i33];
             i33++;
         }
-        if (ok0Var2.b != 15) {
-            throw new s40("should not happen but we got: " + ok0Var2.b);
+        if (pk0Var2.b != 15) {
+            throw new t40("should not happen but we got: " + pk0Var2.b);
         }
         int i34 = i2;
         while (true) {
-            int i35 = ok0Var2.b;
+            int i35 = pk0Var2.b;
             if (i34 >= i35) {
                 break;
             }
-            boolean d2 = ok0Var2.d((i35 - 1) - i34);
+            boolean d2 = pk0Var2.d((i35 - 1) - i34);
             int[] iArr4 = d[i34];
             int i36 = iArr4[i2];
             byte[] bArr5 = bArr4[iArr4[c2]];
@@ -165,16 +165,16 @@ public abstract class emd {
             i34++;
         }
         if (b2 >= 7) {
-            ok0 ok0Var4 = new ok0();
-            ok0Var4.b(b2, 6);
-            ok0Var4.b(b(b2, 7973), 12);
-            if (ok0Var4.b != 18) {
-                throw new s40("should not happen but we got: " + ok0Var4.b);
+            pk0 pk0Var4 = new pk0();
+            pk0Var4.b(b2, 6);
+            pk0Var4.b(b(b2, 7973), 12);
+            if (pk0Var4.b != 18) {
+                throw new t40("should not happen but we got: " + pk0Var4.b);
             }
             int i37 = 17;
             for (int i38 = i2; i38 < 6; i38++) {
                 for (int i39 = i2; i39 < 3; i39++) {
-                    boolean d3 = ok0Var4.d(i37);
+                    boolean d3 = pk0Var4.d(i37);
                     i37--;
                     int i40 = (i12 - 11) + i39;
                     byte[] bArr6 = bArr4[i40];
@@ -195,9 +195,9 @@ public abstract class emd {
             while (i42 >= 0 && i42 < i12) {
                 for (int i45 = i2; i45 < 2; i45++) {
                     int i46 = i41 - i45;
-                    if (f(qk0Var.e(i46, i42))) {
-                        if (i43 < ok0Var.b) {
-                            boolean d4 = ok0Var.d(i43);
+                    if (f(rk0Var.e(i46, i42))) {
+                        if (i43 < pk0Var.b) {
+                            boolean d4 = pk0Var.d(i43);
                             i43++;
                             i4 = d4;
                         } else {
@@ -257,7 +257,7 @@ public abstract class emd {
                                     }
                                     break;
                                 default:
-                                    nf6.i(cn9.k(i, "Invalid mask pattern: "));
+                                    pf6.i(ep9.j(i, "Invalid mask pattern: "));
                                     return;
                             }
                         }
@@ -270,15 +270,15 @@ public abstract class emd {
             i42 += i44;
             i41 -= 2;
         }
-        if (i43 == ok0Var.b) {
+        if (i43 == pk0Var.b) {
             return;
         }
-        throw new s40("Not all bits consumed: " + i43 + '/' + ok0Var.b);
+        throw new t40("Not all bits consumed: " + i43 + '/' + pk0Var.b);
     }
 
     public static int b(int i, int i2) {
         if (i2 == 0) {
-            nf6.i("0 polynomial");
+            pf6.i("0 polynomial");
             return 0;
         }
         int numberOfLeadingZeros = Integer.numberOfLeadingZeros(i2);
@@ -290,32 +290,32 @@ public abstract class emd {
         return i4;
     }
 
-    public static void c(int i, int i2, qk0 qk0Var) {
+    public static void c(int i, int i2, rk0 rk0Var) {
         for (int i3 = 0; i3 < 8; i3++) {
             int i4 = i + i3;
-            if (!f(qk0Var.e(i4, i2))) {
-                throw new s40();
+            if (!f(rk0Var.e(i4, i2))) {
+                throw new t40();
             }
-            qk0Var.g(i4, i2, 0);
+            rk0Var.g(i4, i2, 0);
         }
     }
 
-    public static void d(int i, int i2, qk0 qk0Var) {
+    public static void d(int i, int i2, rk0 rk0Var) {
         for (int i3 = 0; i3 < 7; i3++) {
             int[] iArr = a[i3];
             for (int i4 = 0; i4 < 7; i4++) {
-                qk0Var.g(i + i4, i2 + i3, iArr[i4]);
+                rk0Var.g(i + i4, i2 + i3, iArr[i4]);
             }
         }
     }
 
-    public static void e(int i, int i2, qk0 qk0Var) {
+    public static void e(int i, int i2, rk0 rk0Var) {
         for (int i3 = 0; i3 < 7; i3++) {
             int i4 = i2 + i3;
-            if (!f(qk0Var.e(i, i4))) {
-                throw new s40();
+            if (!f(rk0Var.e(i, i4))) {
+                throw new t40();
             }
-            qk0Var.g(i, i4, 0);
+            rk0Var.g(i, i4, 0);
         }
     }
 

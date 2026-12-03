@@ -1,27 +1,26 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.text.CollationKey;
+import java.text.Collator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class fx2 {
-    public int a;
-    public String b;
-    public String c;
-    public boolean d;
-    public final ArrayList e = new ArrayList(4);
-    public final ArrayList f = new ArrayList(4);
-    public final ArrayList g = new ArrayList(4);
-    public final ArrayList h = new ArrayList(4);
-    public String i;
-    public String j;
-    public boolean k;
-    public int l;
-    public TLRPC.User m;
+public final class fx2 extends Collator {
+    @Override // java.text.Collator
+    public final int compare(String str, String str2) {
+        if (str == null || str2 == null) {
+            return 0;
+        }
+        return str.compareTo(str2);
+    }
 
-    public static String a(String str, String str2) {
-        return !TextUtils.isEmpty(str) ? str.substring(0, 1) : !TextUtils.isEmpty(str2) ? str2.substring(0, 1) : "#";
+    @Override // java.text.Collator
+    public final CollationKey getCollationKey(String str) {
+        return null;
+    }
+
+    @Override // java.text.Collator
+    public final int hashCode() {
+        return 0;
     }
 }

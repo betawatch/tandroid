@@ -6,22 +6,22 @@ import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class cfd implements Runnable {
-    public static final ji0 c = new ji0("RevokeAccessOperation", new String[0]);
+    public static final ki0 c = new ki0("RevokeAccessOperation", new String[0]);
     public final String a;
-    public final w7b b;
+    public final x7b b;
 
     public cfd(String str) {
         u2f.f(str);
         this.a = str;
-        this.b = new w7b(null, (byte) 0);
+        this.b = new x7b(null, (byte) 0);
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        ji0 ji0Var = c;
+        ki0 ki0Var = c;
         Status status = Status.h;
         try {
             HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
@@ -30,13 +30,13 @@ public final class cfd implements Runnable {
             if (responseCode == 200) {
                 status = Status.e;
             } else {
-                Log.e(ji0Var.b, ji0Var.b("Unable to revoke access!", new Object[0]));
+                Log.e(ki0Var.b, ki0Var.b("Unable to revoke access!", new Object[0]));
             }
-            ji0Var.a("Response Code: " + responseCode, new Object[0]);
+            ki0Var.a("Response Code: " + responseCode, new Object[0]);
         } catch (IOException e) {
-            Log.e(ji0Var.b, ji0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
+            Log.e(ki0Var.b, ki0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
         } catch (Exception e2) {
-            Log.e(ji0Var.b, ji0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
+            Log.e(ki0Var.b, ki0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
         }
         this.b.a(status);
     }

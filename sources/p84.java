@@ -1,48 +1,105 @@
 // default package
 
-import android.media.MediaFormat;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.SurfaceHolder;
+import android.view.TextureView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class p84 implements tkc, ql8 {
-    public tkc a;
-    public p84 b;
+public final class p84 implements xlc, m40, SurfaceHolder.Callback, TextureView.SurfaceTextureListener {
+    public final /* synthetic */ u84 a;
 
-    public final void a() {
-        p84 p84Var = this.b;
-        if (p84Var != null) {
-            p84Var.a();
-        }
+    public p84(u84 u84Var) {
+        this.a = u84Var;
     }
 
-    @Override // tkc
-    public final void b(long j, long j2, cr4 cr4Var, MediaFormat mediaFormat) {
-        tkc tkcVar = this.a;
-        if (tkcVar != null) {
-            tkcVar.b(j, j2, cr4Var, mediaFormat);
-        }
-    }
-
-    public final void c() {
-        p84 p84Var = this.b;
-        if (p84Var != null) {
-            p84Var.c();
-        }
-    }
-
-    @Override // ql8
-    public final void d(int i, Object obj) {
-        if (i == 7) {
-            this.a = (tkc) obj;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        u84 u84Var = this.a;
+        gg2 gg2Var = u84Var.s0;
+        if (gg2Var != null) {
+            gg2Var.execute(new cr1((Object) this, (Object) surfaceTexture, i, i2, (byte) 5));
             return;
         }
-        if (i == 8) {
-            this.b = (p84) obj;
-        } else {
-            if (i != 10000 || obj == null) {
-                return;
+        Surface surface = new Surface(surfaceTexture);
+        u84Var.q1(surface);
+        u84Var.U = surface;
+        u84Var.f1(i, i2);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        u84 u84Var = this.a;
+        ArrayList arrayList = u84Var.t0;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (((mlc) ((elc) obj)).K.onSurfaceDestroyed(surfaceTexture)) {
+                return false;
             }
-            qkc.c();
         }
+        gg2 gg2Var = u84Var.s0;
+        if (gg2Var != null) {
+            gg2Var.execute(new yx3(this, surfaceTexture));
+            return true;
+        }
+        u84Var.q1(null);
+        u84Var.f1(0, 0);
+        return true;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        u84 u84Var = this.a;
+        gg2 gg2Var = u84Var.s0;
+        if (gg2Var != null) {
+            gg2Var.execute(new ot(this, surfaceTexture, i, i2));
+        } else {
+            u84Var.f1(i, i2);
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        u84 u84Var = this.a;
+        gg2 gg2Var = u84Var.s0;
+        if (gg2Var != null) {
+            gg2Var.execute(new d24(this, surfaceTexture, (byte) 9));
+            return;
+        }
+        ArrayList arrayList = u84Var.t0;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((mlc) ((elc) obj)).K.onSurfaceTextureUpdated(surfaceTexture);
+        }
+    }
+
+    @Override // android.view.SurfaceHolder.Callback
+    public final void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
+        this.a.f1(i2, i3);
+    }
+
+    @Override // android.view.SurfaceHolder.Callback
+    public final void surfaceCreated(SurfaceHolder surfaceHolder) {
+        u84 u84Var = this.a;
+        if (u84Var.W) {
+            u84Var.q1(surfaceHolder.getSurface());
+        }
+    }
+
+    @Override // android.view.SurfaceHolder.Callback
+    public final void surfaceDestroyed(SurfaceHolder surfaceHolder) {
+        u84 u84Var = this.a;
+        if (u84Var.W) {
+            u84Var.q1(null);
+        }
+        u84Var.f1(0, 0);
     }
 }

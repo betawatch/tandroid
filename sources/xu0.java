@@ -1,40 +1,83 @@
 // default package
 
 import org.json.JSONObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class xu0 implements pic {
+public final /* synthetic */ class xu0 implements jic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ow0 b;
-    public final /* synthetic */ mw0 c;
+    public final /* synthetic */ pw0 b;
+    public final /* synthetic */ nw0 c;
 
-    public /* synthetic */ xu0(ow0 ow0Var, mw0 mw0Var, byte b) {
+    public /* synthetic */ xu0(pw0 pw0Var, nw0 nw0Var, byte b) {
         this.a = b;
-        this.b = ow0Var;
-        this.c = mw0Var;
+        this.b = pw0Var;
+        this.c = nw0Var;
     }
 
-    @Override // pic
-    public final void a(Object obj) {
+    @Override // jic
+    public final void a(Object obj, Object obj2) {
+        tv0 tv0Var;
         byte b = this.a;
-        mw0 mw0Var = this.c;
-        ow0 ow0Var = this.b;
+        nw0 nw0Var = this.c;
+        pw0 pw0Var = this.b;
         switch (b) {
             case 0:
-                ow0Var.u(mw0Var, "location_requested", (JSONObject) obj);
-                break;
-            case 1:
-                ow0Var.u(mw0Var, "location_requested", (JSONObject) obj);
-                break;
-            default:
-                if (!((Boolean) obj).booleanValue()) {
-                    ow0Var.u(mw0Var, "home_screen_failed", ow0.x("UNSUPPORTED", "error"));
-                    break;
-                } else {
-                    ow0Var.u(mw0Var, "home_screen_added", null);
+                String str = (String) obj2;
+                pw0Var.u(nw0Var, "emoji_status_access_requested", pw0.x(str, "status"));
+                if (((Boolean) obj).booleanValue() && "allowed".equalsIgnoreCase(str) && (tv0Var = pw0Var.c) != null) {
+                    tv0Var.a();
                     break;
                 }
+                break;
+            case 1:
+                Boolean bool = (Boolean) obj;
+                Boolean bool2 = (Boolean) obj2;
+                if (pw0Var.c != null && bool.booleanValue()) {
+                    pw0Var.c.w(bool2.booleanValue());
+                }
+                pw0Var.l0.i(new yu0(pw0Var, nw0Var, (byte) 1));
+                break;
+            case 2:
+                if (((Boolean) obj).booleanValue()) {
+                    sp0 sp0Var = pw0Var.k0;
+                    sp0Var.e = true;
+                    sp0Var.i();
+                }
+                pw0Var.s(nw0Var);
+                break;
+            case 3:
+                Boolean bool3 = (Boolean) obj;
+                String str2 = (String) obj2;
+                if (bool3.booleanValue()) {
+                    pw0Var.k0.e = true;
+                }
+                try {
+                    JSONObject jSONObject = new JSONObject();
+                    jSONObject.put("status", bool3.booleanValue() ? "authorized" : "failed");
+                    jSONObject.put("token", str2);
+                    pw0Var.u(nw0Var, "biometry_auth_requested", jSONObject);
+                    break;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            default:
+                String str3 = (String) obj;
+                TLRPC.Document document = (TLRPC.Document) obj2;
+                if (str3 != null) {
+                    pw0Var.u(nw0Var, "emoji_status_failed", pw0.x(str3, "error"));
+                    break;
+                } else {
+                    pw0Var.u(nw0Var, "emoji_status_set", null);
+                    tv0 tv0Var2 = pw0Var.c;
+                    if (tv0Var2 != null) {
+                        tv0Var2.d(document);
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

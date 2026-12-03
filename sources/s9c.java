@@ -1,79 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class s9c extends aec {
-    static {
-        aec.h(new s9c());
+public final /* synthetic */ class s9c implements jic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z9c b;
+
+    public /* synthetic */ s9c(z9c z9cVar, byte b) {
+        this.a = b;
+        this.b = z9cVar;
     }
 
-    public static bec i(int i, String str, String str2, String str3, q9c q9cVar) {
-        return j(i, str, str2, str3, q9cVar, false, null, null);
-    }
-
-    public static bec j(int i, String str, String str2, String str3, View.OnClickListener onClickListener, boolean z, View.OnClickListener onClickListener2, b0 b0Var) {
-        bec L = bec.L(s9c.class);
-        L.d = i;
-        L.m = str;
-        L.n = str2;
-        L.o = str3;
-        L.E = onClickListener;
-        L.e = z;
-        L.F = onClickListener2;
-        L.H = b0Var;
-        return L;
-    }
-
-    @Override // aec
-    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
-        t9c t9cVar = (t9c) view;
-        CharSequence charSequence = becVar.m;
-        CharSequence charSequence2 = becVar.n;
-        CharSequence charSequence3 = becVar.o;
-        View.OnClickListener onClickListener = becVar.E;
-        boolean z2 = becVar.e;
-        View.OnClickListener onClickListener2 = becVar.F;
-        Object obj = becVar.H;
-        View.OnClickListener onClickListener3 = obj instanceof View.OnClickListener ? (View.OnClickListener) obj : null;
-        LinearLayout linearLayout = t9cVar.r;
-        LinearLayout linearLayout2 = t9cVar.h;
-        LinearLayout linearLayout3 = t9cVar.b;
-        t9cVar.c.setText(charSequence);
-        t9cVar.d.setText(charSequence2);
-        t9cVar.e.setText(charSequence3);
-        t9cVar.f.setVisibility(onClickListener != null ? 0 : 8);
-        linearLayout3.setOnClickListener(onClickListener);
-        linearLayout3.setClickable(onClickListener != null);
-        t9cVar.n.a(z2, false);
-        linearLayout2.setVisibility(onClickListener2 != null ? 0 : 8);
-        linearLayout2.setOnClickListener(onClickListener2);
-        linearLayout.setVisibility(onClickListener3 != null ? 0 : 8);
-        linearLayout.setOnClickListener(new znb(t9cVar, onClickListener3, (byte) 6));
-        t9cVar.updateColors();
-    }
-
-    @Override // aec
-    public final boolean c(bec becVar, bec becVar2) {
-        return TextUtils.equals(becVar.m, becVar2.m) && TextUtils.equals(becVar.n, becVar2.n) && TextUtils.equals(becVar.o, becVar2.o) && becVar.F == becVar2.F;
-    }
-
-    @Override // aec
-    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
-        return new t9c(context, rtbVar);
-    }
-
-    @Override // aec
-    public final boolean e(bec becVar, bec becVar2) {
-        return becVar.d == becVar2.d;
-    }
-
-    @Override // aec
-    public final boolean f() {
-        return false;
+    @Override // jic
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        z9c z9cVar = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                lfc lfcVar = (lfc) obj2;
+                String[] strArr = z9cVar.Z1;
+                arrayList.add(cec.D(null));
+                lfcVar.G = true;
+                lfcVar.V();
+                String str = z9cVar.V1;
+                arrayList.add(t9c.i(3, "", str != null ? p9c.z0(p9c.E0(str, null, null)) : qf6.M0(2131754983, null), null, null));
+                arrayList.add(x9c.i(4, z9cVar.R1, z9cVar.b2, new aob(z9cVar, lfcVar, (byte) 5), new kq8(z9cVar, b2), null));
+                StringBuilder sb = new StringBuilder();
+                sb.append(p9c.E0(z9cVar.W1, null, null));
+                sb.append((z9cVar.X1 == 1 || strArr == null) ? "" : a10.k(new StringBuilder(" ("), strArr[z9cVar.X1], ")"));
+                arrayList.add(t9c.i(5, "", p9c.z0(sb.toString()), null, new r9c(z9cVar, (byte) 4)));
+                arrayList.add(x9c.i(6, z9cVar.T1, false, null, new kq8(z9cVar, b2), null));
+                lfcVar.U();
+                arrayList.add(cec.D(null));
+                lfcVar.V();
+                arrayList.add(cec.c(1, R.drawable.msg_copy, qf6.M0(2131743597, null)));
+                lfcVar.U();
+                break;
+            default:
+                TLRPC.TL_messages_translateResult tL_messages_translateResult = (TLRPC.TL_messages_translateResult) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                z9cVar.c2 = -1;
+                b61 b61Var = z9cVar.Q1;
+                b61Var.setLoading(false);
+                if (tL_error == null) {
+                    if (tL_messages_translateResult != null && !tL_messages_translateResult.result.isEmpty()) {
+                        z9cVar.T1 = u87.h0(tL_messages_translateResult.result.get(0), false);
+                        z9cVar.S1 = false;
+                        z9cVar.a2.O(true);
+                        break;
+                    } else {
+                        b61Var.setText(qf6.M0(2131747545, null));
+                        b61Var.setOnClickListener(new r9c(z9cVar, (byte) 1));
+                        break;
+                    }
+                } else {
+                    op8.u(z9cVar.E, z9cVar.H0, tL_error, false);
+                    b61Var.setText(qf6.M0(2131747545, null));
+                    b61Var.setOnClickListener(new r9c(z9cVar, (byte) 0));
+                    break;
+                }
+                break;
+        }
     }
 }

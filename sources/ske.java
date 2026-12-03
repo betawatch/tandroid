@@ -10,7 +10,7 @@ import java.util.Map;
 import org.telegram.tgnet.TLObject;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class ske implements ime {
     public static final int[] j = new int[0];
@@ -62,7 +62,7 @@ public final class ske implements ime {
     }
 
     public static int r(int i) {
-        return (i >>> 20) & ds7.d4;
+        return (i >>> 20) & es7.d4;
     }
 
     public static long t(long j2, Object obj) {
@@ -81,15 +81,15 @@ public final class ske implements ime {
             }
             String name = cls.getName();
             String arrays = Arrays.toString(declaredFields);
-            StringBuilder l = ttb.l("Field ", str, " for ", name, " not found. Known fields are ");
+            StringBuilder l = zzb.l("Field ", str, " for ", name, " not found. Known fields are ");
             l.append(arrays);
             throw new RuntimeException(l.toString(), e);
         }
     }
 
     @Override // ime
-    public final void a(Object obj, byte[] bArr, int i, int i2, np6 np6Var) {
-        o(obj, bArr, i, i2, 0, np6Var);
+    public final void a(Object obj, byte[] bArr, int i, int i2, pp6 pp6Var) {
+        o(obj, bArr, i, i2, 0, pp6Var);
     }
 
     @Override // ime
@@ -106,8 +106,8 @@ public final class ske implements ime {
                         if (!j(kdeVar, kdeVar2, i)) {
                             break;
                         } else {
-                            bgc bgcVar = uqe.c;
-                            if (Double.doubleToLongBits(bgcVar.k(kdeVar, j2)) != Double.doubleToLongBits(bgcVar.k(kdeVar2, j2))) {
+                            cgc cgcVar = uqe.c;
+                            if (Double.doubleToLongBits(cgcVar.k(kdeVar, j2)) != Double.doubleToLongBits(cgcVar.k(kdeVar2, j2))) {
                                 break;
                             } else {
                                 continue;
@@ -118,8 +118,8 @@ public final class ske implements ime {
                         if (!j(kdeVar, kdeVar2, i)) {
                             break;
                         } else {
-                            bgc bgcVar2 = uqe.c;
-                            if (Float.floatToIntBits(bgcVar2.p(kdeVar, j2)) != Float.floatToIntBits(bgcVar2.p(kdeVar2, j2))) {
+                            cgc cgcVar2 = uqe.c;
+                            if (Float.floatToIntBits(cgcVar2.p(kdeVar, j2)) != Float.floatToIntBits(cgcVar2.p(kdeVar2, j2))) {
                                 break;
                             } else {
                                 continue;
@@ -160,8 +160,8 @@ public final class ske implements ime {
                         if (!j(kdeVar, kdeVar2, i)) {
                             break;
                         } else {
-                            bgc bgcVar3 = uqe.c;
-                            if (bgcVar3.x(kdeVar, j2) != bgcVar3.x(kdeVar2, j2)) {
+                            cgc cgcVar3 = uqe.c;
+                            if (cgcVar3.x(kdeVar, j2) != cgcVar3.x(kdeVar2, j2)) {
                                 break;
                             } else {
                                 continue;
@@ -240,7 +240,7 @@ public final class ske implements ime {
                     case 27:
                     case 28:
                     case 29:
-                    case ds7.S /* 30 */:
+                    case es7.S /* 30 */:
                     case 31:
                     case 32:
                     case 33:
@@ -265,24 +265,24 @@ public final class ske implements ime {
                     case 50:
                         e = wme.e(uqe.g(kdeVar, j2), uqe.g(kdeVar2, j2));
                         break;
-                    case ds7.n0 /* 51 */:
-                    case ds7.o0 /* 52 */:
-                    case ds7.p0 /* 53 */:
-                    case ds7.q0 /* 54 */:
-                    case ds7.r0 /* 55 */:
+                    case es7.n0 /* 51 */:
+                    case es7.o0 /* 52 */:
+                    case es7.p0 /* 53 */:
+                    case es7.q0 /* 54 */:
+                    case es7.r0 /* 55 */:
                     case 56:
-                    case ds7.t0 /* 57 */:
-                    case ds7.u0 /* 58 */:
-                    case ds7.v0 /* 59 */:
-                    case ds7.w0 /* 60 */:
-                    case ds7.x0 /* 61 */:
-                    case ds7.y0 /* 62 */:
-                    case ds7.z0 /* 63 */:
+                    case es7.t0 /* 57 */:
+                    case es7.u0 /* 58 */:
+                    case es7.v0 /* 59 */:
+                    case es7.w0 /* 60 */:
+                    case es7.x0 /* 61 */:
+                    case es7.y0 /* 62 */:
+                    case es7.z0 /* 63 */:
                     case 64:
                     case 65:
-                    case ds7.C0 /* 66 */:
-                    case ds7.D0 /* 67 */:
-                    case ds7.E0 /* 68 */:
+                    case es7.C0 /* 66 */:
+                    case es7.D0 /* 67 */:
+                    case es7.E0 /* 68 */:
                         long j3 = iArr[i + 2] & 1048575;
                         if (uqe.e(kdeVar, j3) == uqe.e(kdeVar2, j3) && wme.e(uqe.g(kdeVar, j2), uqe.g(kdeVar2, j2))) {
                             continue;
@@ -458,7 +458,7 @@ public final class ske implements ime {
                 case 27:
                 case 28:
                 case 29:
-                case ds7.S /* 30 */:
+                case es7.S /* 30 */:
                 case 31:
                 case 32:
                 case 33:
@@ -487,7 +487,7 @@ public final class ske implements ime {
                     floatToIntBits = uqe.g(kdeVar, j2).hashCode();
                     i6 = floatToIntBits + i2;
                     break;
-                case ds7.n0 /* 51 */:
+                case es7.n0 /* 51 */:
                     if (!n(i8, i5, kdeVar)) {
                         break;
                     } else {
@@ -497,7 +497,7 @@ public final class ske implements ime {
                         i6 = i + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
                         break;
                     }
-                case ds7.o0 /* 52 */:
+                case es7.o0 /* 52 */:
                     if (!n(i8, i5, kdeVar)) {
                         break;
                     } else {
@@ -506,7 +506,7 @@ public final class ske implements ime {
                         i6 = floatToIntBits + i2;
                         break;
                     }
-                case ds7.p0 /* 53 */:
+                case es7.p0 /* 53 */:
                     if (!n(i8, i5, kdeVar)) {
                         break;
                     } else {
@@ -516,7 +516,7 @@ public final class ske implements ime {
                         i6 = i + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
                         break;
                     }
-                case ds7.q0 /* 54 */:
+                case es7.q0 /* 54 */:
                     if (!n(i8, i5, kdeVar)) {
                         break;
                     } else {
@@ -526,7 +526,7 @@ public final class ske implements ime {
                         i6 = i + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
                         break;
                     }
-                case ds7.r0 /* 55 */:
+                case es7.r0 /* 55 */:
                     if (!n(i8, i5, kdeVar)) {
                         break;
                     } else {
@@ -545,7 +545,7 @@ public final class ske implements ime {
                         i6 = i + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
                         break;
                     }
-                case ds7.t0 /* 57 */:
+                case es7.t0 /* 57 */:
                     if (!n(i8, i5, kdeVar)) {
                         break;
                     } else {
@@ -554,7 +554,7 @@ public final class ske implements ime {
                         i6 = floatToIntBits + i2;
                         break;
                     }
-                case ds7.u0 /* 58 */:
+                case es7.u0 /* 58 */:
                     if (!n(i8, i5, kdeVar)) {
                         break;
                     } else {
@@ -563,7 +563,7 @@ public final class ske implements ime {
                         Charset charset12 = pee.a;
                         break;
                     }
-                case ds7.v0 /* 59 */:
+                case es7.v0 /* 59 */:
                     if (!n(i8, i5, kdeVar)) {
                         break;
                     } else {
@@ -572,7 +572,7 @@ public final class ske implements ime {
                         i6 = floatToIntBits + i2;
                         break;
                     }
-                case ds7.w0 /* 60 */:
+                case es7.w0 /* 60 */:
                     if (!n(i8, i5, kdeVar)) {
                         break;
                     } else {
@@ -581,7 +581,7 @@ public final class ske implements ime {
                         i6 = floatToIntBits + i2;
                         break;
                     }
-                case ds7.x0 /* 61 */:
+                case es7.x0 /* 61 */:
                     if (!n(i8, i5, kdeVar)) {
                         break;
                     } else {
@@ -590,7 +590,7 @@ public final class ske implements ime {
                         i6 = floatToIntBits + i2;
                         break;
                     }
-                case ds7.y0 /* 62 */:
+                case es7.y0 /* 62 */:
                     if (!n(i8, i5, kdeVar)) {
                         break;
                     } else {
@@ -599,7 +599,7 @@ public final class ske implements ime {
                         i6 = floatToIntBits + i2;
                         break;
                     }
-                case ds7.z0 /* 63 */:
+                case es7.z0 /* 63 */:
                     if (!n(i8, i5, kdeVar)) {
                         break;
                     } else {
@@ -627,7 +627,7 @@ public final class ske implements ime {
                         i6 = i + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
                         break;
                     }
-                case ds7.C0 /* 66 */:
+                case es7.C0 /* 66 */:
                     if (!n(i8, i5, kdeVar)) {
                         break;
                     } else {
@@ -636,7 +636,7 @@ public final class ske implements ime {
                         i6 = floatToIntBits + i2;
                         break;
                     }
-                case ds7.D0 /* 67 */:
+                case es7.D0 /* 67 */:
                     if (!n(i8, i5, kdeVar)) {
                         break;
                     } else {
@@ -646,7 +646,7 @@ public final class ske implements ime {
                         i6 = i + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
                         break;
                     }
-                case ds7.E0 /* 68 */:
+                case es7.E0 /* 68 */:
                     if (!n(i8, i5, kdeVar)) {
                         break;
                     } else {
@@ -705,7 +705,7 @@ public final class ske implements ime {
                         } else if (r != 49) {
                             if (r == 50 && !((yie) uqe.g(obj, s & 1048575)).isEmpty()) {
                                 w(i2).getClass();
-                                qkc.c();
+                                rkc.c();
                                 return false;
                             }
                         }
@@ -739,7 +739,7 @@ public final class ske implements ime {
      */
     /* JADX WARN: Code restructure failed: missing block: B:278:0x062d, code lost:
     
-        r8 = ttb.g(r11 << 3, 8, r8);
+        r8 = zzb.g(r11 << 3, 8, r8);
      */
     /* JADX WARN: Code restructure failed: missing block: B:280:0x057d, code lost:
     
@@ -747,7 +747,7 @@ public final class ske implements ime {
      */
     /* JADX WARN: Code restructure failed: missing block: B:281:0x067d, code lost:
     
-        r8 = ttb.g(r11 << 3, 4, r8);
+        r8 = zzb.g(r11 << 3, 4, r8);
      */
     /* JADX WARN: Code restructure failed: missing block: B:313:0x0624, code lost:
     
@@ -827,7 +827,7 @@ public final class ske implements ime {
                         i5 = 1048575;
                         skeVar = this;
                     }
-                    i9 = ttb.g(i10 << 3, 8, i9);
+                    i9 = zzb.g(i10 << 3, 8, i9);
                     i7 += 3;
                     i5 = 1048575;
                     skeVar = this;
@@ -884,7 +884,7 @@ public final class ske implements ime {
                     break;
                 case 7:
                     if (skeVar.l(kdeVar2, i7, i6, i8, i)) {
-                        i9 = ttb.g(i10 << 3, 1, i9);
+                        i9 = zzb.g(i10 << 3, 1, i9);
                     }
                     kdeVar2 = kdeVar;
                     i7 += 3;
@@ -897,7 +897,7 @@ public final class ske implements ime {
                         if (object instanceof h6e) {
                             b2 = k7e.b(i14);
                             j2 = ((h6e) object).j();
-                            i9 = ttb.h(j2, j2, b2, i9);
+                            i9 = zzb.h(j2, j2, b2, i9);
                         } else {
                             i9 += k7e.a((String) object) + k7e.b(i14);
                         }
@@ -912,7 +912,7 @@ public final class ske implements ime {
                         ihd ihdVar = wme.a;
                         b3 = k7e.b(i10 << 3);
                         b4 = ((a3e) object2).b(v);
-                        i9 = ttb.h(b4, b4, b3, i9);
+                        i9 = zzb.h(b4, b4, b3, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -926,7 +926,7 @@ public final class ske implements ime {
                         h6e h6eVar = (h6e) unsafe.getObject(kdeVar2, j4);
                         b2 = k7e.b(i10 << 3);
                         j2 = h6eVar.j();
-                        i9 = ttb.h(j2, j2, b2, i9);
+                        i9 = zzb.h(j2, j2, b2, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -937,7 +937,7 @@ public final class ske implements ime {
                     }
                 case 11:
                     if (skeVar.l(kdeVar2, i7, i6, i8, i)) {
-                        i9 = ttb.g(unsafe.getInt(kdeVar2, j4), k7e.b(i10 << 3), i9);
+                        i9 = zzb.g(unsafe.getInt(kdeVar2, j4), k7e.b(i10 << 3), i9);
                     }
                     i7 += 3;
                     i5 = 1048575;
@@ -966,7 +966,7 @@ public final class ske implements ime {
                         int i15 = unsafe.getInt(kdeVar2, j4);
                         b5 = k7e.b(i10 << 3);
                         i2 = (i15 << 1) ^ (i15 >> 31);
-                        i9 = ttb.g(i2, b5, i9);
+                        i9 = zzb.g(i2, b5, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1097,7 +1097,7 @@ public final class ske implements ime {
                                 Object zza = ogeVar.zza();
                                 if (zza instanceof h6e) {
                                     int j10 = ((h6e) zza).j();
-                                    b6 = ttb.g(j10, j10, b6);
+                                    b6 = zzb.g(j10, j10, b6);
                                 } else {
                                     b6 = k7e.a((String) zza) + b6;
                                 }
@@ -1107,7 +1107,7 @@ public final class ske implements ime {
                                 Object obj = list5.get(i17);
                                 if (obj instanceof h6e) {
                                     int j11 = ((h6e) obj).j();
-                                    b6 = ttb.g(j11, j11, b6);
+                                    b6 = zzb.g(j11, j11, b6);
                                 } else {
                                     b6 = k7e.a((String) obj) + b6;
                                 }
@@ -1134,7 +1134,7 @@ public final class ske implements ime {
                         b8 = k7e.b(i10 << 3) * size5;
                         for (int i18 = 0; i18 < size5; i18++) {
                             int b13 = ((a3e) list6.get(i18)).b(v2);
-                            b8 = ttb.g(b13, b13, b8);
+                            b8 = zzb.g(b13, b13, b8);
                         }
                     }
                     i9 += b8;
@@ -1149,7 +1149,7 @@ public final class ske implements ime {
                         b6 = k7e.b(i10 << 3) * size6;
                         for (int i19 = 0; i19 < list7.size(); i19++) {
                             int j12 = ((h6e) list7.get(i19)).j();
-                            b6 = ttb.g(j12, j12, b6);
+                            b6 = zzb.g(j12, j12, b6);
                         }
                         i9 += b6;
                         i7 += 3;
@@ -1179,7 +1179,7 @@ public final class ske implements ime {
                     i7 += 3;
                     i5 = 1048575;
                     skeVar = this;
-                case ds7.S /* 30 */:
+                case es7.S /* 30 */:
                     List list9 = (List) unsafe.getObject(kdeVar2, j4);
                     ihd ihdVar10 = wme.a;
                     size = list9.size();
@@ -1251,7 +1251,7 @@ public final class ske implements ime {
                     size2 = list12.size() << 3;
                     if (size2 > 0) {
                         b9 = k7e.b(i10 << 3);
-                        i9 = ttb.h(size2, b9, size2, i9);
+                        i9 = zzb.h(size2, b9, size2, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1266,7 +1266,7 @@ public final class ske implements ime {
                     size2 = list13.size() << 2;
                     if (size2 > 0) {
                         b9 = k7e.b(i10 << 3);
-                        i9 = ttb.h(size2, b9, size2, i9);
+                        i9 = zzb.h(size2, b9, size2, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1279,7 +1279,7 @@ public final class ske implements ime {
                     size2 = wme.j((List) unsafe.getObject(kdeVar2, j4));
                     if (size2 > 0) {
                         b9 = k7e.b(i10 << 3);
-                        i9 = ttb.h(size2, b9, size2, i9);
+                        i9 = zzb.h(size2, b9, size2, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1292,7 +1292,7 @@ public final class ske implements ime {
                     size2 = wme.n((List) unsafe.getObject(kdeVar2, j4));
                     if (size2 > 0) {
                         b9 = k7e.b(i10 << 3);
-                        i9 = ttb.h(size2, b9, size2, i9);
+                        i9 = zzb.h(size2, b9, size2, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1305,7 +1305,7 @@ public final class ske implements ime {
                     size2 = wme.i((List) unsafe.getObject(kdeVar2, j4));
                     if (size2 > 0) {
                         b9 = k7e.b(i10 << 3);
-                        i9 = ttb.h(size2, b9, size2, i9);
+                        i9 = zzb.h(size2, b9, size2, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1320,7 +1320,7 @@ public final class ske implements ime {
                     size2 = list14.size() << 3;
                     if (size2 > 0) {
                         b9 = k7e.b(i10 << 3);
-                        i9 = ttb.h(size2, b9, size2, i9);
+                        i9 = zzb.h(size2, b9, size2, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1335,7 +1335,7 @@ public final class ske implements ime {
                     size2 = list15.size() << 2;
                     if (size2 > 0) {
                         b9 = k7e.b(i10 << 3);
-                        i9 = ttb.h(size2, b9, size2, i9);
+                        i9 = zzb.h(size2, b9, size2, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1350,7 +1350,7 @@ public final class ske implements ime {
                     size2 = list16.size();
                     if (size2 > 0) {
                         b9 = k7e.b(i10 << 3);
-                        i9 = ttb.h(size2, b9, size2, i9);
+                        i9 = zzb.h(size2, b9, size2, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1363,7 +1363,7 @@ public final class ske implements ime {
                     size2 = wme.m((List) unsafe.getObject(kdeVar2, j4));
                     if (size2 > 0) {
                         b9 = k7e.b(i10 << 3);
-                        i9 = ttb.h(size2, b9, size2, i9);
+                        i9 = zzb.h(size2, b9, size2, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1376,7 +1376,7 @@ public final class ske implements ime {
                     size2 = wme.f((List) unsafe.getObject(kdeVar2, j4));
                     if (size2 > 0) {
                         b9 = k7e.b(i10 << 3);
-                        i9 = ttb.h(size2, b9, size2, i9);
+                        i9 = zzb.h(size2, b9, size2, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1391,7 +1391,7 @@ public final class ske implements ime {
                     size2 = list17.size() << 2;
                     if (size2 > 0) {
                         b9 = k7e.b(i10 << 3);
-                        i9 = ttb.h(size2, b9, size2, i9);
+                        i9 = zzb.h(size2, b9, size2, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1406,7 +1406,7 @@ public final class ske implements ime {
                     size2 = list18.size() << 3;
                     if (size2 > 0) {
                         b9 = k7e.b(i10 << 3);
-                        i9 = ttb.h(size2, b9, size2, i9);
+                        i9 = zzb.h(size2, b9, size2, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1419,7 +1419,7 @@ public final class ske implements ime {
                     size2 = wme.k((List) unsafe.getObject(kdeVar2, j4));
                     if (size2 > 0) {
                         b9 = k7e.b(i10 << 3);
-                        i9 = ttb.h(size2, b9, size2, i9);
+                        i9 = zzb.h(size2, b9, size2, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1432,7 +1432,7 @@ public final class ske implements ime {
                     size2 = wme.l((List) unsafe.getObject(kdeVar2, j4));
                     if (size2 > 0) {
                         b9 = k7e.b(i10 << 3);
-                        i9 = ttb.h(size2, b9, size2, i9);
+                        i9 = zzb.h(size2, b9, size2, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1461,7 +1461,7 @@ public final class ske implements ime {
                 case 50:
                     yie yieVar = (yie) unsafe.getObject(kdeVar2, j4);
                     if (skeVar.w(i7) != null) {
-                        qkc.c();
+                        rkc.c();
                         return 0;
                     }
                     if (yieVar.isEmpty()) {
@@ -1478,27 +1478,27 @@ public final class ske implements ime {
                     i7 += 3;
                     i5 = 1048575;
                     skeVar = this;
-                case ds7.n0 /* 51 */:
+                case es7.n0 /* 51 */:
                     if (!skeVar.n(i10, i7, kdeVar2)) {
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
                     }
-                    i9 = ttb.g(i10 << 3, 8, i9);
+                    i9 = zzb.g(i10 << 3, 8, i9);
                     i7 += 3;
                     i5 = 1048575;
                     skeVar = this;
-                case ds7.o0 /* 52 */:
+                case es7.o0 /* 52 */:
                     if (!skeVar.n(i10, i7, kdeVar2)) {
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
                     }
-                    i9 = ttb.g(i10 << 3, 4, i9);
+                    i9 = zzb.g(i10 << 3, 4, i9);
                     i7 += 3;
                     i5 = 1048575;
                     skeVar = this;
-                case ds7.p0 /* 53 */:
+                case es7.p0 /* 53 */:
                     if (skeVar.n(i10, i7, kdeVar2)) {
                         long t = t(j4, kdeVar2);
                         b10 = k7e.b(i10 << 3);
@@ -1513,7 +1513,7 @@ public final class ske implements ime {
                         i5 = 1048575;
                         skeVar = this;
                     }
-                case ds7.q0 /* 54 */:
+                case es7.q0 /* 54 */:
                     if (skeVar.n(i10, i7, kdeVar2)) {
                         long t2 = t(j4, kdeVar2);
                         b10 = k7e.b(i10 << 3);
@@ -1528,7 +1528,7 @@ public final class ske implements ime {
                         i5 = 1048575;
                         skeVar = this;
                     }
-                case ds7.r0 /* 55 */:
+                case es7.r0 /* 55 */:
                     if (skeVar.n(i10, i7, kdeVar2)) {
                         long p = p(j4, kdeVar2);
                         b10 = k7e.b(i10 << 3);
@@ -1549,35 +1549,35 @@ public final class ske implements ime {
                         i5 = 1048575;
                         skeVar = this;
                     }
-                    i9 = ttb.g(i10 << 3, 8, i9);
+                    i9 = zzb.g(i10 << 3, 8, i9);
                     i7 += 3;
                     i5 = 1048575;
                     skeVar = this;
-                case ds7.t0 /* 57 */:
+                case es7.t0 /* 57 */:
                     if (!skeVar.n(i10, i7, kdeVar2)) {
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
                     }
-                    i9 = ttb.g(i10 << 3, 4, i9);
+                    i9 = zzb.g(i10 << 3, 4, i9);
                     i7 += 3;
                     i5 = 1048575;
                     skeVar = this;
-                case ds7.u0 /* 58 */:
+                case es7.u0 /* 58 */:
                     if (skeVar.n(i10, i7, kdeVar2)) {
-                        i9 = ttb.g(i10 << 3, 1, i9);
+                        i9 = zzb.g(i10 << 3, 1, i9);
                     }
                     i7 += 3;
                     i5 = 1048575;
                     skeVar = this;
-                case ds7.v0 /* 59 */:
+                case es7.v0 /* 59 */:
                     if (skeVar.n(i10, i7, kdeVar2)) {
                         int i21 = i10 << 3;
                         Object object3 = unsafe.getObject(kdeVar2, j4);
                         if (object3 instanceof h6e) {
                             b11 = k7e.b(i21);
                             j3 = ((h6e) object3).j();
-                            i9 = ttb.h(j3, j3, b11, i9);
+                            i9 = zzb.h(j3, j3, b11, i9);
                             i7 += 3;
                             i5 = 1048575;
                             skeVar = this;
@@ -1593,14 +1593,14 @@ public final class ske implements ime {
                         i5 = 1048575;
                         skeVar = this;
                     }
-                case ds7.w0 /* 60 */:
+                case es7.w0 /* 60 */:
                     if (skeVar.n(i10, i7, kdeVar2)) {
                         Object object4 = unsafe.getObject(kdeVar2, j4);
                         ime v4 = skeVar.v(i7);
                         ihd ihdVar21 = wme.a;
                         b3 = k7e.b(i10 << 3);
                         b4 = ((a3e) object4).b(v4);
-                        i9 = ttb.h(b4, b4, b3, i9);
+                        i9 = zzb.h(b4, b4, b3, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1609,12 +1609,12 @@ public final class ske implements ime {
                         i5 = 1048575;
                         skeVar = this;
                     }
-                case ds7.x0 /* 61 */:
+                case es7.x0 /* 61 */:
                     if (skeVar.n(i10, i7, kdeVar2)) {
                         h6e h6eVar2 = (h6e) unsafe.getObject(kdeVar2, j4);
                         b11 = k7e.b(i10 << 3);
                         j3 = h6eVar2.j();
-                        i9 = ttb.h(j3, j3, b11, i9);
+                        i9 = zzb.h(j3, j3, b11, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1623,11 +1623,11 @@ public final class ske implements ime {
                         i5 = 1048575;
                         skeVar = this;
                     }
-                case ds7.y0 /* 62 */:
+                case es7.y0 /* 62 */:
                     if (skeVar.n(i10, i7, kdeVar2)) {
                         i2 = p(j4, kdeVar2);
                         b5 = k7e.b(i10 << 3);
-                        i9 = ttb.g(i2, b5, i9);
+                        i9 = zzb.g(i2, b5, i9);
                         i7 += 3;
                         i5 = 1048575;
                         skeVar = this;
@@ -1636,7 +1636,7 @@ public final class ske implements ime {
                         i5 = 1048575;
                         skeVar = this;
                     }
-                case ds7.z0 /* 63 */:
+                case es7.z0 /* 63 */:
                     if (skeVar.n(i10, i7, kdeVar2)) {
                         long p2 = p(j4, kdeVar2);
                         b10 = k7e.b(i10 << 3);
@@ -1657,7 +1657,7 @@ public final class ske implements ime {
                         i5 = 1048575;
                         skeVar = this;
                     }
-                    i9 = ttb.g(i10 << 3, 4, i9);
+                    i9 = zzb.g(i10 << 3, 4, i9);
                     i7 += 3;
                     i5 = 1048575;
                     skeVar = this;
@@ -1667,19 +1667,19 @@ public final class ske implements ime {
                         i5 = 1048575;
                         skeVar = this;
                     }
-                    i9 = ttb.g(i10 << 3, 8, i9);
+                    i9 = zzb.g(i10 << 3, 8, i9);
                     i7 += 3;
                     i5 = 1048575;
                     skeVar = this;
-                case ds7.C0 /* 66 */:
+                case es7.C0 /* 66 */:
                     if (skeVar.n(i10, i7, kdeVar2)) {
                         int p3 = p(j4, kdeVar2);
-                        i9 = ttb.g((p3 << 1) ^ (p3 >> 31), k7e.b(i10 << 3), i9);
+                        i9 = zzb.g((p3 << 1) ^ (p3 >> 31), k7e.b(i10 << 3), i9);
                     }
                     i7 += 3;
                     i5 = 1048575;
                     skeVar = this;
-                case ds7.D0 /* 67 */:
+                case es7.D0 /* 67 */:
                     if (skeVar.n(i10, i7, kdeVar2)) {
                         long t3 = t(j4, kdeVar2);
                         b10 = k7e.b(i10 << 3);
@@ -1694,7 +1694,7 @@ public final class ske implements ime {
                         i5 = 1048575;
                         skeVar = this;
                     }
-                case ds7.E0 /* 68 */:
+                case es7.E0 /* 68 */:
                     if (skeVar.n(i10, i7, kdeVar2)) {
                         i3 = k7e.r(i10, (a3e) unsafe.getObject(kdeVar2, j4), skeVar.v(i7));
                         i9 += i3;
@@ -1810,7 +1810,7 @@ public final class ske implements ime {
                             } catch (IndexOutOfBoundsException e) {
                                 e = e;
                                 i10 = i11;
-                                throw new nm2(i10, k7eVar.c, 1, e);
+                                throw new om2(i10, k7eVar.c, 1, e);
                             }
                         } catch (IndexOutOfBoundsException e2) {
                             e = e2;
@@ -1972,7 +1972,7 @@ public final class ske implements ime {
                 case 29:
                     wme.c(iArr[i4], (List) unsafe.getObject(obj, j2), gxdVar, false);
                     break;
-                case ds7.S /* 30 */:
+                case es7.S /* 30 */:
                     wme.r(iArr[i4], (List) unsafe.getObject(obj, j2), gxdVar, false);
                     break;
                 case 31:
@@ -2044,39 +2044,39 @@ public final class ske implements ime {
                 case 50:
                     if (unsafe.getObject(obj, j2) != null) {
                         skeVar.w(i4).getClass();
-                        qkc.c();
+                        rkc.c();
                         return;
                     }
                     break;
-                case ds7.n0 /* 51 */:
+                case es7.n0 /* 51 */:
                     if (skeVar.n(i7, i4, obj)) {
                         ((k7e) gxdVar.a).h(i7, Double.doubleToRawLongBits(((Double) uqe.g(obj, j2)).doubleValue()));
                         break;
                     } else {
                         break;
                     }
-                case ds7.o0 /* 52 */:
+                case es7.o0 /* 52 */:
                     if (skeVar.n(i7, i4, obj)) {
                         ((k7e) gxdVar.a).f(i7, Float.floatToRawIntBits(((Float) uqe.g(obj, j2)).floatValue()));
                         break;
                     } else {
                         break;
                     }
-                case ds7.p0 /* 53 */:
+                case es7.p0 /* 53 */:
                     if (skeVar.n(i7, i4, obj)) {
                         ((k7e) gxdVar.a).p(i7, t(j2, obj));
                         break;
                     } else {
                         break;
                     }
-                case ds7.q0 /* 54 */:
+                case es7.q0 /* 54 */:
                     if (skeVar.n(i7, i4, obj)) {
                         ((k7e) gxdVar.a).p(i7, t(j2, obj));
                         break;
                     } else {
                         break;
                     }
-                case ds7.r0 /* 55 */:
+                case es7.r0 /* 55 */:
                     if (skeVar.n(i7, i4, obj)) {
                         ((k7e) gxdVar.a).j(i7, p(j2, obj));
                         break;
@@ -2090,14 +2090,14 @@ public final class ske implements ime {
                     } else {
                         break;
                     }
-                case ds7.t0 /* 57 */:
+                case es7.t0 /* 57 */:
                     if (skeVar.n(i7, i4, obj)) {
                         ((k7e) gxdVar.a).f(i7, p(j2, obj));
                         break;
                     } else {
                         break;
                     }
-                case ds7.u0 /* 58 */:
+                case es7.u0 /* 58 */:
                     if (skeVar.n(i7, i4, obj)) {
                         byte booleanValue = ((Boolean) uqe.g(obj, j2)).booleanValue();
                         k7e k7eVar3 = (k7e) gxdVar.a;
@@ -2115,12 +2115,12 @@ public final class ske implements ime {
                         } catch (IndexOutOfBoundsException e4) {
                             e = e4;
                             i22 = i2;
-                            throw new nm2(i22, k7eVar3.c, 1, e);
+                            throw new om2(i22, k7eVar3.c, 1, e);
                         }
                     } else {
                         continue;
                     }
-                case ds7.v0 /* 59 */:
+                case es7.v0 /* 59 */:
                     if (skeVar.n(i7, i4, obj)) {
                         Object object2 = unsafe.getObject(obj, j2);
                         if (object2 instanceof String) {
@@ -2133,28 +2133,28 @@ public final class ske implements ime {
                     } else {
                         break;
                     }
-                case ds7.w0 /* 60 */:
+                case es7.w0 /* 60 */:
                     if (skeVar.n(i7, i4, obj)) {
                         gxdVar.i(i7, unsafe.getObject(obj, j2), skeVar.v(i4));
                         break;
                     } else {
                         break;
                     }
-                case ds7.x0 /* 61 */:
+                case es7.x0 /* 61 */:
                     if (skeVar.n(i7, i4, obj)) {
                         ((k7e) gxdVar.a).e(i7, (h6e) unsafe.getObject(obj, j2));
                         break;
                     } else {
                         break;
                     }
-                case ds7.y0 /* 62 */:
+                case es7.y0 /* 62 */:
                     if (skeVar.n(i7, i4, obj)) {
                         ((k7e) gxdVar.a).n(i7, p(j2, obj));
                         break;
                     } else {
                         break;
                     }
-                case ds7.z0 /* 63 */:
+                case es7.z0 /* 63 */:
                     if (skeVar.n(i7, i4, obj)) {
                         ((k7e) gxdVar.a).j(i7, p(j2, obj));
                         break;
@@ -2175,7 +2175,7 @@ public final class ske implements ime {
                     } else {
                         break;
                     }
-                case ds7.C0 /* 66 */:
+                case es7.C0 /* 66 */:
                     if (skeVar.n(i7, i4, obj)) {
                         int p = p(j2, obj);
                         ((k7e) gxdVar.a).n(i7, (p << 1) ^ (p >> 31));
@@ -2183,7 +2183,7 @@ public final class ske implements ime {
                     } else {
                         break;
                     }
-                case ds7.D0 /* 67 */:
+                case es7.D0 /* 67 */:
                     if (skeVar.n(i7, i4, obj)) {
                         long t = t(j2, obj);
                         ((k7e) gxdVar.a).p(i7, (t << 1) ^ (t >> 63));
@@ -2191,7 +2191,7 @@ public final class ske implements ime {
                     } else {
                         break;
                     }
-                case ds7.E0 /* 68 */:
+                case es7.E0 /* 68 */:
                     if (skeVar.n(i7, i4, obj)) {
                         gxdVar.e(i7, unsafe.getObject(obj, j2), skeVar.v(i4));
                         break;
@@ -2211,7 +2211,7 @@ public final class ske implements ime {
             Unsafe unsafe = k;
             Object object = unsafe.getObject(obj2, s);
             if (object == null) {
-                g7d.f(this.a[i], obj2);
+                h7d.f(this.a[i], obj2);
                 return;
             }
             ime v = v(i);
@@ -2245,7 +2245,7 @@ public final class ske implements ime {
             Unsafe unsafe = k;
             Object object = unsafe.getObject(obj2, s);
             if (object == null) {
-                g7d.f(iArr[i], obj2);
+                h7d.f(iArr[i], obj2);
                 return;
             }
             ime v = v(i);
@@ -2327,7 +2327,7 @@ public final class ske implements ime {
                 Object g = uqe.g(obj, j3);
                 if (!(g instanceof String)) {
                     if (!(g instanceof h6e)) {
-                        yf8.d();
+                        zf8.d();
                         break;
                     } else if (!h6e.c.equals(g)) {
                     }
@@ -2371,7 +2371,7 @@ public final class ske implements ime {
                 }
                 break;
             default:
-                yf8.d();
+                zf8.d();
                 break;
         }
         return false;
@@ -2387,7 +2387,7 @@ public final class ske implements ime {
 
     /* JADX WARN: Code restructure failed: missing block: B:529:0x030f, code lost:
     
-        g7d.n("Protocol message had invalid UTF-8.");
+        h7d.n("Protocol message had invalid UTF-8.");
      */
     /* JADX WARN: Code restructure failed: missing block: B:530:0x0314, code lost:
     
@@ -2407,7 +2407,7 @@ public final class ske implements ime {
      */
     /* JADX WARN: Code restructure failed: missing block: B:577:0x02bb, code lost:
     
-        g7d.n("Protocol message had invalid UTF-8.");
+        h7d.n("Protocol message had invalid UTF-8.");
      */
     /* JADX WARN: Code restructure failed: missing block: B:578:0x02c0, code lost:
     
@@ -2439,7 +2439,7 @@ public final class ske implements ime {
     
         r6 = (yie) r6;
         w(r4).getClass();
-        qkc.c();
+        rkc.c();
      */
     /* JADX WARN: Code restructure failed: missing block: B:66:0x0da6, code lost:
     
@@ -2459,7 +2459,7 @@ public final class ske implements ime {
      */
     /* JADX WARN: Code restructure failed: missing block: B:75:0x0daf, code lost:
     
-        g7d.n("Failed to parse the message.");
+        h7d.n("Failed to parse the message.");
      */
     /* JADX WARN: Code restructure failed: missing block: B:76:0x0db2, code lost:
     
@@ -2479,7 +2479,7 @@ public final class ske implements ime {
      */
     /* JADX WARN: Code restructure failed: missing block: B:80:0x0db8, code lost:
     
-        g7d.n("Failed to parse the message.");
+        h7d.n("Failed to parse the message.");
      */
     /* JADX WARN: Code restructure failed: missing block: B:81:0x0dbb, code lost:
     
@@ -2493,7 +2493,7 @@ public final class ske implements ime {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int o(Object obj, byte[] bArr, int i, int i2, int i3, np6 np6Var) {
+    public final int o(Object obj, byte[] bArr, int i, int i2, int i3, pp6 pp6Var) {
         int i4;
         Unsafe unsafe;
         int[] iArr;
@@ -2503,7 +2503,7 @@ public final class ske implements ime {
         int i6;
         int i7;
         ppe ppeVar;
-        np6 np6Var2;
+        pp6 pp6Var2;
         int i8;
         byte[] bArr2;
         int i9;
@@ -2511,18 +2511,18 @@ public final class ske implements ime {
         int i11;
         int i12;
         byte[] bArr3;
-        np6 np6Var3;
+        pp6 pp6Var3;
         int i13;
         int i14;
         int i15;
         int i16;
         Unsafe unsafe2;
-        np6 np6Var4;
+        pp6 pp6Var4;
         Object obj3;
         Unsafe unsafe3;
         int i17;
         byte[] bArr4;
-        np6 np6Var5;
+        pp6 pp6Var5;
         Object obj4;
         Unsafe unsafe4;
         int i18;
@@ -2539,7 +2539,7 @@ public final class ske implements ime {
         int i26;
         int i27;
         byte[] bArr5;
-        np6 np6Var6;
+        pp6 pp6Var6;
         int i28;
         int a2;
         int f2;
@@ -2559,9 +2559,9 @@ public final class ske implements ime {
         Object obj5 = obj;
         byte[] bArr6 = bArr;
         int i35 = i2;
-        np6 np6Var7 = np6Var;
+        pp6 pp6Var7 = pp6Var;
         if (!m(obj5)) {
-            nf6.i("Mutating immutable message: ".concat(String.valueOf(obj5)));
+            pf6.i("Mutating immutable message: ".concat(String.valueOf(obj5)));
             return 0;
         }
         int i36 = i;
@@ -2577,8 +2577,8 @@ public final class ske implements ime {
                 int i42 = i36 + 1;
                 int i43 = bArr6[i36];
                 if (i43 < 0) {
-                    i42 = xcf.g(i43, bArr6, i42, np6Var7);
-                    i43 = np6Var7.b;
+                    i42 = xcf.g(i43, bArr6, i42, pp6Var7);
+                    i43 = pp6Var7.b;
                 }
                 int i44 = i42;
                 i41 = i43;
@@ -2599,7 +2599,7 @@ public final class ske implements ime {
                     ppeVar = ppeVar2;
                     iArr = iArr2;
                     i38 = 0;
-                    np6Var2 = np6Var;
+                    pp6Var2 = pp6Var;
                     i8 = i45;
                     obj2 = obj5;
                     bArr2 = bArr6;
@@ -2632,7 +2632,7 @@ public final class ske implements ime {
                         switch (r) {
                             case 0:
                                 bArr3 = bArr;
-                                np6Var3 = np6Var;
+                                pp6Var3 = pp6Var;
                                 unsafe = unsafe5;
                                 i13 = i44;
                                 i14 = i41;
@@ -2648,14 +2648,14 @@ public final class ske implements ime {
                                     i10 = i14;
                                     i6 = i12;
                                     obj2 = obj5;
-                                    np6Var2 = np6Var3;
+                                    pp6Var2 = pp6Var3;
                                     i38 = q;
                                     i8 = i15;
                                     break;
                                 } else {
                                     uqe.c.v(obj5, j2, Double.longBitsToDouble(xcf.l(i13, bArr3)));
                                     i35 = i2;
-                                    np6Var7 = np6Var3;
+                                    pp6Var7 = pp6Var3;
                                     bArr6 = bArr3;
                                     i36 = i13 + 8;
                                     i40 = i16 | i51;
@@ -2666,7 +2666,7 @@ public final class ske implements ime {
                                 }
                             case 1:
                                 bArr3 = bArr;
-                                np6Var3 = np6Var;
+                                pp6Var3 = pp6Var;
                                 unsafe = unsafe5;
                                 i13 = i44;
                                 i14 = i41;
@@ -2682,7 +2682,7 @@ public final class ske implements ime {
                                     i10 = i14;
                                     i6 = i12;
                                     obj2 = obj5;
-                                    np6Var2 = np6Var3;
+                                    pp6Var2 = pp6Var3;
                                     i38 = q;
                                     i8 = i15;
                                     break;
@@ -2691,7 +2691,7 @@ public final class ske implements ime {
                                     i40 = i16 | i51;
                                     uqe.c.w(obj5, j2, Float.intBitsToFloat(xcf.b(bArr3, i13)));
                                     i35 = i2;
-                                    np6Var7 = np6Var3;
+                                    pp6Var7 = pp6Var3;
                                     bArr6 = bArr3;
                                     i38 = q;
                                     i37 = i15;
@@ -2701,7 +2701,7 @@ public final class ske implements ime {
                             case 2:
                             case 3:
                                 bArr3 = bArr;
-                                np6Var3 = np6Var;
+                                pp6Var3 = pp6Var;
                                 unsafe2 = unsafe5;
                                 i13 = i44;
                                 i14 = i41;
@@ -2718,16 +2718,16 @@ public final class ske implements ime {
                                     i10 = i14;
                                     i6 = i12;
                                     obj2 = obj5;
-                                    np6Var2 = np6Var3;
+                                    pp6Var2 = pp6Var3;
                                     i38 = q;
                                     i8 = i15;
                                     break;
                                 } else {
                                     i40 = i16 | i51;
-                                    int i54 = xcf.i(bArr3, i13, np6Var3);
-                                    unsafe2.putLong(obj5, j2, np6Var3.a);
+                                    int i54 = xcf.i(bArr3, i13, pp6Var3);
+                                    unsafe2.putLong(obj5, j2, pp6Var3.a);
                                     i35 = i2;
-                                    np6Var7 = np6Var3;
+                                    pp6Var7 = pp6Var3;
                                     bArr6 = bArr3;
                                     i36 = i54;
                                     i38 = q;
@@ -2738,7 +2738,7 @@ public final class ske implements ime {
                             case 4:
                             case 11:
                                 bArr3 = bArr;
-                                np6Var3 = np6Var;
+                                pp6Var3 = pp6Var;
                                 unsafe2 = unsafe5;
                                 i13 = i44;
                                 i14 = i41;
@@ -2755,16 +2755,16 @@ public final class ske implements ime {
                                     i10 = i14;
                                     i6 = i12;
                                     obj2 = obj5;
-                                    np6Var2 = np6Var3;
+                                    pp6Var2 = pp6Var3;
                                     i38 = q;
                                     i8 = i15;
                                     break;
                                 } else {
                                     i40 = i16 | i51;
-                                    int f5 = xcf.f(bArr3, i13, np6Var3);
-                                    unsafe2.putInt(obj5, j2, np6Var3.b);
+                                    int f5 = xcf.f(bArr3, i13, pp6Var3);
+                                    unsafe2.putInt(obj5, j2, pp6Var3.b);
                                     i36 = f5;
-                                    np6Var7 = np6Var3;
+                                    pp6Var7 = pp6Var3;
                                     bArr6 = bArr3;
                                     i38 = q;
                                     i37 = i15;
@@ -2781,7 +2781,7 @@ public final class ske implements ime {
                                 i15 = i45;
                                 i16 = i40;
                                 if (i11 != 1) {
-                                    np6Var3 = np6Var;
+                                    pp6Var3 = pp6Var;
                                     unsafe2 = unsafe5;
                                     obj5 = obj6;
                                     unsafe = unsafe2;
@@ -2794,7 +2794,7 @@ public final class ske implements ime {
                                     i10 = i14;
                                     i6 = i12;
                                     obj2 = obj5;
-                                    np6Var2 = np6Var3;
+                                    pp6Var2 = pp6Var3;
                                     i38 = q;
                                     i8 = i15;
                                     break;
@@ -2802,7 +2802,7 @@ public final class ske implements ime {
                                     obj5 = obj6;
                                     unsafe5.putLong(obj5, j2, xcf.l(i13, bArr3));
                                     i35 = i2;
-                                    np6Var7 = np6Var;
+                                    pp6Var7 = pp6Var;
                                     bArr6 = bArr3;
                                     i38 = q;
                                     i36 = i13 + 8;
@@ -2814,7 +2814,7 @@ public final class ske implements ime {
                             case 6:
                             case 13:
                                 bArr3 = bArr;
-                                np6Var4 = np6Var;
+                                pp6Var4 = pp6Var;
                                 obj3 = obj5;
                                 unsafe3 = unsafe5;
                                 i13 = i44;
@@ -2824,7 +2824,7 @@ public final class ske implements ime {
                                 if (i11 != 5) {
                                     unsafe = unsafe3;
                                     obj5 = obj3;
-                                    np6Var3 = np6Var4;
+                                    pp6Var3 = pp6Var4;
                                     i4 = i3;
                                     bArr2 = bArr3;
                                     i9 = i13;
@@ -2834,14 +2834,14 @@ public final class ske implements ime {
                                     i10 = i14;
                                     i6 = i12;
                                     obj2 = obj5;
-                                    np6Var2 = np6Var3;
+                                    pp6Var2 = pp6Var3;
                                     i38 = q;
                                     i8 = i15;
                                     break;
                                 } else {
                                     unsafe3.putInt(obj3, j2, xcf.b(bArr3, i13));
                                     i35 = i2;
-                                    np6Var7 = np6Var4;
+                                    pp6Var7 = pp6Var4;
                                     i36 = i13 + 4;
                                     i40 = i16 | i51;
                                     obj5 = obj3;
@@ -2853,7 +2853,7 @@ public final class ske implements ime {
                                 }
                             case 7:
                                 bArr3 = bArr;
-                                np6Var4 = np6Var;
+                                pp6Var4 = pp6Var;
                                 obj3 = obj5;
                                 unsafe3 = unsafe5;
                                 i13 = i44;
@@ -2863,7 +2863,7 @@ public final class ske implements ime {
                                 if (i11 != 0) {
                                     unsafe = unsafe3;
                                     obj5 = obj3;
-                                    np6Var3 = np6Var4;
+                                    pp6Var3 = pp6Var4;
                                     i4 = i3;
                                     bArr2 = bArr3;
                                     i9 = i13;
@@ -2873,16 +2873,16 @@ public final class ske implements ime {
                                     i10 = i14;
                                     i6 = i12;
                                     obj2 = obj5;
-                                    np6Var2 = np6Var3;
+                                    pp6Var2 = pp6Var3;
                                     i38 = q;
                                     i8 = i15;
                                     break;
                                 } else {
                                     int i55 = i16 | i51;
-                                    int i56 = xcf.i(bArr3, i13, np6Var4);
-                                    uqe.c.s(obj3, j2, np6Var4.a != 0);
+                                    int i56 = xcf.i(bArr3, i13, pp6Var4);
+                                    uqe.c.s(obj3, j2, pp6Var4.a != 0);
                                     i35 = i2;
-                                    np6Var7 = np6Var4;
+                                    pp6Var7 = pp6Var4;
                                     i40 = i55;
                                     i36 = i56;
                                     obj5 = obj3;
@@ -2894,7 +2894,7 @@ public final class ske implements ime {
                                 }
                             case 8:
                                 bArr3 = bArr;
-                                np6Var4 = np6Var;
+                                pp6Var4 = pp6Var;
                                 obj3 = obj5;
                                 unsafe3 = unsafe5;
                                 i13 = i44;
@@ -2904,7 +2904,7 @@ public final class ske implements ime {
                                 if (i11 != 2) {
                                     unsafe = unsafe3;
                                     obj5 = obj3;
-                                    np6Var3 = np6Var4;
+                                    pp6Var3 = pp6Var4;
                                     i4 = i3;
                                     bArr2 = bArr3;
                                     i9 = i13;
@@ -2914,21 +2914,21 @@ public final class ske implements ime {
                                     i10 = i14;
                                     i6 = i12;
                                     obj2 = obj5;
-                                    np6Var2 = np6Var3;
+                                    pp6Var2 = pp6Var3;
                                     i38 = q;
                                     i8 = i15;
                                     break;
                                 } else {
                                     if ((i49 & TLObject.FLAG_29) != 0) {
                                         int i57 = i16 | i51;
-                                        int f6 = xcf.f(bArr3, i13, np6Var4);
-                                        int i58 = np6Var4.b;
+                                        int f6 = xcf.f(bArr3, i13, pp6Var4);
+                                        int i58 = pp6Var4.b;
                                         if (i58 < 0) {
-                                            g7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                                            h7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                                             return 0;
                                         }
                                         if (i58 == 0) {
-                                            np6Var4.d = "";
+                                            pp6Var4.d = "";
                                             i21 = i57;
                                         } else {
                                             int i59 = jre.a;
@@ -2967,7 +2967,7 @@ public final class ske implements ime {
                                                                 int i64 = i60;
                                                                 if (b2 < -16) {
                                                                     if (i62 >= i64 - 1) {
-                                                                        g7d.n("Protocol message had invalid UTF-8.");
+                                                                        h7d.n("Protocol message had invalid UTF-8.");
                                                                         return 0;
                                                                     }
                                                                     int i65 = i61 + 1;
@@ -3003,7 +3003,7 @@ public final class ske implements ime {
                                                                     }
                                                                 } else {
                                                                     if (i62 >= i64 - 2) {
-                                                                        g7d.n("Protocol message had invalid UTF-8.");
+                                                                        h7d.n("Protocol message had invalid UTF-8.");
                                                                         return 0;
                                                                     }
                                                                     byte b6 = bArr3[i62];
@@ -3021,7 +3021,7 @@ public final class ske implements ime {
                                                                 }
                                                             } else {
                                                                 if (i62 >= i60) {
-                                                                    g7d.n("Protocol message had invalid UTF-8.");
+                                                                    h7d.n("Protocol message had invalid UTF-8.");
                                                                     return 0;
                                                                 }
                                                                 int i69 = i61 + 1;
@@ -3040,7 +3040,7 @@ public final class ske implements ime {
                                                     int i71 = i60;
                                                     i21 = i57;
                                                     str = new String(cArr, 0, i61);
-                                                    np6Var4.d = str;
+                                                    pp6Var4.d = str;
                                                     f6 = i71;
                                                 }
                                             }
@@ -3049,24 +3049,24 @@ public final class ske implements ime {
                                             int i712 = i60;
                                             i21 = i57;
                                             str = new String(cArr, 0, i61);
-                                            np6Var4.d = str;
+                                            pp6Var4.d = str;
                                             f6 = i712;
                                         }
                                         f = f6;
                                         i20 = i21;
                                     } else {
-                                        f = xcf.f(bArr3, i13, np6Var4);
-                                        int i72 = np6Var4.b;
+                                        f = xcf.f(bArr3, i13, pp6Var4);
+                                        int i72 = pp6Var4.b;
                                         if (i72 < 0) {
-                                            g7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                                            h7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                                             return 0;
                                         }
                                         i20 = i16 | i51;
                                         if (i72 == 0) {
-                                            np6Var4.d = "";
+                                            pp6Var4.d = "";
                                         } else {
                                             str = new String(bArr3, f, i72, pee.a);
-                                            np6Var4.d = str;
+                                            pp6Var4.d = str;
                                             f += i72;
                                         }
                                     }
@@ -3077,7 +3077,7 @@ public final class ske implements ime {
                                     bArr6 = bArr3;
                                     i38 = q;
                                     i39 = i12;
-                                    np6Var7 = np6Var4;
+                                    pp6Var7 = pp6Var4;
                                     i36 = f;
                                     i37 = i15;
                                     i41 = i14;
@@ -3093,7 +3093,7 @@ public final class ske implements ime {
                                     obj5 = obj7;
                                     i14 = i41;
                                     i15 = i45;
-                                    np6Var3 = np6Var;
+                                    pp6Var3 = pp6Var;
                                     i16 = i17;
                                     i4 = i3;
                                     bArr2 = bArr3;
@@ -3104,15 +3104,15 @@ public final class ske implements ime {
                                     i10 = i14;
                                     i6 = i12;
                                     obj2 = obj5;
-                                    np6Var2 = np6Var3;
+                                    pp6Var2 = pp6Var3;
                                     i38 = q;
                                     i8 = i15;
                                     break;
                                 } else {
                                     i40 = i17 | i51;
                                     Object x = skeVar.x(q, obj7);
-                                    np6Var7 = np6Var;
-                                    int k2 = xcf.k(x, skeVar.v(q), bArr, i44, i2, np6Var7);
+                                    pp6Var7 = pp6Var;
+                                    int k2 = xcf.k(x, skeVar.v(q), bArr, i44, i2, pp6Var7);
                                     unsafe6.putObject(obj, skeVar.s(q) & 1048575, x);
                                     skeVar.i(q, obj);
                                     i35 = i2;
@@ -3125,15 +3125,15 @@ public final class ske implements ime {
                                 }
                             case 10:
                                 bArr4 = bArr;
-                                np6Var5 = np6Var;
+                                pp6Var5 = pp6Var;
                                 obj4 = obj5;
                                 i17 = i40;
                                 unsafe4 = unsafe5;
                                 i18 = i44;
                                 if (i11 != 2) {
-                                    np6 np6Var8 = np6Var5;
+                                    pp6 pp6Var8 = pp6Var5;
                                     bArr3 = bArr4;
-                                    np6Var3 = np6Var8;
+                                    pp6Var3 = pp6Var8;
                                     unsafe = unsafe4;
                                     i13 = i18;
                                     i14 = i41;
@@ -3149,35 +3149,35 @@ public final class ske implements ime {
                                     i10 = i14;
                                     i6 = i12;
                                     obj2 = obj5;
-                                    np6Var2 = np6Var3;
+                                    pp6Var2 = pp6Var3;
                                     i38 = q;
                                     i8 = i15;
                                     break;
                                 } else {
                                     i19 = i17 | i51;
-                                    a = xcf.a(bArr4, i18, np6Var5);
-                                    unsafe4.putObject(obj4, j2, np6Var5.d);
+                                    a = xcf.a(bArr4, i18, pp6Var5);
+                                    unsafe4.putObject(obj4, j2, pp6Var5.d);
                                     i35 = i2;
                                     obj5 = obj4;
                                     i36 = a;
                                     i40 = i19;
                                     bArr6 = bArr4;
-                                    np6Var7 = np6Var5;
+                                    pp6Var7 = pp6Var5;
                                     i38 = q;
                                     i37 = i45;
                                     i39 = i12;
                                 }
                             case 12:
                                 bArr4 = bArr;
-                                np6Var5 = np6Var;
+                                pp6Var5 = pp6Var;
                                 obj4 = obj5;
                                 i17 = i40;
                                 unsafe4 = unsafe5;
                                 i18 = i44;
                                 if (i11 != 0) {
-                                    np6 np6Var82 = np6Var5;
+                                    pp6 pp6Var82 = pp6Var5;
                                     bArr3 = bArr4;
-                                    np6Var3 = np6Var82;
+                                    pp6Var3 = pp6Var82;
                                     unsafe = unsafe4;
                                     i13 = i18;
                                     i14 = i41;
@@ -3193,13 +3193,13 @@ public final class ske implements ime {
                                     i10 = i14;
                                     i6 = i12;
                                     obj2 = obj5;
-                                    np6Var2 = np6Var3;
+                                    pp6Var2 = pp6Var3;
                                     i38 = q;
                                     i8 = i15;
                                     break;
                                 } else {
-                                    a = xcf.f(bArr4, i18, np6Var5);
-                                    int i73 = np6Var5.b;
+                                    a = xcf.f(bArr4, i18, pp6Var5);
+                                    int i73 = pp6Var5.b;
                                     g2e u = skeVar.u(q);
                                     if ((i49 & TLObject.FLAG_31) == 0 || u == null || u.a(i73)) {
                                         i19 = i17 | i51;
@@ -3209,7 +3209,7 @@ public final class ske implements ime {
                                         i36 = a;
                                         i40 = i19;
                                         bArr6 = bArr4;
-                                        np6Var7 = np6Var5;
+                                        pp6Var7 = pp6Var5;
                                         i38 = q;
                                         i37 = i45;
                                         i39 = i12;
@@ -3226,7 +3226,7 @@ public final class ske implements ime {
                                         i36 = a;
                                         i40 = i17;
                                         bArr6 = bArr4;
-                                        np6Var7 = np6Var5;
+                                        pp6Var7 = pp6Var5;
                                         i38 = q;
                                         i37 = i45;
                                         i39 = i12;
@@ -3234,15 +3234,15 @@ public final class ske implements ime {
                                 }
                             case 15:
                                 bArr4 = bArr;
-                                np6Var5 = np6Var;
+                                pp6Var5 = pp6Var;
                                 obj4 = obj5;
                                 i17 = i40;
                                 unsafe4 = unsafe5;
                                 i18 = i44;
                                 if (i11 != 0) {
-                                    np6 np6Var822 = np6Var5;
+                                    pp6 pp6Var822 = pp6Var5;
                                     bArr3 = bArr4;
-                                    np6Var3 = np6Var822;
+                                    pp6Var3 = pp6Var822;
                                     unsafe = unsafe4;
                                     i13 = i18;
                                     i14 = i41;
@@ -3258,21 +3258,21 @@ public final class ske implements ime {
                                     i10 = i14;
                                     i6 = i12;
                                     obj2 = obj5;
-                                    np6Var2 = np6Var3;
+                                    pp6Var2 = pp6Var3;
                                     i38 = q;
                                     i8 = i15;
                                     break;
                                 } else {
                                     i19 = i17 | i51;
-                                    a = xcf.f(bArr4, i18, np6Var5);
-                                    int i74 = np6Var5.b;
+                                    a = xcf.f(bArr4, i18, pp6Var5);
+                                    int i74 = pp6Var5.b;
                                     unsafe4.putInt(obj4, j2, (i74 >>> 1) ^ (-(i74 & 1)));
                                     i35 = i2;
                                     obj5 = obj4;
                                     i36 = a;
                                     i40 = i19;
                                     bArr6 = bArr4;
-                                    np6Var7 = np6Var5;
+                                    pp6Var7 = pp6Var5;
                                     i38 = q;
                                     i37 = i45;
                                     i39 = i12;
@@ -3280,7 +3280,7 @@ public final class ske implements ime {
                             case 16:
                                 if (i11 != 0) {
                                     bArr3 = bArr;
-                                    np6Var3 = np6Var;
+                                    pp6Var3 = pp6Var;
                                     obj5 = obj5;
                                     unsafe = unsafe5;
                                     i14 = i41;
@@ -3296,18 +3296,18 @@ public final class ske implements ime {
                                     i10 = i14;
                                     i6 = i12;
                                     obj2 = obj5;
-                                    np6Var2 = np6Var3;
+                                    pp6Var2 = pp6Var3;
                                     i38 = q;
                                     i8 = i15;
                                     break;
                                 } else {
                                     i40 |= i51;
-                                    int i75 = xcf.i(bArr, i44, np6Var);
-                                    long j3 = np6Var.a;
+                                    int i75 = xcf.i(bArr, i44, pp6Var);
+                                    long j3 = pp6Var.a;
                                     unsafe5.putLong(obj5, j2, (-(j3 & 1)) ^ (j3 >>> 1));
                                     i35 = i2;
                                     bArr6 = bArr;
-                                    np6Var7 = np6Var;
+                                    pp6Var7 = pp6Var;
                                     i38 = q;
                                     i36 = i75;
                                     i37 = i45;
@@ -3316,7 +3316,7 @@ public final class ske implements ime {
                             default:
                                 if (i11 != 3) {
                                     bArr3 = bArr;
-                                    np6Var3 = np6Var;
+                                    pp6Var3 = pp6Var;
                                     unsafe = unsafe5;
                                     i13 = i44;
                                     i14 = i41;
@@ -3331,22 +3331,22 @@ public final class ske implements ime {
                                     i10 = i14;
                                     i6 = i12;
                                     obj2 = obj5;
-                                    np6Var2 = np6Var3;
+                                    pp6Var2 = pp6Var3;
                                     i38 = q;
                                     i8 = i15;
                                     break;
                                 } else {
                                     Object x2 = skeVar.x(q, obj5);
-                                    int j4 = xcf.j(x2, skeVar.v(q), bArr, i44, i2, (i45 << 3) | 4, np6Var);
+                                    int j4 = xcf.j(x2, skeVar.v(q), bArr, i44, i2, (i45 << 3) | 4, pp6Var);
                                     bArr4 = bArr;
-                                    np6Var5 = np6Var;
+                                    pp6Var5 = pp6Var;
                                     unsafe6.putObject(obj5, skeVar.s(q) & 1048575, x2);
                                     skeVar.i(q, obj5);
                                     i35 = i2;
                                     i40 |= i51;
                                     i36 = j4;
                                     bArr6 = bArr4;
-                                    np6Var7 = np6Var5;
+                                    pp6Var7 = pp6Var5;
                                     i38 = q;
                                     i37 = i45;
                                     i39 = i12;
@@ -3367,9 +3367,9 @@ public final class ske implements ime {
                                     obj2 = obj;
                                     long j5 = iArr[q + 2] & 1048575;
                                     switch (r) {
-                                        case ds7.n0 /* 51 */:
+                                        case es7.n0 /* 51 */:
                                             bArr2 = bArr;
-                                            np6Var2 = np6Var;
+                                            pp6Var2 = pp6Var;
                                             ppeVar = ppeVar2;
                                             i8 = i23;
                                             i24 = i22;
@@ -3391,7 +3391,7 @@ public final class ske implements ime {
                                                     i35 = i2;
                                                     obj5 = obj2;
                                                     bArr6 = bArr2;
-                                                    np6Var7 = np6Var2;
+                                                    pp6Var7 = pp6Var2;
                                                     i37 = i8;
                                                     i38 = i25;
                                                     i41 = i26;
@@ -3401,9 +3401,9 @@ public final class ske implements ime {
                                             i36 = i24;
                                             if (i36 == i24) {
                                             }
-                                        case ds7.o0 /* 52 */:
+                                        case es7.o0 /* 52 */:
                                             bArr2 = bArr;
-                                            np6Var2 = np6Var;
+                                            pp6Var2 = pp6Var;
                                             ppeVar = ppeVar2;
                                             i8 = i23;
                                             i24 = i22;
@@ -3421,18 +3421,18 @@ public final class ske implements ime {
                                             if (i36 == i24) {
                                             }
                                             break;
-                                        case ds7.p0 /* 53 */:
-                                        case ds7.q0 /* 54 */:
+                                        case es7.p0 /* 53 */:
+                                        case es7.q0 /* 54 */:
                                             bArr2 = bArr;
-                                            np6Var2 = np6Var;
+                                            pp6Var2 = pp6Var;
                                             ppeVar = ppeVar2;
                                             i8 = i23;
                                             i24 = i22;
                                             i25 = q;
                                             i26 = i41;
                                             if (i48 == 0) {
-                                                i27 = xcf.i(bArr2, i24, np6Var2);
-                                                unsafe.putObject(obj2, j2, Long.valueOf(np6Var2.a));
+                                                i27 = xcf.i(bArr2, i24, pp6Var2);
+                                                unsafe.putObject(obj2, j2, Long.valueOf(pp6Var2.a));
                                                 unsafe.putInt(obj2, j5, i8);
                                                 i36 = i27;
                                                 if (i36 == i24) {
@@ -3442,18 +3442,18 @@ public final class ske implements ime {
                                             if (i36 == i24) {
                                             }
                                             break;
-                                        case ds7.r0 /* 55 */:
-                                        case ds7.y0 /* 62 */:
+                                        case es7.r0 /* 55 */:
+                                        case es7.y0 /* 62 */:
                                             bArr2 = bArr;
-                                            np6Var2 = np6Var;
+                                            pp6Var2 = pp6Var;
                                             ppeVar = ppeVar2;
                                             i8 = i23;
                                             i24 = i22;
                                             i25 = q;
                                             i26 = i41;
                                             if (i48 == 0) {
-                                                i27 = xcf.f(bArr2, i24, np6Var2);
-                                                unsafe.putObject(obj2, j2, Integer.valueOf(np6Var2.b));
+                                                i27 = xcf.f(bArr2, i24, pp6Var2);
+                                                unsafe.putObject(obj2, j2, Integer.valueOf(pp6Var2.b));
                                                 unsafe.putInt(obj2, j5, i8);
                                                 i36 = i27;
                                                 if (i36 == i24) {
@@ -3466,7 +3466,7 @@ public final class ske implements ime {
                                         case 56:
                                         case 65:
                                             bArr2 = bArr;
-                                            np6Var2 = np6Var;
+                                            pp6Var2 = pp6Var;
                                             ppeVar = ppeVar2;
                                             i8 = i23;
                                             i24 = i22;
@@ -3484,10 +3484,10 @@ public final class ske implements ime {
                                             if (i36 == i24) {
                                             }
                                             break;
-                                        case ds7.t0 /* 57 */:
+                                        case es7.t0 /* 57 */:
                                         case 64:
                                             bArr2 = bArr;
-                                            np6Var2 = np6Var;
+                                            pp6Var2 = pp6Var;
                                             ppeVar = ppeVar2;
                                             i8 = i23;
                                             i24 = i22;
@@ -3505,17 +3505,17 @@ public final class ske implements ime {
                                             if (i36 == i24) {
                                             }
                                             break;
-                                        case ds7.u0 /* 58 */:
+                                        case es7.u0 /* 58 */:
                                             bArr2 = bArr;
-                                            np6Var2 = np6Var;
+                                            pp6Var2 = pp6Var;
                                             i8 = i23;
                                             i24 = i22;
                                             i25 = q;
                                             if (i48 == 0) {
-                                                i27 = xcf.i(bArr2, i24, np6Var2);
+                                                i27 = xcf.i(bArr2, i24, pp6Var2);
                                                 ppeVar = ppeVar2;
                                                 i26 = i41;
-                                                unsafe.putObject(obj2, j2, Boolean.valueOf(np6Var2.a != 0));
+                                                unsafe.putObject(obj2, j2, Boolean.valueOf(pp6Var2.a != 0));
                                                 unsafe.putInt(obj2, j5, i8);
                                                 i36 = i27;
                                                 if (i36 == i24) {
@@ -3527,21 +3527,21 @@ public final class ske implements ime {
                                             if (i36 == i24) {
                                             }
                                             break;
-                                        case ds7.v0 /* 59 */:
+                                        case es7.v0 /* 59 */:
                                             bArr2 = bArr;
-                                            np6Var2 = np6Var;
+                                            pp6Var2 = pp6Var;
                                             i8 = i23;
                                             i24 = i22;
                                             i25 = q;
                                             if (i48 == 2) {
-                                                int f7 = xcf.f(bArr2, i24, np6Var2);
-                                                int i76 = np6Var2.b;
+                                                int f7 = xcf.f(bArr2, i24, pp6Var2);
+                                                int i76 = pp6Var2.b;
                                                 if (i76 == 0) {
                                                     unsafe.putObject(obj2, j2, "");
                                                 } else {
                                                     int i77 = f7 + i76;
                                                     if ((i49 & TLObject.FLAG_29) != 0 && !jre.d(f7, i77, bArr2)) {
-                                                        g7d.n("Protocol message had invalid UTF-8.");
+                                                        h7d.n("Protocol message had invalid UTF-8.");
                                                         return 0;
                                                     }
                                                     unsafe.putObject(obj2, j2, new String(bArr2, f7, i76, pee.a));
@@ -3560,16 +3560,16 @@ public final class ske implements ime {
                                             if (i36 == i24) {
                                             }
                                             break;
-                                        case ds7.w0 /* 60 */:
+                                        case es7.w0 /* 60 */:
                                             i8 = i23;
                                             if (i48 == 2) {
                                                 Object y = skeVar.y(i8, q, obj2);
                                                 i24 = i22;
-                                                int k3 = xcf.k(y, skeVar.v(q), bArr, i24, i2, np6Var);
+                                                int k3 = xcf.k(y, skeVar.v(q), bArr, i24, i2, pp6Var);
                                                 unsafe6.putObject(obj2, skeVar.s(q) & 1048575, y);
                                                 uqe.h(obj2, iArr[r9] & 1048575, i8);
                                                 bArr2 = bArr;
-                                                np6Var2 = np6Var;
+                                                pp6Var2 = pp6Var;
                                                 i36 = k3;
                                                 i25 = q;
                                                 ppeVar = ppeVar2;
@@ -3578,7 +3578,7 @@ public final class ske implements ime {
                                                 }
                                             } else {
                                                 bArr2 = bArr;
-                                                np6Var2 = np6Var;
+                                                pp6Var2 = pp6Var;
                                                 ppeVar = ppeVar2;
                                                 i26 = i41;
                                                 i24 = i22;
@@ -3588,16 +3588,16 @@ public final class ske implements ime {
                                                 }
                                             }
                                             break;
-                                        case ds7.x0 /* 61 */:
+                                        case es7.x0 /* 61 */:
                                             bArr5 = bArr;
-                                            np6Var6 = np6Var;
+                                            pp6Var6 = pp6Var;
                                             i8 = i23;
                                             i28 = i22;
                                             if (i48 == 2) {
-                                                a2 = xcf.a(bArr5, i28, np6Var6);
-                                                unsafe.putObject(obj2, j2, np6Var6.d);
+                                                a2 = xcf.a(bArr5, i28, pp6Var6);
+                                                unsafe.putObject(obj2, j2, pp6Var6.d);
                                                 unsafe.putInt(obj2, j5, i8);
-                                                np6Var2 = np6Var6;
+                                                pp6Var2 = pp6Var6;
                                                 i36 = a2;
                                                 i24 = i28;
                                                 i25 = q;
@@ -3607,7 +3607,7 @@ public final class ske implements ime {
                                                 if (i36 == i24) {
                                                 }
                                             }
-                                            np6Var2 = np6Var6;
+                                            pp6Var2 = pp6Var6;
                                             i24 = i28;
                                             i25 = q;
                                             ppeVar = ppeVar2;
@@ -3617,15 +3617,15 @@ public final class ske implements ime {
                                             if (i36 == i24) {
                                             }
                                             break;
-                                        case ds7.z0 /* 63 */:
+                                        case es7.z0 /* 63 */:
                                             bArr5 = bArr;
-                                            np6Var6 = np6Var;
+                                            pp6Var6 = pp6Var;
                                             ppeVar = ppeVar2;
                                             i8 = i23;
                                             i28 = i22;
                                             if (i48 == 0) {
-                                                a2 = xcf.f(bArr5, i28, np6Var6);
-                                                int i78 = np6Var6.b;
+                                                a2 = xcf.f(bArr5, i28, pp6Var6);
+                                                int i78 = pp6Var6.b;
                                                 g2e u2 = skeVar.u(q);
                                                 if (u2 == null || u2.a(i78)) {
                                                     ppeVar2 = ppeVar;
@@ -3641,7 +3641,7 @@ public final class ske implements ime {
                                                     }
                                                     ppeVar4.c(i41, Long.valueOf(i78));
                                                 }
-                                                np6Var2 = np6Var6;
+                                                pp6Var2 = pp6Var6;
                                                 i36 = a2;
                                                 i24 = i28;
                                                 i25 = q;
@@ -3651,7 +3651,7 @@ public final class ske implements ime {
                                                 if (i36 == i24) {
                                                 }
                                             }
-                                            np6Var2 = np6Var6;
+                                            pp6Var2 = pp6Var6;
                                             i24 = i28;
                                             i25 = q;
                                             i26 = i41;
@@ -3660,18 +3660,18 @@ public final class ske implements ime {
                                             if (i36 == i24) {
                                             }
                                             break;
-                                        case ds7.C0 /* 66 */:
+                                        case es7.C0 /* 66 */:
                                             bArr5 = bArr;
-                                            np6Var6 = np6Var;
+                                            pp6Var6 = pp6Var;
                                             ppeVar = ppeVar2;
                                             i8 = i23;
                                             i28 = i22;
                                             if (i48 == 0) {
-                                                f2 = xcf.f(bArr5, i28, np6Var6);
-                                                int i79 = np6Var6.b;
+                                                f2 = xcf.f(bArr5, i28, pp6Var6);
+                                                int i79 = pp6Var6.b;
                                                 unsafe.putObject(obj2, j2, Integer.valueOf((i79 >>> 1) ^ (-(i79 & 1))));
                                                 unsafe.putInt(obj2, j5, i8);
-                                                np6Var2 = np6Var6;
+                                                pp6Var2 = pp6Var6;
                                                 i36 = f2;
                                                 i24 = i28;
                                                 i25 = q;
@@ -3680,7 +3680,7 @@ public final class ske implements ime {
                                                 if (i36 == i24) {
                                                 }
                                             }
-                                            np6Var2 = np6Var6;
+                                            pp6Var2 = pp6Var6;
                                             i24 = i28;
                                             i25 = q;
                                             i26 = i41;
@@ -3689,18 +3689,18 @@ public final class ske implements ime {
                                             if (i36 == i24) {
                                             }
                                             break;
-                                        case ds7.D0 /* 67 */:
+                                        case es7.D0 /* 67 */:
                                             bArr5 = bArr;
-                                            np6Var6 = np6Var;
+                                            pp6Var6 = pp6Var;
                                             i8 = i23;
                                             i28 = i22;
                                             if (i48 == 0) {
-                                                f2 = xcf.i(bArr5, i28, np6Var6);
+                                                f2 = xcf.i(bArr5, i28, pp6Var6);
                                                 ppeVar = ppeVar2;
-                                                long j6 = np6Var6.a;
+                                                long j6 = pp6Var6.a;
                                                 unsafe.putObject(obj2, j2, Long.valueOf((j6 >>> 1) ^ (-(j6 & 1))));
                                                 unsafe.putInt(obj2, j5, i8);
-                                                np6Var2 = np6Var6;
+                                                pp6Var2 = pp6Var6;
                                                 i36 = f2;
                                                 i24 = i28;
                                                 i25 = q;
@@ -3709,7 +3709,7 @@ public final class ske implements ime {
                                                 if (i36 == i24) {
                                                 }
                                             }
-                                            np6Var2 = np6Var6;
+                                            pp6Var2 = pp6Var6;
                                             i24 = i28;
                                             i25 = q;
                                             ppeVar = ppeVar2;
@@ -3719,16 +3719,16 @@ public final class ske implements ime {
                                             if (i36 == i24) {
                                             }
                                             break;
-                                        case ds7.E0 /* 68 */:
+                                        case es7.E0 /* 68 */:
                                             if (i48 == 3) {
                                                 i8 = i23;
                                                 Object y2 = skeVar.y(i8, q, obj2);
-                                                int j7 = xcf.j(y2, skeVar.v(q), bArr, i22, i2, (i41 & (-8)) | 4, np6Var);
+                                                int j7 = xcf.j(y2, skeVar.v(q), bArr, i22, i2, (i41 & (-8)) | 4, pp6Var);
                                                 unsafe6.putObject(obj2, skeVar.s(q) & 1048575, y2);
                                                 uqe.h(obj2, iArr[r9] & 1048575, i8);
                                                 i36 = j7;
                                                 bArr2 = bArr;
-                                                np6Var2 = np6Var;
+                                                pp6Var2 = pp6Var;
                                                 ppeVar = ppeVar2;
                                                 i26 = i41;
                                                 i24 = i22;
@@ -3738,7 +3738,7 @@ public final class ske implements ime {
                                             } else {
                                                 i8 = i23;
                                                 bArr2 = bArr;
-                                                np6Var2 = np6Var;
+                                                pp6Var2 = pp6Var;
                                                 i25 = q;
                                                 ppeVar = ppeVar2;
                                                 i24 = i22;
@@ -3750,7 +3750,7 @@ public final class ske implements ime {
                                             break;
                                         default:
                                             bArr2 = bArr;
-                                            np6Var2 = np6Var;
+                                            pp6Var2 = pp6Var;
                                             ppeVar = ppeVar2;
                                             i8 = i23;
                                             i24 = i22;
@@ -3778,13 +3778,13 @@ public final class ske implements ime {
                                             unsafe.putObject(obj, j2, yieVar);
                                         }
                                         w.getClass();
-                                        qkc.c();
+                                        rkc.c();
                                         return 0;
                                     }
                                     obj2 = obj;
                                     bArr2 = bArr;
                                     i4 = i3;
-                                    np6Var2 = np6Var;
+                                    pp6Var2 = pp6Var;
                                     i9 = i22;
                                 }
                             } else {
@@ -3803,11 +3803,11 @@ public final class ske implements ime {
                                         i29 = i44;
                                         i23 = i45;
                                         if (i48 == 2) {
-                                            qkc.c();
+                                            rkc.c();
                                             return 0;
                                         }
                                         if (i48 == 1) {
-                                            qkc.c();
+                                            rkc.c();
                                             return 0;
                                         }
                                         i36 = i29;
@@ -3815,14 +3815,14 @@ public final class ske implements ime {
                                             obj2 = obj;
                                             bArr2 = bArr;
                                             i4 = i3;
-                                            np6Var2 = np6Var;
+                                            pp6Var2 = pp6Var;
                                             i9 = i36;
                                             break;
                                         } else {
                                             obj5 = obj;
                                             bArr6 = bArr;
                                             i35 = i2;
-                                            np6Var7 = np6Var;
+                                            pp6Var7 = pp6Var;
                                             i38 = q;
                                             i37 = i23;
                                             break;
@@ -3833,11 +3833,11 @@ public final class ske implements ime {
                                         i29 = i44;
                                         i23 = i45;
                                         if (i48 == 2) {
-                                            qkc.c();
+                                            rkc.c();
                                             return 0;
                                         }
                                         if (i48 == 5) {
-                                            qkc.c();
+                                            rkc.c();
                                             return 0;
                                         }
                                         i36 = i29;
@@ -3852,11 +3852,11 @@ public final class ske implements ime {
                                         i29 = i44;
                                         i23 = i45;
                                         if (i48 == 2) {
-                                            qkc.c();
+                                            rkc.c();
                                             return 0;
                                         }
                                         if (i48 == 0) {
-                                            qkc.c();
+                                            rkc.c();
                                             return 0;
                                         }
                                         i36 = i29;
@@ -3871,7 +3871,7 @@ public final class ske implements ime {
                                         i30 = i44;
                                         i31 = i41;
                                         if (i48 == 2) {
-                                            d = xcf.d(bArr, i30, ieeVar3, np6Var);
+                                            d = xcf.d(bArr, i30, ieeVar3, pp6Var);
                                             i41 = i31;
                                             i36 = d;
                                             i29 = i30;
@@ -3881,7 +3881,7 @@ public final class ske implements ime {
                                             if (i48 == 0) {
                                                 i41 = i31;
                                                 i29 = i30;
-                                                i36 = xcf.h(i31, bArr, i30, i2, ieeVar3, np6Var);
+                                                i36 = xcf.h(i31, bArr, i30, i2, ieeVar3, pp6Var);
                                                 if (i36 != i29) {
                                                 }
                                             }
@@ -3900,11 +3900,11 @@ public final class ske implements ime {
                                         i30 = i44;
                                         i23 = i45;
                                         if (i48 == 2) {
-                                            qkc.c();
+                                            rkc.c();
                                             return 0;
                                         }
                                         if (i48 == 1) {
-                                            qkc.c();
+                                            rkc.c();
                                             return 0;
                                         }
                                         i41 = i31;
@@ -3922,11 +3922,11 @@ public final class ske implements ime {
                                         i31 = i41;
                                         if (i48 == 2) {
                                             pde pdeVar = (pde) ieeVar3;
-                                            f3 = xcf.f(bArr, i30, np6Var);
-                                            int i80 = np6Var.b;
+                                            f3 = xcf.f(bArr, i30, pp6Var);
+                                            int i80 = pp6Var.b;
                                             int i81 = f3 + i80;
                                             if (i81 > bArr.length) {
-                                                g7d.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                                                h7d.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
                                                 return 0;
                                             }
                                             int i82 = (i80 / 4) + pdeVar.c;
@@ -3946,7 +3946,7 @@ public final class ske implements ime {
                                                 f3 += 4;
                                             }
                                             if (f3 != i81) {
-                                                g7d.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                                                h7d.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
                                                 return 0;
                                             }
                                             i41 = i31;
@@ -3960,8 +3960,8 @@ public final class ske implements ime {
                                                 pde pdeVar2 = (pde) ieeVar3;
                                                 pdeVar2.j(xcf.b(bArr, i30));
                                                 while (d < i2) {
-                                                    int f8 = xcf.f(bArr, d, np6Var);
-                                                    if (i31 == np6Var.b) {
+                                                    int f8 = xcf.f(bArr, d, pp6Var);
+                                                    if (i31 == pp6Var.b) {
                                                         pdeVar2.j(xcf.b(bArr, f8));
                                                         d = f8 + 4;
                                                     } else {
@@ -3991,11 +3991,11 @@ public final class ske implements ime {
                                         i30 = i44;
                                         i23 = i45;
                                         if (i48 == 2) {
-                                            qkc.c();
+                                            rkc.c();
                                             return 0;
                                         }
                                         if (i48 == 0) {
-                                            qkc.c();
+                                            rkc.c();
                                             return 0;
                                         }
                                         i41 = i31;
@@ -4010,10 +4010,10 @@ public final class ske implements ime {
                                         i31 = i41;
                                         if (i48 == 2) {
                                             if ((j8 & 536870912) == 0) {
-                                                f4 = xcf.f(bArr, i30, np6Var);
-                                                int i83 = np6Var.b;
+                                                f4 = xcf.f(bArr, i30, pp6Var);
+                                                int i83 = pp6Var.b;
                                                 if (i83 < 0) {
-                                                    g7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                                                    h7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                                                     return 0;
                                                 }
                                                 if (i83 == 0) {
@@ -4023,12 +4023,12 @@ public final class ske implements ime {
                                                     f4 += i83;
                                                 }
                                                 while (f4 < i2) {
-                                                    int f9 = xcf.f(bArr, f4, np6Var);
-                                                    if (i31 == np6Var.b) {
-                                                        f4 = xcf.f(bArr, f9, np6Var);
-                                                        int i84 = np6Var.b;
+                                                    int f9 = xcf.f(bArr, f4, pp6Var);
+                                                    if (i31 == pp6Var.b) {
+                                                        f4 = xcf.f(bArr, f9, pp6Var);
+                                                        int i84 = pp6Var.b;
                                                         if (i84 < 0) {
-                                                            g7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                                                            h7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                                                             return 0;
                                                         }
                                                         if (i84 == 0) {
@@ -4040,10 +4040,10 @@ public final class ske implements ime {
                                                     }
                                                 }
                                             } else {
-                                                f4 = xcf.f(bArr, i30, np6Var);
-                                                int i85 = np6Var.b;
+                                                f4 = xcf.f(bArr, i30, pp6Var);
+                                                int i85 = pp6Var.b;
                                                 if (i85 < 0) {
-                                                    g7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                                                    h7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                                                     return 0;
                                                 }
                                                 if (i85 == 0) {
@@ -4051,19 +4051,19 @@ public final class ske implements ime {
                                                 } else {
                                                     int i86 = f4 + i85;
                                                     if (!jre.d(f4, i86, bArr)) {
-                                                        g7d.n("Protocol message had invalid UTF-8.");
+                                                        h7d.n("Protocol message had invalid UTF-8.");
                                                         return 0;
                                                     }
                                                     ieeVar3.add(new String(bArr, f4, i85, pee.a));
                                                     f4 = i86;
                                                 }
                                                 while (f4 < i2) {
-                                                    int f10 = xcf.f(bArr, f4, np6Var);
-                                                    if (i31 == np6Var.b) {
-                                                        f4 = xcf.f(bArr, f10, np6Var);
-                                                        int i87 = np6Var.b;
+                                                    int f10 = xcf.f(bArr, f4, pp6Var);
+                                                    if (i31 == pp6Var.b) {
+                                                        f4 = xcf.f(bArr, f10, pp6Var);
+                                                        int i87 = pp6Var.b;
                                                         if (i87 < 0) {
-                                                            g7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                                                            h7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                                                             return 0;
                                                         }
                                                         if (i87 == 0) {
@@ -4071,7 +4071,7 @@ public final class ske implements ime {
                                                         } else {
                                                             int i88 = f4 + i87;
                                                             if (!jre.d(f4, i88, bArr)) {
-                                                                g7d.n("Protocol message had invalid UTF-8.");
+                                                                h7d.n("Protocol message had invalid UTF-8.");
                                                                 return 0;
                                                             }
                                                             ieeVar3.add(new String(bArr, f4, i87, pee.a));
@@ -4096,7 +4096,7 @@ public final class ske implements ime {
                                         i30 = i44;
                                         i23 = i45;
                                         if (i48 == 2) {
-                                            int c = xcf.c(skeVar.v(q), i41, bArr, i30, i2, ieeVar3, np6Var);
+                                            int c = xcf.c(skeVar.v(q), i41, bArr, i30, i2, ieeVar3, pp6Var);
                                             i41 = i41;
                                             i36 = c;
                                             i29 = i30;
@@ -4115,14 +4115,14 @@ public final class ske implements ime {
                                         i30 = i44;
                                         i23 = i45;
                                         if (i48 == 2) {
-                                            f3 = xcf.f(bArr, i30, np6Var);
-                                            int i89 = np6Var.b;
+                                            f3 = xcf.f(bArr, i30, pp6Var);
+                                            int i89 = pp6Var.b;
                                             if (i89 < 0) {
-                                                g7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                                                h7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                                                 return 0;
                                             }
                                             if (i89 > bArr.length - f3) {
-                                                g7d.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                                                h7d.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
                                                 return 0;
                                             }
                                             if (i89 == 0) {
@@ -4132,16 +4132,16 @@ public final class ske implements ime {
                                                 f3 += i89;
                                             }
                                             while (f3 < i2) {
-                                                int f11 = xcf.f(bArr, f3, np6Var);
-                                                if (i41 == np6Var.b) {
-                                                    f3 = xcf.f(bArr, f11, np6Var);
-                                                    int i90 = np6Var.b;
+                                                int f11 = xcf.f(bArr, f3, pp6Var);
+                                                if (i41 == pp6Var.b) {
+                                                    f3 = xcf.f(bArr, f11, pp6Var);
+                                                    int i90 = pp6Var.b;
                                                     if (i90 < 0) {
-                                                        g7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                                                        h7d.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                                                         return 0;
                                                     }
                                                     if (i90 > bArr.length - f3) {
-                                                        g7d.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                                                        h7d.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
                                                         return 0;
                                                     }
                                                     if (i90 == 0) {
@@ -4171,18 +4171,18 @@ public final class ske implements ime {
                                             }
                                         }
                                         break;
-                                    case ds7.S /* 30 */:
+                                    case es7.S /* 30 */:
                                     case 44:
                                         i41 = i41;
                                         i29 = i44;
                                         if (i48 == 2) {
-                                            h = xcf.d(bArr, i29, ieeVar3, np6Var);
+                                            h = xcf.d(bArr, i29, ieeVar3, pp6Var);
                                             i30 = i29;
                                             i32 = i41;
                                             ieeVar = ieeVar3;
                                         } else {
                                             if (i48 == 0) {
-                                                h = xcf.h(i41, bArr, i29, i2, ieeVar3, np6Var);
+                                                h = xcf.h(i41, bArr, i29, i2, ieeVar3, pp6Var);
                                                 i30 = i29;
                                                 ieeVar = ieeVar3;
                                                 i32 = i41;
@@ -4253,29 +4253,29 @@ public final class ske implements ime {
                                         i29 = i44;
                                         if (i48 == 2) {
                                             pde pdeVar3 = (pde) ieeVar3;
-                                            i36 = xcf.f(bArr, i29, np6Var);
-                                            int i93 = np6Var.b + i36;
+                                            i36 = xcf.f(bArr, i29, pp6Var);
+                                            int i93 = pp6Var.b + i36;
                                             while (i36 < i93) {
-                                                int f12 = xcf.f(bArr, i36, np6Var);
-                                                int i94 = np6Var.b;
+                                                int f12 = xcf.f(bArr, i36, pp6Var);
+                                                int i94 = pp6Var.b;
                                                 pdeVar3.j((i94 >>> 1) ^ (-(i94 & 1)));
                                                 i36 = f12;
                                             }
                                             if (i36 != i93) {
-                                                g7d.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                                                h7d.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
                                                 return 0;
                                             }
                                         } else {
                                             if (i48 == 0) {
                                                 pde pdeVar4 = (pde) ieeVar3;
-                                                i36 = xcf.f(bArr, i29, np6Var);
-                                                int i95 = np6Var.b;
+                                                i36 = xcf.f(bArr, i29, pp6Var);
+                                                int i95 = pp6Var.b;
                                                 pdeVar4.j((i95 >>> 1) ^ (-(i95 & 1)));
                                                 while (i36 < i2) {
-                                                    int f13 = xcf.f(bArr, i36, np6Var);
-                                                    if (i41 == np6Var.b) {
-                                                        i36 = xcf.f(bArr, f13, np6Var);
-                                                        int i96 = np6Var.b;
+                                                    int f13 = xcf.f(bArr, i36, pp6Var);
+                                                    if (i41 == pp6Var.b) {
+                                                        i36 = xcf.f(bArr, f13, pp6Var);
+                                                        int i96 = pp6Var.b;
                                                         pdeVar4.j((i96 >>> 1) ^ (-(i96 & 1)));
                                                     }
                                                 }
@@ -4293,11 +4293,11 @@ public final class ske implements ime {
                                     case 48:
                                         i41 = i41;
                                         if (i48 == 2) {
-                                            qkc.c();
+                                            rkc.c();
                                             return 0;
                                         }
                                         if (i48 == 0) {
-                                            qkc.c();
+                                            rkc.c();
                                             return 0;
                                         }
                                         i29 = i44;
@@ -4313,24 +4313,24 @@ public final class ske implements ime {
                                             kde zze = v.zze();
                                             int i98 = i44;
                                             i41 = i41;
-                                            int j9 = xcf.j(zze, v, bArr, i98, i2, i97, np6Var);
+                                            int j9 = xcf.j(zze, v, bArr, i98, i2, i97, pp6Var);
                                             int i99 = i97;
-                                            np6 np6Var9 = np6Var;
+                                            pp6 pp6Var9 = pp6Var;
                                             v.zzf(zze);
-                                            np6Var9.d = zze;
+                                            pp6Var9.d = zze;
                                             ieeVar3.add(zze);
                                             while (true) {
                                                 if (j9 < i2) {
                                                     int i100 = i98;
-                                                    int f14 = xcf.f(bArr, j9, np6Var9);
-                                                    if (i41 == np6Var9.b) {
+                                                    int f14 = xcf.f(bArr, j9, pp6Var9);
+                                                    if (i41 == pp6Var9.b) {
                                                         int i101 = i99;
                                                         kde zze2 = v.zze();
-                                                        j9 = xcf.j(zze2, v, bArr, f14, i2, i101, np6Var);
+                                                        j9 = xcf.j(zze2, v, bArr, f14, i2, i101, pp6Var);
                                                         i99 = i101;
-                                                        np6Var9 = np6Var;
+                                                        pp6Var9 = pp6Var;
                                                         v.zzf(zze2);
-                                                        np6Var9.d = zze2;
+                                                        pp6Var9.d = zze2;
                                                         ieeVar3.add(zze2);
                                                         i98 = i100;
                                                     } else {
@@ -4365,8 +4365,8 @@ public final class ske implements ime {
                             }
                             bArr6 = bArr;
                             i35 = i2;
-                            i36 = xcf.c(skeVar.v(q), i41, bArr6, i44, i35, ieeVar4, np6Var);
-                            np6Var7 = np6Var;
+                            i36 = xcf.c(skeVar.v(q), i41, bArr6, i44, i35, ieeVar4, pp6Var);
+                            pp6Var7 = pp6Var;
                             i38 = q;
                             i37 = i45;
                             i40 = i7;
@@ -4381,7 +4381,7 @@ public final class ske implements ime {
                             i41 = i41;
                             bArr2 = bArr;
                             i4 = i3;
-                            np6Var2 = np6Var;
+                            pp6Var2 = pp6Var;
                             i9 = i22;
                         }
                         i38 = q;
@@ -4398,9 +4398,9 @@ public final class ske implements ime {
                         kdeVar4.zzc = ppeVar8;
                     }
                     skeVar = this;
-                    np6Var7 = np6Var;
+                    pp6Var7 = pp6Var;
                     i41 = i10;
-                    i36 = xcf.e(i10, bArr2, i9, i2, ppeVar8, np6Var2);
+                    i36 = xcf.e(i10, bArr2, i9, i2, ppeVar8, pp6Var2);
                     i35 = i2;
                     obj5 = obj2;
                     i37 = i8;
@@ -4549,7 +4549,7 @@ public final class ske implements ime {
                         case 27:
                         case 28:
                         case 29:
-                        case ds7.S /* 30 */:
+                        case es7.S /* 30 */:
                         case 31:
                         case 32:
                         case 33:
@@ -4602,7 +4602,7 @@ public final class ske implements ime {
     public final void zzg(Object obj, Object obj2) {
         Object obj3;
         if (!m(obj)) {
-            nf6.i("Mutating immutable message: ".concat(String.valueOf(obj)));
+            pf6.i("Mutating immutable message: ".concat(String.valueOf(obj)));
             return;
         }
         obj2.getClass();
@@ -4624,16 +4624,16 @@ public final class ske implements ime {
                     if (!k(i, obj2)) {
                         break;
                     } else {
-                        bgc bgcVar = uqe.c;
-                        bgcVar.v(obj3, j2, bgcVar.k(obj2, j2));
+                        cgc cgcVar = uqe.c;
+                        cgcVar.v(obj3, j2, cgcVar.k(obj2, j2));
                         i(i, obj3);
                         continue;
                     }
                 case 1:
                     obj3 = obj;
                     if (k(i, obj2)) {
-                        bgc bgcVar2 = uqe.c;
-                        bgcVar2.w(obj3, j2, bgcVar2.p(obj2, j2));
+                        cgc cgcVar2 = uqe.c;
+                        cgcVar2.w(obj3, j2, cgcVar2.p(obj2, j2));
                         i(i, obj3);
                         break;
                     } else {
@@ -4687,8 +4687,8 @@ public final class ske implements ime {
                 case 7:
                     obj3 = obj;
                     if (k(i, obj2)) {
-                        bgc bgcVar3 = uqe.c;
-                        bgcVar3.s(obj3, j2, bgcVar3.x(obj2, j2));
+                        cgc cgcVar3 = uqe.c;
+                        cgcVar3.s(obj3, j2, cgcVar3.x(obj2, j2));
                         i(i, obj3);
                         break;
                     } else {
@@ -4784,7 +4784,7 @@ public final class ske implements ime {
                 case 27:
                 case 28:
                 case 29:
-                case ds7.S /* 30 */:
+                case es7.S /* 30 */:
                 case 31:
                 case 32:
                 case 33:
@@ -4823,38 +4823,38 @@ public final class ske implements ime {
                     ihd ihdVar = wme.a;
                     uqe.i(obj, j2, rnd.a(uqe.g(obj, j2), uqe.g(obj2, j2)));
                     break;
-                case ds7.n0 /* 51 */:
-                case ds7.o0 /* 52 */:
-                case ds7.p0 /* 53 */:
-                case ds7.q0 /* 54 */:
-                case ds7.r0 /* 55 */:
+                case es7.n0 /* 51 */:
+                case es7.o0 /* 52 */:
+                case es7.p0 /* 53 */:
+                case es7.q0 /* 54 */:
+                case es7.r0 /* 55 */:
                 case 56:
-                case ds7.t0 /* 57 */:
-                case ds7.u0 /* 58 */:
-                case ds7.v0 /* 59 */:
+                case es7.t0 /* 57 */:
+                case es7.u0 /* 58 */:
+                case es7.v0 /* 59 */:
                     if (n(i3, i, obj2)) {
                         uqe.i(obj, j2, uqe.g(obj2, j2));
                         uqe.h(obj, iArr[i + 2] & 1048575, i3);
                         break;
                     }
                     break;
-                case ds7.w0 /* 60 */:
+                case es7.w0 /* 60 */:
                     h(i, obj, obj2);
                     break;
-                case ds7.x0 /* 61 */:
-                case ds7.y0 /* 62 */:
-                case ds7.z0 /* 63 */:
+                case es7.x0 /* 61 */:
+                case es7.y0 /* 62 */:
+                case es7.z0 /* 63 */:
                 case 64:
                 case 65:
-                case ds7.C0 /* 66 */:
-                case ds7.D0 /* 67 */:
+                case es7.C0 /* 66 */:
+                case es7.D0 /* 67 */:
                     if (n(i3, i, obj2)) {
                         uqe.i(obj, j2, uqe.g(obj2, j2));
                         uqe.h(obj, iArr[i + 2] & 1048575, i3);
                         break;
                     }
                     break;
-                case ds7.E0 /* 68 */:
+                case es7.E0 /* 68 */:
                     h(i, obj, obj2);
                     break;
             }

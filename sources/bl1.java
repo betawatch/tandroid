@@ -1,58 +1,47 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public class bl1 extends gl1 {
-    public final /* synthetic */ byte a = 1;
-    public final Object b;
+public final class bl1 extends dl1 {
+    public static final bl1 c = new bl1("CharMatcher.any()", (byte) 0);
+    public static final bl1 d = new bl1("CharMatcher.ascii()", (byte) 1);
+    public static final bl1 e = new bl1("CharMatcher.javaIsoControl()", (byte) 2);
+    public static final bl1 f = new bl1("CharMatcher.none()", (byte) 3);
+    public final String a;
+    public final /* synthetic */ byte b;
 
-    public bl1(String str) {
-        char[] charArray = str.toString().toCharArray();
-        this.b = charArray;
-        Arrays.sort(charArray);
+    public bl1(String str, byte b) {
+        this.b = b;
+        this.a = str;
     }
 
-    @Override // gl1
-    public final boolean b(char c) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    @Override // hl1
+    public final boolean b(char c2) {
+        switch (this.b) {
             case 0:
-                return Arrays.binarySearch((char[]) obj, c) >= 0;
+                return true;
+            case 1:
+                return c2 <= 127;
+            case 2:
+                return c2 <= 31 || (c2 >= 127 && c2 <= 159);
             default:
-                return !((gl1) obj).b(c);
+                return false;
         }
     }
 
-    @Override // gl1
-    public final gl1 c() {
-        switch (this.a) {
-            case 1:
-                return (gl1) this.b;
+    @Override // dl1, hl1
+    public final hl1 c() {
+        switch (this.b) {
+            case 0:
+                return f;
+            case 3:
+                return c;
             default:
                 return super.c();
         }
     }
 
     public final String toString() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
-                for (char c : (char[]) obj) {
-                    sb.append(gl1.d(c));
-                }
-                sb.append("\")");
-                return sb.toString();
-            default:
-                return ((gl1) obj) + ".negate()";
-        }
-    }
-
-    public bl1(gl1 gl1Var) {
-        this.b = gl1Var;
+        return this.a;
     }
 }

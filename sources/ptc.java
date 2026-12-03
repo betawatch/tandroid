@@ -1,98 +1,65 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ptc implements pic {
+public final /* synthetic */ class ptc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vtc b;
+    public final /* synthetic */ wtc b;
 
-    public /* synthetic */ ptc(vtc vtcVar, byte b) {
+    public /* synthetic */ ptc(wtc wtcVar, byte b) {
         this.a = b;
-        this.b = vtcVar;
+        this.b = wtcVar;
     }
 
-    @Override // pic
-    public final void a(Object obj) {
-        ytc ytcVar;
-        int J0;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        byte b2 = 0;
-        vtc vtcVar = this.b;
+        wtc wtcVar = this.b;
         switch (b) {
             case 0:
-                String str = (String) obj;
-                if (vtcVar.c == 3 && (ytcVar = vtcVar.h) != null) {
-                    ytcVar.setBusy(false);
-                    if (str != null && !str.trim().isEmpty()) {
-                        vtcVar.n = str;
-                        vtcVar.h.r(str);
+                if (wtcVar.c == 2) {
+                    if (wtcVar.y != 0) {
+                        StringBuilder sb = new StringBuilder("VoiceLive: self-check ok: chunks=");
+                        sb.append(wtcVar.y);
+                        sb.append(" in=");
+                        sb.append(wtcVar.w);
+                        sb.append("B out=");
+                        sb.append(wtcVar.x);
+                        sb.append("B (ratio ");
+                        sb.append(wtcVar.x > 0 ? String.format(Locale.US, "%.2f", Double.valueOf(wtcVar.w / wtcVar.x)) : "-");
+                        sb.append(", expect 3.00 at 48 kHz) source=");
+                        byte b2 = wtcVar.F;
+                        ep9.r(b2 == 1 ? "MediaController" : b2 == 2 ? "AudioRecorderV2" : "none", sb);
+                        break;
+                    } else {
+                        ve4.l("VoiceLive: SELF-CHECK FAILED: no PCM from the recorder tap 1.5 s after lock (neither MediaController nor AudioCapture fed it)");
                         break;
                     }
                 }
                 break;
+            case 1:
+                if (wtcVar.c == 2) {
+                    wtcVar.u();
+                    break;
+                }
+                break;
+            case 2:
+                wtcVar.t();
+                cw1 cw1Var = wtcVar.b.a.E3;
+                if (cw1Var != null) {
+                    cw1Var.presentFragment(new oua());
+                    break;
+                }
+                break;
             default:
-                if (!vtcVar.n.trim().isEmpty()) {
-                    c cVar = vtcVar.b;
-                    String trim = vtcVar.n.trim();
-                    if (!trim.isEmpty() && vtcVar.h != null) {
-                        ol.r(vtcVar.m0);
-                        ol.r(vtcVar.l0);
-                        Drawable drawable = null;
-                        if (m9f.a == vtcVar) {
-                            m9f.a = null;
-                        }
-                        dq3 dq3Var = vtcVar.f;
-                        if (dq3Var != null) {
-                            dq3Var.c();
-                            vtcVar.f = null;
-                        }
-                        so3 so3Var = vtcVar.d;
-                        if (so3Var != null) {
-                            so3Var.d();
-                            vtcVar.d = null;
-                        }
-                        vtcVar.e = null;
-                        vtcVar.c = (byte) 3;
-                        ue4.b("VoiceLive: review: voice paused, restyling " + trim.length() + " chars");
-                        vtcVar.h.setListening(false);
-                        cVar.e();
-                        if (vtcVar.H == null) {
-                            vtcVar.H = trim;
-                        }
-                        boolean z = obj instanceof zn3;
-                        vtcVar.h.setStyleLabel(z ? ((zn3) obj).a() : null);
-                        ytc ytcVar2 = vtcVar.h;
-                        ChatActivityEnterView chatActivityEnterView = cVar.a;
-                        if (z) {
-                            zn3 zn3Var = (zn3) obj;
-                            long j = zn3Var.b;
-                            if (j != 0) {
-                                drawable = dm.m(chatActivityEnterView.R, j, null, 2);
-                            } else if (zn3Var.d) {
-                                drawable = new oc(chatActivityEnterView.getContext());
-                                if (wtb.I.o()) {
-                                    J0 = -1;
-                                } else {
-                                    int i = wtb.G6;
-                                    int i2 = ChatActivityEnterView.Y7;
-                                    J0 = chatActivityEnterView.J0(i);
-                                }
-                                drawable.setColorFilter(new PorterDuffColorFilter(J0, PorterDuff.Mode.SRC_IN));
-                            }
-                        }
-                        ytcVar2.setStyleIcon(drawable);
-                        vtcVar.h.setReview(true);
-                        vtcVar.h.setBusy(true);
-                        cVar.f(obj, vtcVar.H, new ptc(vtcVar, b2));
-                        ol.e3(vtcVar.I, 400L);
-                        break;
-                    }
+                boolean z = wtcVar.c == 4;
+                wtcVar.k("field send preview", false);
+                otc otcVar = wtcVar.L;
+                if (otcVar != null) {
+                    pl.f3(new jmc(wtcVar, otcVar, (byte) 9), z ? 470L : 60L);
+                    break;
                 }
                 break;
         }

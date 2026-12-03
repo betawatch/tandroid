@@ -1,22 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class t83 extends h2 {
-    public static final /* synthetic */ fj4 e;
+public final class t83 {
+    public final s83 a;
+    public final s83 b;
+    public final double c;
 
-    static {
-        ua4 ua4Var = new ua4(t83.class, "DataEntryUrlBox.java");
-        e = ua4Var.e(ua4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
+    public t83(s83 s83Var, s83 s83Var2, double d) {
+        this.a = s83Var;
+        this.b = s83Var2;
+        this.c = d;
     }
 
-    @Override // z1
-    public final long getContentSize() {
-        return 4L;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof t83)) {
+            return false;
+        }
+        t83 t83Var = (t83) obj;
+        return this.a == t83Var.a && this.b == t83Var.b && Double.compare(this.c, t83Var.c) == 0;
+    }
+
+    public final int hashCode() {
+        int hashCode = (this.b.hashCode() + (this.a.hashCode() * 31)) * 31;
+        long doubleToLongBits = Double.doubleToLongBits(this.c);
+        return hashCode + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
     }
 
     public final String toString() {
-        cq1.r(ua4.b(e, this, this));
-        return "DataEntryUrlBox[]";
+        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
     }
 }

@@ -1,45 +1,440 @@
 // default package
 
-import j$.util.Objects;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.view.animation.LinearInterpolator;
+import android.widget.TextView;
+import java.math.BigDecimal;
+import java.util.Locale;
+import java.util.WeakHashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class c19 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class c19 extends Dialog {
+    public final RectF E;
+    public final y25 F;
+    public final jm0 G;
+    public Bitmap H;
+    public gu5 I;
+    public float J;
+    public float K;
+    public boolean L;
+    public final oo3 M;
+    public final RectF N;
+    public final RectF O;
+    public ValueAnimator P;
+    public ValueAnimator Q;
+    public float R;
+    public boolean S;
+    public boolean T;
+    public boolean U;
+    public Runnable V;
+    public final int[] W;
+    public final e a;
+    public final ux8 b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final RectF f;
+    public final a19 h;
+    public final b19 n;
+    public final lxc r;
+    public final ezc s;
+    public final sw8 w;
+    public final TextView x;
+    public final Paint y;
 
-    public c19(String str, String str2, String str3, String str4, String str5) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
+    public c19(final e eVar, ux8 ux8Var, TLRPC.User user, final TL_wallet.card cardVar) {
+        super(eVar.getParentActivity(), R.style.TransparentDialog);
+        int i;
+        RectF rectF = new RectF();
+        this.f = rectF;
+        byte b = 3;
+        this.y = new Paint(3);
+        this.E = new RectF();
+        y25 y25Var = new y25();
+        this.F = y25Var;
+        this.I = gu5.e;
+        this.M = new oo3((byte) 8);
+        this.N = new RectF();
+        this.O = new RectF();
+        this.W = new int[2];
+        this.a = eVar;
+        this.b = ux8Var;
+        final byte b2 = 1;
+        final byte b3 = 0;
+        boolean z = user != null && user.id == ygc.h(eVar.getCurrentAccount()).e();
+        this.e = z;
+        boolean z2 = (user == null || z || !ah7.s1(eVar.getCurrentAccount()).n4.w0.f) ? false : true;
+        this.c = z2;
+        this.d = (user == null || z || z2) ? false : true;
+        ux8Var.getLocationOnScreen(new int[2]);
+        rectF.set(ux8Var.w);
+        rectF.offset(r14[0], r14[1]);
+        pl.T(getWindow());
+        a19 a19Var = new a19(this, getContext());
+        this.h = a19Var;
+        b19 b19Var = new b19(this, getContext());
+        this.n = b19Var;
+        b19Var.setAlpha(0.0f);
+        a19Var.addView(b19Var, sye.c(-1.0f, -1));
+        a19Var.setClipChildren(false);
+        a19Var.setClipToPadding(false);
+        a19Var.setOnClickListener(new xs8(this, b));
+        i48 i48Var = new i48((Object) this, (byte) 20);
+        WeakHashMap weakHashMap = knc.a;
+        cnc.i(a19Var, i48Var);
+        lxc lxcVar = new lxc(getContext());
+        this.r = lxcVar;
+        lxcVar.setDiamondOnCard(true);
+        int currentAccount = eVar.getCurrentAccount();
+        String r = mhc.r(user);
+        Locale locale = Locale.ROOT;
+        lxcVar.setCardHolder(r.toUpperCase(locale));
+        if (!TextUtils.isEmpty(cardVar.address)) {
+            lxcVar.setCardNumber(lxc.d(cardVar.address.toUpperCase(locale)));
+        }
+        lxcVar.j(currentAccount, cardVar.balance);
+        CharSequence q = c.D(currentAccount).q(cardVar.balance, false);
+        if (!TextUtils.isEmpty(q)) {
+            lxcVar.P.c(q, false, true);
+        }
+        lxcVar.setCardOnClickListener(new View.OnClickListener(this) { // from class: z09
+            public final /* synthetic */ c19 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b4 = b3;
+                TL_wallet.card cardVar2 = cardVar;
+                e eVar2 = eVar;
+                c19 c19Var = this.b;
+                switch (b4) {
+                    case 0:
+                        if (!c19Var.S) {
+                            if (!c19Var.e) {
+                                if (!TextUtils.isEmpty(cardVar2.address)) {
+                                    ywc.P0(c19Var.getContext(), eVar2.getCurrentAccount(), cardVar2.address, false, !c19Var.c ? null : new bb8((Object) c19Var, (Object) eVar2, (Object) cardVar2, (byte) 18), eVar2.getResourceProvider());
+                                    break;
+                                }
+                            } else {
+                                ywc.O0(eVar2.getCurrentAccount(), eVar2.getResourceProvider(), c19Var.getContext());
+                                break;
+                            }
+                        }
+                        break;
+                    default:
+                        if (!c19Var.S) {
+                            if (c19Var.e) {
+                                c19Var.V = new ox8(eVar2, (byte) 2);
+                            } else if (c19Var.d) {
+                                c19Var.V = new ox8(eVar2, (byte) 3);
+                            } else if (c19Var.c && !TextUtils.isEmpty(cardVar2.address)) {
+                                c19Var.V = new w09(eVar2, cardVar2, (byte) 1);
+                            }
+                            c19Var.dismiss();
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        lxcVar.setOnClickListener(new w10(b2));
+        lxcVar.setAlpha(0.0f);
+        a19Var.addView(lxcVar, sye.c(-2.0f, -2));
+        ezc ezcVar = new ezc(eVar, lxcVar, null, cardVar);
+        this.s = ezcVar;
+        a19Var.addView(ezcVar, sye.c(-1.0f, -1));
+        jm0 jm0Var = new jm0(y25Var, y25Var, y25Var);
+        this.G = jm0Var;
+        jm0Var.h = new zoc(a19Var);
+        jm0Var.i = a19Var;
+        sw8 sw8Var = new sw8(getContext());
+        this.w = sw8Var;
+        hm0 c = jm0Var.c(sw8Var, new am0(wtb.d6, eVar.getResourceProvider()), false);
+        c.r(pl.M(8.0f));
+        c.s(pl.M(22.0f));
+        sw8Var.setBackground(c);
+        d5f.b(sw8Var, 0.02f, 1.2f);
+        b61 b61Var = new b61(eVar.getResourceProvider(), getContext(), true);
+        b61Var.setUseWrapContent(true);
+        b61Var.setPadding(pl.M(16.0f), 0, pl.M(16.0f), 0);
+        b61Var.setRoundRadius(19);
+        CharSequence M0 = qf6.M0(z ? 2131742676 : z2 ? 2131742632 : 2131749022, null);
+        if (z2) {
+            SpannableStringBuilder append = new SpannableStringBuilder("G  ").append(M0);
+            no2 no2Var = new no2(R.drawable.mini_gram_24, 0);
+            no2Var.c(pl.M(20.0f));
+            i = -1;
+            no2Var.y = -1;
+            append.setSpan(no2Var, 0, 1, 33);
+            b61Var.i(append, false, true);
+        } else {
+            b61Var.i(M0, false, true);
+            i = -1;
+        }
+        b61Var.setStateListAnimator(null);
+        sw8Var.addView(b61Var, sye.e(-2, i, 17));
+        sw8Var.setContentDescription(M0);
+        sw8Var.setOnClickListener(new View.OnClickListener(this) { // from class: z09
+            public final /* synthetic */ c19 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b4 = b2;
+                TL_wallet.card cardVar2 = cardVar;
+                e eVar2 = eVar;
+                c19 c19Var = this.b;
+                switch (b4) {
+                    case 0:
+                        if (!c19Var.S) {
+                            if (!c19Var.e) {
+                                if (!TextUtils.isEmpty(cardVar2.address)) {
+                                    ywc.P0(c19Var.getContext(), eVar2.getCurrentAccount(), cardVar2.address, false, !c19Var.c ? null : new bb8((Object) c19Var, (Object) eVar2, (Object) cardVar2, (byte) 18), eVar2.getResourceProvider());
+                                    break;
+                                }
+                            } else {
+                                ywc.O0(eVar2.getCurrentAccount(), eVar2.getResourceProvider(), c19Var.getContext());
+                                break;
+                            }
+                        }
+                        break;
+                    default:
+                        if (!c19Var.S) {
+                            if (c19Var.e) {
+                                c19Var.V = new ox8(eVar2, (byte) 2);
+                            } else if (c19Var.d) {
+                                c19Var.V = new ox8(eVar2, (byte) 3);
+                            } else if (c19Var.c && !TextUtils.isEmpty(cardVar2.address)) {
+                                c19Var.V = new w09(eVar2, cardVar2, (byte) 1);
+                            }
+                            c19Var.dismiss();
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        sw8Var.setAlpha(0.0f);
+        sw8Var.setVisibility(c() ? 0 : 8);
+        a19Var.addView(sw8Var, sye.e(-2, 60, 81));
+        TextView textView = new TextView(getContext());
+        this.x = textView;
+        textView.setTextSize(14.0f);
+        textView.setTypeface(pl.o());
+        textView.setGravity(17);
+        textView.setLineSpacing(pl.M(18.0f) - textView.getPaint().getFontMetricsInt(null), 1.0f);
+        d();
+        textView.setAlpha(0.0f);
+        if (z) {
+            textView.setText(qf6.M0(2131742658, null));
+        } else if (user != null) {
+            String k = mhc.k(user, true);
+            textView.setText(gk5.b(new BigDecimal(c.t(cardVar.balance, false)).signum() == 0 ? qf6.a0(null, null, 2131742660, k) : qf6.a0(null, null, 2131742661, k, c.x(lxc.e(cardVar.balance).toString()).toString().replace(' ', (char) 160)), textView.getPaint()));
+        }
+        textView.setVisibility(user != null ? 0 : 8);
+        a19Var.addView(textView, sye.e(-2, -2, 49));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(float f) {
+        boolean z;
+        ValueAnimator valueAnimator = this.P;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        if (!(obj instanceof c19)) {
-            return false;
+        if (f != 1.0f) {
+            z = false;
+        } else {
+            if (this.U) {
+                return;
+            }
+            this.U = true;
+            z = true;
         }
-        c19 c19Var = (c19) obj;
-        return Objects.equals(this.a, c19Var.a) && Objects.equals(this.b, c19Var.b) && Objects.equals(this.c, c19Var.c) && Objects.equals(this.d, c19Var.d) && Objects.equals(this.e, c19Var.e);
+        this.L = z;
+        lxc lxcVar = this.r;
+        lxcVar.getClass();
+        lxcVar.setLayerType(2, null);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.J, f);
+        this.P = ofFloat;
+        ofFloat.setDuration(f == 1.0f ? 650L : 380L);
+        this.P.setInterpolator(new LinearInterpolator());
+        this.P.addUpdateListener(new x09(this, (byte) 1));
+        this.P.addListener(new t7(this, f, (byte) 5));
+        this.P.start();
     }
 
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = (527 + (str != null ? str.hashCode() : 0)) * 31;
-        String str2 = this.b;
-        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
-        String str3 = this.c;
-        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
-        String str4 = this.d;
-        int hashCode4 = (hashCode3 + (str4 != null ? str4.hashCode() : 0)) * 31;
-        String str5 = this.e;
-        return hashCode4 + (str5 != null ? str5.hashCode() : 0);
+    public final void b() {
+        if (this.T) {
+            return;
+        }
+        this.T = true;
+        this.r.setLayerType(0, null);
+        this.b.setEjectProgress(0.0f);
+        super.dismiss();
+        this.s.p();
+        this.F.a(null);
+        this.H = null;
+        if (this.V == null || this.a.getParentActivity() == null) {
+            return;
+        }
+        Runnable runnable = this.V;
+        this.V = null;
+        pl.e3(runnable);
+    }
+
+    public final boolean c() {
+        return this.c || this.d || this.e;
+    }
+
+    public final void d() {
+        boolean o = wtb.I.o();
+        Bitmap bitmap = this.H;
+        TextView textView = this.x;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            a19 a19Var = this.h;
+            if (a19Var.getWidth() > 0 && a19Var.getHeight() > 0) {
+                o = pl.B(this.H.getPixel(Utilities.j((int) (((((float) (textView.getRight() + textView.getLeft())) / 2.0f) / ((float) a19Var.getWidth())) * ((float) this.H.getWidth())), this.H.getWidth() - 1, 0), Utilities.j((int) (((((float) (textView.getBottom() + textView.getTop())) / 2.0f) / ((float) a19Var.getHeight())) * ((float) this.H.getHeight())), this.H.getHeight() - 1, 0))) < 0.5f;
+            }
+        }
+        textView.setTextColor(wtb.p1(0.41f, o ? -1 : -16777216));
+    }
+
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        if (this.T || this.S) {
+            return;
+        }
+        this.S = true;
+        ValueAnimator valueAnimator = this.Q;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.w.setEnabled(false);
+        if (!this.h.isAttachedToWindow() || this.J == 0.0f) {
+            b();
+        } else {
+            a(0.0f);
+        }
+    }
+
+    public final void e() {
+        float f;
+        float interpolation = k63.g.getInterpolation(Math.max(0.0f, Math.min(1.0f, this.J / 0.4f)));
+        float max = Math.max(0.0f, Math.min(1.0f, (this.J - 0.3f) / 0.7f));
+        float interpolation2 = k63.h.getInterpolation(max);
+        if (this.L) {
+            double d = 6.614378f * max;
+            f = 1.0f - (((1.1338935f * ((float) Math.sin(d))) + ((float) Math.cos(d))) * ((float) Math.exp((-7.5f) * max)));
+        } else {
+            f = interpolation2;
+        }
+        lxc lxcVar = this.r;
+        float width = lxcVar.getWidth();
+        float height = lxcVar.getHeight();
+        RectF rectF = this.f;
+        float max2 = Math.max(0.2f, Math.min(1.0f, rectF.width() / Math.max(1.0f, height)));
+        float T1 = pl.T1(max2, 1.0f, f);
+        float centerY = rectF.centerY();
+        int[] iArr = this.W;
+        float f2 = centerY - iArr[1];
+        float f3 = max2 * width;
+        float centerX = rectF.centerX() - iArr[0];
+        float f4 = width / 2.0f;
+        float f5 = height / 2.0f;
+        float T12 = pl.T1(centerX, lxcVar.getLeft() + f4, f);
+        float T13 = pl.T1((f3 * interpolation) + (f2 - (f3 / 2.0f)), lxcVar.getTop() + f5, f);
+        float f6 = 1.0f - f;
+        float f7 = (-90.0f) * f6;
+        double d2 = f7;
+        float cos = (float) Math.cos(Math.toRadians(d2));
+        float sin = (float) Math.sin(Math.toRadians(d2));
+        float f8 = centerX - T12;
+        float f9 = f2 - T13;
+        float f10 = (((sin * f9) + (cos * f8)) / T1) + f4;
+        float f11 = (((cos * f9) + ((-sin) * f8)) / T1) + f5;
+        float T14 = pl.T1(f10, f4, interpolation2);
+        float T15 = pl.T1(f11, f5, interpolation2);
+        float f12 = T14 - f4;
+        float f13 = T15 - f5;
+        lxcVar.setPivotX(T14);
+        lxcVar.setPivotY(T15);
+        lxcVar.setScaleX(T1);
+        lxcVar.setScaleY(T1);
+        lxcVar.setRotation(f7);
+        lxcVar.setRotationX(35.0f * f6);
+        lxcVar.setTranslationX((((cos * f12) - (sin * f13)) * T1) + ((T12 - lxcVar.getLeft()) - T14));
+        lxcVar.setTranslationY(dq1.h(cos, f13, sin * f12, T1, (T13 - lxcVar.getTop()) - T15));
+        lxcVar.setAlpha(this.J > 0.0f ? 1.0f : 0.0f);
+        lxcVar.setUseGyroscope(this.R * interpolation2);
+        float f14 = 1.0f - interpolation2;
+        this.K = Math.max(0.0f, f2 * f14);
+        this.b.setEjectProgress(interpolation);
+        this.n.setAlpha(this.J);
+        this.s.setAlpha(interpolation2);
+        sw8 sw8Var = this.w;
+        sw8Var.setAlpha(interpolation2);
+        TextView textView = this.x;
+        textView.setAlpha(interpolation2);
+        textView.setTranslationY((-pl.M(8.0f)) * f14);
+        sw8Var.setTranslationY(pl.M(16.0f) * f14);
+        sw8Var.setScaleX(pl.T1(0.8f, 1.0f, interpolation2));
+        sw8Var.setScaleY(pl.T1(0.8f, 1.0f, interpolation2));
+        this.h.invalidate();
+    }
+
+    @Override // android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(R.style.DialogNoAnimation);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        a19 a19Var = this.h;
+        setContentView(a19Var, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.height = -1;
+        attributes.width = -1;
+        attributes.gravity = es7.D1;
+        attributes.dimAmount = 0.0f;
+        attributes.flags = (attributes.flags & (-3)) | (-2147286784);
+        window.setAttributes(attributes);
+        window.setStatusBarColor(0);
+        window.setNavigationBarColor(0);
+        a19Var.setSystemUiVisibility(1792);
+        pl.l3(a19Var, !wtb.I.o());
+        pl.p3(window, !wtb.I.o());
+    }
+
+    @Override // android.app.Dialog
+    public final void show() {
+        if (pl.M1(getContext())) {
+            wz9.d(new rn8(this, (byte) 6));
+            super.show();
+            WeakHashMap weakHashMap = knc.a;
+            anc.c(this.h);
+        }
     }
 }

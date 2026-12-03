@@ -1,39 +1,63 @@
 // default package
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
+import android.util.Property;
 import android.view.MotionEvent;
-import android.widget.ImageView;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class h24 extends ImageView {
-    public final /* synthetic */ r44 a;
+public final class h24 extends goc {
+    public final /* synthetic */ s44 x0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h24(r44 r44Var, Context context) {
+    public h24(s44 s44Var, Context context) {
         super(context);
-        this.a = r44Var;
+        this.x0 = s44Var;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        s34 s34Var;
-        int action = motionEvent.getAction();
-        r44 r44Var = this.a;
-        if (action == 0) {
-            r44Var.Q1 = true;
-            r44Var.R1 = false;
-            ol.e3(new en3((Object) r44Var, ds7.U5, (byte) 5), 350L);
-        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-            r44Var.Q1 = false;
-            if (!r44Var.R1 && (s34Var = r44Var.u1) != null && s34Var.l()) {
-                try {
-                    r44Var.y.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
+    @Override // goc, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.x0.f) {
+            return false;
+        }
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+        }
+        try {
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (IllegalArgumentException unused) {
+            return false;
+        }
+    }
+
+    @Override // goc
+    public final void x(int i, boolean z) {
+        s44 s44Var = this.x0;
+        x24 x24Var = s44Var.J;
+        s44Var.R(i == 1);
+        if (i != getCurrentItem()) {
+            super.x(i, z);
+            return;
+        }
+        if (i != 0) {
+            if (i == 1) {
+                s44Var.i0.C0(0);
+                return;
+            } else {
+                s44Var.E0.C0(1);
+                return;
             }
         }
-        super.onTouchEvent(motionEvent);
-        return true;
+        s44Var.R0[1] = 0;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(x24Var, (Property<x24, Float>) ViewGroup.TRANSLATION_Y, 0.0f);
+        ofFloat.setDuration(150L);
+        ofFloat.setInterpolator(k63.h);
+        ofFloat.start();
+        s44Var.E(1, 0);
+        if (x24Var != null) {
+            x24Var.j(0, true);
+        }
     }
 }

@@ -1,34 +1,98 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
-import org.telegram.ui.o;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ft implements View.OnApplyWindowInsetsListener {
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ ft(m5a m5aVar) {
-        this.a = (byte) 3;
-    }
-
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        switch (this.a) {
-            case 0:
-                return o.J(windowInsets);
-            case 1:
-                return qy0.c(view, windowInsets);
-            case 2:
-                view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
-                return windowInsets;
-            default:
-                return t6a.e(view, windowInsets);
+/* loaded from: classes.dex */
+public abstract class ft extends fyd {
+    public static boolean a(Object[] objArr, Object obj) {
+        int i;
+        objArr.getClass();
+        if (obj == null) {
+            int length = objArr.length;
+            i = 0;
+            while (i < length) {
+                if (objArr[i] == null) {
+                    break;
+                }
+                i++;
+            }
+            i = -1;
+        } else {
+            int length2 = objArr.length;
+            for (int i2 = 0; i2 < length2; i2++) {
+                if (obj.equals(objArr[i2])) {
+                    i = i2;
+                    break;
+                }
+            }
+            i = -1;
         }
+        return i >= 0;
     }
 
-    public /* synthetic */ ft(byte b) {
-        this.a = b;
+    public static void b(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        iArr.getClass();
+        iArr2.getClass();
+        System.arraycopy(iArr, i2, iArr2, i, i3 - i2);
+    }
+
+    public static void c(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        objArr.getClass();
+        objArr2.getClass();
+        System.arraycopy(objArr, i2, objArr2, i, i3 - i2);
+    }
+
+    public static /* synthetic */ void d(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        if ((i3 & 4) != 0) {
+            i = 0;
+        }
+        c(0, i, i2, objArr, objArr2);
+    }
+
+    public static final void e(int i, int i2, Object[] objArr) {
+        objArr.getClass();
+        Arrays.fill(objArr, i, i2, (Object) null);
+    }
+
+    public static String f(Object[] objArr) {
+        objArr.getClass();
+        StringBuilder sb = new StringBuilder();
+        sb.append((CharSequence) "[");
+        int i = 0;
+        for (Object obj : objArr) {
+            i++;
+            if (i > 1) {
+                sb.append((CharSequence) ",");
+            }
+            bjb.a(sb, obj, null);
+        }
+        sb.append((CharSequence) "]");
+        return sb.toString();
+    }
+
+    public static List g(long[] jArr) {
+        jArr.getClass();
+        int length = jArr.length;
+        if (length == 0) {
+            return b54.a;
+        }
+        int i = 0;
+        if (length == 1) {
+            return ln2.a(Long.valueOf(jArr[0]));
+        }
+        ArrayList arrayList = new ArrayList(jArr.length);
+        int length2 = jArr.length;
+        while (i < length2) {
+            i = t5f.c(i, 1, jArr[i], arrayList);
+        }
+        return arrayList;
+    }
+
+    public static List h(Object[] objArr) {
+        objArr.getClass();
+        int length = objArr.length;
+        return length != 0 ? length != 1 ? new ArrayList(new ws(objArr)) : ln2.a(objArr[0]) : b54.a;
     }
 }

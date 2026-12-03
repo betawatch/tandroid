@@ -2,9 +2,9 @@
 
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class nbf extends bgc {
+public final class nbf extends cgc {
     public final /* synthetic */ byte b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -13,7 +13,7 @@ public final class nbf extends bgc {
         this.b = b;
     }
 
-    @Override // bgc
+    @Override // cgc
     public final byte j(long j, Object obj) {
         switch (this.b) {
             case 0:
@@ -32,7 +32,7 @@ public final class nbf extends bgc {
         return rbf.o(j, obj);
     }
 
-    @Override // bgc
+    @Override // cgc
     public final void l(long j, Object obj, byte b) {
         switch (this.b) {
             case 0:
@@ -54,7 +54,7 @@ public final class nbf extends bgc {
         }
     }
 
-    @Override // bgc
+    @Override // cgc
     public final void m(Object obj, long j, double d) {
         switch (this.b) {
             case 0:
@@ -66,7 +66,7 @@ public final class nbf extends bgc {
         }
     }
 
-    @Override // bgc
+    @Override // cgc
     public final void n(Object obj, long j, float f) {
         switch (this.b) {
             case 0:
@@ -78,7 +78,7 @@ public final class nbf extends bgc {
         }
     }
 
-    @Override // bgc
+    @Override // cgc
     public final void o(Object obj, long j, boolean z) {
         switch (this.b) {
             case 0:
@@ -100,7 +100,7 @@ public final class nbf extends bgc {
         }
     }
 
-    @Override // bgc
+    @Override // cgc
     public final boolean q(long j, Object obj) {
         switch (this.b) {
             case 0:
@@ -121,14 +121,14 @@ public final class nbf extends bgc {
         return true;
     }
 
-    @Override // bgc
+    @Override // cgc
     public final float r(long j, Object obj) {
         switch (this.b) {
         }
         return Float.intBitsToFloat(this.a.getInt(obj, j));
     }
 
-    @Override // bgc
+    @Override // cgc
     public final double t(long j, Object obj) {
         switch (this.b) {
         }

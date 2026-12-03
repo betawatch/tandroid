@@ -1,32 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x41 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e51 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
 
-    public /* synthetic */ x41(e51 e51Var, byte b) {
-        this.a = b;
-        this.b = e51Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class x41 {
+    public static volatile x41[] g = new x41[4];
+    public static final Object[] h = new Object[4];
+    public final int a;
+    public long b;
+    public TL_account.connectedBots c;
+    public final ArrayList d = new ArrayList();
+    public boolean e;
+    public boolean f;
+
+    static {
+        for (int i = 0; i < 4; i++) {
+            h[i] = new Object();
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e51 e51Var = this.b;
-        switch (b) {
-            case 0:
-                e51Var.j0();
-                break;
-            case 1:
-                e51Var.n0();
-                break;
-            default:
-                x41 x41Var = e51Var.e;
-                ol.r(x41Var);
-                ol.e3(x41Var, 5000L);
-                break;
+    public x41(int i) {
+        this.a = i;
+    }
+
+    public static x41 a(int i) {
+        x41 x41Var;
+        x41 x41Var2 = g[i];
+        if (x41Var2 != null) {
+            return x41Var2;
+        }
+        synchronized (h[i]) {
+            x41Var = g[i];
+            if (x41Var == null) {
+                x41[] x41VarArr = g;
+                x41 x41Var3 = new x41(i);
+                x41VarArr[i] = x41Var3;
+                x41Var = x41Var3;
+            }
+        }
+        return x41Var;
+    }
+
+    public final void b() {
+        this.f = false;
+        c(null);
+    }
+
+    public final void c(qic qicVar) {
+        boolean z;
+        if (qicVar != null) {
+            this.d.add(qicVar);
+        }
+        if (this.e) {
+            return;
+        }
+        if (System.currentTimeMillis() - this.b > 60000 || !(z = this.f)) {
+            this.e = true;
+            ConnectionsManager.getInstance(this.a).sendRequest(new TL_account.getConnectedBots(), new gf(this, (byte) 8));
+        } else if (z) {
+            d();
+        }
+    }
+
+    public final void d() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i >= arrayList.size()) {
+                arrayList.clear();
+                es7.f(this.a).k(es7.b4, new Object[0]);
+                return;
+            } else {
+                if (arrayList.get(i) != null) {
+                    ((qic) arrayList.get(i)).a(this.c);
+                }
+                i++;
+            }
         }
     }
 }

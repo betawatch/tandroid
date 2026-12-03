@@ -1,120 +1,66 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.ui.WallpapersListActivity;
-import org.telegram.ui.p;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q91 implements RequestDelegate {
+public final /* synthetic */ class q91 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ q91(byte b, Object obj, boolean z) {
+    public /* synthetic */ q91(View view, AtomicBoolean atomicBoolean, Object obj, Object obj2, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = z;
+        this.c = view;
+        this.b = atomicBoolean;
+        this.d = obj;
+        this.e = obj2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        TLRPC.Poll poll;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        byte b2 = 11;
-        byte b3 = 0;
-        boolean z = this.b;
-        Object obj = this.c;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        AtomicBoolean atomicBoolean = this.b;
+        View view = this.c;
         switch (b) {
             case 0:
-                ia1 ia1Var = (ia1) obj;
-                if (tLObject != null) {
-                    TLRPC.TL_messages_affectedFoundMessages tL_messages_affectedFoundMessages = (TLRPC.TL_messages_affectedFoundMessages) tLObject;
-                    TL_update.TL_updateDeleteMessages tL_updateDeleteMessages = new TL_update.TL_updateDeleteMessages();
-                    tL_updateDeleteMessages.messages = tL_messages_affectedFoundMessages.messages;
-                    tL_updateDeleteMessages.pts = tL_messages_affectedFoundMessages.pts;
-                    tL_updateDeleteMessages.pts_count = tL_messages_affectedFoundMessages.pts_count;
-                    TLRPC.TL_updates tL_updates = new TLRPC.TL_updates();
-                    tL_updates.updates.add(tL_updateDeleteMessages);
-                    ia1Var.getMessagesController().X3(tL_updates, false);
-                    if (tL_messages_affectedFoundMessages.offset != 0) {
-                        TLRPC.TL_messages_deletePhoneCallHistory tL_messages_deletePhoneCallHistory = new TLRPC.TL_messages_deletePhoneCallHistory();
-                        tL_messages_deletePhoneCallHistory.revoke = z;
-                        ia1Var.getConnectionsManager().sendRequest(tL_messages_deletePhoneCallHistory, new q91(b3, ia1Var, z));
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                ol.d3(new ce7(obj, (Object) tLObject, z, (byte) 10));
-                break;
-            case 2:
-                ua2 ua2Var = (ua2) obj;
-                if (tLObject instanceof TLRPC.Updates) {
-                    ua2Var.getMessagesController().X3((TLRPC.Updates) tLObject, false);
-                    ol.d3(new wgc(b2, ua2Var, z));
-                    break;
-                } else {
-                    ol.d3(new pa2(ua2Var, (byte) 3));
+                FrameLayout frameLayout = (FrameLayout) view;
+                oa6 oa6Var = (oa6) obj2;
+                String str = (String) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs = (Math.abs(floatValue - 0.5f) / 5.0f) + 0.9f;
+                frameLayout.setScaleX(abs);
+                frameLayout.setScaleY(abs);
+                if (floatValue >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    oa6Var.setText(str);
                     break;
                 }
-            case 3:
-                ol.d3(new sg(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 9));
-                break;
-            case 4:
-                ol.d3(new ce7(obj, (Object) tLObject, z, (byte) 21));
-                break;
-            case 5:
-                ol.d3(new sg(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 21));
-                break;
-            case 6:
-                yg7 yg7Var = (yg7) obj;
-                if (tL_error == null) {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    if (z) {
-                        for (int i = 0; i < updates.updates.size(); i++) {
-                            TLRPC.Update update = updates.updates.get(i);
-                            if ((update instanceof TL_update.TL_updateMessagePoll) && (poll = ((TL_update.TL_updateMessagePoll) update).poll) != null && !poll.closed) {
-                                yg7Var.D0 = System.currentTimeMillis() - 4000;
-                            }
-                        }
-                    }
-                    yg7Var.X3(updates, false);
-                    break;
-                }
-                break;
-            case 7:
-                ol.d3(new pf7(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 7));
-                break;
-            case 8:
-                p pVar = (p) obj;
-                pVar.getClass();
-                ol.d3(new pf7((Object) pVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 9));
-                break;
-            case 9:
-                ol.d3(new ab8((vb8) obj, tL_error, tLObject, z));
-                break;
-            case 10:
-                je8 je8Var = (je8) obj;
-                if (tLObject != null) {
-                    ol.d3(new rv6(je8Var, tLObject, z, b2));
-                    break;
-                }
-                break;
-            case 11:
-                odc odcVar = (odc) obj;
-                odcVar.getClass();
-                ol.d3(new pf7((Object) odcVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 19));
-                break;
-            case 12:
-                ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, tL_error);
                 break;
             default:
-                ol.d3(new h2d((WallpapersListActivity) obj, tLObject, z, b3));
+                ImageView imageView = (ImageView) view;
+                boolean[] zArr = (boolean[]) obj2;
+                stb stbVar = (stb) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs2 = ((Math.abs(floatValue2 - 0.5f) / 0.5f) * 0.25f) + 0.75f;
+                imageView.setScaleX(abs2);
+                imageView.setScaleY(abs2);
+                if (floatValue2 >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    uub.s(imageView, zArr[0] ? wtb.Fi : wtb.z6, stbVar, PorterDuff.Mode.SRC_IN);
+                    imageView.setImageResource(zArr[0] ? R.drawable.wallet_comment_locked : R.drawable.wallet_comment_unlocked);
+                    break;
+                }
                 break;
         }
     }

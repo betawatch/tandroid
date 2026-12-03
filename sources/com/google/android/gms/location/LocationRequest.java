@@ -9,7 +9,7 @@ import com.google.android.gms.common.internal.ReflectedParcelable;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class LocationRequest extends c4 implements ReflectedParcelable {
     public static final Parcelable.Creator<LocationRequest> CREATOR = new erf((byte) 8);
@@ -96,7 +96,7 @@ public final class LocationRequest extends c4 implements ReflectedParcelable {
         int intValue;
         String str;
         String str2;
-        StringBuilder r = ig4.r("Request[");
+        StringBuilder r = en4.r("Request[");
         int i = this.a;
         if (i == 105) {
             r.append(oaf.a(i));
@@ -149,7 +149,7 @@ public final class LocationRequest extends c4 implements ReflectedParcelable {
                 str2 = "THROTTLE_ALWAYS";
             } else {
                 if (i3 != 2) {
-                    yf8.d();
+                    zf8.d();
                     return null;
                 }
                 str2 = "THROTTLE_NEVER";
@@ -165,7 +165,7 @@ public final class LocationRequest extends c4 implements ReflectedParcelable {
                 str = "GRANULARITY_COARSE";
             } else {
                 if (i4 != 2) {
-                    yf8.d();
+                    zf8.d();
                     return null;
                 }
                 str = "GRANULARITY_FINE";

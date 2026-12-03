@@ -3,7 +3,7 @@
 import sun.misc.Unsafe;
 
 /* loaded from: classes.dex */
-public final class abe extends bgc {
+public final class abe extends cgc {
     public final /* synthetic */ byte b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -12,14 +12,14 @@ public final class abe extends bgc {
         this.b = b;
     }
 
-    @Override // bgc
+    @Override // cgc
     public final double A(Object obj, long j) {
         switch (this.b) {
         }
         return Double.longBitsToDouble(this.a.getLong(obj, j));
     }
 
-    @Override // bgc
+    @Override // cgc
     public final byte B(long j, Object obj) {
         switch (this.b) {
             case 0:
@@ -38,7 +38,7 @@ public final class abe extends bgc {
         return cbe.n(j, obj);
     }
 
-    @Override // bgc
+    @Override // cgc
     public final void m(Object obj, long j, double d) {
         switch (this.b) {
             case 0:
@@ -50,7 +50,7 @@ public final class abe extends bgc {
         }
     }
 
-    @Override // bgc
+    @Override // cgc
     public final void n(Object obj, long j, float f) {
         byte b = this.b;
         int floatToIntBits = Float.floatToIntBits(f);
@@ -64,7 +64,7 @@ public final class abe extends bgc {
         }
     }
 
-    @Override // bgc
+    @Override // cgc
     public final void o(Object obj, long j, boolean z) {
         switch (this.b) {
             case 0:
@@ -86,7 +86,7 @@ public final class abe extends bgc {
         }
     }
 
-    @Override // bgc
+    @Override // cgc
     public final boolean y(long j, Object obj) {
         switch (this.b) {
             case 0:
@@ -107,7 +107,7 @@ public final class abe extends bgc {
         return true;
     }
 
-    @Override // bgc
+    @Override // cgc
     public final float z(long j, Object obj) {
         switch (this.b) {
         }

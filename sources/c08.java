@@ -1,42 +1,36 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class c08 extends View {
-    public int a;
-    public float b;
-    public final /* synthetic */ d08 c;
+public final class c08 extends sc9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ e08 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c08(d08 d08Var, Context context) {
-        super(context);
-        this.c = d08Var;
-        setPadding(ol.M(4.0f), ol.M(4.0f), ol.M(4.0f), ol.M(4.0f));
-        setLayoutParams(new ad9(-2, 0));
+    public c08(e08 e08Var, Context context) {
+        this.d = e08Var;
+        this.c = context;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        d08 d08Var = this.c;
-        Paint paint = d08Var.g3;
-        d08Var.f3.setColor(this.a);
-        float min = Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f;
-        if (this.b != 0.0f) {
-            min -= (paint.getStrokeWidth() + ol.M(3.0f)) * this.b;
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        d08 d08Var = (d08) pd9Var.a;
+        ViewGroup.LayoutParams layoutParams = d08Var.getLayoutParams();
+        e08 e08Var = this.d;
+        layoutParams.height = ((e08Var.getHeight() - e08Var.getPaddingTop()) - e08Var.getPaddingBottom()) / 2;
+        ac8 ac8Var = e08Var.i3;
+        if (ac8Var != null) {
+            d08Var.a = ac8Var.b(i);
+            d08Var.invalidate();
+            d08Var.b = e08Var.h3 == i ? 1.0f : 0.0f;
+            d08Var.invalidate();
         }
-        float width = ((getWidth() / 2.0f) + getPaddingLeft()) - getPaddingRight();
-        float height = ((getHeight() / 2.0f) + getPaddingTop()) - getPaddingBottom();
-        d08.H1(width, height, min, this.a, canvas);
-        if (this.b != 0.0f) {
-            paint.setColor(this.a);
-            paint.setAlpha(ds7.d4);
-            canvas.drawCircle(width, height, (Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f) - ol.M(2.0f), paint);
-        }
+    }
+
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        return new wb9(new d08(this.d, this.c));
     }
 }

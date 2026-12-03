@@ -1,13 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class fy9 {
-    public final cr4 a;
-    public final pt3 b;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
 
-    public fy9(cr4 cr4Var, pt3 pt3Var) {
-        this.a = cr4Var;
-        this.b = pt3Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class fy9 extends b2 {
+    public fy9() {
+        super("stsd");
+    }
+
+    @Override // b2, pz0
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(d());
+        ByteBuffer allocate = ByteBuffer.allocate(8);
+        wwe.f(0, allocate);
+        wwe.e(0, allocate);
+        allocate.putInt(this.b.size());
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        c(writableByteChannel);
+    }
+
+    @Override // b2, pz0
+    public final long getSize() {
+        long b = b();
+        return 8 + b + (b + 16 >= 4294967296L ? 16 : 8);
     }
 }

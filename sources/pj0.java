@@ -1,39 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class pj0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ CharSequence c;
-    public final /* synthetic */ zj0 d;
+import java.util.Arrays;
 
-    public /* synthetic */ pj0(zj0 zj0Var, int i, CharSequence charSequence, byte b) {
-        this.a = b;
-        this.d = zj0Var;
-        this.b = i;
-        this.c = charSequence;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class pj0 {
+    public final int a;
+    public final CharSequence b;
+
+    public pj0(int i, CharSequence charSequence) {
+        this.a = i;
+        this.b = charSequence;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CharSequence charSequence = this.c;
-        int i = this.b;
-        zj0 zj0Var = this.d;
-        switch (b) {
-            case 0:
-                kk0 kk0Var = zj0Var.m0;
-                vzd vzdVar = kk0Var.c;
-                if (vzdVar == null) {
-                    vzdVar = new hk0();
-                    kk0Var.c = vzdVar;
-                }
-                vzdVar.a(i, charSequence);
-                break;
-            default:
-                zj0Var.U(i, charSequence);
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof pj0)) {
+            return false;
         }
+        pj0 pj0Var = (pj0) obj;
+        if (this.a != pj0Var.a) {
+            return false;
+        }
+        CharSequence charSequence = pj0Var.b;
+        CharSequence charSequence2 = this.b;
+        String charSequence3 = charSequence2 != null ? charSequence2.toString() : null;
+        String charSequence4 = charSequence != null ? charSequence.toString() : null;
+        return charSequence3 == null ? charSequence4 == null : charSequence3.equals(charSequence4);
+    }
+
+    public final int hashCode() {
+        Integer valueOf = Integer.valueOf(this.a);
+        CharSequence charSequence = this.b;
+        return Arrays.hashCode(new Object[]{valueOf, charSequence != null ? charSequence.toString() : null});
     }
 }

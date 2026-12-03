@@ -1,320 +1,537 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
+import android.content.Intent;
+import android.graphics.Bitmap;
 import android.graphics.Rect;
 import android.graphics.RectF;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.view.PixelCopy;
+import android.view.RoundedCorner;
 import android.view.View;
-import android.widget.FrameLayout;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Arrays;
-import java.util.Locale;
-import org.json.JSONObject;
+import java.util.List;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ps0 extends FrameLayout implements m7d, sm5 {
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public final int a;
-    public final long b;
-    public final rtb c;
-    public final ls0 d;
-    public final n7d e;
-    public final fd f;
-    public final tb h;
-    public final FrameLayout n;
-    public final a61 r;
-    public final int s;
-    public i7d w;
-    public final Rect x;
-    public int y;
+public final class ps0 extends e implements as7 {
+    public static final k63 F = new k63(0.2d, 0.1d, 0.35d, 0.9d);
+    public final RectF E;
+    public final long a;
+    public TLRPC.UserFull b;
+    public fu c;
+    public qs0 d;
+    public os0 e;
+    public ira f;
+    public boolean h;
+    public final js0 n;
+    public float r;
+    public rp s;
+    public boolean w;
+    public float x;
+    public AnimatorSet y;
 
-    public ps0(Context context, int i, long j, rtb rtbVar, ls0 ls0Var) {
-        super(context);
-        this.x = new Rect();
-        this.F = true;
-        this.a = i;
-        this.b = j;
-        this.c = rtbVar;
-        this.d = ls0Var;
-        this.e = new n7d(this, ol.p);
-        this.s = wtb.v0(wtb.d6, rtbVar);
-        fd fdVar = new fd(context, ls0Var);
-        this.f = fdVar;
-        fdVar.setFillViewport(true);
-        fdVar.setVerticalScrollBarEnabled(false);
-        fdVar.setOverScrollMode(2);
-        tb tbVar = new tb((byte) 2, context, this);
-        this.h = tbVar;
-        fdVar.addView(tbVar, new FrameLayout.LayoutParams(-1, -2));
-        addView(fdVar, sye.c(-1.0f, -1));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.n = frameLayout;
-        a61 i2 = ttb.i(24, rtbVar, context, true);
-        this.r = i2;
-        i2.setOnClickListener(new k1(this, (byte) 22));
-        frameLayout.addView(i2, sye.d(-1, 48.0f, ds7.D1, 16.0f, 12.0f, 16.0f, 12.0f));
-        addView(frameLayout, sye.e(-1, -2, 80));
-        j();
+    public ps0(Bundle bundle) {
+        super(bundle);
+        this.n = new js0(this, (byte) 0);
+        this.r = -1.0f;
+        this.x = 1.0f;
+        this.E = new RectF();
+        this.a = bundle.getLong("user_id");
+        this.hasOwnBackground = true;
     }
 
-    @Override // sm5
-    public final void a(mkb mkbVar, RectF rectF) {
-        mkbVar.b = true;
-    }
-
-    @Override // m7d
-    public final void b(boolean z) {
-        this.f.requestDisallowInterceptTouchEvent(z);
-    }
-
-    public final void c() {
-        g();
-        i7d i7dVar = this.w;
-        if (i7dVar != null) {
-            x6d g = b7d.g(i7dVar);
-            if (g != null) {
-                g.p = null;
-            }
-            i7d i7dVar2 = this.w;
-            x6d g2 = b7d.g(i7dVar2);
-            if (g2 != null && g2.o) {
-                b7d.i();
-                g2.p = null;
-                b7d.a.remove(g2.a);
-                i7dVar2.n();
-                i7dVar2.f = null;
-                i7dVar2.g = null;
-                i7dVar2.d = null;
-                b7d.F();
-            }
-            this.w = null;
+    public static ps0 f0(int i, long j) {
+        TLRPC.User X1 = ah7.s1(i).X1(Long.valueOf(j));
+        if (X1 == null || !X1.bot || z.a()) {
+            return null;
         }
-        this.e.r();
-    }
-
-    @Override // sm5
-    public final void e(Canvas canvas, RectF rectF) {
-        canvas.drawColor(this.s);
-        if (canvas.isHardwareAccelerated()) {
-            canvas.save();
-            tb tbVar = this.h;
-            int left = tbVar.getLeft();
-            fd fdVar = this.f;
-            canvas.translate(left - fdVar.getScrollX(), tbVar.getTop() - fdVar.getScrollY());
-            this.e.c(canvas, tbVar.getWidth());
-            canvas.restore();
+        TLRPC.UserFull Y1 = ah7.s1(i).Y1(j);
+        boolean z = e21.a;
+        if (Y1 == null || Y1.bot_profile_widget == null) {
+            return null;
         }
+        return new ps0(x07.k(j, "user_id"));
     }
 
-    public final void f() {
-        String d;
-        if (this.G || this.w == null || !this.E || !this.F || getWidth() <= 0 || getHeight() <= 0) {
+    public static void k0(View view, int[] iArr, RectF rectF) {
+        if (view == null) {
             return;
         }
-        this.G = true;
-        this.w.m(getWidth());
-        h();
-        i7d i7dVar = this.w;
-        int[] iArr = u7d.a;
-        rtb rtbVar = this.c;
-        boolean b = rtbVar != null ? rtbVar.b() : wtb.I.o();
-        try {
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("colorScheme", b ? "dark" : "light");
-            JSONObject u = ux0.u(rtbVar, true);
-            if (u != null) {
-                jSONObject.put("params", u);
-            }
-            JSONObject f = u7d.f();
-            f.put("padding", "8px 16px");
-            jSONObject.put("text", f);
-            d = jSONObject.toString();
-        } catch (Exception e) {
-            ue4.g(e, true);
-            d = u7d.d(b);
-        }
-        i7dVar.k(d);
-        i7d i7dVar2 = this.w;
-        n7d n7dVar = this.e;
-        n7dVar.b(i7dVar2);
-        n7dVar.q(true);
-        x6d g = b7d.g(this.w);
-        if (g != null) {
-            g.p = this;
-        }
-        b7d.u(this.w);
-        tb tbVar = this.h;
-        tbVar.requestLayout();
-        tbVar.invalidate();
+        int[] iArr2 = new int[2];
+        view.getLocationInWindow(iArr2);
+        rectF.set(iArr2[0] - iArr[0], iArr2[1] - iArr[1], view.getWidth() + r2, view.getHeight() + (iArr2[1] - iArr[1]));
     }
 
-    public final void g() {
-        if (this.G) {
-            this.G = false;
-            n7d n7dVar = this.e;
-            n7dVar.q(false);
-            n7dVar.r();
-            i7d i7dVar = this.w;
-            if (i7dVar != null) {
-                b7d.r(i7dVar);
-            }
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 9));
+        ira a = this.simpleActionBar.C().a(0, R.drawable.ic_ab_other);
+        this.f = a;
+        a.setContentDescription(qf6.M0(2131754834, null));
+        this.f.e(1, R.drawable.msg_info, qf6.M0(2131752979, null));
+        this.f.e(2, R.drawable.msg_discussion, qf6.M0(2131752985, null));
+        this.f.e(3, R.drawable.msg_search, qf6.M0(2131745549, null));
+        this.f.e(4, R.drawable.msg_mute, qf6.M0(2131748057, null));
+        this.f.e(5, R.drawable.msg_unmute, qf6.M0(2131743488, null));
+        this.f.e(6, R.drawable.msg_share, qf6.M0(2131752955, null));
+        this.f.e(7, R.drawable.msg_block2, qf6.M0(2131752980, null));
+        this.f.e(8, R.drawable.msg_retry, qf6.M0(2131752968, null));
+        this.f.e(9, R.drawable.menu_privacy_policy, qf6.M0(2131752986, null));
+        this.f.e(10, R.drawable.msg_report, qf6.M0(2131745943, null));
+        p0();
+        this.c = new fu(this, context);
+        this.d = new qs0(context, this.currentAccount, this.a, getResourceProvider(), new ms0(this));
+        fu fuVar = this.c;
+        bh0 bh0Var = new bh0(this, (byte) 12);
+        WeakHashMap weakHashMap = knc.a;
+        cnc.i(fuVar, bh0Var);
+        this.c.addView(this.d, sye.c(-1.0f, -1));
+        this.fragmentView = this.c;
+        dh0 baseSimpleGlass = getBaseSimpleGlass();
+        baseSimpleGlass.k(this.c, this.simpleActionBar, getResourceProvider());
+        baseSimpleGlass.o = new ks0(this, (byte) 0);
+        this.simpleActionBar.setBackground(null);
+        os0 os0Var = new os0(this, context, baseSimpleGlass);
+        this.e = os0Var;
+        this.c.addView(os0Var, sye.c(-1.0f, -1));
+        hm0 hm0Var = this.e.a;
+        hm0Var.q(h0e.l(getResourceProvider()));
+        hm0Var.r(pl.M(6.0f));
+        this.e.c();
+        q0();
+        return this.fragmentView;
     }
 
-    public View getBottomBar() {
-        return this.n;
-    }
-
-    public View getWidgetView() {
-        return this.h;
-    }
-
-    public final void h() {
-        if (this.w == null || getHeight() <= 0) {
-            return;
-        }
-        float f = ol.p;
-        float M = ol.M(72.0f);
-        i7d i7dVar = this.w;
-        Rect rect = this.x;
-        float f2 = rect.top / f;
-        float f3 = rect.bottom / f;
-        float f4 = rect.left / f;
-        float f5 = rect.right / f;
-        float f6 = this.y / f;
-        float f7 = M / f;
-        float height = getHeight() / f;
-        synchronized (i7dVar) {
-            String format = String.format(Locale.US, "{\"device\":{\"top\":%.2f,\"right\":%.2f,\"bottom\":%.2f,\"left\":%.2f},\"content\":{\"top\":%.2f,\"right\":0,\"bottom\":%.2f,\"left\":0,\"cornerLeft\":0,\"cornerRight\":0},\"viewportHeight\":%.2f}", Float.valueOf(f2), Float.valueOf(f5), Float.valueOf(f3), Float.valueOf(f4), Float.valueOf(f6), Float.valueOf(f7), Float.valueOf(height));
-            if (format.equals(i7dVar.w)) {
+    @Override // as7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        qs0 qs0Var;
+        if (i == es7.E0) {
+            if (((Long) objArr[0]).longValue() == this.a) {
+                this.b = (TLRPC.UserFull) objArr[1];
+                q0();
+                p0();
                 return;
             }
-            i7dVar.w = format;
-            i7dVar.x = true;
-            ol.d3(new h7d(i7dVar, (byte) 1));
-        }
-    }
-
-    @Override // m7d
-    public final void i() {
-        this.h.invalidate();
-        this.d.a();
-    }
-
-    public final void j() {
-        String M0;
-        ls0 ls0Var = this.d;
-        os0 os0Var = ls0Var.a;
-        TLRPC.Dialog S0 = os0Var.getMessagesController().S0(os0Var.a);
-        if (S0 == null || S0.top_message == 0 || ls0Var.a.e0()) {
-            M0 = of6.M0(2131744558, null);
-        } else {
-            os0 os0Var2 = ls0Var.a;
-            TLRPC.User X1 = os0Var2.getMessagesController().X1(Long.valueOf(os0Var2.a));
-            M0 = (X1 == null || !X1.bot_has_main_app) ? of6.M0(2131752985, null) : of6.M0(2131746422, null);
-        }
-        this.r.i(M0, false, true);
-    }
-
-    @Override // m7d
-    public final void k() {
-        this.h.requestLayout();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.E = true;
-        f();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.E = false;
-        g();
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        i7d i7dVar = this.w;
-        if (i7dVar != null && this.G) {
-            i7dVar.m(i);
-            h();
-        }
-        ol.d3(new e00(this, (byte) 26));
-    }
-
-    public void setActive(boolean z) {
-        if (this.F == z) {
             return;
         }
-        this.F = z;
-        if (z) {
-            f();
-        } else {
-            g();
-        }
-    }
-
-    public void setChromeTop(int i) {
-        if (this.y == i) {
-            return;
-        }
-        this.y = i;
-        h();
-    }
-
-    public void setWidget(TL_bots.TL_botProfileWidget tL_botProfileWidget) {
-        i7d i7dVar;
-        ConcurrentHashMap concurrentHashMap = b7d.a;
-        if (tL_botProfileWidget == null || tL_botProfileWidget.payload == null) {
-            i7dVar = null;
-        } else {
-            StringBuilder sb = new StringBuilder("tg-widget:profile/");
-            int i = this.a;
-            sb.append(i);
-            sb.append("/");
-            long j = this.b;
-            sb.append(j);
-            sb.append("/");
-            sb.append(Arrays.hashCode(tL_botProfileWidget.payload));
-            sb.append("/");
-            sb.append(tL_botProfileWidget.can_query ? 1 : 0);
-            sb.append(tL_botProfileWidget.background_query ? 1 : 0);
-            String sb2 = sb.toString();
-            ConcurrentHashMap concurrentHashMap2 = b7d.a;
-            x6d x6dVar = (x6d) concurrentHashMap2.get(sb2);
-            if (x6dVar == null) {
-                x6d x6dVar2 = new x6d(sb2, i, j, tL_botProfileWidget);
-                concurrentHashMap2.put(sb2, x6dVar2);
-                oj7 a0 = oj7.a0(x6dVar2.b);
-                a0.a.c(new pzc(a0, x6dVar2, (byte) 18));
-            } else {
-                x6dVar.s = tL_botProfileWidget.public_data_hash;
-                b7d.a(x6dVar, b7d.D(tL_botProfileWidget.chat_data), b7d.D(tL_botProfileWidget.public_data));
+        if (i == 2) {
+            os0 os0Var = this.e;
+            if (os0Var != null) {
+                os0Var.c();
             }
-            i7dVar = b7d.h(sb2);
-        }
-        if (i7dVar == this.w) {
+            p0();
             return;
         }
-        c();
-        this.w = i7dVar;
-        f();
+        if (i != es7.r || (qs0Var = this.d) == null) {
+            return;
+        }
+        qs0Var.j();
     }
 
-    @Override // m7d
-    public final void d() {
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean drawEdgeNavigationBar() {
+        return false;
     }
 
-    @Override // m7d
-    public void setCursor(String str) {
+    public final boolean e0() {
+        if (getMessagesController().z0.indexOfKey(this.a) >= 0) {
+            return true;
+        }
+        TLRPC.UserFull userFull = this.b;
+        return userFull != null && userFull.blocked;
+    }
+
+    public final void g0(int i) {
+        boolean z;
+        ah7 messagesController = getMessagesController();
+        long j = this.a;
+        TLRPC.User X1 = messagesController.X1(Long.valueOf(j));
+        if (i == -1) {
+            finishFragment();
+            return;
+        }
+        char c = 1;
+        if (i == 1) {
+            presentFragment(new ProfileActivity(x07.k(j, "user_id"), null));
+            return;
+        }
+        if (i == 2 || i == 3) {
+            h0(i == 3);
+            return;
+        }
+        if (i == 4) {
+            z = true;
+        } else {
+            if (i != 5) {
+                if (i == 6) {
+                    String p = X1 == null ? null : mhc.p(X1);
+                    if (TextUtils.isEmpty(p)) {
+                        return;
+                    }
+                    try {
+                        Intent intent = new Intent("android.intent.action.SEND");
+                        intent.setType("text/plain");
+                        intent.putExtra("android.intent.extra.TEXT", "https://" + getMessagesController().P2 + "/" + p);
+                        startActivityForResult(Intent.createChooser(intent, qf6.M0(2131752955, null)), 500);
+                        return;
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                        return;
+                    }
+                }
+                if (i == 7 && X1 != null) {
+                    rj.r(this, false, null, X1, false, true, false, true, new o(this, X1, (byte) 23));
+                    return;
+                }
+                if (i == 8) {
+                    js0 js0Var = new js0(this, c == true ? 1 : 0);
+                    if (e0()) {
+                        getMessagesController().u5(js0Var, j);
+                        return;
+                    } else {
+                        js0Var.run();
+                        return;
+                    }
+                }
+                if (i == 9) {
+                    vu0.l(this.currentAccount, j);
+                    return;
+                } else {
+                    if (i == 10) {
+                        yg9.z0(this.currentAccount, getParentActivity(), c41.b0(this), j);
+                        return;
+                    }
+                    return;
+                }
+            }
+            z = false;
+        }
+        getNotificationsController().G(this.a, 0L, z);
+        c41.A(this, z, getResourceProvider()).j();
+        p0();
+    }
+
+    public final void h0(boolean z) {
+        if (j0() != null && !z) {
+            finishFragment();
+            return;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", this.a);
+        cw1 cw1Var = new cw1(bundle);
+        presentFragment(cw1Var);
+        if (z) {
+            pl.f3(new mz(cw1Var, (byte) 1), 300L);
+        }
+    }
+
+    public final void i0(RectF rectF) {
+        rp rpVar = this.s;
+        if (rpVar != null) {
+            RectF rectF2 = (RectF) rpVar.a;
+            float f = this.x;
+            if (f < 1.0f) {
+                rectF.set(pl.T1(rectF2.left, 0.0f, f), pl.T1(rectF2.top, 0.0f, f), pl.T1(rectF2.right, this.c.getWidth(), f), pl.T1(rectF2.bottom, this.c.getHeight(), f));
+                return;
+            }
+        }
+        rectF.set(0.0f, 0.0f, this.c.getWidth(), this.c.getHeight());
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        float f = this.r;
+        if (f < 0.0f) {
+            f = pl.B(getThemedColor(wtb.d6));
+        }
+        return f > 0.721f;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    public final cw1 j0() {
+        if (getParentLayout() != null) {
+            List fragmentStack = getParentLayout().getFragmentStack();
+            int indexOf = fragmentStack == null ? -1 : fragmentStack.indexOf(this);
+            e eVar = indexOf > 0 ? (e) fragmentStack.get(indexOf - 1) : null;
+            if (eVar instanceof cw1) {
+                cw1 cw1Var = (cw1) eVar;
+                if (cw1Var.a() == this.a) {
+                    return cw1Var;
+                }
+            }
+        }
+        return null;
+    }
+
+    public final void l0() {
+        if (Build.VERSION.SDK_INT < 26 || this.c == null || getParentActivity() == null || !this.c.isAttachedToWindow()) {
+            return;
+        }
+        int[] iArr = new int[2];
+        this.c.getLocationInWindow(iArr);
+        int max = Math.max(1, this.d.x.top);
+        int i = iArr[0];
+        Rect rect = new Rect(i, iArr[1], this.c.getWidth() + i, iArr[1] + max);
+        if (rect.width() > 0) {
+            Bitmap createBitmap = Bitmap.createBitmap(16, 4, Bitmap.Config.ARGB_8888);
+            try {
+                PixelCopy.request(getParentActivity().getWindow(), rect, createBitmap, new xk(this, createBitmap, (byte) 1), new Handler(Looper.getMainLooper()));
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
+    }
+
+    public final float m0() {
+        fu fuVar;
+        RoundedCorner roundedCorner;
+        if (Build.VERSION.SDK_INT < 31 || (fuVar = this.c) == null || fuVar.getRootWindowInsets() == null || (roundedCorner = this.c.getRootWindowInsets().getRoundedCorner(0)) == null) {
+            return 0.0f;
+        }
+        return roundedCorner.getRadius();
+    }
+
+    public final void n0(float f) {
+        this.x = f;
+        fu fuVar = this.c;
+        if (fuVar != null) {
+            fuVar.invalidate();
+            this.d.invalidateOutline();
+            qs0 qs0Var = this.d;
+            rp rpVar = this.s;
+            float f2 = 1.0f;
+            qs0Var.setAlpha((rpVar == null || this.w) ? rpVar == null ? 1.0f : Math.min(1.0f, this.x / 0.22f) : 0.0f);
+            bra braVar = this.simpleActionBar;
+            if (this.s != null && !this.w) {
+                f2 = 0.0f;
+            }
+            braVar.setAlpha(f2);
+        }
+        os0 os0Var = this.e;
+        if (os0Var != null) {
+            os0Var.invalidate();
+        }
+        this.glassEngine.g();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean needDelayOpenAnimation() {
+        return false;
+    }
+
+    public final void o0(int i, boolean z) {
+        ira iraVar = this.f;
+        if (z) {
+            iraVar.S(i);
+        } else {
+            iraVar.u(i);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:28:0x009f  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00ad  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00cd  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00d7  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00f4  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x0104  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x00da  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x00d0  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x00a1  */
+    @Override // org.telegram.ui.ActionBar.e
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final AnimatorSet onCustomTransitionAnimation(boolean z, Runnable runnable) {
+        rp rpVar;
+        hm0 hm0Var;
+        cw1 j0 = j0();
+        AnimatorSet animatorSet = null;
+        byte b = 1;
+        if (j0 != null && this.c != null && !pl.Q1()) {
+            a actionBar = j0.getActionBar();
+            sr1 sr1Var = j0.p1;
+            Rect rect = new Rect();
+            if (actionBar != null && sr1Var != null && sr1Var.getVisibility() == 0 && (hm0Var = actionBar.a) != null && !actionBar.R0 && actionBar.x1) {
+                hm0Var.b(rect);
+                if (rect.width() > 0 && rect.height() > 0) {
+                    rpVar = new rp((byte) 2);
+                    RectF rectF = (RectF) rpVar.a;
+                    rpVar.e = actionBar;
+                    rpVar.f = sr1Var;
+                    int[] iArr = new int[2];
+                    this.c.getLocationInWindow(iArr);
+                    actionBar.getLocationInWindow(new int[2]);
+                    rectF.set(rect);
+                    rectF.offset(r11[0] - iArr[0], r11[1] - iArr[1]);
+                    k0(sr1Var.e, iArr, (RectF) rpVar.b);
+                    k0(sr1Var.getTitleTextView(), iArr, (RectF) rpVar.c);
+                    k0(sr1Var.getSubtitleTextView(), iArr, (RectF) rpVar.d);
+                    if (rpVar != null && this.d != null) {
+                        this.s = rpVar;
+                        this.w = false;
+                        float f = 1.0f;
+                        n0(!z ? 0.0f : 1.0f);
+                        float f2 = 0.0f;
+                        animatorSet = new AnimatorSet();
+                        if (!z) {
+                            f2 = 1.0f;
+                            f = 0.0f;
+                        }
+                        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+                        ofFloat.addUpdateListener(new g0(this, (byte) 19));
+                        animatorSet.playTogether(ofFloat);
+                        animatorSet.setDuration(!z ? 260L : 220L);
+                        animatorSet.setInterpolator(!z ? F : k63.g);
+                        animatorSet.addListener(new i8(this, rpVar, runnable, b));
+                        this.y = animatorSet;
+                        bw6 bw6Var = new bw6((Object) this, (Object) animatorSet, (Object) rpVar, (byte) 25);
+                        if (!z) {
+                            pl.f3(new ns0(this, animatorSet, System.currentTimeMillis(), bw6Var), 16L);
+                            return animatorSet;
+                        }
+                        bw6Var.run();
+                    }
+                    return animatorSet;
+                }
+            }
+        }
+        rpVar = null;
+        if (rpVar != null) {
+            this.s = rpVar;
+            this.w = false;
+            float f3 = 1.0f;
+            n0(!z ? 0.0f : 1.0f);
+            float f22 = 0.0f;
+            animatorSet = new AnimatorSet();
+            if (!z) {
+            }
+            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f22, f3);
+            ofFloat2.addUpdateListener(new g0(this, (byte) 19));
+            animatorSet.playTogether(ofFloat2);
+            animatorSet.setDuration(!z ? 260L : 220L);
+            animatorSet.setInterpolator(!z ? F : k63.g);
+            animatorSet.addListener(new i8(this, rpVar, runnable, b));
+            this.y = animatorSet;
+            bw6 bw6Var2 = new bw6((Object) this, (Object) animatorSet, (Object) rpVar, (byte) 25);
+            if (!z) {
+            }
+        }
+        return animatorSet;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        ah7 messagesController = getMessagesController();
+        long j = this.a;
+        TLRPC.User X1 = messagesController.X1(Long.valueOf(j));
+        if (X1 == null) {
+            return false;
+        }
+        TLRPC.UserFull Y1 = getMessagesController().Y1(j);
+        this.b = Y1;
+        if (Y1 == null) {
+            getMessagesController().f3(X1, this.classGuid, true, null);
+        }
+        getNotificationCenter().a(this, es7.E0);
+        getNotificationCenter().a(this, 2);
+        getNotificationCenter().a(this, es7.r);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, es7.E0);
+        getNotificationCenter().n(this, 2);
+        getNotificationCenter().n(this, es7.r);
+        qs0 qs0Var = this.d;
+        if (qs0Var != null) {
+            qs0Var.c();
+        }
+        super.onFragmentDestroy();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onPause() {
+        super.onPause();
+        qs0 qs0Var = this.d;
+        if (qs0Var != null) {
+            qs0Var.setActive(false);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        qs0 qs0Var = this.d;
+        if (qs0Var != null) {
+            qs0Var.setActive(true);
+            this.d.j();
+        }
+        p0();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        super.onTransitionAnimationEnd(z, z2);
+        if (z) {
+            pl.f3(new js0(this, (byte) 0), 32L);
+        }
+    }
+
+    public final void p0() {
+        if (this.f == null) {
+            return;
+        }
+        boolean p2 = getMessagesController().p2(this.a, 0L, null);
+        boolean e0 = e0();
+        o0(4, !p2);
+        o0(5, p2);
+        o0(7, !e0);
+        o0(8, e0);
+    }
+
+    public final void q0() {
+        boolean z = e21.a;
+        TLRPC.UserFull userFull = this.b;
+        TL_bots.TL_botProfileWidget tL_botProfileWidget = userFull != null ? userFull.bot_profile_widget : null;
+        qs0 qs0Var = this.d;
+        if (qs0Var != null) {
+            if (tL_botProfileWidget != null) {
+                qs0Var.setWidget(tL_botProfileWidget);
+                this.d.j();
+            } else {
+                if (userFull == null || this.h || this.finishing) {
+                    return;
+                }
+                this.h = true;
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", this.a);
+                presentFragment(new ProfileActivity(bundle, null), true);
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

@@ -1,38 +1,32 @@
 // default package
 
-import android.view.KeyEvent;
 import android.view.View;
-import android.widget.TextView;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bw9 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pd b;
+public final /* synthetic */ class bw9 implements nd, lw7 {
+    public final /* synthetic */ ow9 a;
 
-    public /* synthetic */ bw9(pd pdVar, byte b) {
-        this.a = b;
-        this.b = pdVar;
+    public /* synthetic */ bw9(ow9 ow9Var) {
+        this.a = ow9Var;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        pd pdVar = this.b;
-        switch (b) {
-            case 0:
-                ol.u1(textView);
-                View c = pdVar.c(-1);
-                if (c != null) {
-                    c.callOnClick();
-                }
-                return false;
-            default:
-                if (i != 6) {
-                    return false;
-                }
-                pdVar.c(-1).callOnClick();
-                return true;
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
         }
+        this.a.dismiss();
+        es7.e().k(es7.u2, new Object[0]);
+    }
+
+    @Override // lw7
+    public final d9d p0(View view, d9d d9dVar) {
+        gu5 g = d9dVar.a.g(647);
+        ow9 ow9Var = this.a;
+        ow9Var.R = g;
+        ow9Var.f.requestLayout();
+        return d9d.b;
     }
 }

@@ -1,39 +1,29 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class zr0 extends kn4 {
-    public final Paint V;
-    public final /* synthetic */ ds0 W;
+public final class zr0 extends ds0 {
+    public final /* synthetic */ es0 w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zr0(ds0 ds0Var, Context context) {
-        super(context, null);
-        this.W = ds0Var;
-        this.V = new Paint();
+    public zr0(es0 es0Var, Context context) {
+        super(es0Var, context);
+        this.w = es0Var;
     }
 
-    @Override // kn4
-    public final int getColumnsCount() {
-        return this.W.d;
-    }
-
-    @Override // kn4
-    public final int getViewType() {
-        setIsSingleCell(false);
-        return 27;
-    }
-
-    @Override // kn4, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int v0 = wtb.v0(wtb.d6, this.W.a0.c);
-        Paint paint = this.V;
-        paint.setColor(v0);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.onDraw(canvas);
+    @Override // ds0, sc9
+    public final void f() {
+        super.f();
+        es0 es0Var = this.w;
+        if (es0Var.r.getVisibility() == 0) {
+            es0Var.x.f();
+        }
+        t8b t8bVar = es0Var.E;
+        if (t8bVar != null) {
+            kbb kbbVar = this.e;
+            t8bVar.e(kbbVar != null && kbbVar.C, true);
+        }
     }
 }

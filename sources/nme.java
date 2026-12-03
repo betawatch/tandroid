@@ -41,7 +41,7 @@ public final class nme extends eud {
             if (z) {
                 return (nme) eudVar;
             }
-            throw new ewd(new pr2().getMessage());
+            throw new ewd(new qr2().getMessage());
         } catch (IOException e) {
             if (e.getCause() instanceof ewd) {
                 throw ((ewd) e.getCause());
@@ -83,7 +83,7 @@ public final class nme extends eud {
             case 6:
                 return (byte) 1;
             default:
-                g7d.b();
+                h7d.b();
             case 7:
                 return null;
         }

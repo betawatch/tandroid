@@ -1,116 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
+import android.view.View;
+import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
-import android.widget.ListAdapter;
-import org.telegram.messenger.beta.R;
+import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class oq extends pb6 implements qq {
-    public CharSequence T;
-    public lq U;
-    public final Rect V;
-    public int W;
-    public final /* synthetic */ rq X;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class oq implements PopupWindow.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oq(rq rqVar, Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, R.attr.spinnerStyle);
-        this.X = rqVar;
-        this.V = new Rect();
-        this.F = rqVar;
-        this.O = true;
-        this.P.setFocusable(true);
-        this.G = new mq(this, (byte) 0);
+    public /* synthetic */ oq(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    @Override // qq
-    public final CharSequence d() {
-        return this.T;
-    }
-
-    @Override // qq
-    public final void i(CharSequence charSequence) {
-        this.T = charSequence;
-    }
-
-    @Override // qq
-    public final void l(int i) {
-        this.W = i;
-    }
-
-    @Override // qq
-    public final void m(int i, int i2) {
-        ViewTreeObserver viewTreeObserver;
-        zp zpVar = this.P;
-        boolean isShowing = zpVar.isShowing();
-        s();
-        zpVar.setInputMethodMode(2);
-        h();
-        wt3 wt3Var = this.c;
-        byte b = 1;
-        wt3Var.setChoiceMode(1);
-        iq.d(wt3Var, i);
-        iq.c(wt3Var, i2);
-        rq rqVar = this.X;
-        int selectedItemPosition = rqVar.getSelectedItemPosition();
-        wt3 wt3Var2 = this.c;
-        byte b2 = 0;
-        if (zpVar.isShowing() && wt3Var2 != null) {
-            wt3Var2.setListSelectionHidden(false);
-            wt3Var2.setSelection(selectedItemPosition);
-            if (wt3Var2.getChoiceMode() != 0) {
-                wt3Var2.setItemChecked(selectedItemPosition, true);
-            }
+    @Override // android.widget.PopupWindow.OnDismissListener
+    public final void onDismiss() {
+        View view;
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                ViewTreeObserver viewTreeObserver = ((pq) obj2).X.getViewTreeObserver();
+                if (viewTreeObserver != null) {
+                    viewTreeObserver.removeGlobalOnLayoutListener((hq) obj);
+                    break;
+                }
+                break;
+            default:
+                dy5 dy5Var = (dy5) obj2;
+                dy5Var.m = null;
+                dy5Var.w((ViewGroup) obj);
+                View view2 = dy5Var.A0;
+                if (view2 != null) {
+                    view2.setPressed(false);
+                    dy5Var.A0 = null;
+                }
+                if (dy5Var.z0 != null && (view = dy5Var.f) != null) {
+                    view.setOnTouchListener(null);
+                }
+                dy5Var.z0 = null;
+                dy5Var.Q();
+                Runnable runnable = dy5Var.p;
+                if (runnable != null) {
+                    runnable.run();
+                    dy5Var.p = null;
+                    break;
+                }
+                break;
         }
-        if (isShowing || (viewTreeObserver = rqVar.getViewTreeObserver()) == null) {
-            return;
-        }
-        gq gqVar = new gq(this, b);
-        viewTreeObserver.addOnGlobalLayoutListener(gqVar);
-        zpVar.setOnDismissListener(new nq(this, gqVar, b2));
-    }
-
-    @Override // pb6, qq
-    public final void p(ListAdapter listAdapter) {
-        super.p(listAdapter);
-        this.U = (lq) listAdapter;
-    }
-
-    public final void s() {
-        int i;
-        zp zpVar = this.P;
-        Drawable background = zpVar.getBackground();
-        rq rqVar = this.X;
-        Rect rect = rqVar.n;
-        if (background != null) {
-            background.getPadding(rect);
-            i = gpc.a(rqVar) ? rect.right : -rect.left;
-        } else {
-            i = 0;
-            rect.right = 0;
-            rect.left = 0;
-        }
-        int paddingLeft = rqVar.getPaddingLeft();
-        int paddingRight = rqVar.getPaddingRight();
-        int width = rqVar.getWidth();
-        int i2 = rqVar.h;
-        if (i2 == -2) {
-            int a = rqVar.a(this.U, zpVar.getBackground());
-            int i3 = (rqVar.getContext().getResources().getDisplayMetrics().widthPixels - rect.left) - rect.right;
-            if (a > i3) {
-                a = i3;
-            }
-            r(Math.max(a, (width - paddingLeft) - paddingRight));
-        } else if (i2 == -1) {
-            r((width - paddingLeft) - paddingRight);
-        } else {
-            r(i2);
-        }
-        this.f = gpc.a(rqVar) ? (((width - paddingRight) - this.e) - this.W) + i : paddingLeft + this.W + i;
     }
 }

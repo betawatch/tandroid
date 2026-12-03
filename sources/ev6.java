@@ -1,31 +1,37 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ev6 implements pic {
+public final /* synthetic */ class ev6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gw6 b;
-    public final /* synthetic */ TLRPC.StickerSet c;
+    public final /* synthetic */ fw6 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ String d;
 
-    public /* synthetic */ ev6(gw6 gw6Var, TLRPC.StickerSet stickerSet, byte b) {
+    public /* synthetic */ ev6(fw6 fw6Var, ArrayList arrayList, String str, byte b) {
         this.a = b;
-        this.b = gw6Var;
-        this.c = stickerSet;
+        this.b = fw6Var;
+        this.c = arrayList;
+        this.d = str;
     }
 
-    @Override // pic
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        TLRPC.StickerSet stickerSet = this.c;
-        gw6 gw6Var = this.b;
+        String str = this.d;
+        ArrayList arrayList = this.c;
+        fw6 fw6Var = this.b;
         switch (b) {
             case 0:
-                gw6Var.h1(stickerSet.id, false);
+                pl.e3(new ev6(fw6Var, arrayList, str, (byte) 2));
+                break;
+            case 1:
+                fw6Var.b(str, arrayList);
                 break;
             default:
-                gw6Var.i1(stickerSet.id, false);
+                fw6Var.b(str, arrayList);
                 break;
         }
     }

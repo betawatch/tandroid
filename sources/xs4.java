@@ -1,23 +1,54 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.lang.reflect.InvocationTargetException;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class xs4 implements Parcelable {
-    public static final Parcelable.Creator<xs4> CREATOR = new e41((byte) 18);
-    public String a;
-    public int b;
+public final class xs4 {
+    public static final lra b = new lra(0);
+    public final /* synthetic */ dt4 a;
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    public xs4(dt4 dt4Var) {
+        this.a = dt4Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        parcel.writeInt(this.b);
+    public static Class b(ClassLoader classLoader, String str) {
+        lra lraVar = b;
+        lra lraVar2 = (lra) lraVar.get(classLoader);
+        if (lraVar2 == null) {
+            lraVar2 = new lra(0);
+            lraVar.put(classLoader, lraVar2);
+        }
+        Class cls = (Class) lraVar2.get(str);
+        if (cls != null) {
+            return cls;
+        }
+        Class<?> cls2 = Class.forName(str, false, classLoader);
+        lraVar2.put(str, cls2);
+        return cls2;
+    }
+
+    public static Class c(ClassLoader classLoader, String str) {
+        try {
+            return b(classLoader, str);
+        } catch (ClassCastException e) {
+            throw new qr2(en4.x("Unable to instantiate fragment ", str, ": make sure class is a valid subclass of Fragment"), e);
+        } catch (ClassNotFoundException e2) {
+            throw new qr2(en4.x("Unable to instantiate fragment ", str, ": make sure class name exists"), e2);
+        }
+    }
+
+    public final as4 a(String str) {
+        try {
+            return (as4) c(this.a.w.b.getClassLoader(), str).getConstructor(null).newInstance(null);
+        } catch (IllegalAccessException e) {
+            throw new qr2(en4.x("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e);
+        } catch (InstantiationException e2) {
+            throw new qr2(en4.x("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e2);
+        } catch (NoSuchMethodException e3) {
+            throw new qr2(en4.x("Unable to instantiate fragment ", str, ": could not find Fragment constructor"), e3);
+        } catch (InvocationTargetException e4) {
+            throw new qr2(en4.x("Unable to instantiate fragment ", str, ": calling Fragment constructor caused an exception"), e4);
+        }
     }
 }

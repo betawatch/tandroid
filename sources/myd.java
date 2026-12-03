@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class myd {
     public final /* synthetic */ byte a;
@@ -15,15 +15,15 @@ public final class myd {
         boolean z = false;
         switch (b) {
             case 5:
-                xs9 xs9Var = new xs9((byte) 29, z);
-                this.c = xs9Var;
-                this.d = xs9Var;
+                ys9 ys9Var = new ys9((byte) 29, z);
+                this.c = ys9Var;
+                this.d = ys9Var;
                 this.b = str;
                 break;
             default:
-                xs9 xs9Var2 = new xs9((byte) 27, z);
-                this.c = xs9Var2;
-                this.d = xs9Var2;
+                ys9 ys9Var2 = new ys9((byte) 27, z);
+                this.c = ys9Var2;
+                this.d = ys9Var2;
                 this.b = str;
                 break;
         }
@@ -36,11 +36,11 @@ public final class myd {
                 StringBuilder sb = new StringBuilder(32);
                 sb.append((String) this.b);
                 sb.append('{');
-                xs9 xs9Var = (xs9) ((xs9) this.c).d;
-                while (xs9Var != null) {
-                    Object obj = xs9Var.c;
+                ys9 ys9Var = (ys9) ((ys9) this.c).d;
+                while (ys9Var != null) {
+                    Object obj = ys9Var.c;
                     sb.append(str);
-                    String str2 = (String) xs9Var.b;
+                    String str2 = (String) ys9Var.b;
                     if (str2 != null) {
                         sb.append(str2);
                         sb.append('=');
@@ -50,7 +50,7 @@ public final class myd {
                     } else {
                         sb.append((CharSequence) Arrays.deepToString(new Object[]{obj}), 1, r5.length() - 1);
                     }
-                    xs9Var = (xs9) xs9Var.d;
+                    ys9Var = (ys9) ys9Var.d;
                     str = ", ";
                 }
                 sb.append('}');
@@ -59,11 +59,11 @@ public final class myd {
                 StringBuilder sb2 = new StringBuilder(32);
                 sb2.append((String) this.b);
                 sb2.append('{');
-                xs9 xs9Var2 = (xs9) ((xs9) this.c).d;
-                while (xs9Var2 != null) {
-                    Object obj2 = xs9Var2.c;
+                ys9 ys9Var2 = (ys9) ((ys9) this.c).d;
+                while (ys9Var2 != null) {
+                    Object obj2 = ys9Var2.c;
                     sb2.append(str);
-                    String str3 = (String) xs9Var2.b;
+                    String str3 = (String) ys9Var2.b;
                     if (str3 != null) {
                         sb2.append(str3);
                         sb2.append('=');
@@ -73,7 +73,7 @@ public final class myd {
                     } else {
                         sb2.append((CharSequence) Arrays.deepToString(new Object[]{obj2}), 1, r5.length() - 1);
                     }
-                    xs9Var2 = (xs9) xs9Var2.d;
+                    ys9Var2 = (ys9) ys9Var2.d;
                     str = ", ";
                 }
                 sb2.append('}');

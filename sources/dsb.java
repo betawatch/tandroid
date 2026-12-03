@@ -1,11 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class dsb {
-    public final String a;
+import android.graphics.Path;
 
-    public dsb(String str) {
-        this.a = str;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public class dsb extends Path {
+    public float a;
+
+    private dsb() {
+        this.a = 0.0f;
+    }
+
+    @Override // android.graphics.Path
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
+        }
+    }
+
+    @Override // android.graphics.Path
+    public final void reset() {
+        super.reset();
+        this.a = 0.0f;
+    }
+
+    public /* synthetic */ dsb(int i) {
+        this();
     }
 }

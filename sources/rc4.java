@@ -1,22 +1,43 @@
 // default package
 
-import android.os.SystemClock;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class rc4 implements ar4 {
-    @Override // ar4
-    public final void a() {
-        vc4.b = SystemClock.elapsedRealtime();
+public final /* synthetic */ class rc4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ rc4(int[] iArr, int i) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.b = iArr;
     }
 
-    @Override // ar4
-    public final void b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = vc4.b;
-        if (j != 0 && elapsedRealtime - j > 300000) {
-            vc4.c = elapsedRealtime;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                wc4.j.i(i, iArr[0], 0, false);
+                break;
+            case 1:
+                pl.e3(new rc4((byte) 2, i, iArr));
+                break;
+            default:
+                int i2 = iArr[0];
+                if (i2 != 0) {
+                    wc4.a(wc4.j.i(i, i2, 0, false));
+                    break;
+                }
+                break;
         }
-        vc4.b = 0L;
+    }
+
+    public /* synthetic */ rc4(byte b, int i, int[] iArr) {
+        this.a = b;
+        this.b = iArr;
+        this.c = i;
     }
 }

@@ -1,12 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.net.Uri;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class pw6 {
-    public long a;
-    public long b = Long.MIN_VALUE;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
+    public static final String b;
+    public final Uri a;
+
+    static {
+        String str = hic.a;
+        b = "0";
+    }
+
+    public pw6(gj4 gj4Var) {
+        this.a = (Uri) gj4Var.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            return (obj instanceof pw6) && this.a.equals(((pw6) obj).a);
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() * 31;
+    }
 }

@@ -1,65 +1,54 @@
 // default package
 
-import android.app.Dialog;
 import android.content.Context;
-import android.os.Build;
-import android.view.ViewGroup;
-import android.view.Window;
+import android.view.View;
 import android.view.WindowManager;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class m21 extends Dialog {
-    public final l21 a;
-    public final WindowManager.LayoutParams b;
+public final class m21 extends FrameLayout {
+    public final /* synthetic */ n21 a;
 
-    public m21(Context context, nz nzVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m21(n21 n21Var, Context context) {
         super(context);
-        ol.T(getWindow());
-        l21 l21Var = new l21(this, context);
-        this.a = l21Var;
-        setContentView(l21Var, new ViewGroup.LayoutParams(-1, -1));
-        ah0 ah0Var = new ah0(this, (byte) 18);
-        WeakHashMap weakHashMap = jnc.a;
-        bnc.i(l21Var, ah0Var);
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30) {
-            l21Var.setSystemUiVisibility(1792);
-        } else {
-            l21Var.setSystemUiVisibility(1280);
-        }
-        l21Var.setTag(R.id.bulletin_delegate_tag, new sy(nzVar, (byte) 3));
+        this.a = n21Var;
+    }
+
+    @Override // android.view.ViewGroup
+    public final void addView(View view) {
+        super.addView(view);
+        this.a.show();
+    }
+
+    public WindowManager.LayoutParams getLayout() {
+        return this.a.b;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewManager
+    public final void removeView(View view) {
+        n21 n21Var = this.a;
+        super.removeView(view);
         try {
-            Window window = getWindow();
-            window.setWindowAnimations(R.style.DialogNoAnimation);
-            window.setBackgroundDrawable(null);
-            WindowManager.LayoutParams attributes = window.getAttributes();
-            this.b = attributes;
-            attributes.width = -1;
-            attributes.height = -1;
-            attributes.gravity = 51;
-            attributes.dimAmount = 0.0f;
-            attributes.format = -3;
-            attributes.flags = ((attributes.flags & (-3)) | (-1946091240)) & (-1025);
-            if (i >= 28) {
-                attributes.layoutInDisplayCutoutMode = 1;
-            }
-            window.setAttributes(attributes);
-            ol.j3(this, ol.B(wtb.w0(null, wtb.a7, false)) > 0.721f);
+            n21Var.dismiss();
         } catch (Exception unused) {
         }
+        u31.h(n21Var.a);
     }
 
-    public static l21 a(Context context) {
-        return new m21(context, null).a;
-    }
-
-    @Override // android.app.Dialog
-    public final void show() {
-        if (ol.L1(getContext())) {
-            super.show();
+    public void setTouchable(boolean z) {
+        n21 n21Var = this.a;
+        WindowManager.LayoutParams layoutParams = n21Var.b;
+        if (layoutParams == null) {
+            return;
         }
+        int i = layoutParams.flags;
+        if (z) {
+            layoutParams.flags = i & (-17);
+        } else {
+            layoutParams.flags = i | 16;
+        }
+        n21Var.getWindow().setAttributes(layoutParams);
     }
 }

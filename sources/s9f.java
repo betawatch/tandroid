@@ -8,7 +8,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class s9f {
     public static volatile File a;
@@ -34,7 +34,7 @@ public abstract class s9f {
         try {
             bitmap = BitmapFactory.decodeFile(a2.getAbsolutePath());
         } catch (Throwable th) {
-            ue4.g(th, true);
+            ve4.g(th, true);
         }
         if (bitmap == null) {
             a2.delete();
@@ -43,9 +43,9 @@ public abstract class s9f {
     }
 
     public static String c(long j) {
-        StringBuilder o = np8.o(j, "photo_", "_w");
-        ConcurrentHashMap concurrentHashMap = z1d.a;
-        Point point = ol.q;
+        StringBuilder o = op8.o(j, "photo_", "_w");
+        ConcurrentHashMap concurrentHashMap = a2d.a;
+        Point point = pl.q;
         o.append(Math.min(1440, Math.min(point.x, point.y)));
         return o.toString();
     }
@@ -56,7 +56,7 @@ public abstract class s9f {
         }
         File a2 = a(str);
         File parentFile = a2.getParentFile();
-        StringBuilder l = z00.l(str, ".");
+        StringBuilder l = a10.l(str, ".");
         l.append(Thread.currentThread().getId());
         l.append(".tmp");
         File file = new File(parentFile, l.toString());

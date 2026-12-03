@@ -1,75 +1,215 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewParent;
+import android.webkit.CookieManager;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.widget.FrameLayout;
+import java.net.URLEncoder;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class a6d {
-    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
-    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
-    public final c38 a = new c38();
-    public final StringBuilder b = new StringBuilder();
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class a6d extends e {
+    public WebView a;
+    public r7 b;
+    public uy2 c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String h;
+    public final u87 n;
+    public final String r;
+    public ppa s;
 
-    public static String a(c38 c38Var, StringBuilder sb) {
-        boolean z = false;
-        sb.setLength(0);
-        int i = c38Var.b;
-        int i2 = c38Var.c;
-        while (i < i2 && !z) {
-            char c2 = (char) c38Var.a[i];
-            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && !((c2 >= '0' && c2 <= '9') || c2 == '#' || c2 == '-' || c2 == '.' || c2 == '_'))) {
-                z = true;
-            } else {
-                i++;
-                sb.append(c2);
-            }
-        }
-        c38Var.O(i - c38Var.b);
-        return sb.toString();
+    public a6d(String str, String str2, String str3, String str4, u87 u87Var) {
+        super(null);
+        this.s = new ppa((Object) this, (byte) 19);
+        this.d = str;
+        this.e = str2;
+        this.f = str3;
+        this.n = u87Var;
+        this.r = str4;
+        StringBuilder sb = new StringBuilder("https://");
+        sb.append(ah7.s1(this.currentAccount).P2);
+        sb.append("/");
+        sb.append(str2);
+        sb.append(TextUtils.isEmpty(str4) ? "" : a10.i("?game=", str4));
+        this.h = sb.toString();
     }
 
-    public static String b(c38 c38Var, StringBuilder sb) {
-        c(c38Var);
-        if (c38Var.a() == 0) {
-            return null;
-        }
-        String a = a(c38Var, sb);
-        return !a.isEmpty() ? a : String.valueOf((char) c38Var.A());
-    }
-
-    public static void c(c38 c38Var) {
-        while (true) {
-            for (boolean z = true; c38Var.a() > 0 && z; z = false) {
-                int i = c38Var.b;
-                byte[] bArr = c38Var.a;
-                byte b = bArr[i];
-                char c2 = (char) b;
-                if (c2 == '\t' || c2 == '\n' || c2 == '\f' || c2 == '\r' || c2 == ' ') {
-                    c38Var.O(1);
-                } else {
-                    int i2 = c38Var.c;
-                    int i3 = i + 2;
-                    if (i3 <= i2) {
-                        int i4 = i + 1;
-                        if (b == 47 && bArr[i4] == 42) {
-                            while (true) {
-                                int i5 = i3 + 1;
-                                if (i5 >= i2) {
-                                    break;
-                                }
-                                if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
-                                    i3 += 2;
-                                    i2 = i3;
-                                } else {
-                                    i3 = i5;
-                                }
-                            }
-                            c38Var.O(i2 - c38Var.b);
-                        }
-                    }
+    public static void a0(String str, u87 u87Var, Activity activity, String str2, String str3) {
+        String str4;
+        try {
+            SharedPreferences sharedPreferences = a.b.getSharedPreferences("botshare", 0);
+            String string = sharedPreferences.getString(String.valueOf(u87Var.f1()), null);
+            StringBuilder sb = new StringBuilder(string != null ? string : "");
+            StringBuilder sb2 = new StringBuilder("tgShareScoreUrl=" + URLEncoder.encode("tgb://share_game_score?hash=", "UTF-8"));
+            if (string == null) {
+                char[] cArr = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
+                for (int i = 0; i < 20; i++) {
+                    sb.append(cArr[Utilities.b.nextInt(52)]);
                 }
             }
+            sb2.append((CharSequence) sb);
+            int indexOf = str.indexOf(35);
+            if (indexOf < 0) {
+                str4 = str + "#" + ((Object) sb2);
+            } else {
+                String substring = str.substring(indexOf + 1);
+                if (substring.indexOf(61) >= 0 || substring.indexOf(63) >= 0) {
+                    str4 = str + "&" + ((Object) sb2);
+                } else if (substring.length() > 0) {
+                    str4 = str + "?" + ((Object) sb2);
+                } else {
+                    str4 = str + ((Object) sb2);
+                }
+            }
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            edit.putInt(((Object) sb) + "_date", (int) (System.currentTimeMillis() / 1000));
+            SerializedData serializedData = new SerializedData(u87Var.k.getObjectSize());
+            u87Var.k.serializeToStream(serializedData);
+            edit.putString(((Object) sb) + "_m", Utilities.f(serializedData.toByteArray()));
+            String str5 = ((Object) sb) + "_link";
+            StringBuilder sb3 = new StringBuilder();
+            sb3.append("https://");
+            sb3.append(ah7.s1(u87Var.K1).P2);
+            sb3.append("/");
+            sb3.append(str3);
+            sb3.append(TextUtils.isEmpty(str2) ? "" : "?game=" + str2);
+            edit.putString(str5, sb3.toString());
+            edit.commit();
+            l11.q(activity, str4, false);
+            serializedData.cleanup();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(wtb.I7));
+        hashSet.add(Integer.valueOf(wtb.H7));
+        hashSet.add(Integer.valueOf(wtb.d6));
+        hashSet.add(Integer.valueOf(wtb.E7));
+        hashSet.add(Integer.valueOf(wtb.D7));
+        hashSet.add(Integer.valueOf(wtb.t8));
+        hashSet.add(Integer.valueOf(wtb.A8));
+        hashSet.add(Integer.valueOf(wtb.v8));
+        hashSet.add(Integer.valueOf(wtb.s8));
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setActionBarMenuOnItemClick(new y5d(this));
+        r6 w = this.actionBar.w();
+        this.b = w.g(1, R.drawable.share, pl.M(54.0f));
+        w.a(0, R.drawable.ic_ab_other).e(2, R.drawable.msg_openin, qf6.M0(2131747510, null));
+        this.actionBar.setTitle(this.f);
+        this.actionBar.setSubtitle("@" + this.e);
+        uy2 uy2Var = new uy2(context, 1);
+        this.c = uy2Var;
+        this.b.addView(uy2Var, sye.c(-1.0f, -1));
+        this.c.setAlpha(0.0f);
+        this.c.setScaleX(0.1f);
+        this.c.setScaleY(0.1f);
+        this.c.setVisibility(4);
+        pl.u(context, true);
+        WebView webView = new WebView(context);
+        this.a = webView;
+        webView.getSettings().setJavaScriptEnabled(true);
+        this.a.getSettings().setDomStorageEnabled(true);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        this.a.setLayerType(2, null);
+        this.a.getSettings().setLayoutAlgorithm(WebSettings.LayoutAlgorithm.TEXT_AUTOSIZING);
+        this.a.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        this.a.getSettings().setMixedContentMode(0);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(this.a, true);
+        this.a.addJavascriptInterface(new z5d(this), "TelegramWebviewProxy");
+        this.a.setWebViewClient(new fv(this, (byte) 4));
+        frameLayout.addView(this.a, sye.c(-1.0f, -1));
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new wub(this.actionBar, TLObject.FLAG_31, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, wtb.G8));
+        arrayList.add(new wub(this.actionBar, TLObject.FLAG_30, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, wtb.E8));
+        arrayList.add(new wub(this.actionBar, 1073741832, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, wtb.F8));
+        return arrayList;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        pl.u(getParentActivity(), false);
+        pl.r(this.s);
+        this.a.setLayerType(0, null);
+        this.s = null;
+        try {
+            ViewParent parent = this.a.getParent();
+            if (parent != null) {
+                ((FrameLayout) parent).removeView(this.a);
+            }
+            this.a.stopLoading();
+            this.a.loadUrl("about:blank");
+            this.a.destroy();
+            this.a = null;
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        pl.r(this.s);
+        this.s.run();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        try {
+            org.telegram.ui.ActionBar.a aVar = this.actionBar;
+            if (aVar != null) {
+                aVar.M(wtb.w0(null, wtb.G8, false), false);
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        WebView webView;
+        if (!z || z2 || (webView = this.a) == null) {
             return;
         }
+        webView.loadUrl(this.d);
     }
 }

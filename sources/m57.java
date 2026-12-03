@@ -1,110 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class m57 extends LinearLayout implements otb {
-    public ShapeDrawable a;
-    public final rtb b;
-    public final af0 c;
-    public final oc0 d;
-    public final TextView e;
-    public final TextView f;
+public final class m57 implements Runnable {
+    public final /* synthetic */ TLRPC.Chat a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ bm6 e;
+    public final /* synthetic */ ah7 f;
+    public final /* synthetic */ q57 h;
 
-    public m57(rtb rtbVar, Context context, boolean z) {
-        super(context);
-        this.d = new oc0((rtb) null);
-        this.b = rtbVar;
-        setOrientation(0);
-        af0 af0Var = new af0(context);
-        this.c = af0Var;
-        af0Var.setRoundRadius(ol.M(28.0f));
-        addView(af0Var, sye.t(28, 28, 19, 12, 0, 12, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, sye.t(-1, -2, 55, 0, 4, 12, 4));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 15.0f);
-        int i = wtb.G6;
-        uub.X(textView, i, rtbVar);
-        linearLayout.addView(textView, sye.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.f = textView2;
-        textView2.setTextSize(1, 13.0f);
-        uub.Y(textView2, z ? uub.K(0.5f, i) : uub.M(wtb.z6), rtbVar);
-        linearLayout.addView(textView2, sye.o(-1, -2));
+    public m57(q57 q57Var, TLRPC.Chat chat, String str, long j, ArrayList arrayList, bm6 bm6Var, ah7 ah7Var) {
+        this.h = q57Var;
+        this.a = chat;
+        this.b = str;
+        this.c = j;
+        this.d = arrayList;
+        this.e = bm6Var;
+        this.f = ah7Var;
     }
 
-    public final void a(int i, String str, TLRPC.Chat chat) {
-        if (str == null) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        q57 q57Var = this.h;
+        if (q57Var.F != this) {
             return;
         }
-        TextView textView = this.f;
-        TextView textView2 = this.e;
-        af0 af0Var = this.c;
-        if (i == 0) {
-            ShapeDrawable b0 = wtb.b0(ol.M(28.0f), wtb.v0(wtb.Fi, this.b));
-            this.a = b0;
-            po2 po2Var = new po2(b0, getContext().getResources().getDrawable(R.drawable.menu_hashtag).mutate());
-            po2Var.s = ol.M(-0.66f);
-            po2Var.w = 0;
-            int M = ol.M(20.0f);
-            int M2 = ol.M(20.0f);
-            po2Var.e = M;
-            po2Var.f = M2;
-            af0Var.setImageDrawable(po2Var);
-            textView2.setText(of6.a0(null, null, 2131749090, str));
-            textView.setText(of6.M0(2131749091, null));
-            return;
+        TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
+        tL_channels_getParticipants.channel = ah7.i1(this.a);
+        tL_channels_getParticipants.limit = 20;
+        tL_channels_getParticipants.offset = 0;
+        TLRPC.TL_channelParticipantsMentions tL_channelParticipantsMentions = new TLRPC.TL_channelParticipantsMentions();
+        int i = tL_channelParticipantsMentions.flags;
+        tL_channelParticipantsMentions.flags = i | 1;
+        tL_channelParticipantsMentions.q = this.b;
+        long j = this.c;
+        if (j != 0) {
+            tL_channelParticipantsMentions.flags = i | 3;
+            tL_channelParticipantsMentions.top_msg_id = (int) j;
         }
-        oc0 oc0Var = this.d;
-        oc0Var.p(chat);
-        af0Var.g(chat, oc0Var);
-        StringBuilder l = z00.l(str, "@");
-        l.append(ne2.K(chat, false));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(of6.a0(null, null, 2131749088, l.toString()));
-        spannableStringBuilder.append((CharSequence) "  d");
-        ei4 ei4Var = new ei4(8);
-        ei4Var.f = wtb.w0(null, wtb.Ck, false);
-        ei4Var.n = false;
-        spannableStringBuilder.setSpan(ei4Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-        textView2.setText(spannableStringBuilder);
-        textView.setText(of6.M0(2131749089, null));
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // otb
-    public final void updateColors() {
-        try {
-            ShapeDrawable shapeDrawable = this.a;
-            if (shapeDrawable != null) {
-                wtb.A1(wtb.v0(wtb.Fi, this.b), shapeDrawable);
-                af0 af0Var = this.c;
-                if (af0Var != null) {
-                    af0Var.invalidate();
-                }
-            }
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
-    }
-
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
+        tL_channels_getParticipants.filter = tL_channelParticipantsMentions;
+        int i2 = q57Var.j0 + 1;
+        q57Var.j0 = i2;
+        q57Var.k0 = ConnectionsManager.getInstance(q57Var.f).sendRequest(tL_channels_getParticipants, new dv0((Object) this, i2, (Object) this.d, (Object) this.e, (Object) this.f, (byte) 8));
     }
 }

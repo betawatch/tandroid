@@ -1,42 +1,83 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j22 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k22 b;
+public final class j22 implements ie8 {
+    public boolean a;
+    public final /* synthetic */ HashMap b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ x22 d;
 
-    public /* synthetic */ j22(k22 k22Var, byte b) {
-        this.a = b;
-        this.b = k22Var;
+    public j22(x22 x22Var, HashMap hashMap, ArrayList arrayList) {
+        this.d = x22Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
-    public final void a(Canvas canvas, RectF rectF) {
-        byte b = this.a;
-        k22 k22Var = this.b;
-        switch (b) {
-            case 0:
-                k22Var.g(canvas, rectF);
-                break;
-            case 1:
-                lc9 lc9Var = (lc9) k22Var.y;
-                int width = lc9Var.getWidth();
-                int height = lc9Var.getHeight();
-                if ((lc9Var.getParent() instanceof ViewGroup) && ((ViewGroup) lc9Var.getParent()).getClipChildren()) {
-                    canvas.clipRect(0, 0, width, height);
-                }
-                if (lc9Var.getClipToPadding()) {
-                    canvas.clipRect(lc9Var.getPaddingLeft(), lc9Var.getPaddingTop(), width - lc9Var.getPaddingRight(), height - lc9Var.getPaddingBottom());
-                }
-                lc9Var.e(canvas, rectF);
-                break;
-            default:
-                k22Var.f(canvas, rectF);
-                break;
+    @Override // ie8
+    public final boolean d() {
+        return true;
+    }
+
+    @Override // ie8
+    public final void s(int i, boolean z, boolean z2) {
+        if (z) {
+            return;
         }
+        HashMap hashMap = this.b;
+        if (hashMap.isEmpty() || this.a) {
+            return;
+        }
+        this.a = true;
+        ArrayList arrayList = new ArrayList();
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList2 = this.c;
+            if (i2 >= arrayList2.size()) {
+                ((cw1) this.d.k1).v6(i, arrayList, z2);
+                return;
+            }
+            Object obj = hashMap.get(arrayList2.get(i2));
+            cda cdaVar = new cda();
+            arrayList.add(cdaVar);
+            qs6 qs6Var = (qs6) obj;
+            String str = qs6Var.h;
+            if (str != null) {
+                cdaVar.c = str;
+            } else {
+                cdaVar.l = qs6Var;
+            }
+            cdaVar.e = qs6Var.c;
+            cdaVar.k = qs6Var.s;
+            CharSequence charSequence = qs6Var.I;
+            cdaVar.d = charSequence != null ? charSequence.toString() : null;
+            cdaVar.i = qs6Var.n;
+            cdaVar.j = qs6Var.r;
+            cdaVar.h = qs6Var.x;
+            TLRPC.BotInlineResult botInlineResult = qs6Var.N;
+            if (botInlineResult != null && qs6Var.H) {
+                cdaVar.m = botInlineResult;
+                cdaVar.n = qs6Var.O;
+            }
+            System.currentTimeMillis();
+            i2++;
+        }
+    }
+
+    @Override // ie8
+    public final void b() {
+    }
+
+    @Override // ie8
+    public final void j(Editable editable) {
+    }
+
+    @Override // ie8
+    public final void q() {
     }
 }

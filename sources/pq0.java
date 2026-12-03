@@ -1,15 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
 public final class pq0 {
     public final long a;
-    public final long b;
-    public final int c;
+    public final int b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public Runnable f;
+    public TLRPC.TL_textWithEntities g;
+    public u87 h;
 
-    public pq0(long j, int i, long j2) {
+    public pq0(long j, int i) {
         this.a = j;
-        this.b = j2;
-        this.c = i;
+        this.b = i;
     }
 }

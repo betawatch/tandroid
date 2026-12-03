@@ -1,42 +1,100 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class ba8 extends po2 {
-    public final /* synthetic */ byte E;
+public final class ba8 extends qd6 {
+    public final /* synthetic */ hib i0;
+    public final /* synthetic */ ob8 j0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ba8(Drawable drawable, Drawable drawable2, int i, int i2) {
-        super(drawable, drawable2, i, i2);
-        this.E = (byte) 3;
+    public ba8(ob8 ob8Var, Context context, hib hibVar, whb whbVar, View view, FrameLayout frameLayout, hib hibVar2) {
+        super(context, hibVar, whbVar, view, frameLayout);
+        this.j0 = ob8Var;
+        this.i0 = hibVar2;
     }
 
-    @Override // po2, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.E;
+    @Override // qd6
+    public final void g(long j) {
+        zz7 zz7Var = this.j0.S1;
+        if (zz7Var != null) {
+            ArrayList arrayList = zz7Var.h;
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (((yz7) arrayList.get(i)).a == j) {
+                    ((yz7) arrayList.get(i)).h = true;
+                }
+            }
+        }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ba8(Drawable drawable, Drawable drawable2, byte b) {
-        super(drawable, drawable2);
-        this.E = b;
+    @Override // qd6
+    public final TLRPC.Peer getDefaultSendAs() {
+        yd6 yd6Var = this.i0.B0;
+        if (yd6Var != null) {
+            return yd6Var.l();
+        }
+        return null;
     }
 
-    private final void a(ColorFilter colorFilter) {
+    @Override // qd6
+    public final void h(int i, int i2, long j) {
+        zz7 zz7Var = this.j0.S1;
+        if (zz7Var == null) {
+            return;
+        }
+        int i3 = zz7Var.a;
+        ArrayList arrayList = zz7Var.h;
+        arrayList.add(new yz7(zz7Var, zz7Var, i3, j, i2, arrayList.size() < 5));
+        zz7Var.invalidate();
     }
 
-    private final void b(ColorFilter colorFilter) {
+    @Override // qd6
+    public final void i() {
+        ob8 ob8Var = this.j0;
+        ob8Var.T1.setCount((int) getStarsCount());
+        ob8Var.T1.setFilled(this.a0 != null);
     }
 
-    private final void c(ColorFilter colorFilter) {
+    @Override // qd6
+    public final void p(boolean z, boolean z2) {
+        if (!z2 || this.g0 != z) {
+            this.g0 = z;
+            ValueAnimator valueAnimator = this.f0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.f0 = null;
+            }
+            su suVar = this.c;
+            suVar.invalidate();
+            if (z2) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(suVar.getAlpha(), z ? 0.0f : 1.0f);
+                this.f0 = ofFloat;
+                ofFloat.addUpdateListener(new yh4((Object) this, (byte) 23));
+                this.f0.addListener(new ai4((byte) 11, this, z));
+                this.f0.setDuration(420L);
+                this.f0.setInterpolator(k63.h);
+                this.f0.start();
+            } else {
+                this.a.setAlpha(z ? 0.0f : 0.5f);
+                suVar.setAlpha(z ? 0.0f : 1.0f);
+            }
+            invalidate();
+        }
+        to2 to2Var = this.j0.R1;
+        if (to2Var != null) {
+            to2Var.a(z, z2);
+        }
     }
 
-    private final void d(ColorFilter colorFilter) {
-    }
-
-    private final void e(ColorFilter colorFilter) {
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        this.j0.G0.setVisibility(i);
     }
 }

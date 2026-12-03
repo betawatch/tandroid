@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class MatrixAtom extends Atom {
     public static final int ALIGN = 2;
@@ -85,7 +85,7 @@ public class MatrixAtom extends Atom {
         while (i < length) {
             i2++;
             if (i2 > 100000 || length > 10000) {
-                on0.j("Column specification is too complex");
+                pn0.j("Column specification is too complex");
                 return;
             }
             char charAt = stringBuffer.charAt(i);

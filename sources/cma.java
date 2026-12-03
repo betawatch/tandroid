@@ -1,37 +1,39 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class cma implements qg5 {
-    public final /* synthetic */ toa a;
+public final class cma extends zc9 {
+    public final /* synthetic */ wla a;
 
-    public cma(toa toaVar) {
-        this.a = toaVar;
+    public cma(wla wlaVar) {
+        this.a = wlaVar;
     }
 
-    @Override // qg5
-    public final void a(rg5 rg5Var, long j) {
-        Bundle bundle = new Bundle();
-        bundle.putLong("chat_id", j);
-        bundle.putBoolean("just_created_chat", true);
-        rg5Var.presentFragment(new bw1(bundle), true);
-        gna gnaVar = this.a.S;
-        e eVar = gnaVar.r.y1;
-        if (gnaVar.n != 0) {
-            eVar.getConnectionsManager().cancelRequest(gnaVar.n, true);
-            gnaVar.n = 0;
+    @Override // zc9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
+        if (!(view instanceof yoa)) {
+            rect.left = 0;
+            rect.top = 0;
+            rect.bottom = 0;
+            rect.right = 0;
+            return;
         }
-        gnaVar.d.clear();
-        gnaVar.e = false;
-        gnaVar.h = false;
-        gnaVar.E(0L);
-        TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(gnaVar.F()));
-        if (X1 != null) {
-            eVar.getMessagesController().e3(X1, eVar.getClassGuid(), true, null);
-        }
+        yoa yoaVar = (yoa) view;
+        wla wlaVar = this.a;
+        wlaVar.n.getClass();
+        int S = RecyclerView.S(yoaVar);
+        int i = wlaVar.r.J;
+        yoaVar.b0 = S < i;
+        int i2 = S % i;
+        yoaVar.W = i2 == 0;
+        yoaVar.a0 = i2 == i - 1;
+        rect.left = 0;
+        rect.top = 0;
+        rect.bottom = 0;
+        rect.right = 0;
     }
 }

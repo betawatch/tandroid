@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class jod {
     public static volatile ArrayList a;
@@ -22,7 +22,7 @@ public abstract class jod {
         return attributeValue == null ? xmlResourceParser.getAttributeValue(null, str) : attributeValue;
     }
 
-    public static eka b(XmlResourceParser xmlResourceParser) {
+    public static fka b(XmlResourceParser xmlResourceParser) {
         String a2 = a(xmlResourceParser, "targetClass");
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
@@ -43,7 +43,7 @@ public abstract class jod {
                         a(xmlResourceParser, "path");
                         a(xmlResourceParser, "pathPattern");
                         a(xmlResourceParser, "pathPrefix");
-                        arrayList.add(new dka(a(xmlResourceParser, "mimeType")));
+                        arrayList.add(new eka(a(xmlResourceParser, "mimeType")));
                     } else if (name.equals("category")) {
                         arrayList2.add(a(xmlResourceParser, "name"));
                     }
@@ -55,11 +55,11 @@ public abstract class jod {
         if (arrayList.isEmpty() || a2 == null || arrayList2.isEmpty()) {
             return null;
         }
-        return new eka((dka[]) arrayList.toArray(new dka[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
+        return new fka((eka[]) arrayList.toArray(new eka[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
     }
 
     public static ArrayList c(Context context) {
-        eka b2;
+        fka b2;
         ArrayList arrayList = new ArrayList();
         Intent intent = new Intent("android.intent.action.MAIN");
         intent.addCategory("android.intent.category.LAUNCHER");
@@ -74,7 +74,7 @@ public abstract class jod {
                     ArrayList arrayList2 = new ArrayList();
                     XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
                     if (loadXmlMetaData == null) {
-                        k32.b(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
+                        l32.b(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
                         return null;
                     }
                     while (true) {

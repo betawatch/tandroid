@@ -1,27 +1,30 @@
 // default package
 
 import android.content.Context;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class qla extends nz8 {
-    public final /* synthetic */ toa W;
+public final class qla extends roa {
+    public final /* synthetic */ uoa H;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qla(toa toaVar, e eVar, Context context, int i, long j, rtb rtbVar, im0 im0Var) {
-        super(eVar, context, i, j, rtbVar, im0Var);
-        this.W = toaVar;
+    public qla(uoa uoaVar, Context context) {
+        super(uoaVar, context, 0, true);
+        this.H = uoaVar;
     }
 
-    @Override // nz8
-    public final void q(boolean z) {
-        toa toaVar = this.W;
-        TextView textView = toaVar.t0;
-        textView.setVisibility(0);
-        textView.animate().alpha(z ? 1.0f : 0.0f).scaleX(z ? 1.0f : 0.4f).scaleY(z ? 1.0f : 0.4f).withEndAction(new q88((byte) 13, (Object) this, z)).start();
-        toaVar.G1(true);
-        toaVar.Q0();
+    @Override // roa, sc9
+    public final void f() {
+        super.f();
+        uoa uoaVar = this.H;
+        pna R = uoaVar.R(9);
+        if (R != null && R.n.getVisibility() == 0) {
+            uoaVar.i0.f();
+        }
+        if (R != null) {
+            lma lmaVar = R.w;
+            qbb qbbVar = this.s;
+            lmaVar.e(qbbVar != null && (qbbVar.k() || (uoaVar.f0() && this.s.g() > 0)), true);
+        }
     }
 }

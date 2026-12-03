@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class blf extends cqf {
     private static final blf zzb;
@@ -21,8 +21,8 @@ public final class blf extends cqf {
             return (byte) 1;
         }
         if (i2 == 2) {
-            jj5 jj5Var = jj5.w;
-            return new zrf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", jj5Var, "zzf", jj5Var});
+            lj5 lj5Var = lj5.w;
+            return new zrf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", lj5Var, "zzf", lj5Var});
         }
         if (i2 == 3) {
             return new blf();

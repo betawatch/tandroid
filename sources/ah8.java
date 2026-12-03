@@ -1,88 +1,39 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import org.telegram.messenger.video.VideoFramesRewinder;
-import org.telegram.messenger.video.VideoPlayerRewinder;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ah8 extends VideoPlayerRewinder {
-    public final /* synthetic */ PhotoViewer a;
+public final class ah8 extends pn4 {
+    public final /* synthetic */ do4 e;
+    public final /* synthetic */ PhotoViewer f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ah8(PhotoViewer photoViewer, VideoFramesRewinder videoFramesRewinder) {
-        super(videoFramesRewinder);
-        this.a = photoViewer;
+    public ah8(PhotoViewer photoViewer, do4 do4Var) {
+        super(false);
+        this.f = photoViewer;
+        this.e = do4Var;
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerRewinder
-    public final void onRewindCanceled() {
-        po4 po4Var;
-        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-        Drawable[] drawableArr = PhotoViewer.e9;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.h1(obtain);
-        photoViewer.A1.d(false);
-        rj8 rj8Var = photoViewer.V8;
-        if (rj8Var == null || (po4Var = rj8Var.e) == null) {
-            return;
-        }
-        po4Var.I.d(false);
+    @Override // d4a
+    public final CharSequence d() {
+        PhotoViewer photoViewer = this.f;
+        int[] iArr = photoViewer.m3;
+        String str = qf6.G(iArr[0], "Minutes", new Object[0]) + ' ' + qf6.G(iArr[1], "Seconds", new Object[0]);
+        int[] iArr2 = photoViewer.n3;
+        return qf6.a0("AccDescrPlayerDuration", null, 2131754801, str, qf6.G(iArr2[0], "Minutes", new Object[0]) + ' ' + qf6.G(iArr2[1], "Seconds", new Object[0]));
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerRewinder
-    public final void onRewindStart(boolean z) {
-        po4 po4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.A1.c(false);
-        boolean z2 = !z;
-        photoViewer.A1.b(z2);
-        photoViewer.A1.d(true);
-        photoViewer.f0.invalidate();
-        rj8 rj8Var = photoViewer.V8;
-        if (rj8Var == null || (po4Var = rj8Var.e) == null) {
-            return;
-        }
-        skc skcVar = po4Var.I;
-        skcVar.c(false);
-        skcVar.b(z2);
-        skcVar.d(true);
-        no4 no4Var = po4Var.q;
-        if (no4Var != null) {
-            no4Var.invalidate();
-        }
-        ho4 ho4Var = po4Var.o;
-        if (ho4Var != null) {
-            ho4Var.invalidate();
-        }
+    @Override // pn4
+    public final float k() {
+        return this.f.q3.c();
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerRewinder
-    public final void updateRewindProgressUi(long j, float f, boolean z) {
-        po4 po4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.A1.e(Math.abs(j));
-        if (z) {
-            photoViewer.q3.h(false, f);
-            photoViewer.r3.invalidate();
-        }
-        rj8 rj8Var = photoViewer.V8;
-        if (rj8Var == null || (po4Var = rj8Var.e) == null) {
-            return;
-        }
-        po4Var.I.e(0L);
-        if (z) {
-            po4Var.L = f;
-            no4 no4Var = po4Var.q;
-            if (no4Var != null) {
-                no4Var.invalidate();
-            }
-            ho4 ho4Var = po4Var.o;
-            if (ho4Var != null) {
-                ho4Var.invalidate();
-            }
-        }
+    @Override // pn4
+    public final void l(float f) {
+        this.e.g(f);
+        PhotoViewer photoViewer = this.f;
+        photoViewer.q3.h(false, f);
+        photoViewer.r3.invalidate();
     }
 }

@@ -1,196 +1,62 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class ryc extends a15 {
-    public boolean A0;
-    public ValueAnimator B0;
-    public TL_wallet.nftItem x0;
-    public dzc y0;
-    public float z0;
+public final class ryc extends bec {
+    public static final /* synthetic */ int b = 0;
 
-    @Override // a15
-    public final void b(xx5 xx5Var, Canvas canvas, float f, float f2, float f3) {
-        if (this.z0 == 1.0f) {
-            super.b(xx5Var, canvas, f, f2, f3);
-            return;
-        }
-        canvas.save();
-        float f4 = this.z0;
-        canvas.scale(f4, f4, f / 2.0f, f2 / 2.0f);
-        super.b(xx5Var, canvas, f, f2, f3);
-        canvas.restore();
+    static {
+        bec.h(new ryc());
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        if (this.z0 == 1.0f) {
-            super.draw(canvas);
-            return;
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        syc sycVar = (syc) view;
+        ezc ezcVar = sycVar.y0;
+        if (ezcVar != null) {
+            ezcVar.h.remove(sycVar);
         }
-        canvas.save();
-        float f = this.z0;
-        canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        dzc dzcVar;
-        float f;
-        float f2;
-        int i;
-        float f3;
-        float f4;
-        boolean drawChild = super.drawChild(canvas, view, j);
-        FrameLayout frameLayout = this.d;
-        if (view == frameLayout && (dzcVar = this.y0) != null) {
-            RectF rectF = dzcVar.I;
-            Paint paint = dzcVar.y;
-            czc czcVar = dzcVar.l1;
-            if (this == dzcVar.m1 && czcVar != null && czcVar.v != null) {
-                paint.setShader(null);
-                paint.setColorFilter(null);
-                float l = Utilities.l(dzcVar.q1.a);
-                float[] E = dzcVar.E(dzcVar.o1 % 2.0f);
-                float f5 = E[0] * l;
-                float f6 = E[1] * l;
-                float f7 = E[2] * l;
-                int left = frameLayout.getLeft();
-                af0 af0Var = this.E;
-                float left2 = af0Var.getLeft() + left + (af0Var.getWidth() / 2.0f);
-                float height = (af0Var.getHeight() / 2.0f) + af0Var.getTop() + frameLayout.getTop();
-                float B = ttb.B(f7, 0.025f, (0.07f * f6) + 1.0f, (af0Var.getWidth() * ds7.K4) / 268.0f);
-                if (f6 <= 0.01f || czcVar.w == null) {
-                    f = 0.01f;
-                } else {
-                    float f8 = ((176.0f * B) / 128.0f) / 2.0f;
-                    float M = (ol.M(2.0f) * f6) + height;
-                    f = 0.01f;
-                    rectF.set(left2 - f8, M - f8, left2 + f8, M + f8);
-                    paint.setColor(-16777216);
-                    paint.setAlpha((int) (60.0f * f6));
-                    canvas.drawBitmap(czcVar.w, (Rect) null, rectF, paint);
-                    paint.setColor(-1);
-                }
-                float l2 = czcVar.u == null ? 0.0f : Utilities.l(1.4f * f6);
-                float M2 = height - (ol.M(5.0f) * f6);
-                float f9 = f6 * (-5.0f);
-                if (l2 < 0.99f) {
-                    paint.setAlpha(ds7.d4);
-                    f3 = M2;
-                    f4 = f9;
-                    f2 = B;
-                    i = 255;
-                    dzcVar.r(canvas, czcVar.v, left2, f3, f2, f5, 1.0f, f4, 0.24f, 0.97f);
-                } else {
-                    f2 = B;
-                    i = 255;
-                    f3 = M2;
-                    f4 = f9;
-                }
-                if (l2 > f) {
-                    paint.setAlpha((int) (l2 * 255.0f));
-                    dzcVar.r(canvas, czcVar.u, left2, f3, f2, f5, 1.0f, f4, 0.24f, 0.97f);
-                }
-                paint.setAlpha(i);
-            }
-        }
-        return drawChild;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void drawableStateChanged() {
-        OvershootInterpolator overshootInterpolator;
-        float f;
-        long j;
-        super.drawableStateChanged();
-        if (isPressed() == this.A0) {
-            return;
-        }
-        boolean isPressed = isPressed();
-        this.A0 = isPressed;
-        if (isPressed) {
-            f = 0.96f;
-            j = 80;
-            overshootInterpolator = null;
-        } else {
-            overshootInterpolator = new OvershootInterpolator(1.5f);
-            f = 1.0f;
-            j = 350;
-        }
-        m(f, j, overshootInterpolator);
-    }
-
-    public final void m(float f, long j, OvershootInterpolator overshootInterpolator) {
-        ValueAnimator valueAnimator = this.B0;
+        ValueAnimator valueAnimator = sycVar.B0;
         if (valueAnimator != null) {
             valueAnimator.cancel();
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.z0, f);
-        this.B0 = ofFloat;
-        ofFloat.addUpdateListener(new s2c(this, (byte) 18));
-        if (overshootInterpolator != null) {
-            this.B0.setInterpolator(overshootInterpolator);
-        }
-        this.B0.setDuration(j);
-        this.B0.start();
-    }
-
-    public final void n(float f) {
-        this.z0 = f;
-        invalidate();
-        if (getParent() instanceof View) {
-            ((View) getParent()).invalidate();
+        sycVar.z0 = 1.0f;
+        sycVar.E.setAlpha(1.0f);
+        sycVar.x0 = (TL_wallet.nftItem) cecVar.H;
+        sycVar.y0 = (ezc) cecVar.I;
+        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
+        savedStarGift.gift = sycVar.x0.gift;
+        sycVar.k(false, true, 0.0f);
+        sycVar.i(savedStarGift, true, false);
+        ezc ezcVar2 = sycVar.y0;
+        if (ezcVar2 != null) {
+            ezcVar2.i(sycVar);
         }
     }
 
-    public final void o() {
-        ValueAnimator valueAnimator = this.B0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (this.z0 == 1.0f) {
-            return;
-        }
-        setScaleX(getScaleX() * this.z0);
-        setScaleY(getScaleY() * this.z0);
-        n(1.0f);
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        syc sycVar = new syc(i, stbVar, context);
+        sycVar.z0 = 1.0f;
+        sycVar.setStateListAnimator(null);
+        sycVar.setWillNotDraw(false);
+        return sycVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        dzc dzcVar = this.y0;
-        if (dzcVar != null) {
-            dzcVar.i(this);
-        }
+    @Override // bec
+    public final boolean e(cec cecVar, cec cecVar2) {
+        return TextUtils.equals(((TL_wallet.nftItem) cecVar.H).address, ((TL_wallet.nftItem) cecVar2.H).address);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        dzc dzcVar = this.y0;
-        if (dzcVar != null) {
-            dzcVar.h.remove(this);
-        }
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        in2.W = getMeasuredHeight();
+    @Override // bec
+    public final boolean f() {
+        return true;
     }
 }

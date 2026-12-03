@@ -1,31 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hgb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nhb b;
+import android.content.DialogInterface;
 
-    public /* synthetic */ hgb(nhb nhbVar, byte b) {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class hgb implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ohb b;
+
+    public /* synthetic */ hgb(ohb ohbVar, byte b) {
         this.a = b;
-        this.b = nhbVar;
+        this.b = ohbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        nhb nhbVar = this.b;
+        ohb ohbVar = this.b;
         switch (b) {
             case 0:
-                nhbVar.j0(false);
-                nhbVar.f2 = null;
-                break;
-            case 1:
-                nhbVar.j0(false);
-                nhbVar.f2 = null;
+                ohbVar.Y0.x(3, false);
+                ohbVar.r0 = null;
                 break;
             default:
-                nhbVar.T();
+                dhb dhbVar = ohbVar.Y0;
+                if (dhbVar != null) {
+                    dhbVar.x(4, false);
+                    break;
+                }
                 break;
         }
     }

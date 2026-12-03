@@ -1,57 +1,101 @@
 // default package
 
-import android.content.ClipData;
+import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.text.Editable;
-import android.text.Selection;
-import android.text.Spanned;
-import android.util.Log;
-import android.view.View;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.TextView;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ssb {
-    public static yx2 a(View view, yx2 yx2Var) {
-        CharSequence coerceToStyledText;
-        if (Log.isLoggable("ReceiveContent", 3)) {
-            Log.d("ReceiveContent", "onReceive: " + yx2Var);
-        }
-        xx2 xx2Var = yx2Var.a;
-        if (xx2Var.f() == 2) {
-            return yx2Var;
-        }
-        ClipData b = xx2Var.b();
-        int a = xx2Var.a();
-        TextView textView = (TextView) view;
-        Editable editable = (Editable) textView.getText();
+public final class ssb implements ActionMode.Callback {
+    public final ActionMode.Callback a;
+    public final TextView b;
+    public Class c;
+    public Method d;
+    public boolean e;
+    public boolean f = false;
+
+    public ssb(ActionMode.Callback callback, TextView textView) {
+        this.a = callback;
+        this.b = textView;
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        return this.a.onActionItemClicked(actionMode, menuItem);
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        return this.a.onCreateActionMode(actionMode, menu);
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        this.a.onDestroyActionMode(actionMode);
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        TextView textView = this.b;
         Context context = textView.getContext();
-        boolean z = false;
-        for (int i = 0; i < b.getItemCount(); i++) {
-            ClipData.Item itemAt = b.getItemAt(i);
-            if ((a & 1) != 0) {
-                coerceToStyledText = itemAt.coerceToText(context);
-                if (coerceToStyledText instanceof Spanned) {
-                    coerceToStyledText = coerceToStyledText.toString();
-                }
-            } else {
-                coerceToStyledText = itemAt.coerceToStyledText(context);
-            }
-            if (coerceToStyledText != null) {
-                if (z) {
-                    editable.insert(Selection.getSelectionEnd(editable), "\n");
-                    editable.insert(Selection.getSelectionEnd(editable), coerceToStyledText);
-                } else {
-                    int selectionStart = Selection.getSelectionStart(editable);
-                    int selectionEnd = Selection.getSelectionEnd(editable);
-                    int max = Math.max(0, Math.min(selectionStart, selectionEnd));
-                    int max2 = Math.max(0, Math.max(selectionStart, selectionEnd));
-                    Selection.setSelection(editable, max2);
-                    editable.replace(max, max2, coerceToStyledText);
-                    z = true;
-                }
+        PackageManager packageManager = context.getPackageManager();
+        boolean z = this.f;
+        Class<?> cls = Integer.TYPE;
+        if (!z) {
+            this.f = true;
+            try {
+                Class<?> cls2 = Class.forName("com.android.internal.view.menu.MenuBuilder");
+                this.c = cls2;
+                this.d = cls2.getDeclaredMethod("removeItemAt", cls);
+                this.e = true;
+            } catch (ClassNotFoundException | NoSuchMethodException unused) {
+                this.c = null;
+                this.d = null;
+                this.e = false;
             }
         }
-        return null;
+        try {
+            Method declaredMethod = (this.e && this.c.isInstance(menu)) ? this.d : menu.getClass().getDeclaredMethod("removeItemAt", cls);
+            for (int size = menu.size() - 1; size >= 0; size--) {
+                MenuItem item = menu.getItem(size);
+                if (item.getIntent() != null && "android.intent.action.PROCESS_TEXT".equals(item.getIntent().getAction())) {
+                    declaredMethod.invoke(menu, Integer.valueOf(size));
+                }
+            }
+            ArrayList arrayList = new ArrayList();
+            if (context instanceof Activity) {
+                for (ResolveInfo resolveInfo : packageManager.queryIntentActivities(new Intent().setAction("android.intent.action.PROCESS_TEXT").setType("text/plain"), 0)) {
+                    if (!context.getPackageName().equals(resolveInfo.activityInfo.packageName)) {
+                        ActivityInfo activityInfo = resolveInfo.activityInfo;
+                        if (activityInfo.exported) {
+                            String str = activityInfo.permission;
+                            if (str != null && context.checkSelfPermission(str) != 0) {
+                            }
+                        }
+                    }
+                    arrayList.add(resolveInfo);
+                }
+            }
+            for (int i = 0; i < arrayList.size(); i++) {
+                ResolveInfo resolveInfo2 = (ResolveInfo) arrayList.get(i);
+                MenuItem add = menu.add(0, 0, i + 100, resolveInfo2.loadLabel(packageManager));
+                Intent putExtra = new Intent().setAction("android.intent.action.PROCESS_TEXT").setType("text/plain").putExtra("android.intent.extra.PROCESS_TEXT_READONLY", !((textView instanceof Editable) && textView.onCheckIsTextEditor() && textView.isEnabled()));
+                ActivityInfo activityInfo2 = resolveInfo2.activityInfo;
+                add.setIntent(putExtra.setClassName(activityInfo2.packageName, activityInfo2.name)).setShowAsAction(1);
+            }
+        } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException unused2) {
+        }
+        return this.a.onPrepareActionMode(actionMode, menu);
     }
 }

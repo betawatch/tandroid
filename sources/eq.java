@@ -1,110 +1,48 @@
 // default package
 
 import android.content.Context;
-import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
+import android.widget.SeekBar;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class eq extends aj2 {
-    public boolean E;
-    public final dq r;
-    public Drawable s;
-    public ColorStateList w;
-    public PorterDuff.Mode x;
-    public boolean y;
+public class eq extends SeekBar {
+    public final fq a;
 
-    public eq(dq dqVar) {
-        super((Object) dqVar, (byte) 1);
-        this.w = null;
-        this.x = null;
-        this.y = false;
-        this.E = false;
-        this.r = dqVar;
+    public eq(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, R.attr.seekBarStyle);
+        ywb.a(getContext(), this);
+        fq fqVar = new fq(this);
+        this.a = fqVar;
+        fqVar.D(attributeSet, R.attr.seekBarStyle);
     }
 
-    @Override // aj2
-    public final void D(AttributeSet attributeSet, int i) {
-        super.D(attributeSet, R.attr.seekBarStyle);
-        dq dqVar = this.r;
-        Context context = dqVar.getContext();
-        int[] iArr = f79.g;
-        xs9 v = xs9.v(context, attributeSet, iArr, R.attr.seekBarStyle);
-        TypedArray typedArray = (TypedArray) v.c;
-        jnc.k(dqVar, dqVar.getContext(), iArr, attributeSet, (TypedArray) v.c, R.attr.seekBarStyle);
-        Drawable p = v.p(0);
-        if (p != null) {
-            dqVar.setThumb(p);
+    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
+    public void drawableStateChanged() {
+        super.drawableStateChanged();
+        fq fqVar = this.a;
+        eq eqVar = fqVar.r;
+        Drawable drawable = fqVar.s;
+        if (drawable != null && drawable.isStateful() && drawable.setState(eqVar.getDrawableState())) {
+            eqVar.invalidateDrawable(drawable);
         }
-        Drawable o = v.o(1);
-        Drawable drawable = this.s;
+    }
+
+    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        Drawable drawable = this.a.s;
         if (drawable != null) {
-            drawable.setCallback(null);
-        }
-        this.s = o;
-        if (o != null) {
-            o.setCallback(dqVar);
-            o.setLayoutDirection(dqVar.getLayoutDirection());
-            if (o.isStateful()) {
-                o.setState(dqVar.getDrawableState());
-            }
-            V();
-        }
-        dqVar.invalidate();
-        if (typedArray.hasValue(3)) {
-            this.x = dt3.b(typedArray.getInt(3, -1), this.x);
-            this.E = true;
-        }
-        if (typedArray.hasValue(2)) {
-            this.w = v.n(2);
-            this.y = true;
-        }
-        v.y();
-        V();
-    }
-
-    public final void V() {
-        Drawable drawable = this.s;
-        if (drawable != null) {
-            if (this.y || this.E) {
-                Drawable mutate = drawable.mutate();
-                this.s = mutate;
-                if (this.y) {
-                    mutate.setTintList(this.w);
-                }
-                if (this.E) {
-                    this.s.setTintMode(this.x);
-                }
-                if (this.s.isStateful()) {
-                    this.s.setState(this.r.getDrawableState());
-                }
-            }
+            drawable.jumpToCurrentState();
         }
     }
 
-    public final void W(Canvas canvas) {
-        if (this.s != null) {
-            int max = this.r.getMax();
-            if (max > 1) {
-                int intrinsicWidth = this.s.getIntrinsicWidth();
-                int intrinsicHeight = this.s.getIntrinsicHeight();
-                int i = intrinsicWidth >= 0 ? intrinsicWidth / 2 : 1;
-                int i2 = intrinsicHeight >= 0 ? intrinsicHeight / 2 : 1;
-                this.s.setBounds(-i, -i2, i, i2);
-                float width = ((r0.getWidth() - r0.getPaddingLeft()) - r0.getPaddingRight()) / max;
-                int save = canvas.save();
-                canvas.translate(r0.getPaddingLeft(), r0.getHeight() / 2);
-                for (int i3 = 0; i3 <= max; i3++) {
-                    this.s.draw(canvas);
-                    canvas.translate(width, 0.0f);
-                }
-                canvas.restoreToCount(save);
-            }
-        }
+    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
+    public final synchronized void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        this.a.W(canvas);
     }
 }

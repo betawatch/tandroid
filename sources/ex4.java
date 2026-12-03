@@ -1,25 +1,31 @@
 // default package
 
-import java.lang.ref.WeakReference;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class ex4 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final pi2 e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final class ex4 implements gx4 {
-    public final /* synthetic */ WeakReference a;
-    public final /* synthetic */ fx4 b;
-
-    public ex4(WeakReference weakReference, fx4 fx4Var) {
-        this.a = weakReference;
-        this.b = fx4Var;
+    public ex4(String str, String str2, String str3, String str4, pi2 pi2Var) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = pi2Var;
     }
 
-    @Override // gx4
-    public final void a(dx4 dx4Var, int[] iArr) {
-        Object obj = this.a.get();
-        if (obj == null) {
-            hx4.a().c(this);
-        } else {
-            this.b.b(obj, dx4Var, iArr);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ex4)) {
+            return false;
         }
+        ex4 ex4Var = (ex4) obj;
+        return this.a.equals(ex4Var.a) && this.b.equals(ex4Var.b) && this.c.equals(ex4Var.c) && this.d.equals(ex4Var.d) && this.e == ex4Var.e;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

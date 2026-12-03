@@ -1,29 +1,29 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rn0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
+public final /* synthetic */ class rn0 implements nd, lw7, c25 {
+    public final /* synthetic */ ly0 a;
 
-    public /* synthetic */ rn0(AtomicBoolean atomicBoolean, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
+    public /* synthetic */ rn0(ly0 ly0Var) {
+        this.a = ly0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        AtomicBoolean atomicBoolean = this.b;
-        switch (b) {
-            case 0:
-                atomicBoolean.set(true);
-                break;
-            default:
-                atomicBoolean.set(true);
-                break;
-        }
+    @Override // c25
+    public final int g() {
+        return wtb.v0(wtb.h5, this.a.H0);
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        this.a.dismiss();
+        l05.a1(false, null);
+    }
+
+    @Override // lw7
+    public final d9d p0(View view, d9d d9dVar) {
+        return this.a.V(d9dVar);
     }
 }

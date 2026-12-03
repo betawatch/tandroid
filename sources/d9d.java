@@ -6,7 +6,7 @@ import android.view.WindowInsets;
 import j$.util.Objects;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class d9d {
     public static final d9d b;
@@ -42,20 +42,20 @@ public final class d9d {
         }
     }
 
-    public static eu5 e(eu5 eu5Var, int i, int i2, int i3, int i4) {
-        int max = Math.max(0, eu5Var.a - i);
-        int max2 = Math.max(0, eu5Var.b - i2);
-        int max3 = Math.max(0, eu5Var.c - i3);
-        int max4 = Math.max(0, eu5Var.d - i4);
-        return (max == i && max2 == i2 && max3 == i3 && max4 == i4) ? eu5Var : eu5.b(max, max2, max3, max4);
+    public static gu5 e(gu5 gu5Var, int i, int i2, int i3, int i4) {
+        int max = Math.max(0, gu5Var.a - i);
+        int max2 = Math.max(0, gu5Var.b - i2);
+        int max3 = Math.max(0, gu5Var.c - i3);
+        int max4 = Math.max(0, gu5Var.d - i4);
+        return (max == i && max2 == i2 && max3 == i3 && max4 == i4) ? gu5Var : gu5.b(max, max2, max3, max4);
     }
 
     public static d9d h(View view, WindowInsets windowInsets) {
         windowInsets.getClass();
         d9d d9dVar = new d9d(windowInsets);
         if (view != null && view.isAttachedToWindow()) {
-            WeakHashMap weakHashMap = jnc.a;
-            d9d a = cnc.a(view);
+            WeakHashMap weakHashMap = knc.a;
+            d9d a = dnc.a(view);
             a9d a9dVar = d9dVar.a;
             a9dVar.r(a);
             a9dVar.d(view.getRootView());
@@ -93,7 +93,7 @@ public final class d9d {
     public final d9d f(int i, int i2, int i3, int i4) {
         int i5 = Build.VERSION.SDK_INT;
         t8d s8dVar = i5 >= 34 ? new s8d(this) : i5 >= 30 ? new r8d(this) : i5 >= 29 ? new q8d(this) : new p8d(this);
-        s8dVar.g(eu5.b(i, i2, i3, i4));
+        s8dVar.g(gu5.b(i, i2, i3, i4));
         return s8dVar.b();
     }
 

@@ -1,22 +1,22 @@
 // default package
 
-import java.util.logging.Logger;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class hi6 {
-    public static hi6 a(Class cls) {
-        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
-            String simpleName = cls.getSimpleName();
-            mk mkVar = new mk((byte) 0);
-            mkVar.b = simpleName;
-            return mkVar;
-        }
-        String simpleName2 = cls.getSimpleName();
-        mk mkVar2 = new mk((byte) 1);
-        mkVar2.b = Logger.getLogger(simpleName2);
-        return mkVar2;
+public final class hi6 {
+    public static final /* synthetic */ int c = 0;
+    public final String a;
+    public final List b;
+
+    static {
+        DesugarCollections.unmodifiableList(new ArrayList());
     }
 
-    public abstract void b(String str);
+    public hi6(String str, List list) {
+        this.a = str;
+        this.b = list;
+    }
 }

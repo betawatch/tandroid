@@ -2,24 +2,39 @@
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class ob0 {
-    public final boolean a;
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final boolean e;
+    public final int f;
 
-    public ob0(boolean z) {
-        String str = Build.VERSION.RELEASE;
-        String str2 = Build.VERSION.CODENAME;
+    public ob0(int i, int i2, int i3, long j, long j2, boolean z) {
+        String str = Build.MODEL;
+        String str2 = Build.MANUFACTURER;
+        String str3 = Build.PRODUCT;
+        this.a = i;
         if (str == null) {
-            g7d.j("Null osRelease");
+            h7d.j("Null model");
             throw null;
         }
-        if (str2 != null) {
-            this.a = z;
-        } else {
-            g7d.j("Null osCodeName");
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
+        this.e = z;
+        this.f = i3;
+        if (str2 == null) {
+            h7d.j("Null manufacturer");
             throw null;
         }
+        if (str3 != null) {
+            return;
+        }
+        h7d.j("Null modelClass");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
@@ -30,19 +45,47 @@ public final class ob0 {
             return false;
         }
         ob0 ob0Var = (ob0) obj;
-        String str = Build.VERSION.RELEASE;
-        if (!str.equals(str)) {
+        if (this.a != ob0Var.a) {
             return false;
         }
-        String str2 = Build.VERSION.CODENAME;
-        return str2.equals(str2) && this.a == ob0Var.a;
+        String str = Build.MODEL;
+        if (!str.equals(str) || this.b != ob0Var.b || this.c != ob0Var.c || this.d != ob0Var.d || this.e != ob0Var.e || this.f != ob0Var.f) {
+            return false;
+        }
+        String str2 = Build.MANUFACTURER;
+        if (!str2.equals(str2)) {
+            return false;
+        }
+        String str3 = Build.PRODUCT;
+        return str3.equals(str3);
     }
 
     public final int hashCode() {
-        return ((((Build.VERSION.RELEASE.hashCode() ^ 1000003) * 1000003) ^ Build.VERSION.CODENAME.hashCode()) * 1000003) ^ (this.a ? 1231 : 1237);
+        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ Build.MODEL.hashCode()) * 1000003) ^ this.b) * 1000003;
+        long j = this.c;
+        int i = (hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        long j2 = this.d;
+        return ((((((((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ (this.e ? 1231 : 1237)) * 1000003) ^ this.f) * 1000003) ^ Build.MANUFACTURER.hashCode()) * 1000003) ^ Build.PRODUCT.hashCode();
     }
 
     public final String toString() {
-        return "OsData{osRelease=" + Build.VERSION.RELEASE + ", osCodeName=" + Build.VERSION.CODENAME + ", isRooted=" + this.a + "}";
+        StringBuilder sb = new StringBuilder("DeviceData{arch=");
+        sb.append(this.a);
+        sb.append(", model=");
+        sb.append(Build.MODEL);
+        sb.append(", availableProcessors=");
+        sb.append(this.b);
+        sb.append(", totalRam=");
+        sb.append(this.c);
+        sb.append(", diskSpace=");
+        sb.append(this.d);
+        sb.append(", isEmulator=");
+        sb.append(this.e);
+        sb.append(", state=");
+        sb.append(this.f);
+        sb.append(", manufacturer=");
+        sb.append(Build.MANUFACTURER);
+        sb.append(", modelClass=");
+        return a10.k(sb, Build.PRODUCT, "}");
     }
 }

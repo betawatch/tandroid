@@ -7,7 +7,7 @@ import java.util.Arrays;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class sne extends c4 {
     public static final Parcelable.Creator<sne> CREATOR = new yse((byte) 4);
@@ -37,7 +37,7 @@ public final class sne extends c4 {
             }
             return jSONObject;
         } catch (JSONException e) {
-            qkc.f("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
+            rkc.f("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
             return null;
         }
     }
@@ -55,7 +55,7 @@ public final class sne extends c4 {
     }
 
     public final String toString() {
-        return ig4.y("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
+        return en4.x("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
     }
 
     @Override // android.os.Parcelable

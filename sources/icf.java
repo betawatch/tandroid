@@ -8,7 +8,7 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import android.util.Log;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class icf {
     public static Context a;
@@ -22,10 +22,10 @@ public abstract class icf {
         if (q4eVar2 != null) {
             return q4eVar2;
         }
-        int i = l45.e;
-        int c = l45.c(context, 13400000);
+        int i = n45.e;
+        int c = n45.c(context, 13400000);
         if (c != 0) {
-            throw new k45(c);
+            throw new m45(c);
         }
         Log.i("icf", "Making Creator dynamically");
         ClassLoader classLoader = b(context).getClassLoader();
@@ -45,14 +45,14 @@ public abstract class icf {
                     try {
                         Context b2 = b(context);
                         b2.getClass();
-                        yv7 yv7Var = new yv7(b2.getResources());
+                        zv7 zv7Var = new zv7(b2.getResources());
                         Parcel R = q4eVar.R();
-                        bsd.c(R, yv7Var);
+                        bsd.c(R, zv7Var);
                         R.writeInt(12451000);
                         q4eVar.V(R, 6);
                         return b;
                     } catch (RemoteException e) {
-                        g7d.k(e);
+                        h7d.k(e);
                         return null;
                     }
                 } catch (InstantiationException unused) {
@@ -62,7 +62,7 @@ public abstract class icf {
                 throw new IllegalStateException("Unable to call the default constructor of ".concat(loadClass.getName()));
             }
         } catch (ClassNotFoundException unused3) {
-            jnb.g("Unable to find dynamic class com.google.android.gms.maps.internal.CreatorImpl");
+            knb.g("Unable to find dynamic class com.google.android.gms.maps.internal.CreatorImpl");
             return null;
         }
     }
@@ -75,20 +75,20 @@ public abstract class icf {
         }
         context.getApplicationContext();
         try {
-            context2 = xu3.c(context, xu3.b, "com.google.android.gms.maps_dynamite").a;
+            context2 = yu3.c(context, yu3.b, "com.google.android.gms.maps_dynamite").a;
         } catch (Exception e) {
             try {
                 if ("com.google.android.gms.maps_dynamite".equals("com.google.android.gms.maps_dynamite")) {
                     Log.e("icf", "Failed to load maps module, use pre-Chimera", e);
-                    int i = l45.e;
+                    int i = n45.e;
                     context2 = context.createPackageContext("com.google.android.gms", 3);
                 } else {
                     try {
                         Log.d("icf", "Attempting to load maps_dynamite again.");
-                        context2 = xu3.c(context, xu3.b, "com.google.android.gms.maps_dynamite").a;
+                        context2 = yu3.c(context, yu3.b, "com.google.android.gms.maps_dynamite").a;
                     } catch (Exception e2) {
                         Log.e("icf", "Failed to load maps module, use pre-Chimera", e2);
-                        int i2 = l45.e;
+                        int i2 = n45.e;
                         context2 = context.createPackageContext("com.google.android.gms", 3);
                     }
                 }

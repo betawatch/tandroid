@@ -1,323 +1,166 @@
 // default package
 
-import android.text.StaticLayout;
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mn implements rn, zi0, md, fj7, kv2, rr5, q39, bc9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final class mn extends View {
+    public final byte a;
+    public final byte b;
+    public final byte c;
+    public int d;
+    public final ArrayList e;
+    public float f;
+    public float h;
+    public Integer n;
 
-    public /* synthetic */ mn(int i, du1 du1Var, qo5 qo5Var, sr5 sr5Var) {
-        this.a = (byte) 7;
-        this.c = i;
-        this.d = du1Var;
-        this.b = qo5Var;
-        this.e = sr5Var;
+    public mn(Context context) {
+        super(context);
+        this.e = new ArrayList();
+        this.a = (byte) 20;
+        this.b = (byte) 60;
+        this.c = (byte) 60;
     }
 
-    @Override // rr5
-    public final void V(final TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, final double d, String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, boolean z, final TLRPC.VideoSize videoSize) {
-        final du1 du1Var = (du1) this.d;
-        final qo5 qo5Var = (qo5) this.b;
-        final sr5 sr5Var = (sr5) this.e;
-        final int i = this.c;
-        ol.d3(new Runnable() { // from class: se8
-            @Override // java.lang.Runnable
-            public final void run() {
-                TLRPC.TL_photos_uploadProfilePhoto tL_photos_uploadProfilePhoto = new TLRPC.TL_photos_uploadProfilePhoto();
-                TLRPC.InputFile inputFile3 = TLRPC.InputFile.this;
-                if (inputFile3 != null) {
-                    tL_photos_uploadProfilePhoto.file = inputFile3;
-                    tL_photos_uploadProfilePhoto.flags |= 1;
-                }
-                TLRPC.InputFile inputFile4 = inputFile2;
-                if (inputFile4 != null) {
-                    tL_photos_uploadProfilePhoto.video = inputFile4;
-                    int i2 = tL_photos_uploadProfilePhoto.flags;
-                    tL_photos_uploadProfilePhoto.video_start_ts = d;
-                    tL_photos_uploadProfilePhoto.flags = i2 | 6;
-                }
-                TLRPC.VideoSize videoSize2 = videoSize;
-                if (videoSize2 != null) {
-                    tL_photos_uploadProfilePhoto.video_emoji_markup = videoSize2;
-                    tL_photos_uploadProfilePhoto.flags |= 16;
-                }
-                int i3 = i;
-                ConnectionsManager.getInstance(i3).sendRequest(tL_photos_uploadProfilePhoto, new cv0(i3, (Object) photoSize2, (Object) photoSize, (Object) du1Var, (Object) qo5Var, (byte) 9));
-                sr5Var.i();
+    public final void a(ga9 ga9Var) {
+        TLRPC.TL_availableReaction tL_availableReaction;
+        TLRPC.Document document;
+        em l;
+        String V;
+        TLRPC.TL_availableReaction tL_availableReaction2 = ga9Var.f != null ? (TLRPC.TL_availableReaction) iw6.d0(ygc.t0).r.get(ga9Var.f) : null;
+        if (tL_availableReaction2 == null) {
+            document = em.e(ygc.t0, ga9Var.g);
+            if (document != null && (V = u87.V(document, null, null)) != null) {
+                tL_availableReaction2 = (TLRPC.TL_availableReaction) iw6.d0(ygc.t0).r.get(V);
             }
-        });
-    }
-
-    @Override // q39
-    public final void a(ej0 ej0Var, List list) {
-        ol.d3(new af((Object) ej0Var, this.d, (Object) list, this.c, this.b, this.e, (byte) 10));
-    }
-
-    @Override // kv2
-    public final void accept(Object obj) {
-        wp wpVar = (wp) this.d;
-        ((v37) obj).O(wpVar.b, (r37) wpVar.c, (ie6) this.b, (fx6) this.e, this.c);
-    }
-
-    @Override // rn
-    public final void b(CharSequence charSequence) {
-        tn tnVar = (tn) this.d;
-        ArrayList arrayList = (ArrayList) this.b;
-        ArrayList arrayList2 = (ArrayList) this.e;
-        StaticLayout j = tnVar.j(this.c - ((int) Math.ceil(Math.min(tnVar.d, tnVar.j))), charSequence);
-        qn qnVar = new qn(tnVar, j, tnVar.d, arrayList.size());
-        qn qnVar2 = new qn(tnVar, j, tnVar.j, arrayList2.size());
-        arrayList2.add(qnVar);
-        arrayList.add(qnVar2);
-        float f = tnVar.d;
-        float f2 = qnVar.f;
-        tnVar.d = f + f2;
-        tnVar.j += f2;
-        tnVar.f(qnVar);
-        tnVar.g(qnVar2);
-    }
-
-    @Override // bc9
-    public final boolean c(int i, View view) {
-        z1a z1aVar = (z1a) this.d;
-        e eVar = (e) this.b;
-        rtb rtbVar = (rtb) this.e;
-        ArrayList arrayList = z1aVar.r;
-        if (i >= 0 && i < arrayList.size()) {
-            int i2 = this.c;
-            if (xgc.h(i2).p()) {
-                if (!xgc.h(i2).p()) {
-                    new cq8(eVar, 24, true).show();
-                    return true;
-                }
-                x1a x1aVar = ((y1a) view).a;
-                if (x1aVar != null) {
-                    x1aVar.p();
-                }
-                w1a w1aVar = (w1a) arrayList.get(i);
-                by5 K = by5.K(eVar, view);
-                K.i = (byte) 3;
-                K.b(R.drawable.menu_tag_rename, of6.M0(TextUtils.isEmpty(w1aVar.c) ? 2131745596 : 2131745584, null), new u76((Object) z1aVar, i2, (Object) w1aVar, (Object) rtbVar, (byte) 25), false);
-                K.c0();
-                return true;
-            }
+            tL_availableReaction = tL_availableReaction2;
+        } else {
+            tL_availableReaction = tL_availableReaction2;
+            document = null;
         }
-        return false;
+        ArrayList arrayList = this.e;
+        if (document != null) {
+            l = em.l(2, ygc.t0, document);
+        } else {
+            if (tL_availableReaction != null) {
+                ImageReceiver imageReceiver = new ImageReceiver(null);
+                imageReceiver.p0(this);
+                int i = this.d;
+                this.d = i + 1;
+                imageReceiver.w1 = Integer.toString(i);
+                er5 b = er5.b(tL_availableReaction.around_animation);
+                StringBuilder sb = new StringBuilder();
+                byte b2 = this.b;
+                sb.append((int) b2);
+                sb.append("_");
+                sb.append((int) b2);
+                sb.append("_nolimit");
+                imageReceiver.d0(b, sb.toString(), null, "tgs", tL_availableReaction, 1);
+                imageReceiver.M(0);
+                imageReceiver.I();
+                arrayList.add(imageReceiver);
+                invalidate();
+                return;
+            }
+            l = em.m(2, ga9Var.g, null, ygc.t0);
+        }
+        if (this.n != null) {
+            l.setColorFilter(new PorterDuffColorFilter(this.n.intValue(), PorterDuff.Mode.MULTIPLY));
+        }
+        gm a = gm.a(l, false, !l.c());
+        a.f(this);
+        arrayList.add(a);
+        invalidate();
     }
 
-    @Override // rr5
-    public final boolean d() {
-        return true;
+    public final void b(float f, float f2) {
+        setTranslationX(f - (getMeasuredWidth() / 2.0f));
+        float measuredHeight = f2 - (getMeasuredHeight() / 2.0f);
+        this.f = measuredHeight;
+        setTranslationY(measuredHeight + this.h);
     }
 
-    @Override // zi0
-    public final void f(ej0 ej0Var, List list) {
-        ArrayList arrayList = (ArrayList) this.b;
-        TLRPC.Chat chat = (TLRPC.Chat) this.d;
-        pic picVar = (pic) this.e;
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            fu8 fu8Var = (fu8) it.next();
-            bu8 a = fu8Var.a();
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int M = pl.M(this.c);
+        int M2 = pl.M(this.b);
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            Object obj = arrayList.get(i);
+            if (obj instanceof ImageReceiver) {
+                ImageReceiver imageReceiver = (ImageReceiver) obj;
+                float f = M2;
+                imageReceiver.i0((getMeasuredWidth() - M2) / 2.0f, (getMeasuredHeight() - M2) / 2.0f, f, f);
+                imageReceiver.h(canvas, null);
+            } else if (obj instanceof gm) {
+                gm gmVar = (gm) obj;
+                gmVar.e((int) ((getMeasuredWidth() - M) / 2.0f), (int) ((getMeasuredHeight() - M) / 2.0f), (int) ((getMeasuredWidth() + M) / 2.0f), (int) ((getMeasuredHeight() + M) / 2.0f));
+                gmVar.b(canvas);
+                if (gmVar.c()) {
+                    gmVar.d(this);
+                    arrayList.remove(gmVar);
+                }
+            }
+            i++;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
             int size = arrayList.size();
             int i = 0;
-            while (true) {
-                if (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) obj;
-                    String str = tL_premiumGiftCodeOption.store_product;
-                    if (str != null && str.equals(fu8Var.c)) {
-                        tL_premiumGiftCodeOption.amount = (long) (Math.pow(10.0d, aj0.h().g(tL_premiumGiftCodeOption.currency)) * (a.b / 1000000.0d));
-                        tL_premiumGiftCodeOption.currency = a.c;
-                        break;
-                    }
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                if (obj instanceof ImageReceiver) {
+                    ((ImageReceiver) obj).K();
+                } else if (obj instanceof gm) {
+                    ((gm) obj).d(this);
                 }
             }
         }
-        ol.d3(new do0(chat, this.c, arrayList, picVar, (byte) 0));
+        arrayList.clear();
     }
 
-    @Override // rr5
-    public final hi8 getCloseIntoObject() {
-        return null;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int max = Math.max((int) this.a, (int) this.b);
+        byte b = this.c;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pl.M(Math.max((int) b, max)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(Math.max((int) b, Math.max((int) r4, (int) r5))), TLObject.FLAG_30));
     }
 
-    @Override // rr5
-    public final String getInitialSearchString() {
-        return null;
-    }
-
-    @Override // fj7
-    public final void i(boolean z) {
-        rl3 rl3Var = (rl3) this.d;
-        ArrayList arrayList = (ArrayList) this.b;
-        HashSet hashSet = (HashSet) this.e;
-        if (arrayList.isEmpty()) {
-            return;
+    public void setColor(int i) {
+        this.n = Integer.valueOf(i);
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY);
+        PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i2 >= arrayList.size()) {
+                return;
+            }
+            Object obj = arrayList.get(i2);
+            if (obj instanceof ImageReceiver) {
+                ((ImageReceiver) obj).p1 = porterDuffColorFilter;
+            } else if (obj instanceof gm) {
+                ((gm) obj).a.setColorFilter(porterDuffColorFilter2);
+            }
+            i2++;
         }
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        UndoView w3 = rl3Var.w3();
-        int i = this.c;
-        if (w3 != null) {
-            w3.n(arrayList2, i == 102 ? 27 : 26, null, null, new yi3(rl3Var, i, arrayList2, z, hashSet), null);
-        }
-        rl3Var.A3(i == 103);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // md
-    public final void n(pd pdVar, int i) {
-        int i2;
-        TL_bots.toggleUsername toggleusername;
-        byte b = this.a;
-        int i3 = this.c;
-        Object obj = this.e;
-        Object obj2 = this.b;
-        Object obj3 = this.d;
-        byte b2 = 1;
-        switch (b) {
-            case 2:
-                final nf1 nf1Var = (nf1) obj3;
-                final TLRPC.TL_username tL_username = (TLRPC.TL_username) obj2;
-                View view = (View) obj;
-                final boolean z = tL_username.active;
-                final String str = tL_username.username;
-                final boolean z2 = !z;
-                wf1 wf1Var = nf1Var.a;
-                long j = wf1Var.y;
-                if (j == 0) {
-                    TL_account.toggleUsername toggleusername2 = new TL_account.toggleUsername();
-                    toggleusername2.username = str;
-                    toggleusername2.active = z2;
-                    toggleusername = toggleusername2;
-                } else {
-                    TL_bots.toggleUsername toggleusername3 = new TL_bots.toggleUsername();
-                    i2 = ((e) wf1Var).currentAccount;
-                    toggleusername3.bot = yg7.s1(i2).o1(j);
-                    toggleusername3.username = str;
-                    toggleusername3.active = z2;
-                    toggleusername = toggleusername3;
-                }
-                ConnectionsManager connectionsManager = wf1Var.getConnectionsManager();
-                final int i4 = this.c;
-                connectionsManager.sendRequest(toggleusername, new RequestDelegate() { // from class: lf1
-                    @Override // org.telegram.tgnet.RequestDelegate
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        ol.d3(new mf1(nf1.this, str, tLObject, i4, z2, tL_error, tL_username, z));
-                    }
-                });
-                wf1Var.x.add(tL_username.username);
-                ((sf1) view).setLoading(true);
-                break;
-            case 3:
-                v33 v33Var = (v33) obj3;
-                a61 a61Var = (a61) obj2;
-                TL_phone.getGroupCallStreamRtmpUrl getgroupcallstreamrtmpurl = (TL_phone.getGroupCallStreamRtmpUrl) obj;
-                if (!a61Var.R) {
-                    a61Var.setLoading(true);
-                    getgroupcallstreamrtmpurl.revoke = true;
-                    ConnectionsManager.getInstance(i3).sendRequest(getgroupcallstreamrtmpurl, new t33(v33Var, a61Var, b2));
-                    break;
-                }
-                break;
-            case 4:
-            case 5:
-            default:
-                toa toaVar = (toa) obj3;
-                s87 s87Var = (s87) obj;
-                pd[] pdVarArr = {new pd(3, (rtb) obj2, toaVar.getContext())};
-                TLRPC.TL_messages_editMessage tL_messages_editMessage = new TLRPC.TL_messages_editMessage();
-                TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) s87Var.k.media;
-                TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
-                TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
-                tL_inputMediaPoll.poll = tL_poll;
-                TLRPC.Poll poll = tL_messageMediaPoll.poll;
-                tL_poll.id = poll.id;
-                tL_poll.question = poll.question;
-                tL_poll.answers = poll.answers;
-                tL_poll.closed = true;
-                tL_messages_editMessage.media = tL_inputMediaPoll;
-                int i5 = this.c;
-                tL_messages_editMessage.peer = yg7.s1(i5).j1(toaVar.m1);
-                tL_messages_editMessage.id = s87Var.e1();
-                tL_messages_editMessage.flags |= TLObject.FLAG_14;
-                ol.e3(new lla(pdVarArr, i5, ConnectionsManager.getInstance(i5).sendRequest(tL_messages_editMessage, new sh((Object) toaVar, (Object) pdVarArr, i5, (Object) tL_messages_editMessage, (byte) 9)), b2), 500L);
-                break;
-            case 6:
-                ((PasskeysActivity) obj3).c0((TL_account.Passkey) obj2, (String) obj, i3);
-                break;
-        }
-    }
-
-    @Override // rr5
-    public final boolean x() {
-        return false;
-    }
-
-    public /* synthetic */ mn(Object obj, int i, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = i;
-        this.b = obj2;
-        this.e = obj3;
-    }
-
-    public /* synthetic */ mn(Object obj, Object obj2, int i, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = obj2;
-        this.c = i;
-        this.e = obj3;
-    }
-
-    public /* synthetic */ mn(Object obj, Object obj2, Object obj3, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = obj2;
-        this.e = obj3;
-        this.c = i;
-    }
-
-    public /* synthetic */ mn(ArrayList arrayList, TLRPC.Chat chat, int i, pic picVar) {
-        this.a = (byte) 1;
-        this.b = arrayList;
-        this.d = chat;
-        this.c = i;
-        this.e = picVar;
-    }
-
-    @Override // rr5
-    public final void J(float f) {
-    }
-
-    @Override // rr5
-    public final void U() {
-    }
-
-    @Override // rr5
-    public final void P(boolean z, boolean z2) {
     }
 }

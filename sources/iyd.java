@@ -2,7 +2,7 @@
 
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class iyd extends vtd {
     public final transient Object s;
@@ -18,7 +18,7 @@ public final class iyd extends vtd {
         for (int i = 0; i < 1; i++) {
             mrd mrdVar = gtd.n;
             if (objArr[i] == null) {
-                g7d.j(cn9.k(i, "at index "));
+                h7d.j(ep9.j(i, "at index "));
                 return null;
             }
         }
@@ -53,11 +53,11 @@ public final class iyd extends vtd {
 
     @Override // java.util.AbstractCollection
     public final String toString() {
-        return ig4.y("[", this.s.toString(), "]");
+        return en4.x("[", this.s.toString(), "]");
     }
 
     @Override // sad
-    public final ufc u() {
+    public final vfc u() {
         return new pvd(this.s);
     }
 }

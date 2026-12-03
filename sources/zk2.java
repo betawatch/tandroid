@@ -1,89 +1,110 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class zk2 implements jy9 {
-    public final jy9 a;
-    public final boolean b;
-    public boolean c;
-    public final /* synthetic */ al2 d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-    public zk2(al2 al2Var, jy9 jy9Var, boolean z) {
-        this.d = al2Var;
-        this.a = jy9Var;
-        this.b = z;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class zk2 extends Drawable {
+    public final Drawable a;
+    private Path b;
+    public final RectF c;
+    public final RectF d;
+    public boolean e;
+    public final float[] f;
+
+    public zk2(Drawable drawable) {
+        wn wnVar = new wn(this, (byte) 3);
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = false;
+        this.f = new float[8];
+        Drawable drawable2 = this.a;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
+        }
+        this.a = drawable;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            this.a.setCallback(wnVar);
+        }
     }
 
-    @Override // jy9
-    public final int a() {
-        int a = this.a.a();
-        if (this.d.r != Long.MIN_VALUE) {
-            a |= 1;
-        }
-        return this.b ? (a & (-3)) | 4 : a;
-    }
-
-    @Override // jy9
-    public final void g() {
-        this.a.g();
-    }
-
-    @Override // jy9
-    public final boolean i() {
-        return !this.d.b() && this.a.i();
-    }
-
-    @Override // jy9
-    public final int m(long j) {
-        if (this.d.b()) {
-            return -3;
-        }
-        return this.a.m(j);
-    }
-
-    @Override // jy9
-    public final int p(dm4 dm4Var, rb3 rb3Var, int i) {
-        al2 al2Var = this.d;
-        if (al2Var.b()) {
-            return -3;
-        }
-        if (this.c) {
-            rb3Var.setFlags(4);
-            return -4;
-        }
-        long s = al2Var.s();
-        int p = this.a.p(dm4Var, rb3Var, i);
-        if (al2Var.h != -9223372036854775807L && p != -3) {
-            al2Var.h = -9223372036854775807L;
-        }
-        if (p != -5) {
-            long j = al2Var.r;
-            if (j == Long.MIN_VALUE || ((p != -4 || rb3Var.e < j) && !(p == -3 && s == Long.MIN_VALUE && !rb3Var.d))) {
-                return p;
+    public final void a() {
+        if (this.e) {
+            Path path = this.b;
+            if (path == null) {
+                this.b = new Path();
+            } else {
+                path.rewind();
             }
-            rb3Var.clear();
-            rb3Var.setFlags(4);
-            this.c = true;
-            return -4;
+            Rect bounds = getBounds();
+            RectF rectF = this.c;
+            rectF.set(bounds);
+            float f = rectF.left;
+            RectF rectF2 = this.d;
+            rectF.left = f + rectF2.left;
+            rectF.top += rectF2.top;
+            rectF.right -= rectF2.right;
+            rectF.bottom -= rectF2.bottom;
+            this.b.addRoundRect(rectF, this.f, Path.Direction.CW);
         }
-        long j2 = al2Var.n;
-        long j3 = al2Var.r;
-        cr4 cr4Var = (cr4) dm4Var.c;
-        cr4Var.getClass();
-        int i2 = cr4Var.S;
-        int i3 = cr4Var.R;
-        if (i3 != 0 || i2 != 0) {
-            if (j2 != 0) {
-                i3 = 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            if (!this.e) {
+                canvas.save();
+                canvas.clipRect(getBounds());
+                drawable.draw(canvas);
+                canvas.restore();
+                return;
             }
-            if (j3 != Long.MIN_VALUE) {
-                i2 = 0;
-            }
-            br4 a = cr4Var.a();
-            a.Q = i3;
-            a.R = i2;
-            dm4Var.c = new cr4(a);
+            canvas.save();
+            a();
+            canvas.clipPath(this.b);
+            drawable.draw(canvas);
+            canvas.restore();
         }
-        return -5;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        Drawable drawable = this.a;
+        return drawable != null ? drawable.getIntrinsicHeight() : super.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        Drawable drawable = this.a;
+        return drawable != null ? drawable.getIntrinsicWidth() : super.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setAlpha(i);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setColorFilter(colorFilter);
+        }
     }
 }

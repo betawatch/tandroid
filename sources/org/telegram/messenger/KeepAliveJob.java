@@ -4,25 +4,25 @@ import android.content.Intent;
 import java.util.concurrent.CountDownLatch;
 import org.telegram.messenger.support.JobIntentService;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public class KeepAliveJob extends JobIntentService {
     public static volatile CountDownLatch a;
     public static volatile boolean b;
     public static final Object c = new Object();
-    public static final go3 d = new go3((byte) 18);
+    public static final ho3 d = new ho3((byte) 18);
 
     public static void a() {
         synchronized (c) {
             if (a != null) {
-                if (d21.a) {
-                    ue4.b("finish keep-alive job");
+                if (e21.a) {
+                    ve4.b("finish keep-alive job");
                 }
                 a.countDown();
             }
             if (b) {
-                if (d21.a) {
-                    ue4.b("finish queued keep-alive job");
+                if (e21.a) {
+                    ve4.b("finish queued keep-alive job");
                 }
                 b = false;
             }
@@ -34,10 +34,10 @@ public class KeepAliveJob extends JobIntentService {
         synchronized (c) {
             if (b) {
                 a = new CountDownLatch(1);
-                if (d21.a) {
-                    ue4.b("started keep-alive job");
+                if (e21.a) {
+                    ve4.b("started keep-alive job");
                 }
-                Utilities.e.d(d, 60000L);
+                Utilities.e.c(d, 60000L);
                 try {
                     a.await();
                 } catch (Throwable unused) {
@@ -46,8 +46,8 @@ public class KeepAliveJob extends JobIntentService {
                 synchronized (c) {
                     a = null;
                 }
-                if (d21.a) {
-                    ue4.b("ended keep-alive job");
+                if (e21.a) {
+                    ve4.b("ended keep-alive job");
                 }
             }
         }

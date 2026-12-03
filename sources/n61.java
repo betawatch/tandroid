@@ -1,96 +1,25 @@
 // default package
 
-import java.io.InputStream;
+import android.os.Build;
+import android.os.IBinder;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class n61 {
-    public static int f;
-    public InputStream a;
-    public int b;
-    public int c;
-    public int d;
-    public xk1 e;
+public abstract class n61 {
+    public static final int a;
+    public static final UUID b;
+    public static final UUID c;
+    public static final UUID d;
+    public static final UUID e;
+    public static final UUID f;
 
-    public final int a() {
-        int i = this.d;
-        if (i == 8) {
-            this.b = this.c;
-            this.c = this.a.read();
-            i = 0;
-            this.d = 0;
-            if (this.b == -1) {
-                return -1;
-            }
-        }
-        int i2 = (this.b >> (7 - i)) & 1;
-        this.d = i + 1;
-        xk1 xk1Var = this.e;
-        char c = i2 == 0 ? '0' : '1';
-        int i3 = xk1Var.c;
-        char[] cArr = xk1Var.b;
-        if (i3 < cArr.length - 1) {
-            cArr[i3] = c;
-            xk1Var.c = i3 + 1;
-        }
-        f++;
-        return i2;
-    }
-
-    public final boolean b(String str) {
-        boolean z = a() != 0;
-        f(str, z ? "1" : "0");
-        return z;
-    }
-
-    public final long c(int i) {
-        if (i > 64) {
-            nf6.i("Can not readByte more then 64 bit");
-            return 0L;
-        }
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j = (j << 1) | a();
-        }
-        return j;
-    }
-
-    public final long d(int i, String str) {
-        long c = c(i);
-        f(str, String.valueOf(c));
-        return c;
-    }
-
-    public final int e(String str) {
-        int i = 0;
-        int i2 = 0;
-        while (a() == 0) {
-            i2++;
-        }
-        if (i2 > 0) {
-            i = (int) (((1 << i2) - 1) + c(i2));
-        }
-        f(str, String.valueOf(i));
-        return i;
-    }
-
-    public final void f(String str, String str2) {
-        StringBuilder sb = new StringBuilder();
-        int i = f;
-        xk1 xk1Var = this.e;
-        String valueOf = String.valueOf(i - xk1Var.c);
-        int length = 8 - valueOf.length();
-        sb.append("@".concat(valueOf));
-        for (int i2 = 0; i2 < length; i2++) {
-            sb.append(' ');
-        }
-        sb.append(str);
-        int length2 = (100 - sb.length()) - xk1Var.c;
-        for (int i3 = 0; i3 < length2; i3++) {
-            sb.append(' ');
-        }
-        sb.append(xk1Var);
-        sb.append(" (" + str2 + ")");
-        xk1Var.c = 0;
+    static {
+        a = Build.VERSION.SDK_INT >= 30 ? IBinder.getSuggestedMaxIpcSizeBytes() : 65536;
+        b = new UUID(0L, 0L);
+        c = new UUID(1186680826959645954L, -5988876978535335093L);
+        d = new UUID(-2129748144642739255L, 8654423357094679310L);
+        e = new UUID(-1301668207276963122L, -6645017420763422227L);
+        f = new UUID(-7348484286925749626L, -6083546864340672619L);
     }
 }

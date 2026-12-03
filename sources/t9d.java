@@ -2,7 +2,7 @@
 
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class t9d {
     public static final t9d a;
@@ -29,7 +29,7 @@ public final class t9d {
         e = t9dVar5;
         t9d t9dVar6 = new t9d("STRING", 5);
         f = t9dVar6;
-        l61 l61Var = l61.c;
+        m61 m61Var = m61.c;
         t9d t9dVar7 = new t9d("BYTE_STRING", 6);
         h = t9dVar7;
         t9d t9dVar8 = new t9d("ENUM", 7);

@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class dne {
     public static void a(ArrayList arrayList) {
@@ -18,31 +18,31 @@ public abstract class dne {
         while (i2 < size) {
             Object obj = arrayList.get(i2);
             i2++;
-            vr2 vr2Var = (vr2) obj;
-            q73 q73Var = new q73(vr2Var);
-            for (s59 s59Var : vr2Var.b) {
-                boolean z = vr2Var.e;
-                r73 r73Var = new r73(s59Var, z);
-                if (!hashMap.containsKey(r73Var)) {
-                    hashMap.put(r73Var, new HashSet());
+            wr2 wr2Var = (wr2) obj;
+            r73 r73Var = new r73(wr2Var);
+            for (t59 t59Var : wr2Var.b) {
+                boolean z = wr2Var.e;
+                s73 s73Var = new s73(t59Var, z);
+                if (!hashMap.containsKey(s73Var)) {
+                    hashMap.put(s73Var, new HashSet());
                 }
-                Set set = (Set) hashMap.get(r73Var);
+                Set set = (Set) hashMap.get(s73Var);
                 if (!set.isEmpty() && !z) {
-                    throw new IllegalArgumentException("Multiple components provide " + s59Var + ".");
+                    throw new IllegalArgumentException("Multiple components provide " + t59Var + ".");
                 }
-                set.add(q73Var);
+                set.add(r73Var);
             }
         }
         Iterator it = hashMap.values().iterator();
         while (it.hasNext()) {
-            for (q73 q73Var2 : (Set) it.next()) {
-                for (pg3 pg3Var : q73Var2.a.c) {
-                    if (pg3Var.c == 0) {
-                        Set<q73> set2 = (Set) hashMap.get(new r73(pg3Var.a, pg3Var.b == 2));
+            for (r73 r73Var2 : (Set) it.next()) {
+                for (qg3 qg3Var : r73Var2.a.c) {
+                    if (qg3Var.c == 0) {
+                        Set<r73> set2 = (Set) hashMap.get(new s73(qg3Var.a, qg3Var.b == 2));
                         if (set2 != null) {
-                            for (q73 q73Var3 : set2) {
-                                q73Var2.b.add(q73Var3);
-                                q73Var3.c.add(q73Var2);
+                            for (r73 r73Var3 : set2) {
+                                r73Var2.b.add(r73Var3);
+                                r73Var3.c.add(r73Var2);
                             }
                         }
                     }
@@ -57,21 +57,21 @@ public abstract class dne {
         HashSet hashSet2 = new HashSet();
         Iterator it3 = hashSet.iterator();
         while (it3.hasNext()) {
-            q73 q73Var4 = (q73) it3.next();
-            if (q73Var4.c.isEmpty()) {
-                hashSet2.add(q73Var4);
+            r73 r73Var4 = (r73) it3.next();
+            if (r73Var4.c.isEmpty()) {
+                hashSet2.add(r73Var4);
             }
         }
         while (!hashSet2.isEmpty()) {
-            q73 q73Var5 = (q73) hashSet2.iterator().next();
-            hashSet2.remove(q73Var5);
+            r73 r73Var5 = (r73) hashSet2.iterator().next();
+            hashSet2.remove(r73Var5);
             i++;
-            Iterator it4 = q73Var5.b.iterator();
+            Iterator it4 = r73Var5.b.iterator();
             while (it4.hasNext()) {
-                q73 q73Var6 = (q73) it4.next();
-                q73Var6.c.remove(q73Var5);
-                if (q73Var6.c.isEmpty()) {
-                    hashSet2.add(q73Var6);
+                r73 r73Var6 = (r73) it4.next();
+                r73Var6.c.remove(r73Var5);
+                if (r73Var6.c.isEmpty()) {
+                    hashSet2.add(r73Var6);
                 }
             }
         }
@@ -81,11 +81,11 @@ public abstract class dne {
         ArrayList arrayList2 = new ArrayList();
         Iterator it5 = hashSet.iterator();
         while (it5.hasNext()) {
-            q73 q73Var7 = (q73) it5.next();
-            if (!q73Var7.c.isEmpty() && !q73Var7.b.isEmpty()) {
-                arrayList2.add(q73Var7.a);
+            r73 r73Var7 = (r73) it5.next();
+            if (!r73Var7.c.isEmpty() && !r73Var7.b.isEmpty()) {
+                arrayList2.add(r73Var7.a);
             }
         }
-        throw new qg3("Dependency cycle detected: " + Arrays.toString(arrayList2.toArray()));
+        throw new rg3("Dependency cycle detected: " + Arrays.toString(arrayList2.toArray()));
     }
 }

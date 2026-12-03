@@ -1,37 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class tg0 extends ug0 {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public tg0(String str, String str2) {
-        super(new rg0(str, r3), (Character) '=');
-        char[] charArray = str2.toCharArray();
-        v2f.f(charArray.length == 64);
+public final class tg0 extends vg0 {
+    public final char[] e;
+
+    public tg0(sg0 sg0Var) {
+        super(sg0Var, (Character) null);
+        this.e = new char[512];
+        char[] cArr = sg0Var.b;
+        v2f.f(cArr.length == 16);
+        for (int i = 0; i < 256; i++) {
+            char[] cArr2 = this.e;
+            cArr2[i] = cArr[i >>> 4];
+            cArr2[i | 256] = cArr[i & 15];
+        }
     }
 
-    @Override // ug0
+    @Override // vg0
     public final void b(StringBuilder sb, byte[] bArr, int i) {
-        int i2 = 0;
         v2f.n(0, i, bArr.length);
-        for (int i3 = i; i3 >= 3; i3 -= 3) {
-            int i4 = i2 + 2;
-            int i5 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8);
-            i2 += 3;
-            int i6 = i5 | (bArr[i4] & 255);
-            rg0 rg0Var = this.a;
-            char[] cArr = rg0Var.b;
-            char[] cArr2 = rg0Var.b;
-            sb.append(cArr[i6 >>> 18]);
-            sb.append(cArr2[(i6 >>> 12) & 63]);
-            sb.append(cArr2[(i6 >>> 6) & 63]);
-            sb.append(cArr2[i6 & 63]);
-        }
-        if (i2 < i) {
-            a(i2, i - i2, sb, bArr);
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = bArr[i2] & 255;
+            char[] cArr = this.e;
+            sb.append(cArr[i3]);
+            sb.append(cArr[i3 | 256]);
         }
     }
 }

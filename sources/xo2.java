@@ -1,29 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.util.Log;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class xo2 {
-    public static final w23 a = new w23("CommonUtils", "", (byte) 1);
+public final class xo2 {
+    public static final xo2 a;
+    public static final HashMap b;
+    public static final /* synthetic */ xo2[] c;
 
-    public static String a(Context context) {
-        try {
-            return String.valueOf(context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode);
-        } catch (PackageManager.NameNotFoundException e) {
-            String concat = "Exception thrown when trying to get app version ".concat(e.toString());
-            w23 w23Var = a;
-            if (!Log.isLoggable(w23Var.b, 6)) {
-                return "";
-            }
-            String str = w23Var.c;
-            if (str != null) {
-                concat = str.concat(concat);
-            }
-            Log.e("CommonUtils", concat);
-            return "";
-        }
+    /* JADX INFO: Fake field, exist only in values array */
+    xo2 EF0;
+
+    static {
+        xo2 xo2Var = new xo2("X86_32", 0);
+        xo2 xo2Var2 = new xo2("X86_64", 1);
+        xo2 xo2Var3 = new xo2("ARM_UNKNOWN", 2);
+        xo2 xo2Var4 = new xo2("PPC", 3);
+        xo2 xo2Var5 = new xo2("PPC64", 4);
+        xo2 xo2Var6 = new xo2("ARMV6", 5);
+        xo2 xo2Var7 = new xo2("ARMV7", 6);
+        xo2 xo2Var8 = new xo2("UNKNOWN", 7);
+        a = xo2Var8;
+        xo2 xo2Var9 = new xo2("ARMV7S", 8);
+        xo2 xo2Var10 = new xo2("ARM64", 9);
+        c = new xo2[]{xo2Var, xo2Var2, xo2Var3, xo2Var4, xo2Var5, xo2Var6, xo2Var7, xo2Var8, xo2Var9, xo2Var10};
+        HashMap hashMap = new HashMap(4);
+        b = hashMap;
+        hashMap.put("armeabi-v7a", xo2Var7);
+        hashMap.put("armeabi", xo2Var6);
+        hashMap.put("arm64-v8a", xo2Var10);
+        hashMap.put("x86", xo2Var);
+    }
+
+    public static xo2 valueOf(String str) {
+        return (xo2) Enum.valueOf(xo2.class, str);
+    }
+
+    public static xo2[] values() {
+        return (xo2[]) c.clone();
     }
 }

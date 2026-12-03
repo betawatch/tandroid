@@ -1,46 +1,37 @@
 // default package
 
 import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ooc implements ac9, bc9 {
-    public final /* synthetic */ uoc a;
-
-    public /* synthetic */ ooc(uoc uocVar) {
-        this.a = uocVar;
+public abstract class ooc {
+    public void b(View view, int i, int i2) {
+        q97 q97Var = (q97) view;
+        q97Var.i();
+        q97Var.l(false);
     }
 
-    @Override // bc9
-    public final boolean c(int i, View view) {
-        jic jicVar = this.a.b;
-        if (jicVar == null) {
-            return false;
-        }
-        return ((Boolean) jicVar.g(Integer.valueOf(((soc) view).a.a), view)).booleanValue();
-    }
-
-    @Override // ac9
-    public final boolean f0(View view) {
+    public boolean c(int i) {
         return false;
     }
 
-    @Override // ac9
-    public final void h(float f, float f2, int i, View view) {
-        uoc uocVar = this.a;
-        toc tocVar = uocVar.E;
-        if (tocVar == null || tocVar.b()) {
-            soc socVar = (soc) view;
-            if (i != uocVar.G || uocVar.E == null) {
-                jic jicVar = uocVar.m0;
-                if (jicVar == null || !((Boolean) jicVar.g(Integer.valueOf(socVar.a.a), Integer.valueOf(i))).booleanValue()) {
-                    uocVar.e(socVar.a.a, i);
-                }
-            }
-        }
+    public abstract View d(int i);
+
+    public abstract int e();
+
+    public CharSequence g(int i) {
+        return "";
     }
 
-    @Override // ac9
-    public final void J(View view, float f, float f2) {
+    public int h(int i) {
+        return 0;
+    }
+
+    public void a(ArrayList arrayList) {
+    }
+
+    public int f(int i) {
+        return i;
     }
 }

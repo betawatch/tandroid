@@ -1,27 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Region;
+import android.app.Activity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class yh extends af0 {
-    final Path H;
+public final class yh extends FrameLayout {
+    public final /* synthetic */ ji2[] a;
 
-    public yh(Context context) {
-        super(context);
-        this.H = new Path();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yh(Activity activity, ji2[] ji2VarArr) {
+        super(activity);
+        this.a = ji2VarArr;
     }
 
-    @Override // af0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        this.H.rewind();
-        this.H.addCircle(ol.M(54.0f), ol.M(53.0f), ol.M(14.0f), Path.Direction.CW);
-        canvas.clipPath(this.H, Region.Op.DIFFERENCE);
-        super.onDraw(canvas);
-        canvas.restore();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ji2[] ji2VarArr = this.a;
+        if (ji2VarArr[0] != null) {
+            setMeasuredDimension(getMeasuredWidth(), pl.M(7.0f) + ji2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+        }
     }
 }

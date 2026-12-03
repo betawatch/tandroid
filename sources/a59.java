@@ -1,34 +1,48 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class a59 extends ViewOutlineProvider {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b59 b;
+public final class a59 extends m49 {
+    public final /* synthetic */ c59 N;
 
-    public /* synthetic */ a59(b59 b59Var, byte b) {
-        this.a = b;
-        this.b = b59Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a59(c59 c59Var, Activity activity, int i, z49 z49Var) {
+        super(activity, i, z49Var);
+        this.N = c59Var;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        byte b = this.a;
-        b59 b59Var = this.b;
-        switch (b) {
-            case 0:
-                float translationY = view.getTranslationY() + view.getTop();
-                float translationX = view.getTranslationX() + view.getLeft();
-                outline.setRoundRect(Math.round(b59Var.n - translationX), Math.round(b59Var.r - translationY), Math.round(b59Var.s - translationX), Math.round(b59Var.w - translationY), b59Var.x);
-                break;
-            default:
-                int height = view.getHeight();
-                outline.setRoundRect(b59Var.b0, b59Var.c0, view.getWidth() - b59Var.b0, view.getHeight() - b59Var.d0, ((height - r3) - b59Var.d0) / 2.0f);
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float height = getHeight();
+        c59 c59Var = this.N;
+        float min = Math.min(height, c59Var.w - (getTranslationY() + getTop()));
+        r04 r04Var = c59Var.y;
+        if (r04Var != null) {
+            r04Var.H = min;
         }
+        c59Var.L = min;
+        if (r04Var != null) {
+            r04Var.V = c59Var.s - r04Var.getLeft();
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        c59 c59Var = this.N;
+        q59 q59Var = c59Var.d;
+        if (q59Var == null || (q59Var.m1 <= 0.5f && q59Var.l1 <= 0.5f)) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        if (motionEvent.getActionMasked() == 1) {
+            q59 q59Var2 = c59Var.d;
+            q59Var2.m1 = 0.0f;
+            q59Var2.invalidate();
+        }
+        return true;
     }
 }

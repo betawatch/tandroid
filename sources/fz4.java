@@ -2,27 +2,30 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fz4 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hz4 b;
+    public final /* synthetic */ jz4 b;
+    public final /* synthetic */ Runnable c;
 
-    public /* synthetic */ fz4(hz4 hz4Var, byte b) {
+    public /* synthetic */ fz4(jz4 jz4Var, Runnable runnable, byte b) {
         this.a = b;
-        this.b = hz4Var;
+        this.b = jz4Var;
+        this.c = runnable;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
         byte b = this.a;
-        hz4 hz4Var = this.b;
+        Runnable runnable = this.c;
+        jz4 jz4Var = this.b;
         switch (b) {
             case 0:
-                hz4Var.c(null);
+                jz4Var.c(runnable);
                 break;
             default:
-                hz4Var.d();
+                jz4Var.c(runnable);
                 break;
         }
     }

@@ -11,7 +11,7 @@ import java.util.ArrayDeque;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class w9d implements ServiceConnection {
     public final Context a;
@@ -22,7 +22,7 @@ public final class w9d implements ServiceConnection {
     public boolean f;
 
     public w9d(Context context) {
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new hv7("Firebase-FirebaseInstanceIdServiceConnection"));
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new iv7("Firebase-FirebaseInstanceIdServiceConnection"));
         scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
         scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
         this.d = new ArrayDeque();
@@ -60,7 +60,7 @@ public final class w9d implements ServiceConnection {
         }
         v9dVar = new v9d(intent);
         ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
-        v9dVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new dzb(scheduledThreadPoolExecutor.schedule(new z6d(v9dVar, (byte) 2), 20L, TimeUnit.SECONDS), (byte) 26));
+        v9dVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new dzb(scheduledThreadPoolExecutor.schedule(new y6d(v9dVar, (byte) 3), 20L, TimeUnit.SECONDS), (byte) 26));
         this.d.add(v9dVar);
         a();
         return v9dVar.b.getTask();
@@ -74,7 +74,7 @@ public final class w9d implements ServiceConnection {
     public final void c() {
         w9d w9dVar;
         ArrayDeque arrayDeque;
-        uu2 H;
+        vu2 H;
         Context context;
         if (Log.isLoggable("FirebaseMessaging", 3)) {
             StringBuilder sb = new StringBuilder("binder is dead. start connection? ");
@@ -86,7 +86,7 @@ public final class w9d implements ServiceConnection {
         }
         this.f = true;
         try {
-            H = uu2.H();
+            H = vu2.H();
             context = this.a;
             w9dVar = this;
             try {

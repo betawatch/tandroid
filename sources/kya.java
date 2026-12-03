@@ -1,28 +1,33 @@
 // default package
 
-import android.content.DialogInterface;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kya implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class kya implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p0b b;
+    public final /* synthetic */ q0b b;
+    public final /* synthetic */ TwoStepVerificationActivity c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ kya(p0b p0bVar, byte b) {
+    public /* synthetic */ kya(q0b q0bVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
         this.a = b;
-        this.b = p0bVar;
+        this.b = q0bVar;
+        this.c = twoStepVerificationActivity;
+        this.d = z;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        p0b p0bVar = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                p0bVar.b2.setLoading(false);
+                pl.e3(new qya(this.b, tLObject, this.c, this.d, tL_error));
                 break;
             default:
-                p0bVar.b2.setLoading(false);
+                pl.e3(new qya(this.b, tL_error, this.c, tLObject, this.d));
                 break;
         }
     }

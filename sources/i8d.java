@@ -6,7 +6,7 @@ import android.view.View;
 import android.view.animation.PathInterpolator;
 import java.util.Collections;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class i8d implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ o8d a;
@@ -40,8 +40,8 @@ public final class i8d implements ValueAnimator.AnimatorUpdateListener {
             if (i3 == 0) {
                 s8dVar.c(i2, a9dVar.f(i2));
             } else {
-                eu5 f = a9dVar.f(i2);
-                eu5 f2 = this.c.a.f(i2);
+                gu5 f = a9dVar.f(i2);
+                gu5 f2 = this.c.a.f(i2);
                 float f3 = 1.0f - b;
                 s8dVar.c(i2, d9d.e(f, (int) (((f.a - f2.a) * f3) + 0.5d), (int) (((f.b - f2.b) * f3) + 0.5d), (int) (((f.c - f2.c) * f3) + 0.5d), (int) (((f.d - f2.d) * f3) + 0.5d)));
             }

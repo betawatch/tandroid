@@ -1,42 +1,13 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class p56 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q56 b;
-    public final /* synthetic */ k5 c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ e e;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class p56 implements lqb {
+    public final /* synthetic */ LaunchActivity a;
 
-    public /* synthetic */ p56(q56 q56Var, k5 k5Var, long j, e eVar, byte b) {
-        this.a = b;
-        this.b = q56Var;
-        this.c = k5Var;
-        this.d = j;
-        this.e = eVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ol.d3(new p56(this.b, this.c, this.d, this.e, (byte) 1));
-                break;
-            default:
-                k5 k5Var = this.c;
-                int i = k5Var.a;
-                yg7 s1 = yg7.s1(i);
-                long j = this.d;
-                long j2 = -j;
-                le2 g1 = s1.g1(j2, false, null);
-                TLRPC.Chat M0 = yg7.s1(i).M0(Long.valueOf(j2));
-                yg7.s1(i).j1(j);
-                arc.l(M0, null, false, Boolean.valueOf(g1 == null || !g1.b.rtmp_stream), this.b.h, this.e, k5Var);
-                break;
-        }
+    public p56(LaunchActivity launchActivity) {
+        this.a = launchActivity;
     }
 }

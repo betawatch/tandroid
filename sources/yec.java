@@ -1,32 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class yec implements hz2, iz2 {
-    public static final yec a = new yec();
+public final class yec extends tz9 {
+    public final ThreadLocal f;
+    private volatile boolean threadLocalIsSet;
 
-    @Override // jz2
-    public final Object fold(Object obj, zu4 zu4Var) {
-        return zu4Var.invoke(obj, this);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public yec(xy2 xy2Var, kz2 kz2Var) {
+        super(xy2Var, kz2Var.get(r0) == null ? kz2Var.plus(r0) : kz2Var);
+        zec zecVar = zec.a;
+        this.f = new ThreadLocal();
+        if (xy2Var.getContext().get(hl2.b) instanceof nz2) {
+            return;
+        }
+        Object c = wod.c(kz2Var, null);
+        wod.a(kz2Var, c);
+        T(kz2Var, c);
     }
 
-    @Override // jz2
-    public final hz2 get(iz2 iz2Var) {
-        return jke.a(this, iz2Var);
+    public final boolean S() {
+        boolean z = this.threadLocalIsSet && this.f.get() == null;
+        this.f.remove();
+        return !z;
     }
 
-    @Override // jz2
-    public final jz2 minusKey(iz2 iz2Var) {
-        return jke.b(this, iz2Var);
+    public final void T(kz2 kz2Var, Object obj) {
+        this.threadLocalIsSet = true;
+        this.f.set(new q28(kz2Var, obj));
     }
 
-    @Override // jz2
-    public final jz2 plus(jz2 jz2Var) {
-        return jke.c(this, jz2Var);
-    }
-
-    @Override // hz2
-    public final iz2 getKey() {
-        return this;
+    @Override // tz9, qz5
+    public final void g(Object obj) {
+        if (this.threadLocalIsSet) {
+            q28 q28Var = (q28) this.f.get();
+            if (q28Var != null) {
+                wod.a((kz2) q28Var.a, q28Var.b);
+            }
+            this.f.remove();
+        }
+        Object a = l5e.a(obj);
+        xy2 xy2Var = this.e;
+        kz2 context = xy2Var.getContext();
+        Object c = wod.c(context, null);
+        yec c2 = c != wod.a ? oke.c(xy2Var, context, c) : null;
+        try {
+            this.e.resumeWith(a);
+            if (c2 == null || c2.S()) {
+                wod.a(context, c);
+            }
+        } catch (Throwable th) {
+            if (c2 == null || c2.S()) {
+                wod.a(context, c);
+            }
+            throw th;
+        }
     }
 }

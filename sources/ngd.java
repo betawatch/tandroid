@@ -4,18 +4,18 @@ import java.util.AbstractSet;
 import java.util.Collection;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ngd extends rga {
-    public final br2 b;
+public final class ngd extends sga {
+    public final cr2 b;
     public final /* synthetic */ tid c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ngd(tid tidVar, br2 br2Var) {
+    public ngd(tid tidVar, cr2 cr2Var) {
         super((byte) 2);
         this.c = tidVar;
-        br2Var.getClass();
-        this.b = br2Var;
+        cr2Var.getClass();
+        this.b = cr2Var;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set

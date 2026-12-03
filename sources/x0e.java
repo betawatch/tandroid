@@ -4,7 +4,7 @@ import android.util.LongSparseArray;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public abstract class x0e {
     public static boolean a;
@@ -13,9 +13,9 @@ public abstract class x0e {
     public static LongSparseArray d;
     public static ArrayList e;
 
-    public static ArrayList a(pic picVar) {
+    public static ArrayList a(qic qicVar) {
         boolean z;
-        if (picVar == null || b) {
+        if (qicVar == null || b) {
             z = false;
         } else {
             ArrayList arrayList = e;
@@ -23,7 +23,7 @@ public abstract class x0e {
                 arrayList = new ArrayList();
                 e = arrayList;
             }
-            arrayList.add(picVar);
+            arrayList.add(qicVar);
             z = true;
         }
         b();
@@ -40,23 +40,23 @@ public abstract class x0e {
         a = true;
         c = new ArrayList();
         d = new LongSparseArray();
-        Utilities.e.c(new rc((byte) 12));
+        Utilities.e.b(new sc((byte) 12));
     }
 
-    public static void c(l11 l11Var) {
-        if (l11Var == null || l11Var.d == null) {
+    public static void c(m11 m11Var) {
+        if (m11Var == null || m11Var.d == null) {
             return;
         }
         b();
-        l11 l11Var2 = (l11) d.get(l11Var.a);
-        if (l11Var2 != null) {
-            l11Var2.d = l11Var.d;
+        m11 m11Var2 = (m11) d.get(m11Var.a);
+        if (m11Var2 != null) {
+            m11Var2.d = m11Var.d;
         } else {
-            c.add(l11Var);
-            d.put(l11Var.a, l11Var);
+            c.add(m11Var);
+            d.put(m11Var.a, m11Var);
         }
         byte b2 = 11;
-        ol.r(new rc(b2));
-        ol.e3(new rc(b2), 1000L);
+        pl.r(new sc(b2));
+        pl.f3(new sc(b2), 1000L);
     }
 }

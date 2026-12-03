@@ -1,46 +1,27 @@
 // default package
 
-import android.webkit.JsResult;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class dw0 implements md {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dw0 implements qic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ JsResult c;
+    public final /* synthetic */ aw3 b;
 
-    public /* synthetic */ dw0(boolean[] zArr, JsResult jsResult, byte b) {
+    public /* synthetic */ dw0(aw3 aw3Var, byte b) {
         this.a = b;
-        this.b = zArr;
-        this.c = jsResult;
+        this.b = aw3Var;
     }
 
-    @Override // md
-    public final void n(pd pdVar, int i) {
+    @Override // qic
+    public final void a(Object obj) {
         byte b = this.a;
-        JsResult jsResult = this.c;
-        boolean[] zArr = this.b;
+        aw3 aw3Var = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    break;
-                }
-                break;
-            case 1:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.confirm();
-                    break;
-                }
+                pl.v1(aw3Var);
+                pl.f3((Runnable) obj, 80L);
                 break;
             default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.confirm();
-                    break;
-                }
+                aw3Var.I(((Integer) obj).intValue());
                 break;
         }
     }

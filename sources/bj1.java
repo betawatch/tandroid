@@ -1,48 +1,39 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bj1 implements View.OnClickListener {
+public final /* synthetic */ class bj1 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hj1 b;
+    public final /* synthetic */ ij1 b;
 
-    public /* synthetic */ bj1(hj1 hj1Var, byte b) {
+    public /* synthetic */ bj1(ij1 ij1Var, byte b) {
         this.a = b;
-        this.b = hj1Var;
+        this.b = ij1Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        hj1 hj1Var = this.b;
+        ij1 ij1Var = this.b;
         switch (b) {
             case 0:
-                hj1Var.h0(view);
+                pl.e3(new y31(ij1Var, tLObject, (byte) 26));
                 break;
             case 1:
-                hj1Var.x.n(hj1Var.E != null, new yi1(hj1Var, (byte) 2), new o1(hj1Var, (byte) 11), 0);
-                hj1Var.L.I(0);
-                hj1Var.L.L(43);
-                hj1Var.n.d();
+                pl.e3(new y31(ij1Var, tL_error, (byte) 25));
                 break;
             case 2:
-                if (!hj1Var.l0) {
-                    hj1Var.l0();
-                    break;
-                } else if (hj1Var.c0) {
-                    hj1Var.c0 = false;
-                    hj1Var.n0();
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    pl.e3(new zi1(ij1Var, (byte) 3));
                     break;
                 }
                 break;
             default:
-                if (!hj1Var.c0) {
-                    hj1Var.c0 = true;
-                    hj1Var.n0();
-                    break;
-                }
+                pl.e3(new sv0(ij1Var, tL_error, tLObject, (byte) 20));
                 break;
         }
     }

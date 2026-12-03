@@ -1,51 +1,64 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.text.style.CharacterStyle;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class du1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s87 b;
+public final class du1 extends k11 {
+    public final /* synthetic */ byte d = 0;
+    public final /* synthetic */ View e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ du1(cda cdaVar, s87 s87Var) {
-        this.a = (byte) 2;
-        this.b = s87Var;
+    public du1(gu1 gu1Var, fm1 fm1Var) {
+        this.f = gu1Var;
+        this.e = fm1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.Message message;
-        byte b = this.a;
-        s87 s87Var = this.b;
+    @Override // k11
+    public final void c(boolean z) {
+        byte b = this.d;
+        View view = this.e;
         switch (b) {
             case 0:
-                s87Var.q = false;
-                break;
-            case 1:
-                r8c.f(s87Var);
-                break;
-            case 2:
-                if (s87Var != null && (message = s87Var.k) != null) {
-                    message.reqId = 0;
-                    break;
-                }
-                break;
-            case 3:
-                l50 l50Var = (l50) wtb.e5.remove(s87Var);
-                if (l50Var != null) {
-                    l50Var.i = null;
+                if (!z) {
+                    pl.f3(new lk1(this, (fm1) view, (byte) 21), 250L);
                     break;
                 }
                 break;
             default:
-                ds7.f(s87Var.K1).k(ds7.A1, s87Var);
+                if (!z) {
+                    pl.f3(new pf7((oa6) view, (byte) 13), 240L);
+                    break;
+                }
                 break;
         }
     }
 
-    public /* synthetic */ du1(s87 s87Var, byte b) {
-        this.a = b;
-        this.b = s87Var;
+    @Override // k11
+    public final void d() {
+        byte b = this.d;
+        Object obj = this.f;
+        View view = this.e;
+        switch (b) {
+            case 0:
+                lu1 lu1Var = ((gu1) obj).a;
+                fm1 fm1Var = (fm1) view;
+                lu1Var.R.pc = fm1Var.getMessageObject().f1();
+                cw1 cw1Var = lu1Var.R;
+                cw1Var.qc = 4;
+                cw1Var.rc = null;
+                fm1Var.getMessageObject().r = true;
+                fm1Var.invalidate();
+                break;
+            default:
+                ((oa6) view).setLoading((CharacterStyle) obj);
+                break;
+        }
+    }
+
+    public du1(oa6 oa6Var, CharacterStyle characterStyle) {
+        this.e = oa6Var;
+        this.f = characterStyle;
     }
 }

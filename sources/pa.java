@@ -2,32 +2,32 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pa implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ qa b;
-    public final /* synthetic */ l73 c;
+    public final /* synthetic */ m73 c;
 
-    public /* synthetic */ pa(qa qaVar, l73 l73Var, byte b) {
+    public /* synthetic */ pa(qa qaVar, m73 m73Var, byte b) {
         this.a = b;
         this.b = qaVar;
-        this.c = l73Var;
+        this.c = m73Var;
     }
 
     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        l73 l73Var = this.c;
+        m73 m73Var = this.c;
         qa qaVar = this.b;
         switch (b) {
             case 0:
                 qaVar.f = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                l73Var.invalidate();
+                m73Var.invalidate();
                 break;
             default:
                 qaVar.f = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                l73Var.invalidate();
+                m73Var.invalidate();
                 break;
         }
     }

@@ -9,12 +9,12 @@ import java.util.logging.Logger;
 import libcore.io.Memory;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class uqe {
     public static final Unsafe a;
     public static final Class b;
-    public static final bgc c;
+    public static final cgc c;
     public static final boolean d;
     public static final boolean e;
     public static final long f;
@@ -26,10 +26,10 @@ public abstract class uqe {
     static {
         Unsafe unsafe;
         boolean z;
-        bgc bgcVar;
+        cgc cgcVar;
         boolean z2;
         Field b2;
-        bgc bgcVar2;
+        cgc cgcVar2;
         gqe gqeVar = null;
         try {
             unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 4));
@@ -64,10 +64,10 @@ public abstract class uqe {
             if (b() != null) {
                 z = true;
                 d = z;
-                bgcVar = c;
-                if (bgcVar != null) {
+                cgcVar = c;
+                if (cgcVar != null) {
                     try {
-                        Class<?> cls4 = bgcVar.a.getClass();
+                        Class<?> cls4 = cgcVar.a.getClass();
                         cls4.getMethod("objectFieldOffset", Field.class);
                         cls4.getMethod("arrayBaseOffset", Class.class);
                         cls4.getMethod("arrayIndexScale", Class.class);
@@ -96,8 +96,8 @@ public abstract class uqe {
                     m(Object[].class);
                     a(Object[].class);
                     b2 = b();
-                    if (b2 != null && (bgcVar2 = c) != null) {
-                        bgcVar2.a.objectFieldOffset(b2);
+                    if (b2 != null && (cgcVar2 = c) != null) {
+                        cgcVar2.a.objectFieldOffset(b2);
                     }
                     g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
                 }
@@ -118,15 +118,15 @@ public abstract class uqe {
                 a(Object[].class);
                 b2 = b();
                 if (b2 != null) {
-                    bgcVar2.a.objectFieldOffset(b2);
+                    cgcVar2.a.objectFieldOffset(b2);
                 }
                 g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
             }
         }
         z = false;
         d = z;
-        bgcVar = c;
-        if (bgcVar != null) {
+        cgcVar = c;
+        if (cgcVar != null) {
         }
         z2 = false;
         e = z2;
@@ -183,14 +183,14 @@ public abstract class uqe {
         long j2 = (-4) & j;
         int i = unsafe.getInt(obj, j2);
         int i2 = ((~((int) j)) & 3) << 3;
-        unsafe.putInt(obj, j2, (i & (~(ds7.d4 << i2))) | ((b2 & 255) << i2));
+        unsafe.putInt(obj, j2, (i & (~(es7.d4 << i2))) | ((b2 & 255) << i2));
     }
 
     public static void d(Object obj, long j, byte b2) {
         Unsafe unsafe = c.a;
         long j2 = (-4) & j;
         int i = (((int) j) & 3) << 3;
-        unsafe.putInt(obj, j2, (unsafe.getInt(obj, j2) & (~(ds7.d4 << i))) | ((b2 & 255) << i));
+        unsafe.putInt(obj, j2, (unsafe.getInt(obj, j2) & (~(es7.d4 << i))) | ((b2 & 255) << i));
     }
 
     public static int e(Object obj, long j) {
@@ -214,11 +214,11 @@ public abstract class uqe {
     }
 
     public static /* bridge */ /* synthetic */ boolean j(Object obj, long j) {
-        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & ds7.d4)) != 0;
+        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & es7.d4)) != 0;
     }
 
     public static /* bridge */ /* synthetic */ boolean k(Object obj, long j) {
-        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & ds7.d4)) != 0;
+        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & es7.d4)) != 0;
     }
 
     /* JADX WARN: Multi-variable type inference failed */

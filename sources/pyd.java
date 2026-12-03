@@ -3,18 +3,18 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class pyd extends c4 {
     public static final Parcelable.Creator<pyd> CREATOR = new z0e((byte) 15);
     public final long a;
-    public final hi5[] b;
+    public final ji5[] b;
     public final int c;
     public final boolean d;
 
-    public pyd(long j, hi5[] hi5VarArr, int i, boolean z) {
+    public pyd(long j, ji5[] ji5VarArr, int i, boolean z) {
         this.a = j;
-        this.b = hi5VarArr;
+        this.b = ji5VarArr;
         this.d = z;
         if (z) {
             this.c = i;

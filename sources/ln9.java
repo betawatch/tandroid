@@ -2,9 +2,9 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class ln9 extends yrb {
+public final class ln9 extends zrb {
     public final /* synthetic */ vn9 F0;
     public final /* synthetic */ xn9 G0;
 
@@ -13,7 +13,7 @@ public final class ln9 extends yrb {
         this.F0 = vn9Var;
     }
 
-    @Override // ksb
+    @Override // lsb
     public final boolean B() {
         xn9 xn9Var = this.G0;
         CharSequence q = xn9Var.v3.q();
@@ -24,7 +24,7 @@ public final class ln9 extends yrb {
         return true;
     }
 
-    @Override // ksb
+    @Override // lsb
     public final void C() {
         xn9 xn9Var = this.G0;
         CharSequence q = xn9Var.v3.q();
@@ -34,18 +34,18 @@ public final class ln9 extends yrb {
         xn9Var.H2();
     }
 
-    @Override // yrb, ksb
+    @Override // zrb, lsb
     public final void E() {
         super.E();
         this.F0.d();
     }
 
-    @Override // ksb
+    @Override // lsb
     public final void G() {
         this.G0.j4();
     }
 
-    @Override // ksb
+    @Override // lsb
     public final boolean I() {
         if (Z()) {
             return true;
@@ -53,7 +53,7 @@ public final class ln9 extends yrb {
         return this.G0.c5();
     }
 
-    @Override // ksb
+    @Override // lsb
     public final void J(float f, float f2) {
         xn9 xn9Var = this.G0;
         xn9Var.A3 = true;
@@ -61,7 +61,7 @@ public final class ln9 extends yrb {
         xn9Var.C3 = f2;
     }
 
-    @Override // ksb
+    @Override // lsb
     public final boolean i() {
         int size;
         xn9 xn9Var = this.G0;
@@ -69,11 +69,11 @@ public final class ln9 extends yrb {
         ArrayList arrayList = xn9Var.t3;
         boolean z = false;
         if (!arrayList.isEmpty() && ln9Var.w() && ln9Var.p0 == 0 && ln9Var.q0 == 0 && ln9Var.r0 <= 0 && ln9Var.s0 == (size = arrayList.size() - 1)) {
-            jl0 jl0Var = (jl0) arrayList.get(size);
-            String l = tr9.n(jl0Var.b) ? vr9.l(tr9.h(jl0Var.b)) : "";
+            kl0 kl0Var = (kl0) arrayList.get(size);
+            String l = ur9.n(kl0Var.b) ? wr9.l(ur9.h(kl0Var.b)) : "";
             boolean z2 = !l.isEmpty();
             if (ln9Var.t0 == z2) {
-                if (ln9Var.u0 >= (z2 ? l.length() : tr9.y(jl0Var.b).length())) {
+                if (ln9Var.u0 >= (z2 ? l.length() : ur9.y(kl0Var.b).length())) {
                     z = true;
                 }
             }
@@ -81,12 +81,12 @@ public final class ln9 extends yrb {
         return !z;
     }
 
-    @Override // ksb
+    @Override // lsb
     public final int n() {
         return this.G0.getPaddingBottom();
     }
 
-    @Override // ksb
+    @Override // lsb
     public final int o() {
         return this.G0.getPaddingTop();
     }

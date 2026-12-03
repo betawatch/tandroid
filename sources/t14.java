@@ -1,32 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
 import android.view.View;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class t14 extends FrameLayout {
-    public final /* synthetic */ r44 a;
+public final class t14 implements View.OnFocusChangeListener {
+    public final /* synthetic */ s44 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t14(r44 r44Var, Context context) {
-        super(context);
-        this.a = r44Var;
+    public t14(s44 s44Var) {
+        this.a = s44Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        r44 r44Var = this.a;
-        w14 w14Var = r44Var.p0;
-        if (view != r44Var.i0) {
-            return super.drawChild(canvas, view, j);
+    @Override // android.view.View.OnFocusChangeListener
+    public final void onFocusChange(View view, boolean z) {
+        if (z) {
+            String[] G0 = pl.G0();
+            s44 s44Var = this.a;
+            s44Var.X0 = G0;
+            iw6.d0(s44Var.d1).O(s44Var.X0, false);
         }
-        canvas.save();
-        canvas.clipRect(0.0f, w14Var.getY() + w14Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
     }
 }

@@ -3,7 +3,7 @@
 import java.util.List;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class y2 extends z2 implements RandomAccess {
     public final z2 a;
@@ -21,7 +21,7 @@ public final class y2 extends z2 implements RandomAccess {
     public final Object get(int i) {
         int i2 = this.c;
         if (i < 0 || i >= i2) {
-            xt3.g(z00.h(i, i2, "index: ", ", size: "));
+            yt3.g(a10.h(i, i2, "index: ", ", size: "));
             return null;
         }
         return this.a.get(this.b + i);

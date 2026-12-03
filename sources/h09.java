@@ -1,9 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public interface h09 {
-    void e(su7 su7Var);
+import android.content.SharedPreferences;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-    void f();
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class h09 extends d6 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ k09 b;
+
+    public h09(k09 k09Var, String str) {
+        this.b = k09Var;
+        this.a = str;
+    }
+
+    @Override // d6
+    public final void b(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        k09 k09Var = this.b;
+        long j = k09Var.h;
+        long j2 = k09Var.f;
+        String str = this.a;
+        if (i == -1) {
+            if (!k09Var.n && k09Var.r) {
+                i8 = ((e) k09Var).currentAccount;
+                ah7.s1(i8).Z3.edit().putInt("notify2_" + str, 0).apply();
+            }
+        } else if (i == 1) {
+            i2 = ((e) k09Var).currentAccount;
+            SharedPreferences sharedPreferences = ah7.s1(i2).Z3;
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            edit.putBoolean("custom_" + str, true);
+            i3 = ((e) k09Var).currentAccount;
+            TLRPC.Dialog dialog = (TLRPC.Dialog) ah7.s1(i3).T.f(j2);
+            if (k09Var.r) {
+                edit.putInt("notify2_" + str, 0);
+                if (j == 0) {
+                    i7 = ((e) k09Var).currentAccount;
+                    pj7.a0(i7).H1(j2, 0L);
+                    if (dialog != null) {
+                        dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
+                    }
+                }
+            } else {
+                edit.putInt("notify2_" + str, 2);
+                if (j == 0) {
+                    i4 = ((e) k09Var).currentAccount;
+                    fu7.n(i4).N(j2);
+                    i5 = ((e) k09Var).currentAccount;
+                    pj7.a0(i5).H1(j2, 1L);
+                    if (dialog != null) {
+                        TLRPC.TL_peerNotifySettings tL_peerNotifySettings = new TLRPC.TL_peerNotifySettings();
+                        dialog.notify_settings = tL_peerNotifySettings;
+                        tL_peerNotifySettings.mute_until = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    }
+                }
+            }
+            edit.apply();
+            i6 = ((e) k09Var).currentAccount;
+            fu7.n(i6).c0(k09Var.f, k09Var.h, true);
+            if (k09Var.s != null) {
+                tu7 tu7Var = new tu7();
+                tu7Var.d = j2;
+                tu7Var.b = true;
+                int g = x07.g("notify2_", str, sharedPreferences, 0);
+                tu7Var.c = g;
+                if (g != 0) {
+                    tu7Var.a = x07.g("notifyuntil_", str, sharedPreferences, 0);
+                }
+                k09Var.s.e(tu7Var);
+            }
+        }
+        k09Var.finishFragment();
+    }
 }

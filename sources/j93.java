@@ -1,28 +1,39 @@
 // default package
 
-import java.io.IOException;
+import android.content.Context;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public class j93 extends IOException {
-    public final int a;
+public final class j93 implements wk0 {
+    public static final ilb d = i6f.a(new j50((byte) 1));
+    public final fl7 a;
+    public final o17 b;
+    public final int c;
 
-    public j93(int i) {
-        this.a = i;
+    public j93(md mdVar) {
+        this.b = new o17((Context) mdVar.c, (byte) 20);
+        fl7 fl7Var = (fl7) d.get();
+        fl7Var.getClass();
+        this.a = fl7Var;
+        this.c = mdVar.b;
     }
 
-    public j93(Exception exc, int i) {
-        super(exc);
-        this.a = i;
+    @Override // wk0
+    public final wb6 F(lx6 lx6Var) {
+        byte[] bArr = lx6Var.k;
+        if (bArr != null) {
+            return O(bArr);
+        }
+        Uri uri = lx6Var.n;
+        if (uri == null) {
+            return null;
+        }
+        return this.a.a(new i93(this, uri, (byte) 1));
     }
 
-    public j93(String str, int i) {
-        super(str);
-        this.a = i;
-    }
-
-    public j93(String str, Exception exc, int i) {
-        super(str, exc);
-        this.a = i;
+    @Override // wk0
+    public final wb6 O(byte[] bArr) {
+        return this.a.a(new i93(this, bArr, (byte) 0));
     }
 }

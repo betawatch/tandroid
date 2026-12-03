@@ -1,17 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class c80 implements wv7 {
+public final class c80 implements xv7 {
     public static final c80 a = new c80();
-    public static final kd4 b = new kd4("eventsDroppedCount", z00.n(z00.m(w19.class, new iy(1))));
-    public static final kd4 c = new kd4("reason", z00.n(z00.m(w19.class, new iy(3))));
+    public static final ld4 b = new ld4("storageMetrics", a10.n(a10.m(x19.class, new jy(1))));
 
-    @Override // o54
+    @Override // p54
     public final void a(Object obj, Object obj2) {
-        di6 di6Var = (di6) obj;
-        xv7 xv7Var = (xv7) obj2;
-        xv7Var.g(b, di6Var.a);
-        xv7Var.a(c, di6Var.b);
+        ((yv7) obj2).a(b, ((m35) obj).a);
     }
 }

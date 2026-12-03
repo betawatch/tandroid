@@ -1,24 +1,58 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class f99 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ q99 b;
+public final class f99 extends zc9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s99 b;
 
-    public f99(q99 q99Var, float f) {
-        this.b = q99Var;
-        this.a = f;
+    public /* synthetic */ f99(s99 s99Var, byte b) {
+        this.a = b;
+        this.b = s99Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        q99 q99Var = this.b;
-        q99Var.p0 = floatValue;
-        q99Var.o0 = (1.0f - floatValue) * this.a;
-        q99Var.invalidate();
+    @Override // zc9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
+        byte b = this.a;
+        s99 s99Var = this.b;
+        switch (b) {
+            case 0:
+                super.d(rect, view, recyclerView, md9Var);
+                if (!s99Var.n()) {
+                    int S = RecyclerView.S(view);
+                    if (S == 0) {
+                        rect.left = pl.M(6.0f);
+                    }
+                    rect.right = pl.M(4.0f);
+                    if (S == s99Var.b0.b() - 1) {
+                        if ((!s99Var.V.isEmpty() && !ah7.s1(s99Var.K).N3()) || s99Var.n()) {
+                            rect.right = pl.M(2.0f);
+                            break;
+                        } else {
+                            rect.right = pl.M(6.0f);
+                            break;
+                        }
+                    }
+                } else {
+                    rect.left = 0;
+                    rect.right = 0;
+                    break;
+                }
+                break;
+            default:
+                int S2 = RecyclerView.S(view);
+                if (S2 == 0) {
+                    rect.left = pl.M(8.0f);
+                }
+                if (S2 == s99Var.b0.b() - 1) {
+                    rect.right = pl.M(8.0f);
+                    break;
+                }
+                break;
+        }
     }
 }

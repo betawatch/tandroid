@@ -1,125 +1,55 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.SaveToGallerySettingsActivity;
+import java.util.List;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ny9 implements ac9, cc9, ll3 {
-    public final /* synthetic */ SaveToGallerySettingsActivity a;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class ny9 extends h2 {
+    public static final /* synthetic */ gj4 f;
+    public static final /* synthetic */ gj4 h;
+    public static final /* synthetic */ gj4 n;
+    public List e;
 
-    public /* synthetic */ ny9(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
-        this.a = saveToGallerySettingsActivity;
+    static {
+        va4 va4Var = new va4(ny9.class, "SampleToChunkBox.java");
+        f = va4Var.e(va4Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
+        h = va4Var.e(va4Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
+        n = va4Var.e(va4Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
+        va4Var.e(va4Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
     }
 
-    @Override // ll3
-    public final boolean F() {
-        return false;
-    }
-
-    @Override // ac9
-    public final boolean f0(View view) {
-        return false;
-    }
-
-    @Override // ac9
-    public final void h(float f, float f2, int i, View view) {
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
-        ArrayList arrayList = saveToGallerySettingsActivity.s;
-        if (i == saveToGallerySettingsActivity.e) {
-            saveToGallerySettingsActivity.c0().a = !r9.a;
-            saveToGallerySettingsActivity.d0();
-            saveToGallerySettingsActivity.e0();
-            return;
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = e2e.a(uwe.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new my9(uwe.g(byteBuffer), uwe.g(byteBuffer), uwe.g(byteBuffer)));
         }
-        if (i == saveToGallerySettingsActivity.f) {
-            saveToGallerySettingsActivity.c0().b = !r9.b;
-            saveToGallerySettingsActivity.d0();
-            saveToGallerySettingsActivity.e0();
-            return;
+    }
+
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (my9 my9Var : this.e) {
+            byteBuffer.putInt((int) my9Var.a);
+            byteBuffer.putInt((int) my9Var.b);
+            byteBuffer.putInt((int) my9Var.c);
         }
-        if (((py9) arrayList.get(i)).a != 1) {
-            if (((py9) arrayList.get(i)).a == 2) {
-                Bundle bundle = new Bundle();
-                bundle.putLong("dialog_id", ((py9) arrayList.get(i)).c.d);
-                bundle.putInt(TeXSymbolParser.TYPE_ATTR, saveToGallerySettingsActivity.a);
-                saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle));
-                return;
-            }
-            if (((py9) arrayList.get(i)).a == 4) {
-                pd pdVar = qj.L(saveToGallerySettingsActivity.getParentActivity(), of6.M0(2131747627, null), of6.M0(2131747628, null), of6.M0(2131751555, null), new ta9(saveToGallerySettingsActivity, (byte) 27), null).a;
-                pdVar.show();
-                pdVar.h();
-                return;
-            }
-            return;
-        }
-        Bundle bundle2 = new Bundle();
-        bundle2.putBoolean("onlySelect", true);
-        bundle2.putBoolean("checkCanWrite", false);
-        int i2 = saveToGallerySettingsActivity.a;
-        if (i2 == 2) {
-            bundle2.putInt("dialogsType", 6);
-        } else if (i2 == 4) {
-            bundle2.putInt("dialogsType", 5);
-        } else {
-            bundle2.putInt("dialogsType", 4);
-        }
-        bundle2.putBoolean("allowGlobalSearch", false);
-        rl3 rl3Var = new rl3(bundle2);
-        rl3Var.E2 = new ny9(saveToGallerySettingsActivity);
-        saveToGallerySettingsActivity.presentFragment(rl3Var);
     }
 
-    @Override // ll3
-    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, q5c q5cVar) {
-        Bundle bundle = new Bundle();
-        bundle.putLong("dialog_id", ((nj7) arrayList.get(0)).a);
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
-        bundle.putInt(TeXSymbolParser.TYPE_ATTR, saveToGallerySettingsActivity.a);
-        saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle), true);
-        return true;
+    @Override // z1
+    public final long getContentSize() {
+        return (this.e.size() * 12) + 8;
     }
 
-    @Override // ll3
-    public final boolean t(rl3 rl3Var) {
-        return false;
-    }
-
-    @Override // cc9
-    public final void g() {
-    }
-
-    @Override // cc9
-    public final void l(float f) {
-    }
-
-    @Override // ac9
-    public final void J(View view, float f, float f2) {
-    }
-
-    @Override // cc9
-    public final boolean h(float f, float f2, int i, View view) {
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
-        ArrayList arrayList = saveToGallerySettingsActivity.s;
-        if (((py9) arrayList.get(i)).a != 2) {
-            return false;
-        }
-        ry9 ry9Var = ((py9) arrayList.get(i)).c;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(saveToGallerySettingsActivity.getParentActivity(), null);
-        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_customize, of6.M0(2131751237, null), false, null);
-        a8 c2 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_delete, of6.M0(2131751499, null), false, null);
-        int i2 = wtb.p7;
-        c2.d(wtb.w0(null, i2, false), wtb.w0(null, i2, false));
-        m8 N = qj.N(saveToGallerySettingsActivity, actionBarPopupWindow$ActionBarPopupWindowLayout, view, f, f2);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setParentWindow(N);
-        c.setOnClickListener(new he((Object) saveToGallerySettingsActivity, (Object) N, i, (byte) 14));
-        c2.setOnClickListener(new tz4(saveToGallerySettingsActivity, N, ry9Var, (byte) 19));
-        return true;
+    public final String toString() {
+        d5d b = va4.b(n, this, this);
+        kh9.a().getClass();
+        kh9.b(b);
+        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
     }
 }

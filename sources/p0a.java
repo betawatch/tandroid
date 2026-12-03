@@ -1,24 +1,29 @@
 // default package
 
-import android.app.Activity;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import org.telegram.messenger.GoogleVoiceClientService;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class p0a extends Activity {
-    @Override // android.app.Activity
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Intent intent = new Intent(this, (Class<?>) GoogleVoiceClientService.class);
-        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
-        if (Build.VERSION.SDK_INT >= 26) {
-            startForegroundService(intent);
-        } else {
-            startService(intent);
-        }
-        finish();
+public final class p0a {
+    public static final p0a b;
+    public final ws5 a;
+
+    static {
+        v59 v59Var = new v59((byte) 7);
+        v59Var.b = ws5.p(2, 1, 5);
+        b = new p0a(v59Var);
+    }
+
+    public p0a(v59 v59Var) {
+        this.a = (ws5) v59Var.b;
+    }
+
+    public final boolean equals(Object obj) {
+        return (obj instanceof p0a) && this.a.equals(((p0a) obj).a);
+    }
+
+    public final int hashCode() {
+        Boolean bool = Boolean.TRUE;
+        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
     }
 }

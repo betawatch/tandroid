@@ -2,59 +2,59 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class g5 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ky0[] b;
+    public final /* synthetic */ ly0[] b;
 
-    public /* synthetic */ g5(ky0[] ky0VarArr, byte b) {
+    public /* synthetic */ g5(ly0[] ly0VarArr, byte b) {
         this.a = b;
-        this.b = ky0VarArr;
+        this.b = ly0VarArr;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
         byte b = this.a;
-        ky0[] ky0VarArr = this.b;
+        ly0[] ly0VarArr = this.b;
         switch (b) {
             case 0:
-                ky0VarArr[0].dismiss();
+                ly0VarArr[0].dismiss();
                 break;
             case 1:
-                ky0VarArr[0].dismiss();
+                ly0VarArr[0].dismiss();
                 break;
             case 2:
-                ky0VarArr[0].dismiss();
+                ly0VarArr[0].dismiss();
                 break;
             case 3:
-                ky0 ky0Var = ky0VarArr[0];
-                if (ky0Var != null) {
-                    ky0Var.dismiss();
+                ly0 ly0Var = ly0VarArr[0];
+                if (ly0Var != null) {
+                    ly0Var.dismiss();
                     break;
                 }
                 break;
             case 4:
-                ky0VarArr[0].dismiss();
+                ly0VarArr[0].dismiss();
                 break;
             case 5:
-                ky0 ky0Var2 = ky0VarArr[0];
-                if (ky0Var2 != null) {
-                    ky0Var2.dismiss();
+                ly0 ly0Var2 = ly0VarArr[0];
+                if (ly0Var2 != null) {
+                    ly0Var2.dismiss();
                     break;
                 }
                 break;
             case 6:
-                ky0VarArr[0].dismiss();
+                ly0VarArr[0].dismiss();
                 break;
             case 7:
-                ky0VarArr[0].dismiss();
+                ly0VarArr[0].dismiss();
                 break;
             case 8:
-                ky0VarArr[0].dismiss();
+                ly0VarArr[0].dismiss();
                 break;
             default:
-                ky0VarArr[0].dismiss();
+                ly0VarArr[0].dismiss();
                 break;
         }
     }

@@ -1,52 +1,187 @@
 // default package
 
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.EditText;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ea7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sa7 b;
-    public final /* synthetic */ EditText c;
+public final class ea7 extends FrameLayout implements ptb {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final hd0 d;
+    public final ura e;
+    public final int f;
+    public final boolean h;
+    public final mn4 n;
+    public boolean r;
+    public mub s;
+    public int w;
 
-    public /* synthetic */ ea7(sa7 sa7Var, EditText editText, byte b) {
-        this.a = b;
-        this.b = sa7Var;
-        this.c = editText;
+    public ea7(Context context, int i, u87 u87Var, TLRPC.Chat chat) {
+        super(context);
+        this.a = new ArrayList();
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.f = i;
+        boolean z = u87Var.h4() || u87.R4(u87Var.k);
+        this.h = z;
+        mn4 mn4Var = new mn4(context, null);
+        this.n = mn4Var;
+        mn4Var.e(wtb.G8, wtb.i6, -1);
+        mn4Var.setViewType(13);
+        mn4Var.setIsSingleCell(false);
+        addView(mn4Var, sye.c(-1.0f, -2));
+        ura uraVar = new ura(context);
+        this.e = uraVar;
+        uraVar.setTextSize(16);
+        uraVar.setEllipsizeByGradient(true);
+        uraVar.setRightPadding(pl.M(62.0f));
+        addView(uraVar, sye.d(0, -2.0f, 19, 40.0f, 0.0f, 0.0f, 0.0f));
+        hd0 hd0Var = new hd0(context, false);
+        this.d = hd0Var;
+        hd0Var.setStyle(11);
+        hd0Var.setAvatarsTextSize(pl.M(22.0f));
+        addView(hd0Var, sye.d(56, -1.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
+        uub.W(uraVar, wtb.E8, null);
+        TLRPC.TL_messages_getMessageReadParticipants tL_messages_getMessageReadParticipants = new TLRPC.TL_messages_getMessageReadParticipants();
+        tL_messages_getMessageReadParticipants.msg_id = u87Var.f1();
+        tL_messages_getMessageReadParticipants.peer = ah7.s1(i).j1(u87.B0(u87Var.k));
+        ImageView imageView = new ImageView(context);
+        addView(imageView, sye.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
+        Drawable mutate = context.getDrawable(z ? R.drawable.msg_played : R.drawable.msg_seen).mutate();
+        uub.x(this, mutate, wtb.F8, null, PorterDuff.Mode.MULTIPLY);
+        imageView.setImageDrawable(mutate);
+        hd0Var.setAlpha(0.0f);
+        uraVar.setAlpha(0.0f);
+        TLRPC.Peer peer = u87Var.k.from_id;
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReadParticipants, new og(this, peer != null ? peer.user_id : 0L, i, chat));
+        int w0 = wtb.w0(null, wtb.I5, false);
+        this.w = w0;
+        setBackground(wtb.Y(w0, 6, 0));
+        setEnabled(false);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        EditText editText = this.c;
-        sa7 sa7Var = this.b;
-        switch (b) {
-            case 0:
-                byte b2 = 1;
-                if (!sa7Var.t0) {
-                    try {
-                        Window window = sa7Var.getWindow();
-                        WindowManager.LayoutParams attributes = window.getAttributes();
-                        attributes.flags &= -131073;
-                        window.setAttributes(attributes);
-                        sa7Var.t0 = true;
-                    } catch (Exception e) {
-                        ue4.g(e, true);
-                    }
-                }
-                ol.e3(new ea7(sa7Var, editText, b2), 100L);
-                break;
-            default:
-                ol.F3(editText);
-                if (sa7Var.W != null) {
-                    sa7Var.b(sa7Var.r0);
-                    sa7Var.X.setScaleX(sa7Var.W.getScaleX());
-                    sa7Var.X.setScaleY(sa7Var.W.getScaleY());
-                    break;
-                }
-                break;
+    public final mc9 a() {
+        mub mubVar = this.s;
+        if (mubVar != null) {
+            return mubVar;
         }
+        mub mubVar2 = new mub(getContext(), null, (byte) 9);
+        this.s = mubVar2;
+        getContext();
+        mubVar2.setLayoutManager(new w86());
+        this.s.i(new xr(this, (byte) 6));
+        this.s.setAdapter(new my0(this, (byte) 4));
+        return this.s;
+    }
+
+    public final void b() {
+        hd0 hd0Var;
+        ArrayList arrayList = this.c;
+        setEnabled(arrayList.size() > 0);
+        int i = 0;
+        while (true) {
+            hd0Var = this.d;
+            if (i >= 3) {
+                break;
+            }
+            int size = arrayList.size();
+            int i2 = this.f;
+            if (i < size) {
+                hd0Var.b(i, i2, (TLObject) arrayList.get(i));
+            } else {
+                hd0Var.b(i, i2, null);
+            }
+            i++;
+        }
+        if (arrayList.size() == 1) {
+            hd0Var.setTranslationX(pl.M(24.0f));
+        } else if (arrayList.size() == 2) {
+            hd0Var.setTranslationX(pl.M(12.0f));
+        } else {
+            hd0Var.setTranslationX(0.0f);
+        }
+        int M = pl.M((Math.min(2, arrayList.size() - 1) * 12) + 38);
+        ura uraVar = this.e;
+        uraVar.setRightPadding(M);
+        hd0Var.a(false);
+        ArrayList arrayList2 = this.a;
+        if (arrayList2.size() == 1 && arrayList.get(0) != null) {
+            uraVar.l(jx2.o((TLObject) arrayList.get(0)), false);
+        } else if (arrayList2.size() == 0) {
+            uraVar.l(qf6.M0(2131747842, null), false);
+        } else {
+            uraVar.l(qf6.G(arrayList2.size(), this.h ? "MessagePlayed" : "MessageSeen", new Object[0]), false);
+        }
+        uraVar.animate().alpha(1.0f).setDuration(220L).start();
+        hd0Var.animate().alpha(1.0f).setDuration(220L).start();
+        mn4 mn4Var = this.n;
+        mn4Var.animate().alpha(0.0f).setDuration(220L).setListener(new ai4(mn4Var)).start();
+        mub mubVar = this.s;
+        if (mubVar != null) {
+            mubVar.getAdapter();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view = (View) getParent();
+        if (view != null && view.getWidth() > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
+        }
+        this.r = true;
+        mn4 mn4Var = this.n;
+        boolean z = mn4Var.getVisibility() == 0;
+        ura uraVar = this.e;
+        uraVar.setVisibility(8);
+        if (z) {
+            mn4Var.setVisibility(8);
+        }
+        super.onMeasure(i, i2);
+        if (z) {
+            mn4Var.getLayoutParams().width = getMeasuredWidth();
+            mn4Var.setVisibility(0);
+        }
+        uraVar.setVisibility(0);
+        uraVar.getLayoutParams().width = getMeasuredWidth() - pl.M(40.0f);
+        this.r = false;
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.r) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        try {
+            int w0 = wtb.w0(null, wtb.I5, false);
+            if (getBackground() != null && w0 != this.w) {
+                this.w = w0;
+                wtb.F1(getBackground(), w0, true);
+            }
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,64 +1,108 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class xf7 implements zr7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ ng7 e;
-    public final /* synthetic */ yg7 f;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xf7(yg7 yg7Var, int i, int i2, int i3, long j, ng7 ng7Var) {
-        this.f = yg7Var;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = j;
-        this.e = ng7Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xf7 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z71 b;
+
+    public /* synthetic */ xf7(z71 z71Var, byte b) {
+        this.a = b;
+        this.b = z71Var;
     }
 
-    @Override // zr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ds7.H;
-        ng7 ng7Var = this.e;
-        int i4 = this.a;
-        yg7 yg7Var = this.f;
-        int i5 = ds7.G;
-        if (i != i5 || ((Integer) objArr[0]).intValue() != i4) {
-            if (i == i3 && ((Integer) objArr[0]).intValue() == i4) {
-                yg7Var.getNotificationCenter().n(this, i5);
-                yg7Var.getNotificationCenter().n(this, i3);
-                if (ng7Var != null) {
-                    ng7Var.a();
-                    return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        int i;
+        int i2;
+        byte b = this.a;
+        boolean z = true;
+        String str = "";
+        z71 z71Var = this.b;
+        switch (b) {
+            case 0:
+                if (!(tLObject instanceof TLRPC.TL_help_appConfigNotModified)) {
+                    if (!(tLObject instanceof TLRPC.TL_help_appConfig)) {
+                        if (tL_error != null) {
+                            str = tL_error.code + " " + tL_error.text;
+                        }
+                        ve4.d("getting appconfig error ".concat(str));
+                        Boolean bool = Boolean.FALSE;
+                        if (tL_error != null && ((i = tL_error.code) == -2000 || i == -2001)) {
+                            z = false;
+                        }
+                        z71Var.a(bool, null, 0L, Boolean.valueOf(z));
+                        break;
+                    } else {
+                        z71Var.a(Boolean.FALSE, (TLRPC.TL_help_appConfig) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
+                        break;
+                    }
+                } else {
+                    Boolean bool2 = Boolean.TRUE;
+                    z71Var.a(bool2, null, 0L, bool2);
+                    break;
                 }
-                return;
-            }
-            return;
-        }
-        int intValue = ((Integer) objArr[1]).intValue();
-        boolean booleanValue = ((Boolean) objArr[2]).booleanValue();
-        boolean booleanValue2 = ((Boolean) objArr[3]).booleanValue();
-        int intValue2 = ((Integer) objArr[4]).intValue();
-        byte b = this.b;
-        if (intValue >= b / 2 || booleanValue2 || !booleanValue) {
-            yg7Var.getNotificationCenter().n(this, i5);
-            yg7Var.getNotificationCenter().n(this, i3);
-            if (ng7Var != null) {
-                ng7Var.m(booleanValue);
-                return;
-            }
-            return;
-        }
-        int i6 = this.c;
-        long j = this.d;
-        if (i6 != 0) {
-            yg7Var.g3(j, 0L, false, b, i6, 0, false, 0, this.a, 3, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
-        } else {
-            yg7Var.g3(j, 0L, false, b, i6, 0, false, 0, this.a, 2, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
+                break;
+            case 1:
+                if (!(tLObject instanceof TLRPC.TL_messages_availableEffectsNotModified)) {
+                    if (!(tLObject instanceof TLRPC.TL_messages_availableEffects)) {
+                        if (tL_error != null) {
+                            str = tL_error.code + " " + tL_error.text;
+                        }
+                        ve4.d("getting available effects error ".concat(str));
+                        Boolean bool3 = Boolean.FALSE;
+                        if (tL_error != null && ((i2 = tL_error.code) == -2000 || i2 == -2001)) {
+                            z = false;
+                        }
+                        z71Var.a(bool3, null, 0L, Boolean.valueOf(z));
+                        break;
+                    } else {
+                        z71Var.a(Boolean.FALSE, (TLRPC.TL_messages_availableEffects) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
+                        break;
+                    }
+                } else {
+                    Boolean bool4 = Boolean.TRUE;
+                    z71Var.a(bool4, null, 0L, bool4);
+                    break;
+                }
+                break;
+            case 2:
+                if (!(tLObject instanceof TLRPC.TL_messages_emojiGroupsNotModified)) {
+                    boolean z2 = tLObject instanceof TLRPC.TL_messages_emojiGroups;
+                    Boolean bool5 = Boolean.FALSE;
+                    if (!z2) {
+                        z71Var.a(bool5, null, 0L, Boolean.TRUE);
+                        break;
+                    } else {
+                        z71Var.a(bool5, (TLRPC.TL_messages_emojiGroups) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
+                        break;
+                    }
+                } else {
+                    Boolean bool6 = Boolean.TRUE;
+                    z71Var.a(bool6, null, 0L, bool6);
+                    break;
+                }
+            default:
+                if (!(tLObject instanceof TLRPC.TL_emojiListNotModified)) {
+                    boolean z3 = tLObject instanceof TLRPC.TL_emojiList;
+                    Boolean bool7 = Boolean.FALSE;
+                    if (!z3) {
+                        z71Var.a(bool7, null, 0L, Boolean.TRUE);
+                        break;
+                    } else {
+                        TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) tLObject;
+                        z71Var.a(bool7, tL_emojiList, Long.valueOf(tL_emojiList.hash), Boolean.TRUE);
+                        break;
+                    }
+                } else {
+                    Boolean bool8 = Boolean.TRUE;
+                    z71Var.a(bool8, null, 0L, bool8);
+                    break;
+                }
         }
     }
 }

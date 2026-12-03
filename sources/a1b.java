@@ -1,6 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public interface a1b {
+public final class a1b {
+    public qg7 a;
+    public stb b;
+    public int c;
+    public int d;
+    public float e;
+
+    public final void a(qg7 qg7Var) {
+        this.a = qg7Var;
+        if (qg7Var == null) {
+            this.c = wtb.v0(wtb.A8, this.b);
+            this.d = wtb.v0(wtb.s8, this.b);
+            this.c = mo2.f(this.e, this.c, 603979776);
+            this.d = mo2.f(this.e, this.d, -1);
+            return;
+        }
+        int c = qg7Var.c(wtb.I.o());
+        int d = qg7Var.d(wtb.I.o());
+        stb stbVar = this.b;
+        int f = mo2.f(0.75f, d, c);
+        int v0 = pl.B(f) > 0.721f ? wtb.v0(wtb.v6, stbVar) : wtb.a(0.08f, -0.08f, f);
+        this.c = v0;
+        this.d = pl.B(v0) > 0.721f ? -16777216 : -1;
+        this.c = mo2.f(this.e, this.c, 603979776);
+        this.d = mo2.f(this.e, this.d, -1);
+    }
 }

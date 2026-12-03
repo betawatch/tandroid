@@ -1,39 +1,51 @@
 // default package
 
-import android.util.SparseArray;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class he9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ie9 b;
+public final class he9 extends c4 {
+    public static final Parcelable.Creator<he9> CREATOR = new erf((byte) 10);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public int f;
+    public final String h;
 
-    public /* synthetic */ he9(ie9 ie9Var, byte b) {
-        this.a = b;
-        this.b = ie9Var;
+    public he9(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.h = "fcm-25.1.3";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ie9 ie9Var = this.b;
-        switch (b) {
-            case 0:
-                SparseArray sparseArray = ie9Var.n;
-                int size = sparseArray.size();
-                for (int i = 0; i < size; i++) {
-                    ((le9) sparseArray.valueAt(i)).getClass();
-                    le9.a(null, null);
-                }
-                sparseArray.clear();
-                break;
-            default:
-                oe9 oe9Var = ie9Var.r;
-                if (oe9Var.E == ie9Var) {
-                    oe9Var.p();
-                    break;
-                }
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 1, this.a);
+        v4f.l(parcel, 2, this.b);
+        v4f.l(parcel, 3, this.c);
+        v4f.l(parcel, 4, this.d);
+        v4f.l(parcel, 5, this.e);
+        int i2 = this.f;
+        v4f.q(parcel, 6, 4);
+        parcel.writeInt(i2);
+        v4f.l(parcel, 7, this.h);
+        v4f.s(parcel, r);
+    }
+
+    public he9(String str, String str2, String str3, String str4, String str5, int i, String str6) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = i;
+        this.h = str6;
     }
 }

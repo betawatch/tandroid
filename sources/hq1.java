@@ -1,66 +1,49 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class hq1 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a = 0;
-    public boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class hq1 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cm b;
 
-    public hq1(dd5 dd5Var, me2 me2Var, boolean z) {
-        this.d = dd5Var;
-        this.c = me2Var;
-        this.b = z;
+    public /* synthetic */ hq1(cm cmVar, byte b) {
+        this.a = b;
+        this.b = cmVar;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
         byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.d;
+        cm cmVar = this.b;
         switch (b) {
             case 0:
-                bw1 bw1Var = (bw1) obj2;
-                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
-                if (viewTreeObserver.isAlive()) {
-                    viewTreeObserver.removeOnPreDrawListener(this);
-                }
-                rr1 rr1Var = bw1Var.p1;
-                if (rr1Var != null) {
-                    rr1Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                if (this.b) {
-                    return true;
-                }
-                this.b = true;
-                return bw1Var.O6();
+                cmVar.a();
+                break;
+            case 1:
+                cmVar.a();
+                break;
             default:
-                dd5 dd5Var = (dd5) obj2;
-                lc5 lc5Var = dd5Var.F1;
-                lc5Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                dd5Var.e4 = null;
-                me2 me2Var = (me2) obj;
-                dd5Var.P3.h(me2Var);
-                if (dd5Var.h2) {
-                    dd5Var.h2 = false;
-                    dd5Var.y0(true);
-                    if (this.b && me2Var != null) {
-                        lc5Var.z0(0);
-                    }
-                    dd5Var.h2 = true;
-                } else {
-                    dd5Var.y0(true);
-                }
-                dd5Var.b.requestLayout();
-                return false;
+                cmVar.a();
+                break;
         }
     }
 
-    public hq1(bw1 bw1Var, ViewTreeObserver viewTreeObserver) {
-        this.d = bw1Var;
-        this.c = viewTreeObserver;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        cm cmVar = this.b;
+        switch (b) {
+            case 0:
+                cmVar.b();
+                break;
+            case 1:
+                cmVar.b();
+                break;
+            default:
+                cmVar.b();
+                break;
+        }
     }
 }

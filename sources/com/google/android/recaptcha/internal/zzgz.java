@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.RandomAccess;
 import java.util.Timer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class zzgz implements zzgs {
     private static Timer zza;
@@ -58,12 +58,12 @@ public final class zzgz implements zzgs {
                 Iterator it2 = zzd.iterator();
                 it2.getClass();
                 if (it2.hasNext()) {
-                    ata ataVar = new ata(it2, null);
-                    sda sdaVar = new sda();
-                    sdaVar.c = ataVar.create(sdaVar, sdaVar);
-                    it = sdaVar;
+                    bta btaVar = new bta(it2, null);
+                    tda tdaVar = new tda();
+                    tdaVar.c = btaVar.create(tdaVar, tdaVar);
+                    it = tdaVar;
                 } else {
-                    it = z44.a;
+                    it = a54.a;
                 }
                 while (it.hasNext()) {
                     arrayList.add((List) it.next());
@@ -106,7 +106,7 @@ public final class zzgz implements zzgs {
             } else if (i == 1) {
                 zzi.zzr(zzk.zzg());
             } else if (i != 2) {
-                throw new pr2();
+                throw new qr2();
             }
             arrayList.add(zzgpVar);
         }

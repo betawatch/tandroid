@@ -1,98 +1,15 @@
 // default package
 
-import android.os.Handler;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class xs2 extends ph0 {
-    public final HashMap i = new HashMap();
-    public Handler j;
+public final class xs2 {
+    public final qh0 a;
+    public final vs2 b;
+    public final ws2 c;
 
-    @Override // ph0
-    public final void e() {
-        for (ws2 ws2Var : this.i.values()) {
-            ws2Var.a.d(ws2Var.b);
-        }
-    }
-
-    @Override // ph0
-    public final void g() {
-        for (ws2 ws2Var : this.i.values()) {
-            ws2Var.a.f(ws2Var.b);
-        }
-    }
-
-    @Override // ph0
-    public void k() {
-        Iterator it = this.i.values().iterator();
-        while (it.hasNext()) {
-            ((ws2) it.next()).a.k();
-        }
-    }
-
-    @Override // ph0
-    public void q() {
-        HashMap hashMap = this.i;
-        for (ws2 ws2Var : hashMap.values()) {
-            ph0 ph0Var = ws2Var.a;
-            vs2 vs2Var = ws2Var.c;
-            ph0Var.p(ws2Var.b);
-            ph0Var.s(vs2Var);
-            ph0Var.r(vs2Var);
-        }
-        hashMap.clear();
-    }
-
-    public abstract r37 u(Integer num, r37 r37Var);
-
-    public abstract void x(Integer num, ph0 ph0Var, wxb wxbVar);
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v2, types: [s37, us2] */
-    public final void y(final Integer num, ph0 ph0Var) {
-        HashMap hashMap = this.i;
-        v2f.f(!hashMap.containsKey(num));
-        ?? r1 = new s37() { // from class: us2
-            @Override // s37
-            public final void a(ph0 ph0Var2, wxb wxbVar) {
-                xs2.this.x(num, ph0Var2, wxbVar);
-            }
-        };
-        vs2 vs2Var = new vs2(this, num);
-        hashMap.put(num, new ws2(ph0Var, r1, vs2Var));
-        Handler handler = this.j;
-        handler.getClass();
-        ph0Var.getClass();
-        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) ph0Var.c.d;
-        u37 u37Var = new u37();
-        u37Var.a = handler;
-        u37Var.b = vs2Var;
-        copyOnWriteArrayList.add(u37Var);
-        Handler handler2 = this.j;
-        handler2.getClass();
-        CopyOnWriteArrayList copyOnWriteArrayList2 = ph0Var.d.c;
-        mt3 mt3Var = new mt3();
-        mt3Var.a = handler2;
-        mt3Var.b = vs2Var;
-        copyOnWriteArrayList2.add(mt3Var);
-        nl8 nl8Var = this.g;
-        nl8Var.getClass();
-        kc3 kc3Var = this.h;
-        kc3Var.getClass();
-        ph0Var.l(r1, nl8Var, kc3Var);
-        if (this.b.isEmpty()) {
-            ph0Var.d(r1);
-        }
-    }
-
-    public long v(long j, Integer num) {
-        return j;
-    }
-
-    public int w(int i, Integer num) {
-        return i;
+    public xs2(qh0 qh0Var, vs2 vs2Var, ws2 ws2Var) {
+        this.a = qh0Var;
+        this.b = vs2Var;
+        this.c = ws2Var;
     }
 }

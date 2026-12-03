@@ -12,9 +12,9 @@ import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class cnf implements ub6 {
+public abstract class cnf implements wb6 {
     public static final boolean d;
     public static final Logger e;
     public static final sff f;
@@ -114,7 +114,7 @@ public abstract class cnf implements ub6 {
         try {
             executor.execute(runnable);
         } catch (RuntimeException e2) {
-            e.logp(Level.SEVERE, "com.google.common.util.concurrent.AbstractFuture", "executeListener", ig4.q("RuntimeException while executing runnable ", String.valueOf(runnable), " with executor ", String.valueOf(executor)), (Throwable) e2);
+            e.logp(Level.SEVERE, "com.google.common.util.concurrent.AbstractFuture", "executeListener", en4.q("RuntimeException while executing runnable ", String.valueOf(runnable), " with executor ", String.valueOf(executor)), (Throwable) e2);
         }
     }
 
@@ -137,12 +137,12 @@ public abstract class cnf implements ub6 {
     /* JADX WARN: Multi-variable type inference failed */
     public String a() {
         if (this instanceof ScheduledFuture) {
-            return np8.n(((ScheduledFuture) this).getDelay(TimeUnit.MILLISECONDS), "remaining delay=[", " ms]");
+            return op8.n(((ScheduledFuture) this).getDelay(TimeUnit.MILLISECONDS), "remaining delay=[", " ms]");
         }
         return null;
     }
 
-    @Override // ub6
+    @Override // wb6
     public final void b(Runnable runnable, Executor executor) {
         wmf wmfVar;
         wmf wmfVar2 = wmf.d;
@@ -292,14 +292,14 @@ public abstract class cnf implements ub6 {
                     concat = str2.concat(" ");
                 }
                 if (z) {
-                    concat = np8.n(nanos2, concat, " nanoseconds ");
+                    concat = op8.n(nanos2, concat, " nanoseconds ");
                 }
                 str = concat.concat("delay)");
             }
             if (isDone()) {
                 throw new TimeoutException(str.concat(" but future completed as timeout expired"));
             }
-            throw new TimeoutException(ig4.y(str, " for ", cnfVar));
+            throw new TimeoutException(en4.x(str, " for ", cnfVar));
         }
         Object obj5 = this.a;
         if (obj5 != null) {
@@ -384,7 +384,7 @@ public abstract class cnf implements ub6 {
                 concat = "Exception thrown from implementation: ".concat(String.valueOf(e2.getClass()));
             }
             if (concat != null) {
-                np8.z(", info=[", concat, "]", sb);
+                op8.z(", info=[", concat, "]", sb);
             }
             if (isDone()) {
                 sb.delete(length, sb.length());

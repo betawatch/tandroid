@@ -1,56 +1,49 @@
 // default package
 
-import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class e99 extends yc9 {
+public final /* synthetic */ class e99 implements qic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ q99 b;
+    public final /* synthetic */ s99 b;
 
-    public /* synthetic */ e99(q99 q99Var, byte b) {
+    public /* synthetic */ e99(s99 s99Var, byte b) {
         this.a = b;
-        this.b = q99Var;
+        this.b = s99Var;
     }
 
-    @Override // yc9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ld9 ld9Var) {
+    @Override // qic
+    public final void a(Object obj) {
         byte b = this.a;
-        q99 q99Var = this.b;
+        s99 s99Var = this.b;
+        View view = (View) obj;
         switch (b) {
             case 0:
-                super.d(rect, view, recyclerView, ld9Var);
-                if (!q99Var.n()) {
-                    int S = RecyclerView.S(view);
-                    if (S == 0) {
-                        rect.left = ol.M(6.0f);
-                    }
-                    rect.right = ol.M(4.0f);
-                    if (S == q99Var.b0.b() - 1) {
-                        if ((!q99Var.V.isEmpty() && !yg7.s1(q99Var.K).L3()) || q99Var.n()) {
-                            rect.right = ol.M(2.0f);
-                            break;
-                        } else {
-                            rect.right = ol.M(6.0f);
-                            break;
-                        }
-                    }
-                } else {
-                    rect.left = 0;
-                    rect.right = 0;
+                ArrayList arrayList = s99Var.d;
+                s99Var.b.getClass();
+                int S = RecyclerView.S(view);
+                if (S >= 0 && S < arrayList.size() && (view instanceof q99)) {
+                    ((q99) view).f(((i99) arrayList.get(S)).c, true);
                     break;
                 }
                 break;
             default:
-                int S2 = RecyclerView.S(view);
-                if (S2 == 0) {
-                    rect.left = ol.M(8.0f);
-                }
-                if (S2 == q99Var.b0.b() - 1) {
-                    rect.right = ol.M(8.0f);
-                    break;
+                if (view instanceof q99) {
+                    q99 q99Var = (q99) view;
+                    p99 p99Var = q99Var.b;
+                    q99Var.O = false;
+                    p99Var.setAlpha(1.0f);
+                    if (!s99Var.O0) {
+                        q99Var.c();
+                        break;
+                    } else {
+                        p99Var.setScaleX(q99Var.J * (q99Var.x ? 0.76f : 1.0f));
+                        p99Var.setScaleY(q99Var.J * (q99Var.x ? 0.76f : 1.0f));
+                        break;
+                    }
                 }
                 break;
         }

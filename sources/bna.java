@@ -1,14 +1,26 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.content.Context;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class bna extends ViewOutlineProvider {
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), ol.M(24.0f) + view.getHeight(), ol.M(24.0f));
+public final class bna extends ooa {
+    public final /* synthetic */ uoa h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bna(uoa uoaVar, Context context) {
+        super(uoaVar, context);
+        this.h = uoaVar;
+    }
+
+    @Override // sc9
+    public final void f() {
+        super.f();
+        uoa uoaVar = this.h;
+        pna R = uoaVar.R(0);
+        if (R == null || R.n.getVisibility() != 0) {
+            return;
+        }
+        uoaVar.L.f();
     }
 }

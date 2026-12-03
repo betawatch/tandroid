@@ -5,7 +5,7 @@ import android.text.TextPaint;
 import java.text.BreakIterator;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public abstract class m6f {
     public static int[] a(int i, int i2, int i3, ArrayList arrayList) {
@@ -44,21 +44,21 @@ public abstract class m6f {
         return iArr;
     }
 
-    public static fob b(CharSequence charSequence, TextPaint textPaint, int i, int i2, int i3, int i4, int i5) {
+    public static gob b(CharSequence charSequence, TextPaint textPaint, int i, int i2, int i3, int i4, int i5) {
         float f;
         float measureText;
         float measureText2;
-        fob fobVar = new fob();
-        fobVar.a = i;
+        gob gobVar = new gob();
+        gobVar.a = i;
         int i6 = 1;
-        fobVar.b = Math.max(1, i2);
-        fobVar.c = i3;
+        gobVar.b = Math.max(1, i2);
+        gobVar.c = i3;
         int i7 = 0;
-        fobVar.e = Math.max(0, Math.min(i4, i5));
+        gobVar.e = Math.max(0, Math.min(i4, i5));
         if (charSequence == null || charSequence.length() == 0 || textPaint == null) {
-            fobVar.d = fobVar.e;
-            fobVar.g = true;
-            return fobVar;
+            gobVar.d = gobVar.e;
+            gobVar.g = true;
+            return gobVar;
         }
         int length = charSequence.length();
         for (int i8 = 0; i8 < length; i8++) {
@@ -66,7 +66,7 @@ public abstract class m6f {
                 i6++;
             }
         }
-        fobVar.f = new float[i6];
+        gobVar.f = new float[i6];
         int length2 = charSequence.length();
         int i9 = 0;
         int i10 = 0;
@@ -76,7 +76,7 @@ public abstract class m6f {
                 break;
             }
             if (i7 == length2 || charSequence.charAt(i7) == '\n') {
-                float[] fArr = fobVar.f;
+                float[] fArr = gobVar.f;
                 int i11 = i10 + 1;
                 if (i7 > i9) {
                     try {
@@ -100,8 +100,8 @@ public abstract class m6f {
             int i12 = first;
             first = lineInstance.next();
             if (first == -1) {
-                fobVar.d = Math.min(fobVar.e, (int) Math.ceil(f));
-                return fobVar;
+                gobVar.d = Math.min(gobVar.e, (int) Math.ceil(f));
+                return gobVar;
             }
             int i13 = first;
             while (true) {
@@ -132,23 +132,23 @@ public abstract class m6f {
         }
         int size = arrayList.size();
         for (int i7 = 0; i7 < size; i7++) {
-            fob fobVar = (fob) arrayList.get(i7);
-            if (fobVar.b == 1 && (i5 = fobVar.a) >= 0 && i5 < i) {
-                iArr[i5] = Math.max(iArr[i5], fobVar.b(i2));
+            gob gobVar = (gob) arrayList.get(i7);
+            if (gobVar.b == 1 && (i5 = gobVar.a) >= 0 && i5 < i) {
+                iArr[i5] = Math.max(iArr[i5], gobVar.b(i2));
             }
         }
         int size2 = arrayList.size();
         for (int i8 = 0; i8 < size2; i8++) {
-            fob fobVar2 = (fob) arrayList.get(i8);
-            int i9 = fobVar2.b;
-            if (i9 > 1 && (i4 = fobVar2.a) >= 0 && i4 < i) {
+            gob gobVar2 = (gob) arrayList.get(i8);
+            int i9 = gobVar2.b;
+            if (i9 > 1 && (i4 = gobVar2.a) >= 0 && i4 < i) {
                 int min = Math.min(i, i4 + i9);
                 int i10 = 0;
-                for (int i11 = fobVar2.a; i11 < min; i11++) {
+                for (int i11 = gobVar2.a; i11 < min; i11++) {
                     i10 += iArr[i11];
                 }
-                int b = fobVar2.b(i2) - i10;
-                for (int i12 = fobVar2.a; i12 < min && b > 0; i12++) {
+                int b = gobVar2.b(i2) - i10;
+                for (int i12 = gobVar2.a; i12 < min && b > 0; i12++) {
                     int i13 = min - i12;
                     int i14 = ((b + i13) - 1) / i13;
                     iArr[i12] = iArr[i12] + i14;

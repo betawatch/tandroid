@@ -1,18 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class w1a {
-    public ea9 a;
-    public int b;
-    public String c;
-    public int d;
+public final class w1a extends rpe {
+    public final /* synthetic */ a2a a;
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof w1a)) {
-            return false;
-        }
-        w1a w1aVar = (w1a) obj;
-        return this.b == w1aVar.b && this.a.h == w1aVar.a.h && this.d == w1aVar.d;
+    public w1a(a2a a2aVar) {
+        this.a = a2aVar;
+    }
+
+    @Override // rpe
+    public final boolean a(int i, int i2) {
+        a2a a2aVar = this.a;
+        return ((x1a) a2aVar.n.get(i)).equals(a2aVar.r.get(i2));
+    }
+
+    @Override // rpe
+    public final boolean b(int i, int i2) {
+        a2a a2aVar = this.a;
+        return ((x1a) a2aVar.n.get(i)).a.h == ((x1a) a2aVar.r.get(i2)).a.h;
+    }
+
+    @Override // rpe
+    public final int c() {
+        return this.a.r.size();
+    }
+
+    @Override // rpe
+    public final int d() {
+        return this.a.n.size();
     }
 }

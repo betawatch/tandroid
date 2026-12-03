@@ -1,26 +1,29 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class um4 extends th0 {
-    @Override // f94
-    public final int d() {
-        return 0;
-    }
+public final class um4 extends vq {
+    public static final um4 e;
 
-    @Override // f94
-    public final int o() {
-        return 0;
-    }
-
-    @Override // f94
-    public final Object r() {
-        return null;
-    }
-
-    @Override // f94
-    public final void b(long j, long j2, long j3, List list, eq6[] eq6VarArr) {
+    static {
+        int[] iArr = new int[es7.K4];
+        int i = 0;
+        while (i < 144) {
+            iArr[i] = 8;
+            i++;
+        }
+        while (i < 256) {
+            iArr[i] = 9;
+            i++;
+        }
+        while (i < 280) {
+            iArr[i] = 7;
+            i++;
+        }
+        while (i < 288) {
+            iArr[i] = 8;
+            i++;
+        }
+        e = new um4(iArr);
     }
 }

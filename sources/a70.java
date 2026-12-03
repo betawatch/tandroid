@@ -1,23 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class a70 implements wv7 {
+public final class a70 implements xv7 {
     public static final a70 a = new a70();
-    public static final kd4 b = kd4.c("baseAddress");
-    public static final kd4 c = kd4.c("size");
-    public static final kd4 d = kd4.c("name");
-    public static final kd4 e = kd4.c("uuid");
+    public static final ld4 b = ld4.c("execution");
+    public static final ld4 c = ld4.c("customAttributes");
+    public static final ld4 d = ld4.c("internalKeys");
+    public static final ld4 e = ld4.c("background");
+    public static final ld4 f = ld4.c("currentProcessDetails");
+    public static final ld4 g = ld4.c("appProcessDetails");
+    public static final ld4 h = ld4.c("uiOrientation");
 
-    @Override // o54
+    @Override // p54
     public final void a(Object obj, Object obj2) {
-        h13 h13Var = (h13) obj;
-        xv7 xv7Var = (xv7) obj2;
-        xv7Var.g(b, ((u90) h13Var).a);
-        u90 u90Var = (u90) h13Var;
-        xv7Var.g(c, u90Var.b);
-        xv7Var.a(d, u90Var.c);
-        String str = u90Var.d;
-        xv7Var.a(e, str != null ? str.getBytes(y13.a) : null);
+        p13 p13Var = (p13) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, ((t90) p13Var).a);
+        t90 t90Var = (t90) p13Var;
+        yv7Var.a(c, t90Var.b);
+        yv7Var.a(d, t90Var.c);
+        yv7Var.a(e, t90Var.d);
+        yv7Var.a(f, t90Var.e);
+        yv7Var.a(g, t90Var.f);
+        yv7Var.e(h, t90Var.g);
     }
 }

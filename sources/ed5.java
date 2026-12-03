@@ -1,54 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ed5 implements sa4 {
-    public final ta4 a;
-    public final ta4 b;
-    public final cn0 c;
-    public final cn0 d;
-    public final msc e;
-    public final qc5 f;
-    public boolean h;
+public final class ed5 {
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public Shader g;
+    public final byte i;
+    public float a = -1.0f;
+    public float b = -1.0f;
+    public final Matrix h = new Matrix();
 
-    public ed5(msc mscVar, qc5 qc5Var) {
-        j63 j63Var = j63.h;
-        this.a = new ta4(1, this, j63Var, 350L);
-        this.b = new ta4(2, this, j63Var, 350L);
-        this.c = new cn0(0, this, j63Var, 350L, true);
-        this.d = new cn0(3, this, j63Var, 350L, true);
-        this.h = true;
-        this.e = mscVar;
-        this.f = qc5Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ed5(int i) {
+        this.i = i;
     }
 
-    @Override // sa4
-    public final void D(int i, float f, float f2, ta4 ta4Var) {
-        msc mscVar = this.e;
-        if (i == 1) {
-            mscVar.setTranslationX(this.a.f);
-        }
-        if (i == 2) {
-            mscVar.setTranslationY(this.b.f);
-        }
-        cn0 cn0Var = this.d;
-        cn0 cn0Var2 = this.c;
-        if (i == 0) {
-            mscVar.setAlpha(ol.S1(0.5f, 1.0f, cn0Var.e) * cn0Var2.e);
-            mscVar.setScaleX(ol.S1(0.3f, 1.0f, f));
-            mscVar.setScaleY(ol.S1(0.3f, 1.0f, f));
-            mscVar.setVisibility(f > 0.0f ? 0 : 8);
-        }
-        if (i == 3) {
-            mscVar.setAlpha(ol.S1(0.5f, 1.0f, cn0Var.e) * cn0Var2.e);
-        }
-        qc5 qc5Var = this.f;
-        if (qc5Var != null) {
-            qc5Var.run();
+    public final void a() {
+        byte b = this.i;
+        if (fd5.c1(b)) {
+            this.a = en4.A(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
+            this.b = 1.0f;
+        } else if (b == 1) {
+            SecureRandom secureRandom = Utilities.b;
+            this.a = en4.A(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
+            this.b = en4.A(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
+        } else {
+            SecureRandom secureRandom2 = Utilities.b;
+            this.a = a10.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
+            this.b = secureRandom2.nextInt(100) / 100.0f;
         }
     }
 
-    @Override // sa4
-    public final void G(float f, int i) {
+    public final void b(int i, int i2, int i3, long j, float f) {
+        if (this.g == null) {
+            return;
+        }
+        float f2 = this.e;
+        if (f2 == 0.0f || this.f >= f2) {
+            this.e = Utilities.b.nextInt(es7.d3) + 1500;
+            this.f = 0.0f;
+            if (this.a == -1.0f) {
+                a();
+            }
+            this.c = this.a;
+            this.d = this.b;
+            a();
+        }
+        float f3 = j;
+        float f4 = 1.0f;
+        float f5 = (f3 * 0.02f * f) + (f3 * 1.0f) + this.f;
+        this.f = f5;
+        float f6 = this.e;
+        if (f5 > f6) {
+            this.f = f6;
+            f5 = f6;
+        }
+        float interpolation = k63.g.getInterpolation(f5 / f6);
+        float f7 = i3;
+        float f8 = this.c;
+        float f9 = (((((this.a - f8) * interpolation) + f8) * f7) + i2) - 200.0f;
+        float f10 = this.d;
+        float f11 = (((((this.b - f10) * interpolation) + f10) * f7) + i) - 200.0f;
+        byte b = this.i;
+        if (!fd5.c1(b)) {
+            f4 = b == 1 ? 4.0f : 2.5f;
+        }
+        float M = (pl.M(122.0f) / 400.0f) * f4;
+        Matrix matrix = this.h;
+        matrix.reset();
+        matrix.postTranslate(f9, f11);
+        matrix.postScale(M, M, f9 + 200.0f, f11 + 200.0f);
+        this.g.setLocalMatrix(matrix);
     }
 }

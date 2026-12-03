@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-final class zzlh extends tlb implements zu4 {
+final class zzlh extends ulb implements bv4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzly zzc;
@@ -10,29 +10,29 @@ final class zzlh extends tlb implements zu4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzlh(zzly zzlyVar, zzxn zzxnVar, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzlh(zzly zzlyVar, zzxn zzxnVar, xy2 xy2Var) {
+        super(2, xy2Var);
         this.zzc = zzlyVar;
         this.zzd = zzxnVar;
     }
 
-    @Override // ng0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        zzlh zzlhVar = new zzlh(this.zzc, this.zzd, wy2Var);
+    @Override // og0
+    public final xy2 create(Object obj, xy2 xy2Var) {
+        zzlh zzlhVar = new zzlh(this.zzc, this.zzd, xy2Var);
         zzlhVar.zze = obj;
         return zzlhVar;
     }
 
-    @Override // zu4
+    @Override // bv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlh) create((zzhk) obj, (wy2) obj2)).invokeSuspend(ffc.a);
+        return ((zzlh) create((zzhk) obj, (xy2) obj2)).invokeSuspend(gfc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:16:0x004b, code lost:
     
         if (r7 != r3) goto L17;
      */
-    @Override // ng0
+    @Override // og0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -41,10 +41,10 @@ final class zzlh extends tlb implements zu4 {
         zzhk zzhkVar2;
         zzcr zzD;
         int i = this.zzb;
-        sz2 sz2Var = sz2.a;
+        tz2 tz2Var = tz2.a;
         try {
         } catch (zzcg e) {
-            ((lr2) this.zzc.zzz()).P(e);
+            ((mr2) this.zzc.zzz()).P(e);
         }
         if (i == 0) {
             j4f.b(obj);
@@ -55,10 +55,10 @@ final class zzlh extends tlb implements zu4 {
             this.zza = zzhkVar;
             this.zzb = 1;
             obj = zzp.zzc(zzxnVar, this);
-            if (obj != sz2Var) {
+            if (obj != tz2Var) {
                 zzhkVar2 = zzhkVar;
             }
-            return sz2Var;
+            return tz2Var;
         }
         if (i != 1) {
             zzhkVar = (zzhk) this.zze;
@@ -66,7 +66,7 @@ final class zzlh extends tlb implements zu4 {
             zzly zzlyVar = this.zzc;
             zzD = zzlyVar.zzD();
             j1e.b(zzD.zzb(), new zzlg(zzlyVar, zzhkVar, (String) obj, null));
-            return ffc.a;
+            return gfc.a;
         }
         zzhk zzhkVar3 = (zzhk) this.zza;
         zzhk zzhkVar4 = (zzhk) this.zze;

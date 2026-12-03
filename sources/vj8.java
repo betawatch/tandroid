@@ -1,26 +1,54 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.os.Looper;
+import j$.util.DesugarCollections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
 public final class vj8 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public String e;
-    public uj8[] f;
-    public uj8[] g;
-    public uj8[] h;
-    public uj8[] i;
-    public Bitmap j;
-    public Bitmap k;
-    public Bitmap l;
-    public Bitmap m;
-    public Bitmap n;
-    public Bitmap o;
-    public int p;
-    public Bitmap q;
-    public String r;
+    public byte a;
+    public Object b;
+    public Object c;
+
+    public vj8() {
+        this.b = DesugarCollections.synchronizedMap(new ct(0));
+        this.a = (byte) 0;
+    }
+
+    public final void a(String str, a76 a76Var) {
+        Map map = (Map) this.b;
+        if (map.containsKey(str)) {
+            pf6.i(x07.o("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
+            return;
+        }
+        map.put(str, a76Var);
+        if (this.a > 0) {
+            new le9(Looper.getMainLooper(), (byte) 4).post(new xz1(this, a76Var, str, (byte) 4));
+        }
+    }
+
+    public final void b(Bundle bundle) {
+        this.a = (byte) 1;
+        this.c = bundle;
+        for (Map.Entry entry : ((Map) this.b).entrySet()) {
+            ((a76) entry.getValue()).onCreate(bundle != null ? bundle.getBundle((String) entry.getKey()) : null);
+        }
+    }
+
+    public final void c(Bundle bundle) {
+        if (bundle != null) {
+            for (Map.Entry entry : ((Map) this.b).entrySet()) {
+                Bundle bundle2 = new Bundle();
+                ((a76) entry.getValue()).onSaveInstanceState(bundle2);
+                bundle.putBundle((String) entry.getKey(), bundle2);
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public vj8(int i) {
+        this.a = i;
+    }
 }

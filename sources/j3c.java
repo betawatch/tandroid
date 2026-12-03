@@ -1,36 +1,98 @@
 // default package
 
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
+import android.view.Window;
+import androidx.appcompat.widget.Toolbar;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class j3c extends TextView {
-    public View a;
-    public ViewPropertyAnimator b;
-    public boolean c;
-    public cyb d;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class j3c implements zb3 {
+    public Toolbar a;
+    public int b;
+    public View c;
+    public Drawable d;
+    public Drawable e;
+    public Drawable f;
+    public boolean g;
+    public CharSequence h;
+    public CharSequence i;
+    public CharSequence j;
+    public Window.Callback k;
+    public boolean l;
+    public b9 m;
+    public int n;
+    public Drawable o;
 
-    public final void a() {
-        if (this.a == null) {
-            return;
+    public final void a(int i) {
+        View view;
+        Toolbar toolbar = this.a;
+        int i2 = this.b ^ i;
+        this.b = i;
+        if (i2 != 0) {
+            if ((i2 & 4) != 0) {
+                if ((i & 4) != 0) {
+                    b();
+                }
+                if ((this.b & 4) != 0) {
+                    Drawable drawable = this.f;
+                    if (drawable == null) {
+                        drawable = this.o;
+                    }
+                    toolbar.setNavigationIcon(drawable);
+                } else {
+                    toolbar.setNavigationIcon((Drawable) null);
+                }
+            }
+            if ((i2 & 3) != 0) {
+                c();
+            }
+            if ((i2 & 8) != 0) {
+                if ((i & 8) != 0) {
+                    toolbar.setTitle(this.h);
+                    toolbar.setSubtitle(this.i);
+                } else {
+                    toolbar.setTitle((CharSequence) null);
+                    toolbar.setSubtitle((CharSequence) null);
+                }
+            }
+            if ((i2 & 16) == 0 || (view = this.c) == null) {
+                return;
+            }
+            if ((i & 16) != 0) {
+                toolbar.addView(view);
+            } else {
+                toolbar.removeView(view);
+            }
         }
-        View view = (View) getParent();
-        int i = 0;
-        int i2 = 0;
-        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
-            i2 += view2.getTop();
-            i += view2.getLeft();
-        }
-        int width = ((this.a.getWidth() / 2) + i) - (getMeasuredWidth() / 2);
-        setTranslationX(width >= 0 ? getMeasuredWidth() + width > view.getMeasuredWidth() ? (view.getMeasuredWidth() - getMeasuredWidth()) - ol.M(16.0f) : width : 0);
-        setTranslationY(i2 - getMeasuredHeight());
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    public final void b() {
+        if ((this.b & 4) != 0) {
+            boolean isEmpty = TextUtils.isEmpty(this.j);
+            Toolbar toolbar = this.a;
+            if (isEmpty) {
+                toolbar.setNavigationContentDescription(this.n);
+            } else {
+                toolbar.setNavigationContentDescription(this.j);
+            }
+        }
+    }
+
+    public final void c() {
+        Drawable drawable;
+        int i = this.b;
+        if ((i & 2) == 0) {
+            drawable = null;
+        } else if ((i & 1) != 0) {
+            drawable = this.e;
+            if (drawable == null) {
+                drawable = this.d;
+            }
+        } else {
+            drawable = this.d;
+        }
+        this.a.setLogo(drawable);
     }
 }

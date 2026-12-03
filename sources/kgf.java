@@ -17,60 +17,60 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class kgf {
-    public static final ii6 u = new ii6("MediaNotificationProxy", null);
+    public static final ki6 u = new ki6("MediaNotificationProxy", null);
     public final Context a;
     public final NotificationManager b;
-    public final jt7 c;
+    public final kt7 c;
     public final ComponentName d;
     public final ComponentName e;
     public ArrayList f = new ArrayList();
     public int[] g;
     public final long h;
-    public final rn2 i;
+    public final sn2 i;
     public final Resources j;
-    public yz0 k;
-    public ipb l;
-    public fs7 m;
-    public fs7 n;
-    public fs7 o;
-    public fs7 p;
-    public fs7 q;
-    public fs7 r;
-    public fs7 s;
-    public fs7 t;
+    public zz0 k;
+    public jpb l;
+    public gs7 m;
+    public gs7 n;
+    public gs7 o;
+    public gs7 p;
+    public gs7 q;
+    public gs7 r;
+    public gs7 s;
+    public gs7 t;
 
     public kgf(Context context) {
         this.a = context;
         NotificationManager notificationManager = (NotificationManager) context.getSystemService("notification");
         this.b = notificationManager;
-        ii6 ii6Var = ie1.l;
+        ki6 ki6Var = je1.l;
         u2f.e("Must be called from the main thread.");
-        ie1 ie1Var = ie1.n;
-        u2f.h(ie1Var);
-        u2f.e("Must be called from the main thread.");
-        le1 le1Var = ie1Var.e;
-        u2f.h(le1Var);
-        je1 je1Var = le1Var.f;
+        je1 je1Var = je1.n;
         u2f.h(je1Var);
-        jt7 jt7Var = je1Var.d;
-        u2f.h(jt7Var);
-        this.c = jt7Var;
-        je1Var.b();
+        u2f.e("Must be called from the main thread.");
+        me1 me1Var = je1Var.e;
+        u2f.h(me1Var);
+        ke1 ke1Var = me1Var.f;
+        u2f.h(ke1Var);
+        kt7 kt7Var = ke1Var.d;
+        u2f.h(kt7Var);
+        this.c = kt7Var;
+        ke1Var.b();
         Resources resources = context.getResources();
         this.j = resources;
-        this.d = new ComponentName(context.getApplicationContext(), je1Var.a);
-        String str = jt7Var.d;
+        this.d = new ComponentName(context.getApplicationContext(), ke1Var.a);
+        String str = kt7Var.d;
         if (TextUtils.isEmpty(str)) {
             this.e = null;
         } else {
             this.e = new ComponentName(context.getApplicationContext(), str);
         }
-        this.h = jt7Var.c;
-        int dimensionPixelSize = resources.getDimensionPixelSize(jt7Var.I);
-        this.i = new rn2(context.getApplicationContext(), new aq5(1, dimensionPixelSize, dimensionPixelSize));
+        this.h = kt7Var.c;
+        int dimensionPixelSize = resources.getDimensionPixelSize(kt7Var.I);
+        this.i = new sn2(context.getApplicationContext(), new cq5(1, dimensionPixelSize, dimensionPixelSize));
         if (n2f.a() && notificationManager != null) {
             NotificationChannel notificationChannel = new NotificationChannel("cast_media_notification", context.getResources().getString(R.string.media_notification_channel_name), 2);
             notificationChannel.setShowBadge(false);
@@ -80,7 +80,7 @@ public final class kgf {
     }
 
     /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    public final fs7 a(String str) {
+    public final gs7 a(String str) {
         int i;
         int i2;
         int hashCode = str.hashCode();
@@ -89,32 +89,32 @@ public final class kgf {
         Resources resources = this.j;
         Context context = this.a;
         ComponentName componentName = this.d;
-        jt7 jt7Var = this.c;
+        kt7 kt7Var = this.c;
         switch (hashCode) {
             case -1699820260:
                 if (str.equals(MediaIntentReceiver.ACTION_REWIND)) {
-                    fs7 fs7Var = this.r;
-                    if (fs7Var != null) {
-                        return fs7Var;
+                    gs7 gs7Var = this.r;
+                    if (gs7Var != null) {
+                        return gs7Var;
                     }
                     Intent intent = new Intent(MediaIntentReceiver.ACTION_REWIND);
                     intent.setComponent(componentName);
                     intent.putExtra(MediaIntentReceiver.EXTRA_SKIP_STEP_MS, j);
                     PendingIntent broadcast = PendingIntent.getBroadcast(context, 0, intent, 201326592);
-                    ii6 ii6Var = esf.a;
-                    int i3 = jt7Var.E;
+                    ki6 ki6Var = esf.a;
+                    int i3 = kt7Var.E;
                     if (j == 10000) {
-                        i3 = jt7Var.F;
+                        i3 = kt7Var.F;
                     } else if (j == 30000) {
-                        i3 = jt7Var.G;
+                        i3 = kt7Var.G;
                     }
-                    int i4 = jt7Var.S;
+                    int i4 = kt7Var.S;
                     if (j == 10000) {
-                        i4 = jt7Var.T;
+                        i4 = kt7Var.T;
                     } else if (j == 30000) {
-                        i4 = jt7Var.U;
+                        i4 = kt7Var.U;
                     }
-                    fs7 b = new es7(i3, broadcast, resources.getString(i4)).b();
+                    gs7 b = new fs7(i3, broadcast, resources.getString(i4)).b();
                     this.r = b;
                     return b;
                 }
@@ -122,16 +122,16 @@ public final class kgf {
             case -945151566:
                 if (str.equals(MediaIntentReceiver.ACTION_SKIP_NEXT)) {
                     boolean z = this.k.c;
-                    fs7 fs7Var2 = this.o;
-                    if (fs7Var2 != null) {
-                        return fs7Var2;
+                    gs7 gs7Var2 = this.o;
+                    if (gs7Var2 != null) {
+                        return gs7Var2;
                     }
                     if (z) {
                         Intent intent2 = new Intent(MediaIntentReceiver.ACTION_SKIP_NEXT);
                         intent2.setComponent(componentName);
                         pendingIntent = PendingIntent.getBroadcast(context, 0, intent2, 67108864);
                     }
-                    fs7 b2 = new es7(jt7Var.r, pendingIntent, resources.getString(jt7Var.N)).b();
+                    gs7 b2 = new fs7(kt7Var.r, pendingIntent, resources.getString(kt7Var.N)).b();
                     this.o = b2;
                     return b2;
                 }
@@ -139,133 +139,133 @@ public final class kgf {
             case -945080078:
                 if (str.equals(MediaIntentReceiver.ACTION_SKIP_PREV)) {
                     boolean z2 = this.k.d;
-                    fs7 fs7Var3 = this.p;
-                    if (fs7Var3 != null) {
-                        return fs7Var3;
+                    gs7 gs7Var3 = this.p;
+                    if (gs7Var3 != null) {
+                        return gs7Var3;
                     }
                     if (z2) {
                         Intent intent3 = new Intent(MediaIntentReceiver.ACTION_SKIP_PREV);
                         intent3.setComponent(componentName);
                         pendingIntent = PendingIntent.getBroadcast(context, 0, intent3, 67108864);
                     }
-                    fs7 b3 = new es7(jt7Var.s, pendingIntent, resources.getString(jt7Var.O)).b();
+                    gs7 b3 = new fs7(kt7Var.s, pendingIntent, resources.getString(kt7Var.O)).b();
                     this.p = b3;
                     return b3;
                 }
                 break;
             case -668151673:
                 if (str.equals(MediaIntentReceiver.ACTION_STOP_CASTING)) {
-                    fs7 fs7Var4 = this.t;
-                    if (fs7Var4 != null) {
-                        return fs7Var4;
+                    gs7 gs7Var4 = this.t;
+                    if (gs7Var4 != null) {
+                        return gs7Var4;
                     }
                     Intent intent4 = new Intent(MediaIntentReceiver.ACTION_STOP_CASTING);
                     intent4.setComponent(componentName);
-                    fs7 b4 = new es7(jt7Var.H, PendingIntent.getBroadcast(context, 0, intent4, 67108864), resources.getString(jt7Var.V)).b();
+                    gs7 b4 = new fs7(kt7Var.H, PendingIntent.getBroadcast(context, 0, intent4, 67108864), resources.getString(kt7Var.V)).b();
                     this.t = b4;
                     return b4;
                 }
                 break;
             case -124479363:
                 if (str.equals(MediaIntentReceiver.ACTION_DISCONNECT)) {
-                    fs7 fs7Var5 = this.s;
-                    if (fs7Var5 != null) {
-                        return fs7Var5;
+                    gs7 gs7Var5 = this.s;
+                    if (gs7Var5 != null) {
+                        return gs7Var5;
                     }
                     Intent intent5 = new Intent(MediaIntentReceiver.ACTION_DISCONNECT);
                     intent5.setComponent(componentName);
-                    fs7 b5 = new es7(jt7Var.H, PendingIntent.getBroadcast(context, 0, intent5, 67108864), resources.getString(jt7Var.V, "")).b();
+                    gs7 b5 = new fs7(kt7Var.H, PendingIntent.getBroadcast(context, 0, intent5, 67108864), resources.getString(kt7Var.V, "")).b();
                     this.s = b5;
                     return b5;
                 }
                 break;
             case 235550565:
                 if (str.equals(MediaIntentReceiver.ACTION_TOGGLE_PLAYBACK)) {
-                    yz0 yz0Var = this.k;
-                    int i5 = yz0Var.b;
-                    if (!yz0Var.a) {
-                        fs7 fs7Var6 = this.m;
-                        if (fs7Var6 != null) {
-                            return fs7Var6;
+                    zz0 zz0Var = this.k;
+                    int i5 = zz0Var.b;
+                    if (!zz0Var.a) {
+                        gs7 gs7Var6 = this.m;
+                        if (gs7Var6 != null) {
+                            return gs7Var6;
                         }
                         Intent intent6 = new Intent(MediaIntentReceiver.ACTION_TOGGLE_PLAYBACK);
                         intent6.setComponent(componentName);
-                        fs7 b6 = new es7(jt7Var.n, PendingIntent.getBroadcast(context, 0, intent6, 67108864), resources.getString(jt7Var.M)).b();
+                        gs7 b6 = new fs7(kt7Var.n, PendingIntent.getBroadcast(context, 0, intent6, 67108864), resources.getString(kt7Var.M)).b();
                         this.m = b6;
                         return b6;
                     }
-                    fs7 fs7Var7 = this.n;
-                    if (fs7Var7 != null) {
-                        return fs7Var7;
+                    gs7 gs7Var7 = this.n;
+                    if (gs7Var7 != null) {
+                        return gs7Var7;
                     }
                     if (i5 == 2) {
-                        i = jt7Var.f;
-                        i2 = jt7Var.K;
+                        i = kt7Var.f;
+                        i2 = kt7Var.K;
                     } else {
-                        i = jt7Var.h;
-                        i2 = jt7Var.L;
+                        i = kt7Var.h;
+                        i2 = kt7Var.L;
                     }
                     Intent intent7 = new Intent(MediaIntentReceiver.ACTION_TOGGLE_PLAYBACK);
                     intent7.setComponent(componentName);
-                    fs7 b7 = new es7(i, PendingIntent.getBroadcast(context, 0, intent7, 67108864), resources.getString(i2)).b();
+                    gs7 b7 = new fs7(i, PendingIntent.getBroadcast(context, 0, intent7, 67108864), resources.getString(i2)).b();
                     this.n = b7;
                     return b7;
                 }
                 break;
             case 1362116196:
                 if (str.equals(MediaIntentReceiver.ACTION_FORWARD)) {
-                    fs7 fs7Var8 = this.q;
-                    if (fs7Var8 != null) {
-                        return fs7Var8;
+                    gs7 gs7Var8 = this.q;
+                    if (gs7Var8 != null) {
+                        return gs7Var8;
                     }
                     Intent intent8 = new Intent(MediaIntentReceiver.ACTION_FORWARD);
                     intent8.setComponent(componentName);
                     intent8.putExtra(MediaIntentReceiver.EXTRA_SKIP_STEP_MS, j);
                     PendingIntent broadcast2 = PendingIntent.getBroadcast(context, 0, intent8, 201326592);
-                    ii6 ii6Var2 = esf.a;
-                    int i6 = jt7Var.w;
+                    ki6 ki6Var2 = esf.a;
+                    int i6 = kt7Var.w;
                     if (j == 10000) {
-                        i6 = jt7Var.x;
+                        i6 = kt7Var.x;
                     } else if (j == 30000) {
-                        i6 = jt7Var.y;
+                        i6 = kt7Var.y;
                     }
-                    int i7 = jt7Var.P;
+                    int i7 = kt7Var.P;
                     if (j == 10000) {
-                        i7 = jt7Var.Q;
+                        i7 = kt7Var.Q;
                     } else if (j == 30000) {
-                        i7 = jt7Var.R;
+                        i7 = kt7Var.R;
                     }
-                    fs7 b8 = new es7(i6, broadcast2, resources.getString(i7)).b();
+                    gs7 b8 = new fs7(i6, broadcast2, resources.getString(i7)).b();
                     this.q = b8;
                     return b8;
                 }
                 break;
         }
-        ii6 ii6Var3 = u;
-        Log.e(ii6Var3.a, ii6Var3.d("Action: %s is not a pre-defined action.", str));
+        ki6 ki6Var3 = u;
+        Log.e(ki6Var3.a, ki6Var3.d("Action: %s is not a pre-defined action.", str));
         return null;
     }
 
     public final void b() {
         PendingIntent activities;
-        fs7 a;
+        gs7 a;
         NotificationManager notificationManager = this.b;
         if (notificationManager == null || this.k == null) {
             return;
         }
-        ipb ipbVar = this.l;
-        Bitmap bitmap = ipbVar == null ? null : (Bitmap) ipbVar.c;
+        jpb jpbVar = this.l;
+        Bitmap bitmap = jpbVar == null ? null : (Bitmap) jpbVar.c;
         Context context = this.a;
-        qs7 qs7Var = new qs7(context, "cast_media_notification");
-        qs7Var.g(bitmap);
-        jt7 jt7Var = this.c;
-        qs7Var.F.icon = jt7Var.e;
-        qs7Var.e = qs7.c((String) this.k.f);
+        rs7 rs7Var = new rs7(context, "cast_media_notification");
+        rs7Var.g(bitmap);
+        kt7 kt7Var = this.c;
+        rs7Var.F.icon = kt7Var.e;
+        rs7Var.e = rs7.c((String) this.k.f);
         int i = 0;
-        qs7Var.f = qs7.c(this.j.getString(jt7Var.J, (String) this.k.g));
-        qs7Var.f(2, true);
-        qs7Var.k = false;
-        qs7Var.x = 1;
+        rs7Var.f = rs7.c(this.j.getString(kt7Var.J, (String) this.k.g));
+        rs7Var.f(2, true);
+        rs7Var.k = false;
+        rs7Var.x = 1;
         ComponentName componentName = this.e;
         if (componentName == null) {
             activities = null;
@@ -292,7 +292,7 @@ public final class kgf {
             }
             arrayList.add(intent);
             if (arrayList.isEmpty()) {
-                jnb.g("No intents added to TaskStackBuilder; cannot getPendingIntent");
+                knb.g("No intents added to TaskStackBuilder; cannot getPendingIntent");
                 return;
             } else {
                 Intent[] intentArr = (Intent[]) arrayList.toArray(new Intent[0]);
@@ -301,12 +301,12 @@ public final class kgf {
             }
         }
         if (activities != null) {
-            qs7Var.g = activities;
+            rs7Var.g = activities;
         }
-        m4e m4eVar = jt7Var.W;
-        ii6 ii6Var = u;
+        m4e m4eVar = kt7Var.W;
+        ki6 ki6Var = u;
         if (m4eVar != null) {
-            ii6Var.b("actionsProvider != null", new Object[0]);
+            ki6Var.b("actionsProvider != null", new Object[0]);
             int[] b = esf.b(m4eVar);
             this.g = b == null ? null : (int[]) b.clone();
             ArrayList a3 = esf.a(m4eVar);
@@ -317,14 +317,14 @@ public final class kgf {
                 while (i2 < size2) {
                     Object obj = a3.get(i2);
                     i2++;
-                    pr7 pr7Var = (pr7) obj;
-                    String str = pr7Var.a;
+                    qr7 qr7Var = (qr7) obj;
+                    String str = qr7Var.a;
                     if (str.equals(MediaIntentReceiver.ACTION_TOGGLE_PLAYBACK) || str.equals(MediaIntentReceiver.ACTION_SKIP_NEXT) || str.equals(MediaIntentReceiver.ACTION_SKIP_PREV) || str.equals(MediaIntentReceiver.ACTION_FORWARD) || str.equals(MediaIntentReceiver.ACTION_REWIND) || str.equals(MediaIntentReceiver.ACTION_STOP_CASTING) || str.equals(MediaIntentReceiver.ACTION_DISCONNECT)) {
                         a = a(str);
                     } else {
                         Intent intent2 = new Intent(str);
                         intent2.setComponent(this.d);
-                        a = new es7(pr7Var.b, PendingIntent.getBroadcast(context, 0, intent2, 67108864), pr7Var.c).b();
+                        a = new fs7(qr7Var.b, PendingIntent.getBroadcast(context, 0, intent2, 67108864), qr7Var.c).b();
                     }
                     if (a != null) {
                         this.f.add(a);
@@ -332,20 +332,20 @@ public final class kgf {
                 }
             }
         } else {
-            ii6Var.b("actionsProvider == null", new Object[0]);
+            ki6Var.b("actionsProvider == null", new Object[0]);
             this.f = new ArrayList();
-            ArrayList arrayList2 = jt7Var.a;
+            ArrayList arrayList2 = kt7Var.a;
             int size3 = arrayList2.size();
             int i3 = 0;
             while (i3 < size3) {
                 Object obj2 = arrayList2.get(i3);
                 i3++;
-                fs7 a4 = a((String) obj2);
+                gs7 a4 = a((String) obj2);
                 if (a4 != null) {
                     this.f.add(a4);
                 }
             }
-            int[] iArr = jt7Var.b;
+            int[] iArr = kt7Var.b;
             this.g = (int[]) Arrays.copyOf(iArr, iArr.length).clone();
         }
         ArrayList arrayList3 = this.f;
@@ -353,22 +353,22 @@ public final class kgf {
         while (i < size4) {
             Object obj3 = arrayList3.get(i);
             i++;
-            fs7 fs7Var = (fs7) obj3;
-            if (fs7Var != null) {
-                qs7Var.b.add(fs7Var);
+            gs7 gs7Var = (gs7) obj3;
+            if (gs7Var != null) {
+                rs7Var.b.add(gs7Var);
             }
         }
-        rs7 rs7Var = new rs7();
-        rs7Var.e = null;
+        ss7 ss7Var = new ss7();
+        ss7Var.e = null;
         int[] iArr2 = this.g;
         if (iArr2 != null) {
-            rs7Var.e = iArr2;
+            ss7Var.e = iArr2;
         }
         MediaSessionCompat$Token mediaSessionCompat$Token = (MediaSessionCompat$Token) this.k.e;
         if (mediaSessionCompat$Token != null) {
-            rs7Var.f = mediaSessionCompat$Token;
+            ss7Var.f = mediaSessionCompat$Token;
         }
-        qs7Var.i(rs7Var);
-        notificationManager.notify("castMediaNotification", 1, qs7Var.b());
+        rs7Var.i(ss7Var);
+        notificationManager.notify("castMediaNotification", 1, rs7Var.b());
     }
 }

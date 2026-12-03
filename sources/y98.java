@@ -1,35 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class y98 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
-    public final /* synthetic */ long c;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ y98(Runnable runnable, long j, byte b) {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class y98 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ob8 b;
+
+    public /* synthetic */ y98(ob8 ob8Var, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = j;
+        this.b = ob8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ob8 ob8Var = this.b;
+        switch (b) {
             case 0:
-                Runnable runnable = this.b;
-                ol.r(runnable);
-                ol.e3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                ob8Var.B2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ob8Var.invalidate();
                 break;
             case 1:
-                Runnable runnable2 = this.b;
-                ol.r(runnable2);
-                ol.e3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ob8Var.n3 = floatValue;
+                ob8Var.l3.setTransitionProgress(floatValue);
                 break;
             default:
-                Runnable runnable3 = this.b;
-                ol.r(runnable3);
-                ol.e3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                ob8Var.F0(valueAnimator);
                 break;
         }
     }

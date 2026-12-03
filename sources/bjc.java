@@ -1,42 +1,43 @@
 // default package
 
-import android.graphics.RectF;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class bjc {
-    public final RectF e = new RectF();
-    public final ajc a = new ajc(0.0f);
-    public final ajc b = new ajc(0.0f);
-    public final ajc c = new ajc(0.0f);
-    public final ajc d = new ajc(0.0f);
+    public float a;
+    public float b;
+    public float c;
 
-    public final boolean a(float f) {
-        return this.d.a(f) || (this.c.a(f) || (this.b.a(f) || this.a.a(f)));
+    public bjc(float f) {
+        d(f);
     }
 
-    public final boolean b(float f, float f2, float f3, float f4) {
-        return this.a.b(f) || this.b.b(f2) || this.c.b(f3) || this.d.b(f4);
+    public final boolean a(float f) {
+        float f2 = this.b;
+        float z = en4.z(this.c, f2, f, f2);
+        if (this.a == z) {
+            return false;
+        }
+        this.a = z;
+        return true;
+    }
+
+    public final boolean b(float f) {
+        return this.c != f;
     }
 
     public final void c(boolean z) {
-        this.a.c(z);
-        this.b.c(z);
-        this.c.c(z);
-        this.d.c(z);
+        if (!z) {
+            this.b = this.a;
+            return;
+        }
+        float f = this.c;
+        this.a = f;
+        this.b = f;
     }
 
-    public final void d(float f, float f2, float f3, float f4) {
-        this.a.d(f);
-        this.b.d(f2);
-        this.c.d(f3);
-        this.d.d(f4);
-    }
-
-    public final void e(float f, float f2, float f3, float f4) {
-        this.a.c = f;
-        this.b.c = f2;
-        this.c.c = f3;
-        this.d.c = f4;
+    public final void d(float f) {
+        this.b = f;
+        this.c = f;
+        this.a = f;
     }
 }

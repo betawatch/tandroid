@@ -1,94 +1,87 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bg1 implements RequestDelegate {
+public final /* synthetic */ class bg1 implements ij7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xg1 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ bg1(xg1 xg1Var, byte b) {
+    public /* synthetic */ bg1(Object obj, byte b) {
         this.a = b;
-        this.b = xg1Var;
+        this.b = obj;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // ij7
+    public final void a(int i) {
+        di8 di8Var;
         byte b = this.a;
-        final byte b2 = 0;
-        final xg1 xg1Var = this.b;
+        xj xjVar = xj.b;
+        xj xjVar2 = xj.a;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                if (tLObject != null) {
-                    final TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults = (TLRPC.TL_channels_adminLogResults) tLObject;
-                    final byte b3 = 1;
-                    ol.d3(new Runnable() { // from class: zf1
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            byte b4 = b3;
-                            TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults2 = tL_channels_adminLogResults;
-                            xg1 xg1Var2 = xg1Var;
-                            switch (b4) {
-                                case 0:
-                                    xg1Var2.V0(tL_channels_adminLogResults2);
-                                    break;
-                                default:
-                                    xg1Var2.W0(tL_channels_adminLogResults2);
-                                    break;
-                            }
-                        }
-                    });
-                    break;
-                }
+                ((yg1) obj).X0(true);
                 break;
             case 1:
-                xg1Var.getClass();
-                if (tLObject instanceof Vector) {
-                    ArrayList<T> arrayList = ((Vector) tLObject).objects;
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        if (arrayList.get(i) instanceof TLRPC.User) {
-                            arrayList2.add((TLRPC.User) arrayList.get(i));
-                        }
-                    }
-                    xg1Var.getMessagesController().i4(arrayList2, false);
-                    break;
-                }
+                d62 d62Var = (d62) obj;
+                x22 x22Var = d62Var.d;
+                rj.X(x22Var.N2, x22Var.k0(), x22Var.f0() + 1, new hr0(d62Var, i, (byte) 1));
                 break;
             case 2:
-                xg1Var.getClass();
-                ol.d3(new x31(xg1Var, tLObject, (byte) 19));
+                yz4 yz4Var = (yz4) obj;
+                if (i == 0) {
+                    xjVar = xjVar2;
+                }
+                yz4Var.z0(wj.j(0L, xjVar), true, false, true);
+                yz4Var.n1.setText("");
                 break;
             case 3:
-                if (tLObject != null) {
-                    final TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults2 = (TLRPC.TL_channels_adminLogResults) tLObject;
-                    ol.d3(new Runnable() { // from class: zf1
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            byte b4 = b2;
-                            TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults22 = tL_channels_adminLogResults2;
-                            xg1 xg1Var2 = xg1Var;
-                            switch (b4) {
-                                case 0:
-                                    xg1Var2.V0(tL_channels_adminLogResults22);
-                                    break;
-                                default:
-                                    xg1Var2.W0(tL_channels_adminLogResults22);
-                                    break;
-                            }
-                        }
-                    });
+                ((NotificationsCustomSettingsActivity) obj).q0(true);
+                break;
+            case 4:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                if (photoViewer.E != null && (di8Var = photoViewer.f0) != null && i > 0) {
+                    c41.F(di8Var, true).j();
                     break;
                 }
                 break;
-            default:
-                ol.d3(new rv0(xg1Var, tL_error, tLObject, (byte) 16));
+            case 5:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                RectF rectF = ProfileActivity.a7;
+                if (i != 1) {
+                    profileActivity.getNotificationCenter().k(80, Long.valueOf(profileActivity.e1));
+                    break;
+                } else {
+                    profileActivity.getNotificationCenter().n(profileActivity, 4);
+                    profileActivity.getNotificationCenter().k(4, new Object[0]);
+                    profileActivity.J1 = (byte) 0;
+                    profileActivity.finishFragment();
+                    break;
+                }
+            case 6:
+                vza vzaVar = (vza) obj;
+                if (i == 0) {
+                    xjVar = xjVar2;
+                }
+                vzaVar.t = xjVar;
+                vzaVar.a(true);
                 break;
+            default:
+                r5c r5cVar = ((x4c) obj).a;
+                if (i != 0) {
+                    r5cVar.finishFragment();
+                    break;
+                } else {
+                    r5cVar.S0(false);
+                    break;
+                }
         }
     }
 }

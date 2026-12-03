@@ -1,69 +1,221 @@
 // default package
 
-import android.view.View;
-import android.widget.TextView;
-import java.util.HashMap;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hy7 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ly7 b;
+public final class hy7 {
+    public final byte a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public long i;
+    public final int j;
+    public boolean k;
+    public final String l;
+    public final int m;
 
-    public /* synthetic */ hy7(ly7 ly7Var, byte b) {
-        this.a = b;
-        this.b = ly7Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public hy7(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = i3;
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = j4;
+        this.j = i4;
+        this.l = TextUtils.isEmpty(str) ? null : str;
+        this.m = i5;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    public static String a(TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction) {
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
+            return ((TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
+            return ((TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire) {
+            return ((TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction).counterparty_address;
+        }
+        return null;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x0090  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0096  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x008b  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static hy7 c(TL_wallet.walletTransaction wallettransaction) {
+        int i;
+        long j;
+        TL_wallet.nftItem nftitem;
+        if (wallettransaction == null) {
+            return null;
+        }
+        TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
+        if (!(walletTransactionPeer instanceof TL_wallet.walletTransactionPeerOnchainGift)) {
+            return null;
+        }
+        TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction = ((TL_wallet.walletTransactionPeerOnchainGift) walletTransactionPeer).action;
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionBuy) {
+            long j2 = wallettransaction.amount;
+            int i2 = (j2 > 0 || (j2 == 0 && !wallettransaction.incoming)) ? 1 : 0;
+            long abs = Math.abs(j2);
+            if (i2 != 0 && wallettransaction.amount > 0 && (nftitem = wallettransaction.nft) != null) {
+                TL_stars.StarGift starGift = nftitem.gift;
+                if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                    i = gy7.g((TL_stars.TL_starGiftUnique) starGift);
+                    if (i > 0 || i >= 10000) {
+                        j = 0;
+                    } else {
+                        abs = new BigDecimal(wallettransaction.amount).multiply(BigDecimal.valueOf(10000L)).divide(BigDecimal.valueOf(10000 - i), 0, RoundingMode.HALF_UP).longValue();
+                        j = abs - wallettransaction.amount;
+                    }
+                    return new hy7(i2, R.drawable.wallet_transaction_swap, true, i2 == 0 ? wallettransaction.amount > 0 ? 0 : -1 : 1, wallettransaction.amount, abs, j, 0L, 0, null, i2 == 0 ? 2131749495 : 2131749487);
+                }
+            }
+            i = -1;
+            if (i > 0) {
+            }
+            j = 0;
+            return new hy7(i2, R.drawable.wallet_transaction_swap, true, i2 == 0 ? wallettransaction.amount > 0 ? 0 : -1 : 1, wallettransaction.amount, abs, j, 0L, 0, null, i2 == 0 ? 2131749495 : 2131749487);
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionChangePrice) {
+            TL_wallet.walletOnchainGiftActionChangePrice walletonchaingiftactionchangeprice = (TL_wallet.walletOnchainGiftActionChangePrice) walletOnchainGiftAction;
+            boolean hasOldPrice = walletonchaingiftactionchangeprice.hasOldPrice();
+            long j3 = wallettransaction.amount;
+            if (!hasOldPrice) {
+                return new hy7(3, R.drawable.wallet_transaction_out, false, -1, j3, walletonchaingiftactionchangeprice.new_price, 0L, 0L, 0, null, 0);
+            }
+            hy7 hy7Var = new hy7(9, R.drawable.wallet_transaction_reprice, true, 0, j3, walletonchaingiftactionchangeprice.new_price, 0L, 0L, 0, null, 0);
+            hy7Var.i = walletonchaingiftactionchangeprice.old_price;
+            return hy7Var;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionDelist) {
+            return new hy7(4, R.drawable.wallet_transaction_in, true, 1, wallettransaction.amount, 0L, 0L, 0L, 0, null, 0);
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
+            TL_wallet.walletOnchainGiftActionOfferCreate walletonchaingiftactionoffercreate = (TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction;
+            long j4 = wallettransaction.amount;
+            return new hy7(5, R.drawable.wallet_transaction_out, false, 0, -(j4 != 0 ? Math.abs(j4) : walletonchaingiftactionoffercreate.amount), walletonchaingiftactionoffercreate.price, walletonchaingiftactionoffercreate.service_fee, 0L, walletonchaingiftactionoffercreate.expires_at, walletonchaingiftactionoffercreate.counterparty_address, 2131742655);
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
+            TL_wallet.walletOnchainGiftActionOfferAccept walletonchaingiftactionofferaccept = (TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction;
+            boolean z = walletonchaingiftactionofferaccept.buyer;
+            long j5 = wallettransaction.amount;
+            if (z) {
+                return new hy7(0, R.drawable.wallet_transaction_swap, true, 1, -(j5 != 0 ? Math.abs(j5) : walletonchaingiftactionofferaccept.price + walletonchaingiftactionofferaccept.service_fee), walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.service_fee, 0L, 0, walletonchaingiftactionofferaccept.counterparty_address, 2131749487);
+            }
+            return new hy7(2, R.drawable.wallet_transaction_swap, true, 0, j5 != 0 ? Math.abs(j5) : walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.service_fee, 0L, 0, walletonchaingiftactionofferaccept.counterparty_address, 2131749495);
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
+            TL_wallet.walletOnchainGiftActionOfferCancel walletonchaingiftactionoffercancel = (TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction;
+            hy7 d = d(6, wallettransaction, walletonchaingiftactionoffercancel.refund_amount, walletonchaingiftactionoffercancel.price, walletonchaingiftactionoffercancel.fine, walletonchaingiftactionoffercancel.counterparty_address);
+            d.k = (walletonchaingiftactionoffercancel.flags & 4) != 0;
+            return d;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
+            TL_wallet.walletOnchainGiftActionOfferDecline walletonchaingiftactionofferdecline = (TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction;
+            return d(7, wallettransaction, walletonchaingiftactionofferdecline.refund_amount, walletonchaingiftactionofferdecline.price, 0L, walletonchaingiftactionofferdecline.counterparty_address);
+        }
+        if (!(walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire)) {
+            return null;
+        }
+        TL_wallet.walletOnchainGiftActionOfferExpire walletonchaingiftactionofferexpire = (TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction;
+        return d(8, wallettransaction, walletonchaingiftactionofferexpire.refund_amount, walletonchaingiftactionofferexpire.price, 0L, walletonchaingiftactionofferexpire.counterparty_address);
+    }
+
+    public static hy7 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
+        long j4 = wallettransaction.amount;
+        return new hy7(i, R.drawable.wallet_transaction_in, true, 0, j4 != 0 ? Math.abs(j4) : j, j2, 0L, j3, 0, str, 2131742655);
+    }
+
+    public static SpannableStringBuilder f(int i, long j) {
+        return f5b.b1(true, qf6.a0(null, null, i, "⭐️ " + c.s(j, false)), 0.7f, null);
+    }
+
+    public final CharSequence b() {
         byte b = this.a;
-        ly7 ly7Var = this.b;
+        long j = this.e;
+        long j2 = this.f;
         switch (b) {
             case 0:
-                TextView textView = ly7Var.q1;
-                by5 I = by5.I(ly7Var.c, ly7Var.H0, textView);
-                int[] iArr = ly7.v1;
-                int i = 0;
-                while (true) {
-                    byte b2 = 5;
-                    if (i >= 6) {
-                        I.Y(5);
-                        ly7Var.w0(textView, I, true);
-                        break;
-                    } else {
-                        int i2 = iArr[i];
-                        I.h(new mi7(ly7Var, i2, b2), of6.G(i2 / 3600, "GiftOfferHours", new Object[0]), i2 == ly7Var.t1);
-                        i++;
-                    }
+                if (j2 == 0) {
+                    j2 = Math.abs(j);
                 }
+                return f(2131742695, j2);
             case 1:
-                ly7 ly7Var2 = this.b;
-                a61 a61Var = ly7Var2.r1;
-                if (a61Var.e0 && !a61Var.R) {
-                    if (!yg7.s1(ly7Var2.a).w2()) {
-                        ol.u1(ly7Var2.n1);
-                        long j = ly7Var2.s1;
-                        int i3 = ly7Var2.t1;
-                        a61Var.setLoading(true);
-                        int i4 = ly7Var2.a;
-                        String str = ly7Var2.h1.slug;
-                        jy7 jy7Var = new jy7(ly7Var2, j, i3, (byte) 0);
-                        HashMap hashMap = sx7.a;
-                        cda.B(i4);
-                        long D = cda.D();
-                        oj7 a0 = oj7.a0(i4);
-                        a0.a.c(new xd2(a0, D, str, j, i3, jy7Var));
-                        break;
-                    } else {
-                        i5.b(ly7Var2.a);
-                        break;
-                    }
+                if (j != 0) {
+                    j2 = Math.abs(j);
                 }
-                break;
+                return f(2131742684, j2);
+            case 2:
+                return f(2131742694, Math.abs(j));
+            case 3:
+                return j2 != 0 ? f(2131742688, j2) : qf6.M0(2131742689, null);
+            case 4:
+                return qf6.M0(2131742687, null);
+            case 5:
+                return qf6.M0(2131742690, null);
+            case 6:
+                return qf6.M0(2131742693, null);
+            case 7:
+                return qf6.M0(2131742692, null);
+            case 8:
+                return qf6.M0(2131742691, null);
+            case 9:
+                return f(2131742686, j2);
             default:
-                xwc.O0(ly7Var.a, ly7Var.H0, ly7Var.getContext());
-                break;
+                return "";
+        }
+    }
+
+    public final String e() {
+        switch (this.a) {
+            case 0:
+                return qf6.M0(2131742681, null);
+            case 1:
+                return qf6.M0(2131742678, null);
+            case 2:
+                return qf6.M0(2131742683, null);
+            case 3:
+                return qf6.M0(2131742680, null);
+            case 4:
+                return qf6.M0(2131742679, null);
+            case 5:
+                return qf6.M0(2131742690, null);
+            case 6:
+                return qf6.M0(2131742693, null);
+            case 7:
+                return qf6.M0(2131742692, null);
+            case 8:
+                return qf6.M0(2131742691, null);
+            case 9:
+                return qf6.M0(2131742682, null);
+            default:
+                return "";
         }
     }
 }

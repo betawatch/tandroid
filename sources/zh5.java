@@ -1,35 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.util.SparseArray;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class zh5 {
-    public final u7c a;
-    public long b;
-    public boolean c;
-    public int d;
-    public long e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public long k;
+    public final v7c a;
+    public final boolean b;
+    public final boolean c;
+    public final dw4 f;
+    public byte[] g;
+    public int h;
+    public int i;
+    public long j;
     public long l;
-    public boolean m;
+    public long p;
+    public long q;
+    public boolean r;
+    public boolean s;
+    public final SparseArray d = new SparseArray();
+    public final SparseArray e = new SparseArray();
+    public yh5 m = new yh5();
+    public yh5 n = new yh5();
+    public boolean k = false;
+    public boolean o = false;
 
-    public zh5(u7c u7cVar) {
-        this.a = u7cVar;
-    }
-
-    public final void a(int i) {
-        long j = this.l;
-        if (j != -9223372036854775807L) {
-            long j2 = this.b;
-            long j3 = this.k;
-            if (j2 != j3) {
-                int i2 = (int) (j2 - j3);
-                this.a.a(j, this.m ? 1 : 0, i2, i, null);
-            }
-        }
+    public zh5(v7c v7cVar, boolean z, boolean z2) {
+        this.a = v7cVar;
+        this.b = z;
+        this.c = z2;
+        byte[] bArr = new byte[128];
+        this.g = bArr;
+        this.f = new dw4(bArr, 0, 0);
+        yh5 yh5Var = this.n;
+        yh5Var.b = false;
+        yh5Var.a = false;
     }
 }

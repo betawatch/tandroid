@@ -1,10 +1,30 @@
 // default package
 
-import android.os.Handler;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class mt3 {
-    public Handler a;
-    public ot3 b;
+public final /* synthetic */ class mt3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ot3 b;
+    public final /* synthetic */ pt3 c;
+
+    public /* synthetic */ mt3(ot3 ot3Var, pt3 pt3Var, byte b) {
+        this.a = b;
+        this.b = ot3Var;
+        this.c = pt3Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pt3 pt3Var = this.c;
+        ot3 ot3Var = this.b;
+        switch (b) {
+            case 0:
+                pt3Var.I(ot3Var.a, ot3Var.b);
+                break;
+            default:
+                pt3Var.y(ot3Var.a, ot3Var.b);
+                break;
+        }
+    }
 }

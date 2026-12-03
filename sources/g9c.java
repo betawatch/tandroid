@@ -1,24 +1,23 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class g9c extends o9c {
-    public final /* synthetic */ ncb P1;
+public final class g9c extends p9c {
+    public final /* synthetic */ no1 P1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g9c(Context context, String str, String str2, CharSequence charSequence, ncb ncbVar) {
-        super(context, str, str2, charSequence, null, 0, false, null);
-        this.P1 = ncbVar;
+    public g9c(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, TL_iv.RichMessage richMessage, no1 no1Var) {
+        super(activity, str, str2, null, inputPeer, i, false, richMessage);
+        this.P1 = no1Var;
     }
 
-    @Override // o9c, ky0, android.app.Dialog, android.content.DialogInterface, xg0
+    @Override // p9c, ly0, android.app.Dialog, android.content.DialogInterface, yg0
     public final void dismiss() {
         super.dismiss();
-        ncb ncbVar = this.P1;
-        if (ncbVar != null) {
-            ncbVar.run();
-        }
+        this.P1.run();
     }
 }

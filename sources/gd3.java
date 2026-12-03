@@ -1,55 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Set;
-import java.util.concurrent.Executor;
+import android.util.Base64OutputStream;
+import java.io.ByteArrayOutputStream;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.concurrent.Callable;
+import java.util.zip.GZIPOutputStream;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class gd3 implements kj5, lj5 {
-    public final e66 a;
-    public final Context b;
-    public final e29 c;
-    public final Set d;
-    public final Executor e;
+public final /* synthetic */ class gd3 implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hd3 b;
 
-    public gd3(Context context, String str, Set set, e29 e29Var, Executor executor) {
-        this.a = new e66(new ms2(context, str, (byte) 1));
-        this.d = set;
-        this.e = executor;
-        this.c = e29Var;
-        this.b = context;
+    public /* synthetic */ gd3(hd3 hd3Var, byte b) {
+        this.a = b;
+        this.b = hd3Var;
     }
 
-    public final synchronized int a() {
-        long currentTimeMillis = System.currentTimeMillis();
-        nj5 nj5Var = (nj5) this.a.get();
-        if (!nj5Var.g(currentTimeMillis)) {
-            return 1;
+    private final Object a() {
+        String byteArrayOutputStream;
+        hd3 hd3Var = this.b;
+        synchronized (hd3Var) {
+            pj5 pj5Var = (pj5) hd3Var.a.get();
+            ArrayList b = pj5Var.b();
+            pj5Var.a();
+            JSONArray jSONArray = new JSONArray();
+            for (int i = 0; i < b.size(); i++) {
+                ua0 ua0Var = (ua0) b.get(i);
+                JSONObject jSONObject = new JSONObject();
+                jSONObject.put("agent", ua0Var.a);
+                jSONObject.put("dates", new JSONArray((Collection) ua0Var.b));
+                jSONArray.put(jSONObject);
+            }
+            JSONObject jSONObject2 = new JSONObject();
+            jSONObject2.put("heartbeats", jSONArray);
+            jSONObject2.put("version", "2");
+            ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
+            Base64OutputStream base64OutputStream = new Base64OutputStream(byteArrayOutputStream2, 11);
+            try {
+                GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(base64OutputStream);
+                try {
+                    gZIPOutputStream.write(jSONObject2.toString().getBytes("UTF-8"));
+                    gZIPOutputStream.close();
+                    base64OutputStream.close();
+                    byteArrayOutputStream = byteArrayOutputStream2.toString("UTF-8");
+                } finally {
+                }
+            } finally {
+            }
         }
-        nj5Var.e();
-        return 3;
+        return byteArrayOutputStream;
     }
 
-    public final Task b() {
-        if (Build.VERSION.SDK_INT >= 24 ? ii0.k(this.b) : true) {
-            return Tasks.call(this.e, new fd3(this, (byte) 0));
-        }
-        return Tasks.forResult("");
-    }
-
-    public final void c() {
-        if (this.d.size() <= 0) {
-            Tasks.forResult(null);
-            return;
-        }
-        if (Build.VERSION.SDK_INT >= 24 ? ii0.k(this.b) : true) {
-            Tasks.call(this.e, new fd3(this, (byte) 1));
-        } else {
-            Tasks.forResult(null);
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        switch (this.a) {
+            case 0:
+                return a();
+            default:
+                hd3 hd3Var = this.b;
+                synchronized (hd3Var) {
+                    ((pj5) hd3Var.a.get()).i(System.currentTimeMillis(), ((nf3) hd3Var.c.get()).a());
+                }
+                return null;
         }
     }
 }

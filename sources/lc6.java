@@ -1,274 +1,159 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.ImageSpan;
 import android.view.View;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class lc6 extends FrameLayout implements otb {
-    public final /* synthetic */ nc6 E;
-    public final ai0 a;
-    public final SpannableStringBuilder b;
-    public final gi2 c;
-    public final TextView d;
-    public final gi2 e;
-    public final TextView f;
-    public final e4a h;
-    public final jc6 n;
-    public boolean r;
-    public float s;
-    public ValueAnimator w;
-    public float x;
-    public ValueAnimator y;
+public final class lc6 extends d4a {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ View e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public lc6(nc6 nc6Var, Context context) {
-        super(context);
-        this.E = nc6Var;
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setGravity(of6.a0 ? 5 : 3);
-        linearLayout.setImportantForAccessibility(4);
-        TextView textView = new TextView(context);
-        boolean z = true;
-        wt2.t(textView, 1, 15.0f);
-        int i = wtb.L6;
-        uub.X(textView, i, null);
-        textView.setGravity(of6.a0 ? 5 : 3);
-        textView.setText(of6.N0("LiteBatteryTitle"));
-        linearLayout.addView(textView, sye.r(-2, -2, 16));
-        gi2 gi2Var = new gi2(context, z, false, 0 == true ? 1 : 0);
-        gi2Var.w = wtb.b0(ol.M(4.0f), wtb.p1(0.15f, wtb.w0(null, i, false)));
-        this.c = gi2Var;
-        gi2Var.setTypeface(ol.o());
-        gi2Var.setPadding(ol.M(5.33f), ol.M(2.0f), ol.M(5.33f), ol.M(2.0f));
-        gi2Var.setTextSize(ol.M(12.0f));
-        uub.U(gi2Var, i, null);
-        linearLayout.addView(gi2Var, sye.t(-2, 17, 16, 6, 1, 0, 0));
-        addView(linearLayout, sye.d(-1, -2.0f, 55, 21.0f, 17.0f, 21.0f, 0.0f));
-        e4a e4aVar = new e4a(null, context, true);
-        this.h = e4aVar;
-        e4aVar.setReportChanges(true);
-        e4aVar.setDelegate(new nz3(this, (byte) 15));
-        e4aVar.setProgress(fc6.c() / 100.0f);
-        e4aVar.setImportantForAccessibility(2);
-        addView(e4aVar, sye.d(-1, 44.0f, 48, 6.0f, 68.0f, 6.0f, 0.0f));
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.setImportantForAccessibility(4);
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 13.0f);
-        int i2 = wtb.y6;
-        textView2.setTextColor(wtb.w0(null, i2, false));
-        textView2.setGravity(3);
-        textView2.setText(of6.M0(2131748617, null));
-        frameLayout.addView(textView2, sye.e(-2, -2, 19));
-        gi2 gi2Var2 = new gi2(this, context);
-        this.e = gi2Var2;
-        gi2Var2.b(0.45f, 240L, j63.h);
-        gi2Var2.setGravity(1);
-        gi2Var2.setTextSize(ol.M(13.0f));
-        uub.U(gi2Var2, wtb.n6, null);
-        frameLayout.addView(gi2Var2, sye.e(-2, -2, 17));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("b");
-        this.b = spannableStringBuilder;
-        ai0 ai0Var = new ai0();
-        this.a = ai0Var;
-        ai0Var.a = gi2Var2.getPaint();
-        ai0Var.f = ol.M(1.5f);
-        ai0Var.setBounds(ol.M(3.0f), ol.M(-20.0f), ol.M(23.0f), 0);
-        spannableStringBuilder.setSpan(new ImageSpan(ai0Var, 0), 0, spannableStringBuilder.length(), 33);
-        TextView textView3 = new TextView(context);
-        this.f = textView3;
-        textView3.setTextSize(1, 13.0f);
-        textView3.setTextColor(wtb.w0(null, i2, false));
-        textView3.setGravity(5);
-        textView3.setText(of6.M0(2131748616, null));
-        frameLayout.addView(textView3, sye.e(-2, -2, 21));
-        addView(frameLayout, sye.d(-1, -2.0f, 55, 21.0f, 52.0f, 21.0f, 0.0f));
-        this.n = new jc6(this, 0 == true ? 1 : 0);
-        a();
+    public /* synthetic */ lc6(View view, byte b) {
+        this.d = b;
+        this.e = view;
     }
 
-    public final void a() {
-        int c = fc6.c();
-        gi2 gi2Var = this.e;
-        gi2Var.a();
-        final byte b = 0;
-        final byte b2 = 1;
-        if (c <= 0) {
-            gi2Var.c(of6.M0(2131748619, null), !of6.a0, true);
-        } else if (c >= 100) {
-            gi2Var.c(of6.M0(2131748618, null), !of6.a0, true);
-        } else {
-            float f = c;
-            this.a.a(true, f / 100.0f);
-            gi2Var.c(ol.H2(of6.M0(2131748610, null), TextUtils.concat(String.format("%d%% ", Integer.valueOf(Math.round(f))), this.b), "%s"), !of6.a0, true);
-        }
-        String upperCase = of6.M0(fc6.f() ? 2131748616 : 2131748617, null).toUpperCase();
-        gi2 gi2Var2 = this.c;
-        gi2Var2.setText(upperCase);
-        boolean z = c > 0 && c < 100;
-        if (z != this.r) {
-            this.r = z;
-            gi2Var2.clearAnimation();
-            np8.t(gi2Var2.animate().alpha(z ? 1.0f : 0.0f), j63.h, 220L);
-        }
-        float f2 = c >= 100 ? 1.0f : 0.0f;
-        if (this.s != f2) {
-            this.s = f2;
-            ValueAnimator valueAnimator = this.w;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.w = null;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.s, f2);
-            this.w = ofFloat;
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: ic6
-                public final /* synthetic */ lc6 b;
+    @Override // d4a
+    public final boolean a() {
+        return i() > 0;
+    }
 
-                {
-                    this.b = this;
-                }
+    @Override // d4a
+    public final boolean b() {
+        return i() < h();
+    }
 
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                    byte b3 = b;
-                    lc6 lc6Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            TextView textView = lc6Var.f;
-                            int w0 = wtb.w0(null, wtb.y6, false);
-                            int w02 = wtb.w0(null, wtb.n6, false);
-                            float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                            lc6Var.s = floatValue;
-                            textView.setTextColor(lo2.f(floatValue, w0, w02));
-                            break;
-                        default:
-                            TextView textView2 = lc6Var.d;
-                            int w03 = wtb.w0(null, wtb.y6, false);
-                            int w04 = wtb.w0(null, wtb.n6, false);
-                            float floatValue2 = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                            lc6Var.x = floatValue2;
-                            textView2.setTextColor(lo2.f(floatValue2, w03, w04));
-                            break;
+    @Override // d4a
+    public final void c(boolean z) {
+        int i;
+        int max;
+        switch (this.d) {
+            case 0:
+                i = 5;
+                break;
+            default:
+                i = 1;
+                break;
+        }
+        if (z) {
+            i *= -1;
+        }
+        int min = Math.min(h(), Math.max(0, i() + i));
+        switch (this.d) {
+            case 0:
+                f4a f4aVar = ((nc6) this.e).h;
+                float f = min / 100.0f;
+                f4aVar.y.n(true, f);
+                f4aVar.setProgress(f);
+                break;
+            case 1:
+                if (((ji8) this.e).s.f8 > 0 && (max = Math.max(0, Math.min(((ji8) this.e).s.f8 - 1, min))) != ((ji8) this.e).s.e8) {
+                    ji8 ji8Var = (ji8) this.e;
+                    ji8Var.r = ji8Var.s.e8;
+                    ((ji8) this.e).s.e8 = max;
+                    ((ji8) this.e).s.O();
+                    ((ji8) this.e).invalidate();
+                    int i2 = ((ji8) this.e).s.e8;
+                    ji8 ji8Var2 = (ji8) this.e;
+                    if (i2 != ji8Var2.r) {
+                        ji8Var2.s.x1(1);
+                        break;
                     }
                 }
-            });
-            this.w.addListener(new kc6(this, f2, (byte) 0));
-            this.w.setInterpolator(j63.h);
-            this.w.setDuration(320L);
-            this.w.start();
+                break;
+            default:
+                ((ssa) this.e).setOption(min);
+                break;
         }
-        float f3 = c <= 0 ? 1.0f : 0.0f;
-        if (this.x != f3) {
-            this.x = f3;
-            ValueAnimator valueAnimator2 = this.y;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-                this.y = null;
-            }
-            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.x, f3);
-            this.y = ofFloat2;
-            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: ic6
-                public final /* synthetic */ lc6 b;
+    }
 
-                {
-                    this.b = this;
+    @Override // d4a
+    public final CharSequence d() {
+        switch (this.d) {
+            case 1:
+                StringBuilder sb = new StringBuilder(qf6.M0(2131754730, "AccDescrVideoQuality"));
+                if (((ji8) this.e).s.f8 > 0) {
+                    sb.append(", ");
+                    sb.append(((ji8) this.e).s.e8 + 1);
+                    sb.append(" / ");
+                    sb.append(((ji8) this.e).s.f8);
                 }
-
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator22) {
-                    byte b3 = b2;
-                    lc6 lc6Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            TextView textView = lc6Var.f;
-                            int w0 = wtb.w0(null, wtb.y6, false);
-                            int w02 = wtb.w0(null, wtb.n6, false);
-                            float floatValue = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
-                            lc6Var.s = floatValue;
-                            textView.setTextColor(lo2.f(floatValue, w0, w02));
-                            break;
-                        default:
-                            TextView textView2 = lc6Var.d;
-                            int w03 = wtb.w0(null, wtb.y6, false);
-                            int w04 = wtb.w0(null, wtb.n6, false);
-                            float floatValue2 = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
-                            lc6Var.x = floatValue2;
-                            textView2.setTextColor(lo2.f(floatValue2, w03, w04));
-                            break;
-                    }
+                sb.append(", ");
+                sb.append(((ji8) this.e).h);
+                sb.append(" – ");
+                sb.append(((ji8) this.e).n);
+                return sb.toString();
+            case 2:
+                ssa ssaVar = (ssa) this.e;
+                int i = ssaVar.J;
+                String[] strArr = ssaVar.G;
+                if (i < strArr.length) {
+                    return strArr[i];
                 }
-            });
-            this.y.addListener(new kc6(this, f3, (byte) 1));
-            this.y.setInterpolator(j63.h);
-            this.y.setDuration(320L);
-            this.y.start();
+                return null;
+            default:
+                return super.d();
         }
     }
 
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.y6));
+    @Override // d4a
+    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.d) {
+            case 0:
+                super.e(view, accessibilityNodeInfo);
+                accessibilityNodeInfo.setEnabled(true);
+                break;
+            default:
+                super.e(view, accessibilityNodeInfo);
+                break;
+        }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.n.onInitializeAccessibilityNodeInfo(this, accessibilityNodeInfo);
+    public final int h() {
+        switch (this.d) {
+            case 0:
+                return 100;
+            case 1:
+                return Math.max(0, ((ji8) this.e).s.f8 - 1);
+            default:
+                return ((ssa) this.e).G.length - 1;
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(112.0f), TLObject.FLAG_30));
+    public final int i() {
+        switch (this.d) {
+            case 0:
+                return hc6.c();
+            case 1:
+                return ((ji8) this.e).s.e8;
+            default:
+                return ((ssa) this.e).J;
+        }
     }
 
-    @Override // android.view.View
-    public final void onPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        super.onPopulateAccessibilityEvent(accessibilityEvent);
-        this.n.onPopulateAccessibilityEvent(this, accessibilityEvent);
-    }
-
-    @Override // android.view.View
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        return this.n.performAccessibilityAction(this, i, bundle);
-    }
-
-    @Override // otb
-    public final void updateColors() {
-        ValueAnimator valueAnimator;
-        TextView textView = this.f;
-        if (textView != null) {
-            try {
-                ValueAnimator valueAnimator2 = this.w;
-                if (valueAnimator2 == null || !valueAnimator2.isRunning()) {
-                    textView.setTextColor(lo2.f(this.s, wtb.w0(null, wtb.y6, false), wtb.w0(null, wtb.n6, false)));
+    @Override // android.view.View.AccessibilityDelegate
+    public final void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
+        switch (this.d) {
+            case 0:
+                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
+                StringBuilder sb = new StringBuilder(qf6.M0(2131748611, null));
+                sb.append(", ");
+                int c = hc6.c();
+                if (c <= 0) {
+                    sb.append(qf6.M0(2131748619, null));
+                } else if (c >= 100) {
+                    sb.append(qf6.M0(2131748618, null));
+                } else {
+                    sb.append(qf6.a0(null, null, 2131754844, Integer.valueOf(Math.round(c))));
                 }
-            } catch (Exception e) {
-                ue4.g(e, true);
-                return;
-            }
-        }
-        TextView textView2 = this.d;
-        if (textView2 != null && ((valueAnimator = this.y) == null || !valueAnimator.isRunning())) {
-            textView2.setTextColor(lo2.f(this.x, wtb.w0(null, wtb.y6, false), wtb.w0(null, wtb.n6, false)));
-        }
-        gi2 gi2Var = this.c;
-        if (gi2Var != null) {
-            gi2Var.invalidate();
+                accessibilityEvent.setContentDescription(sb);
+                ((nc6) this.e).setContentDescription(sb);
+                break;
+            default:
+                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
+                break;
         }
     }
 }

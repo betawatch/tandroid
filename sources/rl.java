@@ -1,106 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Picture;
-import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public abstract class rl extends ha6 implements sa4 {
-    public final ta4 Q0;
-    public Picture R0;
-    public float S0;
-    public int T0;
-    public Paint U0;
+public final class rl extends FrameLayout {
+    public boolean a;
+    public int b;
+    public vn c;
+    public vn d;
 
-    public rl(Context context) {
-        super(context);
-        this.Q0 = new ta4(0, this, j63.h, 320L, 1.0f);
-        this.T0 = 0;
+    public vn getSubtitleTextView() {
+        return this.d;
     }
 
-    @Override // sa4
-    public final void G(float f, int i) {
-        if (f == 1.0f) {
-            if (this.R0 != null) {
-                this.R0 = null;
-                super.setLayerType(this.T0, this.U0);
-            }
-            invalidate();
-        }
+    public vn getTitle() {
+        return this.c;
     }
 
-    @Override // android.view.View
-    public int getLayerType() {
-        return this.T0;
-    }
-
-    public final void n(Canvas canvas, float f, float f2) {
-        if (f >= 1.0f && f2 == 0.0f) {
-            super.onDraw(canvas);
-            return;
-        }
-        canvas.save();
-        canvas.translate(0.0f, f2);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (f * 255.0f));
-        super.onDraw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    public final boolean o(CharSequence charSequence, boolean z) {
-        CharSequence text = getText();
-        if (TextUtils.equals(text, charSequence)) {
-            return l(charSequence, false);
-        }
-        ta4 ta4Var = this.Q0;
-        if (!z || !isAttachedToWindow() || !isLaidOut() || getVisibility() != 0 || getAlpha() <= 0.0f || getWidth() <= 0 || getHeight() <= 0 || TextUtils.isEmpty(text)) {
-            ta4Var.c(1.0f);
-            if (this.R0 != null) {
-                this.R0 = null;
-                super.setLayerType(this.T0, this.U0);
-            }
-            invalidate();
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        vn vnVar = this.d;
+        vn vnVar2 = this.c;
+        int D = op8.D(42.0f, a.getCurrentActionBarHeight(), 2) + (this.a ? pl.m : 0);
+        int i5 = this.b;
+        if (vnVar.getVisibility() != 8) {
+            vnVar2.layout(i5, (pl.M(1.0f) + D) - vnVar2.getPaddingTop(), vnVar2.getMeasuredWidth() + i5, vnVar2.getPaddingBottom() + ((pl.M(1.3f) + (vnVar2.getTextHeight() + D)) - vnVar2.getPaddingTop()));
         } else {
-            Picture picture = new Picture();
-            n(picture.beginRecording(getWidth(), getHeight()), 1.0f, 0.0f);
-            picture.endRecording();
-            ta4Var.c(0.0f);
-            this.R0 = picture;
-            this.S0 = getTranslationX();
-            super.setLayerType(0, null);
-            ta4Var.a(1.0f);
+            vnVar2.layout(i5, (pl.M(11.0f) + D) - vnVar2.getPaddingTop(), vnVar2.getMeasuredWidth() + i5, vnVar2.getPaddingBottom() + ((pl.M(11.0f) + (vnVar2.getTextHeight() + D)) - vnVar2.getPaddingTop()));
         }
-        invalidate();
-        return l(charSequence, false);
+        vnVar.layout(i5, pl.M(20.0f) + D, vnVar.getMeasuredWidth() + i5, pl.M(24.0f) + vnVar.getTextHeight() + D);
     }
 
-    @Override // ha6, tra, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.R0 == null) {
-            super.onDraw(canvas);
-            return;
-        }
-        float f = this.Q0.f;
-        int M = ol.M(6.0f);
-        canvas.save();
-        canvas.translate(this.S0 - getTranslationX(), (-M) * f);
-        float f2 = 1.0f - f;
-        canvas.saveLayerAlpha(0.0f, 0.0f, this.R0.getWidth(), this.R0.getHeight(), (int) (255.0f * f2));
-        canvas.drawPicture(this.R0);
-        canvas.restore();
-        canvas.restore();
-        n(canvas, f, M * f2);
-    }
-
-    @Override // android.view.View
-    public final void setLayerType(int i, Paint paint) {
-        this.T0 = i;
-        this.U0 = paint;
-        if (this.R0 == null) {
-            super.setLayerType(i, paint);
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        vn vnVar = this.c;
+        int paddingRight = vnVar.getPaddingRight() + size;
+        int M = paddingRight - pl.M(16.0f);
+        vnVar.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(vnVar.getPaddingRight() + pl.M(32.0f), TLObject.FLAG_31));
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(20.0f), TLObject.FLAG_31));
+        setMeasuredDimension(paddingRight, View.MeasureSpec.getSize(i2));
     }
 }

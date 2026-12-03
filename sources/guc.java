@@ -1,48 +1,46 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.Random;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class guc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iuc b;
-
-    public /* synthetic */ guc(iuc iucVar, byte b) {
-        this.a = b;
-        this.b = iucVar;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        byte b2 = 2;
-        iuc iucVar = this.b;
-        switch (b) {
-            case 0:
-                iucVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                iucVar.k.invalidate();
-                if (iucVar.n > 1.0f && iucVar.r == null) {
-                    ValueAnimator ofInt = ValueAnimator.ofInt(ol.M(12.0f), 0);
-                    iucVar.r = ofInt;
-                    ofInt.addUpdateListener(new guc(iucVar, b2));
-                    iucVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
-                    iucVar.r.start();
-                    break;
+public final class guc extends el0 {
+    public final void g(float f, float f2) {
+        if (!hc6.e(this.r)) {
+            return;
+        }
+        int i = 0;
+        while (true) {
+            float f3 = i;
+            float f4 = this.n;
+            if (f3 >= f4) {
+                return;
+            }
+            float[] fArr = this.i;
+            float f5 = fArr[i];
+            float[] fArr2 = this.j;
+            float f6 = fArr2[i];
+            float f7 = (f6 * f * 8.2f * 1.0f) + (0.8f * f6) + f5;
+            fArr[i] = f7;
+            if (f7 >= 1.0f) {
+                fArr[i] = 0.0f;
+                float[] fArr3 = this.g;
+                this.e[i] = fArr3[i];
+                float[] fArr4 = this.h;
+                this.f[i] = fArr4[i];
+                if (f2 < 1.0f) {
+                    float f8 = 360.0f / f4;
+                    float f9 = this.b;
+                    float f10 = this.a;
+                    Random random = this.m;
+                    fArr3[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f9 - f10) * f2) + f10;
+                    fArr4[i] = ((((random.nextInt() * f2) % 100.0f) / 100.0f) * 0.05f * f8) + (f8 * f3);
+                    fArr2[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
+                } else {
+                    c(fArr3, fArr4, i);
                 }
-                break;
-            case 1:
-                iucVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                iucVar.k.invalidate();
-                break;
-            default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                if (iucVar.i <= iucVar.o / 2) {
-                    intValue = -intValue;
-                }
-                iucVar.p = intValue;
-                iucVar.k.invalidate();
-                break;
+            }
+            i++;
         }
     }
 }

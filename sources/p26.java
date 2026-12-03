@@ -3,49 +3,33 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Path;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class p26 extends FrameLayout {
-    Path a;
-    public final /* synthetic */ q26 b;
+public final class p26 extends e08 {
+    private Path o3;
+    public final /* synthetic */ kh8 p3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p26(q26 q26Var, Context context) {
+    public p26(kh8 kh8Var, Context context) {
         super(context);
-        this.b = q26Var;
-        this.a = new Path();
+        this.p3 = kh8Var;
+        this.o3 = new Path();
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float f;
-        q26 q26Var = this.b;
-        if (q26Var.h != null) {
-            if (q26Var.f) {
-                if (view == q26Var.d) {
-                    f = q26Var.e;
-                    canvas.save();
-                    this.a.rewind();
-                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.a);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
-                }
-            } else if (view == q26Var.c) {
-                f = 1.0f - q26Var.e;
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                boolean drawChild2 = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild2;
-            }
-        }
-        return super.drawChild(canvas, view, j);
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        ViewGroup barView;
+        barView = this.p3.getBarView();
+        RectF rectF = pl.P;
+        rectF.set(pl.W1(r0.H1, barView.getLeft() - getLeft(), 0), pl.W1(r0.H1, barView.getTop() - getTop(), 0), pl.W1(r0.H1, barView.getRight() - getLeft(), getWidth()), pl.W1(r0.H1, barView.getBottom() - getTop(), getHeight()));
+        this.o3.rewind();
+        this.o3.addRoundRect(rectF, pl.M(32.0f), pl.M(32.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.o3);
+        super.draw(canvas);
+        canvas.restore();
     }
 }

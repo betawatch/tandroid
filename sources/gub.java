@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class gub extends d6 {
     public final /* synthetic */ ThemeActivity a;
@@ -36,12 +36,12 @@ public final class gub extends d6 {
             TLRPC.TL_theme tL_theme = i2.r;
             ThemeActivity themeActivity = this.a;
             if (tL_theme == null) {
-                themeActivity.getMessagesController().I4(i2.b, i2);
-                ds7.e().k(ds7.v4, i2.b, i2);
+                themeActivity.getMessagesController().K4(i2.b, i2);
+                es7.e().k(es7.v4, i2.b, i2);
                 return;
             }
-            String str = "https://" + themeActivity.getMessagesController().N2 + "/addtheme/" + i2.r.slug;
-            this.a.showDialog(new yja(this.a.getParentActivity(), null, str, false, str, false, null));
+            String str = "https://" + themeActivity.getMessagesController().P2 + "/addtheme/" + i2.r.slug;
+            this.a.showDialog(new zja(this.a.getParentActivity(), null, str, false, str, false, null));
             return;
         }
         if (i == 3) {
@@ -51,13 +51,13 @@ public final class gub extends d6 {
         if (i == 4) {
             if (this.a.getParentActivity() != null) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.a.getParentActivity());
-                alertDialog$Builder.a.S = of6.M0(2131743785, "ThemeResetToDefaultsTitle");
-                alertDialog$Builder.a.U = of6.M0(2131743786, "ThemeResetToDefaultsText");
-                alertDialog$Builder.j(of6.M0(2131745832, "Reset"), new woa(this, (byte) 27));
-                alertDialog$Builder.g(of6.M0(2131752562, "Cancel"), null);
-                pd pdVar = alertDialog$Builder.a;
-                this.a.showDialog(pdVar);
-                TextView textView = (TextView) pdVar.c(-1);
+                alertDialog$Builder.a.S = qf6.M0(2131743783, "ThemeResetToDefaultsTitle");
+                alertDialog$Builder.a.U = qf6.M0(2131743784, "ThemeResetToDefaultsText");
+                alertDialog$Builder.j(qf6.M0(2131745830, "Reset"), new xoa(this, (byte) 27));
+                alertDialog$Builder.g(qf6.M0(2131752562, "Cancel"), null);
+                qd qdVar = alertDialog$Builder.a;
+                this.a.showDialog(qdVar);
+                TextView textView = (TextView) qdVar.c(-1);
                 if (textView != null) {
                     uub.X(textView, wtb.q7, null);
                     return;
@@ -89,7 +89,7 @@ public final class gub extends d6 {
                 this.a.s.getIconView().getLocationInWindow(iArr);
                 int i3 = iArr[0];
                 int i4 = iArr[1];
-                ds7.e().k(ds7.w4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), this.a.s.getIconView());
+                es7.e().k(es7.w4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), this.a.s.getIconView());
                 this.a.F0(true);
                 wtb.K1(this.a);
             }
@@ -101,7 +101,7 @@ public final class gub extends d6 {
             this.a.s.getIconView().getLocationInWindow(iArr2);
             int i32 = iArr2[0];
             int i42 = iArr2[1];
-            ds7.e().k(ds7.w4, O0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(equals2), this.a.s.getIconView());
+            es7.e().k(es7.w4, O0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(equals2), this.a.s.getIconView());
             this.a.F0(true);
             wtb.K1(this.a);
         }

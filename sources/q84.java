@@ -1,25 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.media.MediaFormat;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class q84 implements w37 {
-    public final Object a;
-    public final kp6 b;
-    public wxb c;
+public final class q84 implements ukc, rl8 {
+    public ukc a;
+    public q84 b;
 
-    public q84(Object obj, kp6 kp6Var) {
-        this.a = obj;
-        this.b = kp6Var;
-        this.c = kp6Var.o;
+    public final void a() {
+        q84 q84Var = this.b;
+        if (q84Var != null) {
+            q84Var.a();
+        }
     }
 
-    @Override // w37
-    public final Object a() {
-        return this.a;
+    @Override // ukc
+    public final void b(long j, long j2, er4 er4Var, MediaFormat mediaFormat) {
+        ukc ukcVar = this.a;
+        if (ukcVar != null) {
+            ukcVar.b(j, j2, er4Var, mediaFormat);
+        }
     }
 
-    @Override // w37
-    public final wxb b() {
-        return this.c;
+    public final void c() {
+        q84 q84Var = this.b;
+        if (q84Var != null) {
+            q84Var.c();
+        }
+    }
+
+    @Override // rl8
+    public final void d(int i, Object obj) {
+        if (i == 7) {
+            this.a = (ukc) obj;
+            return;
+        }
+        if (i == 8) {
+            this.b = (q84) obj;
+        } else {
+            if (i != 10000 || obj == null) {
+                return;
+            }
+            rkc.c();
+        }
     }
 }

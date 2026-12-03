@@ -1,37 +1,145 @@
 // default package
 
+import android.R;
 import android.view.View;
-import java.util.Iterator;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wc2 implements lm {
+public final /* synthetic */ class wc2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ md2 b;
 
-    public /* synthetic */ wc2(Object obj, byte b) {
+    public /* synthetic */ wc2(md2 md2Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = md2Var;
     }
 
-    @Override // lm
-    public final void invalidate() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        int i = 0;
+        md2 md2Var = this.b;
         switch (b) {
             case 0:
-                ((ld2) obj).r2();
+                md2Var.r2();
                 break;
             case 1:
-                Iterator it = ((sc5) obj).i.iterator();
-                while (it.hasNext()) {
-                    ((View) it.next()).invalidate();
+                md2Var.s2();
+                break;
+            case 2:
+                gm2 gm2Var = md2Var.x;
+                gm2Var.a(md2Var.oc);
+                gm2Var.a(md2Var.pc);
+                md2Var.k3();
+                u87 u87Var = md2Var.T5;
+                if (u87Var != null) {
+                    u87Var.n0(null);
+                    u87 u87Var2 = md2Var.T5;
+                    if (u87Var2.z != null) {
+                        u87Var2.z = null;
+                        u87Var2.k0();
+                    }
+                    gd2 gd2Var = md2Var.ib;
+                    if (gd2Var != null) {
+                        gd2Var.A0(md2Var, true);
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                if (md2Var.h8 && !md2Var.i8 && md2Var.j8) {
+                    md2Var.i8 = true;
+                    md2Var.ab.setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
+                    break;
+                }
+                break;
+            case 4:
+                md2Var.ab.setState(new int[0]);
+                md2Var.invalidate();
+                break;
+            case 5:
+                md2Var.S5 = false;
+                md2Var.getMessageObject().N0 = true;
+                s87 s87Var = md2Var.t3;
+                if (s87Var != null) {
+                    ArrayList arrayList = s87Var.f;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        ((r87) obj).y.clear();
+                    }
+                }
+                s87 s87Var2 = md2Var.p3;
+                if (s87Var2 != null) {
+                    ArrayList arrayList2 = s87Var2.f;
+                    int size2 = arrayList2.size();
+                    while (i < size2) {
+                        Object obj2 = arrayList2.get(i);
+                        i++;
+                        ((r87) obj2).y.clear();
+                    }
+                } else {
+                    ArrayList arrayList3 = md2Var.T5.B2;
+                    if (arrayList3 != null) {
+                        int size3 = arrayList3.size();
+                        while (i < size3) {
+                            Object obj3 = arrayList3.get(i);
+                            i++;
+                            ((r87) obj3).y.clear();
+                        }
+                    }
+                }
+                md2Var.invalidate();
+                break;
+            case 6:
+                md2Var.getMessageObject().C.N0 = true;
+                md2Var.jc.clear();
+                md2Var.invalidate();
+                break;
+            case 7:
+                gd2 gd2Var2 = md2Var.ib;
+                if (gd2Var2 != null) {
+                    gd2Var2.A0(md2Var, false);
+                    break;
+                }
+                break;
+            case 8:
+                md2Var.ab.setState(new int[0]);
+                md2Var.invalidate();
+                break;
+            case 9:
+                md2Var.post(new wc2(md2Var, (byte) 5));
+                break;
+            case 10:
+                gd2 gd2Var3 = md2Var.ib;
+                if (gd2Var3 != null) {
+                    gd2Var3.Z0(md2Var);
+                    break;
+                }
+                break;
+            case 11:
+                md2Var.k3();
+                break;
+            case 12:
+                int i3 = w69.v;
+                if (md2Var != null) {
+                    md2Var.invalidate();
+                }
+                if (md2Var.getParent() instanceof View) {
+                    ((View) md2Var.getParent()).invalidate();
+                    break;
                 }
                 break;
             default:
-                g6a g6aVar = (g6a) obj;
-                if (!lm5.b && g6aVar.getParent() != null) {
-                    ((View) g6aVar.getParent()).invalidate();
+                int i4 = w69.v;
+                if (md2Var != null) {
+                    md2Var.invalidate();
+                }
+                if (md2Var.getParent() instanceof View) {
+                    ((View) md2Var.getParent()).invalidate();
                     break;
                 }
                 break;

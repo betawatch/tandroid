@@ -5,7 +5,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public final class bo9 extends HorizontalScrollView {
     public final /* synthetic */ byte a;
@@ -44,11 +44,11 @@ public final class bo9 extends HorizontalScrollView {
 
     @Override // android.view.View
     public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        yrb textSelectionHelper;
+        zrb textSelectionHelper;
         switch (this.a) {
             case 1:
                 super.onScrollChanged(i, i2, i3, i4);
-                fn9 fn9Var = ((gr9) this.b).F;
+                fn9 fn9Var = ((hr9) this.b).F;
                 if (fn9Var != null && (textSelectionHelper = fn9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
                     textSelectionHelper.v();
                 }

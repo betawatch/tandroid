@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class yke implements ime {
     public final a3e a;
@@ -13,7 +13,7 @@ public final class yke implements ime {
     }
 
     @Override // ime
-    public final void a(Object obj, byte[] bArr, int i, int i2, np6 np6Var) {
+    public final void a(Object obj, byte[] bArr, int i, int i2, pp6 pp6Var) {
         kde kdeVar = (kde) obj;
         if (kdeVar.zzc == ppe.f) {
             kdeVar.zzc = ppe.b();
@@ -53,7 +53,7 @@ public final class yke implements ime {
             int b2 = k7e.b(i4) + k7e.b(16);
             int b3 = k7e.b(24);
             int j = h6eVar.j();
-            i2 += b + b2 + ttb.g(j, j, b3);
+            i2 += b + b2 + zzb.g(j, j, b3);
         }
         ppeVar.d = i2;
         return i2;

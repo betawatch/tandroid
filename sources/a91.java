@@ -1,399 +1,295 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.Components.CheckBox;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class a91 extends FrameLayout implements sa4 {
-    public final /* synthetic */ byte a = 6;
-    public Object b;
-    public Object c;
-    public Object d;
+public final class a91 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public a91(rtb rtbVar, Context context, boolean z) {
-        super(context);
-        af0 af0Var = new af0(context);
-        this.b = af0Var;
-        af0Var.setRoundRadius(ol.M(23.0f));
-        addView(af0Var, sye.d(46, 46.0f, 19, 21.0f, 6.0f, 0.0f, 6.0f));
-        if (z) {
-            addView(new ap2(context, rtbVar), sye.b(22.66f, 22.66f, 83, 48.66f, 0.0f, 0.0f, 3.6599998f));
-        }
-        TextView textView = new TextView(context);
-        this.c = textView;
-        np8.v(textView, 1, 16.0f);
-        uub.X(textView, wtb.j5, rtbVar);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        addView(textView, sye.d(-1, -2.0f, 51, 80.0f, 7.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 14.0f);
-        uub.X(textView2, wtb.z6, rtbVar);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        addView(textView2, sye.d(-1, -2.0f, 51, 80.0f, 30.33f, 0.0f, 0.0f));
+    public a91(a52 a52Var, ad9 ad9Var) {
+        this.a = (byte) 28;
+        this.b = a52Var;
     }
 
-    @Override // sa4
-    public final void D(int i, float f, float f2, ta4 ta4Var) {
-        invalidate();
-    }
-
-    public final void a(TextView textView, boolean z) {
-        ta4 ta4Var = (ta4) this.c;
-        CharSequence text = textView.getText();
-        float measureText = (text != null ? textView.getPaint().measureText(text, 0, text.length()) : 0.0f) + ol.M(32.0f);
-        if (z && ta4Var.f > 0.0f) {
-            ta4Var.a(measureText);
-        } else {
-            ta4Var.c(measureText);
-            invalidate();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        int i;
-        Canvas canvas2;
-        float f4;
-        float f5;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
         switch (this.a) {
+            case 18:
+                ((x62) this.b).a.d0 = null;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 1:
+                ((mb1) obj).x = null;
+                break;
+            case 2:
+                qc1 qc1Var = ((kc1) obj).h0;
+                if (qc1Var.g0 == animator) {
+                    qc1Var.g0 = null;
+                    qc1Var.f.getEditText().setScrollY(qc1Var.c0);
+                    break;
+                }
+                break;
             case 3:
-                Paint paint = (Paint) this.b;
-                lg5 lg5Var = (lg5) this.c;
-                paint.setColor(lg5Var.getThemedColor(wtb.d6));
-                canvas.save();
-                canvas.translate(0.0f, -getTop());
-                RectF rectF = (RectF) this.d;
-                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                rectF.offset(0.0f, getTop());
-                lg5Var.n0(canvas, rectF, paint);
-                canvas.restore();
-                super.dispatchDraw(canvas);
+                yg1 yg1Var = (yg1) ((y) obj).b;
+                if (animator.equals(yg1Var.S)) {
+                    yg1Var.S = null;
+                    break;
+                }
+                break;
+            case 4:
+                yg1 yg1Var2 = (yg1) obj;
+                if (animator.equals(yg1Var2.S)) {
+                    yg1Var2.S = null;
+                    break;
+                }
                 break;
             case 5:
-                RectF rectF2 = (RectF) this.d;
-                super.dispatchDraw(canvas);
-                Paint paint2 = (Paint) this.b;
-                paint2.setColor(-1);
-                float width = getWidth() - (ol.O(5.0f) * 2.0f);
-                pr8 pr8Var = (pr8) this.c;
-                float O = (width - ol.O((pr8Var.b - 1) << 1)) / pr8Var.b;
-                int i2 = 0;
-                float O2 = ol.O(5.0f);
-                while (i2 < pr8Var.b) {
-                    rectF2.set(O2, ol.O(8.0f), O2 + O, ol.O(10.0f));
-                    paint2.setAlpha(i2 < pr8Var.b - 1 ? ds7.d4 : ds7.Q1);
-                    canvas.drawRoundRect(rectF2, ol.O(1.0f), ol.O(1.0f), paint2);
-                    O2 += ol.O(2.0f) + O;
-                    i2++;
+                ((vh1) obj).I.setVisibility(8);
+                break;
+            case 6:
+                yi1 yi1Var = (yi1) obj;
+                ii1 ii1Var = yi1Var.n0;
+                if (ii1Var != null) {
+                    if (ii1Var.getParent() != null) {
+                        ((ViewGroup) yi1Var.n0.getParent()).removeView(yi1Var.n0);
+                    }
+                    yi1Var.n0 = null;
+                }
+                yi1Var.p0 = null;
+                super.onAnimationEnd(animator);
+                break;
+            case 7:
+                fq1 fq1Var = (fq1) obj;
+                if (fq1Var.a) {
+                    fq1Var.d.setTranslationY(0.0f);
+                }
+                if (fq1Var.b) {
+                    fq1Var.e.setTranslationY(0.0f);
+                }
+                if (fq1Var.f) {
+                    fq1Var.h.setTranslationY(0.0f);
+                }
+                bf0 bf0Var = fq1Var.c;
+                if (bf0Var != null) {
+                    bf0Var.setTranslationY(0.0f);
+                }
+                fq1Var.n.W2[1] = null;
+                break;
+            case 8:
+                os1 os1Var = (os1) obj;
+                os1Var.setAnimatedTop(0);
+                View view = os1Var.v2;
+                if (view != null && view.getVisibility() == 0) {
+                    os1Var.v2.setTranslationY(((1.0f - os1Var.getTopViewEnterProgress()) * os1Var.v2.getLayoutParams().height) + os1Var.I2);
+                }
+                os1Var.c8.O9 = null;
+                break;
+            case 9:
+                ju1 ju1Var = (ju1) ((v5) obj).c;
+                r rVar = ju1Var.c.R.q3;
+                if (rVar != null) {
+                    rVar.setIsMessageTransition(false);
+                    ju1Var.c.R.q3.m();
+                    ju1Var.c.R.q3.setVisibility(4);
+                    break;
                 }
                 break;
+            case 10:
+                ju1 ju1Var2 = (ju1) obj;
+                lu1 lu1Var = ju1Var2.c;
+                ArrayList arrayList = lu1Var.R.F6;
+                md2 md2Var = ju1Var2.b;
+                arrayList.remove(md2Var);
+                View view2 = lu1Var.R.fragmentView;
+                if (view2 != null) {
+                    view2.invalidate();
+                    lu1Var.R.A0.invalidate();
+                }
+                md2Var.setAlpha(1.0f);
+                md2Var.getTransitionParams().y0 = false;
+                break;
             case 11:
-                h7c h7cVar = (h7c) this.d;
-                tn tnVar = h7cVar.f;
-                float i3 = tnVar.i();
-                int i4 = (i3 > 0.0f ? 1 : (i3 == 0.0f ? 0 : -1));
-                boolean z = i4 > 0;
-                float S1 = ol.S1(0.5f, 1.0f, i3) * h7cVar.M;
-                float M = ol.M(10.0f);
-                float M2 = ol.M(8.33f);
-                float width2 = (getWidth() / 2.0f) + ol.M(12.0f);
-                float M3 = ol.M(12.0f);
-                float max = Math.max(M2 + M2, tnVar.c() + ol.M(10.0f));
-                if (z) {
-                    f3 = 2.0f;
-                    f4 = M2;
-                    i = i4;
-                    f5 = M3;
-                    f2 = width2;
-                    f = M;
-                    canvas2 = canvas;
-                    canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ds7.d4, 31);
-                } else {
-                    f = M;
-                    f2 = width2;
-                    f3 = 2.0f;
-                    i = i4;
-                    canvas2 = canvas;
-                    f4 = M2;
-                    f5 = M3;
+                ((az1) obj).f.c0.setVisibility(8);
+                break;
+            case 12:
+                ((d02) obj).g0 = 1.0f;
+                break;
+            case 13:
+                ((x22) ((v12) obj).d).A0.setVisibility(8);
+                break;
+            case 14:
+                ((y12) obj).d.B0.setVisibility(8);
+                break;
+            case 15:
+                ((s32) obj).T.setVisibility(8);
+                break;
+            case 16:
+                super.onAnimationEnd(animator);
+                d52 d52Var = (d52) obj;
+                d52Var.L.setVisibility(8);
+                d52Var.d.e.g();
+                d52Var.J = (byte) 0;
+                r42 r42Var = d52Var.K;
+                r42Var.setAlpha(1.0f);
+                r42Var.setScaleX(1.0f);
+                r42Var.setScaleY(1.0f);
+                r42Var.setTranslationX(0.0f);
+                r42Var.invalidate();
+                break;
+            case 17:
+                d52 d52Var2 = ((c52) obj).Y;
+                if (d52Var2.T.getTag() == null) {
+                    d52Var2.T.setVisibility(4);
                 }
-                super.dispatchDraw(canvas);
-                if (z) {
-                    RectF rectF3 = ol.P;
-                    float f6 = max / f3;
-                    rectF3.set((f2 - f6) - ol.M(1.33f), f5 - f, f6 + f2 + ol.M(1.33f), f5 + f);
-                    ol.f3(rectF3, i3, rectF3.centerX(), rectF3.centerY());
-                    float f7 = f * i3;
-                    canvas2.drawRoundRect(rectF3, f7, f7, (Paint) this.b);
-                    canvas2.restore();
+                d52Var2.U = null;
+                break;
+            case 18:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((x62) obj).a;
+                if (animator.equals(chatAttachAlertPhotoLayout.d0)) {
+                    chatAttachAlertPhotoLayout.o0 = true;
+                    chatAttachAlertPhotoLayout.d0 = null;
+                    break;
                 }
-                if (i > 0) {
-                    canvas2.save();
-                    canvas2.scale(S1, S1, f2, f5);
-                    RectF rectF4 = ol.P;
-                    float f8 = max / f3;
-                    rectF4.set(f2 - f8, f5 - f4, f2 + f8, f5 + f4);
-                    en enVar = (en) this.c;
-                    enVar.setColor(wtb.p1(i3, enVar.b.a(wtb.v0(h7cVar.G, enVar.a), false)));
-                    canvas2.drawRoundRect(rectF4, f4, f4, enVar);
-                    tnVar.p(rectF4);
-                    tnVar.C = (int) (i3 * 255.0f);
-                    tnVar.draw(canvas2);
-                    canvas2.restore();
+                break;
+            case 19:
+                p72 p72Var = (p72) obj;
+                q72 q72Var = p72Var.Q;
+                q72Var.V = null;
+                q72Var.W = false;
+                p72Var.invalidate();
+                break;
+            case 20:
+                n72 n72Var = (n72) obj;
+                n72Var.b.R = true;
+                n72Var.O.z.invalidate();
+                break;
+            case 21:
+                k92 k92Var = (k92) obj;
+                if (k92Var.c0 == animator) {
+                    k92Var.c0 = null;
+                    k92Var.a0 = false;
+                    k92Var.setListTopProgress(1.0f);
+                    break;
+                }
+                break;
+            case 22:
+                ((ia2) obj).w.setVisibility(4);
+                break;
+            case 23:
+                o87 o87Var = (o87) obj;
+                o87Var.j = false;
+                o87Var.i = false;
+                break;
+            case 24:
+                re2 re2Var = (re2) obj;
+                re2Var.M = 0.0f;
+                re2Var.L = 1.0f;
+                xr1 xr1Var = re2Var.b0;
+                if (xr1Var != null) {
+                    xr1Var.invalidate();
+                }
+                re2Var.U.invalidate();
+                cp1 cp1Var = re2Var.Z;
+                if (cp1Var != null) {
+                    cp1Var.run();
+                    re2Var.Z = null;
+                    break;
+                }
+                break;
+            case 25:
+                nf2 nf2Var = (nf2) obj;
+                nf2Var.setVisibility(8);
+                mf2 mf2Var = nf2Var.b;
+                if (mf2Var != null) {
+                    nf2Var.removeView(mf2Var);
+                    nf2Var.b = null;
+                }
+                nf2Var.e = null;
+                break;
+            case 26:
+                fg2 fg2Var = (fg2) obj;
+                qwb qwbVar = fg2Var.G1;
+                if (qwbVar != null) {
+                    if (qwbVar.getParent() != null) {
+                        ((ViewGroup) fg2Var.G1.getParent()).removeView(fg2Var.G1);
+                    }
+                    fg2Var.G1 = null;
+                }
+                fg2Var.I1 = null;
+                super.onAnimationEnd(animator);
+                break;
+            case 27:
+                qwb qwbVar2 = (qwb) obj;
+                qwbVar2.c = null;
+                qwbVar2.a.setShader(null);
+                qwbVar2.n = null;
+                qwbVar2.r = null;
+                qwbVar2.setImageDrawable(null);
+                pl.D2(qwbVar2);
+                break;
+            case 28:
+                a52 a52Var = (a52) obj;
+                mn4 mn4Var = a52Var.b;
+                mn4Var.setAlpha(1.0f);
+                ad9.w0(mn4Var);
+                ((sh2) a52Var.d).c.removeView(mn4Var);
+                break;
+            case 29:
+                CheckBox checkBox = (CheckBox) obj;
+                if (animator.equals(checkBox.s)) {
+                    checkBox.s = null;
+                }
+                if (!checkBox.y) {
+                    checkBox.H = null;
                     break;
                 }
                 break;
             default:
-                super.dispatchDraw(canvas);
+                super.onAnimationEnd(animator);
                 break;
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 0:
-                if (motionEvent.getAction() != 0 || ((RectF) this.d).contains(motionEvent.getX(), motionEvent.getY())) {
-                    return super.dispatchTouchEvent(motionEvent);
+                k91 k91Var = (k91) this.b;
+                for (int i = 0; i < k91Var.b.getChildCount(); i++) {
+                    h91 h91Var = (h91) k91Var.b.getChildAt(i);
+                    int i2 = k91Var.Q;
+                    int i3 = k91Var.R;
+                    int i4 = h91.E;
+                    h91Var.c(i2, i3);
                 }
-                return false;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 2:
-                w45 w45Var = (w45) this.b;
-                w45 w45Var2 = (w45) this.c;
-                boolean drawChild = super.drawChild(canvas, view, j);
-                np2 np2Var = (np2) this.d;
-                if (view == np2Var.e) {
-                    int i = wtb.a7;
-                    w45Var.b(np2Var.getThemedColor(i));
-                    w45Var.setBounds(0, 0, getWidth(), ol.m);
-                    w45Var.draw(canvas);
-                    float R0 = ol.R0(ol.n);
-                    if (R0 > 0.0f) {
-                        w45Var2.setAlpha((int) (R0 * 255.0f));
-                        w45Var2.b(np2Var.getThemedColor(i));
-                        w45Var2.setBounds(0, getHeight() - ol.n, getWidth(), getHeight());
-                        w45Var2.draw(canvas);
-                    }
-                }
-                return drawChild;
-            case 7:
-                Paint paint = (Paint) this.b;
-                if (((z4b) this.d).e > 1) {
-                    paint.setColor(wtb.v0(wtb.d6, (rtb) this.c));
-                    RectF rectF = ol.P;
-                    rectF.set(view.getX(), view.getY(), view.getX() + view.getWidth(), view.getY() + view.getHeight());
-                    rectF.inset(-ol.M(1.66f), -ol.M(1.66f));
-                    canvas.drawRoundRect(rectF, ol.M(13.0f), ol.M(13.0f), paint);
-                }
-                return super.drawChild(canvas, view, j);
-            case 9:
-                ceb cebVar = ((eeb) this.d).f;
-                if (view != cebVar) {
-                    return super.drawChild(canvas, view, j);
-                }
-                canvas.save();
-                canvas.translate(((tm) this.b).e(false, view.getX()), ((tm) this.c).e(false, view.getY()));
-                cebVar.a(canvas);
-                canvas.restore();
-                return true;
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                float min = Math.min(((ta4) this.c).f, getWidth() - ol.M(24.0f));
-                float width = getWidth() / 2.0f;
-                float height = getHeight() / 2.0f;
-                RectF rectF = (RectF) this.d;
-                float f = min / 2.0f;
-                rectF.set(width - f, height - (ol.M(38.0f) / 2.0f), width + f, (ol.M(38.0f) / 2.0f) + height);
-                int M = ol.M(6.0f);
-                gm0 gm0Var = (gm0) this.b;
-                gm0Var.setBounds(((int) rectF.left) - M, ((int) rectF.top) - M, ((int) rectF.right) + M, ((int) rectF.bottom) + M);
-                gm0Var.draw(canvas);
-                break;
-            case 10:
-                super.onDraw(canvas);
-                Paint paint = (Paint) this.b;
-                paint.setColor(wtb.w0(null, wtb.p7, false));
-                canvas.save();
-                float measuredWidth = getMeasuredWidth();
-                TextPaint textPaint = (TextPaint) this.c;
-                canvas.translate((measuredWidth - textPaint.measureText("500")) - ol.M(8.0f), ol.O(7.0f));
-                RectF rectF2 = (RectF) this.d;
-                rectF2.set(0.0f, 0.0f, textPaint.measureText("500"), textPaint.getTextSize());
-                rectF2.inset(-ol.M(6.0f), -ol.M(3.0f));
-                float textSize = (textPaint.getTextSize() / 2.0f) + ol.M(3.0f);
-                canvas.drawRoundRect(rectF2, textSize, textSize, paint);
-                canvas.drawText("500", 0.0f, textPaint.getTextSize() - ol.O(2.0f), textPaint);
-                canvas.restore();
                 break;
             default:
-                super.onDraw(canvas);
+                super.onAnimationStart(animator);
                 break;
         }
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.a) {
-            case 11:
-                return ((h7c) this.d).f == drawable || super.verifyDrawable(drawable);
-            default:
-                return super.verifyDrawable(drawable);
-        }
-    }
-
-    @Override // sa4
-    public final void G(float f, int i) {
-    }
-
-    public /* synthetic */ a91(Context context) {
-        super(context);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a91(pr8 pr8Var, Context context) {
-        super(context);
-        this.c = pr8Var;
-        this.d = new RectF();
-        this.b = new Paint(1);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a91(Context context, Paint paint, TextPaint textPaint) {
-        super(context);
-        this.b = paint;
-        this.c = textPaint;
-        this.d = new RectF();
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a91(eeb eebVar, Context context) {
-        super(context);
-        this.d = eebVar;
-        j63 j63Var = j63.h;
-        this.b = new tm(this, 0L, 350L, j63Var);
-        this.c = new tm(this, 0L, 350L, j63Var);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a91(np2 np2Var, Context context) {
-        super(context);
-        this.d = np2Var;
-        this.b = new w45(2);
-        this.c = new w45(8);
-    }
-
-    public a91(y7b y7bVar, Context context) {
-        super(context);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        uub.s(imageView, wtb.Fi, null, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, sye.d(28, 28.0f, 0, 25.0f, 12.0f, 16.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTypeface(ol.o());
-        uub.X(textView, wtb.G6, y7bVar.H0);
-        textView.setTextSize(1, 14.0f);
-        addView(textView, sye.d(-1, -2.0f, 0, 68.0f, 8.0f, 16.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        uub.X(textView2, wtb.y6, y7bVar.H0);
-        textView2.setTextSize(1, 14.0f);
-        addView(textView2, sye.d(-1, -2.0f, 0, 68.0f, 28.0f, 16.0f, 8.0f));
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a91(f96 f96Var, Context context) {
-        super(context);
-        this.d = f96Var;
-        d96 d96Var = new d96(this, context);
-        this.c = d96Var;
-        LinearLayout j = cn9.j(context, 0);
-        addView(j, sye.e(-2, -1, 1));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(ol.o());
-        j.addView(d96Var, sye.o(-2, -1));
-        j.addView(textView, sye.r(-2, -2, 16));
-        setPadding(0, ol.M(8.0f), 0, ol.M(8.0f));
-        d96Var.a(false);
-    }
-
-    public a91(j91 j91Var, Context context) {
-        super(context);
-        rtb rtbVar;
-        this.c = new ta4(0, this, j63.h, 350L, 0.0f);
-        this.d = new RectF();
-        setWillNotDraw(false);
-        gm0 c = j91Var.getBaseSimpleGlass().c.c(this, null, false);
-        rtbVar = ((e) j91Var).resourceProvider;
-        c.q(h0e.l(rtbVar));
-        c.r(ol.M(6.0f));
-        c.s(ol.M(19.0f));
-        this.b = c;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a91(lg5 lg5Var, Context context) {
-        super(context);
-        this.c = lg5Var;
-        this.d = new RectF();
-        this.b = new Paint(1);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a91(h7c h7cVar, Context context, rtb rtbVar) {
-        super(context);
-        this.d = h7cVar;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new en(this, rtbVar);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        h7cVar.f.setCallback(this);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a91(z4b z4bVar, Context context, rtb rtbVar) {
-        super(context);
-        this.d = z4bVar;
-        this.c = rtbVar;
-        this.b = new Paint(1);
+    public /* synthetic */ a91(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

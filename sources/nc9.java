@@ -1,9 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public interface nc9 {
-    float getX();
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    float getY();
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class nc9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ xp c;
+
+    public nc9(xp xpVar, int i, int[] iArr) {
+        this.c = xpVar;
+        this.a = i;
+        this.b = iArr;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        xp xpVar = this.c;
+        ((mc9) xpVar.d).scrollBy(0, this.a - this.b[0]);
+        xpVar.c = null;
+    }
 }

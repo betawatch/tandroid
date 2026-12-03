@@ -1,46 +1,28 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.widget.ImageView;
+import android.window.BackEvent;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class fe0 extends ImageView {
-    public long a;
-    public final /* synthetic */ ge0 b;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class fe0 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fe0(ge0 ge0Var, Activity activity) {
-        super(activity);
-        this.b = ge0Var;
-        this.a = 0L;
+    public fe0(BackEvent backEvent) {
+        mo moVar = mo.a;
+        float d = moVar.d(backEvent);
+        float e = moVar.e(backEvent);
+        float b = moVar.b(backEvent);
+        int c = moVar.c(backEvent);
+        this.a = d;
+        this.b = e;
+        this.c = b;
+        this.d = c;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        pic picVar;
-        int action = motionEvent.getAction();
-        ge0 ge0Var = this.b;
-        if (action == 0) {
-            if (System.currentTimeMillis() < this.a + 350) {
-                return false;
-            }
-            this.a = System.currentTimeMillis();
-            ge0Var.b = true;
-            ge0Var.c = false;
-            ol.e3(new ge(ge0Var, ds7.U5, (byte) 8), 350L);
-        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-            ge0Var.b = false;
-            if (!ge0Var.c && (picVar = ge0Var.d) != null) {
-                picVar.a(Boolean.FALSE);
-                try {
-                    ge0Var.a.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-            }
-        }
-        super.onTouchEvent(motionEvent);
-        return true;
+    public final String toString() {
+        return "BackEventCompat{touchX=" + this.a + ", touchY=" + this.b + ", progress=" + this.c + ", swipeEdge=" + this.d + '}';
     }
 }

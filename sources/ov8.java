@@ -1,48 +1,72 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ov8 implements df2 {
-    public final /* synthetic */ TLRPC.Chat a;
-    public final /* synthetic */ gf2 b;
-    public final /* synthetic */ ProfileActivity c;
+public final class ov8 extends fd9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    public ov8(ProfileActivity profileActivity, TLRPC.Chat chat, gf2 gf2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = gf2Var;
+    public /* synthetic */ ov8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // df2
-    public final void a(TLRPC.User user) {
-        ProfileActivity profileActivity = this.c;
-        profileActivity.M.m(-profileActivity.f1, user, profileActivity.F2.megagroup ? 10 : 9);
+    @Override // fd9
+    public final void a(RecyclerView recyclerView, int i) {
+        View m;
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                if (i == 1) {
+                    pl.v1(profileActivity.getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+            default:
+                if (i == 1) {
+                    pl.v1(profileActivity.getParentActivity().getCurrentFocus());
+                }
+                if (profileActivity.G0 && i != 2) {
+                    profileActivity.G0 = false;
+                }
+                if (i == 0 && !profileActivity.G1 && (m = profileActivity.c.m(0)) != null) {
+                    profileActivity.A3(m, 0.0f);
+                }
+                ira iraVar = profileActivity.U0;
+                if (iraVar != null) {
+                    boolean z = i != 0;
+                    profileActivity.z1 = z;
+                    iraVar.setEnabled((z || profileActivity.q2) ? false : true);
+                }
+                qw8 qw8Var = profileActivity.O;
+                boolean z2 = profileActivity.a.J1;
+                qw8Var.getClass();
+                break;
+        }
     }
 
-    @Override // df2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
-        if (X1 == null || (chat = this.a) == null || profileActivity.e1 == 0) {
-            return;
-        }
-        gf2 gf2Var = this.b;
-        if (!gf2Var.R || gf2Var.getParentLayout() == null) {
-            return;
-        }
-        for (e eVar : gf2Var.getParentLayout().getFragmentStack()) {
-            if (eVar instanceof xg1) {
-                xg1 xg1Var = (xg1) eVar;
-                xg1Var.Z0();
-                ol.d3(new ab8(xg1Var, X1, chat, (byte) 14));
-                return;
-            }
+    @Override // fd9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                ProfileActivity profileActivity = this.b;
+                gk5 gk5Var = profileActivity.X;
+                if (gk5Var != null) {
+                    gk5Var.f(true);
+                }
+                profileActivity.G1();
+                if (profileActivity.C1 != null && !profileActivity.D1 && profileActivity.c.M0() > profileActivity.y4 - 8) {
+                    profileActivity.a2(false);
+                }
+                qw8 qw8Var = profileActivity.O;
+                qw8Var.setPinnedToTop(qw8Var.getY() <= 0.0f);
+                profileActivity.J3();
+                break;
         }
     }
 }

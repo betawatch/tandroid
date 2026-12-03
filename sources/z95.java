@@ -1,38 +1,51 @@
 // default package
 
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class z95 implements iic {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class z95 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dd5 b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ z95(dd5 dd5Var, byte b) {
-        this.a = b;
-        this.b = dd5Var;
+    public /* synthetic */ z95(qf6 qf6Var, boolean z, int i) {
+        this.a = (byte) 1;
+        this.d = qf6Var;
+        this.b = z;
+        this.c = i;
     }
 
-    @Override // iic
-    public final void a(Object obj, Object obj2) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        dd5 dd5Var = this.b;
-        TLRPC.Updates updates = (TLRPC.Updates) obj;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                if (updates != null) {
-                    yg7.s1(dd5Var.j1.a).X3(updates, false);
-                } else {
-                    dd5Var.getClass();
-                }
-                ol.d3(new q95(dd5Var, (byte) 8));
+                pl.e3(new rt1(obj, (Object) tLObject, this.c, this.b, (byte) 5));
                 break;
-            default:
-                if (updates != null) {
-                    yg7.s1(dd5Var.j1.a).X3(updates, false);
+            case 1:
+                qf6 qf6Var = (qf6) obj;
+                if (tLObject instanceof Vector) {
+                    pl.e3(new rt1((Object) qf6Var, tLObject, this.b, this.c, (byte) 7));
                     break;
                 }
                 break;
+            default:
+                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
+                break;
         }
+    }
+
+    public /* synthetic */ z95(as7 as7Var, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = as7Var;
+        this.c = i;
+        this.b = z;
     }
 }

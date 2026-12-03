@@ -1,218 +1,355 @@
 // default package
 
+import android.text.TextUtils;
 import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ih7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oj7 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ boolean d;
+    public final /* synthetic */ pj7 b;
+    public final /* synthetic */ bm6 c;
 
-    public /* synthetic */ ih7(oj7 oj7Var, boolean z, ArrayList arrayList) {
-        this.a = (byte) 2;
-        this.b = oj7Var;
-        this.d = z;
-        this.c = arrayList;
+    public /* synthetic */ ih7(pj7 pj7Var, bm6 bm6Var, byte b) {
+        this.a = b;
+        this.b = pj7Var;
+        this.c = bm6Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:100:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:103:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:109:0x02ba  */
+    /* JADX WARN: Removed duplicated region for block: B:111:0x02bf  */
+    /* JADX WARN: Removed duplicated region for block: B:113:0x02c4  */
+    /* JADX WARN: Removed duplicated region for block: B:118:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:122:0x02d2  */
+    /* JADX WARN: Removed duplicated region for block: B:124:0x02d7  */
+    /* JADX WARN: Removed duplicated region for block: B:126:0x02dc  */
+    /* JADX WARN: Removed duplicated region for block: B:129:0x02e3  */
     @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        Exception e;
+        SQLitePreparedStatement sQLitePreparedStatement;
+        SQLiteCursor sQLiteCursor;
+        SQLitePreparedStatement sQLitePreparedStatement2;
         SQLiteDatabase sQLiteDatabase;
+        SQLiteDatabase sQLiteDatabase2;
+        SQLitePreparedStatement executeFast;
+        wy9 wy9Var;
         byte b = this.a;
+        bm6 bm6Var = this.c;
+        pj7 pj7Var = this.b;
         int i = 0;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        ArrayList arrayList = this.c;
-        boolean z = this.d;
-        oj7 oj7Var = this.b;
         switch (b) {
             case 0:
-                oj7Var.getClass();
                 try {
-                    try {
-                        if (z) {
-                            oj7Var.b.beginTransaction();
-                            SQLitePreparedStatement executeFast = oj7Var.b.executeFast("UPDATE users SET status = ? WHERE uid = ?");
-                            try {
-                                int size = arrayList.size();
-                                for (int i2 = 0; i2 < size; i2++) {
-                                    TLRPC.User user = (TLRPC.User) arrayList.get(i2);
-                                    executeFast.requery();
-                                    TLRPC.UserStatus userStatus = user.status;
-                                    if (userStatus != null) {
-                                        executeFast.bindInteger(1, userStatus.expires);
-                                    } else {
-                                        executeFast.bindInteger(1, 0);
-                                    }
-                                    executeFast.bindLong(2, user.id);
-                                    executeFast.step();
+                    ArrayList arrayList = new ArrayList();
+                    int m = bm6Var.m();
+                    for (int i2 = 0; i2 < m; i2++) {
+                        SQLiteCursor queryFinalized = pj7Var.b.queryFinalized("SELECT mid, uid FROM webpage_pending_v2 WHERE id = " + bm6Var.j(i2), new Object[0]);
+                        try {
+                            bm6 bm6Var2 = new bm6();
+                            while (queryFinalized.next()) {
+                                long longValue = queryFinalized.longValue(1);
+                                ArrayList arrayList2 = (ArrayList) bm6Var2.f(longValue);
+                                if (arrayList2 == null) {
+                                    arrayList2 = new ArrayList();
+                                    bm6Var2.k(longValue, arrayList2);
                                 }
-                                executeFast.dispose();
-                                oj7Var.b.commitTransaction();
-                            } catch (Exception e2) {
-                                e = e2;
-                                sQLitePreparedStatement = executeFast;
-                                oj7Var.p(e, true);
-                                SQLiteDatabase sQLiteDatabase2 = oj7Var.b;
-                                if (sQLiteDatabase2 != null) {
-                                    sQLiteDatabase2.commitTransaction();
-                                }
-                                if (sQLitePreparedStatement != null) {
-                                    sQLitePreparedStatement.dispose();
-                                    return;
-                                }
-                                return;
-                            } catch (Throwable th) {
-                                th = th;
-                                sQLitePreparedStatement = executeFast;
-                                SQLiteDatabase sQLiteDatabase3 = oj7Var.b;
-                                if (sQLiteDatabase3 != null) {
-                                    sQLiteDatabase3.commitTransaction();
-                                }
-                                if (sQLitePreparedStatement != null) {
-                                    sQLitePreparedStatement.dispose();
-                                }
-                                throw th;
+                                arrayList2.add(Integer.valueOf(queryFinalized.intValue(0)));
                             }
-                        } else {
-                            ArrayList arrayList2 = new ArrayList();
-                            zl6 zl6Var = new zl6();
-                            int size2 = arrayList.size();
-                            for (int i3 = 0; i3 < size2; i3++) {
-                                TLRPC.User user2 = (TLRPC.User) arrayList.get(i3);
-                                arrayList2.add(Long.valueOf(user2.id));
-                                zl6Var.k(user2.id, user2);
-                            }
-                            ArrayList arrayList3 = new ArrayList();
-                            oj7Var.m0(arrayList2, arrayList3, false);
-                            int size3 = arrayList3.size();
-                            while (i < size3) {
-                                TLRPC.User user3 = (TLRPC.User) arrayList3.get(i);
-                                TLRPC.User user4 = (TLRPC.User) zl6Var.f(user3.id);
-                                if (user4 != null) {
-                                    if (user4.first_name == null || user4.last_name == null) {
-                                        TLRPC.UserProfilePhoto userProfilePhoto = user4.photo;
-                                        if (userProfilePhoto != null) {
-                                            user3.photo = userProfilePhoto;
-                                        } else {
-                                            String str = user4.phone;
-                                            if (str != null) {
-                                                user3.phone = str;
+                            queryFinalized.dispose();
+                            if (!bm6Var2.i()) {
+                                int m2 = bm6Var2.m();
+                                for (int i3 = 0; i3 < m2; i3++) {
+                                    long j = bm6Var2.j(i3);
+                                    ArrayList arrayList3 = (ArrayList) bm6Var2.n(i3);
+                                    SQLiteDatabase sQLiteDatabase3 = pj7Var.b;
+                                    Locale locale = Locale.US;
+                                    SQLiteCursor queryFinalized2 = sQLiteDatabase3.queryFinalized("SELECT mid, data FROM messages_v2 WHERE mid IN (" + TextUtils.join(",", arrayList3) + ") AND uid = " + j, new Object[0]);
+                                    while (queryFinalized2.next()) {
+                                        try {
+                                            int intValue = queryFinalized2.intValue(0);
+                                            NativeByteBuffer byteBufferValue = queryFinalized2.byteBufferValue(1);
+                                            if (byteBufferValue != null) {
+                                                TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                                                TLdeserialize.readAttachPath(byteBufferValue, pj7Var.getUserConfig().n);
+                                                byteBufferValue.reuse();
+                                                TLRPC.MessageMedia messageMedia = TLdeserialize.media;
+                                                if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
+                                                    TLdeserialize.id = intValue;
+                                                    messageMedia.webpage = (TLRPC.WebPage) bm6Var.n(i2);
+                                                    arrayList.add(TLdeserialize);
+                                                }
                                             }
+                                        } catch (Exception e) {
+                                            e = e;
+                                            sQLiteCursor = queryFinalized2;
+                                            sQLitePreparedStatement = null;
+                                            sQLitePreparedStatement2 = null;
+                                            try {
+                                                pj7Var.p(e, true);
+                                                if (sQLiteCursor != null) {
+                                                    sQLiteCursor.dispose();
+                                                }
+                                                if (sQLitePreparedStatement2 != null) {
+                                                    sQLitePreparedStatement2.dispose();
+                                                }
+                                                if (sQLitePreparedStatement != null) {
+                                                    sQLitePreparedStatement.dispose();
+                                                }
+                                                sQLiteDatabase2 = pj7Var.b;
+                                                if (sQLiteDatabase2 == null) {
+                                                    return;
+                                                }
+                                                sQLiteDatabase2.commitTransaction();
+                                                return;
+                                            } catch (Throwable th) {
+                                                th = th;
+                                                if (sQLiteCursor != null) {
+                                                    sQLiteCursor.dispose();
+                                                }
+                                                if (sQLitePreparedStatement2 != null) {
+                                                    sQLitePreparedStatement2.dispose();
+                                                }
+                                                if (sQLitePreparedStatement != null) {
+                                                    sQLitePreparedStatement.dispose();
+                                                }
+                                                sQLiteDatabase = pj7Var.b;
+                                                if (sQLiteDatabase != null) {
+                                                    sQLiteDatabase.commitTransaction();
+                                                }
+                                                throw th;
+                                            }
+                                        } catch (Throwable th2) {
+                                            th = th2;
+                                            sQLiteCursor = queryFinalized2;
+                                            sQLitePreparedStatement = null;
+                                            sQLitePreparedStatement2 = null;
+                                            if (sQLiteCursor != null) {
+                                            }
+                                            if (sQLitePreparedStatement2 != null) {
+                                            }
+                                            if (sQLitePreparedStatement != null) {
+                                            }
+                                            sQLiteDatabase = pj7Var.b;
+                                            if (sQLiteDatabase != null) {
+                                            }
+                                            throw th;
                                         }
-                                    } else {
-                                        if (!lhc.y(user3)) {
-                                            user3.first_name = user4.first_name;
-                                            user3.last_name = user4.last_name;
-                                        }
-                                        user3.username = user4.username;
                                     }
+                                    queryFinalized2.dispose();
                                 }
-                                i++;
                             }
-                            if (!arrayList3.isEmpty()) {
-                                oj7Var.b.beginTransaction();
-                                oj7Var.p1(arrayList3);
-                                oj7Var.b.commitTransaction();
-                            }
+                        } catch (Exception e2) {
+                            e = e2;
+                            sQLiteCursor = queryFinalized;
+                        } catch (Throwable th3) {
+                            th = th3;
+                            sQLiteCursor = queryFinalized;
                         }
-                        SQLiteDatabase sQLiteDatabase4 = oj7Var.b;
-                        if (sQLiteDatabase4 != null) {
-                            sQLiteDatabase4.commitTransaction();
+                    }
+                    if (arrayList.isEmpty()) {
+                        sQLiteDatabase2 = pj7Var.b;
+                        if (sQLiteDatabase2 == null) {
                             return;
                         }
-                        return;
-                    } catch (Exception e3) {
-                        e = e3;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                }
-                break;
-            case 1:
-                oj7Var.h1(arrayList, z);
-                return;
-            default:
-                try {
-                    if (z) {
+                    } else {
+                        pj7Var.b.beginTransaction();
+                        SQLitePreparedStatement executeFast2 = pj7Var.b.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
                         try {
-                            oj7Var.b.executeFast("DELETE FROM contacts WHERE 1").stepThis().dispose();
+                            executeFast = pj7Var.b.executeFast("UPDATE media_v4 SET data = ? WHERE mid = ? AND uid = ?");
+                            while (i < arrayList.size()) {
+                                try {
+                                    TLRPC.Message message = (TLRPC.Message) arrayList.get(i);
+                                    u87.r5(message);
+                                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
+                                    message.serializeToStream(nativeByteBuffer);
+                                    executeFast2.requery();
+                                    executeFast2.bindByteBuffer(1, nativeByteBuffer);
+                                    executeFast2.bindInteger(2, message.id);
+                                    executeFast2.bindLong(3, u87.B0(message));
+                                    executeFast2.step();
+                                    executeFast.requery();
+                                    executeFast.bindByteBuffer(1, nativeByteBuffer);
+                                    executeFast.bindInteger(2, message.id);
+                                    executeFast.bindLong(3, u87.B0(message));
+                                    executeFast.step();
+                                    nativeByteBuffer.reuse();
+                                    i++;
+                                } catch (Exception e3) {
+                                    e = e3;
+                                    sQLitePreparedStatement2 = executeFast2;
+                                    sQLitePreparedStatement = executeFast;
+                                    sQLiteCursor = null;
+                                    pj7Var.p(e, true);
+                                    if (sQLiteCursor != null) {
+                                    }
+                                    if (sQLitePreparedStatement2 != null) {
+                                    }
+                                    if (sQLitePreparedStatement != null) {
+                                    }
+                                    sQLiteDatabase2 = pj7Var.b;
+                                    if (sQLiteDatabase2 == null) {
+                                    }
+                                    sQLiteDatabase2.commitTransaction();
+                                    return;
+                                } catch (Throwable th4) {
+                                    th = th4;
+                                    sQLitePreparedStatement2 = executeFast2;
+                                    sQLitePreparedStatement = executeFast;
+                                    sQLiteCursor = null;
+                                    if (sQLiteCursor != null) {
+                                    }
+                                    if (sQLitePreparedStatement2 != null) {
+                                    }
+                                    if (sQLitePreparedStatement != null) {
+                                    }
+                                    sQLiteDatabase = pj7Var.b;
+                                    if (sQLiteDatabase != null) {
+                                    }
+                                    throw th;
+                                }
+                            }
+                            executeFast2.dispose();
                         } catch (Exception e4) {
                             e = e4;
-                            oj7Var.p(e, true);
-                            if (sQLitePreparedStatement != null) {
-                                sQLitePreparedStatement.dispose();
-                            }
-                            sQLiteDatabase = oj7Var.b;
-                            if (sQLiteDatabase == null) {
+                            sQLitePreparedStatement2 = executeFast2;
+                            sQLitePreparedStatement = null;
+                        } catch (Throwable th5) {
+                            th = th5;
+                            sQLitePreparedStatement2 = executeFast2;
+                            sQLitePreparedStatement = null;
+                        }
+                        try {
+                            executeFast.dispose();
+                            pj7Var.b.commitTransaction();
+                            pl.e3(new p51(pj7Var, arrayList, (byte) 8));
+                            sQLiteDatabase2 = pj7Var.b;
+                            if (sQLiteDatabase2 == null) {
                                 return;
                             }
-                            sQLiteDatabase.commitTransaction();
-                            return;
-                        }
-                    }
-                    oj7Var.b.beginTransaction();
-                    SQLitePreparedStatement executeFast2 = oj7Var.b.executeFast("REPLACE INTO contacts VALUES(?, ?)");
-                    while (i < arrayList.size()) {
-                        try {
-                            TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList.get(i);
-                            executeFast2.requery();
-                            executeFast2.bindLong(1, tL_contact.user_id);
-                            executeFast2.bindInteger(2, tL_contact.mutual ? 1 : 0);
-                            executeFast2.step();
-                            i++;
                         } catch (Exception e5) {
-                            sQLitePreparedStatement = executeFast2;
                             e = e5;
-                            oj7Var.p(e, true);
+                            sQLitePreparedStatement = executeFast;
+                            sQLiteCursor = null;
+                            sQLitePreparedStatement2 = null;
+                            pj7Var.p(e, true);
+                            if (sQLiteCursor != null) {
+                            }
+                            if (sQLitePreparedStatement2 != null) {
+                            }
                             if (sQLitePreparedStatement != null) {
                             }
-                            sQLiteDatabase = oj7Var.b;
-                            if (sQLiteDatabase == null) {
+                            sQLiteDatabase2 = pj7Var.b;
+                            if (sQLiteDatabase2 == null) {
                             }
-                            sQLiteDatabase.commitTransaction();
+                            sQLiteDatabase2.commitTransaction();
                             return;
-                        } catch (Throwable th3) {
-                            sQLitePreparedStatement = executeFast2;
-                            th = th3;
-                            if (sQLitePreparedStatement != null) {
-                                sQLitePreparedStatement.dispose();
+                        } catch (Throwable th6) {
+                            th = th6;
+                            sQLitePreparedStatement = executeFast;
+                            sQLiteCursor = null;
+                            sQLitePreparedStatement2 = null;
+                            if (sQLiteCursor != null) {
                             }
-                            SQLiteDatabase sQLiteDatabase5 = oj7Var.b;
-                            if (sQLiteDatabase5 != null) {
-                                sQLiteDatabase5.commitTransaction();
+                            if (sQLitePreparedStatement2 != null) {
+                            }
+                            if (sQLitePreparedStatement != null) {
+                            }
+                            sQLiteDatabase = pj7Var.b;
+                            if (sQLiteDatabase != null) {
                             }
                             throw th;
                         }
                     }
-                    executeFast2.dispose();
-                    oj7Var.b.commitTransaction();
-                    sQLiteDatabase = oj7Var.b;
-                    if (sQLiteDatabase == null) {
+                } catch (Exception e6) {
+                    e = e6;
+                    sQLitePreparedStatement = null;
+                } catch (Throwable th7) {
+                    th = th7;
+                    sQLitePreparedStatement = null;
+                }
+                sQLiteDatabase2.commitTransaction();
+                return;
+            case 1:
+                int m3 = bm6Var.m();
+                for (int i4 = 0; i4 < m3; i4++) {
+                    pj7Var.getNotificationCenter().k(50, Long.valueOf(bm6Var.j(i4)), bm6Var.n(i4));
+                }
+                return;
+            case 2:
+                xy9 F1 = pj7Var.getMessagesController().F1();
+                ArrayList arrayList4 = F1.j;
+                ArrayList arrayList5 = new ArrayList();
+                boolean z = false;
+                for (int i5 = 0; i5 < bm6Var.m(); i5++) {
+                    long j2 = bm6Var.j(i5);
+                    ArrayList arrayList6 = (ArrayList) bm6Var.n(i5);
+                    int i6 = 0;
+                    for (int i7 = 0; i7 < arrayList6.size(); i7++) {
+                        i6 = Math.max(i6, ((Integer) arrayList6.get(i7)).intValue());
+                    }
+                    int i8 = 0;
+                    while (true) {
+                        if (i8 >= arrayList4.size()) {
+                            wy9Var = null;
+                        } else if (((wy9) arrayList4.get(i8)).a == j2) {
+                            wy9Var = (wy9) arrayList4.get(i8);
+                        } else {
+                            i8++;
+                        }
+                    }
+                    if (wy9Var != null) {
+                        if (wy9Var.i) {
+                            int max = Math.max(0, wy9Var.e - arrayList6.size());
+                            int i9 = wy9Var.e;
+                            if (max != i9) {
+                                wy9Var.e = Math.max(0, i9 - arrayList6.size());
+                                z = true;
+                            }
+                        }
+                        if (wy9Var.i && wy9Var.e <= 0) {
+                            F1.i(wy9Var.a);
+                        } else if (wy9Var.c <= i6) {
+                            arrayList5.add(wy9Var);
+                        }
+                        z = true;
+                    }
+                }
+                if (z) {
+                    if (arrayList5.isEmpty()) {
+                        F1.k();
                         return;
                     }
-                    sQLiteDatabase.commitTransaction();
+                    int i10 = F1.a;
+                    long e7 = ygc.h(i10).e();
+                    pj7 a0 = pj7.a0(i10);
+                    a0.a.b(new j69((Object) F1, (Object) a0, (Object) arrayList5, e7, (byte) 1));
                     return;
-                } catch (Throwable th4) {
-                    th = th4;
                 }
+                return;
+            default:
+                iw6 mediaDataController = pj7Var.getMediaDataController();
+                mediaDataController.t1.b();
+                if (bm6Var != null) {
+                    int m4 = bm6Var.m();
+                    while (i < m4) {
+                        long j3 = bm6Var.j(i);
+                        Integer num = (Integer) bm6Var.n(i);
+                        num.intValue();
+                        mediaDataController.t1.k(j3, num);
+                        i++;
+                    }
+                    return;
+                }
+                return;
         }
-    }
-
-    public /* synthetic */ ih7(oj7 oj7Var, ArrayList arrayList, boolean z, byte b) {
-        this.a = b;
-        this.b = oj7Var;
-        this.c = arrayList;
-        this.d = z;
     }
 }

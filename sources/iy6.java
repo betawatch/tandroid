@@ -1,108 +1,352 @@
 // default package
 
 import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$RouteCallback;
+import android.media.RouteDiscoveryPreference;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Messenger;
 import android.text.TextUtils;
+import android.util.ArrayMap;
+import android.util.ArraySet;
 import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class iy6 extends ArrayAdapter implements AdapterView.OnItemClickListener {
-    public final LayoutInflater a;
-    public final Drawable b;
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
+public final class iy6 extends yz6 {
+    public final dy6 E;
+    public final f50 F;
+    public ArrayList G;
+    public final ArrayMap H;
+    public final MediaRouter2 r;
+    public final oz3 s;
+    public final ArrayMap w;
+    public final MediaRouter2$RouteCallback x;
+    public final hy6 y;
 
-    public iy6(Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.a = LayoutInflater.from(context);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{R.attr.mediaRouteDefaultIconDrawable, R.attr.mediaRouteTvIconDrawable, R.attr.mediaRouteSpeakerIconDrawable, R.attr.mediaRouteSpeakerGroupIconDrawable});
-        this.b = vxd.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        this.c = vxd.a(context, obtainStyledAttributes.getResourceId(1, 0));
-        this.d = vxd.a(context, obtainStyledAttributes.getResourceId(2, 0));
-        this.e = vxd.a(context, obtainStyledAttributes.getResourceId(3, 0));
-        obtainStyledAttributes.recycle();
+    static {
+        Log.isLoggable("MR2Provider", 3);
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean areAllItemsEnabled() {
-        return false;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0079, code lost:
-    
-        if (r0 != null) goto L31;
-     */
-    @Override // android.widget.ArrayAdapter, android.widget.Adapter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        Drawable createFromStream;
-        if (view == null) {
-            view = this.a.inflate(R.layout.mr_chooser_list_item, viewGroup, false);
-        }
-        f07 f07Var = (f07) getItem(i);
-        TextView textView = (TextView) view.findViewById(R.id.mr_chooser_route_name);
-        TextView textView2 = (TextView) view.findViewById(R.id.mr_chooser_route_desc);
-        textView.setText(f07Var.d);
-        String str = f07Var.e;
-        int i2 = f07Var.i;
-        if ((i2 == 2 || i2 == 1) && !TextUtils.isEmpty(str)) {
-            textView.setGravity(80);
-            textView2.setVisibility(0);
-            textView2.setText(str);
+    public iy6(Context context, oz3 oz3Var) {
+        super(context, null);
+        this.w = new ArrayMap();
+        this.y = new hy6(this);
+        this.E = new dy6(this);
+        this.G = new ArrayList();
+        this.H = new ArrayMap();
+        this.r = MediaRouter2.getInstance(context);
+        this.s = oz3Var;
+        this.F = new f50(new Handler(Looper.getMainLooper()), (byte) 0);
+        if (Build.VERSION.SDK_INT >= 34) {
+            this.x = new gy6(this, (byte) 1);
         } else {
-            textView.setGravity(16);
-            textView2.setVisibility(8);
-            textView2.setText("");
+            this.x = new gy6(this, (byte) 0);
         }
-        view.setEnabled(f07Var.g);
-        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
-        if (imageView != null) {
-            Uri uri = f07Var.f;
-            if (uri != null) {
-                try {
-                    createFromStream = Drawable.createFromStream(getContext().getContentResolver().openInputStream(uri), null);
-                } catch (IOException e) {
-                    Log.w("MediaRouteChooserDialog", "Failed to load " + uri, e);
+    }
+
+    public static Messenger n(MediaRouter2.RoutingController routingController) {
+        Bundle controlHints = routingController.getControlHints();
+        if (controlHints == null) {
+            return null;
+        }
+        return (Messenger) controlHints.getParcelable("androidx.mediarouter.media.KEY_MESSENGER");
+    }
+
+    public static String p(xz6 xz6Var) {
+        MediaRouter2.RoutingController routingController;
+        if ((xz6Var instanceof ey6) && (routingController = ((ey6) xz6Var).g) != null) {
+            return routingController.getId();
+        }
+        return null;
+    }
+
+    @Override // yz6
+    public final wz6 c(String str) {
+        Iterator it = this.w.entrySet().iterator();
+        while (it.hasNext()) {
+            ey6 ey6Var = (ey6) ((Map.Entry) it.next()).getValue();
+            if (TextUtils.equals(str, ey6Var.f)) {
+                return ey6Var;
+            }
+        }
+        return null;
+    }
+
+    @Override // yz6
+    public final xz6 d(String str) {
+        return new fy6((String) this.H.get(str), null);
+    }
+
+    @Override // yz6
+    public final xz6 e(String str, String str2) {
+        String str3 = (String) this.H.get(str);
+        for (ey6 ey6Var : this.w.values()) {
+            if (TextUtils.equals(str2, ey6Var.p())) {
+                return new fy6(str3, ey6Var);
+            }
+        }
+        Log.w("MR2Provider", "Could not find the matching GroupRouteController. routeId=" + str + ", routeGroupId=" + str2);
+        return new fy6(str3, null);
+    }
+
+    @Override // yz6
+    public final void f(dz6 dz6Var) {
+        RouteDiscoveryPreference build;
+        String str;
+        int i = i07.c == null ? 0 : i07.c().B;
+        MediaRouter2$RouteCallback mediaRouter2$RouteCallback = this.x;
+        dy6 dy6Var = this.E;
+        hy6 hy6Var = this.y;
+        if (i <= 0) {
+            this.r.unregisterRouteCallback(mediaRouter2$RouteCallback);
+            this.r.unregisterTransferCallback(hy6Var);
+            this.r.unregisterControllerCallback(dy6Var);
+            return;
+        }
+        k07 k07Var = i07.c().u;
+        boolean z = k07Var == null ? false : k07Var.d;
+        if (dz6Var == null) {
+            dz6Var = new dz6(a07.c, false);
+        }
+        dz6Var.a();
+        ArrayList c = dz6Var.b.c();
+        if (!z) {
+            c.remove("android.media.intent.category.LIVE_AUDIO");
+        } else if (!c.contains("android.media.intent.category.LIVE_AUDIO")) {
+            c.add("android.media.intent.category.LIVE_AUDIO");
+        }
+        zz6 zz6Var = new zz6();
+        zz6Var.a(c);
+        a07 b = zz6Var.b();
+        boolean b2 = dz6Var.b();
+        if (b == null) {
+            pf6.i("selector must not be null");
+            return;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putBundle("selector", b.a);
+        bundle.putBoolean("activeScan", b2);
+        MediaRouter2 mediaRouter2 = this.r;
+        b.a();
+        if (b.b.contains(null)) {
+            ue3.c();
+            build = new RouteDiscoveryPreference.Builder(new ArrayList(), false).build();
+        } else {
+            boolean z2 = bundle.getBoolean("activeScan");
+            ArrayList arrayList = new ArrayList();
+            ArrayList c2 = b.c();
+            int size = c2.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = c2.get(i2);
+                i2++;
+                str = (String) obj;
+                str.getClass();
+                switch (str) {
+                    case "android.media.intent.category.REMOTE_PLAYBACK":
+                        str = "android.media.route.feature.REMOTE_PLAYBACK";
+                        break;
+                    case "android.media.intent.category.LIVE_AUDIO":
+                        str = "android.media.route.feature.LIVE_AUDIO";
+                        break;
+                    case "android.media.intent.category.LIVE_VIDEO":
+                        str = "android.media.route.feature.LIVE_VIDEO";
+                        break;
+                }
+                arrayList.add(str);
+            }
+            build = new RouteDiscoveryPreference.Builder(arrayList, z2).build();
+        }
+        f50 f50Var = this.F;
+        mediaRouter2.registerRouteCallback(f50Var, mediaRouter2$RouteCallback, build);
+        this.r.registerTransferCallback(f50Var, hy6Var);
+        this.r.registerControllerCallback(f50Var, dy6Var);
+    }
+
+    public final MediaRoute2Info o(String str) {
+        if (str == null) {
+            return null;
+        }
+        ArrayList arrayList = this.G;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            MediaRoute2Info f = pf6.f(obj);
+            if (TextUtils.equals(f.getId(), str)) {
+                return f;
+            }
+        }
+        return null;
+    }
+
+    public final void q() {
+        ArrayList arrayList = new ArrayList();
+        ArraySet arraySet = new ArraySet();
+        Iterator<MediaRoute2Info> it = this.r.getRoutes().iterator();
+        while (it.hasNext()) {
+            MediaRoute2Info f = pf6.f(it.next());
+            if (f != null && !arraySet.contains(f) && !f.isSystemRoute()) {
+                arraySet.add(f);
+                arrayList.add(f);
+            }
+        }
+        if (arrayList.equals(this.G)) {
+            return;
+        }
+        this.G = arrayList;
+        ArrayMap arrayMap = this.H;
+        arrayMap.clear();
+        ArrayList arrayList2 = this.G;
+        int size = arrayList2.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            MediaRoute2Info f2 = pf6.f(obj);
+            Bundle extras = f2.getExtras();
+            if (extras == null || extras.getString("androidx.mediarouter.media.KEY_ORIGINAL_ROUTE_ID") == null) {
+                Log.w("MR2Provider", "Cannot find the original route Id. route=" + f2);
+            } else {
+                arrayMap.put(f2.getId(), extras.getString("androidx.mediarouter.media.KEY_ORIGINAL_ROUTE_ID"));
+            }
+        }
+        ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList4 = this.G;
+        int size2 = arrayList4.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList4.get(i3);
+            i3++;
+            MediaRoute2Info f3 = pf6.f(obj2);
+            bz6 x = dqa.x(f3);
+            if (f3 != null) {
+                arrayList3.add(x);
+            }
+        }
+        ArrayList arrayList5 = new ArrayList();
+        if (!arrayList3.isEmpty()) {
+            int size3 = arrayList3.size();
+            while (i < size3) {
+                Object obj3 = arrayList3.get(i);
+                i++;
+                bz6 bz6Var = (bz6) obj3;
+                if (bz6Var == null) {
+                    pf6.i("route must not be null");
+                    return;
+                } else {
+                    if (arrayList5.contains(bz6Var)) {
+                        pf6.i("route descriptor already added");
+                        return;
+                    }
+                    arrayList5.add(bz6Var);
                 }
             }
-            int i3 = f07Var.n;
-            createFromStream = i3 != 1 ? i3 != 2 ? f07Var.e() ? this.e : this.b : this.d : this.c;
-            imageView.setImageDrawable(createFromStream);
         }
-        return view;
+        g(new zq4(arrayList5, true));
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean isEnabled(int i) {
-        return ((f07) getItem(i)).g;
+    public final void r(MediaRouter2.RoutingController routingController) {
+        az6 az6Var;
+        ey6 ey6Var = (ey6) this.w.get(routingController);
+        if (ey6Var == null) {
+            Log.w("MR2Provider", "setDynamicRouteDescriptors: No matching routeController found. routingController=" + routingController);
+            return;
+        }
+        List<MediaRoute2Info> selectedRoutes = routingController.getSelectedRoutes();
+        if (selectedRoutes.isEmpty()) {
+            Log.w("MR2Provider", "setDynamicRouteDescriptors: No selected routes. This may happen when the selected routes become invalid.routingController=" + routingController);
+            return;
+        }
+        ArrayList h = dqa.h(selectedRoutes);
+        int i = 0;
+        bz6 x = dqa.x(pf6.f(selectedRoutes.get(0)));
+        Bundle controlHints = routingController.getControlHints();
+        String string = this.a.getString(R.string.mr_dialog_default_group_name);
+        bz6 bz6Var = null;
+        if (controlHints != null) {
+            try {
+                String string2 = controlHints.getString("androidx.mediarouter.media.KEY_SESSION_NAME");
+                if (!TextUtils.isEmpty(string2)) {
+                    string = string2;
+                }
+                Bundle bundle = controlHints.getBundle("androidx.mediarouter.media.KEY_GROUP_ROUTE");
+                if (bundle != null) {
+                    bz6Var = new bz6(bundle);
+                }
+            } catch (Exception e) {
+                Log.w("MR2Provider", "Exception while unparceling control hints.", e);
+            }
+        }
+        if (bz6Var == null) {
+            az6Var = new az6(routingController.getId(), string);
+            Bundle bundle2 = az6Var.a;
+            bundle2.putInt("connectionState", 2);
+            bundle2.putInt("playbackType", 1);
+        } else {
+            az6Var = new az6(bz6Var);
+        }
+        int volume = routingController.getVolume();
+        Bundle bundle3 = az6Var.a;
+        bundle3.putInt("volume", volume);
+        bundle3.putInt("volumeMax", routingController.getVolumeMax());
+        bundle3.putInt("volumeHandling", routingController.getVolumeHandling());
+        az6Var.c.clear();
+        az6Var.a(x.b());
+        ArrayList arrayList = az6Var.b;
+        arrayList.clear();
+        if (!h.isEmpty()) {
+            int size = h.size();
+            while (i < size) {
+                Object obj = h.get(i);
+                i++;
+                String str = (String) obj;
+                if (TextUtils.isEmpty(str)) {
+                    pf6.i("groupMemberId must not be empty");
+                    return;
+                } else if (!arrayList.contains(str)) {
+                    arrayList.add(str);
+                }
+            }
+        }
+        bz6 b = az6Var.b();
+        ArrayList h2 = dqa.h(routingController.getSelectableRoutes());
+        ArrayList h3 = dqa.h(routingController.getDeselectableRoutes());
+        zq4 zq4Var = (zq4) this.n;
+        if (zq4Var == null) {
+            Log.w("MR2Provider", "setDynamicRouteDescriptors: providerDescriptor is not set.");
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        List<bz6> list = zq4Var.b;
+        if (!list.isEmpty()) {
+            for (bz6 bz6Var2 : list) {
+                String d = bz6Var2.d();
+                arrayList2.add(new vz6(bz6Var2, h.contains(d) ? 3 : 1, h3.contains(d), h2.contains(d), true));
+            }
+        }
+        ey6Var.o = b;
+        ey6Var.l(b, arrayList2);
     }
 
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        f07 f07Var = (f07) getItem(i);
-        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_chooser_route_progress_bar);
-        if (imageView != null && progressBar != null) {
-            imageView.setVisibility(8);
-            progressBar.setVisibility(0);
+    public final void s(String str) {
+        MediaRoute2Info o = o(str);
+        if (o != null) {
+            this.r.transferTo(o);
+            return;
         }
-        f07Var.l();
+        Log.w("MR2Provider", "transferTo: Specified route not found. routeId=" + str);
     }
 }

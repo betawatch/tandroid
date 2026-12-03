@@ -1,17 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public interface de2 {
-    void dismiss();
+public final class de2 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    Path U;
 
-    void i();
-
-    void j();
-
-    void p();
-
-    void q();
-
-    void s(int i);
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        canvas.save();
+        this.U.rewind();
+        RectF rectF = pl.P;
+        rectF.set(view.getLeft(), view.getTop(), view.getRight(), view.getBottom());
+        this.U.addRoundRect(rectF, pl.M(6.0f), pl.M(6.0f), Path.Direction.CW);
+        canvas.clipPath(this.U);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
 }

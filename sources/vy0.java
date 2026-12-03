@@ -1,73 +1,108 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.text.TextUtils;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public class vy0 {
-    public boolean A;
-    public boolean B;
-    public boolean C;
-    public boolean D;
-    public String E;
-    public Bitmap F;
-    public boolean G;
-    public String H;
-    public float I;
-    public o J;
-    public us0 K;
-    public boolean L;
-    public w5d a;
-    public kw0 b;
-    public m c;
-    public Object d;
-    public boolean e;
-    public String f;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public float k = Float.MAX_VALUE;
-    public boolean l = true;
-    public Bitmap m;
-    public boolean n;
-    public boolean o;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public wp w;
-    public String x;
-    public boolean y;
-    public boolean z;
+public final class vy0 extends o94 {
+    public final RectF o;
+    public final Rect p;
+    public final /* synthetic */ xy0 q;
 
-    public final void a() {
-        try {
-            kw0 kw0Var = this.b;
-            if (kw0Var != null) {
-                kw0Var.destroy();
-                this.b = null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vy0(xy0 xy0Var, xy0 xy0Var2) {
+        super(xy0Var2);
+        this.q = xy0Var;
+        this.o = new RectF();
+        this.p = new Rect();
+    }
+
+    @Override // o94
+    public final int g(float f, float f2) {
+        uy0 c;
+        xy0 xy0Var = this.q;
+        if (!xy0Var.b) {
+            return -1;
+        }
+        ArrayList<wy0> tabs = xy0Var.getTabs();
+        if (tabs.isEmpty() || (c = xy0Var.c(tabs.get(0))) == null) {
+            return -1;
+        }
+        float c2 = c.c();
+        RectF rectF = this.o;
+        xy0Var.d(rectF, c2);
+        Rect bounds = c.l.getBounds();
+        if (bounds.isEmpty() || !bounds.contains((int) (f - rectF.left), (int) (f2 - rectF.centerY()))) {
+            return rectF.contains(f, f2) ? 1 : -1;
+        }
+        return 2;
+    }
+
+    @Override // o94
+    public final void h(ArrayList arrayList) {
+        xy0 xy0Var = this.q;
+        if (xy0Var.b) {
+            ArrayList<wy0> tabs = xy0Var.getTabs();
+            if (tabs.isEmpty() || xy0Var.c(tabs.get(0)) == null) {
+                return;
             }
-            o oVar = this.J;
-            if (oVar != null) {
-                oVar.p();
-            }
-        } catch (Exception e) {
-            ue4.g(e, true);
+            arrayList.add(1);
+            arrayList.add(2);
         }
     }
 
-    public String b() {
-        if (this.J != null) {
-            return TextUtils.isEmpty(this.E) ? of6.M0(2131742470, null) : this.E;
+    @Override // o94
+    public final boolean k(int i, int i2) {
+        if (i2 == 16) {
+            xy0 xy0Var = this.q;
+            ArrayList<wy0> tabs = xy0Var.getTabs();
+            if (!tabs.isEmpty()) {
+                wy0 wy0Var = tabs.get(0);
+                if (i == 1) {
+                    xy0Var.b();
+                    return true;
+                }
+                if (i == 2) {
+                    xy0Var.g(wy0Var, new zm0((byte) 2));
+                    return true;
+                }
+            }
         }
-        w5d w5dVar = this.a;
-        return w5dVar == null ? "" : w5dVar.g == 6 ? w5dVar.e : lhc.r(yg7.s1(w5dVar.a).X1(Long.valueOf(this.a.c)));
+        return false;
+    }
+
+    @Override // o94
+    public final void l(int i, v4 v4Var) {
+        xy0 xy0Var = this.q;
+        ArrayList<wy0> tabs = xy0Var.getTabs();
+        wy0 wy0Var = tabs.isEmpty() ? null : tabs.get(0);
+        uy0 c = wy0Var == null ? null : xy0Var.c(wy0Var);
+        v4Var.i("android.widget.Button");
+        v4Var.b(s4.e);
+        Rect rect = this.p;
+        if (c == null) {
+            rect.set(0, 0, 1, 1);
+            v4Var.h(rect);
+            v4Var.j("");
+            v4Var.p(false);
+            return;
+        }
+        float c2 = c.c();
+        RectF rectF = this.o;
+        xy0Var.d(rectF, c2);
+        String b = wy0Var.b() != null ? wy0Var.b() : "";
+        if (i != 2) {
+            rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            v4Var.h(rect);
+            v4Var.j(TextUtils.isEmpty(b) ? qf6.M0(2131747531, null) : a10.k(new StringBuilder(qf6.M0(2131747531, null)), ", ", b));
+        } else {
+            Rect bounds = c.l.getBounds();
+            rect.set((int) (rectF.left + bounds.left), (int) (rectF.centerY() + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.centerY() + bounds.bottom));
+            v4Var.h(rect);
+            v4Var.j(TextUtils.isEmpty(b) ? qf6.M0(2131751998, null) : a10.k(new StringBuilder(qf6.M0(2131751998, null)), ", ", b));
+        }
     }
 }

@@ -1,23 +1,49 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class v26 extends c4 {
-    public static final Parcelable.Creator<v26> CREATOR = new y9e((byte) 3);
-    public String a;
-    public String b;
-    public ArrayList c;
+public final class v26 {
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final String b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 2, this.a);
-        v4f.l(parcel, 3, this.b);
-        v4f.p(parcel, 4, this.c);
-        v4f.s(parcel, r);
+    static {
+        String str = hic.a;
+        c = "0";
+        d = "1";
+    }
+
+    public v26(String str, String str2) {
+        this.a = hic.U(str);
+        this.b = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && v26.class == obj.getClass()) {
+            v26 v26Var = (v26) obj;
+            if (Objects.equals(this.a, v26Var.a) && Objects.equals(this.b, v26Var.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode = this.b.hashCode() * 31;
+        String str = this.a;
+        return hashCode + (str != null ? str.hashCode() : 0);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("{ lang=");
+        sb.append(this.a);
+        sb.append(", '");
+        return a10.k(sb, this.b, "' }");
     }
 }

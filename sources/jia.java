@@ -1,11 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class jia {
-    public int a;
-    public ArrayList b = new ArrayList();
-    public int c;
+    public double a;
+    public double b;
+
+    public jia(double d, double d2) {
+        this.a = d;
+        this.b = d2;
+    }
+
+    public final double a(double d, double d2) {
+        return Math.sqrt(Math.pow(d2 - this.b, 2.0d) + Math.pow(d - this.a, 2.0d));
+    }
 }

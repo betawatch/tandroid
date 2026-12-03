@@ -1,75 +1,98 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class xs3 implements pic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bt3 b;
+public final class xs3 extends View {
+    public final Paint a;
+    public final TextPaint b;
+    public final StaticLayout c;
+    public final float d;
+    public final float e;
+    private final Path f;
+    public cf3 h;
+    public boolean n;
+    public final um r;
 
-    public /* synthetic */ xs3(bt3 bt3Var, byte b) {
-        this.a = b;
-        this.b = bt3Var;
+    public xs3(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        this.f = new Path();
+        um umVar = new um(this);
+        this.r = umVar;
+        paint.setColor(-869783512);
+        paint.setPathEffect(new CornerPathEffect(pl.M(6.0f)));
+        textPaint.setTextSize(pl.M(14.0f));
+        textPaint.setColor(-1);
+        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(qf6.N0("StoryDraftSaved"), textPaint, r1.x, TextUtils.TruncateAt.END), textPaint, pl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.c = staticLayout;
+        this.d = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+        this.e = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
+        umVar.e(true, 0.0f);
     }
 
-    @Override // pic
-    public final void a(Object obj) {
-        File file;
-        File file2;
-        byte b = this.a;
-        bt3 bt3Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                long currentTimeMillis = System.currentTimeMillis();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    vdb a = ((at3) arrayList.get(i)).a();
-                    if ((a.v() || ((file = a.L) != null && file.exists())) && currentTimeMillis - a.d <= 604800000) {
-                        arrayList4.add(a);
-                        arrayList2.add(Long.valueOf(a.b));
-                    } else {
-                        arrayList3.add(a);
-                    }
-                }
-                bt3Var.c(arrayList3);
-                bt3Var.f = false;
-                bt3Var.e = true;
-                wbb O1 = yg7.s1(bt3Var.a).O1();
-                int size = arrayList4.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj2 = arrayList4.get(i2);
-                    i2++;
-                    vbb vbbVar = new vbb(O1, (vdb) obj2);
-                    O1.c(vbbVar.K, vbbVar, O1.b, false);
-                }
-                ds7.f(O1.a).k(ds7.y5, new Object[0]);
-                break;
-            default:
-                ArrayList arrayList5 = (ArrayList) obj;
-                bt3Var.getClass();
-                long currentTimeMillis2 = System.currentTimeMillis();
-                ArrayList arrayList6 = new ArrayList();
-                ArrayList arrayList7 = new ArrayList();
-                for (int i3 = 0; i3 < arrayList5.size(); i3++) {
-                    vdb a2 = ((at3) arrayList5.get(i3)).a();
-                    if ((a2.v() || ((file2 = a2.L) != null && file2.exists())) && (!a2.g ? currentTimeMillis2 - a2.d <= 604800000 : currentTimeMillis2 <= a2.J)) {
-                        bt3Var.b.add(a2);
-                        arrayList6.add(Long.valueOf(a2.b));
-                    } else {
-                        arrayList7.add(a2);
-                    }
-                }
-                bt3Var.c(arrayList7);
-                bt3Var.d = false;
-                bt3Var.c = true;
-                ds7.f(bt3Var.a).k(ds7.B5, new Object[0]);
-                break;
+    public final void a(boolean z) {
+        cf3 cf3Var;
+        if (!z && (cf3Var = this.h) != null) {
+            pl.r(cf3Var);
+            this.h = null;
         }
+        this.n = z;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float d = this.r.d(this.n);
+        if (d <= 0.0f) {
+            return;
+        }
+        canvas.save();
+        canvas.translate(0.0f, (this.n ? k63.k.getInterpolation(d) : 1.0f) * pl.M(12.0f));
+        float interpolation = k63.h.getInterpolation(d);
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        float M = pl.M(22.0f) + this.d;
+        float min = (measuredWidth / 2.0f) - Math.min(pl.M(135.0f), 0.35f * measuredWidth);
+        float x = dq1.x(M, 2.0f, min, pl.M(8.0f));
+        this.f.rewind();
+        this.f.moveTo(x, 0.0f);
+        float f = M + x;
+        this.f.lineTo(f, 0.0f);
+        this.f.lineTo(f, measuredHeight - pl.M(18.0f));
+        this.f.lineTo(pl.M(7.0f) + min, measuredHeight - pl.M(18.0f));
+        this.f.lineTo(pl.M(1.0f) + min, measuredHeight - pl.M(12.0f));
+        this.f.lineTo(min - pl.M(1.0f), measuredHeight - pl.M(12.0f));
+        this.f.lineTo(min - pl.M(7.0f), measuredHeight - pl.M(18.0f));
+        this.f.lineTo(x, measuredHeight - pl.M(18.0f));
+        this.f.close();
+        Paint paint = this.a;
+        paint.setAlpha((int) (204.0f * interpolation));
+        canvas.drawPath(this.f, paint);
+        canvas.save();
+        StaticLayout staticLayout = this.c;
+        canvas.translate((x + pl.M(11.0f)) - this.e, ((measuredHeight - pl.M(18.0f)) - staticLayout.getHeight()) / 2.0f);
+        this.b.setAlpha((int) (interpolation * 255.0f));
+        staticLayout.draw(canvas);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(50.0f));
     }
 }

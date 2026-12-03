@@ -9,7 +9,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class iad extends View {
     public int E;
@@ -22,7 +22,7 @@ public final class iad extends View {
     public AnimatorSet L;
     public had M;
     public boolean N;
-    public final s20 O;
+    public final t20 O;
     public final Drawable a;
     public final Drawable b;
     public final Drawable c;
@@ -40,7 +40,7 @@ public final class iad extends View {
     public iad(Context context) {
         super(context);
         this.N = true;
-        this.O = new s20(this);
+        this.O = new t20(this);
         this.a = context.getResources().getDrawable(R.drawable.zoom_minus);
         this.b = context.getResources().getDrawable(R.drawable.zoom_plus);
         this.c = context.getResources().getDrawable(R.drawable.zoom_slide);
@@ -62,7 +62,7 @@ public final class iad extends View {
         this.L = animatorSet2;
         animatorSet2.playTogether(ObjectAnimator.ofFloat(this, this.O, f));
         this.L.setDuration(180L);
-        this.L.addListener(new dyc(this, (byte) 5));
+        this.L.addListener(new eyc(this, (byte) 5));
         this.L.start();
         return true;
     }
@@ -98,35 +98,35 @@ public final class iad extends View {
         int measuredHeight = getMeasuredHeight() / 2;
         boolean z = getMeasuredWidth() > getMeasuredHeight();
         if (z) {
-            this.h = ol.M(41.0f);
+            this.h = pl.M(41.0f);
             this.n = measuredHeight;
-            this.r = getMeasuredWidth() - ol.M(41.0f);
+            this.r = getMeasuredWidth() - pl.M(41.0f);
             this.s = measuredHeight;
-            this.w = ol.M(18.0f) + this.h;
+            this.w = pl.M(18.0f) + this.h;
             this.x = measuredHeight;
-            this.y = this.r - ol.M(18.0f);
+            this.y = this.r - pl.M(18.0f);
             this.E = measuredHeight;
         } else {
             this.h = measuredWidth;
-            this.n = ol.M(41.0f);
+            this.n = pl.M(41.0f);
             this.r = measuredWidth;
-            this.s = getMeasuredHeight() - ol.M(41.0f);
+            this.s = getMeasuredHeight() - pl.M(41.0f);
             this.w = measuredWidth;
-            this.x = ol.M(18.0f) + this.n;
+            this.x = pl.M(18.0f) + this.n;
             this.y = measuredWidth;
-            this.E = this.s - ol.M(18.0f);
+            this.E = this.s - pl.M(18.0f);
         }
-        int M = this.h - ol.M(7.0f);
-        int M2 = this.n - ol.M(7.0f);
-        int M3 = ol.M(7.0f) + this.h;
-        int M4 = ol.M(7.0f) + this.n;
+        int M = this.h - pl.M(7.0f);
+        int M2 = this.n - pl.M(7.0f);
+        int M3 = pl.M(7.0f) + this.h;
+        int M4 = pl.M(7.0f) + this.n;
         Drawable drawable = this.a;
         drawable.setBounds(M, M2, M3, M4);
         drawable.draw(canvas);
-        int M5 = this.r - ol.M(7.0f);
-        int M6 = this.s - ol.M(7.0f);
-        int M7 = ol.M(7.0f) + this.r;
-        int M8 = ol.M(7.0f) + this.s;
+        int M5 = this.r - pl.M(7.0f);
+        int M6 = this.s - pl.M(7.0f);
+        int M7 = pl.M(7.0f) + this.r;
+        int M8 = pl.M(7.0f) + this.s;
         Drawable drawable2 = this.b;
         drawable2.setBounds(M5, M6, M7, M8);
         drawable2.draw(canvas);
@@ -140,14 +140,14 @@ public final class iad extends View {
         Drawable drawable3 = this.c;
         Drawable drawable4 = this.d;
         if (z) {
-            drawable3.setBounds(i2, i4 - ol.M(3.0f), this.y, ol.M(3.0f) + this.x);
-            drawable4.setBounds(this.w, this.x - ol.M(3.0f), i5, ol.M(3.0f) + this.x);
+            drawable3.setBounds(i2, i4 - pl.M(3.0f), this.y, pl.M(3.0f) + this.x);
+            drawable4.setBounds(this.w, this.x - pl.M(3.0f), i5, pl.M(3.0f) + this.x);
         } else {
-            drawable3.setBounds(i4, 0, i3, ol.M(6.0f));
-            drawable4.setBounds(this.x, 0, i6, ol.M(6.0f));
+            drawable3.setBounds(i4, 0, i3, pl.M(6.0f));
+            drawable4.setBounds(this.x, 0, i6, pl.M(6.0f));
             canvas.save();
             canvas.rotate(90.0f);
-            canvas.translate(0.0f, (-this.w) - ol.M(3.0f));
+            canvas.translate(0.0f, (-this.w) - pl.M(3.0f));
         }
         drawable3.draw(canvas);
         drawable4.draw(canvas);
@@ -187,11 +187,11 @@ public final class iad extends View {
         float f6 = this.E - i3;
         int i4 = (int) ((f4 * f6) + f5);
         if (action == 1 || action == 0) {
-            if (x < i2 - ol.M(20.0f) || x > ol.M(20.0f) + i2 || y < i4 - ol.M(25.0f) || y > ol.M(25.0f) + i4) {
+            if (x < i2 - pl.M(20.0f) || x > pl.M(20.0f) + i2 || y < i4 - pl.M(25.0f) || y > pl.M(25.0f) + i4) {
                 try {
-                    if (x >= this.h - ol.M(16.0f)) {
-                        if (x <= ol.M(16.0f) + this.h && y >= this.n - ol.M(16.0f)) {
-                            if (y <= ol.M(16.0f) + this.n) {
+                    if (x >= this.h - pl.M(16.0f)) {
+                        if (x <= pl.M(16.0f) + this.h && y >= this.n - pl.M(16.0f)) {
+                            if (y <= pl.M(16.0f) + this.n) {
                                 if (action == 1 && a((((float) Math.floor(getZoom() / 0.25f)) * 0.25f) - 0.25f)) {
                                     performHapticFeedback(3);
                                 } else {
@@ -200,9 +200,9 @@ public final class iad extends View {
                             }
                         }
                     }
-                    if (x >= this.r - ol.M(16.0f)) {
-                        if (x <= ol.M(16.0f) + this.r && y >= this.s - ol.M(16.0f)) {
-                            if (y <= ol.M(16.0f) + this.s) {
+                    if (x >= this.r - pl.M(16.0f)) {
+                        if (x <= pl.M(16.0f) + this.r && y >= this.s - pl.M(16.0f)) {
+                            if (y <= pl.M(16.0f) + this.s) {
                                 if (action == 1 && a((((float) Math.floor(getZoom() / 0.25f)) * 0.25f) + 0.25f)) {
                                     performHapticFeedback(3);
                                 } else {
@@ -216,7 +216,7 @@ public final class iad extends View {
                             if (action == 0) {
                                 this.I = x;
                                 this.G = true;
-                            } else if (Math.abs(this.I - x) <= ol.M(10.0f)) {
+                            } else if (Math.abs(this.I - x) <= pl.M(10.0f)) {
                                 float f7 = (x - this.w) / (this.y - r2);
                                 this.F = f7;
                                 had hadVar2 = this.M;
@@ -230,7 +230,7 @@ public final class iad extends View {
                         if (action == 1) {
                             this.J = y;
                             this.G = true;
-                        } else if (Math.abs(this.J - y) <= ol.M(10.0f)) {
+                        } else if (Math.abs(this.J - y) <= pl.M(10.0f)) {
                             float f8 = (y - this.x) / (this.E - r0);
                             this.F = f8;
                             had hadVar3 = this.M;

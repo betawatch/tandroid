@@ -1,84 +1,111 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.RandomAccess;
+import android.graphics.drawable.ColorDrawable;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class sw4 extends AbstractList implements List, RandomAccess {
-    public final Object[] a;
-    public final dw4[] b;
-    public final ww4 c;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public abstract class sw4 extends lc9 {
+    public boolean d;
+    public String f;
+    public String h;
+    public TLRPC.User n;
+    public boolean r;
+    public final /* synthetic */ tw4 x;
+    public final ArrayList c = new ArrayList();
+    public int e = -1;
+    public final ColorDrawable s = new ColorDrawable(285212671);
+    public final vl4 w = new vl4(this, (byte) 11);
 
-    public sw4(List list, dw4[] dw4VarArr, ww4 ww4Var) {
-        this.a = list.toArray();
-        this.b = dw4VarArr;
-        this.c = ww4Var;
+    public sw4(tw4 tw4Var) {
+        this.x = tw4Var;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
+        return true;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        Object[] objArr = this.a;
-        if (i < objArr.length) {
-            return objArr[i];
+    public final void E() {
+        int i = this.x.a;
+        if (this.d) {
+            return;
         }
-        return this.c.a(this.b[i - objArr.length]);
+        this.d = true;
+        F(true);
+        ah7 s1 = ah7.s1(i);
+        String str = s1.s3;
+        if (this.n == null) {
+            TLObject c2 = s1.c2(str);
+            if (c2 instanceof TLRPC.User) {
+                this.n = (TLRPC.User) c2;
+            }
+        }
+        if (this.n == null) {
+            if (this.r) {
+                return;
+            }
+            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
+            tL_contacts_resolveUsername.username = str;
+            this.e = ConnectionsManager.getInstance(i).sendRequest(tL_contacts_resolveUsername, new qy3(this, s1, (byte) 7));
+            return;
+        }
+        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+        tL_messages_getInlineBotResults.bot = s1.q1(this.n);
+        String str2 = this.f;
+        if (str2 == null) {
+            str2 = "";
+        }
+        tL_messages_getInlineBotResults.query = str2;
+        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+        String str3 = this.h;
+        String str4 = str3 != null ? str3 : "";
+        tL_messages_getInlineBotResults.offset = str4;
+        this.e = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, new r91((byte) 4, this, TextUtils.isEmpty(str4)));
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        int binarySearch;
-        int i = 0;
-        while (true) {
-            Object[] objArr = this.a;
-            if (i >= objArr.length) {
-                if (!(obj instanceof ks6)) {
-                    return -1;
-                }
-                dw4 b = this.c.b((ks6) obj);
-                dw4[] dw4VarArr = this.b;
-                if (b != null && (binarySearch = Arrays.binarySearch(dw4VarArr, b, dw4.k)) >= 0 && dw4VarArr[binarySearch] == b) {
-                    return objArr.length + binarySearch;
-                }
-                if (b == null) {
-                    return -1;
-                }
-                for (int i2 = 0; i2 < dw4VarArr.length; i2++) {
-                    if (dw4VarArr[i2].a == b.a) {
-                        return objArr.length + i2;
-                    }
-                }
-                return -1;
+    public abstract void F(boolean z);
+
+    @Override // sc9
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        bf0 bf0Var = (bf0) pd9Var.a;
+        TLObject tLObject = (TLObject) this.c.get(i);
+        boolean z = tLObject instanceof TLRPC.Document;
+        ColorDrawable colorDrawable = this.s;
+        if (z) {
+            bf0Var.n(er5.b((TLRPC.Document) tLObject), "200_200", colorDrawable, null);
+            return;
+        }
+        if (tLObject instanceof TLRPC.Photo) {
+            TLRPC.Photo photo = (TLRPC.Photo) tLObject;
+            bf0Var.n(er5.i(qe4.x(photo.sizes, es7.q5, false, null, false), photo), "200_200", colorDrawable, null);
+        } else {
+            if (!(tLObject instanceof TLRPC.BotInlineResult)) {
+                bf0Var.b();
+                return;
             }
-            if (objArr[i] == obj) {
-                return i;
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) tLObject;
+            TLRPC.WebDocument webDocument = botInlineResult.thumb;
+            if (webDocument != null) {
+                bf0Var.n(er5.g(webDocument.url), "200_200", colorDrawable, botInlineResult);
+            } else {
+                bf0Var.b();
             }
-            i++;
         }
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final int lastIndexOf(Object obj) {
-        return indexOf(obj);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.length + this.b.length;
-    }
-
-    @Override // java.util.AbstractCollection
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("GalleryPhotoList[");
-        sb.append(this.a.length);
-        sb.append(" + ");
-        return cn9.l(sb, this.b.length, "]");
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        return new wb9(new rw4(this.x.getContext(), (byte) 0));
     }
 }

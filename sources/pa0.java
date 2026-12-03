@@ -1,53 +1,132 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.Arrays;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class pa0 {
-    public static final pa0 f = new pa0(10485760, ds7.d3, 10000, 81920, 604800000);
-    public final long a;
-    public final int b;
-    public final int c;
+    public final String a;
+    public final Integer b;
+    public final n54 c;
     public final long d;
-    public final int e;
+    public final long e;
+    public final HashMap f;
+    public final Integer g;
+    public final String h;
+    public final byte[] i;
+    public final byte[] j;
 
-    public pa0(long j, int i, int i2, int i3, long j2) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = j2;
-        this.e = i3;
+    public pa0(String str, Integer num, n54 n54Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
+        this.a = str;
+        this.b = num;
+        this.c = n54Var;
+        this.d = j;
+        this.e = j2;
+        this.f = hashMap;
+        this.g = num2;
+        this.h = str2;
+        this.i = bArr;
+        this.j = bArr2;
+    }
+
+    public final String a(String str) {
+        String str2 = (String) this.f.get(str);
+        return str2 == null ? "" : str2;
+    }
+
+    public final int b(String str) {
+        String str2 = (String) this.f.get(str);
+        if (str2 == null) {
+            return 0;
+        }
+        return Integer.valueOf(str2).intValue();
+    }
+
+    public final oa0 c() {
+        oa0 oa0Var = new oa0();
+        String str = this.a;
+        if (str == null) {
+            h7d.j("Null transportName");
+            return null;
+        }
+        oa0Var.a = str;
+        oa0Var.c = this.b;
+        oa0Var.d = this.g;
+        oa0Var.b = this.h;
+        oa0Var.i = this.i;
+        oa0Var.j = this.j;
+        n54 n54Var = this.c;
+        if (n54Var == null) {
+            h7d.j("Null encodedPayload");
+            return null;
+        }
+        oa0Var.e = n54Var;
+        oa0Var.f = Long.valueOf(this.d);
+        oa0Var.g = Long.valueOf(this.e);
+        oa0Var.h = new HashMap(this.f);
+        return oa0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof pa0) {
-            pa0 pa0Var = (pa0) obj;
-            if (this.a == pa0Var.a && this.b == pa0Var.b && this.c == pa0Var.c && this.d == pa0Var.d && this.e == pa0Var.e) {
-                return true;
-            }
+        if (!(obj instanceof pa0)) {
+            return false;
         }
-        return false;
+        pa0 pa0Var = (pa0) obj;
+        if (!this.a.equals(pa0Var.a)) {
+            return false;
+        }
+        Integer num = pa0Var.b;
+        Integer num2 = this.b;
+        if (num2 == null) {
+            if (num != null) {
+                return false;
+            }
+        } else if (!num2.equals(num)) {
+            return false;
+        }
+        if (!this.c.equals(pa0Var.c) || this.d != pa0Var.d || this.e != pa0Var.e || !this.f.equals(pa0Var.f)) {
+            return false;
+        }
+        Integer num3 = pa0Var.g;
+        Integer num4 = this.g;
+        if (num4 == null) {
+            if (num3 != null) {
+                return false;
+            }
+        } else if (!num4.equals(num3)) {
+            return false;
+        }
+        String str = pa0Var.h;
+        String str2 = this.h;
+        if (str2 == null) {
+            if (str != null) {
+                return false;
+            }
+        } else if (!str2.equals(str)) {
+            return false;
+        }
+        return Arrays.equals(this.i, pa0Var.i) && Arrays.equals(this.j, pa0Var.j);
     }
 
     public final int hashCode() {
-        long j = this.a;
-        int i = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003;
-        long j2 = this.d;
-        return ((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        Integer num = this.b;
+        int hashCode2 = (((hashCode ^ (num == null ? 0 : num.hashCode())) * 1000003) ^ this.c.hashCode()) * 1000003;
+        long j = this.d;
+        int i = (hashCode2 ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        long j2 = this.e;
+        int hashCode3 = (((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.f.hashCode()) * 1000003;
+        Integer num2 = this.g;
+        int hashCode4 = (hashCode3 ^ (num2 == null ? 0 : num2.hashCode())) * 1000003;
+        String str = this.h;
+        return ((((hashCode4 ^ (str != null ? str.hashCode() : 0)) * 1000003) ^ Arrays.hashCode(this.i)) * 1000003) ^ Arrays.hashCode(this.j);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("EventStoreConfig{maxStorageSizeInBytes=");
-        sb.append(this.a);
-        sb.append(", loadBatchSize=");
-        sb.append(this.b);
-        sb.append(", criticalSectionEnterTimeoutMs=");
-        sb.append(this.c);
-        sb.append(", eventCleanUpAge=");
-        sb.append(this.d);
-        sb.append(", maxBlobByteSizePerRow=");
-        return cn9.l(sb, this.e, "}");
+        return "EventInternal{transportName=" + this.a + ", code=" + this.b + ", encodedPayload=" + this.c + ", eventMillis=" + this.d + ", uptimeMillis=" + this.e + ", autoMetadata=" + this.f + ", productId=" + this.g + ", pseudonymousId=" + this.h + ", experimentIdsClear=" + Arrays.toString(this.i) + ", experimentIdsEncrypted=" + Arrays.toString(this.j) + "}";
     }
 }

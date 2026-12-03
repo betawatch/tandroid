@@ -1,58 +1,92 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class rr1 extends t92 {
-    public final /* synthetic */ bw1 B0;
+public final class rr1 implements View.OnTouchListener {
+    public View a;
+    public m8 b;
+    public final Rect c = new Rect();
+    public boolean d;
+    public boolean e;
+    public final by4 f;
+    public final int[] h;
+    public View n;
+    public float r;
+    public float s;
+    public final /* synthetic */ ImageView w;
+    public final /* synthetic */ cw1 x;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rr1(bw1 bw1Var, Context context, bw1 bw1Var2, boolean z, rtb rtbVar) {
-        super(context, bw1Var2, z, rtbVar);
-        this.B0 = bw1Var;
+    public rr1(cw1 cw1Var, ImageView imageView) {
+        this.x = cw1Var;
+        this.w = imageView;
+        by4 by4Var = new by4((Context) null, new do4((Object) this, (byte) 13));
+        this.f = by4Var;
+        this.h = new int[2];
+        by4Var.v = true;
     }
 
-    @Override // t92
-    public final boolean a() {
-        boolean z;
-        bw1 bw1Var = this.B0;
-        if (bw1Var.ob || bw1Var.isInPreviewMode()) {
-            return false;
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        View view2;
+        this.a = view;
+        if (motionEvent.getAction() == 0) {
+            this.r = motionEvent.getX();
+            this.s = motionEvent.getY();
+            this.e = false;
         }
-        z = ((e) bw1Var).inBubbleMode;
-        if (z || bw1Var.k0 == null || bw1Var.H3) {
-            return false;
+        this.f.a(motionEvent);
+        if (this.b != null && !this.d && motionEvent.getAction() == 2) {
+            View view3 = this.a;
+            int[] iArr = this.h;
+            view3.getLocationOnScreen(iArr);
+            float x = motionEvent.getX() + iArr[0];
+            float y = motionEvent.getY() + iArr[1];
+            this.b.getContentView().getLocationOnScreen(iArr);
+            float f = x - iArr[0];
+            float f2 = y - iArr[1];
+            this.n = null;
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.b.getContentView();
+            for (int i = 0; i < actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount(); i++) {
+                View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i);
+                Rect rect = this.c;
+                childAt.getHitRect(rect);
+                childAt.getTag();
+                if (childAt.getVisibility() == 0 && childAt.isClickable()) {
+                    if (rect.contains((int) f, (int) f2)) {
+                        childAt.setPressed(true);
+                        childAt.setSelected(true);
+                        childAt.drawableHotspotChanged(f, f2 - childAt.getTop());
+                        this.n = childAt;
+                    } else {
+                        childAt.setPressed(false);
+                        childAt.setSelected(false);
+                    }
+                }
+            }
         }
-        return !bw1Var.j8() || bw1Var.x4;
-    }
-
-    @Override // t92
-    public final boolean d() {
-        bw1 bw1Var = this.B0;
-        TLRPC.User user = bw1Var.f;
-        if (user != null && user.linked_community_id != 0) {
-            bw1Var.showDialog(new nq2(bw1Var, bw1Var.f.linked_community_id, null, null));
-            return true;
+        if ((motionEvent.getAction() == 2 && Math.abs(motionEvent.getX() - this.r) > pl.e * 2.0f) || Math.abs(motionEvent.getY() - this.s) > pl.e * 2.0f) {
+            this.e = true;
+            this.a.setPressed(false);
+            this.a.setSelected(false);
         }
-        TLRPC.Chat chat = bw1Var.e;
-        if (chat == null || chat.linked_community_id == 0) {
-            return false;
+        if (motionEvent.getAction() == 1 && !this.d && !this.e) {
+            View view4 = this.n;
+            if (view4 != null) {
+                view4.callOnClick();
+                this.d = true;
+                return true;
+            }
+            if (this.b == null && (view2 = this.a) != null) {
+                view2.callOnClick();
+            }
         }
-        bw1Var.showDialog(new nq2(bw1Var, bw1Var.e.linked_community_id, null, null));
         return true;
-    }
-
-    @Override // t92
-    public final void f() {
-        bw1 bw1Var = this.B0;
-        bw1Var.Ba(bw1Var.i8() ? "" : null);
-    }
-
-    @Override // t92
-    public final boolean o() {
-        return this.B0.g4 == 3;
     }
 }

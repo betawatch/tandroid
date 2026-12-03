@@ -1,25 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public enum r0c extends p2c {
+public enum r0c extends q2c {
     public r0c() {
-        super("ScriptDataEscapedEndTagOpen", 25);
+        super("ScriptDataEscapedLessthanSign", 24);
     }
 
-    @Override // p2c
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        if (!jl1Var.o()) {
-            zzbVar.h("</");
-            zzbVar.c = p2c.L;
+    @Override // q2c
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        if (kl1Var.o()) {
+            a0cVar.e();
+            a0cVar.h.append(kl1Var.i());
+            a0cVar.h("<" + kl1Var.i());
+            a0cVar.a(q2c.R);
             return;
         }
-        zzbVar.d(false);
-        uzb uzbVar = zzbVar.i;
-        char i = jl1Var.i();
-        uzbVar.getClass();
-        uzbVar.y(String.valueOf(i));
-        zzbVar.h.append(jl1Var.i());
-        zzbVar.a(p2c.Q);
+        if (kl1Var.m('/')) {
+            a0cVar.e();
+            a0cVar.a(q2c.P);
+        } else {
+            a0cVar.f('<');
+            a0cVar.c = q2c.L;
+        }
     }
 }

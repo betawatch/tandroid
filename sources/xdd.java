@@ -8,10 +8,10 @@ import android.util.Log;
 import java.util.Locale;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class xdd {
-    public static final kra a = new kra(0);
+    public static final lra a = new lra(0);
     public static Locale b;
 
     public static String a(Context context, int i) {
@@ -131,18 +131,18 @@ public abstract class xdd {
 
     public static String f(Context context, String str) {
         Resources resources;
-        kra kraVar = a;
-        synchronized (kraVar) {
+        lra lraVar = a;
+        synchronized (lraVar) {
             Locale locale = s5e.a(context.getResources().getConfiguration()).a.get(0);
             if (!locale.equals(b)) {
-                kraVar.clear();
+                lraVar.clear();
                 b = locale;
             }
-            String str2 = (String) kraVar.get(str);
+            String str2 = (String) lraVar.get(str);
             if (str2 != null) {
                 return str2;
             }
-            int i = l45.e;
+            int i = n45.e;
             try {
                 resources = context.getPackageManager().getResourcesForApplication("com.google.android.gms");
             } catch (PackageManager.NameNotFoundException unused) {
@@ -158,7 +158,7 @@ public abstract class xdd {
                 } else {
                     String string = resources.getString(identifier);
                     if (!TextUtils.isEmpty(string)) {
-                        kraVar.put(str, string);
+                        lraVar.put(str, string);
                         return string;
                     }
                     StringBuilder sb2 = new StringBuilder(str.length() + 20);

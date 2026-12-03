@@ -3,26 +3,26 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class po9 extends aec {
+public final class po9 extends bec {
     public static final /* synthetic */ int b = 0;
 
     static {
-        aec.h(new po9());
+        bec.h(new po9());
     }
 
-    @Override // aec
-    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
-        ((qo9) view).g((jl0) becVar.H, (dn9) becVar.I);
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        ((qo9) view).g((kl0) cecVar.H, (dn9) cecVar.I);
     }
 
-    @Override // aec
-    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
-        return new qo9(context, rtbVar);
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new qo9(context, stbVar);
     }
 
-    @Override // aec
+    @Override // bec
     public final boolean f() {
         return false;
     }

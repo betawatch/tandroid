@@ -3,11 +3,11 @@
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class jvd implements hyd {
     public static final Object d = new Object();
-    public static final f66 e = new f66(b0e.class, (byte) 3);
+    public static final h66 e = new h66(b0e.class, (byte) 3);
     public static final boolean f;
     public static final kcf h;
     public volatile Object a;
@@ -51,11 +51,11 @@ public abstract class jvd implements hyd {
         th2 = null;
         h = bvdVar;
         if (th != null) {
-            f66 f66Var = e;
-            Logger c = f66Var.c();
+            h66 h66Var = e;
+            Logger c = h66Var.c();
             Level level = Level.SEVERE;
             c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
-            f66Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
+            h66Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
         }
     }
 

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class kcd extends ycd {
     public final /* synthetic */ byte b = 0;
@@ -21,14 +21,14 @@ public final class kcd extends ycd {
                 ((lcd) obj).F0(1);
                 break;
             default:
-                ((dh0) obj).a(new ru2(16, null, null));
+                ((eh0) obj).a(new su2(16, null, null));
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kcd(ocd ocdVar, xcd xcdVar, dh0 dh0Var) {
+    public kcd(ocd ocdVar, xcd xcdVar, eh0 eh0Var) {
         super(xcdVar);
-        this.c = dh0Var;
+        this.c = eh0Var;
     }
 }

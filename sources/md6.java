@@ -1,16 +1,29 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class md6 {
-    public int a;
-    public boolean b;
-    public long c;
-    public int d;
-    public boolean e;
-    public TLRPC.TL_textWithEntities f;
-    public long g;
-    public int h;
+public final class md6 extends bec {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        bec.h(new md6());
+    }
+
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        ((nd6) view).set((pd6) cecVar.H);
+    }
+
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new nd6(context);
+    }
+
+    @Override // bec
+    public final boolean e(cec cecVar, cec cecVar2) {
+        return cecVar.H == cecVar2.H;
+    }
 }

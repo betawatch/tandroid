@@ -2,39 +2,42 @@
 
 import org.telegram.messenger.camera.CameraView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ob1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ CameraView.CameraGLThread b;
+    public final /* synthetic */ CameraView b;
 
-    public /* synthetic */ ob1(CameraView.CameraGLThread cameraGLThread, byte b) {
+    public /* synthetic */ ob1(CameraView cameraView, byte b) {
         this.a = b;
-        this.b = cameraGLThread;
+        this.b = cameraView;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        CameraView.CameraGLThread cameraGLThread = this.b;
+        CameraView cameraView = this.b;
         switch (b) {
             case 0:
-                cameraGLThread.lambda$onDraw$4();
+                cameraView.lambda$resetCamera$4();
                 break;
             case 1:
-                cameraGLThread.lambda$onDraw$5();
+                cameraView.lambda$new$7();
                 break;
             case 2:
-                cameraGLThread.lambda$new$0();
+                cameraView.lambda$toggleDual$2();
                 break;
             case 3:
-                cameraGLThread.lambda$new$1();
+                cameraView.lambda$switchCamera$3();
                 break;
             case 4:
-                cameraGLThread.lambda$new$2();
+                cameraView.lambda$onSurfaceTextureDestroyed$5();
+                break;
+            case 5:
+                cameraView.onSurfaceTextureUpdatedInternal();
                 break;
             default:
-                cameraGLThread.lambda$new$3();
+                cameraView.lambda$enableDualInternal$0();
                 break;
         }
     }

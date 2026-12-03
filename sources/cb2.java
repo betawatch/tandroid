@@ -1,36 +1,34 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class cb2 implements e96 {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ jb2 b;
+public final class cb2 extends y3a {
+    public final /* synthetic */ kb2 O;
 
-    public cb2(jb2 jb2Var, Context context) {
-        this.b = jb2Var;
-        this.a = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cb2(kb2 kb2Var, Context context, u1 u1Var, stb stbVar) {
+        super(context, u1Var, stbVar, false);
+        this.O = kb2Var;
     }
 
-    @Override // e96
-    public final void e() {
-        this.b.d0(true);
+    @Override // android.widget.ScrollView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return !this.O.M && super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // e96
-    public final void h() {
-        jb2 jb2Var = this.b;
-        ww5 ww5Var = new ww5(this.a, jb2Var.m0, jb2Var.Z, jb2Var.p0, jb2Var, jb2Var.a0, true, ne2.T(jb2Var.Y));
-        jb2Var.q0 = ww5Var;
-        ww5Var.show();
+    @Override // android.widget.ScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return motionEvent.getAction() != 0 ? super.onTouchEvent(motionEvent) : !this.O.M && super.onTouchEvent(motionEvent);
     }
 
-    @Override // e96
-    public final void b() {
-    }
-
-    @Override // e96
-    public final void i() {
+    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        rect.bottom = pl.M(60.0f) + rect.bottom;
+        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 }

@@ -1,119 +1,415 @@
 // default package
 
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class x34 extends r94 {
-    public final fsa X;
-    public final /* synthetic */ r44 Y;
+public final class x34 extends lc9 {
+    public d24 F;
+    public boolean G;
+    public int H;
+    public int I;
+    public boolean L;
+    public final /* synthetic */ s44 M;
+    public final Context c;
+    public final boolean d;
+    public final z34 e;
+    public final int f;
+    public int h;
+    public TLRPC.User n;
+    public String r;
+    public boolean s;
+    public boolean w;
+    public String x;
+    public final ArrayList y = new ArrayList();
+    public final HashMap E = new HashMap();
+    public int J = -1;
+    public int K = -1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x34(r44 r44Var) {
-        super(100, true);
-        this.Y = r44Var;
-        this.X = new fsa();
-        this.O = new as1(this, (byte) 5);
+    public x34(s44 s44Var, Context context, boolean z, int i) {
+        this.M = s44Var;
+        this.c = context;
+        this.d = z;
+        this.f = i;
+        this.e = z ? null : new z34(s44Var, context);
     }
 
-    @Override // r94
-    public final fsa B1(int i) {
-        ArrayList<TLRPC.DocumentAttribute> arrayList;
-        TLRPC.Document document;
-        r44 r44Var = this.Y;
-        w34 w34Var = r44Var.k0;
-        rc9 adapter = r44Var.i0.getAdapter();
-        w34 w34Var2 = r44Var.o0;
-        TLRPC.Document document2 = null;
-        r4 = null;
-        ArrayList<TLRPC.DocumentAttribute> arrayList2 = null;
-        if (adapter != w34Var2) {
-            if (w34Var.y.isEmpty()) {
-                arrayList = null;
-                return D1(document2, arrayList);
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
+        return pd9Var.f == 0;
+    }
+
+    public final void E(String str, String str2, boolean z, boolean z2, boolean z3, String str3, TLObject tLObject) {
+        s44 s44Var = this.M;
+        v14 v14Var = s44Var.i0;
+        HashMap hashMap = s44Var.m0;
+        x34 x34Var = s44Var.o0;
+        if (str == null || !str.equals(this.x)) {
+            return;
+        }
+        this.h = 0;
+        if (z3 && (!(tLObject instanceof TLRPC.messages_BotResults) || ((TLRPC.messages_BotResults) tLObject).results.isEmpty())) {
+            F(str, str2, z, z2, false);
+            return;
+        }
+        HashMap hashMap2 = this.E;
+        boolean z4 = this.d;
+        ArrayList arrayList = this.y;
+        if (!z4 && TextUtils.isEmpty(str2)) {
+            arrayList.clear();
+            hashMap2.clear();
+            s44Var.p0.d(false);
+        }
+        if (tLObject instanceof TLRPC.messages_BotResults) {
+            int size = arrayList.size();
+            TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject;
+            if (!hashMap.containsKey(str3)) {
+                hashMap.put(str3, messages_botresults);
             }
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) w34Var.y.get(i);
-            document = botInlineResult.document;
-            if (document != null) {
-                arrayList2 = document.attributes;
-            } else {
-                TLRPC.WebDocument webDocument = botInlineResult.content;
-                if (webDocument != null) {
-                    arrayList2 = webDocument.attributes;
+            if (!z3 && messages_botresults.cache_time != 0) {
+                pj7.a0(s44Var.d1).x1(str3, messages_botresults);
+            }
+            this.r = messages_botresults.next_offset;
+            int i = 0;
+            for (int i2 = 0; i2 < messages_botresults.results.size(); i2++) {
+                TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(i2);
+                if (!hashMap2.containsKey(botInlineResult.id)) {
+                    botInlineResult.query_id = messages_botresults.query_id;
+                    arrayList.add(botInlineResult);
+                    hashMap2.put(botInlineResult.id, botInlineResult);
+                    i++;
+                }
+            }
+            this.s = size == arrayList.size() || TextUtils.isEmpty(this.r);
+            if (i != 0) {
+                if (z2 && size == 0) {
+                    f();
                 } else {
-                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
-                    if (webDocument2 != null) {
-                        arrayList2 = webDocument2.attributes;
+                    I();
+                    if (z4) {
+                        int i3 = this.I;
+                        if (size != 0) {
+                            x34Var.getClass();
+                            g(i3 + size);
+                            int i4 = this.I;
+                            x34Var.getClass();
+                            p(i4 + size + 1, i);
+                        } else {
+                            x34Var.getClass();
+                            p(i3, i + 1);
+                        }
+                    } else {
+                        if (size != 0) {
+                            g(size);
+                        }
+                        x34Var.getClass();
+                        p(size, i);
+                    }
+                }
+            } else if (arrayList.isEmpty()) {
+                f();
+            }
+        } else {
+            f();
+        }
+        if (z4) {
+            return;
+        }
+        if (v14Var.getAdapter() != this) {
+            v14Var.setAdapter(this);
+        }
+        if (z2 && !TextUtils.isEmpty(str) && TextUtils.isEmpty(str2)) {
+            s44Var.j0.g1(0, 0);
+            s44Var.C(2);
+        }
+    }
+
+    public final void F(final String str, final String str2, final boolean z, final boolean z2, final boolean z3) {
+        s44 s44Var = this.M;
+        HashMap hashMap = s44Var.m0;
+        v14 v14Var = s44Var.i0;
+        x14 x14Var = s44Var.p0;
+        int i = s44Var.d1;
+        int i2 = this.h;
+        if (i2 != 0) {
+            if (i2 >= 0) {
+                ConnectionsManager.getInstance(i).cancelRequest(this.h, true);
+            }
+            this.h = 0;
+        }
+        this.x = str;
+        this.w = z2;
+        z34 z34Var = this.e;
+        if (z34Var != null) {
+            z34Var.a(z2);
+        }
+        TLObject c2 = ah7.s1(i).c2(ah7.s1(i).r3);
+        boolean z4 = c2 instanceof TLRPC.User;
+        boolean z5 = this.d;
+        if (!z4) {
+            if (z) {
+                if (!this.G) {
+                    this.G = true;
+                    TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
+                    tL_contacts_resolveUsername.username = ah7.s1(i).r3;
+                    ConnectionsManager.getInstance(i).sendRequest(tL_contacts_resolveUsername, new gf(this, (byte) 24));
+                }
+                if (z5) {
+                    return;
+                }
+                x14Var.d(true);
+                return;
+            }
+            return;
+        }
+        if (!z5 && TextUtils.isEmpty(str2)) {
+            x14Var.d(true);
+        }
+        this.n = (TLRPC.User) c2;
+        final String q = en4.q("gif_search_", str, "_", str2);
+        RequestDelegate requestDelegate = new RequestDelegate() { // from class: v34
+            @Override // org.telegram.tgnet.RequestDelegate
+            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+                final x34 x34Var = x34.this;
+                final String str3 = str;
+                final String str4 = str2;
+                final boolean z6 = z;
+                final boolean z7 = z2;
+                final boolean z8 = z3;
+                final String str5 = q;
+                pl.e3(new Runnable() { // from class: w34
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        x34.this.E(str3, str4, z6, z7, z8, str5, tLObject);
+                    }
+                });
+            }
+        };
+        if (!z3 && !z5 && z2 && TextUtils.isEmpty(str2)) {
+            this.y.clear();
+            this.E.clear();
+            if (v14Var.getAdapter() != this) {
+                v14Var.setAdapter(this);
+            }
+            f();
+            s44Var.j0.g1(0, 0);
+            s44Var.C(2);
+        }
+        if (z3 && hashMap.containsKey(q)) {
+            E(str, str2, z, z2, true, q, (TLObject) hashMap.get(q));
+            return;
+        }
+        if (s44Var.l0.a.contains(q)) {
+            return;
+        }
+        if (z3) {
+            this.h = -1;
+            pj7.a0(i).N(q, requestDelegate);
+            return;
+        }
+        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+        if (str == null) {
+            str = "";
+        }
+        tL_messages_getInlineBotResults.query = str;
+        tL_messages_getInlineBotResults.bot = ah7.s1(i).q1(this.n);
+        tL_messages_getInlineBotResults.offset = str2;
+        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+        this.h = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, requestDelegate);
+    }
+
+    public final void G(String str, boolean z) {
+        s44 s44Var = this.M;
+        v14 v14Var = s44Var.i0;
+        int i = s44Var.d1;
+        if (this.d) {
+            return;
+        }
+        int i2 = this.h;
+        if (i2 != 0) {
+            if (i2 >= 0) {
+                ConnectionsManager.getInstance(i).cancelRequest(this.h, true);
+            }
+            this.h = 0;
+        }
+        this.w = false;
+        z34 z34Var = this.e;
+        if (z34Var != null) {
+            z34Var.a(false);
+        }
+        d24 d24Var = this.F;
+        if (d24Var != null) {
+            pl.r(d24Var);
+        }
+        if (!TextUtils.isEmpty(str)) {
+            String lowerCase = str.toLowerCase();
+            this.x = lowerCase;
+            if (TextUtils.isEmpty(lowerCase)) {
+                return;
+            }
+            d24 d24Var2 = new d24(this, str, (byte) 6);
+            this.F = d24Var2;
+            pl.f3(d24Var2, z ? 300L : 0L);
+            return;
+        }
+        this.x = null;
+        if (this.L) {
+            F("", "", true, true, true);
+            return;
+        }
+        int currentPosition = s44Var.q0.getCurrentPosition();
+        if (currentPosition != s44Var.s0 && currentPosition != s44Var.t0) {
+            H((String) ah7.s1(i).A3.get(currentPosition - s44Var.u0));
+            return;
+        }
+        sc9 adapter = v14Var.getAdapter();
+        x34 x34Var = s44Var.o0;
+        if (adapter != x34Var) {
+            v14Var.setAdapter(x34Var);
+        }
+    }
+
+    public final void H(String str) {
+        if (this.w && TextUtils.equals(this.x, str)) {
+            this.M.j0.g1(0, 0);
+        } else {
+            F(str, "", true, true, true);
+        }
+    }
+
+    public final void I() {
+        this.J = -1;
+        this.K = -1;
+        this.H = 0;
+        boolean z = this.d;
+        if (z) {
+            this.H = this.I;
+        }
+        ArrayList arrayList = this.y;
+        if (arrayList.isEmpty()) {
+            if (z) {
+                return;
+            }
+            this.H++;
+            return;
+        }
+        if (z && this.I > 0) {
+            int i = this.H;
+            this.H = i + 1;
+            this.J = i;
+        }
+        int i2 = this.H;
+        this.K = i2;
+        this.H = arrayList.size() + i2;
+    }
+
+    @Override // sc9
+    public final int b() {
+        return this.H;
+    }
+
+    @Override // sc9
+    public final int d(int i) {
+        return this.d ? i == this.J ? 2 : 0 : this.y.isEmpty() ? 3 : 0;
+    }
+
+    @Override // sc9
+    public final void f() {
+        int i;
+        s44 s44Var = this.M;
+        v14 v14Var = s44Var.i0;
+        if (this.d && (i = this.f) != 0) {
+            if (i == Integer.MAX_VALUE) {
+                this.I = s44Var.j1.size();
+            } else {
+                y34 y34Var = s44Var.j0;
+                if (v14Var.getMeasuredWidth() != 0) {
+                    int measuredWidth = v14Var.getMeasuredWidth();
+                    int i2 = y34Var.J;
+                    int M = pl.M(100.0f);
+                    this.I = 0;
+                    int size = s44Var.j1.size();
+                    int i3 = i2;
+                    int i4 = 0;
+                    int i5 = 0;
+                    for (int i6 = 0; i6 < size; i6++) {
+                        TLRPC.Document document = (TLRPC.Document) s44Var.j1.get(i6);
+                        gsa A1 = s94.A1(y34Var.D1(document, document.attributes));
+                        int min = Math.min(i2, (int) Math.floor((((A1.a / A1.b) * M) / measuredWidth) * i2));
+                        if (i3 < min) {
+                            this.I += i4;
+                            i5++;
+                            if (i5 == i) {
+                                break;
+                            }
+                            i3 = i2;
+                            i4 = 0;
+                        }
+                        i4++;
+                        i3 -= min;
+                    }
+                    if (i5 < i) {
+                        this.I += i4;
                     }
                 }
             }
-            arrayList = arrayList2;
-            document2 = document;
-            return D1(document2, arrayList);
         }
-        int i2 = w34Var2.I;
-        if (i <= i2) {
-            if (i == i2) {
-                return null;
-            }
-            document2 = (TLRPC.Document) r44Var.j1.get(i);
-            arrayList = document2.attributes;
-            return D1(document2, arrayList);
+        I();
+        super.f();
+    }
+
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        if (pd9Var.f != 0) {
+            return;
         }
-        TLRPC.BotInlineResult botInlineResult2 = (TLRPC.BotInlineResult) w34Var2.y.get((i - i2) - 1);
-        document = botInlineResult2.document;
-        if (document != null) {
-            arrayList2 = document.attributes;
-        } else {
-            TLRPC.WebDocument webDocument3 = botInlineResult2.content;
-            if (webDocument3 != null) {
-                arrayList2 = webDocument3.attributes;
+        ty2 ty2Var = (ty2) pd9Var.a;
+        int i2 = this.K;
+        if (i2 >= 0 && i >= i2) {
+            ty2Var.e((TLRPC.BotInlineResult) this.y.get(i - i2), this.n, true, false, false, true);
+            return;
+        }
+        TLRPC.Document document = (TLRPC.Document) this.M.j1.get(i);
+        ty2Var.getClass();
+        ty2Var.d(0, "gif" + document, document);
+    }
+
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        View view;
+        if (i != 0) {
+            s44 s44Var = this.M;
+            if (i == 1) {
+                view = new View(s44Var.getContext());
+                view.setLayoutParams(new bd9(-1, s44Var.c1));
+            } else if (i != 2) {
+                bd9 bd9Var = new bd9(-1, -2);
+                view = this.e;
+                view.setLayoutParams(bd9Var);
             } else {
-                TLRPC.WebDocument webDocument4 = botInlineResult2.thumb;
-                if (webDocument4 != null) {
-                    arrayList2 = webDocument4.attributes;
-                }
+                o9b o9bVar = new o9b(this.c, false, false, s44Var.a2, s44Var.j2);
+                o9bVar.a(0, qf6.M0(2131750791, null));
+                bd9 bd9Var2 = new bd9(-1, -2);
+                ((ViewGroup.MarginLayoutParams) bd9Var2).topMargin = pl.M(2.5f);
+                ((ViewGroup.MarginLayoutParams) bd9Var2).bottomMargin = pl.M(5.5f);
+                o9bVar.setLayoutParams(bd9Var2);
+                view = o9bVar;
             }
+        } else {
+            ty2 ty2Var = new ty2(this.c);
+            ty2Var.setIsKeyboard(true);
+            ty2Var.setCanPreviewGif(true);
+            view = ty2Var;
         }
-        arrayList = arrayList2;
-        document2 = document;
-        return D1(document2, arrayList);
-    }
-
-    public final fsa D1(TLRPC.Document document, List list) {
-        TLRPC.PhotoSize x;
-        int i;
-        int i2;
-        fsa fsaVar = this.X;
-        fsaVar.b = 100.0f;
-        fsaVar.a = 100.0f;
-        if (document != null && (x = pe4.x(document.thumbs, 90, false, null, false)) != null && (i = x.w) != 0 && (i2 = x.h) != 0) {
-            fsaVar.a = i;
-            fsaVar.b = i2;
-        }
-        if (list != null) {
-            for (int i3 = 0; i3 < list.size(); i3++) {
-                TLRPC.DocumentAttribute documentAttribute = (TLRPC.DocumentAttribute) list.get(i3);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    fsaVar.a = documentAttribute.w;
-                    fsaVar.b = documentAttribute.h;
-                    break;
-                }
-            }
-        }
-        return fsaVar;
-    }
-
-    @Override // zc9
-    public final int z() {
-        r44 r44Var = this.Y;
-        rc9 adapter = r44Var.i0.getAdapter();
-        w34 w34Var = r44Var.k0;
-        if (adapter == w34Var && w34Var.y.isEmpty()) {
-            return 0;
-        }
-        return A() - 1;
+        return new wb9(view);
     }
 }

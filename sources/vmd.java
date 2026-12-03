@@ -3,7 +3,7 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class vmd extends c4 {
     public static final Parcelable.Creator<vmd> CREATOR = new erf(13);
@@ -31,11 +31,11 @@ public final class vmd extends c4 {
         sb.append("' } ");
         String str = this.c;
         if (str != null) {
-            np8.z("{ completionToken: '", str, "' } ", sb);
+            op8.z("{ completionToken: '", str, "' } ", sb);
         }
         String str2 = this.d;
         if (str2 != null) {
-            np8.z("{ accountName: '", str2, "' } ", sb);
+            op8.z("{ accountName: '", str2, "' } ", sb);
         }
         byte[] bArr = this.e;
         if (bArr != null) {

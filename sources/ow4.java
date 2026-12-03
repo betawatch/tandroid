@@ -1,44 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
+import android.graphics.Bitmap;
+import android.util.LruCache;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class ow4 extends View {
-    public int a;
-    public final /* synthetic */ rw4 b;
+public final class ow4 extends LruCache {
+    public final /* synthetic */ byte a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ow4(rw4 rw4Var, Context context) {
-        super(context);
-        this.b = rw4Var;
+    public /* synthetic */ ow4(int i, byte b) {
+        super(i);
+        this.a = b;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        rw4 rw4Var = this.b;
-        xr0 xr0Var = rw4Var.e;
-        ArrayList arrayList = rw4Var.c0;
-        int size = View.MeasureSpec.getSize(i);
-        int i4 = this.a;
-        if (i4 != -1) {
-            setMeasuredDimension(size, i4);
-            return;
+    @Override // android.util.LruCache
+    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        switch (this.a) {
+            case 0:
+                String str = (String) obj;
+                Bitmap bitmap = (Bitmap) obj2;
+                if (!bitmap.isRecycled() && !pw4.f0.containsKey(str)) {
+                    bitmap.recycle();
+                    break;
+                }
+                break;
+            default:
+                super.entryRemoved(z, obj, obj2, obj3);
+                break;
         }
-        if (rw4Var.f0 == rw4.m0) {
-            i3 = arrayList.size();
-        } else {
-            List list = rw4Var.g0;
-            if (list != null) {
-                i3 = (rw4Var.e0 ? arrayList.size() : 0) + list.size() + (rw4Var.d0 ? 1 : 0);
-            } else {
-                i3 = 0;
-            }
+    }
+
+    @Override // android.util.LruCache
+    public final int sizeOf(Object obj, Object obj2) {
+        switch (this.a) {
+            case 1:
+                return ((t25) obj2).d;
+            case 2:
+                wj8 wj8Var = (wj8) obj2;
+                return Math.max(1, bk8.a(wj8Var.q) + bk8.a(wj8Var.o) + bk8.a(wj8Var.n) + bk8.a(wj8Var.m) + bk8.a(wj8Var.l) + bk8.a(wj8Var.k) + bk8.a(wj8Var.j));
+            default:
+                return super.sizeOf(obj, obj2);
         }
-        setMeasuredDimension(size, Math.max(0, (ol.q.y - ol.M(62.0f)) - (((int) (((int) (size / xr0Var.J)) * rw4Var.P)) * ((int) Math.ceil(i3 / xr0Var.J)))));
     }
 }

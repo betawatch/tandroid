@@ -1,42 +1,29 @@
 // default package
 
 import android.content.Context;
-import android.view.ViewGroup;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class wq8 extends kc9 {
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ xq8 d;
+public final class wq8 extends lr8 {
+    public final /* synthetic */ xq8 O;
 
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public wq8(xq8 xq8Var, Context context) {
-        this.d = xq8Var;
-        this.c = context;
+        super(context);
+        this.O = xq8Var;
     }
 
-    @Override // kc9
-    public final boolean D(od9 od9Var) {
-        return !((zq8) this.d.n.d.get(od9Var.b())).a.current;
-    }
-
-    @Override // rc9
-    public final int b() {
-        return this.d.n.d.size();
-    }
-
-    @Override // rc9
-    public final void t(od9 od9Var, int i) {
-        kr8 kr8Var = (kr8) od9Var.a;
-        PremiumPreviewFragment premiumPreviewFragment = this.d.n;
-        kr8Var.a((zq8) premiumPreviewFragment.d.get(i), i != b() - 1);
-        kr8Var.c(premiumPreviewFragment.e == i, false);
-    }
-
-    @Override // rc9
-    public final od9 x(ViewGroup viewGroup, int i) {
-        vq8 vq8Var = new vq8(this, this.c);
-        vq8Var.setCirclePaintProvider(new ld8((Object) this, (Object) vq8Var, (byte) 8));
-        return new vb9(vq8Var);
+    @Override // lr8, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        yq8 yq8Var = this.O.d;
+        if (this.r.getVisibility() == 0) {
+            RectF rectF = pl.P;
+            rectF.set(r1.getLeft(), r1.getTop(), r1.getRight(), r1.getBottom());
+            yq8Var.n.o0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, yq8Var.n.P);
+            canvas.drawRoundRect(rectF, pl.M(6.0f), pl.M(6.0f), yq8Var.n.o0.f);
+        }
+        super.dispatchDraw(canvas);
     }
 }

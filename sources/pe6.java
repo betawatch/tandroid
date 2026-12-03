@@ -1,24 +1,9 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class pe6 extends IOException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public pe6(Throwable th) {
-        super(r0.toString(), th);
-        String str;
-        StringBuilder sb = new StringBuilder("Unexpected ");
-        sb.append(th.getClass().getSimpleName());
-        if (th.getMessage() != null) {
-            str = ": " + th.getMessage();
-        } else {
-            str = "";
-        }
-        sb.append(str);
-    }
+public interface pe6 {
+    void a();
+
+    void e();
 }

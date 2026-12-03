@@ -1,27 +1,41 @@
 // default package
 
-import android.content.Context;
-import java.io.File;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class ju9 {
-    public final Context a;
-    public final ou5 b;
-    public File c;
-    public lu9 d;
-    public qu9 e;
-    public mu9 f;
-    public nu9 g;
-    public int h;
-    public boolean i = true;
-    public boolean j;
-    public bo4 k;
-    public eqb l;
-    public n35 m;
+public final /* synthetic */ class ju9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yc9 b;
+    public final /* synthetic */ Exception c;
 
-    public ju9(Context context, ou5 ou5Var) {
-        this.a = context;
-        this.b = ou5Var;
+    public /* synthetic */ ju9(yc9 yc9Var, Exception exc, byte b) {
+        this.a = b;
+        this.b = yc9Var;
+        this.c = exc;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        yc9 yc9Var = this.b;
+        switch (b) {
+            case 0:
+                ((tu9) yc9Var.b).h(exc);
+                break;
+            default:
+                tu9 tu9Var = (tu9) yc9Var.b;
+                tu9Var.m.a("recording segment interrupted in state=".concat(ep9.A(tu9Var.b0)), exc);
+                int i = tu9Var.b0;
+                if (i != 3) {
+                    if (i == 2) {
+                        tu9Var.E = true;
+                        break;
+                    }
+                } else {
+                    tu9Var.q();
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,48 +1,101 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class ze6 implements mha {
-    public final Bundle a;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class ze6 extends ReplacementSpan {
+    public final int a;
+    public View b;
+    public final we6 c;
+    public final int d;
+    public float e;
+    public float f;
+    public float h;
+    public boolean n;
+    public boolean r;
 
-    public ze6(Context context) {
-        context.getClass();
-        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
-        this.a = bundle == null ? Bundle.EMPTY : bundle;
+    public ze6(View view, int i, int i2, stb stbVar) {
+        this.e = 1.0f;
+        this.f = -1.0f;
+        this.h = 1.0f;
+        this.n = false;
+        this.b = view;
+        this.a = i;
+        this.d = i2;
+        we6 we6Var = new we6(stbVar);
+        this.c = we6Var;
+        we6Var.j(4.0f);
     }
 
-    @Override // mha
-    public final Object a(wy2 wy2Var) {
-        return ffc.a;
+    public final void a(int i, int i2) {
+        this.r = false;
+        Integer valueOf = Integer.valueOf(i);
+        we6 we6Var = this.c;
+        we6Var.o = valueOf;
+        we6Var.p = Integer.valueOf(i2);
     }
 
-    @Override // mha
-    public final Boolean b() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_enabled")) {
-            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        View view;
+        boolean z = this.n;
+        int i6 = this.a;
+        if (z && (view = this.b) != null && view.getMeasuredWidth() > 0) {
+            i6 = ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i6;
         }
-        return null;
+        float f2 = this.f;
+        we6 we6Var = this.c;
+        if (f2 > 0.0f) {
+            float f3 = (i3 + i5) / 2.0f;
+            int i7 = (int) f;
+            float f4 = f2 / 2.0f;
+            we6Var.setBounds(i7, (int) (f3 - f4), i6 + i7, (int) (f4 + f3));
+        } else {
+            int i8 = (int) f;
+            float z2 = en4.z(1.0f, this.e, x07.x(2.0f, i5, i3) / 2.0f, i3);
+            float f5 = this.d;
+            we6Var.setBounds(i8, (int) (z2 + f5), i6 + i8, (int) (((i5 - pl.M(2.0f)) - ((1.0f - this.e) * (x07.x(2.0f, i5, i3) / 2.0f))) + f5));
+        }
+        if (this.r && paint != null) {
+            int color = paint.getColor();
+            we6Var.f(wtb.p1(0.1f, color), wtb.p1(0.25f, color));
+        }
+        we6Var.setAlpha((int) ((paint == null ? es7.d4 : paint.getAlpha()) * this.h));
+        we6Var.draw(canvas);
+        View view2 = this.b;
+        if (view2 != null) {
+            view2.invalidate();
+        }
     }
 
-    @Override // mha
-    public final du3 c() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
-            return new du3(lqe.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), hu3.d));
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        View view;
+        Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+        if (fontMetricsInt != null) {
+            fontMetricsInt.ascent = (int) fontMetrics.ascent;
+            fontMetricsInt.bottom = (int) fontMetrics.bottom;
+            fontMetricsInt.descent = (int) fontMetrics.descent;
+            fontMetricsInt.leading = (int) fontMetrics.leading;
+            fontMetricsInt.top = (int) fontMetrics.top;
         }
-        return null;
+        boolean z = this.r;
+        we6 we6Var = this.c;
+        if (z || (we6Var.o == null && we6Var.p == null)) {
+            this.r = true;
+            int color = paint.getColor();
+            we6Var.f(wtb.p1(0.1f, color), wtb.p1(0.25f, color));
+        }
+        boolean z2 = this.n;
+        int i3 = this.a;
+        return (!z2 || (view = this.b) == null || view.getMeasuredWidth() <= 0) ? i3 : ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i3;
     }
 
-    @Override // mha
-    public final Double d() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
-            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
-        }
-        return null;
+    public ze6(int i, View view) {
+        this(view, i, pl.M(2.0f), null);
     }
 }

@@ -2,11 +2,11 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class z9d {
     public static final z9d b;
-    public u43 a;
+    public v43 a;
 
     static {
         z9d z9dVar = new z9d();
@@ -14,19 +14,19 @@ public final class z9d {
         b = z9dVar;
     }
 
-    public static u43 a(Context context) {
-        u43 u43Var;
+    public static v43 a(Context context) {
+        v43 v43Var;
         z9d z9dVar = b;
         synchronized (z9dVar) {
-            u43Var = z9dVar.a;
-            if (u43Var == null) {
+            v43Var = z9dVar.a;
+            if (v43Var == null) {
                 if (context.getApplicationContext() != null) {
                     context = context.getApplicationContext();
                 }
-                u43Var = new u43(context, false);
-                z9dVar.a = u43Var;
+                v43Var = new v43(context, false);
+                z9dVar.a = v43Var;
             }
         }
-        return u43Var;
+        return v43Var;
     }
 }

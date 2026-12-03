@@ -1,28 +1,52 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class vk2 {
-    public static final vk2 a;
-    public static final /* synthetic */ vk2[] b;
+public final class vk2 extends c4 {
+    public static final Parcelable.Creator<vk2> CREATOR = new k17((byte) 28);
+    public final int a;
+    public final String b;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    vk2 EF0;
-
-    static {
-        vk2 vk2Var = new vk2("UNKNOWN", 0);
-        vk2 vk2Var2 = new vk2("ANDROID_FIREBASE", 1);
-        a = vk2Var2;
-        b = new vk2[]{vk2Var, vk2Var2};
+    public vk2(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    public static vk2 valueOf(String str) {
-        return (vk2) Enum.valueOf(vk2.class, str);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof vk2)) {
+            return false;
+        }
+        vk2 vk2Var = (vk2) obj;
+        return vk2Var.a == this.a && p1f.a(vk2Var.b, this.b);
     }
 
-    public static vk2[] values() {
-        return (vk2[]) b.clone();
+    public final int hashCode() {
+        return this.a;
+    }
+
+    public final String toString() {
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        String str = this.b;
+        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
+        sb.append(i);
+        sb.append(":");
+        sb.append(str);
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        v4f.l(parcel, 2, this.b);
+        v4f.s(parcel, r);
     }
 }

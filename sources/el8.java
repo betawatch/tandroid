@@ -1,54 +1,48 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
+import android.util.SparseBooleanArray;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class el8 {
-    public static final el8 b = new dl8().b();
-    public static final String c;
-    public final cn4 a;
+    public static final dn4 b;
+    public static final dn4 c;
+    public final m41 a;
 
     static {
-        String str = gic.a;
-        c = "0";
+        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
+        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
+            v2f.p(!false);
+            sparseBooleanArray.append(i, true);
+        }
+        v2f.p(!false);
+        b = new dn4(sparseBooleanArray);
+        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
+        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
+            v2f.p(!false);
+            sparseBooleanArray2.append(i2, true);
+        }
+        v2f.p(!false);
+        c = new dn4(sparseBooleanArray2);
     }
 
-    public el8(cn4 cn4Var) {
-        this.a = cn4Var;
+    public el8(fl8 fl8Var) {
+        m41 m41Var = new m41();
+        this.a = m41Var;
+        m41Var.c(fl8Var.a);
     }
 
-    public final boolean a(int i) {
-        return this.a.a.get(i);
-    }
-
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        ArrayList<Integer> arrayList = new ArrayList<>();
-        int i = 0;
-        while (true) {
-            cn4 cn4Var = this.a;
-            if (i >= cn4Var.a.size()) {
-                bundle.putIntegerArrayList(c, arrayList);
-                return bundle;
-            }
-            arrayList.add(Integer.valueOf(cn4Var.a(i)));
-            i++;
+    public final void a(int i, boolean z) {
+        if (z) {
+            this.a.b(i);
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof el8) {
-            return this.a.equals(((el8) obj).a);
-        }
-        return false;
+    public final fl8 b() {
+        return new fl8(this.a.f());
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public el8() {
+        this.a = new m41();
     }
 }

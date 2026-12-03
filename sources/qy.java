@@ -1,80 +1,49 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import android.os.Build;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class qy extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w22 b;
+public final class qy extends b8d {
+    public final /* synthetic */ xy g;
 
-    public /* synthetic */ qy(w22 w22Var, byte b) {
-        this.a = b;
-        this.b = w22Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qy(xy xyVar, uy uyVar) {
+        super(uyVar);
+        this.g = xyVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        w22 w22Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = w22Var.y;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    w22Var.y = null;
-                    w22Var.E = (byte) 0;
-                    break;
-                }
-                break;
-            case 1:
-            default:
-                super.onAnimationCancel(animator);
-                break;
-            case 2:
-                AnimatorSet animatorSet2 = w22Var.y;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    w22Var.y = null;
-                    w22Var.E = (byte) 0;
-                    break;
-                }
-                break;
+    @Override // b8d
+    public final void b(o8d o8dVar) {
+        if ((o8dVar.a.c() & 8) != 0) {
+            xy xyVar = this.g;
+            xyVar.U = false;
+            xyVar.b.removeCallbacks(xyVar.V);
         }
+        super.b(o8dVar);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        mva mvaVar;
-        byte b = this.a;
-        w22 w22Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = w22Var.y;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    w22Var.y = null;
-                    w22Var.E = (byte) 0;
-                    ol.d3(new c1(this, (byte) 28));
-                }
-                ds7.e().k(100, 512);
-                break;
-            case 1:
-                if (w22Var.A3 == animator) {
-                    w22Var.A3 = null;
-                    break;
-                }
-                break;
-            default:
-                AnimatorSet animatorSet2 = w22Var.y;
-                if (animatorSet2 != null && animatorSet2.equals(animator) && (mvaVar = w22Var.R3) != null && !mvaVar.f) {
-                    po1 po1Var = w22Var.T3;
-                    w22Var.T3 = null;
-                    if (po1Var != null) {
-                        po1Var.run();
-                        break;
-                    }
-                }
-                break;
+    @Override // b8d
+    public final void c(o8d o8dVar) {
+        xy xyVar = this.g;
+        oy oyVar = xyVar.V;
+        uy uyVar = xyVar.b;
+        if (Build.VERSION.SDK_INT < 30 || (o8dVar.a.c() & 8) == 0) {
+            return;
         }
+        xyVar.U = true;
+        uyVar.removeCallbacks(oyVar);
+        uyVar.postDelayed(oyVar, 150L);
+    }
+
+    @Override // b8d
+    public final jpb e(o8d o8dVar, jpb jpbVar) {
+        if ((o8dVar.a.c() & 8) != 0) {
+            xy xyVar = this.g;
+            xyVar.U = false;
+            xyVar.b.removeCallbacks(xyVar.V);
+        }
+        super.e(o8dVar, jpbVar);
+        return jpbVar;
     }
 }

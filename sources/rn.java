@@ -1,7 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public interface rn {
-    void b(CharSequence charSequence);
+public final class rn {
+    public final lm a;
+    public final StaticLayout b;
+    public final float c;
+    public final int d;
+    public final float e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final /* synthetic */ un i;
+
+    public rn(un unVar, StaticLayout staticLayout, float f, int i) {
+        this.i = unVar;
+        this.b = staticLayout;
+        this.d = i;
+        this.c = f;
+        this.e = (staticLayout == null || staticLayout.getLineCount() <= 0) ? 0.0f : staticLayout.getLineLeft(0);
+        this.f = (staticLayout == null || staticLayout.getLineCount() <= 0) ? 0.0f : staticLayout.getLineWidth(0);
+        this.g = (staticLayout == null || staticLayout.getLineCount() <= 0) ? 0.0f : staticLayout.getLineBaseline(0);
+        this.h = staticLayout != null ? staticLayout.getHeight() - this.g : 0.0f;
+        if (unVar.getCallback() instanceof View) {
+            this.a = pm.update(unVar.p, (View) unVar.getCallback(), this.a, staticLayout);
+        }
+    }
+
+    public final void a(Canvas canvas, float f) {
+        un unVar = this.i;
+        int i = unVar.C;
+        TextPaint textPaint = unVar.a;
+        int max = Math.max(0, Math.min(es7.d4, (int) (i * f)));
+        if (max != 0) {
+            textPaint.setAlpha(es7.d4);
+            if (unVar.V) {
+                textPaint.setShadowLayer(unVar.W, 0.0f, unVar.X, unVar.Y);
+            }
+            int saveLayerAlpha = max < 255 ? canvas.saveLayerAlpha(null, max, 31) : -1;
+            this.b.draw(canvas);
+            pm.drawAnimatedEmojis(canvas, this.b, this.a, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, unVar.b0);
+            if (saveLayerAlpha != -1) {
+                canvas.restoreToCount(saveLayerAlpha);
+            }
+        }
+    }
 }

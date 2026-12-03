@@ -1,81 +1,84 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.net.Uri;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jm1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bw1 b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ cw1 b;
+    public final /* synthetic */ String c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ jm1(bw1 bw1Var, int i) {
-        this.a = (byte) 4;
-        this.b = bw1Var;
-        this.c = i;
+    public /* synthetic */ jm1(cw1 cw1Var, String str, byte b) {
+        this.a = b;
+        this.b = cw1Var;
+        this.c = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        ld2 ld2Var;
-        s87 messageObject;
-        byte b = this.a;
-        boolean z = this.c;
-        bw1 bw1Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                bw1Var.e = bw1Var.getMessagesController().M0(Long.valueOf(bw1Var.e.id));
-                if (bw1Var.Y7()) {
-                    TLRPC.Chat chat = bw1Var.e;
-                    if (chat.in_news || !ne2.r0(chat)) {
-                        bw1Var.ub = false;
-                        if (z && !bw1Var.e.in_news) {
-                            bw1Var.P4(true, false, true);
-                            break;
-                        } else {
-                            bw1Var.Yb(bw1Var.e.in_news ? 2131752488 : 2131752490);
-                        }
-                    }
+                cw1 cw1Var = this.b;
+                String str = this.c;
+                cw1Var.getClass();
+                if (str != null && str.length() != 0) {
+                    cw1Var.getMessagesController().N4(str, cw1Var.f);
+                    break;
+                } else {
+                    cw1Var.getSendMessagesHelper().q0(bda.b("/start", cw1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                    break;
                 }
-                bw1Var.Pc(false);
                 break;
             case 1:
-                bw1Var.presentFragment(new PremiumPreviewFragment(0, z ? "upload_speed" : "download_speed"));
+                this.b.Ba(this.c);
                 break;
             case 2:
-                bw1Var.getNotificationsController().G(bw1Var.l6, 0L, !z);
-                bw1Var.Pc(false);
-                bw1Var.Yb(z ? 2131752302 : 2131752380);
+                this.b.V8(this.c);
                 break;
             case 3:
-                bw1Var.getMessagesController().b(!z ? 1 : 0, 0, bw1Var.l6);
-                bw1Var.Yb(z ? 2131752232 : 2131752425);
+                this.b.sa(this.c, false);
                 break;
             case 4:
-                wr1 wr1Var = bw1Var.A0;
-                if (wr1Var != null) {
-                    int childCount = wr1Var.getChildCount();
-                    for (int i = 0; i < childCount; i++) {
-                        View childAt = bw1Var.A0.getChildAt(i);
-                        if ((childAt instanceof ld2) && (messageObject = (ld2Var = (ld2) childAt).getMessageObject()) != null && messageObject.T(bw1Var.V3)) {
-                            ld2Var.K3(z ? 1 : 0, true, true);
-                        }
-                    }
+                l11.u(this.b.getParentActivity(), "tel:".concat(this.c));
+                break;
+            case 5:
+                cw1 cw1Var2 = this.b;
+                pl.g(this.c);
+                c41.b0(cw1Var2).i(qf6.M0(2131747009, null)).j();
+                break;
+            case 6:
+                this.b.W8(this.c);
+                break;
+            case 7:
+                l11.u(this.b.getParentActivity(), "tel:".concat(this.c));
+                break;
+            case 8:
+                cw1 cw1Var3 = this.b;
+                pl.g(this.c);
+                c41.b0(cw1Var3).i(qf6.M0(2131747009, null)).j();
+                break;
+            case 9:
+                cw1 cw1Var4 = this.b;
+                String str2 = this.c;
+                cw1Var4.getClass();
+                cw1Var4.presentFragment(new k0d(str2));
+                break;
+            case 10:
+                cw1 cw1Var5 = this.b;
+                String str3 = this.c;
+                String str4 = cw1Var5.getMessagesController().n4.Q1.f;
+                if (TextUtils.isEmpty(str4)) {
+                    str4 = "https://tonviewer.com/";
+                } else if (!str4.endsWith("/")) {
+                    str4 = str4.concat("/");
                 }
-                bw1Var.V3 = null;
+                l11.w(cw1Var5.getParentActivity(), str4 + Uri.encode(str3), false);
                 break;
             default:
-                bw1Var.gd(0, z);
+                l11.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));
                 break;
         }
-    }
-
-    public /* synthetic */ jm1(bw1 bw1Var, boolean z, byte b) {
-        this.a = b;
-        this.b = bw1Var;
-        this.c = z;
     }
 }

@@ -8,9 +8,9 @@ import android.os.IInterface;
 import android.os.Looper;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ehd extends m35 {
+public final class ehd extends o35 {
     public final Context F;
     public final byte G;
     public final String H;
@@ -18,8 +18,8 @@ public final class ehd extends m35 {
     public final boolean J;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public ehd(int i, yf4 yf4Var, t35 t35Var, u35 u35Var, Context context, Looper looper) {
-        super(4, yf4Var, t35Var, u35Var, context, looper);
+    public ehd(int i, ag4 ag4Var, v35 v35Var, w35 w35Var, Context context, Looper looper) {
+        super(4, ag4Var, v35Var, w35Var, context, looper);
         this.F = context;
         this.G = i;
         this.H = null;
@@ -41,7 +41,7 @@ public final class ehd extends m35 {
         return bundle;
     }
 
-    @Override // fh0
+    @Override // gh0
     public final /* synthetic */ IInterface b(IBinder iBinder) {
         if (iBinder == null) {
             return null;
@@ -50,27 +50,27 @@ public final class ehd extends m35 {
         return queryLocalInterface instanceof dof ? (dof) queryLocalInterface : new dof(iBinder);
     }
 
-    @Override // fh0
-    public final ab4[] f() {
+    @Override // gh0
+    public final bb4[] f() {
         return uvd.b;
     }
 
-    @Override // fh0
+    @Override // gh0
     public final int i() {
         return 12600000;
     }
 
-    @Override // fh0
+    @Override // gh0
     public final String l() {
         return "com.google.android.gms.wallet.internal.IOwService";
     }
 
-    @Override // fh0
+    @Override // gh0
     public final String n() {
         return "com.google.android.gms.wallet.service.BIND";
     }
 
-    @Override // fh0
+    @Override // gh0
     public final boolean x() {
         return true;
     }

@@ -1,11 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class f5e {
-    public static lr2 a() {
-        lr2 lr2Var = new lr2(true);
-        lr2Var.y(null);
-        return lr2Var;
+    public static mr2 a() {
+        mr2 mr2Var = new mr2(true);
+        mr2Var.y(null);
+        return mr2Var;
     }
 }

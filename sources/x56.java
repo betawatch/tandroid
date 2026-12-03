@@ -1,35 +1,26 @@
 // default package
 
-import android.window.OnBackInvokedCallback;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import android.view.View;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class x56 implements OnBackInvokedCallback {
+public final class x56 implements View.OnAttachStateChangeListener {
     public final /* synthetic */ LaunchActivity a;
 
     public x56(LaunchActivity launchActivity) {
         this.a = launchActivity;
     }
 
-    public final void onBackInvoked() {
-        boolean P1 = ol.P1();
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
         LaunchActivity launchActivity = this.a;
-        if (P1) {
-            launchActivity.onBackPressed();
-            return;
-        }
-        if (launchActivity.d0(true)) {
-            ActionBarLayout actionBarLayout = launchActivity.p0;
-            if (actionBarLayout == null) {
-                launchActivity.onBackPressed();
-            } else if (!actionBarLayout.j1) {
-                actionBarLayout.G();
-            } else {
-                actionBarLayout.j1 = false;
-                actionBarLayout.d(false);
-            }
-        }
+        launchActivity.getWindowManager().addCrossWindowBlurEnabledListener(launchActivity.d1);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        LaunchActivity launchActivity = this.a;
+        launchActivity.getWindowManager().removeCrossWindowBlurEnabledListener(launchActivity.d1);
     }
 }

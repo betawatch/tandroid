@@ -1,67 +1,50 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class rbc extends kg4 {
-    public final /* synthetic */ acc Y;
+public final class rbc extends mc9 {
+    public final /* synthetic */ ybc f3;
+    public final /* synthetic */ bcc g3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rbc(acc accVar, int i, qbc qbcVar) {
-        super(5, i, qbcVar);
-        this.Y = accVar;
+    public rbc(bcc bccVar, Context context, ybc ybcVar) {
+        super(context, null);
+        this.g3 = bccVar;
+        this.f3 = ybcVar;
     }
 
-    @Override // kg4
-    public final boolean A1() {
-        acc accVar = this.Y;
-        return accVar.n.getAdapter() == accVar.w;
+    @Override // mc9
+    public final boolean I0(float f) {
+        return f >= ((float) (pl.M(58.0f) + this.g3.F));
     }
 
-    @Override // u86
-    public final boolean X0() {
-        return of6.a0;
+    @Override // mc9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        this.g3.G = true;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // l95, u86, zc9
-    public final int n0(int i, dj2 dj2Var, ld9 ld9Var) {
-        int i2;
-        View m;
-        acc accVar = this.Y;
-        if (accVar.O) {
-            return super.n0(i, dj2Var, ld9Var);
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return super.onInterceptTouchEvent(motionEvent) || this.f3.d(this, motionEvent);
+    }
+
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.g3.M != null) {
+            return false;
         }
-        int i3 = 0;
-        if (accVar.M != null) {
-            return 0;
-        }
-        if (accVar.N) {
-            while (true) {
-                i2 = 1;
-                if (i3 >= r()) {
-                    break;
-                }
-                qbc qbcVar = accVar.n;
-                View q = q(i3);
-                qbcVar.getClass();
-                int S = RecyclerView.S(q);
-                if (S < 1) {
-                    i2 = S;
-                    break;
-                }
-                i3++;
-            }
-            if (i2 == 0 && (m = accVar.r.m(i2)) != null && m.getTop() - i > ol.M(58.0f)) {
-                i = m.getTop() - ol.M(58.0f);
-            }
-        }
-        return super.n0(i, dj2Var, ld9Var);
+        return super.onTouchEvent(motionEvent);
     }
 
-    @Override // l95, u86, zc9
-    public final boolean x0() {
-        return false;
+    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.g3.I) {
+            return;
+        }
+        super.requestLayout();
     }
 }

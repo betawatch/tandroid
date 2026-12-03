@@ -1,7 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public interface g16 {
-    void a(int i);
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class g16 {
+    public static final /* synthetic */ g16[] a = {new g16("PUBLIC", 0), new g16("PROTECTED", 1), new g16("INTERNAL", 2), new g16("PRIVATE", 3)};
+
+    /* JADX INFO: Fake field, exist only in values array */
+    g16 EF5;
+
+    public static g16 valueOf(String str) {
+        return (g16) Enum.valueOf(g16.class, str);
+    }
+
+    public static g16[] values() {
+        return (g16[]) a.clone();
+    }
 }

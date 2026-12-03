@@ -1,18 +1,34 @@
 // default package
 
-import com.google.android.gms.cast.MediaError;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class oe1 extends df9 {
-    @Override // df9
-    public final void b(MediaError mediaError) {
-        ue4.d("Chromecast Media Error: " + mediaError);
+public final /* synthetic */ class oe1 implements rb8 {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ oe1(byte b) {
+        this.a = b;
     }
 
-    @Override // df9
-    public final void g() {
-        ue4.b("onStatusUpdated");
-        so.E();
+    @Override // rb8
+    public final void a(Status status) {
+        switch (this.a) {
+            case 0:
+                to.b.decrementAndGet();
+                break;
+            case 1:
+                to.b.decrementAndGet();
+                break;
+            case 2:
+                to.b.decrementAndGet();
+                break;
+            case 3:
+                to.b.decrementAndGet();
+                break;
+            default:
+                to.b.decrementAndGet();
+                break;
+        }
     }
 }

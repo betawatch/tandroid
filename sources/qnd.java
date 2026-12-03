@@ -5,9 +5,9 @@ import android.os.RemoteException;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qnd implements bf9 {
+public final /* synthetic */ class qnd implements cf9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ kqd b;
     public final /* synthetic */ String c;
@@ -20,7 +20,7 @@ public final /* synthetic */ class qnd implements bf9 {
         this.d = str2;
     }
 
-    @Override // bf9
+    @Override // cf9
     public final void accept(Object obj, Object obj2) {
         switch (this.a) {
             case 0:

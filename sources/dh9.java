@@ -1,35 +1,74 @@
 // default package
 
-import android.net.Uri;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class dh9 extends eh9 {
-    public final w79 f;
-    public final xt8 h;
+public final class dh9 extends fh9 implements j83 {
+    public final t4a f;
 
-    public dh9(cr4 cr4Var, is5 is5Var, w4a w4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(cr4Var, is5Var, w4aVar, arrayList, arrayList2, arrayList3);
-        Uri.parse(((uh0) is5Var.get(0)).a);
-        long j = w4aVar.e;
-        w79 w79Var = j <= 0 ? null : new w79(w4aVar.d, j, null);
-        this.f = w79Var;
-        this.h = w79Var == null ? new xt8(new w79(0L, -1L, null), (byte) 17) : null;
+    public dh9(er4 er4Var, ks5 ks5Var, t4a t4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(er4Var, ks5Var, t4aVar, arrayList, arrayList2, arrayList3);
+        this.f = t4aVar;
     }
 
-    @Override // eh9
-    public final String a() {
-        return null;
+    @Override // j83
+    public final boolean H() {
+        return this.f.j();
     }
 
-    @Override // eh9
-    public final i83 b() {
-        return this.h;
+    @Override // j83
+    public final long Q() {
+        return this.f.d;
     }
 
-    @Override // eh9
-    public final w79 c() {
-        return this.f;
+    @Override // j83
+    public final long W(long j) {
+        return this.f.e(j);
+    }
+
+    @Override // j83
+    public final long Y(long j, long j2) {
+        return this.f.c(j, j2);
+    }
+
+    @Override // j83
+    public final long f(long j) {
+        return this.f.h(j);
+    }
+
+    @Override // j83
+    public final long k(long j, long j2) {
+        return this.f.f(j, j2);
+    }
+
+    @Override // j83
+    public final long l(long j, long j2) {
+        return this.f.d(j, j2);
+    }
+
+    @Override // j83
+    public final long o(long j, long j2) {
+        t4a t4aVar = this.f;
+        if (t4aVar.f != null) {
+            return -9223372036854775807L;
+        }
+        long c = t4aVar.c(j, j2) + t4aVar.d(j, j2);
+        return (t4aVar.f(c, j) + t4aVar.h(c)) - t4aVar.i;
+    }
+
+    @Override // j83
+    public final x79 v(long j) {
+        return this.f.i(this, j);
+    }
+
+    @Override // j83
+    public final long w(long j, long j2) {
+        return this.f.g(j, j2);
+    }
+
+    @Override // fh9
+    public final j83 b() {
+        return this;
     }
 }

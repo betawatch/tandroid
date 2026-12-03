@@ -5,36 +5,36 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public abstract class j9f {
-    public static unc a(View view, wnc wncVar) {
-        unc uncVar = wncVar.b;
-        if (uncVar != null) {
-            return uncVar;
+    public static vnc a(View view, xnc xncVar) {
+        vnc vncVar = xncVar.b;
+        if (vncVar != null) {
+            return vncVar;
         }
         View rootView = view.getRootView();
         if (view == rootView) {
-            nf6.i("Cannot add OnPostDrawListener to root view");
+            pf6.i("Cannot add OnPostDrawListener to root view");
             return null;
         }
         if (!(rootView instanceof ViewGroup)) {
             return null;
         }
         ViewGroup viewGroup = (ViewGroup) rootView;
-        unc uncVar2 = (unc) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
-        if (uncVar2 == null) {
-            no4 no4Var = new no4(viewGroup.getContext());
-            unc uncVar3 = new unc(no4Var);
-            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, uncVar3);
+        vnc vncVar2 = (vnc) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
+        if (vncVar2 == null) {
+            po4 po4Var = new po4(viewGroup.getContext());
+            vnc vncVar3 = new vnc(po4Var);
+            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, vncVar3);
             if (viewGroup instanceof FrameLayout) {
-                viewGroup.addView(no4Var, new FrameLayout.LayoutParams(1, 1, 17));
+                viewGroup.addView(po4Var, new FrameLayout.LayoutParams(1, 1, 17));
             } else {
-                viewGroup.addView(no4Var, new ViewGroup.LayoutParams(1, 1));
+                viewGroup.addView(po4Var, new ViewGroup.LayoutParams(1, 1));
             }
-            uncVar2 = uncVar3;
+            vncVar2 = vncVar3;
         }
-        wncVar.b = uncVar2;
-        return uncVar2;
+        xncVar.b = vncVar2;
+        return vncVar2;
     }
 }

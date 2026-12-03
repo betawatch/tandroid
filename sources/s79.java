@@ -1,56 +1,75 @@
 // default package
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.util.Property;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class s79 extends FrameLayout {
+public class s79 extends FrameLayout {
     public final TextView a;
-    public final TextView b;
-    public final RadioButton c;
-    public byte d;
+    public final RadioButton b;
+    public boolean c;
 
-    public s79(Context context, rtb rtbVar) {
+    public s79(Context context, stb stbVar) {
         super(context);
-        this.d = (byte) 50;
-        RadioButton radioButton = new RadioButton(context);
-        this.c = radioButton;
-        radioButton.setSize(ol.M(20.0f));
-        uub.O(radioButton, wtb.D5, wtb.E5, rtbVar);
-        boolean z = of6.a0;
-        addView(radioButton, sye.d(22, 22.0f, (z ? 5 : 3) | 48, z ? 0 : 18, 14.0f, z ? 18 : 0, 0.0f));
         TextView textView = new TextView(context);
         this.a = textView;
-        uub.X(textView, wtb.j5, rtbVar);
-        np8.w(textView, 1, 16.0f, 1, 1);
+        uub.X(textView, wtb.G6, stbVar);
+        op8.w(textView, 1, 16.0f, 1, 1);
         textView.setSingleLine(true);
-        textView.setGravity((of6.a0 ? 5 : 3) | 16);
-        boolean z2 = of6.a0;
-        addView(textView, sye.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 51, 13.0f, z2 ? 51 : 21, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        uub.X(textView2, wtb.y6, rtbVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setGravity((of6.a0 ? 5 : 3) | 16);
-        textView2.setVisibility(8);
-        boolean z3 = of6.a0;
-        addView(textView2, sye.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 21 : 51, 37.0f, z3 ? 51 : 21, 0.0f));
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity((qf6.a0 ? 5 : 3) | 16);
+        addView(textView, sye.d(-1, -1.0f, (qf6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        RadioButton radioButton = new RadioButton(context);
+        this.b = radioButton;
+        radioButton.setSize(pl.M(20.0f));
+        uub.O(radioButton, wtb.g7, wtb.h7, stbVar);
+        boolean z = qf6.a0;
+        addView(radioButton, sye.d(22, 22.0f, (z ? 3 : 5) | 48, z ? 22 : 0, 14.0f, z ? 0 : 22, 0.0f));
     }
 
-    public final void a(int i, int i2) {
-        this.c.b(i, i2);
+    public final void a(boolean z, boolean z2) {
+        this.b.a(z, z2);
     }
 
-    public final void b(CharSequence charSequence, boolean z) {
-        this.a.setText(charSequence);
-        this.b.setVisibility(8);
-        this.c.a(z, false);
+    public final void b(ArrayList arrayList, boolean z) {
+        super.setEnabled(z);
+        RadioButton radioButton = this.b;
+        TextView textView = this.a;
+        if (arrayList == null) {
+            textView.setAlpha(z ? 1.0f : 0.5f);
+            radioButton.setAlpha(z ? 1.0f : 0.5f);
+        } else {
+            float[] fArr = {z ? 1.0f : 0.5f};
+            Property property = View.ALPHA;
+            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, fArr));
+            arrayList.add(ObjectAnimator.ofFloat(radioButton, (Property<RadioButton, Float>) property, z ? 1.0f : 0.5f));
+        }
+    }
+
+    public final void c(String str, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.a(z, false);
+        this.c = z2;
+        setWillNotDraw(!z2);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c) {
+            canvas.drawLine(qf6.a0 ? 0.0f : pl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qf6.a0 ? pl.M(20.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
+        }
     }
 
     @Override // android.view.View
@@ -58,23 +77,26 @@ public final class s79 extends FrameLayout {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName("android.widget.RadioButton");
         accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.c.f);
+        accessibilityNodeInfo.setChecked(this.b.f);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        int i3;
-        TextView textView = this.b;
-        if (textView.getVisibility() == 0) {
-            textView.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i) - ol.M(72.0f), TLObject.FLAG_30), i2);
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-        int M = ol.M(this.d);
-        if (textView.getVisibility() == 0) {
-            i3 = textView.getMeasuredHeight() + ol.M(4.0f);
-        } else {
-            i3 = 0;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M + i3, TLObject.FLAG_30));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(50.0f) + (this.c ? 1 : 0));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - pl.M(34.0f);
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(pl.M(22.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(22.0f), TLObject.FLAG_30));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    }
+
+    public void setRadioIcon(Drawable drawable) {
+        this.b.setIcon(drawable);
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    public s79(Context context) {
+        this(context, null);
     }
 }

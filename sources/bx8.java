@@ -1,22 +1,14 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class bx8 extends View {
-    public final /* synthetic */ int a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bx8(Context context, int i) {
-        super(context);
-        this.a = i;
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+public final class bx8 extends qt7 {
+    @Override // qt7
+    public final int a(int i) {
+        RectF rectF = ProfileActivity.a7;
+        return i;
     }
 }

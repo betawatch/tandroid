@@ -6,7 +6,7 @@ import android.util.Log;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class c8f {
     public static long a;
@@ -14,14 +14,14 @@ public abstract class c8f {
 
     public static void a(String str) {
         if (str.length() > 127) {
-            str = str.substring(0, ds7.K1);
+            str = str.substring(0, es7.K1);
         }
         Trace.beginSection(str);
     }
 
     public static boolean b() {
         if (Build.VERSION.SDK_INT >= 29) {
-            return j7c.a();
+            return k7c.a();
         }
         try {
             Method method = b;
@@ -40,7 +40,7 @@ public abstract class c8f {
             if (cause instanceof RuntimeException) {
                 throw ((RuntimeException) cause);
             }
-            jnb.h(cause);
+            knb.h(cause);
             return false;
         }
     }

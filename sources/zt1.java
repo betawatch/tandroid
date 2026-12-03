@@ -1,21 +1,35 @@
 // default package
 
 import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class zt1 extends ek5 {
-    public final /* synthetic */ bw1 X0;
+public final class zt1 extends l15 {
+    public final /* synthetic */ cw1 i1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zt1(bw1 bw1Var, Activity activity) {
-        super(activity, 3);
-        this.X0 = bw1Var;
+    public zt1(cw1 cw1Var, Activity activity, e eVar) {
+        super(activity, eVar);
+        this.i1 = cw1Var;
     }
 
-    @Override // ek5, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        setTranslationY(((-getTop()) - ol.M(120.0f)) + this.X0.R1);
+    @Override // l15
+    public final void y0() {
+        cw1 cw1Var = this.i1;
+        cw1Var.i6();
+        UndoView undoView = cw1Var.N3;
+        if (undoView == null) {
+            return;
+        }
+        undoView.j(75, 0L, null);
+        cw1Var.getMessagesController().w4(cw1Var.l6, "CONVERT_GIGAGROUP");
+    }
+
+    @Override // l15
+    public final void z0() {
+        cw1 cw1Var = this.i1;
+        cw1Var.getMessagesController().Q(cw1Var.getParentActivity(), cw1Var.e, cw1Var, new se1(this, (byte) 10));
     }
 }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public enum ugf implements ctd {
     b(0),
@@ -27,55 +27,55 @@ public enum ugf implements ctd {
     /* JADX INFO: Fake field, exist only in values array */
     EF8(101),
     /* JADX INFO: Fake field, exist only in values array */
-    EF10(ds7.m1),
+    EF10(es7.m1),
     /* JADX INFO: Fake field, exist only in values array */
-    EF12(ds7.n1),
+    EF12(es7.n1),
     /* JADX INFO: Fake field, exist only in values array */
-    EF13(ds7.o1),
+    EF13(es7.o1),
     /* JADX INFO: Fake field, exist only in values array */
-    EF0(ds7.p1),
+    EF0(es7.p1),
     /* JADX INFO: Fake field, exist only in values array */
-    EF1(ds7.q1),
+    EF1(es7.q1),
     /* JADX INFO: Fake field, exist only in values array */
-    EF2(ds7.r1),
+    EF2(es7.r1),
     /* JADX INFO: Fake field, exist only in values array */
-    EF0(ds7.s1),
+    EF0(es7.s1),
     /* JADX INFO: Fake field, exist only in values array */
-    EF1(ds7.t1),
+    EF1(es7.t1),
     /* JADX INFO: Fake field, exist only in values array */
-    EF2(ds7.u1),
+    EF2(es7.u1),
     /* JADX INFO: Fake field, exist only in values array */
-    EF0(ds7.v1),
+    EF0(es7.v1),
     /* JADX INFO: Fake field, exist only in values array */
-    EF1(ds7.w1),
+    EF1(es7.w1),
     /* JADX INFO: Fake field, exist only in values array */
-    EF0(ds7.x1),
+    EF0(es7.x1),
     /* JADX INFO: Fake field, exist only in values array */
-    EF1(ds7.y1),
+    EF1(es7.y1),
     /* JADX INFO: Fake field, exist only in values array */
-    EF0(ds7.z1),
+    EF0(es7.z1),
     /* JADX INFO: Fake field, exist only in values array */
-    EF1(ds7.A1),
-    c(ds7.e3),
-    d(ds7.f3),
+    EF1(es7.A1),
+    c(es7.e3),
+    d(es7.f3),
     e(203),
     /* JADX INFO: Fake field, exist only in values array */
-    EF1(ds7.h3),
+    EF1(es7.h3),
     /* JADX INFO: Fake field, exist only in values array */
-    EF0(ds7.i3),
+    EF0(es7.i3),
     /* JADX INFO: Fake field, exist only in values array */
-    EF1(ds7.j3),
-    f(ds7.k3),
+    EF1(es7.j3),
+    f(es7.k3),
     /* JADX INFO: Fake field, exist only in values array */
-    EF452(ds7.X4),
+    EF452(es7.X4),
     /* JADX INFO: Fake field, exist only in values array */
-    EF465(ds7.Y4),
+    EF465(es7.Y4),
     /* JADX INFO: Fake field, exist only in values array */
-    EF478(ds7.Z4),
+    EF478(es7.Z4),
     /* JADX INFO: Fake field, exist only in values array */
-    EF491(ds7.a5),
+    EF491(es7.a5),
     /* JADX INFO: Fake field, exist only in values array */
-    EF504(ds7.b5),
+    EF504(es7.b5),
     /* JADX INFO: Fake field, exist only in values array */
     EF517(400),
     /* JADX INFO: Fake field, exist only in values array */

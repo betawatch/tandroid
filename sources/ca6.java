@@ -1,146 +1,32 @@
 // default package
 
-import android.graphics.CornerPathEffect;
-import android.graphics.Path;
-import android.os.Build;
-import android.text.Layout;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public class ca6 extends gz2 {
-    public static CornerPathEffect w;
-    public static int x;
-    public Layout h;
-    public int i;
-    public float k;
-    public float l;
-    public final boolean m;
-    public int o;
-    public int p;
-    public float q;
-    public float r;
-    public float t;
-    public float v;
-    public float j = -1.0f;
-    public boolean n = true;
-    public float s = Float.MAX_VALUE;
-    public float u = Float.MAX_VALUE;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class ca6 extends cw1 {
+    public boolean Qd;
+    public final /* synthetic */ TLRPC.User Rd;
+    public final /* synthetic */ TLRPC.User[] Sd;
+    public final /* synthetic */ long Td;
 
-    public ca6(boolean z) {
-        this.m = z;
-        this.c = false;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ca6(Bundle bundle, TLRPC.User user, TLRPC.User[] userArr, long j) {
+        super(bundle);
+        this.Rd = user;
+        this.Sd = userArr;
+        this.Td = j;
     }
 
-    public static CornerPathEffect c() {
-        if (w == null || x != ol.M(5.0f)) {
-            int M = ol.M(5.0f);
-            x = M;
-            w = new CornerPathEffect(M);
-        }
-        return w;
-    }
-
-    @Override // gz2, android.graphics.Path
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        Layout layout = this.h;
-        if (layout == null) {
-            f(f, f2, f3, f4, direction);
+    @Override // cw1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.Qd) {
             return;
         }
-        try {
-            float f5 = this.l;
-            float f6 = f2 + f5;
-            float f7 = f4 + f5;
-            float f8 = this.j;
-            if (f8 == -1.0f) {
-                this.j = f6;
-            } else if (f8 != f6) {
-                this.j = f6;
-                this.i++;
-            }
-            float lineRight = layout.getLineRight(this.i);
-            float lineLeft = this.h.getLineLeft(this.i);
-            if (f < lineRight) {
-                if (f > lineLeft || f3 > lineLeft) {
-                    if (f3 > lineRight) {
-                        f3 = lineRight;
-                    }
-                    if (f < lineLeft) {
-                        f = lineLeft;
-                    }
-                    float f9 = this.k;
-                    float f10 = f + f9;
-                    float f11 = f3 + f9;
-                    if (Build.VERSION.SDK_INT < 28) {
-                        f7 -= f7 != ((float) this.h.getHeight()) ? this.h.getSpacingAdd() : 0.0f;
-                    } else if (f7 - f6 > this.p) {
-                        f7 = this.l + (f7 != ((float) this.h.getHeight()) ? this.h.getLineBottom(this.i) - this.h.getSpacingAdd() : 0.0f);
-                    }
-                    int i = this.o;
-                    if (i < 0) {
-                        f7 += i;
-                    } else if (i > 0) {
-                        f6 += i;
-                    }
-                    if (this.m) {
-                        f(f10 - (ol.M(5.0f) / 2.0f), f6, f11 + (ol.M(5.0f) / 2.0f), f7, direction);
-                    } else {
-                        f(f10, f6, f11, f7, direction);
-                    }
-                }
-            }
-        } catch (Exception unused) {
-        }
-    }
-
-    public final void d(Layout layout, int i, float f) {
-        e(layout, i, 0.0f, f);
-    }
-
-    public final void e(Layout layout, int i, float f, float f2) {
-        int lineCount;
-        if (layout == null) {
-            this.h = null;
-            this.i = 0;
-            this.j = -1.0f;
-            this.k = f;
-            this.l = f2;
-            return;
-        }
-        this.h = layout;
-        this.i = layout.getLineForOffset(i);
-        this.j = -1.0f;
-        this.k = f;
-        this.l = f2;
-        if (Build.VERSION.SDK_INT < 28 || (lineCount = layout.getLineCount()) <= 0) {
-            return;
-        }
-        int i2 = lineCount - 1;
-        this.p = layout.getLineBottom(i2) - layout.getLineTop(i2);
-    }
-
-    public final void f(float f, float f2, float f3, float f4, Path.Direction direction) {
-        float f5 = this.r;
-        float f6 = f - f5;
-        float f7 = this.q;
-        float f8 = f2 - f7;
-        float f9 = f3 + f5;
-        float f10 = f4 + f7;
-        this.s = Math.min(this.s, Math.min(f6, f9));
-        this.u = Math.min(this.u, Math.min(f8, f10));
-        this.t = Math.max(this.t, Math.max(f6, f9));
-        this.v = Math.max(this.v, Math.max(f8, f10));
-        super.addRect(f6, f8, f9, f10, direction);
-    }
-
-    @Override // gz2, android.graphics.Path
-    public final void reset() {
-        if (this.n) {
-            super.reset();
-        }
-    }
-
-    public ca6() {
-        this.c = false;
+        this.Qd = true;
+        c41.b0(this).I(R.raw.contact_check, qf6.a0(null, null, 2131751696, mhc.r(this.Rd)), pl.P2(qf6.a0(null, null, 2131751697, mhc.r(this.Sd[0])), -1, 0, new wt((Object) this, this.Td, (byte) 18), null)).j();
     }
 }

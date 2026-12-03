@@ -1,14 +1,25 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class y8c extends FrameLayout {
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+public final /* synthetic */ class y8c implements c36, b36 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ jic c;
+
+    public /* synthetic */ y8c(jic jicVar, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = jicVar;
+    }
+
+    @Override // c36
+    public final void a(String str) {
+        p9c.y0(this.a, str, this.b, this.c);
+    }
+
+    @Override // b36
+    public final void l(Exception exc) {
+        p9c.y0(this.a, "en", this.b, this.c);
     }
 }

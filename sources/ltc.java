@@ -1,10 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class ltc {
-    public int a;
-    public int b;
-    public long c;
-    public float d;
+public final class ltc extends CharacterStyle implements UpdateAppearance {
+    public final /* synthetic */ byte a;
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(otc.L3);
+                textPaint.setAlpha((int) (alpha * 1.0f));
+                break;
+            default:
+                int alpha2 = textPaint.getAlpha();
+                textPaint.setColor(ztc.b2);
+                textPaint.setAlpha(alpha2 / 2);
+                textPaint.clearShadowLayer();
+                break;
+        }
+    }
 }

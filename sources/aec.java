@@ -1,61 +1,154 @@
 // default package
 
-import android.content.Context;
-import android.util.LongSparseArray;
-import android.view.View;
-import java.util.HashMap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public abstract class aec {
-    public final int a;
+public final class aec extends w7b {
+    public final int a = ygc.t0;
+    public boolean b = false;
+    public final float[] c = new float[3];
+    public final float[] d = {0.0f, 150.0f, 300.0f};
+    public final float[] e = {0.0f, 0.0f, 0.0f};
+    public long f = 0;
+    public boolean g = false;
+    public final DecelerateInterpolator h = new DecelerateInterpolator();
+    public boolean i;
+    public final Paint j;
 
-    public aec() {
-        int i = bec.K;
-        bec.K = i + 1;
-        this.a = i;
-    }
-
-    public static void h(aec aecVar) {
-        if (bec.M == null) {
-            bec.M = new HashMap();
+    public aec(boolean z) {
+        if (z) {
+            this.j = new Paint(1);
         }
-        if (bec.L == null) {
-            bec.L = new LongSparseArray();
+    }
+
+    @Override // w7b
+    public final void b(int i) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColor(i);
         }
-        Class<?> cls = aecVar.getClass();
-        if (bec.M.containsKey(cls)) {
-            return;
+    }
+
+    @Override // w7b
+    public final void c(boolean z) {
+        this.b = z;
+    }
+
+    @Override // w7b
+    public final void d() {
+        this.f = System.currentTimeMillis();
+        this.g = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int M;
+        int i;
+        int i2 = getBounds().left;
+        if (this.b) {
+            M = pl.M(8.5f);
+            i = getBounds().top;
+        } else {
+            M = pl.M(9.3f);
+            i = getBounds().top;
         }
-        bec.M.put(cls, aecVar);
-        bec.L.put(aecVar.a, aecVar);
+        int i3 = M + i;
+        Paint paint = this.j;
+        if (paint == null) {
+            paint = wtb.c2;
+            paint.setAlpha(es7.d4);
+        }
+        float M2 = pl.M(3.0f) + i2;
+        float f = i3;
+        float[] fArr = this.c;
+        canvas.drawCircle(M2, f, fArr[0] * pl.p, paint);
+        canvas.drawCircle(pl.M(9.0f) + i2, f, fArr[1] * pl.p, paint);
+        canvas.drawCircle(pl.M(15.0f) + i2, f, fArr[2] * pl.p, paint);
+        f();
     }
 
-    public boolean c(bec becVar, bec becVar2) {
-        return becVar.J(becVar2);
+    @Override // w7b
+    public final void e() {
+        for (int i = 0; i < 3; i++) {
+            this.e[i] = 0.0f;
+            this.c[i] = 1.33f;
+        }
+        float[] fArr = this.d;
+        fArr[0] = 0.0f;
+        fArr[1] = 150.0f;
+        fArr[2] = 300.0f;
+        this.g = false;
     }
 
-    public View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
-        o5 o5Var = new o5(i, rtbVar, context);
-        o5Var.setLayoutParams(sye.c(-2.0f, -1));
-        return o5Var;
+    public final void f() {
+        if (this.g) {
+            if (es7.f(this.a).g() && !this.i) {
+                pl.f3(new byb(this, (byte) 12), 100L);
+                return;
+            }
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.f;
+            this.f = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            for (int i = 0; i < 3; i++) {
+                float[] fArr = this.e;
+                float f = fArr[i] + j;
+                fArr[i] = f;
+                float[] fArr2 = this.d;
+                float f2 = f - fArr2[i];
+                float[] fArr3 = this.c;
+                if (f2 > 0.0f) {
+                    DecelerateInterpolator decelerateInterpolator = this.h;
+                    if (f2 <= 320.0f) {
+                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
+                    } else if (f2 <= 640.0f) {
+                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
+                    } else if (f2 >= 800.0f) {
+                        fArr[i] = 0.0f;
+                        fArr2[i] = 0.0f;
+                        fArr3[i] = 1.33f;
+                    } else {
+                        fArr3[i] = 1.33f;
+                    }
+                } else {
+                    fArr3[i] = 1.33f;
+                }
+            }
+            a();
+        }
     }
 
-    public boolean e(bec becVar, bec becVar2) {
-        return becVar.K(becVar2);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return pl.M(18.0f);
     }
 
-    public boolean f() {
-        return !(this instanceof hp9);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return pl.M(18.0f);
     }
 
-    public boolean g() {
-        return this instanceof e32;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public void a(lc9 lc9Var, View view, bec becVar) {
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColorFilter(colorFilter);
+        }
     }
 
-    public void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

@@ -1,300 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Outline;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import androidx.appcompat.widget.ActionBarContainer;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class dk5 extends Drawable {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class dk5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final Object b;
+    public final /* synthetic */ hk5 b;
 
-    public dk5(Context context) {
-        this.a = (byte) 3;
-        this.b = new Drawable[]{r4, context.getResources().getDrawable(R.drawable.verified_check).mutate()};
-        Drawable e = z00.e(context, R.drawable.verified_area);
-        e.setColorFilter(new PorterDuffColorFilter(-9063442, PorterDuff.Mode.MULTIPLY));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                canvas.save();
-                ek5 ek5Var = (ek5) obj;
-                canvas.drawPath(ek5Var.F0, ek5Var.c0);
-                canvas.restore();
-                break;
-            case 1:
-                ActionBarContainer actionBarContainer = (ActionBarContainer) obj;
-                if (actionBarContainer.h) {
-                    Drawable drawable = actionBarContainer.f;
-                    if (drawable != null) {
-                        drawable.draw(canvas);
-                        break;
-                    }
-                } else {
-                    Drawable drawable2 = actionBarContainer.d;
-                    if (drawable2 != null) {
-                        drawable2.draw(canvas);
-                    }
-                    Drawable drawable3 = actionBarContainer.e;
-                    if (drawable3 != null && actionBarContainer.n) {
-                        drawable3.draw(canvas);
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                canvas.save();
-                canvas.translate(0.0f, ol.M(1.0f));
-                ux0 ux0Var = (ux0) obj;
-                ux0Var.N0.setBounds(getBounds());
-                ux0Var.N0.draw(canvas);
-                canvas.restore();
-                break;
-            case 3:
-                Drawable[] drawableArr = (Drawable[]) obj;
-                for (int i = 0; i < drawableArr.length; i++) {
-                    drawableArr[i].setBounds(getBounds());
-                    drawableArr[i].draw(canvas);
-                }
-                break;
-            case 4:
-                fq8 fq8Var = (fq8) obj;
-                Rect bounds = getBounds();
-                fq8Var.d(bounds.left, 0.0f, bounds.top, bounds.right, 0.0f, bounds.bottom);
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), Math.min(getBounds().width(), getBounds().height()) / 2.0f, fq8Var.f);
-                break;
-            case 5:
-                canvas.save();
-                ox3 ox3Var = (ox3) obj;
-                if (ox3Var.getBounds() != null) {
-                    canvas.scale(0.8333333f, 0.8333333f, ox3Var.getBounds().centerX(), ox3Var.getBounds().centerY());
-                }
-                ox3Var.draw(canvas);
-                canvas.restore();
-                break;
-            case 6:
-                canvas.save();
-                canvas.translate(getBounds().left, getBounds().top);
-                ((chb) obj).draw(canvas);
-                canvas.restore();
-                break;
-            case 7:
-                ImageReceiver imageReceiver = (ImageReceiver) obj;
-                imageReceiver.j0(getBounds());
-                imageReceiver.h(canvas, null);
-                break;
-            default:
-                ((mqb) obj).c(getBounds().centerX() - (((mqb) obj).c / 2.0f), getBounds().centerY(), 1.0f, wtb.w0(null, wtb.G6, false), canvas);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 2:
-                return ol.M(20.0f);
-            case 3:
-                return ((Drawable[]) this.b)[0].getIntrinsicHeight();
-            case 4:
-            case 5:
-            default:
-                return super.getIntrinsicHeight();
-            case 6:
-                return ((chb) this.b).getHeight();
-            case 7:
-                return ol.M(30.0f);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 2:
-                return ol.M(20.0f);
-            case 3:
-                return ((Drawable[]) this.b)[0].getIntrinsicWidth();
-            case 4:
-            case 5:
-            default:
-                return super.getIntrinsicWidth();
-            case 6:
-                return ((chb) this.b).getWidth();
-            case 7:
-                return ol.M(30.0f);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            case 1:
-                return 0;
-            case 2:
-            case 3:
-            case 4:
-                return -2;
-            case 5:
-                return ((ox3) this.b).getOpacity();
-            case 6:
-            case 7:
-            default:
-                return -2;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void getOutline(Outline outline) {
-        switch (this.a) {
-            case 1:
-                ActionBarContainer actionBarContainer = (ActionBarContainer) this.b;
-                if (!actionBarContainer.h) {
-                    Drawable drawable = actionBarContainer.d;
-                    if (drawable != null) {
-                        drawable.getOutline(outline);
-                        break;
-                    }
-                } else if (actionBarContainer.f != null) {
-                    actionBarContainer.d.getOutline(outline);
-                    break;
-                }
-                break;
-            default:
-                super.getOutline(outline);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 2:
-                ((ux0) obj).N0.setAlpha(i);
-                break;
-            case 3:
-                int i2 = 0;
-                while (true) {
-                    Drawable[] drawableArr = (Drawable[]) obj;
-                    if (i2 >= drawableArr.length) {
-                        break;
-                    } else {
-                        drawableArr[i2].setAlpha(i);
-                        i2++;
-                    }
-                }
-            case 5:
-                ((ox3) obj).setAlpha(i);
-                break;
-            case 7:
-                ((ImageReceiver) obj).setAlpha(i / 255.0f);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(Rect rect) {
-        switch (this.a) {
-            case 5:
-                ((ox3) this.b).setBounds(rect);
-                break;
-            default:
-                super.setBounds(rect);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 2:
-                ((ux0) obj).N0.setColorFilter(colorFilter);
-                break;
-            case 5:
-                ((ox3) obj).setColorFilter(colorFilter);
-                break;
-            case 7:
-                ((ImageReceiver) obj).p1 = colorFilter;
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 5:
-                ((ox3) this.b).setBounds(i, i2, i3, i4);
-                break;
-            default:
-                super.setBounds(i, i2, i3, i4);
-                break;
-        }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(int i) {
-    }
-
-    private final void d(int i) {
-    }
-
-    private final void e(int i) {
-    }
-
-    private final void f(ColorFilter colorFilter) {
-    }
-
-    private final void g(ColorFilter colorFilter) {
-    }
-
-    private final void h(ColorFilter colorFilter) {
-    }
-
-    private final void i(ColorFilter colorFilter) {
-    }
-
-    private final void j(ColorFilter colorFilter) {
-    }
-
-    private final void k(ColorFilter colorFilter) {
-    }
-
-    public dk5(ActionBarContainer actionBarContainer) {
-        this.a = (byte) 1;
-        this.b = actionBarContainer;
-    }
-
-    public /* synthetic */ dk5(Object obj, byte b) {
+    public /* synthetic */ dk5(hk5 hk5Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = hk5Var;
     }
 
-    public dk5(String str) {
-        this.a = (byte) 8;
-        this.b = new mqb(str.substring(0, !str.isEmpty() ? 1 : 0), 14.0f, ol.o());
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        hk5 hk5Var = this.b;
+        switch (b) {
+            case 0:
+                hk5Var.d = null;
+                sc5 sc5Var = new sc5(this, (byte) 10);
+                hk5Var.e = sc5Var;
+                pl.f3(sc5Var, hk5Var.w);
+                break;
+            default:
+                hk5Var.setVisibility(4);
+                hk5Var.c = null;
+                hk5Var.d = null;
+                break;
+        }
     }
 }

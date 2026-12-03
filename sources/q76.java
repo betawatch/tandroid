@@ -1,132 +1,254 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q76 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i86 b;
+public final class q76 extends View {
+    public final /* synthetic */ LimitPreviewView E;
+    Path a;
+    public final CornerPathEffect b;
+    public final TextPaint c;
+    public StaticLayout d;
+    public float e;
+    public SpannableStringBuilder f;
+    public final ArrayList h;
+    public StaticLayout n;
+    public boolean r;
+    public float s;
+    public boolean w;
+    public final Paint x;
+    public final Paint y;
 
-    public /* synthetic */ q76(i86 i86Var, byte b) {
-        this.a = b;
-        this.b = i86Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q76(LimitPreviewView limitPreviewView, Context context) {
+        super(context);
+        this.E = limitPreviewView;
+        this.a = new Path();
+        this.b = new CornerPathEffect(pl.M(6.0f));
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.h = new ArrayList();
+        Paint paint = new Paint();
+        this.x = paint;
+        Paint paint2 = new Paint();
+        this.y = paint2;
+        textPaint.setTypeface(pl.o());
+        textPaint.setTextSize(pl.M(22.0f));
+        textPaint.setColor(-1);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.OVERLAY));
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        i86 i86Var = this.b;
-        switch (b) {
-            case 0:
-                ol.g(i86Var.W0());
-                i86Var.dismiss();
-                break;
-            case 1:
-                w76 w76Var = i86Var.v2;
-                if (!w76Var.r) {
-                    w76Var.w.performClick();
-                    break;
-                } else {
-                    w76Var.h.performClick();
+    public final void a() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.h;
+            if (i >= arrayList.size()) {
+                arrayList.clear();
+                this.r = false;
+                invalidate();
+                return;
+            } else if (((p76) arrayList.get(i)).f != null) {
+                return;
+            } else {
+                i++;
+            }
+        }
+    }
+
+    public final void b() {
+        int measuredHeight = getMeasuredHeight() - pl.M(8.0f);
+        float measuredWidth = getMeasuredWidth() * this.s;
+        float i = Utilities.i(pl.M(8.0f) + measuredWidth, getMeasuredWidth(), 0.0f);
+        float i2 = Utilities.i(pl.M(10.0f) + measuredWidth, getMeasuredWidth(), pl.M(24.0f));
+        float i3 = Utilities.i(measuredWidth - pl.M(this.s >= 0.7f ? 24.0f : 10.0f), getMeasuredWidth(), 0.0f);
+        float i4 = Utilities.i(measuredWidth - pl.M(8.0f), getMeasuredWidth(), 0.0f);
+        this.a.rewind();
+        float f = measuredHeight;
+        float f2 = f - (f / 2.0f);
+        this.a.moveTo(i3, f2 - pl.M(2.0f));
+        this.a.lineTo(i3, f);
+        this.a.lineTo(i4, f);
+        this.a.lineTo(measuredWidth, pl.M(8.0f) + measuredHeight);
+        if (this.s < 0.7f) {
+            this.a.lineTo(i, f);
+        }
+        this.a.lineTo(i2, f);
+        this.a.lineTo(i2, f2 - pl.M(2.0f));
+        this.a.close();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float globalXOffset;
+        float globalXOffset2;
+        int measuredHeight = getMeasuredHeight() - pl.M(8.0f);
+        LimitPreviewView limitPreviewView = this.E;
+        Paint paint = limitPreviewView.L;
+        if (limitPreviewView.K) {
+            measuredHeight = getMeasuredHeight();
+            hq8 d = hq8.d();
+            int measuredWidth = limitPreviewView.getMeasuredWidth();
+            int measuredHeight2 = limitPreviewView.getMeasuredHeight();
+            globalXOffset2 = limitPreviewView.getGlobalXOffset();
+            d.f(globalXOffset2 - getX(), -getTop(), measuredWidth, measuredHeight2);
+            RectF rectF = pl.P;
+            rectF.set(0.0f, pl.M(3.0f), getMeasuredWidth(), measuredHeight - pl.M(3.0f));
+            float f = measuredHeight / 2.0f;
+            hq8 d2 = hq8.d();
+            Paint paint2 = d2.c;
+            if (paint2 == null) {
+                paint2 = new Paint(1);
+                d2.c = paint2;
+            }
+            paint2.setColor(wtb.w0(null, wtb.Fi, false));
+            canvas.drawRoundRect(rectF, f, f, d2.c);
+        } else {
+            if (this.w) {
+                this.w = false;
+                b();
+            }
+            hq8 d3 = hq8.d();
+            int measuredWidth2 = limitPreviewView.getMeasuredWidth();
+            int measuredHeight3 = limitPreviewView.getMeasuredHeight();
+            globalXOffset = limitPreviewView.getGlobalXOffset();
+            d3.f(globalXOffset - getX(), -getTop(), measuredWidth2, measuredHeight3);
+            RectF rectF2 = pl.P;
+            float f2 = measuredHeight;
+            rectF2.set(0.0f, 0.0f, getMeasuredWidth(), f2);
+            float f3 = f2 / 2.0f;
+            boolean z = limitPreviewView.S;
+            TextPaint textPaint = this.c;
+            canvas.drawRoundRect(rectF2, f3, f3, z ? paint : limitPreviewView.e() ? textPaint : hq8.d().e());
+            Paint e = hq8.d().e();
+            CornerPathEffect cornerPathEffect = this.b;
+            e.setPathEffect(cornerPathEffect);
+            if (limitPreviewView.e()) {
+                textPaint.setPathEffect(cornerPathEffect);
+            }
+            Path path = this.a;
+            if (!limitPreviewView.S) {
+                paint = limitPreviewView.e() ? textPaint : hq8.d().e();
+            }
+            canvas.drawPath(path, paint);
+            hq8.d().e().setPathEffect(null);
+            if (limitPreviewView.e()) {
+                textPaint.setPathEffect(null);
+            }
+            if (limitPreviewView.e0) {
+                invalidate();
+            }
+        }
+        int i = measuredHeight;
+        if (limitPreviewView.e()) {
+            canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.x, 31);
+        }
+        float measuredWidth3 = (getMeasuredWidth() - this.e) / 2.0f;
+        float height = (i - this.d.getHeight()) / 2.0f;
+        if (this.r) {
+            canvas.save();
+            canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight() - pl.M(8.0f));
+            if (this.n != null) {
+                canvas.save();
+                canvas.translate(measuredWidth3, height);
+                this.n.draw(canvas);
+                canvas.restore();
+            }
+            int i2 = 0;
+            while (true) {
+                ArrayList arrayList = this.h;
+                if (i2 >= arrayList.size()) {
                     break;
                 }
-            case 2:
-                w76 w76Var2 = i86Var.v2;
-                if (!w76Var2.r) {
-                    w76Var2.w.performClick();
-                    break;
+                p76 p76Var = (p76) arrayList.get(i2);
+                canvas.save();
+                boolean z2 = p76Var.a;
+                ArrayList arrayList2 = p76Var.b;
+                if (z2) {
+                    canvas.translate(p76Var.e + measuredWidth3, ((i * p76Var.c) + height) - ((1 - arrayList2.size()) * i));
+                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                        canvas.translate(0.0f, -i);
+                        ((StaticLayout) arrayList2.get(i3)).draw(canvas);
+                    }
                 } else {
-                    w76Var2.h.performClick();
-                    break;
-                }
-            default:
-                i86 i86Var2 = this.b;
-                int i = i86Var2.Y1;
-                HashSet hashSet = i86Var2.p2;
-                byte b2 = 1;
-                if (!i86Var2.a2) {
-                    if (i == 19 || i == 32 || i86Var2.e1()) {
-                        xh1 xh1Var = i86Var2.T1;
-                        if (!xh1Var.a) {
-                            if (!xh1Var.d || !lo0.k() || i86Var2.T1.m) {
-                                i86Var2.dismiss();
-                                break;
-                            } else {
-                                vn0.i(i86Var2.R1, i86Var2);
-                                break;
-                            }
-                        } else {
-                            i86Var2.v2.w.callOnClick();
-                            xh1 xh1Var2 = i86Var2.T1;
-                            if (xh1Var2.d && xh1Var2.l) {
-                                ol.e3(new s76(i86Var2, b2), xh1Var2.e ? 300L : 0L);
-                                break;
-                            }
+                    boolean z3 = p76Var.d;
+                    float f4 = p76Var.e;
+                    float f5 = p76Var.c;
+                    float f6 = f4 + measuredWidth3;
+                    if (z3) {
+                        canvas.translate(f6, (height - ((i * 10) * f5)) + ((10 - arrayList2.size()) * i));
+                        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+                            canvas.translate(0.0f, i);
+                            ((StaticLayout) arrayList2.get(i4)).draw(canvas);
+                        }
+                    } else {
+                        canvas.translate(f6, (((i * 10) * f5) + height) - ((10 - arrayList2.size()) * i));
+                        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                            canvas.translate(0.0f, -i);
+                            ((StaticLayout) arrayList2.get(i5)).draw(canvas);
                         }
                     }
-                } else {
-                    e eVar = i86Var2.B2;
-                    if (eVar != null) {
-                        yg0 yg0Var = new yg0();
-                        yg0Var.a = true;
-                        eVar.showAsSheet(new PremiumPreviewFragment(0, "invite_privacy"), yg0Var);
-                    }
                 }
-                if (i != 11 && i != 34) {
-                    if (!hashSet.isEmpty()) {
-                        if (i != 2) {
-                            if (i == 5) {
-                                TLRPC.User X1 = yg7.s1(i86Var2.a).X1(Long.valueOf(xgc.h(i86Var2.a).e()));
-                                ArrayList arrayList = new ArrayList();
-                                Iterator it = hashSet.iterator();
-                                while (it.hasNext()) {
-                                    arrayList.add((TLRPC.Chat) it.next());
-                                }
-                                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, i86Var2.H0, i86Var2.getContext());
-                                String G = of6.G(arrayList.size(), "LeaveCommunities", new Object[0]);
-                                pd pdVar = alertDialog$Builder.a;
-                                pdVar.S = G;
-                                if (arrayList.size() == 1) {
-                                    pdVar.U = ol.T2(of6.a0("ChannelLeaveAlertWithName", null, 2131752353, ((TLRPC.Chat) arrayList.get(0)).title));
-                                } else {
-                                    pdVar.U = ol.T2(of6.a0("ChatsLeaveAlert", null, 2131752133, new Object[0]));
-                                }
-                                alertDialog$Builder.g(of6.M0(2131752562, null), null);
-                                alertDialog$Builder.j(of6.M0(2131743002, null), new bw2(i86Var2, arrayList, X1, false, (byte) 15));
-                                pdVar.show();
-                                TextView textView = (TextView) pdVar.c(-1);
-                                if (textView != null) {
-                                    uub.X(textView, wtb.q7, i86Var2.H0);
-                                    break;
-                                }
-                            }
-                        } else {
-                            ArrayList arrayList2 = new ArrayList();
-                            Iterator it2 = hashSet.iterator();
-                            while (it2.hasNext()) {
-                                i86Var2.Z1.add((TLRPC.Chat) it2.next());
-                            }
-                            i86Var2.j1(arrayList2);
-                            break;
-                        }
-                    }
-                } else if (!hashSet.isEmpty()) {
-                    i86Var2.k1(null);
-                    break;
-                } else {
-                    i86Var2.dismiss();
-                    break;
-                }
-                break;
+                canvas.restore();
+                i2++;
+            }
+            canvas.restore();
+        } else if (this.d != null) {
+            canvas.save();
+            canvas.translate(measuredWidth3, height);
+            this.d.draw(canvas);
+            canvas.restore();
+        }
+        if (limitPreviewView.e()) {
+            canvas.restore();
+            canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.y, 31);
+            canvas.drawRect(pl.M(12.0f), pl.M(10.0f), getMeasuredWidth() - pl.M(12.0f), getMeasuredHeight() - pl.M(10.0f), ((jp0) ((bh0) limitPreviewView.f0).b).v0(getX(), getY()));
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        SpannableStringBuilder spannableStringBuilder = this.f;
+        TextPaint textPaint = this.c;
+        this.e = gk5.h(spannableStringBuilder, textPaint);
+        this.d = new StaticLayout(this.f, textPaint, pl.M(12.0f) + ((int) this.e), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.e = 0.0f;
+        int i3 = 0;
+        while (true) {
+            int lineCount = this.d.getLineCount();
+            float f = this.e;
+            if (i3 >= lineCount) {
+                setMeasuredDimension((int) (f + getPaddingRight() + getPaddingLeft()), pl.M(8.0f) + pl.M(44.0f));
+                b();
+                return;
+            }
+            this.e = Math.max(f, this.d.getLineWidth(i3));
+            i3++;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        if (f != getTranslationX()) {
+            super.setTranslationX(f);
+            invalidate();
         }
     }
 }

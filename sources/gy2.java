@@ -1,67 +1,26 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class gy2 implements View.OnClickListener {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ ky2 c;
+public final class gy2 extends m8 {
+    public final /* synthetic */ ly2 o;
 
-    public gy2(ky2 ky2Var, ArrayList arrayList, boolean z) {
-        this.c = ky2Var;
-        this.a = arrayList;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gy2(ly2 ly2Var, ViewGroup viewGroup) {
+        super(viewGroup, -2, -2);
+        this.o = ly2Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        oy2 oy2Var = this.c.a;
-        if (oy2Var.w != null) {
-            int intValue = ((Integer) view.getTag()).intValue();
-            ArrayList arrayList = this.a;
-            if (((Integer) arrayList.get(intValue)).intValue() == 0 || ((Integer) arrayList.get(intValue)).intValue() == 6) {
-                my2 my2Var = oy2Var.l;
-                if (my2Var != null) {
-                    TLRPC.Document document = oy2Var.W;
-                    String str = oy2Var.Y;
-                    boolean z = true;
-                    Object obj = oy2Var.b0;
-                    if (((Integer) arrayList.get(intValue)).intValue() != 0) {
-                        z = false;
-                    }
-                    my2Var.k(document, str, obj, z, 0, 0);
-                }
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 1) {
-                my2 my2Var2 = oy2Var.l;
-                if (my2Var2 != null) {
-                    my2Var2.Q(oy2Var.a0, oy2Var.i);
-                }
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
-                gw6.d0(oy2Var.r).d(2, oy2Var.b0, oy2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
-                TLRPC.Document document2 = oy2Var.W;
-                Object obj2 = oy2Var.b0;
-                String str2 = oy2Var.Y;
-                my2 my2Var3 = oy2Var.l;
-                if (my2Var3 == null) {
-                    return;
-                } else {
-                    qj.J(oy2Var.w, my2Var3.a(), new au((Object) my2Var3, (Object) document2, obj2, str2, (byte) 8));
-                }
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 4) {
-                gw6.d0(oy2Var.r).d(0, oy2Var.b0, oy2Var.W, (int) (System.currentTimeMillis() / 1000), true);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 5) {
-                oy2Var.l.K(oy2Var.X);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 7) {
-                oy2Var.l.m(oy2Var.W);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 8) {
-                oy2Var.l.C(oy2Var.W);
-            }
-            oy2Var.d();
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        py2 py2Var = this.o.a;
+        py2Var.k = null;
+        py2Var.K = false;
+        if (py2Var.R) {
+            py2Var.b();
         }
     }
 }

@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class u6e implements wv7 {
+public final class u6e implements xv7 {
     public static final u6e a = new u6e();
-    public static final kd4 b = new kd4("errorCode", z00.n(ttb.q(tvd.class, new lud(1))));
-    public static final kd4 c = new kd4("isColdCall", z00.n(ttb.q(tvd.class, new lud(2))));
-    public static final kd4 d = new kd4("imageInfo", z00.n(ttb.q(tvd.class, new lud(3))));
-    public static final kd4 e = new kd4("detectorOptions", z00.n(ttb.q(tvd.class, new lud(4))));
+    public static final ld4 b = new ld4("errorCode", a10.n(zzb.q(tvd.class, new lud(1))));
+    public static final ld4 c = new ld4("isColdCall", a10.n(zzb.q(tvd.class, new lud(2))));
+    public static final ld4 d = new ld4("imageInfo", a10.n(zzb.q(tvd.class, new lud(3))));
+    public static final ld4 e = new ld4("detectorOptions", a10.n(zzb.q(tvd.class, new lud(4))));
 
-    @Override // o54
+    @Override // p54
     public final void a(Object obj, Object obj2) {
         k0e k0eVar = (k0e) obj;
-        xv7 xv7Var = (xv7) obj2;
-        xv7Var.a(b, k0eVar.a);
-        xv7Var.a(c, k0eVar.b);
-        xv7Var.a(d, null);
-        xv7Var.a(e, k0eVar.c);
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, k0eVar.a);
+        yv7Var.a(c, k0eVar.b);
+        yv7Var.a(d, null);
+        yv7Var.a(e, k0eVar.c);
     }
 }

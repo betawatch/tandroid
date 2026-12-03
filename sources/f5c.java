@@ -1,35 +1,67 @@
 // default package
 
-import android.os.Build;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class f5c extends ed9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q5c b;
+public final class f5c extends zd3 {
+    public Runnable F;
+    public int G;
+    public final /* synthetic */ r5c H;
 
-    public /* synthetic */ f5c(q5c q5cVar, byte b) {
-        this.a = b;
-        this.b = q5cVar;
+    public f5c(r5c r5cVar) {
+        this.H = r5cVar;
     }
 
-    @Override // ed9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        us3 us3Var;
-        byte b = this.a;
-        q5c q5cVar = this.b;
-        switch (b) {
-            case 0:
-                q5cVar.z0();
-                break;
-            default:
-                if (Build.VERSION.SDK_INT >= 31 && (us3Var = q5cVar.i1) != null) {
-                    us3Var.f(i, i2);
-                    q5cVar.y0();
-                    break;
-                }
-                break;
+    @Override // zd3
+    public final void F() {
+        if (this.G == -1) {
+            this.G = this.H.getNotificationCenter().p(null, this.G, false);
+            Runnable runnable = this.F;
+            if (runnable != null) {
+                pl.r(runnable);
+                this.F = null;
+            }
+        }
+    }
+
+    @Override // zd3
+    public final void N() {
+        Runnable runnable = this.F;
+        if (runnable != null) {
+            pl.r(runnable);
+            this.F = null;
+        }
+        e5c e5cVar = new e5c(this, (byte) 0);
+        this.F = e5cVar;
+        pl.e3(e5cVar);
+    }
+
+    @Override // zd3, xc9
+    public final void g() {
+        super.g();
+        Runnable runnable = this.F;
+        if (runnable != null) {
+            pl.r(runnable);
+        }
+        e5c e5cVar = new e5c(this, (byte) 1);
+        this.F = e5cVar;
+        pl.e3(e5cVar);
+    }
+
+    @Override // zd3
+    public final void z(pd9 pd9Var) {
+        r5c r5cVar = this.H;
+        o5c o5cVar = r5cVar.d1;
+        if (o5cVar == pd9Var.a) {
+            o5cVar.setTranslationX(0.0f);
+            w4c w4cVar = r5cVar.P;
+            if (w4cVar != null) {
+                w4cVar.G.clear();
+            }
+            o5c o5cVar2 = r5cVar.d1;
+            if (op8.A(o5cVar2)) {
+                o5cVar2.setTopicIcon(o5cVar2.d5);
+            }
+            r5cVar.d1 = null;
         }
     }
 }

@@ -1,23 +1,36 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class w14 extends f44 {
-    public final /* synthetic */ r44 I;
+public final class w14 extends zc9 {
+    public final /* synthetic */ s44 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w14(r44 r44Var, Context context) {
-        super(r44Var, context, 2);
-        this.I = r44Var;
+    public w14(s44 s44Var) {
+        this.a = s44Var;
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            this.I.h0.invalidate();
+    @Override // zc9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
+        int S = RecyclerView.S(view);
+        s44 s44Var = this.a;
+        sc9 adapter = s44Var.i0.getAdapter();
+        x34 x34Var = s44Var.o0;
+        if (adapter == x34Var && S == x34Var.J) {
+            rect.set(0, 0, 0, 0);
+            return;
         }
+        if (S == 0) {
+            x34Var.getClass();
+        }
+        rect.left = 0;
+        rect.bottom = 0;
+        rect.top = pl.M(2.0f);
+        y34 y34Var = s44Var.j0;
+        x34Var.getClass();
+        rect.right = y34Var.C1(S) ? 0 : pl.M(2.0f);
     }
 }

@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class CastDevice extends c4 implements ReflectedParcelable {
     public static final Parcelable.Creator<CastDevice> CREATOR = new kbf((byte) 21);
@@ -108,15 +108,15 @@ public class CastDevice extends c4 implements ReflectedParcelable {
         if (str3 == null) {
             return str2 == null;
         }
-        if (!qe1.d(str3, str2) || !qe1.d(this.c, castDevice.c) || !qe1.d(this.e, castDevice.e) || !qe1.d(this.d, castDevice.d)) {
+        if (!re1.d(str3, str2) || !re1.d(this.c, castDevice.c) || !re1.d(this.e, castDevice.e) || !re1.d(this.d, castDevice.d)) {
             return false;
         }
         String str4 = this.f;
-        if (!qe1.d(str4, str) || (i = this.h) != i2 || !qe1.d(this.n, castDevice.n) || this.r != castDevice.r || this.s != castDevice.s || !qe1.d(this.w, castDevice.w) || !qe1.d(Integer.valueOf(this.y), Integer.valueOf(castDevice.y)) || !qe1.d(this.E, castDevice.E) || !qe1.d(this.x, castDevice.x) || !qe1.d(str4, str) || i != i2) {
+        if (!re1.d(str4, str) || (i = this.h) != i2 || !re1.d(this.n, castDevice.n) || this.r != castDevice.r || this.s != castDevice.s || !re1.d(this.w, castDevice.w) || !re1.d(Integer.valueOf(this.y), Integer.valueOf(castDevice.y)) || !re1.d(this.E, castDevice.E) || !re1.d(this.x, castDevice.x) || !re1.d(str4, str) || i != i2) {
             return false;
         }
         byte[] bArr2 = this.F;
-        return ((bArr2 == null && bArr == null) || Arrays.equals(bArr2, bArr)) && qe1.d(this.G, castDevice.G) && this.H == castDevice.H && qe1.d(d(), castDevice.d());
+        return ((bArr2 == null && bArr == null) || Arrays.equals(bArr2, bArr)) && re1.d(this.G, castDevice.G) && this.H == castDevice.H && re1.d(d(), castDevice.d());
     }
 
     public final int hashCode() {
@@ -134,7 +134,7 @@ public class CastDevice extends c4 implements ReflectedParcelable {
             int length = str.length();
             str = length <= 2 ? length == 2 ? "xx" : "x" : String.format(locale, "%c%d%c", Character.valueOf(str.charAt(0)), Integer.valueOf(length - 2), Character.valueOf(str.charAt(length - 1)));
         }
-        return z00.j("\"", str, "\" (", this.a, ")");
+        return a10.j("\"", str, "\" (", this.a, ")");
     }
 
     @Override // android.os.Parcelable

@@ -3,15 +3,15 @@
 import android.opengl.EGL14;
 import android.opengl.EGLDisplay;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class jue {
     public static void a(String str, boolean z) {
         if (z) {
             return;
         }
-        gs5 gs5Var = is5.b;
-        throw new o15(str, se9.e);
+        is5 is5Var = ks5.b;
+        throw new q15(str, te9.e);
     }
 
     public static boolean b(String str) {
@@ -23,6 +23,6 @@ public abstract class jue {
             String eglQueryString = EGL14.eglQueryString(eglGetDisplay, 12373);
             return eglQueryString != null && eglQueryString.contains(str);
         }
-        throw new o15("Error in getDefaultEglDisplay, error code: 0x" + Integer.toHexString(eglGetError), is5.u(Integer.valueOf(eglGetError)));
+        throw new q15("Error in getDefaultEglDisplay, error code: 0x" + Integer.toHexString(eglGetError), ks5.u(Integer.valueOf(eglGetError)));
     }
 }

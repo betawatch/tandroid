@@ -1,29 +1,51 @@
 // default package
 
-import j$.util.Objects;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class d03 {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
+public final class d03 extends ReplacementSpan {
+    public final /* synthetic */ byte a;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && d03.class == obj.getClass()) {
-            d03 d03Var = (d03) obj;
-            if (Objects.equals(this.a, d03Var.a) && Objects.equals(this.c, d03Var.c)) {
-                return true;
-            }
-        }
-        return false;
+    public /* synthetic */ d03(byte b) {
+        this.a = b;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.c);
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return pl.M(16.0f);
+            case 1:
+                return (int) paint.measureText(charSequence, i, i2);
+            case 2:
+                return pl.M(12.0f);
+            case 3:
+                return pl.M(12.0f);
+            default:
+                return pl.M(16.0f);
+        }
+    }
+
+    private final void a(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void b(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void c(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void d(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void e(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

@@ -1,191 +1,61 @@
 // default package
 
-import android.graphics.Matrix;
 import android.graphics.SurfaceTexture;
-import android.os.HandlerThread;
-import java.util.ArrayList;
-import java.util.Iterator;
-import org.webrtc.EglBase;
-import org.webrtc.GlTextureFrameBuffer;
-import org.webrtc.Logging;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import android.opengl.EGL14;
+import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class spc implements VideoSink {
-    public VideoFrame E;
-    public final Object F;
-    public float G;
-    public boolean H;
-    public int I;
-    public final GlTextureFrameBuffer J;
-    public final rpc K;
-    public final rpc L;
-    public boolean a;
-    public final String b;
-    public final Object c;
-    public d1 d;
-    public final ArrayList e;
-    public final Object f;
-    public long h;
-    public long n;
-    public opc r;
-    public final psc s;
-    public qqc w;
-    public final Matrix x;
-    public final Object y;
+public final class spc implements Runnable {
+    public SurfaceTexture a;
+    public final boolean b;
+    public final /* synthetic */ tpc c;
 
-    public spc(String str) {
-        psc pscVar = new psc();
-        this.c = new Object();
-        this.e = new ArrayList();
-        this.f = new Object();
-        this.x = new Matrix();
-        this.y = new Object();
-        this.F = new Object();
-        this.J = new GlTextureFrameBuffer(6408);
-        this.K = new rpc(this, false);
-        this.L = new rpc(this, true);
-        this.b = str;
-        this.s = pscVar;
+    public spc(tpc tpcVar, boolean z) {
+        this.c = tpcVar;
+        this.b = z;
     }
 
-    public final void a(SurfaceTexture surfaceTexture, boolean z) {
-        if (!z) {
-            this.K.a(surfaceTexture);
-            e(this.K);
-            return;
-        }
-        this.L.a(surfaceTexture);
-        synchronized (this.c) {
-            d1 d1Var = this.d;
-            if (d1Var != null) {
-                d1Var.post(this.L);
-            } else {
-                ue4.b("can't create background surface. render thread is null");
-            }
-        }
+    public final synchronized void a(SurfaceTexture surfaceTexture) {
+        this.a = surfaceTexture;
     }
 
-    public final void b(EglBase.Context context, int[] iArr, qqc qqcVar) {
-        synchronized (this.c) {
-            if (this.d != null) {
-                throw new IllegalStateException(this.b + "Already initialized");
-            }
-            c("Initializing VoIPEglRenderer");
-            this.w = qqcVar;
-            this.a = false;
-            HandlerThread handlerThread = new HandlerThread(this.b + "VoIPEglRenderer");
-            handlerThread.start();
-            d1 d1Var = new d1(handlerThread.getLooper(), (Object) new qpc((xsb) this), (byte) 14);
-            this.d = d1Var;
-            d1Var.post(new tyb(this, (Object) context, (Object) iArr, (byte) 20));
-            this.d.post(this.K);
-        }
-    }
-
-    public final void c(String str) {
-        Logging.d("VoIPEglRenderer", this.b + str);
-    }
-
-    public final void d(boolean z) {
-        ArrayList arrayList = this.e;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        Matrix matrix = this.x;
-        matrix.reset();
-        matrix.preTranslate(0.5f, 0.5f);
-        matrix.preRotate(this.I);
-        matrix.preScale(this.H ? -1.0f : 1.0f, 1.0f);
-        matrix.preScale(1.0f, -1.0f);
-        matrix.preTranslate(-0.5f, -0.5f);
-        Iterator it = arrayList.iterator();
-        if (it.hasNext()) {
-            if (it.next() != null) {
-                qkc.c();
-            } else {
-                if (!z) {
-                    throw null;
-                }
-                it.remove();
-                throw null;
-            }
-        }
-    }
-
-    public final void e(Runnable runnable) {
-        synchronized (this.c) {
-            d1 d1Var = this.d;
-            if (d1Var != null) {
-                d1Var.post(runnable);
-            }
-        }
-    }
-
-    public final void f(np3 np3Var, boolean z) {
-        this.K.a(null);
-        synchronized (this.c) {
-            d1 d1Var = this.d;
-            if (d1Var != null) {
-                d1Var.removeCallbacks(this.K);
-                this.d.postAtFrontOfQueue(new rv6((Object) this, z, (Object) np3Var, (byte) 28));
-            } else if (np3Var != null) {
-                np3Var.run();
-            }
-        }
-    }
-
-    public void g(float f) {
-        long j;
-        c("setFpsReduction: " + f);
-        synchronized (this.f) {
-            long j2 = this.n;
-            if (f <= 0.0f) {
-                j = Long.MAX_VALUE;
-                this.n = Long.MAX_VALUE;
-            } else {
-                j = (long) (1.0E9f / f);
-                this.n = j;
-            }
-            if (j != j2) {
-                this.h = System.nanoTime();
-            }
-        }
-    }
-
-    public final void h(boolean z) {
-        c("setMirrorHorizontally: " + z);
-        synchronized (this.F) {
-            this.H = z;
-        }
-    }
-
-    public final void i(int i) {
-        synchronized (this.F) {
-            this.I = i;
-        }
-    }
-
-    @Override // org.webrtc.VideoSink
-    public void onFrame(VideoFrame videoFrame) {
-        synchronized (this.c) {
-            if (this.d == null) {
-                c("Dropping frame - Not initialized or already released.");
-                return;
-            }
-            synchronized (this.y) {
-                try {
-                    VideoFrame videoFrame2 = this.E;
-                    if (videoFrame2 != null) {
-                        videoFrame2.release();
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x0023, code lost:
+    
+        if (r1.hasSurface() == false) goto L18;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized void run() {
+        ppc ppcVar;
+        if (this.a != null && (ppcVar = this.c.r) != null) {
+            if (this.b) {
+                if (!(ppcVar.e != EGL14.EGL_NO_SURFACE)) {
+                    SurfaceTexture surfaceTexture = this.a;
+                    if (!op8.A(surfaceTexture)) {
+                        throw new IllegalStateException("Invalid surface: " + this.a);
                     }
-                    this.E = videoFrame;
-                    videoFrame.retain();
-                    this.d.post(new ppc(this, (byte) 0));
-                } catch (Throwable th) {
-                    throw th;
+                    boolean z = this.b;
+                    ppc ppcVar2 = this.c.r;
+                    if (z) {
+                        ppcVar2.b(surfaceTexture, true);
+                    } else {
+                        ppcVar2.b(surfaceTexture, false);
+                    }
+                    boolean z2 = this.b;
+                    ppc ppcVar3 = this.c.r;
+                    if (z2) {
+                        ppcVar3.c(ppcVar3.e);
+                        GLES20.glPixelStorei(3317, 1);
+                        if (this.c.r.hasSurface()) {
+                            this.c.r.makeCurrent();
+                        }
+                    } else {
+                        ppcVar3.makeCurrent();
+                        GLES20.glPixelStorei(3317, 1);
+                    }
                 }
             }
         }

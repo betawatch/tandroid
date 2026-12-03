@@ -1,30 +1,181 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class wn extends Drawable.ConstantState {
-    public rjc a;
-    public AnimatorSet b;
-    public ArrayList c;
-    public bt d;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class wn implements Drawable.Callback {
+    public final /* synthetic */ byte a;
+    public Object b;
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final int getChangingConfigurations() {
-        return 0;
+    public /* synthetic */ wn(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable() {
-        throw new IllegalStateException("No constant state support for SDK < 24.");
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        switch (this.a) {
+            case 0:
+                ((zn) this.b).invalidateSelf();
+                break;
+            case 1:
+                ((pm0) this.b).invalidateSelf();
+                break;
+            case 2:
+                ((ui2) this.b).invalidateSelf();
+                break;
+            case 3:
+                ((zk2) this.b).invalidateSelf();
+                break;
+            case 4:
+                break;
+            case 5:
+                ((n15) this.b).c.invalidate();
+                break;
+            case 6:
+                ((p15) this.b).c.invalidate();
+                break;
+            case 7:
+                fm1 fm1Var = ((rx8) this.b).g;
+                if (fm1Var != null) {
+                    fm1Var.invalidate();
+                    break;
+                }
+                break;
+            case 8:
+                ea9 ea9Var = (ea9) this.b;
+                View view = ea9Var.V;
+                if (view != null) {
+                    view.invalidate();
+                    if (ea9Var.Q && view.getParent() != null && (view.getParent().getParent() instanceof View)) {
+                        ((View) view.getParent().getParent()).invalidate();
+                        break;
+                    }
+                }
+                break;
+            case 9:
+                ((bl9) this.b).b.invalidate();
+                break;
+            case 10:
+                ((n4a) this.b).b.run();
+                break;
+            case 11:
+                ((e0b) this.b).h.invalidate();
+                break;
+            default:
+                ((r8c) this.b).invalidateSelf();
+                break;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources) {
-        throw new IllegalStateException("No constant state support for SDK < 24.");
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        switch (this.a) {
+            case 0:
+                ((zn) this.b).scheduleSelf(runnable, j);
+                break;
+            case 1:
+                ((pm0) this.b).scheduleSelf(runnable, j);
+                break;
+            case 2:
+                ((ui2) this.b).scheduleSelf(runnable, j);
+                break;
+            case 3:
+                ((zk2) this.b).scheduleSelf(runnable, j);
+                break;
+            case 4:
+                Drawable.Callback callback = (Drawable.Callback) this.b;
+                if (callback != null) {
+                    callback.scheduleDrawable(drawable, runnable, j);
+                    break;
+                }
+                break;
+            case 5:
+                ((n15) this.b).c.invalidate();
+                break;
+            case 6:
+                ((p15) this.b).c.invalidate();
+                break;
+            case 8:
+                View view = ((ea9) this.b).V;
+                if (view != null) {
+                    view.scheduleDrawable(drawable, runnable, j);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        switch (this.a) {
+            case 0:
+                ((zn) this.b).unscheduleSelf(runnable);
+                break;
+            case 1:
+                ((pm0) this.b).unscheduleSelf(runnable);
+                break;
+            case 2:
+                ((ui2) this.b).unscheduleSelf(runnable);
+                break;
+            case 3:
+                ((zk2) this.b).unscheduleSelf(runnable);
+                break;
+            case 4:
+                Drawable.Callback callback = (Drawable.Callback) this.b;
+                if (callback != null) {
+                    callback.unscheduleDrawable(drawable, runnable);
+                    break;
+                }
+                break;
+            case 5:
+                ((n15) this.b).c.invalidate();
+                break;
+            case 6:
+                ((p15) this.b).c.invalidate();
+                break;
+            case 8:
+                View view = ((ea9) this.b).V;
+                if (view != null) {
+                    view.unscheduleDrawable(drawable, runnable);
+                    break;
+                }
+                break;
+        }
+    }
+
+    private final void a(Drawable drawable) {
+    }
+
+    private final void g(Drawable drawable, Runnable runnable) {
+    }
+
+    private final void h(Drawable drawable, Runnable runnable) {
+    }
+
+    private final void i(Drawable drawable, Runnable runnable) {
+    }
+
+    private final void j(Drawable drawable, Runnable runnable) {
+    }
+
+    private final void k(Drawable drawable, Runnable runnable) {
+    }
+
+    private final void b(Drawable drawable, Runnable runnable, long j) {
+    }
+
+    private final void c(Drawable drawable, Runnable runnable, long j) {
+    }
+
+    private final void d(Drawable drawable, Runnable runnable, long j) {
+    }
+
+    private final void e(Drawable drawable, Runnable runnable, long j) {
+    }
+
+    private final void f(Drawable drawable, Runnable runnable, long j) {
     }
 }

@@ -1,24 +1,16 @@
 // default package
 
-import android.app.Activity;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class p2a extends xi5 {
-    public final /* synthetic */ yk3 f0;
+public final class p2a extends zd3 {
+    public final /* synthetic */ zk3 F;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p2a(yk3 yk3Var, lc9 lc9Var, Activity activity, int i) {
-        super(lc9Var, activity, i);
-        this.f0 = yk3Var;
+    public p2a(zk3 zk3Var) {
+        this.F = zk3Var;
     }
 
-    @Override // kfc
-    public final void O(boolean z) {
-        super.O(z);
-        l2a l2aVar = this.f0.v0;
-        l2aVar.e(false, z);
-        l2aVar.d.setText(of6.M0(2131747885, null));
-        l2aVar.e.setVisibility(8);
+    @Override // zd3
+    public final void P(pd9 pd9Var) {
+        this.F.invalidate();
     }
 }

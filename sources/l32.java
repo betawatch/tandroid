@@ -1,89 +1,177 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
-import java.util.HashSet;
+import com.google.firebase.components.ComponentRegistrar;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.util.List;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.Components.CheckBoxBase;
+import org.telegram.utils.code.highlight.PrismaHighlighter;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public class l32 extends View implements otb {
-    public final qra a;
-    public final Paint b;
-    public float c;
-    public mva d;
-    public final rtb e;
+public final /* synthetic */ class l32 implements pra, qra, xx4, ww4, nd, kic, f93, pic, ls2 {
+    public final /* synthetic */ byte a;
 
-    public l32(Context context, rtb rtbVar) {
-        super(context);
-        qra qraVar = new qra(new k32((byte) 0), new k32((byte) 1));
-        qraVar.c = 100.0f;
-        this.a = qraVar;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.e = rtbVar;
-        paint.setColor(wtb.v0(wtb.Fi, rtbVar));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(ol.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public /* synthetic */ l32(byte b) {
+        this.a = b;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        if (this.c > 0.0f) {
-            float height = getHeight();
-            Paint paint = this.b;
-            float strokeWidth = height - (paint.getStrokeWidth() / 2.0f);
-            canvas.drawLine(0.0f, strokeWidth, getWidth() * this.c, strokeWidth, paint);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        mva mvaVar = new mva(this, this.a);
-        nva nvaVar = new nva();
-        nvaVar.b(400.0f);
-        nvaVar.a(1.0f);
-        mvaVar.m = nvaVar;
-        this.d = mvaVar;
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d.d();
-        this.d = null;
-    }
-
-    public void setLoadProgress(float f) {
-        this.c = f;
-        invalidate();
-    }
-
-    public void setLoadProgressAnimated(float f) {
-        mva mvaVar = this.d;
-        if (mvaVar == null) {
-            setLoadProgress(f);
-            return;
-        }
-        mvaVar.m.i = f * 100.0f;
-        mvaVar.h();
-    }
-
-    @Override // otb
-    public final void updateColors() {
+    public static ul2 a() {
+        InputStream open = a.b.getAssets().open("grammars.dat");
         try {
-            this.b.setColor(wtb.v0(wtb.Fi, this.e));
-            invalidate();
-        } catch (Exception e) {
-            ue4.g(e, true);
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            try {
+                byte[] bArr = new byte[TLObject.FLAG_13];
+                while (true) {
+                    int read = open.read(bArr);
+                    if (read == -1) {
+                        byte[] byteArray = byteArrayOutputStream.toByteArray();
+                        byteArrayOutputStream.close();
+                        open.close();
+                        return new ul2(new PrismaHighlighter(byteArray));
+                    }
+                    byteArrayOutputStream.write(bArr, 0, read);
+                }
+            } finally {
+            }
+        } catch (Throwable th) {
+            if (open != null) {
+                try {
+                    open.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+            }
+            throw th;
         }
     }
 
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
+    public static /* synthetic */ void b(Object obj, String str) {
+        throw new IllegalArgumentException(str + obj);
+    }
+
+    public static /* synthetic */ void h(String str, Object obj, Object obj2, Object obj3) {
+        throw new IllegalArgumentException(str + obj + obj2 + obj3);
+    }
+
+    @Override // ww4
+    public final boolean c(ms6 ms6Var) {
+        switch (this.a) {
+            case 5:
+                return false;
+            default:
+                return ChatAttachAlertPhotoLayout.L1.containsValue(ms6Var);
+        }
+    }
+
+    @Override // f93
+    public final h93 createDataSource() {
+        return new xx(a.b);
+    }
+
+    @Override // qra
+    public final void d(Object obj, float f) {
+        switch (this.a) {
+            case 1:
+                ((m32) obj).setLoadProgress(f);
+                break;
+            case 3:
+                ((r32) obj).setSwipeOffsetY(f);
+                break;
+            case 18:
+                fm2 fm2Var = (fm2) obj;
+                fm2Var.N1 = f;
+                if (fm2Var.getParent() != null) {
+                    ((View) fm2Var.getParent()).invalidate();
+                    break;
+                }
+                break;
+            case 20:
+                fm2 fm2Var2 = (fm2) obj;
+                fm2Var2.O1 = f;
+                if (fm2Var2.getParent() != null) {
+                    ((View) fm2Var2.getParent()).invalidate();
+                    break;
+                }
+                break;
+            case 22:
+                fm2 fm2Var3 = (fm2) obj;
+                fm2Var3.P1 = f;
+                if (fm2Var3.getParent() != null) {
+                    ((View) fm2Var3.getParent()).invalidate();
+                    break;
+                }
+                break;
+            default:
+                fm2 fm2Var4 = (fm2) obj;
+                fm2Var4.Q1 = f;
+                if (fm2Var4.getParent() != null) {
+                    ((View) fm2Var4.getParent()).invalidate();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // pic
+    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
+        byte b = this.a;
+        return Boolean.FALSE;
+    }
+
+    @Override // ls2
+    public final List f(ComponentRegistrar componentRegistrar) {
+        return componentRegistrar.getComponents();
+    }
+
+    @Override // kic
+    public final Object g(Integer num, Object obj) {
+        Integer num2 = (Integer) obj;
+        return num.intValue() == 0 ? qf6.H(',', "Stars", num2.intValue()) : String.valueOf(num2);
+    }
+
+    @Override // pra
+    public final float get(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((m32) obj).c;
+            case 2:
+                return ((r32) obj).getSwipeOffsetY();
+            case 17:
+                return ((fm2) obj).N1;
+            case 19:
+                return ((fm2) obj).O1;
+            case 21:
+                return ((fm2) obj).P1;
+            default:
+                return ((fm2) obj).Q1;
+        }
+    }
+
+    @Override // xx4
+    public final Object j(Object obj) {
+        switch (this.a) {
+            case 4:
+                rra rraVar = r32.c0;
+                return Boolean.FALSE;
+            default:
+                return CheckBoxBase.I;
+        }
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        switch (this.a) {
+            case 6:
+                qdVar.dismiss();
+                break;
+            default:
+                qdVar.dismiss();
+                break;
+        }
     }
 }

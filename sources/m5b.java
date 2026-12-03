@@ -1,26 +1,27 @@
 // default package
 
 import android.os.Bundle;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class m5b extends bw1 {
-    public final /* synthetic */ boolean Nd;
-    public final /* synthetic */ v5b Od;
+public final class m5b extends ProfileActivity {
+    public final /* synthetic */ boolean c7;
+    public final /* synthetic */ w5b d7;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m5b(v5b v5bVar, Bundle bundle, boolean z) {
-        super(bundle);
-        this.Od = v5bVar;
-        this.Nd = z;
+    public m5b(w5b w5bVar, Bundle bundle, boolean z) {
+        super(bundle, null);
+        this.d7 = w5bVar;
+        this.c7 = z;
     }
 
-    @Override // bw1, org.telegram.ui.ActionBar.e
+    @Override // org.telegram.ui.ProfileActivity, org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        if (this.Nd) {
+        if (this.c7) {
             return;
         }
-        this.Od.show();
+        this.d7.show();
     }
 }

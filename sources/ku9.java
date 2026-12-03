@@ -1,15 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class ku9 {
-    public final lu9 a;
-    public final int b;
-    public final float c;
+import android.content.Context;
+import java.io.File;
 
-    public ku9(lu9 lu9Var, lu9 lu9Var2, int i, float f) {
-        this.a = lu9Var;
-        this.b = i;
-        this.c = f;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class ku9 {
+    public final Context a;
+    public final qu5 b;
+    public File c;
+    public mu9 d;
+    public ru9 e;
+    public nu9 f;
+    public ou9 g;
+    public int h;
+    public boolean i = true;
+    public boolean j;
+    public do4 k;
+    public fqb l;
+    public p35 m;
+
+    public ku9(Context context, qu5 qu5Var) {
+        this.a = context;
+        this.b = qu5Var;
     }
 }

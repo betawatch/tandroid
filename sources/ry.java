@@ -1,40 +1,80 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.ResultReceiver;
-import java.lang.ref.WeakReference;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ry extends ResultReceiver {
-    public final WeakReference a;
-    public final int b;
+public final class ry extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x22 b;
 
-    public ry(wy wyVar, int i) {
-        super(new Handler(Looper.getMainLooper()));
-        this.a = new WeakReference(wyVar);
-        this.b = i;
+    public /* synthetic */ ry(x22 x22Var, byte b) {
+        this.a = b;
+        this.b = x22Var;
     }
 
-    @Override // android.os.ResultReceiver
-    public final void onReceiveResult(int i, Bundle bundle) {
-        wy wyVar = (wy) this.a.get();
-        if (wyVar == null || wyVar.N) {
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        x22 x22Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = x22Var.y;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    x22Var.y = null;
+                    x22Var.E = (byte) 0;
+                    break;
+                }
+                break;
+            case 1:
+            default:
+                super.onAnimationCancel(animator);
+                break;
+            case 2:
+                AnimatorSet animatorSet2 = x22Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    x22Var.y = null;
+                    x22Var.E = (byte) 0;
+                    break;
+                }
+                break;
         }
-        if (this.b != wyVar.c0 || wyVar.b0 < 0) {
-            return;
-        }
-        if (i == 0) {
-            wyVar.t();
-            return;
-        }
-        if ((i == 3 || i == 1) && !wyVar.d0) {
-            ny nyVar = wyVar.e0;
-            ol.r(nyVar);
-            ol.e3(nyVar, 2500L);
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        nva nvaVar;
+        byte b = this.a;
+        x22 x22Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = x22Var.y;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    x22Var.y = null;
+                    x22Var.E = (byte) 0;
+                    pl.e3(new c1(this, (byte) 28));
+                }
+                es7.e().k(100, 512);
+                break;
+            case 1:
+                if (x22Var.A3 == animator) {
+                    x22Var.A3 = null;
+                    break;
+                }
+                break;
+            default:
+                AnimatorSet animatorSet2 = x22Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator) && (nvaVar = x22Var.R3) != null && !nvaVar.f) {
+                    ko1 ko1Var = x22Var.T3;
+                    x22Var.T3 = null;
+                    if (ko1Var != null) {
+                        ko1Var.run();
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

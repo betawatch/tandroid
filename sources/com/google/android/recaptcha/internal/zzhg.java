@@ -1,15 +1,15 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class zzhg {
-    private final zu4 zza;
+    private final bv4 zza;
 
-    public zzhg(zu4 zu4Var) {
-        this.zza = zu4Var;
+    public zzhg(bv4 bv4Var) {
+        this.zza = bv4Var;
     }
 
-    public final Object zza(zzhk zzhkVar, wy2 wy2Var) {
-        return this.zza.invoke(zzhkVar, wy2Var);
+    public final Object zza(zzhk zzhkVar, xy2 xy2Var) {
+        return this.zza.invoke(zzhkVar, xy2Var);
     }
 }

@@ -5,7 +5,7 @@ import android.text.TextWatcher;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class g0 implements TextWatcher {
     public final /* synthetic */ h0 a;
@@ -24,16 +24,16 @@ public final class g0 implements TextWatcher {
         int length = obj.length();
         ThemeEditorView.EditorAlert editorAlert = this.a.c;
         if (length != 0) {
-            e54 e54Var = editorAlert.k1;
-            if (e54Var != null) {
-                e54Var.setText(of6.M0(2131747885, null));
+            f54 f54Var = editorAlert.k1;
+            if (f54Var != null) {
+                f54Var.setText(qf6.M0(2131747885, null));
             }
         } else {
-            rc9 adapter = editorAlert.i1.getAdapter();
+            sc9 adapter = editorAlert.i1.getAdapter();
             ThemeEditorView.EditorAlert editorAlert2 = this.a.c;
             if (adapter != editorAlert2.n1) {
                 int y0 = editorAlert2.y0();
-                this.a.c.k1.setText(of6.M0(2131747948, null));
+                this.a.c.k1.setText(qf6.M0(2131747948, null));
                 this.a.c.k1.c();
                 ThemeEditorView.EditorAlert editorAlert3 = this.a.c;
                 editorAlert3.i1.setAdapter(editorAlert3.n1);
@@ -55,8 +55,8 @@ public final class g0 implements TextWatcher {
         if (obj.length() != 0) {
             int i = d0Var.d + 1;
             d0Var.d = i;
-            d0Var.h = new p49(d0Var, obj, i, (byte) 25);
-            Utilities.g.d(d0Var.h, 300L);
+            d0Var.h = new q49(d0Var, obj, i, (byte) 25);
+            Utilities.g.c(d0Var.h, 300L);
             return;
         }
         d0Var.e.clear();

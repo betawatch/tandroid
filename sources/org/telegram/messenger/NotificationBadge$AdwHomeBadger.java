@@ -4,21 +4,21 @@ import android.content.Intent;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public class NotificationBadge$AdwHomeBadger implements rr7 {
-    @Override // rr7
+public class NotificationBadge$AdwHomeBadger implements sr7 {
+    @Override // sr7
     public final void a(int i) {
         Intent intent = new Intent("org.adw.launcher.counter.SEND");
-        intent.putExtra("PNAME", tr7.d.getPackageName());
-        intent.putExtra("CNAME", tr7.d.getClassName());
+        intent.putExtra("PNAME", ur7.d.getPackageName());
+        intent.putExtra("CNAME", ur7.d.getClassName());
         intent.putExtra("COUNT", i);
-        if (tr7.a(intent)) {
-            ol.d3(new ok(intent, (byte) 1));
+        if (ur7.a(intent)) {
+            pl.e3(new pk(intent, (byte) 1));
         }
     }
 
-    @Override // rr7
+    @Override // sr7
     public final List b() {
         return Arrays.asList("org.adw.launcher", "org.adwfreak.launcher");
     }

@@ -1,14 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class r8d extends q8d {
     public r8d() {
     }
 
     @Override // t8d
-    public void c(int i, eu5 eu5Var) {
-        this.c.setInsets(b9d.a(i), eu5Var.d());
+    public void c(int i, gu5 gu5Var) {
+        this.c.setInsets(b9d.a(i), gu5Var.d());
     }
 
     @Override // t8d

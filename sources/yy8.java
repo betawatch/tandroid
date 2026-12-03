@@ -1,53 +1,81 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class yy8 extends zv3 {
-    public final sl f2;
-    public int g2;
-    public final tn h2;
-    public final /* synthetic */ nz8 i2;
+public final class yy8 extends Drawable {
+    public final /* synthetic */ byte a;
+    public final ShapeDrawable b;
+    public final Rect c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yy8(nz8 nz8Var, Context context, rtb rtbVar) {
-        super(context, rtbVar);
-        this.i2 = nz8Var;
-        this.f2 = new sl(this);
-        tn tnVar = new tn(false, true, true);
-        this.h2 = tnVar;
-        tnVar.n(0.2f, 160L, j63.h);
-        tnVar.w(ol.M(15.33f));
-        tnVar.setCallback(this);
-        tnVar.b = 5;
+    public yy8(ula ulaVar) {
+        this.a = (byte) 1;
+        int M = pl.M(16.0f);
+        int M2 = pl.M(16.0f);
+        int i = wtb.d6;
+        stb stbVar = ulaVar.c;
+        this.b = wtb.c0(M, M2, wtb.v(wtb.v0(i, stbVar), wtb.p1(0.04f, wtb.v0(wtb.G6, stbVar))));
+        this.c = new Rect();
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.f2.a(wtb.v0(this.g2 < 0 ? wtb.p7 : wtb.P5, this.i2.f), false);
-        tn tnVar = this.h2;
-        tnVar.u(a);
-        tnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        tnVar.draw(canvas);
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, dw3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        tn tnVar = this.h2;
-        if (tnVar != null) {
-            this.g2 = 12 - charSequence.length();
-            tnVar.a();
-            tnVar.t(this.g2 > 4 ? "" : String.valueOf(this.g2), true, true);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        ShapeDrawable shapeDrawable = this.b;
+        Rect rect = this.c;
+        switch (b) {
+            case 0:
+                rect.set(getBounds());
+                rect.inset(pl.M(2.0f), pl.M(8.0f));
+                shapeDrawable.setBounds(rect);
+                shapeDrawable.draw(canvas);
+                break;
+            default:
+                rect.set(getBounds());
+                rect.inset(pl.M(2.0f), pl.M(8.0f));
+                shapeDrawable.setBounds(rect);
+                shapeDrawable.draw(canvas);
+                break;
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.h2 || super.verifyDrawable(drawable);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b.setAlpha(i);
+                break;
+            default:
+                this.b.setAlpha(i);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(ColorFilter colorFilter) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    public yy8(sla slaVar) {
+        this.a = (byte) 0;
+        this.b = wtb.c0(pl.M(16.0f), pl.M(16.0f), 0);
+        this.c = new Rect();
     }
 }

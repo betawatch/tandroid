@@ -4,22 +4,22 @@ import android.app.Notification;
 import android.app.PendingIntent;
 import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class ns7 {
-    public static Notification.BubbleMetadata a(os7 os7Var) {
-        if (os7Var == null) {
+    public static Notification.BubbleMetadata a(ps7 ps7Var) {
+        PendingIntent pendingIntent;
+        if (ps7Var == null || (pendingIntent = ps7Var.a) == null) {
             return null;
         }
-        PendingIntent pendingIntent = os7Var.a;
-        IconCompat iconCompat = os7Var.b;
+        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
+        IconCompat iconCompat = ps7Var.b;
         iconCompat.getClass();
-        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder(pendingIntent, iwe.a(iconCompat, null));
-        builder.setDeleteIntent(null).setAutoExpandBubble((os7Var.d & 1) != 0).setSuppressNotification((os7Var.d & 2) != 0);
-        int i = os7Var.c;
+        Notification.BubbleMetadata.Builder suppressNotification = builder.setIcon(iwe.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null).setAutoExpandBubble((ps7Var.d & 1) != 0).setSuppressNotification((ps7Var.d & 2) != 0);
+        int i = ps7Var.c;
         if (i != 0) {
-            builder.setDesiredHeight(i);
+            suppressNotification.setDesiredHeight(i);
         }
-        return builder.build();
+        return suppressNotification.build();
     }
 }

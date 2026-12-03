@@ -3,30 +3,30 @@ package com.google.android.recaptcha.internal;
 import android.content.ContentValues;
 import java.util.List;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-final class zzgy extends tlb implements zu4 {
+final class zzgy extends ulb implements bv4 {
     final /* synthetic */ zzgz zza;
     final /* synthetic */ zzzm zzb;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzgy(zzgz zzgzVar, zzzm zzzmVar, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzgy(zzgz zzgzVar, zzzm zzzmVar, xy2 xy2Var) {
+        super(2, xy2Var);
         this.zza = zzgzVar;
         this.zzb = zzzmVar;
     }
 
-    @Override // ng0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        return new zzgy(this.zza, this.zzb, wy2Var);
+    @Override // og0
+    public final xy2 create(Object obj, xy2 xy2Var) {
+        return new zzgy(this.zza, this.zzb, xy2Var);
     }
 
-    @Override // zu4
+    @Override // bv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzgy) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffc.a);
+        return ((zzgy) create((sz2) obj, (xy2) obj2)).invokeSuspend(gfc.a);
     }
 
-    @Override // ng0
+    @Override // og0
     public final Object invokeSuspend(Object obj) {
         zzgo zzgoVar;
         zzgo zzgoVar2;
@@ -51,7 +51,7 @@ final class zzgy extends tlb implements zu4 {
                 int zzb = zzgoVar3.zzb() - 500;
                 if (zzb > 0) {
                     zzgoVar5 = zzgzVar.zzc;
-                    List g = jn2.g(zzgoVar5.zzd(), zzb);
+                    List g = kn2.g(zzgoVar5.zzd(), zzb);
                     zzgoVar6 = zzgzVar.zzc;
                     zzgoVar6.zza(g);
                 }
@@ -61,6 +61,6 @@ final class zzgy extends tlb implements zu4 {
                 }
             }
         }
-        return ffc.a;
+        return gfc.a;
     }
 }

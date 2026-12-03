@@ -1,119 +1,104 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class ij5 extends y1 {
-    public final /* synthetic */ byte a;
-    public final el0 b;
-    public final Serializable c;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class ij5 extends nfc {
+    public boolean e;
 
-    public ij5() {
-        this.a = (byte) 1;
-        this.b = new dt5();
-        this.c = new ArrayList();
+    @Override // nfc
+    public final void Z(ArrayList arrayList, lfc lfcVar) {
+        dra draVar = (dra) kod.j.a();
+        cra craVar = (cra) kod.k.a();
+        arrayList.add(cec.v(qf6.M0(2131749086, null)));
+        cec y = cec.y(11, qf6.M0(2131749085, null));
+        y.M(draVar == dra.b);
+        arrayList.add(y);
+        cec y2 = cec.y(10, qf6.M0(2131749084, null));
+        y2.M(draVar == dra.a);
+        arrayList.add(y2);
+        arrayList.add(cec.D(qf6.M0(2131749083, null)));
+        arrayList.add(cec.v(qf6.M0(2131749079, null)));
+        cec y3 = cec.y(20, qf6.M0(2131749078, null));
+        y3.M(craVar == cra.a);
+        arrayList.add(y3);
+        cec y4 = cec.y(21, qf6.M0(2131749077, null));
+        y4.M(craVar == cra.b);
+        arrayList.add(y4);
+        arrayList.add(cec.D(null));
+        arrayList.add(cec.v(qf6.M0(2131749082, null)));
+        cec i = cec.i(30, qf6.M0(2131749081, null));
+        i.M(this.e);
+        arrayList.add(i);
+        arrayList.add(cec.D(qf6.M0(2131749080, null)));
     }
 
-    @Override // y1
-    public final void a(CharSequence charSequence) {
-        switch (this.a) {
-            case 1:
-                ((ArrayList) this.c).add(charSequence);
-                break;
+    @Override // nfc
+    public final CharSequence a0() {
+        return qf6.M0(2131749076, null);
+    }
+
+    @Override // nfc
+    public final void b0(cec cecVar, View view) {
+        int i = cecVar.d;
+        if (i == 10 || i == 11) {
+            kod.j.b(i == 10 ? dra.a : dra.b);
+            d0();
+        } else if (i == 20 || i == 21) {
+            kod.k.b(i == 21 ? cra.b : cra.a);
+            d0();
+        } else {
+            if (i != 30) {
+                return;
+            }
+            this.e = !this.e;
+            this.simpleActionBar.getDoneButton().a(this.e, true);
         }
+        this.a.g3.O(true);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x003f A[LOOP:2: B:19:0x003b->B:21:0x003f, LOOP_END] */
-    @Override // y1
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d() {
-        int i;
-        int i2;
-        switch (this.a) {
-            case 1:
-                ArrayList arrayList = (ArrayList) this.c;
-                int size = arrayList.size();
-                do {
-                    size--;
-                    if (size >= 0) {
-                        CharSequence charSequence = (CharSequence) arrayList.get(size);
-                        int length = charSequence.length();
-                        i2 = 0;
-                        while (true) {
-                            if (i2 < length) {
-                                char charAt = charSequence.charAt(i2);
-                                if (charAt != ' ') {
-                                    switch (charAt) {
-                                    }
-                                }
-                                i2++;
-                            } else {
-                                i2 = -1;
-                            }
-                        }
-                    }
-                    StringBuilder sb = new StringBuilder();
-                    for (i = 0; i < size + 1; i++) {
-                        sb.append((CharSequence) arrayList.get(i));
-                        sb.append('\n');
-                    }
-                    ((dt5) this.b).g = sb.toString();
-                    break;
-                } while (i2 == -1);
-                StringBuilder sb2 = new StringBuilder();
-                while (i < size + 1) {
-                }
-                ((dt5) this.b).g = sb2.toString();
-                break;
+    @Override // nfc
+    public final boolean c0(cec cecVar, View view) {
+        return false;
+    }
+
+    @Override // nfc, org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.fragmentView = super.createView(context);
+        this.a.y1();
+        this.a.setSectionsDrawBackground(true);
+        d0();
+        return this.fragmentView;
+    }
+
+    public final void d0() {
+        bra braVar = this.simpleActionBar;
+        era eraVar = braVar.n;
+        if (eraVar != null) {
+            braVar.removeView(eraVar);
+            braVar.n = null;
+            braVar.r();
+            braVar.requestLayout();
         }
+        this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null).a(this.e, false);
     }
 
-    @Override // y1
-    public final el0 e() {
-        byte b = this.a;
-        el0 el0Var = this.b;
-        switch (b) {
-            case 0:
-                return (hj5) el0Var;
-            default:
-                return (dt5) el0Var;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final mc9 getListViewForSimpleGlass() {
+        return this.a;
     }
 
-    @Override // y1
-    public final void g(mt5 mt5Var) {
-        switch (this.a) {
-            case 0:
-                mt5Var.a((String) this.c, (hj5) this.b);
-                break;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
-    @Override // y1
-    public final hm2 h(nr3 nr3Var) {
-        switch (this.a) {
-            case 0:
-                return null;
-            default:
-                if (nr3Var.g >= 4) {
-                    return new hm2(-1, nr3Var.c + 4, false);
-                }
-                if (nr3Var.h) {
-                    return hm2.a(nr3Var.e);
-                }
-                return null;
-        }
-    }
-
-    public ij5(int i, String str) {
-        this.a = (byte) 0;
-        hj5 hj5Var = new hj5();
-        this.b = hj5Var;
-        hj5Var.g = i;
-        this.c = str;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

@@ -1,53 +1,25 @@
 // default package
 
-import android.os.Build;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class a21 {
-    public static final /* synthetic */ int a = 0;
-
-    static {
-        if (Build.VERSION.SDK_INT >= 30) {
-            cqa.f(30);
-            cqa.f(31);
-            cqa.f(33);
-            cqa.f(1000000);
-        }
-    }
-
-    public static final boolean a() {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 33) {
-            return true;
-        }
-        if (i >= 32) {
-            String str = Build.VERSION.CODENAME;
-            str.getClass();
-            if (!"REL".equals(str)) {
-                Locale locale = Locale.ROOT;
-                String upperCase = str.toUpperCase(locale);
-                upperCase.getClass();
-                Integer num = upperCase.equals("BAKLAVA") ? r1 : null;
-                String upperCase2 = "Tiramisu".toUpperCase(locale);
-                upperCase2.getClass();
-                r1 = upperCase2.equals("BAKLAVA") ? 0 : null;
-                if (num != null) {
-                    if (r1 == null || num.intValue() >= r1.intValue()) {
-                        return true;
-                    }
-                } else if (r1 == null) {
-                    String upperCase3 = str.toUpperCase(locale);
-                    upperCase3.getClass();
-                    String upperCase4 = "Tiramisu".toUpperCase(locale);
-                    upperCase4.getClass();
-                    if (upperCase3.compareTo(upperCase4) >= 0) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
-    }
+    public static final sk1 a = new sk1(-1, null, null, 0);
+    public static final int b = l6f.b(32, 12, "kotlinx.coroutines.bufferedChannel.segmentSize");
+    public static final int c = l6f.b(10000, 12, "kotlinx.coroutines.bufferedChannel.expandBufferCompletionWaitIterations");
+    public static final ju5 d = new ju5("BUFFERED");
+    public static final ju5 e = new ju5("SHOULD_BUFFER");
+    public static final ju5 f = new ju5("S_RESUMING_BY_RCV");
+    public static final ju5 g = new ju5("RESUMING_BY_EB");
+    public static final ju5 h = new ju5("POISONED");
+    public static final ju5 i = new ju5("DONE_RCV");
+    public static final ju5 j = new ju5("INTERRUPTED_SEND");
+    public static final ju5 k = new ju5("INTERRUPTED_RCV");
+    public static final ju5 l = new ju5("CHANNEL_CLOSED");
+    public static final ju5 m = new ju5("SUSPEND");
+    public static final ju5 n = new ju5("SUSPEND_NO_WAITER");
+    public static final ju5 o = new ju5("FAILED");
+    public static final ju5 p = new ju5("NO_RECEIVE_RESULT");
+    public static final ju5 q = new ju5("CLOSE_HANDLER_CLOSED");
+    public static final ju5 r = new ju5("CLOSE_HANDLER_INVOKED");
+    public static final ju5 s = new ju5("NO_CLOSE_CAUSE");
 }

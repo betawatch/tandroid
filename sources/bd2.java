@@ -1,16 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class bd2 extends bn {
-    public final /* synthetic */ ld2 p;
+public final class bd2 extends c4a {
+    public final /* synthetic */ md2 H;
 
-    public bd2(ld2 ld2Var) {
-        this.p = ld2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bd2(md2 md2Var, md2 md2Var2) {
+        super(md2Var2);
+        this.H = md2Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        this.p.invalidate();
+    @Override // c4a
+    public final void d(gec gecVar) {
+        this.H.t3(gecVar);
     }
 }

@@ -1,69 +1,121 @@
 // default package
 
-import android.media.AudioManager;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
+import android.util.JsonReader;
+import android.util.Log;
+import j$.util.DesugarArrays;
+import j$.util.Optional;
+import j$.util.function.Function$-CC;
+import java.io.File;
+import java.io.IOException;
+import java.io.StringReader;
+import java.util.function.Function;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class x00 implements AudioManager.OnAudioFocusChangeListener {
+public final /* synthetic */ class x00 implements Function {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
 
-    public /* synthetic */ x00(Object obj, byte b) {
+    public /* synthetic */ x00(byte b) {
         this.a = b;
-        this.b = obj;
     }
 
-    @Override // android.media.AudioManager.OnAudioFocusChangeListener
-    public final void onAudioFocusChange(int i) {
-        n00 n00Var;
+    public final /* synthetic */ Function andThen(Function function) {
         byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+        return Function$-CC.$default$andThen(this, function);
+    }
+
+    @Override // java.util.function.Function
+    public final Object apply(Object obj) {
+        String lambda$poll$9;
+        long j;
+        int[] array;
+        switch (this.a) {
             case 0:
-                a10 a10Var = (a10) obj;
-                a10Var.getClass();
-                if (i != -3 && i != -2) {
-                    if (i == -1) {
-                        d94 d94Var = a10Var.c;
-                        if (d94Var != null) {
-                            d94Var.h.b(33, -1, 0).b();
-                        }
-                        a10Var.a();
-                        a10Var.b(1);
-                        break;
-                    } else if (i == 1) {
-                        a10Var.b(2);
-                        d94 d94Var2 = a10Var.c;
-                        if (d94Var2 != null) {
-                            d94Var2.h.b(33, 1, 0).b();
-                            break;
-                        }
-                    } else {
-                        z00.p(i, "Unknown focus change type: ", "AudioFocusManager");
-                        break;
-                    }
-                } else if (i != -2 && ((n00Var = a10Var.d) == null || n00Var.a != 1)) {
-                    a10Var.b(4);
-                    break;
-                } else {
-                    d94 d94Var3 = a10Var.c;
-                    if (d94Var3 != null) {
-                        d94Var3.h.b(33, 0, 0).b();
-                    }
-                    a10Var.b(3);
-                    break;
+                return Integer.valueOf(Integer.bitCount(((Integer) obj).intValue()));
+            case 1:
+                return Long.valueOf(vh3.n((TLRPC.Peer) obj));
+            case 2:
+                return Long.valueOf(((u87) obj).a1());
+            case 3:
+                lambda$poll$9 = ConferenceCall.lambda$poll$9((ConferenceCall.CallParticipant) obj);
+                return lambda$poll$9;
+            case 4:
+                String name = ((File) obj).getName();
+                name.getClass();
+                if (name.equals("trigger-type-anomaly")) {
+                    return 8;
                 }
-                break;
+                return !name.equals("trigger-type-oom") ? 0 : 7;
+            case 5:
+                File file = (File) obj;
+                try {
+                    b23 b23Var = d23.g;
+                    String f = d23.f(file);
+                    b23Var.getClass();
+                    try {
+                        JsonReader jsonReader = new JsonReader(new StringReader(f));
+                        try {
+                            i90 h = b23.h(jsonReader);
+                            jsonReader.close();
+                            return Optional.of(h);
+                        } catch (Throwable th) {
+                            try {
+                                jsonReader.close();
+                            } catch (Throwable th2) {
+                                th.addSuppressed(th2);
+                            }
+                            throw th;
+                        }
+                    } catch (IllegalStateException e) {
+                        throw new IOException(e);
+                    }
+                } catch (IOException e2) {
+                    Log.w("FirebaseCrashlytics", "Unable to read the Profiling Manager file ", e2);
+                    return Optional.empty();
+                }
+            case 6:
+                return Integer.valueOf(((u87) obj).f1());
+            case 7:
+                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj;
+                if (channelParticipant == null) {
+                    return null;
+                }
+                return channelParticipant.banned_rights;
+            case 8:
+                return Long.valueOf(vh3.n(((TLRPC.GroupCallParticipant) obj).peer));
+            case 9:
+                return Long.valueOf(vh3.n(((TLRPC.GroupCallParticipant) obj).peer));
+            case 10:
+                return ((e03) obj).a;
+            case 11:
+                String str = (String) obj;
+                Pattern pattern = Utilities.a;
+                try {
+                    j = Long.parseLong(str);
+                } catch (Exception unused) {
+                    j = 0;
+                }
+                return Long.valueOf(j);
+            case 12:
+                array = DesugarArrays.stream(((String) obj).split(",")).mapToInt(new vm((byte) 8)).toArray();
+                return array;
+            case 13:
+                return String.valueOf((Long) obj);
+            case 14:
+                return ah7.V2((int[]) obj);
+            case 15:
+                return ((e03) obj).a;
             default:
-                MediaController mediaController = (MediaController) obj;
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                if (i != 1) {
-                    mediaController.W = false;
-                    break;
-                }
-                break;
+                return ((sac) obj).b;
         }
+    }
+
+    public final /* synthetic */ Function compose(Function function) {
+        byte b = this.a;
+        return Function$-CC.$default$compose(this, function);
     }
 }

@@ -1,38 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Set;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class h35 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r04 b;
-    public final /* synthetic */ int c;
+public final class h35 {
+    public static volatile h35 b;
+    public final HashSet a;
 
-    public /* synthetic */ h35(r04 r04Var, int i, byte b) {
-        this.a = b;
-        this.b = r04Var;
-        this.c = i;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        r04 r04Var = this.b;
-        switch (b) {
-            case 0:
-                f07 f07Var = ((j35) ((no3) r04Var.f).d).d;
-                if (f07Var != null) {
-                    f07Var.j(i);
-                    break;
-                }
+    public h35(byte b2) {
+        switch (b2) {
+            case 1:
+                this.a = new HashSet();
                 break;
             default:
-                f07 f07Var2 = ((j35) ((no3) r04Var.f).d).d;
-                if (f07Var2 != null) {
-                    f07Var2.k(i);
-                    break;
-                }
+                this.a = new HashSet();
                 break;
         }
+    }
+
+    public final void a(te9 te9Var) {
+        for (int i = 0; i < te9Var.d; i++) {
+            this.a.add(new uea(((Integer) te9Var.get(i)).intValue()));
+        }
+    }
+
+    public final Set b() {
+        Set unmodifiableSet;
+        synchronized (this.a) {
+            unmodifiableSet = DesugarCollections.unmodifiableSet(this.a);
+        }
+        return unmodifiableSet;
     }
 }

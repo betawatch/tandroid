@@ -1,615 +1,594 @@
 // default package
 
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
-import java.io.IOException;
+import android.net.Uri;
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Base64;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import j$.util.concurrent.atomic.DesugarAtomicInteger;
+import java.net.IDN;
+import java.net.InetAddress;
+import java.net.ServerSocket;
 import java.net.Socket;
-import java.net.URI;
-import java.security.MessageDigest;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.security.SecureRandom;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.TreeMap;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class h5d {
-    public final pta a;
-    public final v59 b;
-    public final gea c;
-    public final pk4 d;
-    public final ij8 e;
-    public final ij8 f;
-    public pm6 h;
-    public m5d i;
-    public ka9 j;
-    public ead k;
-    public ArrayList l;
-    public boolean m;
-    public boolean o;
-    public boolean p;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class h5d implements cr4 {
+    public static h5d A;
+    public static final Object y = new Object();
+    public static h5d z;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public final ServerSocket i;
+    public WebView o;
+    public az5 p;
     public boolean q;
     public boolean r;
-    public l5d s;
-    public l5d t;
-    public sb8 u;
-    public final Object g = new Object();
-    public final Object n = new Object();
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public int w;
+    public b5d x;
+    public final Object a = new Object();
+    public final ExecutorService j = Executors.newCachedThreadPool();
+    public final ExecutorService k = Executors.newSingleThreadExecutor();
+    public final AtomicInteger l = new AtomicInteger(1);
+    public final HashMap m = new HashMap();
+    public final ArrayDeque n = new ArrayDeque();
 
-    public h5d(boolean z, String str, String str2, String str3, pta ptaVar) {
-        this.a = ptaVar;
-        v59 v59Var = new v59((byte) 6);
-        v59Var.c = 1;
-        v59Var.b = 1;
-        this.b = v59Var;
-        gea geaVar = new gea();
-        geaVar.a = str;
-        geaVar.b = str2;
-        geaVar.c = str3;
-        URI.create((z ? "wss" : "ws") + "://" + str2 + str3);
-        this.c = geaVar;
-        pk4 pk4Var = new pk4();
-        pk4Var.c = new ArrayList();
-        pk4Var.a = true;
-        pk4Var.b = this;
-        this.d = pk4Var;
-        byte b = 16;
-        this.e = new ij8(this, "PingSender", new jj5(b));
-        this.f = new ij8(this, "PongSender", new jj5(b));
+    public h5d(ys9 ys9Var, String str, byte[] bArr) {
+        this.b = (String) ys9Var.d;
+        String str2 = (String) ys9Var.b;
+        this.c = str2;
+        String str3 = (String) ys9Var.c;
+        String x = str3.isEmpty() ? "/" : en4.x("/", str3, "/");
+        this.d = x;
+        this.e = str;
+        String concat = "https://".concat(str2);
+        this.f = concat;
+        byte[] bArr2 = new byte[32];
+        new SecureRandom().nextBytes(bArr2);
+        String encodeToString = Base64.encodeToString(bArr2, 11);
+        this.h = encodeToString;
+        String concat2 = str3.isEmpty() ? "tdesktop-web-proxy-bridge-v1\n".concat(str2) : en4.q("tdesktop-web-proxy-bridge-v2\n", str2, "\n", str3);
+        Mac mac = Mac.getInstance("HmacSHA256");
+        mac.init(new SecretKeySpec(bArr, "HmacSHA256"));
+        StringBuilder l = zzb.l(concat, x, "?bridge=", Base64.encodeToString(mac.doFinal(concat2.getBytes(StandardCharsets.UTF_8)), 11), "#android=");
+        l.append(encodeToString);
+        this.g = l.toString();
+        this.i = new ServerSocket(0, 64, InetAddress.getByName("127.0.0.1"));
     }
 
-    public final void a() {
-        synchronized (this.n) {
-            if (this.m) {
-                return;
-            }
-            this.m = true;
-            ArrayList arrayList = (ArrayList) this.d.u();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                k75 k75Var = (k75) obj;
-                try {
-                    try {
-                        ol.d3(new tb7((Object) k75Var, r11.b, k75Var.a, k75Var.b, (byte) 5));
-                    } catch (Throwable unused) {
-                        k75Var.getClass();
-                    }
-                } catch (Throwable unused2) {
-                }
-            }
+    public static byte[] f(String str) {
+        byte[] bArr;
+        if (str == null) {
+            return null;
         }
-    }
-
-    public final void b() {
-        synchronized (this.b) {
-            v59 v59Var = this.b;
-            if (v59Var.b != 1) {
-                throw new i5d(1, "The current state of the WebSocket is not CREATED.");
+        String trim = str.trim();
+        if ((trim.length() == 32 || trim.length() == 34) && trim.matches("[0-9a-fA-F]+")) {
+            int length = trim.length() / 2;
+            bArr = new byte[length];
+            for (int i = 0; i < length; i++) {
+                int i2 = i << 1;
+                bArr[i] = (byte) Integer.parseInt(trim.substring(i2, i2 + 2), 16);
             }
-            v59Var.b = 2;
-        }
-        this.d.g();
-        try {
-            pta ptaVar = this.a;
+        } else {
             try {
-                ptaVar.a();
-                h(ptaVar.g);
-                ArrayList arrayList = this.l;
-                sb8 sb8Var = null;
-                if (arrayList != null) {
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (true) {
-                        if (i >= size) {
-                            break;
-                        }
-                        Object obj = arrayList.get(i);
-                        i++;
-                        j5d j5dVar = (j5d) obj;
-                        if (j5dVar instanceof sb8) {
-                            sb8Var = (sb8) j5dVar;
-                            break;
-                        }
-                    }
-                }
-                this.u = sb8Var;
-                this.b.b = 3;
-                this.d.g();
-                i();
-            } catch (i5d e) {
-                Socket socket = ptaVar.g;
-                if (socket != null) {
-                    try {
-                        socket.close();
-                    } catch (IOException unused) {
-                    }
-                }
-                throw e;
+                bArr = Base64.decode(trim, 10);
+            } catch (Exception unused) {
+                return null;
             }
-        } catch (i5d e2) {
-            Socket socket2 = this.a.g;
-            if (socket2 != null) {
-                try {
-                    socket2.close();
-                } catch (Throwable unused2) {
-                }
-            }
-            this.b.b = 5;
-            this.d.g();
-            throw e2;
         }
+        if (bArr.length == 16 || (bArr.length == 17 && (bArr[0] & 255) == 221)) {
+            return bArr;
+        }
+        return null;
+    }
+
+    public static ys9 k(String str) {
+        if (str == null) {
+            return null;
+        }
+        int indexOf = str.indexOf(47);
+        String l = l(indexOf >= 0 ? str.substring(0, indexOf) : str);
+        String substring = indexOf >= 0 ? str.substring(indexOf + 1) : "";
+        if (TextUtils.isEmpty(l) || substring.length() > 128) {
+            return null;
+        }
+        if (!substring.isEmpty()) {
+            for (String str2 : substring.split("/", -1)) {
+                if (str2.isEmpty() || !Character.isLetterOrDigit(str2.charAt(0))) {
+                    return null;
+                }
+                for (int i = 0; i < str2.length(); i++) {
+                    char charAt = str2.charAt(i);
+                    if ((charAt < 'A' || charAt > 'Z') && ((charAt < 'a' || charAt > 'z') && !((charAt >= '0' && charAt <= '9') || charAt == '_' || charAt == '-'))) {
+                        return null;
+                    }
+                }
+            }
+        }
+        return new ys9(l, substring);
+    }
+
+    public static String l(String str) {
+        if (str == null) {
+            return "";
+        }
+        String trim = str.trim();
+        if (trim.endsWith(".")) {
+            trim = zt2.m(1, 0, trim);
+        }
+        try {
+            String lowerCase = IDN.toASCII(trim, 2).toLowerCase(Locale.US);
+            if (lowerCase.length() <= 253 && lowerCase.indexOf(46) > 0 && !lowerCase.contains(":") && !lowerCase.matches("[0-9.]+")) {
+                for (String str2 : lowerCase.split("\\.", -1)) {
+                    if (str2.isEmpty() || str2.length() > 63 || str2.startsWith("-") || str2.endsWith("-")) {
+                        return "";
+                    }
+                }
+                return lowerCase;
+            }
+        } catch (Exception unused) {
+        }
+        return "";
+    }
+
+    public static int o(String str, String str2) {
+        boolean z2;
+        ys9 k = k(str);
+        byte[] f = f(str2);
+        if (k != null && f != null) {
+            byte b = 1;
+            try {
+                z2 = t5d.a("WEB_MESSAGE_LISTENER");
+            } catch (Throwable th) {
+                ve4.g(th, true);
+                z2 = false;
+            }
+            if (z2) {
+                synchronized (y) {
+                    h5d h5dVar = z;
+                    if (h5dVar != null && !h5dVar.i.isClosed() && z.b.equals((String) k.d) && z.e.equals(str2)) {
+                        return z.i.getLocalPort();
+                    }
+                    h5d h5dVar2 = z;
+                    if (h5dVar2 != null) {
+                        h5dVar2.q();
+                        z = null;
+                    }
+                    try {
+                        h5d h5dVar3 = new h5d(k, str2, f);
+                        z = h5dVar3;
+                        hs hsVar = hs.f;
+                        if (hsVar != null) {
+                            hsVar.d.add(h5dVar3);
+                        }
+                        h5dVar3.j.execute(new e5d(h5dVar3, b));
+                        pl.e3(new e5d(h5dVar3, (byte) 2));
+                        return z.i.getLocalPort();
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                        h5d h5dVar4 = z;
+                        if (h5dVar4 != null) {
+                            h5dVar4.q();
+                            z = null;
+                        }
+                    }
+                }
+            }
+        }
+        return 0;
+    }
+
+    public static void p() {
+        synchronized (y) {
+            h5d h5dVar = z;
+            if (h5dVar != null) {
+                h5dVar.q();
+                z = null;
+            }
+        }
+    }
+
+    @Override // cr4
+    public final void b() {
+        pl.e3(new e5d(this, (byte) 2));
     }
 
     public final void c() {
-        synchronized (this.b) {
-            int F = np8.F(this.b.b);
-            byte b = 1;
-            int i = 4;
-            if (F != 0) {
-                if (F != 2) {
-                    return;
-                }
-                v59 v59Var = this.b;
-                v59Var.b = 4;
-                if (v59Var.c == 1) {
-                    v59Var.c = 3;
-                }
-                g(l5d.a(1000, null));
-                this.d.g();
-                j();
-                return;
-            }
-            lu2 lu2Var = new lu2("FinishThread", this, i, b);
-            pk4 pk4Var = lu2Var.a.d;
-            if (pk4Var != null) {
-                ArrayList arrayList = (ArrayList) pk4Var.u();
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    k75 k75Var = (k75) obj;
-                    try {
+        int andUpdate;
+        while (true) {
+            try {
+                Socket accept = this.i.accept();
+                accept.setTcpNoDelay(true);
+                synchronized (this.a) {
+                    if (this.u || this.m.size() >= 64) {
                         try {
-                            k75Var.getClass();
-                        } catch (Throwable unused) {
-                            k75Var.getClass();
+                            accept.close();
+                        } catch (Exception unused) {
                         }
-                    } catch (Throwable unused2) {
+                    } else {
+                        while (true) {
+                            andUpdate = DesugarAtomicInteger.getAndUpdate(this.l, new f5d());
+                            if (andUpdate != 0 && !this.m.containsKey(Integer.valueOf(andUpdate))) {
+                                break;
+                            }
+                        }
+                        g5d g5dVar = new g5d(andUpdate, accept);
+                        this.m.put(Integer.valueOf(andUpdate), g5dVar);
+                        if (this.t) {
+                            g5dVar.e = true;
+                            n(1, andUpdate, null);
+                        }
+                        this.j.execute(new qzc(this, g5dVar, (byte) 12));
                     }
                 }
+            } catch (Exception e) {
+                synchronized (this.a) {
+                    if (this.u) {
+                        return;
+                    }
+                    ve4.g(e, true);
+                    h();
+                    return;
+                }
             }
-            lu2Var.start();
         }
     }
 
-    public final void d() {
-        this.e.g();
-        this.f.g();
-        Socket socket = this.a.g;
-        if (socket != null) {
-            try {
-                socket.close();
-            } catch (Throwable unused) {
+    public final void d(g5d g5dVar, boolean z2) {
+        synchronized (this.a) {
+            if (this.m.get(Integer.valueOf(g5dVar.a)) != g5dVar) {
+                return;
             }
-        }
-        synchronized (this.b) {
-            this.b.b = 5;
-        }
-        this.d.g();
-        pk4 pk4Var = this.d;
-        l5d l5dVar = this.s;
-        l5d l5dVar2 = this.t;
-        int i = 0;
-        boolean z = this.b.c == 2;
-        ArrayList arrayList = (ArrayList) pk4Var.u();
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            k75 k75Var = (k75) obj;
+            this.m.remove(Integer.valueOf(g5dVar.a));
+            boolean z3 = z2 && this.t && g5dVar.e;
+            this.a.notifyAll();
             try {
-                try {
-                    k75Var.a((h5d) pk4Var.b, l5dVar, l5dVar2, z);
-                } catch (Throwable unused2) {
-                }
-            } catch (Throwable unused3) {
-                k75Var.getClass();
+                g5dVar.b.close();
+            } catch (Exception unused) {
+            }
+            if (z3) {
+                n(3, g5dVar.a, null);
             }
         }
     }
 
     public final void e() {
-        boolean z;
-        synchronized (this.g) {
-            this.o = true;
-            z = this.p;
-        }
-        a();
-        if (z) {
-            f();
-        }
-    }
-
-    public final void f() {
-        ij8 ij8Var = this.e;
-        synchronized (ij8Var) {
-        }
-        ij8Var.e();
-        this.f.f();
-    }
-
-    public final void finalize() {
-        boolean z;
-        synchronized (this.b) {
-            z = this.b.b == 1;
-        }
-        if (z) {
-            d();
-        }
-        super.finalize();
-    }
-
-    public final void g(l5d l5dVar) {
-        if (l5dVar != null) {
-            synchronized (this.b) {
-                int i = this.b.b;
-                if (i == 3 || i == 4) {
-                    ead eadVar = this.k;
-                    if (eadVar == null) {
-                        return;
-                    }
-                    eadVar.e(l5dVar);
+        synchronized (this.a) {
+            if (this.u || this.o != null) {
+                return;
+            }
+            hs hsVar = hs.f;
+            if (hsVar != null) {
+                if (hsVar.a == 0) {
+                    this.v = true;
+                    return;
                 }
+            }
+            this.v = false;
+            g();
+            try {
+                WebView webView = new WebView(a.b);
+                this.o = webView;
+                this.q = t5d.a("WEB_MESSAGE_ARRAY_BUFFER");
+                this.r = false;
+                webView.setBackgroundColor(0);
+                WebSettings settings = webView.getSettings();
+                settings.setJavaScriptEnabled(true);
+                settings.setDomStorageEnabled(false);
+                settings.setDatabaseEnabled(false);
+                settings.setAllowFileAccess(false);
+                settings.setAllowContentAccess(false);
+                settings.setCacheMode(2);
+                settings.setJavaScriptCanOpenWindowsAutomatically(false);
+                settings.setSupportMultipleWindows(false);
+                settings.setGeolocationEnabled(false);
+                settings.setMediaPlaybackRequiresUserGesture(true);
+                settings.setMixedContentMode(1);
+                if (Build.VERSION.SDK_INT >= 26) {
+                    settings.setSafeBrowsingEnabled(true);
+                }
+                webView.setWebViewClient(new fv(this, (byte) 3));
+                HashSet hashSet = new HashSet();
+                hashSet.add(this.f);
+                q5d.a(webView, "TelegramWebProxy", hashSet, new dzb(this, (byte) 20));
+                webView.loadUrl(this.g);
+            } catch (Exception e) {
+                ve4.g(e, true);
+                h();
             }
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:183:0x02f3  */
-    /* JADX WARN: Removed duplicated region for block: B:195:0x0315  */
+    public final void g() {
+        WebView webView = this.o;
+        this.o = null;
+        this.p = null;
+        this.r = false;
+        if (webView != null) {
+            try {
+                webView.stopLoading();
+                webView.loadUrl("about:blank");
+                webView.removeAllViews();
+                webView.destroy();
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
+    }
+
+    public final void h() {
+        synchronized (this.a) {
+            if (this.u || this.v) {
+                return;
+            }
+            this.v = true;
+            int i = 0;
+            this.t = false;
+            this.p = null;
+            this.n.clear();
+            this.w = 0;
+            ArrayList arrayList = new ArrayList(this.m.values());
+            this.m.clear();
+            this.a.notifyAll();
+            int size = arrayList.size();
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                try {
+                    ((g5d) obj).b.close();
+                } catch (Exception unused) {
+                }
+            }
+            pl.e3(new e5d(this, (byte) 3));
+        }
+    }
+
+    public final void i(String str, az5 az5Var) {
+        h5d h5dVar;
+        try {
+            JSONObject jSONObject = new JSONObject(str);
+            String optString = jSONObject.optString("t");
+            if (!"tproxy-android-init".equals(optString) || jSONObject.optInt("v") != 1 || !this.h.equals(jSONObject.optString("nonce"))) {
+                if ("close".equals(optString) || "failed".equals(jSONObject.optString("state"))) {
+                    h();
+                    return;
+                }
+                return;
+            }
+            synchronized (this.a) {
+                try {
+                    if (this.u || this.p != null) {
+                        return;
+                    }
+                    this.p = az5Var;
+                    if (this.q) {
+                        this.r = true;
+                        n(16, 0, new byte[]{1});
+                        return;
+                    }
+                    WebView webView = this.o;
+                    lyc lycVar = new lyc(this, webView, az5Var, (byte) 8);
+                    pl.f3(lycVar, 5000L);
+                    try {
+                        h5dVar = this;
+                    } catch (Exception e) {
+                        e = e;
+                        h5dVar = this;
+                    }
+                    try {
+                        webView.evaluateJavascript("(function(){\n'use strict';\ntry {\n var bridge=window.TelegramWebProxy;\n if(!bridge||typeof bridge.postMessage!=='function'||typeof bridge.onmessage!=='function')return false;\n var nativePost=bridge.postMessage;\n var receive=bridge.onmessage;\n var prefix='tproxy-base64:';\n var maxBytes=1048584;\n var maxChars=1398112;\n function post(value){\n  if(value instanceof ArrayBuffer){\n   if(value.byteLength>maxBytes)throw new Error('WEB proxy frame too large');\n   var bytes=new Uint8Array(value),parts=[];\n   for(var i=0;i<bytes.length;i+=8192){\n    parts.push(String.fromCharCode.apply(null,bytes.subarray(i,Math.min(i+8192,bytes.length))));\n   }\n   nativePost.call(bridge,prefix+btoa(parts.join('')));\n  }else nativePost.call(bridge,value);\n }\n function onmessage(event){\n  var data=event.data;\n  if(typeof data==='string'&&data.indexOf(prefix)===0){\n   try {\n    var encoded=data.substring(prefix.length);\n    if(encoded.length>maxChars)throw new Error('WEB proxy frame too large');\n    var binary=atob(encoded);\n    if(binary.length>maxBytes)throw new Error('WEB proxy frame too large');\n    var bytes=new Uint8Array(binary.length);\n    for(var i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);\n    receive.call(bridge,{data:bytes.buffer});\n   }catch(error){nativePost.call(bridge,'{\"t\":\"close\"}');}\n  }else receive.call(bridge,event);\n }\n bridge.postMessage=post;\n bridge.onmessage=onmessage;\n return bridge.postMessage===post&&bridge.onmessage===onmessage;\n}catch(error){return false;}\n})()\n", new d4d(h5dVar, lycVar, webView, az5Var, (byte) 2));
+                    } catch (Exception e2) {
+                        e = e2;
+                        Exception exc = e;
+                        pl.r(lycVar);
+                        ve4.g(exc, true);
+                        ve4.d("WEB proxy: Base64 bridge installation threw an exception; transport stopped");
+                        h5dVar.q();
+                    }
+                } catch (Throwable th) {
+                    throw th;
+                }
+            }
+        } catch (Exception unused) {
+        }
+    }
+
+    public final boolean j(WebView webView) {
+        String url = webView.getUrl();
+        if (url == null) {
+            return false;
+        }
+        Uri parse = Uri.parse(url);
+        return "https".equalsIgnoreCase(parse.getScheme()) && this.c.equalsIgnoreCase(parse.getHost()) && parse.getUserInfo() == null && parse.getPort() == -1 && this.d.equals(parse.getPath());
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:31:0x017b A[LOOP:0: B:2:0x0002->B:31:0x017b, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0177 A[SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final TreeMap h(Socket socket) {
-        int i;
-        j5d j5dVar;
-        j5d j5dVar2;
-        String str;
-        try {
-            byte b = 1;
-            pm6 pm6Var = new pm6(new BufferedInputStream(socket.getInputStream()), b);
-            try {
-                m5d m5dVar = new m5d(new BufferedOutputStream(socket.getOutputStream()));
-                byte[] bArr = new byte[16];
-                mk7.a.nextBytes(bArr);
-                String a = c41.a(bArr);
-                gea geaVar = this.c;
-                geaVar.d = a;
-                String y = ig4.y("GET ", (String) geaVar.c, " HTTP/1.1");
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(new String[]{"Host", (String) geaVar.b});
-                arrayList.add(gea.f);
-                arrayList.add(gea.h);
-                arrayList.add(gea.n);
-                arrayList.add(new String[]{"Sec-WebSocket-Key", (String) geaVar.d});
-                String str2 = (String) geaVar.a;
-                if (str2 != null && str2.length() != 0) {
-                    arrayList.add(new String[]{"Authorization", "Basic " + c41.a(mk7.a(str2))});
-                }
-                StringBuilder l = z00.l(y, "\r\n");
-                int size = arrayList.size();
-                int i2 = 0;
-                int i3 = 0;
-                while (i3 < size) {
-                    Object obj = arrayList.get(i3);
-                    i3++;
-                    String[] strArr = (String[]) obj;
-                    l.append(strArr[0]);
-                    l.append(": ");
-                    l.append(strArr[1]);
-                    l.append("\r\n");
-                }
-                l.append("\r\n");
-                String sb = l.toString();
-                ArrayList arrayList2 = (ArrayList) this.d.u();
-                int size2 = arrayList2.size();
-                int i4 = 0;
-                while (i4 < size2) {
-                    Object obj2 = arrayList2.get(i4);
-                    i4++;
-                    k75 k75Var = (k75) obj2;
-                    try {
-                        try {
-                            k75Var.getClass();
-                        } catch (Throwable unused) {
-                            k75Var.getClass();
+    public final void m(byte[] bArr) {
+        int i = 0;
+        while (i < bArr.length) {
+            if (bArr.length - i < 8) {
+                h();
+                return;
+            }
+            int i2 = bArr[i] & 255;
+            int i3 = ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+            long j = ((bArr[i + 4] & 255) << 24) | ((bArr[i + 5] & 255) << 16) | ((bArr[i + 6] & 255) << 8) | (bArr[i + 7] & 255);
+            int i4 = i + 8;
+            long j2 = i4 + j;
+            if (j > 1048576 || j2 > bArr.length) {
+                h();
+                return;
+            }
+            int i5 = (int) j;
+            byte[] bArr2 = new byte[i5];
+            System.arraycopy(bArr, i4, bArr2, 0, i5);
+            boolean z2 = true;
+            if (i3 != 0) {
+                synchronized (this.a) {
+                    g5d g5dVar = (g5d) this.m.get(Integer.valueOf(i3));
+                    if (g5dVar == null) {
+                        if (i2 != 2 && i2 != 4 && i2 != 3) {
+                            z2 = false;
                         }
-                    } catch (Throwable unused2) {
-                    }
-                }
-                try {
-                    m5dVar.write(mk7.a(sb));
-                    m5dVar.flush();
-                    zo3 zo3Var = new zo3((Object) this, (byte) 9);
-                    try {
-                        String b2 = mk7.b(pm6Var);
-                        if (b2 == null || b2.length() == 0) {
-                            throw new i5d(6, "The status line of the opening handshake response is empty.");
-                        }
-                        try {
-                            jm5 jm5Var = new jm5(b2, (byte) 2);
-                            TreeMap treeMap = new TreeMap(String.CASE_INSENSITIVE_ORDER);
-                            StringBuilder sb2 = null;
-                            while (true) {
-                                try {
-                                    String b3 = mk7.b(pm6Var);
-                                    if (b3 == null || b3.length() == 0) {
-                                        break;
-                                    }
-                                    char charAt = b3.charAt(0);
-                                    if (charAt != ' ' && charAt != '\t') {
-                                        if (sb2 != null) {
-                                            zo3.d0(sb2.toString(), treeMap);
-                                        }
-                                        sb2 = new StringBuilder(b3);
-                                    } else if (sb2 != null) {
-                                        sb2.append(b3.replaceAll("^[ \t]+", " "));
-                                    }
-                                } catch (IOException e) {
-                                    throw new i5d(9, "An error occurred while HTTP header section was being read: " + e.getMessage(), e);
-                                }
-                            }
-                            if (sb2 != null) {
-                                zo3.d0(sb2.toString(), treeMap);
-                            }
-                            if (jm5Var.b != 101) {
-                                try {
-                                    i = Integer.parseInt((String) ((List) treeMap.get("Content-Length")).get(0));
-                                } catch (Exception unused3) {
-                                    i = -1;
-                                }
-                                if (i > 0) {
+                    } else if (i2 == 2) {
+                        if (i5 != 0) {
+                            synchronized (this.a) {
+                                long j3 = g5dVar.d;
+                                long j4 = i5;
+                                if (j3 >= j4) {
+                                    g5dVar.d = j3 - j4;
                                     try {
-                                        pm6Var.b(i, new byte[i]);
-                                    } catch (Throwable unused4) {
-                                    }
-                                }
-                                throw new qy7(8, "The status code of the opening handshake response is not '101 Switching Protocols'. The status line is: " + jm5Var, jm5Var);
-                            }
-                            List list = (List) treeMap.get("Upgrade");
-                            if (list == null || list.size() == 0) {
-                                throw new qy7(10, "The opening handshake response does not contain 'Upgrade' header.", jm5Var);
-                            }
-                            Iterator it = list.iterator();
-                            while (it.hasNext()) {
-                                String[] split = ((String) it.next()).split("\\s*,\\s*");
-                                int length = split.length;
-                                int i5 = 0;
-                                while (i5 < length) {
-                                    if ("websocket".equalsIgnoreCase(split[i5])) {
-                                        List list2 = (List) treeMap.get("Connection");
-                                        if (list2 == null || list2.size() == 0) {
-                                            throw new qy7(12, "The opening handshake response does not contain 'Connection' header.", jm5Var);
-                                        }
-                                        Iterator it2 = list2.iterator();
-                                        while (it2.hasNext()) {
-                                            String[] split2 = ((String) it2.next()).split("\\s*,\\s*");
-                                            int length2 = split2.length;
-                                            int i6 = 0;
-                                            while (i6 < length2) {
-                                                if ("Upgrade".equalsIgnoreCase(split2[i6])) {
-                                                    List list3 = (List) treeMap.get("Sec-WebSocket-Accept");
-                                                    if (list3 == null) {
-                                                        throw new qy7(14, "The opening handshake response does not contain 'Sec-WebSocket-Accept' header.", jm5Var);
-                                                    }
-                                                    try {
-                                                        if (!c41.a(MessageDigest.getInstance("SHA-1").digest(mk7.a(ig4.o(a, "258EAFA5-E914-47DA-95CA-C5AB0DC85B11")))).equals((String) list3.get(0))) {
-                                                            throw new qy7(15, "The value of 'Sec-WebSocket-Accept' header is different from the expected one.", jm5Var);
-                                                        }
-                                                    } catch (Exception unused5) {
-                                                    }
-                                                    List list4 = (List) treeMap.get("Sec-WebSocket-Extensions");
-                                                    if (list4 != null && list4.size() != 0) {
-                                                        ArrayList arrayList3 = new ArrayList();
-                                                        Iterator it3 = list4.iterator();
-                                                        while (it3.hasNext()) {
-                                                            String[] split3 = ((String) it3.next()).split("\\s*,\\s*");
-                                                            if (split3.length > 0) {
-                                                                String str3 = split3[0];
-                                                                if (str3 != null) {
-                                                                    String[] split4 = str3.trim().split("\\s*;\\s*");
-                                                                    if (split4.length != 0) {
-                                                                        String str4 = split4[0];
-                                                                        if (c7f.a(str4)) {
-                                                                            if ("permessage-deflate".equals(str4)) {
-                                                                                sb8 sb8Var = new sb8(str4);
-                                                                                sb8Var.c = 32768;
-                                                                                j5dVar2 = sb8Var;
-                                                                            } else {
-                                                                                j5dVar2 = new j5d(str4);
-                                                                            }
-                                                                            int i7 = b;
-                                                                            while (i7 < split4.length) {
-                                                                                String[] split5 = split4[i7].split("\\s*=\\s*", 2);
-                                                                                if (split5.length != 0 && split5[0].length() != 0) {
-                                                                                    String str5 = split5[0];
-                                                                                    if (c7f.a(str5)) {
-                                                                                        if (split5.length != 2 || (str = split5[b]) == null) {
-                                                                                            str = null;
-                                                                                        } else {
-                                                                                            int length3 = str.length();
-                                                                                            if (length3 >= 2 && str.charAt(0) == '\"') {
-                                                                                                int i8 = length3 - 1;
-                                                                                                if (str.charAt(i8) == '\"') {
-                                                                                                    str = str.substring(b, i8);
-                                                                                                    if (str.indexOf(92) >= 0) {
-                                                                                                        int length4 = str.length();
-                                                                                                        StringBuilder sb3 = new StringBuilder();
-                                                                                                        boolean z = false;
-                                                                                                        for (int i9 = 0; i9 < length4; i9++) {
-                                                                                                            char charAt2 = str.charAt(i9);
-                                                                                                            if (charAt2 != '\\' || z) {
-                                                                                                                sb3.append(charAt2);
-                                                                                                                z = false;
-                                                                                                            } else {
-                                                                                                                z = true;
-                                                                                                            }
-                                                                                                        }
-                                                                                                        str = sb3.toString();
-                                                                                                    }
-                                                                                                }
-                                                                                            }
-                                                                                        }
-                                                                                        if (str == null || c7f.a(str)) {
-                                                                                            if (!c7f.a(str5)) {
-                                                                                                nf6.i("'key' is not a valid token.");
-                                                                                                return null;
-                                                                                            }
-                                                                                            if (str != null && !c7f.a(str)) {
-                                                                                                nf6.i("'value' is not a valid token.");
-                                                                                                return null;
-                                                                                            }
-                                                                                            j5dVar2.b.put(str5, str);
-                                                                                        }
-                                                                                    } else {
-                                                                                        continue;
-                                                                                    }
-                                                                                }
-                                                                                i7++;
-                                                                                b = 1;
-                                                                            }
-                                                                            j5dVar = j5dVar2;
-                                                                            if (j5dVar != null) {
-                                                                                throw new qy7(16, z00.i("The value in 'Sec-WebSocket-Extensions' failed to be parsed: ", str3), jm5Var);
-                                                                            }
-                                                                            String str6 = j5dVar.a;
-                                                                            gea geaVar2 = ((h5d) zo3Var.b).c;
-                                                                            if (str6 == null) {
-                                                                                geaVar2.getClass();
-                                                                            }
-                                                                            throw new qy7(17, z00.i("The extension contained in the Sec-WebSocket-Extensions header is not supported: ", str6), jm5Var);
-                                                                        }
-                                                                    }
-                                                                }
-                                                                j5dVar = null;
-                                                                if (j5dVar != null) {
-                                                                }
-                                                            }
-                                                        }
-                                                        int size3 = arrayList3.size();
-                                                        j5d j5dVar3 = null;
-                                                        while (i2 < size3) {
-                                                            Object obj3 = arrayList3.get(i2);
-                                                            i2++;
-                                                            j5d j5dVar4 = (j5d) obj3;
-                                                            if (j5dVar4 instanceof sb8) {
-                                                                if (j5dVar3 != null) {
-                                                                    throw new qy7(18, z00.j("'", j5dVar3.a, "' extension and '", j5dVar4.a, "' extension conflict with each other."), jm5Var);
-                                                                }
-                                                                j5dVar3 = j5dVar4;
-                                                            }
-                                                        }
-                                                        ((h5d) zo3Var.b).l = arrayList3;
-                                                    }
-                                                    zo3Var.j0(jm5Var, treeMap);
-                                                    this.h = pm6Var;
-                                                    this.i = m5dVar;
-                                                    return treeMap;
-                                                }
-                                                i6++;
-                                                b = 1;
+                                        g5dVar.b.getOutputStream().write(bArr2);
+                                        synchronized (this.a) {
+                                            if (this.m.get(Integer.valueOf(g5dVar.a)) == g5dVar) {
+                                                g5dVar.d += j4;
+                                                n(4, g5dVar.a, ByteBuffer.allocate(4).putInt(i5).array());
                                             }
                                         }
-                                        throw new qy7(13, "'Upgrade' was not found in 'Connection' header.", jm5Var);
+                                    } catch (Exception unused) {
+                                        d(g5dVar, true);
                                     }
-                                    i5++;
-                                    b = 1;
                                 }
                             }
-                            throw new qy7(11, "'websocket' was not found in 'Upgrade' header.", jm5Var);
-                        } catch (Exception unused6) {
-                            throw new i5d(7, "The status line of the opening handshake response is badly formatted. The status line is: ".concat(b2));
                         }
-                    } catch (IOException e2) {
-                        throw new i5d(5, "Failed to read an opening handshake response from the server: " + e2.getMessage(), e2);
+                    } else if (i2 == 4 && i5 == 4) {
+                        long j5 = ByteBuffer.wrap(bArr2).getInt() & 4294967295L;
+                        if (j5 != 0) {
+                            synchronized (this.a) {
+                                long j6 = g5dVar.c;
+                                if (j6 <= 4294967295L - j5) {
+                                    g5dVar.c = j6 + j5;
+                                    this.a.notifyAll();
+                                }
+                            }
+                        }
+                    } else if (i2 == 3 && i5 == 0) {
+                        d(g5dVar, false);
                     }
-                } catch (IOException e3) {
-                    throw new i5d(4, "Failed to send an opening handshake request to the server: " + e3.getMessage(), e3);
                 }
-            } catch (IOException e4) {
-                throw new i5d(3, "Failed to get the output stream from the raw socket: " + e4.getMessage(), e4);
+                if (z2) {
+                }
+            } else if (i2 == 17 && i5 == 0) {
+                synchronized (this.a) {
+                    if (!this.u && !this.t) {
+                        this.t = true;
+                        ArrayList arrayList = new ArrayList(this.m.values());
+                        int size = arrayList.size();
+                        int i6 = 0;
+                        while (i6 < size) {
+                            Object obj = arrayList.get(i6);
+                            i6++;
+                            g5d g5dVar2 = (g5d) obj;
+                            g5dVar2.e = true;
+                            n(1, g5dVar2.a, null);
+                        }
+                        b5d b5dVar = this.x;
+                        this.a.notifyAll();
+                        if (b5dVar != null) {
+                            pl.e3(new hqc(b5dVar, (byte) 29));
+                        }
+                    }
+                }
+                if (z2) {
+                }
+            } else if (i2 == 5 && i5 <= 64) {
+                n(6, 0, bArr2);
+                if (z2) {
+                    h();
+                    return;
+                }
+                i = (int) j2;
             }
-        } catch (IOException e5) {
-            throw new i5d(2, "Failed to get the input stream of the raw socket: " + e5.getMessage(), e5);
+            z2 = false;
+            if (z2) {
+            }
         }
     }
 
-    public final void i() {
-        ka9 ka9Var = new ka9(this);
-        ead eadVar = new ead(this);
-        synchronized (this.g) {
-            this.j = ka9Var;
-            this.k = eadVar;
+    public final void n(int i, int i2, byte[] bArr) {
+        if (bArr == null) {
+            bArr = new byte[0];
         }
-        pk4 pk4Var = ka9Var.a.d;
-        int i = 0;
-        if (pk4Var != null) {
-            ArrayList arrayList = (ArrayList) pk4Var.u();
+        byte[] array = ByteBuffer.allocate(bArr.length + 8).put((byte) i).put((byte) (i2 >> 16)).put((byte) (i2 >> 8)).put((byte) i2).putInt(bArr.length).put(bArr).array();
+        synchronized (this.a) {
+            if (this.u || this.n.size() >= 8192 || this.w > 67108864 - array.length) {
+                h();
+                return;
+            }
+            this.n.add(array);
+            this.w += array.length;
+            pl.e3(new e5d(this, (byte) 4));
+        }
+    }
+
+    public final void q() {
+        synchronized (this.a) {
+            if (this.u) {
+                return;
+            }
+            this.u = true;
+            byte b = 0;
+            this.t = false;
+            this.v = false;
+            ArrayList arrayList = new ArrayList(this.m.values());
+            this.m.clear();
+            this.n.clear();
+            this.w = 0;
+            this.a.notifyAll();
+            try {
+                this.i.close();
+            } catch (Exception unused) {
+            }
+            hs hsVar = hs.f;
+            if (hsVar != null) {
+                hsVar.d.remove(this);
+            }
             int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                k75 k75Var = (k75) obj;
-                try {
-                    try {
-                        k75Var.getClass();
-                    } catch (Throwable unused) {
-                        k75Var.getClass();
-                    }
-                } catch (Throwable unused2) {
-                }
-            }
-        }
-        pk4 pk4Var2 = eadVar.a.d;
-        if (pk4Var2 != null) {
-            ArrayList arrayList2 = (ArrayList) pk4Var2.u();
-            int size2 = arrayList2.size();
-            while (i < size2) {
-                Object obj2 = arrayList2.get(i);
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
                 i++;
-                k75 k75Var2 = (k75) obj2;
                 try {
-                    try {
-                        k75Var2.getClass();
-                    } catch (Throwable unused3) {
-                        k75Var2.getClass();
-                    }
-                } catch (Throwable unused4) {
+                    ((g5d) obj).b.close();
+                } catch (Exception unused2) {
                 }
             }
+            pl.e3(new e5d(this, b));
+            this.j.shutdownNow();
+            this.k.shutdownNow();
         }
-        ka9Var.start();
-        eadVar.start();
     }
 
-    public final void j() {
-        ka9 ka9Var;
-        ead eadVar;
-        synchronized (this.g) {
-            ka9Var = this.j;
-            eadVar = this.k;
-            this.j = null;
-            this.k = null;
-        }
-        if (ka9Var != null) {
-            ka9Var.h();
-        }
-        if (eadVar != null) {
-            eadVar.f();
-        }
+    @Override // cr4
+    public final void a() {
     }
 }

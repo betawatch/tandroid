@@ -1,188 +1,51 @@
 // default package
 
 import android.app.Activity;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ok2 extends ky0 {
-    public final Drawable h1;
-    public final ArrayList i1;
-    public final lk2 j1;
-    public final nk2 k1;
-    public final boolean l1;
-    public int m1;
-    public final int[] n1;
-    public final byte o1;
-    public int p1;
-    public boolean q1;
-    public hg1 r1;
-    public int s1;
-    public int t1;
-    public int u1;
+public final class ok2 extends FrameLayout {
+    public final View a;
+    public final TextView b;
 
-    public ok2(Activity activity, TLRPC.Chat chat) {
-        super(1, (rtb) null, (Context) activity, false);
-        ArrayList arrayList = new ArrayList();
-        this.i1 = arrayList;
-        int i = 2;
-        this.n1 = new int[2];
-        this.l1 = true;
-        this.u0 = false;
-        TLRPC.ChatFull N0 = yg7.s1(this.a).N0(chat.id);
-        int i2 = N0 != null ? N0.ttl_period : 0;
-        if (i2 == 0) {
-            this.o1 = (byte) 0;
-            this.p1 = 0;
-            i = 0;
-        } else if (i2 == 86400) {
-            this.o1 = (byte) 1;
-            this.p1 = 1;
-            i = 1;
-        } else if (i2 == 604800) {
-            this.o1 = (byte) 2;
-            this.p1 = 2;
-        } else {
-            i = 3;
-            this.o1 = (byte) 3;
-            this.p1 = 3;
-        }
-        Drawable mutate = activity.getResources().getDrawable(R.drawable.sheet_shadow_round).mutate();
-        this.h1 = mutate;
-        int i3 = wtb.h5;
-        mutate.setColorFilter(new PorterDuffColorFilter(wtb.v0(i3, this.H0), PorterDuff.Mode.MULTIPLY));
-        kk2 kk2Var = new kk2(this, activity);
-        kk2Var.setFillViewport(true);
-        kk2Var.setWillNotDraw(false);
-        kk2Var.setClipToPadding(false);
-        int i4 = this.s0;
-        kk2Var.setPadding(i4, 0, i4, 0);
-        this.b = kk2Var;
-        lk2 lk2Var = new lk2(this, activity);
-        this.j1 = lk2Var;
-        lk2Var.setOrientation(1);
-        kk2Var.addView(lk2Var, sye.x(-1, -2, 80));
-        this.N = lk2Var;
-        xgc.h(this.a).e();
-        yg7.s1(this.a);
-        n79 n79Var = new n79(activity);
-        n79Var.setAutoRepeat(false);
-        n79Var.f(R.raw.utyan_private, ds7.E1, ds7.E1, null);
-        n79Var.setPadding(0, ol.M(20.0f), 0, 0);
-        n79Var.d();
-        lk2Var.addView(n79Var, sye.t(ds7.p2, ds7.p2, 49, 17, 0, 17, 0));
+    public ok2(Activity activity) {
+        super(activity);
+        View view = new View(activity);
+        this.a = view;
+        int M = pl.M(4.0f);
+        int i = wtb.Fi;
+        int w0 = wtb.w0(null, i, false);
+        int i2 = wtb.Hi;
+        int w02 = wtb.w0(null, i2, false);
+        Drawable i0 = wtb.i0(M, M, M, M, w0, w02, w02);
+        qub M2 = uub.M(i);
+        qub M3 = uub.M(i2);
+        view.setBackground(i0);
+        uub.j(view, i0, M2, M3, null);
+        addView(view, sye.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
         TextView textView = new TextView(activity);
-        np8.v(textView, 1, 24.0f);
-        np8.x(textView, wtb.j5, null, null, 2131753854);
-        lk2Var.addView(textView, sye.t(-2, -2, 49, 17, 18, 17, 0));
-        TextView textView2 = new TextView(activity);
-        textView2.setTextSize(1, 14.0f);
-        uub.X(textView2, wtb.r5, null);
-        textView2.setGravity(1);
-        if (!ne2.T(chat) || chat.megagroup) {
-            textView2.setText(of6.M0(2131753855, null));
-        } else {
-            textView2.setText(of6.M0(2131753856, null));
-        }
-        lk2Var.addView(textView2, sye.t(-2, -2, 49, 30, 22, 30, 20));
-        rsa rsaVar = new rsa(activity, null);
-        rsaVar.setCallback(new mk2(this, kk2Var));
-        rsaVar.b(i, null, of6.M0(2131753834, null), of6.M0(2131753864, null), of6.M0(2131753863, null), of6.M0(2131753865, null));
-        lk2Var.addView(rsaVar, sye.k(0.0f, 8.0f, 0.0f, 0.0f, -1, -2));
-        FrameLayout frameLayout = new FrameLayout(activity);
-        po2 po2Var = new po2(new ColorDrawable(wtb.v0(wtb.a7, this.H0)), wtb.W0(activity, R.drawable.greydivider_bottom, wtb.b7));
-        po2Var.x = true;
-        frameLayout.setBackgroundDrawable(po2Var);
-        arrayList.add(po2Var);
-        lk2Var.addView(frameLayout, sye.o(-1, -2));
-        frb frbVar = new frb(activity, null);
-        frbVar.setText(of6.M0(2131753837, null));
-        frameLayout.addView(frbVar);
-        nk2 nk2Var = new nk2(activity);
-        this.k1 = nk2Var;
-        uub.h(i3, null, nk2Var);
-        nk2Var.setText(of6.M0(2131753830, null));
-        nk2Var.a.setOnClickListener(new r91(this, (byte) 15));
-        frameLayout.addView(nk2Var);
-        z0(false);
+        this.b = textView;
+        textView.setLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(17);
+        zt2.t(textView, wtb.Ji, null, 1, 14.0f);
+        addView(textView, sye.e(-2, -2, 17));
     }
 
-    @Override // ky0
-    public final void l0() {
-        ArrayList arrayList = this.i1;
-        try {
-            super.l0();
-            int v0 = wtb.v0(wtb.a7, this.H0);
-            int v02 = wtb.v0(wtb.b7, this.H0);
-            if (v0 != this.t1 || v02 != this.u1) {
-                this.t1 = v0;
-                this.u1 = v02;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    po2 po2Var = (po2) arrayList.get(i);
-                    wtb.z1(po2Var, v0, false);
-                    if (po2Var.b != null) {
-                        wtb.z1(po2Var, v02, true);
-                    }
-                    po2Var.invalidateSelf();
-                }
-            }
-            int v03 = wtb.v0(wtb.h5, this.H0);
-            Drawable drawable = this.h1;
-            if (drawable == null || v03 == this.s1) {
-                return;
-            }
-            this.s1 = v03;
-            drawable.setColorFilter(new PorterDuffColorFilter(v03, PorterDuff.Mode.MULTIPLY));
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(80.0f), TLObject.FLAG_30));
     }
 
-    public final void y0() {
-        View childAt = this.j1.getChildAt(0);
-        int[] iArr = this.n1;
-        childAt.getLocationInWindow(iArr);
-        int max = Math.max(iArr[1] - ol.M(this.l1 ? 6.0f : 19.0f), 0);
-        if (this.m1 != max) {
-            this.m1 = max;
-            this.b.invalidate();
-        }
-    }
-
-    @Override // ky0
-    public final boolean z() {
-        return false;
-    }
-
-    public final void z0(boolean z) {
-        byte b = this.o1;
-        int i = this.p1;
-        nk2 nk2Var = this.k1;
-        if (b != i || this.l1) {
-            nk2Var.setVisibility(0);
-            if (z) {
-                nk2Var.animate().alpha(1.0f).setDuration(180L).start();
-                return;
-            } else {
-                nk2Var.setAlpha(1.0f);
-                return;
-            }
-        }
-        if (z) {
-            nk2Var.animate().alpha(0.0f).setDuration(180L).start();
-        } else {
-            nk2Var.setVisibility(4);
-            nk2Var.setAlpha(0.0f);
-        }
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

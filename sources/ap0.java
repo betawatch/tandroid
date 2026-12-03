@@ -1,22 +1,29 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ap0 extends hn6 {
-    public final /* synthetic */ byte h;
+public final /* synthetic */ class ap0 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jp0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ap0(Context context, byte b) {
-        super(context);
-        this.h = b;
+    public /* synthetic */ ap0(jp0 jp0Var, byte b) {
+        this.a = b;
+        this.b = jp0Var;
     }
 
-    @Override // hn6
-    public final int getFullHeight() {
-        switch (this.h) {
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        jp0 jp0Var = this.b;
+        switch (b) {
+            case 0:
+                jp0Var.V = (yh1) obj;
+                break;
+            default:
+                pl.e3(new x30(jp0Var, (TL_stories.TL_premium_boostsStatus) obj, (byte) 14));
+                break;
         }
-        return ol.M(50.0f);
     }
 }

@@ -1,36 +1,48 @@
 // default package
 
-import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class pv8 extends Paint {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class pv8 implements ef2 {
+    public final /* synthetic */ TLRPC.Chat a;
+    public final /* synthetic */ hf2 b;
+    public final /* synthetic */ ProfileActivity c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pv8(Object obj, byte b) {
-        super(1);
-        this.a = b;
-        this.b = obj;
+    public pv8(ProfileActivity profileActivity, TLRPC.Chat chat, hf2 hf2Var) {
+        this.c = profileActivity;
+        this.a = chat;
+        this.b = hf2Var;
     }
 
-    @Override // android.graphics.Paint
-    public final void setAlpha(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                super.setAlpha(i);
-                ((ProfileActivity) obj).fragmentView.invalidate();
-                break;
-            default:
-                super.setAlpha(i);
-                vt9 vt9Var = (vt9) obj;
-                vt9Var.a.setAlpha(Math.round(i * 0.2f));
-                vt9Var.invalidate();
-                break;
+    @Override // ef2
+    public final void a(TLRPC.User user) {
+        ProfileActivity profileActivity = this.c;
+        profileActivity.M.m(-profileActivity.f1, user, profileActivity.F2.megagroup ? 10 : 9);
+    }
+
+    @Override // ef2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.Chat chat;
+        ProfileActivity profileActivity = this.c;
+        profileActivity.removeSelfFromStack();
+        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
+        if (X1 == null || (chat = this.a) == null || profileActivity.e1 == 0) {
+            return;
+        }
+        hf2 hf2Var = this.b;
+        if (!hf2Var.R || hf2Var.getParentLayout() == null) {
+            return;
+        }
+        for (e eVar : hf2Var.getParentLayout().getFragmentStack()) {
+            if (eVar instanceof yg1) {
+                yg1 yg1Var = (yg1) eVar;
+                yg1Var.Z0();
+                pl.e3(new bb8(yg1Var, X1, chat, (byte) 14));
+                return;
+            }
         }
     }
 }

@@ -8,9 +8,9 @@ import android.os.Parcel;
 import android.text.TextUtils;
 import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ybe extends hh0 {
+public final class ybe extends ih0 {
     public final /* synthetic */ byte q = 0;
     public final /* synthetic */ byte[] r;
     public final /* synthetic */ String s;
@@ -18,26 +18,26 @@ public final class ybe extends hh0 {
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ybe(fdd fddVar, byte[] bArr, String str) {
-        super(by9.a, fddVar);
+        super(cy9.a, fddVar);
         this.r = bArr;
         this.s = str;
         this.t = new mkf(this);
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult, ih0
-    public final /* bridge */ /* synthetic */ void a(sj9 sj9Var) {
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult, jh0
+    public final /* bridge */ /* synthetic */ void a(tj9 tj9Var) {
         switch (this.q) {
             case 0:
-                a(sj9Var);
+                a(tj9Var);
                 break;
             default:
-                a(sj9Var);
+                a(tj9Var);
                 break;
         }
     }
 
     @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* bridge */ /* synthetic */ sj9 d(Status status) {
+    public final /* bridge */ /* synthetic */ tj9 d(Status status) {
         switch (this.q) {
             case 0:
                 return new ude(status, -1);
@@ -46,8 +46,8 @@ public final class ybe extends hh0 {
         }
     }
 
-    @Override // hh0
-    public final void n(m35 m35Var) {
+    @Override // ih0
+    public final void n(o35 o35Var) {
         Parcel obtain;
         Parcel obtain2;
         ApplicationInfo applicationInfo;
@@ -58,7 +58,7 @@ public final class ybe extends hh0 {
         Object obj = this.t;
         switch (b) {
             case 0:
-                tae taeVar = (tae) ((qve) m35Var).k();
+                tae taeVar = (tae) ((qve) o35Var).k();
                 nue nueVar = new nue();
                 nueVar.b = this;
                 obtain = Parcel.obtain();
@@ -76,7 +76,7 @@ public final class ybe extends hh0 {
                 } finally {
                 }
             default:
-                xhd xhdVar = (xhd) m35Var;
+                xhd xhdVar = (xhd) o35Var;
                 mkf mkfVar = (mkf) obj;
                 if (TextUtils.isEmpty(str)) {
                     Context context = xhdVar.F;
@@ -115,7 +115,7 @@ public final class ybe extends hh0 {
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ybe(fdd fddVar, String str, String str2, byte[] bArr) {
-        super(d3d.a, fddVar);
+        super(e3d.a, fddVar);
         this.s = str;
         this.t = str2;
         this.r = bArr;

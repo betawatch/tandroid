@@ -1,9 +1,25 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface qb8 {
-    void a(Status status);
+public final class qb8 extends c4 {
+    public static final Parcelable.Creator<qb8> CREATOR = new k17((byte) 8);
+    public final PendingIntent a;
+
+    public qb8(PendingIntent pendingIntent) {
+        pendingIntent.getClass();
+        this.a = pendingIntent;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = v4f.r(parcel, 20293);
+        v4f.k(parcel, 1, this.a, i);
+        v4f.s(parcel, r);
+    }
 }

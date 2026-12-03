@@ -9,11 +9,11 @@ import android.os.Parcelable;
 import android.text.TextUtils;
 import android.util.Log;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class MediaMetadataCompat implements Parcelable {
     public static final Parcelable.Creator<MediaMetadataCompat> CREATOR;
-    public static final bt d;
+    public static final ct d;
     public static final String[] e;
     public static final String[] f;
     public static final String[] h;
@@ -22,47 +22,47 @@ public final class MediaMetadataCompat implements Parcelable {
     public MediaDescriptionCompat c;
 
     static {
-        bt btVar = new bt(0);
-        d = btVar;
-        btVar.put("android.media.metadata.TITLE", 1);
-        btVar.put("android.media.metadata.ARTIST", 1);
-        btVar.put("android.media.metadata.DURATION", 0);
-        btVar.put("android.media.metadata.ALBUM", 1);
-        btVar.put("android.media.metadata.AUTHOR", 1);
-        btVar.put("android.media.metadata.WRITER", 1);
-        btVar.put("android.media.metadata.COMPOSER", 1);
-        btVar.put("android.media.metadata.COMPILATION", 1);
-        btVar.put("android.media.metadata.DATE", 1);
-        btVar.put("android.media.metadata.YEAR", 0);
-        btVar.put("android.media.metadata.GENRE", 1);
-        btVar.put("android.media.metadata.TRACK_NUMBER", 0);
-        btVar.put("android.media.metadata.NUM_TRACKS", 0);
-        btVar.put("android.media.metadata.DISC_NUMBER", 0);
-        btVar.put("android.media.metadata.ALBUM_ARTIST", 1);
-        btVar.put("android.media.metadata.ART", 2);
-        btVar.put("android.media.metadata.ART_URI", 1);
-        btVar.put("android.media.metadata.ALBUM_ART", 2);
-        btVar.put("android.media.metadata.ALBUM_ART_URI", 1);
-        btVar.put("android.media.metadata.USER_RATING", 3);
-        btVar.put("android.media.metadata.RATING", 3);
-        btVar.put("android.media.metadata.DISPLAY_TITLE", 1);
-        btVar.put("android.media.metadata.DISPLAY_SUBTITLE", 1);
-        btVar.put("android.media.metadata.DISPLAY_DESCRIPTION", 1);
-        btVar.put("android.media.metadata.DISPLAY_ICON", 2);
-        btVar.put("android.media.metadata.DISPLAY_ICON_URI", 1);
-        btVar.put("android.media.metadata.MEDIA_ID", 1);
-        btVar.put("android.media.metadata.BT_FOLDER_TYPE", 0);
-        btVar.put("android.media.metadata.MEDIA_URI", 1);
-        btVar.put("android.media.metadata.ADVERTISEMENT", 0);
-        btVar.put("android.media.metadata.DOWNLOAD_STATUS", 0);
+        ct ctVar = new ct(0);
+        d = ctVar;
+        ctVar.put("android.media.metadata.TITLE", 1);
+        ctVar.put("android.media.metadata.ARTIST", 1);
+        ctVar.put("android.media.metadata.DURATION", 0);
+        ctVar.put("android.media.metadata.ALBUM", 1);
+        ctVar.put("android.media.metadata.AUTHOR", 1);
+        ctVar.put("android.media.metadata.WRITER", 1);
+        ctVar.put("android.media.metadata.COMPOSER", 1);
+        ctVar.put("android.media.metadata.COMPILATION", 1);
+        ctVar.put("android.media.metadata.DATE", 1);
+        ctVar.put("android.media.metadata.YEAR", 0);
+        ctVar.put("android.media.metadata.GENRE", 1);
+        ctVar.put("android.media.metadata.TRACK_NUMBER", 0);
+        ctVar.put("android.media.metadata.NUM_TRACKS", 0);
+        ctVar.put("android.media.metadata.DISC_NUMBER", 0);
+        ctVar.put("android.media.metadata.ALBUM_ARTIST", 1);
+        ctVar.put("android.media.metadata.ART", 2);
+        ctVar.put("android.media.metadata.ART_URI", 1);
+        ctVar.put("android.media.metadata.ALBUM_ART", 2);
+        ctVar.put("android.media.metadata.ALBUM_ART_URI", 1);
+        ctVar.put("android.media.metadata.USER_RATING", 3);
+        ctVar.put("android.media.metadata.RATING", 3);
+        ctVar.put("android.media.metadata.DISPLAY_TITLE", 1);
+        ctVar.put("android.media.metadata.DISPLAY_SUBTITLE", 1);
+        ctVar.put("android.media.metadata.DISPLAY_DESCRIPTION", 1);
+        ctVar.put("android.media.metadata.DISPLAY_ICON", 2);
+        ctVar.put("android.media.metadata.DISPLAY_ICON_URI", 1);
+        ctVar.put("android.media.metadata.MEDIA_ID", 1);
+        ctVar.put("android.media.metadata.BT_FOLDER_TYPE", 0);
+        ctVar.put("android.media.metadata.MEDIA_URI", 1);
+        ctVar.put("android.media.metadata.ADVERTISEMENT", 0);
+        ctVar.put("android.media.metadata.DOWNLOAD_STATUS", 0);
         e = new String[]{"android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.ALBUM", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.WRITER", "android.media.metadata.AUTHOR", "android.media.metadata.COMPOSER"};
         f = new String[]{"android.media.metadata.DISPLAY_ICON", "android.media.metadata.ART", "android.media.metadata.ALBUM_ART"};
         h = new String[]{"android.media.metadata.DISPLAY_ICON_URI", "android.media.metadata.ART_URI", "android.media.metadata.ALBUM_ART_URI"};
-        CREATOR = new e41((byte) 29);
+        CREATOR = new f41((byte) 29);
     }
 
     public MediaMetadataCompat(Parcel parcel) {
-        this.a = parcel.readBundle(n17.class.getClassLoader());
+        this.a = parcel.readBundle(p17.class.getClassLoader());
     }
 
     public final MediaDescriptionCompat a() {
@@ -169,6 +169,6 @@ public final class MediaMetadataCompat implements Parcelable {
     public MediaMetadataCompat(Bundle bundle) {
         Bundle bundle2 = new Bundle(bundle);
         this.a = bundle2;
-        n17.E(bundle2);
+        p17.E(bundle2);
     }
 }

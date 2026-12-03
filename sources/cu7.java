@@ -1,15 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class cu7 {
-    public final long a;
+    public final int a;
     public final long b;
     public final boolean c;
+    public final String d;
+    public final TLRPC.User e;
+    public final TLRPC.Chat f;
+    public final rs7 g;
+    public final /* synthetic */ long h;
+    public final /* synthetic */ String i;
+    public final /* synthetic */ long[] j;
+    public final /* synthetic */ int k;
+    public final /* synthetic */ Uri l;
+    public final /* synthetic */ byte m;
+    public final /* synthetic */ boolean n;
+    public final /* synthetic */ boolean o;
+    public final /* synthetic */ boolean p;
+    public final /* synthetic */ byte q;
+    public final /* synthetic */ fu7 r;
 
-    public cu7(long j, long j2, boolean z) {
-        this.a = j;
-        this.b = j2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public cu7(fu7 fu7Var, int i, long j, boolean z, String str, TLRPC.User user, TLRPC.Chat chat, rs7 rs7Var, long j2, String str2, long[] jArr, int i2, Uri uri, int i3, boolean z2, boolean z3, boolean z4, int i4) {
+        this.r = fu7Var;
+        this.h = j2;
+        this.i = str2;
+        this.j = jArr;
+        this.k = i2;
+        this.l = uri;
+        this.m = i3;
+        this.n = z2;
+        this.o = z3;
+        this.p = z4;
+        this.q = i4;
+        this.a = i;
+        this.d = str;
+        this.e = user;
+        this.f = chat;
+        this.g = rs7Var;
+        this.b = j;
         this.c = z;
+    }
+
+    public final void a() {
+        rs7 rs7Var = this.g;
+        boolean z = e21.a;
+        int i = this.a;
+        if (z) {
+            StringBuilder l = ep9.l(i, "show dialog notification with id ", " ");
+            l.append(this.b);
+            l.append(" user=");
+            l.append(this.e);
+            l.append(" chat=");
+            l.append(this.f);
+            ve4.l(l.toString());
+        }
+        try {
+            fu7.m0.e(null, i, rs7Var.b());
+        } catch (SecurityException e) {
+            ve4.g(e, true);
+            this.r.P(rs7Var, this.b, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
+        }
     }
 }

@@ -1,110 +1,88 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
-import java.util.ArrayList;
-import org.telegram.messenger.FilesMigrationService;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class xb0 extends ky0 {
-    public final /* synthetic */ byte h1 = 1;
-    public e i1;
+public final /* synthetic */ class xb0 implements nd, zn2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mc0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xb0(lc0 lc0Var, Activity activity) {
-        super(activity, true);
-        this.i1 = lc0Var;
+    public /* synthetic */ xb0(mc0 mc0Var, byte b) {
+        this.a = b;
+        this.b = mc0Var;
     }
 
-    @Override // ky0
-    public final boolean A() {
-        switch (this.h1) {
-            case 1:
-                return false;
-            default:
-                return super.A();
-        }
-    }
-
-    @Override // ky0
-    public final void E() {
-        switch (this.h1) {
-            case 0:
-                super.E();
-                lc0 lc0Var = (lc0) this.i1;
-                ol.W2(lc0Var.getParentActivity(), lc0Var.getClassGuid());
-                lc0Var.T = null;
-                break;
-            default:
-                super.E();
-                break;
-        }
-    }
-
-    @Override // ky0, android.app.Dialog, android.content.DialogInterface, xg0
-    public final void dismiss() {
-        switch (this.h1) {
-            case 0:
-                super.dismiss();
-                lc0 lc0Var = (lc0) this.i1;
-                lc0Var.K.G1(lc0Var.Z);
-                lc0Var.f = true;
-                lc0Var.fragmentView.invalidate();
-                lc0Var.e.animate().setListener(new h0(this, (byte) 17)).alpha(0.0f).setDuration(200L).start();
-                break;
-            default:
-                super.dismiss();
-                FilesMigrationService.e = null;
-                break;
-        }
-    }
-
-    public final void y0() {
-        Activity parentActivity = ((rl3) this.i1).getParentActivity();
-        boolean z = false;
-        boolean z2 = parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0;
-        int i = Build.VERSION.SDK_INT;
-        if ((i >= 33 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) || (i < 33 && parentActivity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0)) {
-            z = true;
-        }
-        if (z && z2) {
-            boolean z3 = FilesMigrationService.c;
-            a.b.startService(new Intent(a.b, (Class<?>) FilesMigrationService.class));
-            dismiss();
-            return;
-        }
-        ArrayList arrayList = new ArrayList();
-        if (!z) {
-            if (i >= 33) {
-                arrayList.add("android.permission.READ_MEDIA_IMAGES");
-                arrayList.add("android.permission.READ_MEDIA_VIDEO");
-                arrayList.add("android.permission.READ_MEDIA_AUDIO");
-            } else {
-                arrayList.add("android.permission.READ_EXTERNAL_STORAGE");
+    @Override // zn2
+    public final void c(int i, int i2, boolean z) {
+        mc0 mc0Var = this.b;
+        if (i2 == 0) {
+            hc0 hc0Var = mc0Var.Z;
+            int i3 = hc0Var.c;
+            if (i3 != i && (i3 == 0 || i == 0)) {
+                hc0 a = hc0Var.a();
+                mc0Var.Z = a;
+                mc0Var.a.b(a, true);
+                mc0Var.s0();
             }
+            mc0Var.Z.c = i;
+        } else if (i2 == 1) {
+            hc0 hc0Var2 = mc0Var.Z;
+            int i4 = hc0Var2.d;
+            if (i4 != i && (i4 == 0 || i == 0)) {
+                hc0 a2 = hc0Var2.a();
+                mc0Var.Z = a2;
+                mc0Var.a.b(a2, true);
+                mc0Var.s0();
+            }
+            mc0Var.Z.d = i;
+        } else if (i2 == 2) {
+            hc0 hc0Var3 = mc0Var.Z;
+            int i5 = hc0Var3.e;
+            if (i5 != i && (i5 == 0 || i == 0)) {
+                hc0 a3 = hc0Var3.a();
+                mc0Var.Z = a3;
+                mc0Var.a.b(a3, true);
+                mc0Var.s0();
+            }
+            mc0Var.Z.e = i;
+        } else if (i2 == 3) {
+            hc0 hc0Var4 = mc0Var.Z;
+            int i6 = hc0Var4.f;
+            if (i6 != i && (i6 == 0 || i == 0)) {
+                hc0 a4 = hc0Var4.a();
+                mc0Var.Z = a4;
+                mc0Var.a.b(a4, true);
+                mc0Var.s0();
+            }
+            mc0Var.Z.f = i;
         }
-        if (!z2) {
-            arrayList.add("android.permission.WRITE_EXTERNAL_STORAGE");
-        }
-        parentActivity.requestPermissions((String[]) arrayList.toArray(new String[arrayList.size()]), 4);
+        es7.e().k(es7.u4, new Object[0]);
+        mc0Var.a.invalidate();
     }
 
-    @Override // ky0
-    public final boolean z() {
-        switch (this.h1) {
-            case 1:
-                return false;
+    @Override // zn2
+    public final int d(int i) {
+        return 0;
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        byte b = this.a;
+        mc0 mc0Var = this.b;
+        switch (b) {
+            case 0:
+                mc0Var.finishFragment();
+                break;
             default:
-                return super.z();
+                mc0Var.finishFragment();
+                break;
         }
     }
 
-    public /* synthetic */ xb0(Context context, boolean z) {
-        super(context, z);
+    @Override // zn2
+    public final void a(boolean z) {
+    }
+
+    @Override // zn2
+    public final void b() {
     }
 }

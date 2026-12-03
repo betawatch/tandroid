@@ -1,16 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class qoc extends yd3 {
-    public final /* synthetic */ uoc F;
+import android.content.Context;
+import android.view.View;
 
-    public qoc(uoc uocVar) {
-        this.F = uocVar;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class qoc extends x86 {
+    public final /* synthetic */ fh2 r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qoc(fh2 fh2Var, Context context) {
+        super(context);
+        this.r = fh2Var;
     }
 
-    @Override // yd3
-    public final void P(od9 od9Var) {
-        this.F.invalidate();
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((pl.M(21.0f) + r6.getRight()) > ((voc) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // x86, ld9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, kd9 kd9Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - pl.M(21.0f) < 0)) {
+            j += pl.M(60.0f);
+        } else {
+            if (j >= 0) {
+                if (j == 0) {
+                }
+            }
+            j -= pl.M(60.0f);
+        }
+        int k = k(p(), view);
+        int max = Math.max(es7.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            kd9Var.b(-j, -k, max, this.j);
+        }
     }
 }

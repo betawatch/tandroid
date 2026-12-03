@@ -1,14 +1,61 @@
 // default package
 
-import android.os.IInterface;
+import android.os.IBinder;
+import android.os.Parcel;
 import android.support.v4.media.session.PlaybackStateCompat;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface io5 extends IInterface {
-    void C(eo5 eo5Var);
+public final class io5 implements ko5 {
+    public IBinder a;
 
-    void F(eo5 eo5Var);
+    @Override // ko5
+    public final void C(go5 go5Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
+            obtain.writeStrongInterface(go5Var);
+            this.a.transact(4, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
 
-    PlaybackStateCompat h();
+    @Override // ko5
+    public final void F(go5 go5Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
+            obtain.writeStrongInterface(go5Var);
+            this.a.transact(3, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
+    }
+
+    @Override // ko5
+    public final PlaybackStateCompat h() {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
+            this.a.transact(28, obtain, obtain2, 0);
+            obtain2.readException();
+            return (PlaybackStateCompat) zve.a(obtain2, PlaybackStateCompat.CREATOR);
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
 }

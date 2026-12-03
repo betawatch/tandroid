@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class pdd {
-    public final xb6 a;
-    public final ab4[] b;
+    public final zb6 a;
+    public final bb4[] b;
     public final boolean c;
     public final short d;
-    public final /* synthetic */ pe9 e;
+    public final /* synthetic */ qe9 e;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public pdd(pe9 pe9Var, xb6 xb6Var, ab4[] ab4VarArr, boolean z, int i) {
-        this.e = pe9Var;
-        this.a = xb6Var;
-        this.b = ab4VarArr;
+    public pdd(qe9 qe9Var, zb6 zb6Var, bb4[] bb4VarArr, boolean z, int i) {
+        this.e = qe9Var;
+        this.a = zb6Var;
+        this.b = bb4VarArr;
         this.c = z;
         this.d = i;
     }

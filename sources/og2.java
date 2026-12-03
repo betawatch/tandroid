@@ -1,45 +1,69 @@
 // default package
 
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.tgnet.ResultCallback;
+import android.graphics.RectF;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class og2 implements ResultCallback {
-    public final /* synthetic */ zub a;
-    public final /* synthetic */ fm1 b;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class og2 implements RequestDelegate {
+    public final /* synthetic */ byte a;
 
-    public og2(zub zubVar, fm1 fm1Var) {
-        this.a = zubVar;
-        this.b = fm1Var;
+    public /* synthetic */ og2(byte b) {
+        this.a = b;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        fm1 fm1Var;
-        h14 h14Var;
-        Iterator it = ((List) obj).iterator();
-        do {
-            boolean hasNext = it.hasNext();
-            fm1Var = this.b;
-            if (!hasNext) {
-                fm1Var.onComplete(null);
-                return;
-            }
-            h14Var = (h14) it.next();
-        } while (!this.a.equals(h14Var.c));
-        h14Var.k();
-        fm1Var.onComplete(h14Var);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                break;
+            case 1:
+                pl.e3(new sc((byte) 10));
+                break;
+            case 2:
+                pl.e3(new vj1(tL_error, b));
+                break;
+            case 3:
+                pl.e3(new cc7(tLObject, b));
+                break;
+            case 4:
+                RectF rectF = ProfileActivity.a7;
+                break;
+            case 5:
+                pl.e3(new sc((byte) 10));
+                break;
+            case 6:
+                pl.e3(new sc((byte) 10));
+                break;
+            case 7:
+                pl.e3(new sc((byte) 10));
+                break;
+            case 8:
+                pl.e3(new sc((byte) 10));
+                break;
+            case 9:
+                pl.e3(new sc((byte) 10));
+                break;
+            case 10:
+                pl.e3(new sc((byte) 10));
+                break;
+            case 11:
+                pl.e3(new sc((byte) 10));
+                break;
+            case 12:
+                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
+                break;
+            default:
+                VoIPService.lambda$callFailed$111(tLObject, tL_error);
+                break;
+        }
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-        this.b.onComplete(null);
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

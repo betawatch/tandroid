@@ -2,9 +2,9 @@
 
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class gkd implements p54 {
+public final class gkd implements q54 {
     public final /* synthetic */ byte a;
     public final HashMap b;
     public final HashMap c;
@@ -27,22 +27,22 @@ public final class gkd implements p54 {
         }
     }
 
-    @Override // p54
-    public final /* bridge */ /* synthetic */ p54 a(Class cls, wv7 wv7Var) {
+    @Override // q54
+    public final /* bridge */ /* synthetic */ q54 a(Class cls, xv7 xv7Var) {
         byte b = this.a;
         HashMap hashMap = this.c;
         HashMap hashMap2 = this.b;
         switch (b) {
             case 0:
-                hashMap2.put(cls, wv7Var);
+                hashMap2.put(cls, xv7Var);
                 hashMap.remove(cls);
                 break;
             case 1:
-                hashMap2.put(cls, wv7Var);
+                hashMap2.put(cls, xv7Var);
                 hashMap.remove(cls);
                 break;
             default:
-                hashMap2.put(cls, wv7Var);
+                hashMap2.put(cls, xv7Var);
                 hashMap.remove(cls);
                 break;
         }

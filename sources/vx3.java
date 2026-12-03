@@ -1,35 +1,43 @@
 // default package
 
+import android.graphics.drawable.Drawable;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class vx3 {
-    public float a;
-    public float b;
-    public boolean c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public boolean h;
-    public boolean i;
-    public fm j;
-    public long k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public float o;
-    public int p;
-    public TLRPC.Document q;
-    public final ImageReceiver r;
-    public String s;
+public final class vx3 implements jr5 {
+    public final /* synthetic */ wx3 a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ u87 c;
+    public final /* synthetic */ xx3 d;
 
-    public vx3() {
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.r = imageReceiver;
-        imageReceiver.A1 = true;
-        imageReceiver.b = true;
+    public vx3(xx3 xx3Var, wx3 wx3Var, boolean z, u87 u87Var) {
+        this.d = xx3Var;
+        this.a = wx3Var;
+        this.b = z;
+        this.c = u87Var;
+    }
+
+    @Override // jr5
+    public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        ImageReceiver imageReceiver2 = this.a.r;
+        if (imageReceiver2.y() != null) {
+            imageReceiver2.y().J(0, false, true);
+        }
+    }
+
+    @Override // jr5
+    public final void w(ImageReceiver imageReceiver) {
+        u87 u87Var;
+        if (this.b && (u87Var = this.c) != null && u87Var.G2() && imageReceiver.y() != null && imageReceiver.y().y == null) {
+            try {
+                this.d.H.performHapticFeedback(3, 1);
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override // jr5
+    public final void H(int i, Drawable drawable) {
     }
 }

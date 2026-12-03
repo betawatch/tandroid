@@ -1,271 +1,158 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.HashMap;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class hg7 {
-    public final long a;
-    public boolean e;
-    public final /* synthetic */ yg7 h;
-    public final ArrayList b = new ArrayList();
-    public boolean c = true;
-    public boolean d = false;
-    public int f = -1;
-    public int g = -1;
+public final /* synthetic */ class hg7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jg7 b;
 
-    public hg7(yg7 yg7Var, long j) {
-        this.h = yg7Var;
-        this.a = j;
+    public /* synthetic */ hg7(jg7 jg7Var, byte b) {
+        this.a = b;
+        this.b = jg7Var;
     }
 
-    public final void a(final int i, final int i2) {
-        if (this.e || i2 <= 0 || i < 0) {
-            return;
-        }
-        if (i2 == this.g && i == this.f) {
-            return;
-        }
-        final byte b = 1;
-        this.e = true;
-        this.f = i;
-        this.g = i2;
-        long j = this.a;
-        final byte b2 = 0;
-        yg7 yg7Var = this.h;
-        if (j < 0) {
-            TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
-            tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterChatPhotos();
-            tL_messages_search.add_offset = i;
-            tL_messages_search.limit = i2;
-            tL_messages_search.offset_id = 0;
-            tL_messages_search.q = "";
-            tL_messages_search.peer = yg7Var.j1(j);
-            yg7Var.getConnectionsManager().sendRequest(tL_messages_search, new RequestDelegate(this) { // from class: gg7
-                public final /* synthetic */ hg7 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // org.telegram.tgnet.RequestDelegate
-                public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                    switch (b) {
-                        case 0:
-                            if (tL_error == null) {
-                                TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
-                                hg7 hg7Var = this.b;
-                                hg7Var.h.getMessagesStorage().n1(photos_photos.users, null, true, true);
-                                ol.d3(new br1(hg7Var, photos_photos, i, i2, (byte) 8));
-                                break;
-                            }
-                            break;
-                        default:
-                            if (tL_error == null) {
-                                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                                hg7 hg7Var2 = this.b;
-                                hg7Var2.h.getMessagesStorage().n1(messages_messages.users, messages_messages.chats, true, true);
-                                ol.d3(new br1(hg7Var2, messages_messages, i, i2, (byte) 9));
-                                break;
-                            }
-                            break;
-                    }
-                }
-            });
-            return;
-        }
-        TLRPC.User X1 = yg7Var.X1(Long.valueOf(j));
-        if (X1 == null) {
-            this.e = false;
-            return;
-        }
-        TLRPC.TL_photos_getUserPhotos tL_photos_getUserPhotos = new TLRPC.TL_photos_getUserPhotos();
-        tL_photos_getUserPhotos.offset = i;
-        tL_photos_getUserPhotos.limit = i2;
-        tL_photos_getUserPhotos.max_id = 0L;
-        tL_photos_getUserPhotos.user_id = yg7Var.q1(X1);
-        yg7Var.getConnectionsManager().sendRequest(tL_photos_getUserPhotos, new RequestDelegate(this) { // from class: gg7
-            public final /* synthetic */ hg7 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // org.telegram.tgnet.RequestDelegate
-            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                switch (b2) {
-                    case 0:
-                        if (tL_error == null) {
-                            TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
-                            hg7 hg7Var = this.b;
-                            hg7Var.h.getMessagesStorage().n1(photos_photos.users, null, true, true);
-                            ol.d3(new br1(hg7Var, photos_photos, i, i2, (byte) 8));
-                            break;
-                        }
-                        break;
-                    default:
-                        if (tL_error == null) {
-                            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                            hg7 hg7Var2 = this.b;
-                            hg7Var2.h.getMessagesStorage().n1(messages_messages.users, messages_messages.chats, true, true);
-                            ol.d3(new br1(hg7Var2, messages_messages, i, i2, (byte) 9));
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-    }
-
-    public final void b(int i, boolean z) {
-        ArrayList arrayList = this.b;
+    /* JADX WARN: Removed duplicated region for block: B:62:0x015e  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        int readInt32;
+        byte b = this.a;
+        SQLiteCursor sQLiteCursor = null;
+        r1 = null;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        r1 = null;
+        SQLiteCursor sQLiteCursor2 = null;
         int i2 = 0;
-        if (arrayList.isEmpty()) {
-            a(0, 80);
-            return;
-        }
-        if (i < 0) {
-            i += arrayList.size();
-        }
-        if (i >= arrayList.size()) {
-            i -= arrayList.size();
-        }
-        if (i < 0 || i >= arrayList.size()) {
-            return;
-        }
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            if (arrayList.get(i3) == null) {
-                if (z) {
-                    while (arrayList.get(i) != null) {
-                        i++;
-                        if (i >= arrayList.size()) {
-                            i = 0;
+        jg7 jg7Var = this.b;
+        switch (b) {
+            case 0:
+                long j = jg7Var.a;
+                SQLiteDatabase sQLiteDatabase = jg7Var.h.getMessagesStorage().b;
+                HashMap hashMap = new HashMap();
+                try {
+                    try {
+                        Locale locale = Locale.US;
+                        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT count FROM dialog_photos_count WHERE uid = " + j, new Object[0]);
+                        try {
+                            try {
+                                i = queryFinalized.next() ? queryFinalized.intValue(0) : 0;
+                                try {
+                                    queryFinalized.dispose();
+                                    try {
+                                        SQLiteCursor queryFinalized2 = sQLiteDatabase.queryFinalized("SELECT num, data FROM dialog_photos WHERE uid = " + j, new Object[0]);
+                                        while (queryFinalized2.next()) {
+                                            try {
+                                                try {
+                                                    int intValue = queryFinalized2.intValue(0);
+                                                    NativeByteBuffer byteBufferValue = queryFinalized2.byteBufferValue(1);
+                                                    TLRPC.Photo TLdeserialize = (byteBufferValue == null || (readInt32 = byteBufferValue.readInt32(false)) == 1450380236) ? null : TLRPC.Photo.TLdeserialize(byteBufferValue, readInt32, false);
+                                                    if (TLdeserialize != null) {
+                                                        int max = Math.max(intValue + 1, i);
+                                                        try {
+                                                            hashMap.put(Integer.valueOf(intValue), TLdeserialize);
+                                                            i = max;
+                                                        } catch (Exception unused) {
+                                                            sQLiteCursor2 = queryFinalized2;
+                                                            i2 = max;
+                                                            if (sQLiteCursor2 != null) {
+                                                            }
+                                                            i = i2;
+                                                            pl.e3(new fa5((Object) jg7Var, Math.max(i, hashMap.size()), (Object) hashMap, (byte) 13));
+                                                            return;
+                                                        }
+                                                    }
+                                                } catch (Exception unused2) {
+                                                    sQLiteCursor2 = queryFinalized2;
+                                                    i2 = i;
+                                                    if (sQLiteCursor2 != null) {
+                                                        sQLiteCursor2.dispose();
+                                                    }
+                                                    i = i2;
+                                                    pl.e3(new fa5((Object) jg7Var, Math.max(i, hashMap.size()), (Object) hashMap, (byte) 13));
+                                                    return;
+                                                }
+                                            } catch (Throwable th) {
+                                                th = th;
+                                                sQLiteCursor = queryFinalized2;
+                                                if (sQLiteCursor != null) {
+                                                    sQLiteCursor.dispose();
+                                                }
+                                                throw th;
+                                            }
+                                        }
+                                        queryFinalized2.dispose();
+                                    } catch (Exception unused3) {
+                                    }
+                                } catch (Exception unused4) {
+                                    sQLiteCursor2 = queryFinalized;
+                                }
+                            } catch (Throwable th2) {
+                                th = th2;
+                                sQLiteCursor = queryFinalized;
+                            }
+                        } catch (Exception unused5) {
+                            sQLiteCursor2 = queryFinalized;
+                        }
+                    } catch (Exception unused6) {
+                    }
+                    pl.e3(new fa5((Object) jg7Var, Math.max(i, hashMap.size()), (Object) hashMap, (byte) 13));
+                    return;
+                } catch (Throwable th3) {
+                    th = th3;
+                }
+                break;
+            default:
+                ArrayList arrayList = jg7Var.b;
+                long j2 = jg7Var.a;
+                SQLiteDatabase sQLiteDatabase2 = jg7Var.h.getMessagesStorage().b;
+                try {
+                    sQLiteDatabase2.executeFast("DELETE FROM dialog_photos WHERE uid = " + j2).stepThis().dispose();
+                    sQLiteDatabase2.executeFast("DELETE FROM dialog_photos_count WHERE uid = " + j2).stepThis().dispose();
+                    sQLiteDatabase2.executeFast("REPLACE INTO dialog_photos_count VALUES(" + j2 + ", " + arrayList.size() + ")").stepThis().dispose();
+                    sQLitePreparedStatement = sQLiteDatabase2.executeFast("REPLACE INTO dialog_photos VALUES(?, ?, ?, ?)");
+                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                        TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i3);
+                        if (photo != null) {
+                            if (photo.file_reference == null) {
+                                photo.file_reference = new byte[0];
+                            }
+                            sQLitePreparedStatement.requery();
+                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(photo.getObjectSize());
+                            photo.serializeToStream(nativeByteBuffer);
+                            sQLitePreparedStatement.bindLong(1, j2);
+                            sQLitePreparedStatement.bindLong(2, photo.id);
+                            sQLitePreparedStatement.bindInteger(3, i3);
+                            sQLitePreparedStatement.bindByteBuffer(4, nativeByteBuffer);
+                            sQLitePreparedStatement.step();
+                            nativeByteBuffer.reuse();
                         }
                     }
-                    while (i2 <= 80) {
-                        int i4 = i + i2;
-                        if (i4 >= arrayList.size() || arrayList.get(i4) != null) {
-                            break;
-                        } else {
-                            i2++;
-                        }
-                    }
-                    if (i2 > 0) {
-                        a(i, i2);
+                    sQLitePreparedStatement.dispose();
+                    return;
+                } catch (Exception unused7) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
                         return;
                     }
                     return;
-                }
-                while (arrayList.get(i) != null) {
-                    i--;
-                    if (i < 0) {
-                        i = arrayList.size() - 1;
+                } catch (Throwable th4) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
                     }
+                    throw th4;
                 }
-                while (i2 <= 80) {
-                    int i5 = i - i2;
-                    if (i5 < 0 || arrayList.get(i5) != null) {
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-                if (i2 > 0) {
-                    a(i - i2, i2);
-                    return;
-                }
-                return;
-            }
         }
-    }
-
-    public final void c(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                arrayList.add(0, (TLRPC.Photo) arrayList.remove(i));
-                g();
-                this.h.getNotificationCenter().k(ds7.f3, this);
-            }
-        }
-    }
-
-    public final void d(int i, int i2, TLRPC.photos_Photos photos_photos) {
-        boolean z = this.d;
-        this.e = false;
-        this.d = true;
-        this.c = false;
-        int max = Math.max(photos_photos.count, photos_photos.photos.size());
-        photos_photos.count = max;
-        ArrayList arrayList = this.b;
-        boolean z2 = max != arrayList.size() || i + i2 > arrayList.size();
-        if (!z2) {
-            int i3 = 0;
-            while (true) {
-                if (i3 >= photos_photos.photos.size()) {
-                    break;
-                }
-                int i4 = i + i3;
-                if (arrayList.get(i4) != null && ((TLRPC.Photo) arrayList.get(i4)).id != photos_photos.photos.get(i3).id) {
-                    z2 = true;
-                    break;
-                }
-                i3++;
-            }
-        }
-        if (z2) {
-            arrayList.clear();
-            for (int i5 = 0; i5 < photos_photos.count; i5++) {
-                int i6 = i5 - i;
-                arrayList.add((i6 < 0 || i6 >= photos_photos.photos.size()) ? null : photos_photos.photos.get(i6));
-            }
-        } else {
-            for (int i7 = 0; i7 < photos_photos.photos.size(); i7++) {
-                arrayList.set(i + i7, photos_photos.photos.get(i7));
-            }
-        }
-        g();
-        this.h.getNotificationCenter().k(ds7.f3, this);
-        if (z || i != 0 || i2 >= arrayList.size() || arrayList.size() - i2 <= 80) {
-            return;
-        }
-        a(arrayList.size() - 80, 80);
-    }
-
-    public final void e(long j) {
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i);
-            if (photo != null && photo.id == j) {
-                arrayList.remove(i);
-                i--;
-                z = true;
-            }
-            i++;
-        }
-        if (z) {
-            g();
-            this.h.getNotificationCenter().k(ds7.f3, this);
-        }
-    }
-
-    public final void f() {
-        this.b.clear();
-        this.f = -1;
-        this.g = -1;
-        this.c = true;
-        g();
-    }
-
-    public final void g() {
-        this.h.getMessagesStorage().a.c(new fg7(this, (byte) 1));
     }
 }

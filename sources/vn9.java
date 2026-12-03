@@ -2,12 +2,12 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public interface vn9 {
     void I();
 
-    by5 J(View view);
+    dy5 J(View view);
 
     void L();
 
@@ -15,7 +15,7 @@ public interface vn9 {
 
     boolean a(float f);
 
-    void b(tr9 tr9Var, String str);
+    void b(ur9 ur9Var, String str);
 
     void c(int i);
 
@@ -23,11 +23,11 @@ public interface vn9 {
 
     void f();
 
-    void g(ml9 ml9Var, boolean z);
+    void g(nl9 nl9Var, boolean z);
 
     void l();
 
-    void m(jl0 jl0Var);
+    void m(kl0 kl0Var);
 
     void onContentChanged();
 

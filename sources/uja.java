@@ -1,60 +1,13 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class uja extends ln3 {
-    public final /* synthetic */ vja n;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uja(vja vjaVar, Context context, int i, rtb rtbVar) {
-        super(i, rtbVar, context, true, true);
-        this.n = vjaVar;
-    }
-
-    @Override // ln3, rc9
-    public final void t(od9 od9Var, int i) {
-        TLRPC.Chat chat;
-        yj5 yj5Var = (yj5) od9Var.a;
-        yja yjaVar = this.n.L;
-        TLRPC.User user = null;
-        if (yjaVar.Y1 || yjaVar.Z1) {
-            int i2 = wtb.eh;
-            int i3 = wtb.Wg;
-            uub.X(yj5Var.b, i2, null);
-            yj5Var.I = i3;
-            yj5Var.w.b(wtb.B5, i3, wtb.C5);
-        }
-        TLRPC.TL_topPeer tL_topPeer = (TLRPC.TL_topPeer) gw6.d0(yjaVar.a).j1.get(i);
-        TLRPC.Peer peer = tL_topPeer.peer;
-        long j = peer.user_id;
-        if (j != 0) {
-            user = yg7.s1(yjaVar.a).X1(Long.valueOf(tL_topPeer.peer.user_id));
-            chat = null;
-        } else {
-            long j2 = peer.channel_id;
-            if (j2 != 0) {
-                j = -j2;
-                chat = yg7.s1(yjaVar.a).M0(Long.valueOf(tL_topPeer.peer.channel_id));
-            } else {
-                long j3 = peer.chat_id;
-                if (j3 != 0) {
-                    j = -j3;
-                    chat = yg7.s1(yjaVar.a).M0(Long.valueOf(tL_topPeer.peer.chat_id));
-                } else {
-                    chat = null;
-                    j = 0;
-                }
-            }
-        }
-        boolean z = j == yj5Var.getDialogId();
-        yj5Var.setTag(Long.valueOf(j));
-        yj5Var.a(j, true, user != null ? lhc.k(user, true) : chat != null ? chat.title : "");
-        boolean z2 = yjaVar.L1.h(j) >= 0;
-        if (yj5Var.x) {
-            yj5Var.w.a(z2, z);
-        }
+public final class uja extends c1a {
+    @Override // c1a
+    public final boolean d(TLObject tLObject) {
+        return !(tLObject instanceof TLRPC.Chat) || oe2.B((TLRPC.Chat) tLObject);
     }
 }

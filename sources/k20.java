@@ -1,100 +1,84 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class k20 extends n79 {
-    public final j20 E;
-    public final j20 F;
-    public long G;
-    public final /* synthetic */ float H;
-    public final /* synthetic */ f30 I;
-    public float r;
-    public float s;
-    public int w;
-    public long x;
-    public long y;
+public final class k20 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l20 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k20(f30 f30Var, Activity activity, float f) {
-        super(activity);
-        this.I = f30Var;
-        this.H = f;
-        this.w = 0;
-        this.E = new j20(this, (byte) 0);
-        this.F = new j20(this, (byte) 1);
+    public /* synthetic */ k20(l20 l20Var, byte b) {
+        this.a = b;
+        this.b = l20Var;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.addAction(16);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0028, code lost:
-    
-        if (r6 != 3) goto L19;
-     */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        f30 f30Var = this.I;
-        k20 k20Var = f30Var.z1;
-        if (f30Var.I1.x || f30Var.w2 == 1) {
-            return false;
-        }
-        float rawX = motionEvent.getRawX();
-        float rawY = motionEvent.getRawY();
-        int action = motionEvent.getAction();
-        j20 j20Var = this.E;
-        if (action == 0) {
-            this.r = rawX;
-            this.s = rawY;
-            this.G = System.currentTimeMillis();
-            f30Var.w2 = 0;
-            ol.e3(j20Var, 300L);
-            if (getBackground() != null) {
-                getBackground().setHotspot(this.r, this.s);
-            }
-            setPressed(true);
-            return true;
-        }
-        if (action != 1) {
-            if (action == 2) {
-                float f = rawX - this.r;
-                float f2 = rawY - this.s;
-                float f3 = (f2 * f2) + (f * f);
-                float f4 = this.H;
-                if (f3 > f4 * f4 && f30Var.w2 == 0) {
-                    ol.r(j20Var);
-                    setPressed(false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        l20 l20Var = this.b;
+        switch (b) {
+            case 0:
+                int i = l20Var.w + 1;
+                l20Var.w = i;
+                if (i != 1) {
+                    if (i == 2) {
+                        pl.f3(this, 2000L);
+                        break;
+                    }
+                } else {
+                    g30 g30Var = l20Var.I;
+                    g30Var.w2 = -1;
+                    g30Var.x2 = MediaController.z().v0.b0;
+                    l20Var.x = System.currentTimeMillis();
+                    pl.f3(this, 2000L);
+                    pl.e3(l20Var.F);
+                    break;
                 }
-            }
-            return true;
+                break;
+            default:
+                g30 g30Var2 = l20Var.I;
+                mlc mlcVar = MediaController.z().j0;
+                long U = mlcVar == null ? 0L : mlcVar.U();
+                if (U != 0 && U != -9223372036854775807L) {
+                    float f = g30Var2.x2;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    long j = currentTimeMillis - l20Var.x;
+                    l20Var.x = currentTimeMillis;
+                    long j2 = currentTimeMillis - l20Var.y;
+                    int i2 = l20Var.w;
+                    float f2 = ((long) ((f * r2) - (j * (i2 == 1 ? 3L : i2 == 2 ? 6L : 12L)))) / U;
+                    if (f2 < 0.0f) {
+                        f2 = 0.0f;
+                    }
+                    g30Var2.x2 = f2;
+                    u87 u87Var = MediaController.z().v0;
+                    if (u87Var != null && u87Var.J3()) {
+                        g30Var2.R0(u87Var, false);
+                    }
+                    if (g30Var2.w2 == -1 && l20Var.w > 0) {
+                        if (j2 > 200 || g30Var2.x2 == 0.0f) {
+                            l20Var.y = currentTimeMillis;
+                            if (g30Var2.x2 == 0.0f) {
+                                MediaController.z().k0(MediaController.z().v0, 0.0f);
+                                mlc mlcVar2 = MediaController.z().j0;
+                                if (mlcVar2 != null) {
+                                    mlcVar2.f0();
+                                }
+                            } else {
+                                MediaController.z().k0(MediaController.z().v0, f2);
+                            }
+                        }
+                        if (l20Var.w > 0 && g30Var2.x2 > 0.0f) {
+                            pl.f3(l20Var.F, 16L);
+                            break;
+                        }
+                    }
+                } else {
+                    l20Var.x = System.currentTimeMillis();
+                    break;
+                }
+                break;
         }
-        ol.r(j20Var);
-        j20 j20Var2 = this.F;
-        ol.r(j20Var2);
-        if (f30Var.w2 == 0 && motionEvent.getAction() == 1 && System.currentTimeMillis() - this.G < 300) {
-            MediaController.y().X();
-            k20Var.setProgress(0.0f);
-            k20Var.d();
-        }
-        if (this.w > 0) {
-            this.y = 0L;
-            j20Var2.run();
-            MediaController.y().d0();
-        }
-        f30Var.x2 = -1.0f;
-        setPressed(false);
-        f30Var.w2 = 0;
-        this.w = 0;
-        return true;
     }
 }

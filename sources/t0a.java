@@ -1,8 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class t0a {
-    public String a;
-    public fx2 b;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class t0a implements b1a {
+    public final /* synthetic */ fw2 a;
+
+    public t0a(fw2 fw2Var) {
+        this.a = fw2Var;
+    }
+
+    @Override // b1a
+    public final boolean C1(int i) {
+        return true;
+    }
+
+    @Override // b1a
+    public final bm6 D0() {
+        return null;
+    }
+
+    @Override // b1a
+    public final bm6 a1() {
+        return null;
+    }
+
+    @Override // b1a
+    public final void o(int i) {
+        fw2 fw2Var = this.a;
+        fw2Var.f();
+        if (i != 0) {
+            fw2Var.F();
+        }
+    }
+
+    @Override // b1a
+    public final void X1(ArrayList arrayList) {
+    }
 }

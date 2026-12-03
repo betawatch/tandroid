@@ -1,28 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class xj9 extends ez5 {
-    public final fz5 e;
+public class xj9 implements Parcelable {
+    public static final Parcelable.Creator<xj9> CREATOR = new k17(18);
+    public yo5 a;
 
-    public xj9(fz5 fz5Var) {
-        this.e = fz5Var;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // ez5
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // ez5
-    public final void l(Throwable th) {
-        Object v = j().v();
-        boolean z = v instanceof or2;
-        fz5 fz5Var = this.e;
-        if (z) {
-            fz5Var.resumeWith(j4f.a(((or2) v).a));
-        } else {
-            fz5Var.resumeWith(vld.a(v));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        synchronized (this) {
+            yo5 yo5Var = this.a;
+            if (yo5Var == null) {
+                yo5Var = new wj9(this);
+                this.a = yo5Var;
+            }
+            parcel.writeStrongBinder(yo5Var.asBinder());
         }
+    }
+
+    public void a(int i, Bundle bundle) {
     }
 }

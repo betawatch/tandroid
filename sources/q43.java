@@ -1,42 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import org.json.JSONException;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class q43 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ t43 b;
-    public final /* synthetic */ Throwable c;
+    public final /* synthetic */ u43 b;
+    public final /* synthetic */ JSONException c;
 
-    public /* synthetic */ q43(t43 t43Var, Throwable th, byte b) {
+    public /* synthetic */ q43(u43 u43Var, JSONException jSONException, byte b) {
         this.a = b;
-        this.b = t43Var;
-        this.c = th;
+        this.b = u43Var;
+        this.c = jSONException;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Throwable th = this.c;
-        t43 t43Var = this.b;
+        JSONException jSONException = this.c;
+        u43 u43Var = this.b;
         switch (b) {
             case 0:
-                e43 e43Var = t43Var.f;
-                if (e43Var != null) {
-                    e43Var.a(new p33(new i1((byte) 26), th.getMessage()));
+                f43 f43Var = u43Var.f;
+                if (f43Var != null) {
+                    f43Var.a(new q33(new i1((byte) 4), jSONException.getMessage()));
                     return;
                 } else {
-                    ov5.e("callback");
+                    qv5.e("callback");
                     throw null;
                 }
             default:
-                e43 e43Var2 = t43Var.f;
-                if (e43Var2 != null) {
-                    e43Var2.a(new r23(th.getMessage(), (byte) 2));
-                    return;
-                } else {
-                    ov5.e("callback");
+                f43 f43Var2 = u43Var.f;
+                if (f43Var2 == null) {
+                    qv5.e("callback");
                     throw null;
                 }
+                String message = jSONException.getMessage();
+                f43Var2.a((message == null || message.length() <= 0) ? new q33(new i1((byte) 4), "Unknown error") : new q33(new i1((byte) 4), message));
+                return;
         }
     }
 }

@@ -75,7 +75,7 @@ import org.telegram.ui.Components.ThemeEditorView;
 import org.telegram.ui.Components.q;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public abstract class wtb {
     public static int A;
@@ -175,7 +175,7 @@ public abstract class wtb {
     public static TextPaint[] E0;
     public static int E1;
     public static TextPaint E2;
-    public static im7 E3;
+    public static jm7 E3;
     public static Drawable E4;
     public static final int E5;
     public static final int E6;
@@ -244,7 +244,7 @@ public abstract class wtb {
     public static final Paint Gm;
     public static final HashMap H;
     public static TextPaint H0;
-    public static k79 H1;
+    public static l79 H1;
     public static TextPaint H2;
     public static Drawable H3;
     public static final int H5;
@@ -267,7 +267,7 @@ public abstract class wtb {
     public static final Paint Hm;
     public static vtb I;
     public static TextPaint I0;
-    public static k79 I1;
+    public static l79 I1;
     public static TextPaint I2;
     public static Drawable I3;
     public static final int I5;
@@ -290,7 +290,7 @@ public abstract class wtb {
     public static final Paint Im;
     public static vtb J;
     public static TextPaint J0;
-    public static k79 J1;
+    public static l79 J1;
     public static TextPaint J2;
     public static Drawable J3;
     public static final int J5;
@@ -313,7 +313,7 @@ public abstract class wtb {
     public static final Paint Jm;
     public static vtb K;
     public static TextPaint K0;
-    public static k79 K1;
+    public static l79 K1;
     public static TextPaint K2;
     public static Drawable K3;
     public static final int K5;
@@ -335,7 +335,7 @@ public abstract class wtb {
     public static final int Kl;
     public static final vtb L;
     public static TextPaint L0;
-    public static k79 L1;
+    public static l79 L1;
     public static TextPaint L2;
     public static Drawable L3;
     public static final int L5;
@@ -357,7 +357,7 @@ public abstract class wtb {
     public static final int Ll;
     public static vtb M;
     public static TextPaint M0;
-    public static k79 M1;
+    public static l79 M1;
     public static TextPaint M2;
     public static Drawable M3;
     public static final int M5;
@@ -379,7 +379,7 @@ public abstract class wtb {
     public static final int Ml;
     public static boolean N;
     public static TextPaint N0;
-    public static k79 N1;
+    public static l79 N1;
     public static TextPaint N2;
     public static Drawable N3;
     public static final int N5;
@@ -401,7 +401,7 @@ public abstract class wtb {
     public static final int Nl;
     public static boolean O;
     public static TextPaint O0;
-    public static k79 O1;
+    public static l79 O1;
     public static TextPaint O2;
     public static Drawable O3;
     public static Drawable O4;
@@ -581,7 +581,7 @@ public abstract class wtb {
     public static final int Vk;
     public static final int Vl;
     public static int W;
-    public static im7 W0;
+    public static jm7 W0;
     public static Paint W1;
     public static TextPaint W2;
     public static Drawable W3;
@@ -740,13 +740,13 @@ public abstract class wtb {
     public static final int ck;
     public static final int cl;
     public static final int cm;
-    public static iv6 d;
+    public static kv6 d;
     public static Drawable d0;
     public static Drawable d1;
     public static Paint d2;
     public static TextPaint d3;
     public static Drawable d4;
-    public static l50 d5;
+    public static m50 d5;
     public static final int d6;
     public static final int d7;
     public static final int d8;
@@ -790,7 +790,7 @@ public abstract class wtb {
     public static final HashMap em;
     public static Sensor f;
     public static int f0;
-    public static hz9 f1;
+    public static iz9 f1;
     public static Paint f2;
     public static TextPaint f3;
     public static Drawable f4;
@@ -814,7 +814,7 @@ public abstract class wtb {
     public static final HashMap fm;
     public static boolean g;
     public static String g0;
-    public static hz9 g1;
+    public static iz9 g1;
     public static Paint g2;
     public static TextPaint g3;
     public static Drawable g4;
@@ -837,7 +837,7 @@ public abstract class wtb {
     public static final int gl;
     public static final HashMap gm;
     public static boolean h0;
-    public static hz9 h1;
+    public static iz9 h1;
     public static Paint h2;
     public static Drawable h3;
     public static Drawable h4;
@@ -910,7 +910,7 @@ public abstract class wtb {
     public static Paint k0;
     public static Drawable k1;
     public static Paint k2;
-    public static uu9 k3;
+    public static vu9 k3;
     public static Drawable k4;
     public static final int k5;
     public static final int k6;
@@ -956,7 +956,7 @@ public abstract class wtb {
     public static Paint m0;
     public static Drawable m1;
     public static Paint m2;
-    public static r77 m3;
+    public static t77 m3;
     public static Drawable m4;
     public static final int m5;
     public static final int m6;
@@ -979,7 +979,7 @@ public abstract class wtb {
     public static Paint n0;
     public static Drawable n1;
     public static Paint n2;
-    public static r77 n3;
+    public static t77 n3;
     public static Drawable n4;
     public static final int n5;
     public static final int n6;
@@ -1003,7 +1003,7 @@ public abstract class wtb {
     public static Paint o0;
     public static Drawable o1;
     public static TextPaint o2;
-    public static r77 o3;
+    public static t77 o3;
     public static Drawable o4;
     public static final int o5;
     public static final int o6;
@@ -1027,7 +1027,7 @@ public abstract class wtb {
     public static Paint p0;
     public static Drawable p1;
     public static TextPaint p2;
-    public static r77 p3;
+    public static t77 p3;
     public static Drawable p4;
     public static final int p5;
     public static final int p6;
@@ -1050,7 +1050,7 @@ public abstract class wtb {
     public static float q;
     public static Drawable q1;
     public static TextPaint q2;
-    public static r77 q3;
+    public static t77 q3;
     public static Drawable q4;
     public static final int q5;
     public static final int q6;
@@ -1074,7 +1074,7 @@ public abstract class wtb {
     public static Drawable r0;
     public static Drawable r1;
     public static TextPaint r2;
-    public static r77 r3;
+    public static t77 r3;
     public static Drawable r4;
     public static final int r5;
     public static final int r6;
@@ -1098,7 +1098,7 @@ public abstract class wtb {
     public static Paint s0;
     public static Drawable s1;
     public static TextPaint s2;
-    public static r77 s3;
+    public static t77 s3;
     public static Drawable s4;
     public static final int s5;
     public static final int s6;
@@ -1122,7 +1122,7 @@ public abstract class wtb {
     public static Paint t0;
     public static Drawable t1;
     public static TextPaint t2;
-    public static r77 t3;
+    public static t77 t3;
     public static Drawable t4;
     public static final int t5;
     public static final int t6;
@@ -1144,7 +1144,7 @@ public abstract class wtb {
     public static q tm;
     public static int u;
     public static Paint u0;
-    public static k79 u1;
+    public static l79 u1;
     public static TextPaint u2;
     public static Drawable u4;
     public static final int u5;
@@ -1164,10 +1164,10 @@ public abstract class wtb {
     public static final int uj;
     public static final int uk;
     public static final int ul;
-    public static xs9 um;
+    public static ys9 um;
     public static int v;
     public static Paint v0;
-    public static k79 v1;
+    public static l79 v1;
     public static TextPaint v2;
     public static PorterDuffColorFilter v3;
     public static Drawable v4;
@@ -1191,7 +1191,7 @@ public abstract class wtb {
     public static Method vm;
     public static String w;
     public static Paint w0;
-    public static k79 w1;
+    public static l79 w1;
     public static TextPaint w2;
     public static PorterDuffColorFilter w3;
     public static Drawable w4;
@@ -1215,9 +1215,9 @@ public abstract class wtb {
     public static int wm;
     public static double x;
     public static Paint x0;
-    public static k79 x1;
+    public static l79 x1;
     public static TextPaint x2;
-    public static o68 x3;
+    public static p68 x3;
     public static Drawable x4;
     public static final int x5;
     public static final int x6;
@@ -1239,7 +1239,7 @@ public abstract class wtb {
     public static float[] xm;
     public static double y;
     public static Paint y0;
-    public static k79 y1;
+    public static l79 y1;
     public static TextPaint[] y2;
     public static Drawable y3;
     public static Drawable y4;
@@ -1260,9 +1260,9 @@ public abstract class wtb {
     public static final int yj;
     public static final int yk;
     public static final int[] yl;
-    public static final itb ym;
+    public static final jtb ym;
     public static Paint z0;
-    public static k79 z1;
+    public static l79 z1;
     public static TextPaint z2;
     public static Drawable z3;
     public static Drawable z4;
@@ -1284,18 +1284,18 @@ public abstract class wtb {
     public static final int zk;
     public static final int zl;
     public static final int[] zm;
-    public static final int a = lo2.o(-16777216, 27);
+    public static final int a = mo2.o(-16777216, 27);
     public static final Object c = new Object();
     public static float h = 1.0f;
-    public static final ew l = new ew(11);
-    public static final ew m = new ew(12);
+    public static final fw l = new fw(11);
+    public static final fw m = new fw(12);
     public static final byte n = 99;
     public static final Paint z = new Paint(1);
     public static final boolean[] C = new boolean[4];
     public static final int[] D = new int[4];
     public static final long[] E = new long[4];
     public static final Drawable[] q0 = new Drawable[25];
-    public static final v7b[] u3 = new v7b[6];
+    public static final w7b[] u3 = new w7b[6];
     public static final Drawable[] G4 = new Drawable[2];
     public static final Drawable[] H4 = new Drawable[2];
     public static final Drawable[] I4 = new Drawable[2];
@@ -4445,7 +4445,7 @@ public abstract class wtb {
         vtbVar6.T = true;
         vtbVar6.Z = n;
         vtbVar6.W = (byte) 1;
-        vtbVar6.t(new int[]{-10972987, -14444461, -3252606, -8428605, -14380627, -14050257, -7842636, -13464881, -12342073, -11359164, -3317869, -2981834, -8165684, -3256745, -2904512, -8681301}, new int[]{-4660851, -328756, -1572, -4108434, -3031781, -1335, -198952, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{0, -853047, -264993, 0, 0, -135756, -198730, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{0, -2104672, -937328, -2637335, -2639714, -1270157, -3428124, -6570777, -7223828, -6567550, -1793599, -1855875, -4674838, -1336199, -2900876, -6247730}, new int[]{0, -4532067, -1257580, -1524266, -1646910, -1519483, -1324823, -4138509, -4202516, -2040429, -1458474, -1256030, -3814930, -1000039, -1450082, -3485987}, new int[]{0, -1909081, -1592444, -2969879, -2439762, -1137033, -2119471, -6962197, -4857383, -4270699, -3364639, -2117514, -5000734, -1598028, -2045813, -5853742}, new int[]{0, -6371440, -1319256, -1258616, -1712961, -1186647, -1193816, -4467224, -4203544, -3023977, -1061929, -1255788, -2113811, -806526, -1715305, -3485976}, new int[]{99, 9, 10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8}, new String[]{"", "p-pXcflrmFIBAAAAvXYQk-mCwZU", "JqSUrO0-mFIBAAAAWwTvLzoWGQI", "O-wmAfBPSFADAAAA4zINVfD_bro", "RepJ5uE_SVABAAAAr4d0YhgB850", "-Xc-np9y2VMCAAAARKr0yNNPYW0", "fqv01SQemVIBAAAApND8LDRUhRU", "fqv01SQemVIBAAAApND8LDRUhRU", "RepJ5uE_SVABAAAAr4d0YhgB850", "lp0prF8ISFAEAAAA_p385_CvG0w", "heptcj-hSVACAAAAC9RrMzOa-cs", "PllZ-bf_SFAEAAAA8crRfwZiDNg", "dhf9pceaQVACAAAAbzdVo4SCiZA", "Ujx2TFcJSVACAAAARJ4vLa50MkM", "p-pXcflrmFIBAAAAvXYQk-mCwZU", "dk_wwlghOFACAAAAfz9xrxi6euw"}, new int[]{0, ds7.J2, 45, 0, 45, ds7.J2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{0, 52, 46, 57, 45, 64, 52, 35, 36, 41, 50, 50, 35, 38, 37, 30});
+        vtbVar6.t(new int[]{-10972987, -14444461, -3252606, -8428605, -14380627, -14050257, -7842636, -13464881, -12342073, -11359164, -3317869, -2981834, -8165684, -3256745, -2904512, -8681301}, new int[]{-4660851, -328756, -1572, -4108434, -3031781, -1335, -198952, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{0, -853047, -264993, 0, 0, -135756, -198730, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{0, -2104672, -937328, -2637335, -2639714, -1270157, -3428124, -6570777, -7223828, -6567550, -1793599, -1855875, -4674838, -1336199, -2900876, -6247730}, new int[]{0, -4532067, -1257580, -1524266, -1646910, -1519483, -1324823, -4138509, -4202516, -2040429, -1458474, -1256030, -3814930, -1000039, -1450082, -3485987}, new int[]{0, -1909081, -1592444, -2969879, -2439762, -1137033, -2119471, -6962197, -4857383, -4270699, -3364639, -2117514, -5000734, -1598028, -2045813, -5853742}, new int[]{0, -6371440, -1319256, -1258616, -1712961, -1186647, -1193816, -4467224, -4203544, -3023977, -1061929, -1255788, -2113811, -806526, -1715305, -3485976}, new int[]{99, 9, 10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8}, new String[]{"", "p-pXcflrmFIBAAAAvXYQk-mCwZU", "JqSUrO0-mFIBAAAAWwTvLzoWGQI", "O-wmAfBPSFADAAAA4zINVfD_bro", "RepJ5uE_SVABAAAAr4d0YhgB850", "-Xc-np9y2VMCAAAARKr0yNNPYW0", "fqv01SQemVIBAAAApND8LDRUhRU", "fqv01SQemVIBAAAApND8LDRUhRU", "RepJ5uE_SVABAAAAr4d0YhgB850", "lp0prF8ISFAEAAAA_p385_CvG0w", "heptcj-hSVACAAAAC9RrMzOa-cs", "PllZ-bf_SFAEAAAA8crRfwZiDNg", "dhf9pceaQVACAAAAbzdVo4SCiZA", "Ujx2TFcJSVACAAAARJ4vLa50MkM", "p-pXcflrmFIBAAAAvXYQk-mCwZU", "dk_wwlghOFACAAAAfz9xrxi6euw"}, new int[]{0, es7.J2, 45, 0, 45, es7.J2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{0, 52, 46, 57, 45, 64, 52, 35, 36, 41, 50, 50, 35, 38, 37, 30});
         H1(vtbVar6);
         L = vtbVar6;
         K = vtbVar6;
@@ -4458,7 +4458,7 @@ public abstract class wtb {
         vtbVar7.R = -9009508;
         vtbVar7.S = -8214301;
         vtbVar7.W = (byte) 3;
-        vtbVar7.t(new int[]{-7177260, -9860357, -14440464, -8687151, -9848491, -14053142, -9403671, -10044691, -13203974, -12138259, -10179489, -1344335, -1142742, -6127120, -2931932, -1131212, -8417365, -13270557}, new int[]{-6464359, -10267323, -13532789, -5413850, -11898828, -13410942, -13215889, -10914461, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{-10465880, -9937588, -14983040, -6736562, -14197445, -13534568, -13144441, -10587280, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{-14213586, -15263198, -16310753, -15724781, -15853551, -16051428, -14868183, -14668758, -15854566, -15326427, -15327979, -14411490, -14345453, -14738135, -14543346, -14212843, -15263205, -15854566}, new int[]{-15659501, -14277074, -15459034, -14542297, -14735336, -15129808, -15591910, -15459810, -15260623, -15853800, -15259879, -14477540, -14674936, -15461604, -13820650, -15067635, -14605528, -15260623}, new int[]{-13951445, -15395557, -15985382, -15855853, -16050417, -15525854, -15260627, -15327189, -15788258, -14799314, -15458796, -13952727, -13754603, -14081231, -14478324, -14081004, -15197667, -15788258}, new int[]{-15330777, -15066858, -15915220, -14213847, -15262439, -15260879, -15657695, -16443625, -15459285, -15589601, -14932454, -14740451, -15002870, -15264997, -13821660, -14805234, -14605784, -15459285}, new int[]{11, 12, 13, 14, 15, 16, 17, 18, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9}, new String[]{"O-wmAfBPSFADAAAA4zINVfD_bro", "RepJ5uE_SVABAAAAr4d0YhgB850", "dk_wwlghOFACAAAAfz9xrxi6euw", "9LW_RcoOSVACAAAAFTk3DTyXN-M", "PllZ-bf_SFAEAAAA8crRfwZiDNg", "-Xc-np9y2VMCAAAARKr0yNNPYW0", "kO4jyq55SFABAAAA0WEpcLfahXk", "CJNyxPMgSVAEAAAAvW9sMwc51cw", "fqv01SQemVIBAAAApND8LDRUhRU", "RepJ5uE_SVABAAAAr4d0YhgB850", "CJNyxPMgSVAEAAAAvW9sMwc51cw", "9LW_RcoOSVACAAAAFTk3DTyXN-M", "9GcNVISdSVADAAAAUcw5BYjELW4", "F5oWoCs7QFACAAAAgf2bD_mg8Bw", "9ShF73d1MFIIAAAAjWnm8_ZMe8Q", "3rX-PaKbSFACAAAAEiHNvcEm6X4", "dk_wwlghOFACAAAAfz9xrxi6euw", "fqv01SQemVIBAAAApND8LDRUhRU"}, new int[]{ds7.B3, 45, ds7.B3, 135, 45, ds7.B3, 45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{40, 40, 31, 50, 25, 34, 35, 35, 38, 29, 24, 34, 34, 31, 29, 37, 21, 38});
+        vtbVar7.t(new int[]{-7177260, -9860357, -14440464, -8687151, -9848491, -14053142, -9403671, -10044691, -13203974, -12138259, -10179489, -1344335, -1142742, -6127120, -2931932, -1131212, -8417365, -13270557}, new int[]{-6464359, -10267323, -13532789, -5413850, -11898828, -13410942, -13215889, -10914461, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{-10465880, -9937588, -14983040, -6736562, -14197445, -13534568, -13144441, -10587280, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{-14213586, -15263198, -16310753, -15724781, -15853551, -16051428, -14868183, -14668758, -15854566, -15326427, -15327979, -14411490, -14345453, -14738135, -14543346, -14212843, -15263205, -15854566}, new int[]{-15659501, -14277074, -15459034, -14542297, -14735336, -15129808, -15591910, -15459810, -15260623, -15853800, -15259879, -14477540, -14674936, -15461604, -13820650, -15067635, -14605528, -15260623}, new int[]{-13951445, -15395557, -15985382, -15855853, -16050417, -15525854, -15260627, -15327189, -15788258, -14799314, -15458796, -13952727, -13754603, -14081231, -14478324, -14081004, -15197667, -15788258}, new int[]{-15330777, -15066858, -15915220, -14213847, -15262439, -15260879, -15657695, -16443625, -15459285, -15589601, -14932454, -14740451, -15002870, -15264997, -13821660, -14805234, -14605784, -15459285}, new int[]{11, 12, 13, 14, 15, 16, 17, 18, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9}, new String[]{"O-wmAfBPSFADAAAA4zINVfD_bro", "RepJ5uE_SVABAAAAr4d0YhgB850", "dk_wwlghOFACAAAAfz9xrxi6euw", "9LW_RcoOSVACAAAAFTk3DTyXN-M", "PllZ-bf_SFAEAAAA8crRfwZiDNg", "-Xc-np9y2VMCAAAARKr0yNNPYW0", "kO4jyq55SFABAAAA0WEpcLfahXk", "CJNyxPMgSVAEAAAAvW9sMwc51cw", "fqv01SQemVIBAAAApND8LDRUhRU", "RepJ5uE_SVABAAAAr4d0YhgB850", "CJNyxPMgSVAEAAAAvW9sMwc51cw", "9LW_RcoOSVACAAAAFTk3DTyXN-M", "9GcNVISdSVADAAAAUcw5BYjELW4", "F5oWoCs7QFACAAAAgf2bD_mg8Bw", "9ShF73d1MFIIAAAAjWnm8_ZMe8Q", "3rX-PaKbSFACAAAAEiHNvcEm6X4", "dk_wwlghOFACAAAAfz9xrxi6euw", "fqv01SQemVIBAAAApND8LDRUhRU"}, new int[]{es7.B3, 45, es7.B3, 135, 45, es7.B3, 45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{40, 40, 31, 50, 25, 34, 35, 35, 38, 29, 24, 34, 34, 31, 29, 37, 21, 38});
         H1(vtbVar7);
         arrayList.add(vtbVar7);
         J = vtbVar7;
@@ -4470,7 +4470,7 @@ public abstract class wtb {
         vtbVar8.R = -1;
         vtbVar8.S = -9657877;
         vtbVar8.W = (byte) 5;
-        vtbVar8.t(new int[]{-12537374, -12472227, -3240928, -11033621, -2194124, -3382903, -13332245, -12342073, -11359164, -3317869, -2981834, -8165684, -3256745, -2904512, -8681301}, new int[]{-13525046, -14113959, -7579073, -13597229, -3581840, -8883763, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{-11616542, -9716647, -6400452, -12008744, -2592697, -4297041, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{-3808528, -2433367, -2700891, -1838093, -1120848, -1712148, -2037779, -4202261, -4005713, -1058332, -925763, -1975316, -1189672, -1318451, -2302235}, new int[]{-1510157, -4398164, -1647697, -3610898, -1130838, -1980692, -4270093, -4202261, -3415654, -1259815, -1521765, -4341268, -1127744, -1318219, -3945761}, new int[]{-4924688, -3283031, -1523567, -2494477, -1126510, -595210, -2037517, -3478548, -4661623, -927514, -796762, -2696971, -1188403, -1319735, -1577487}, new int[]{-3149585, -5714021, -1978209, -4925720, -1134713, -1718833, -3613709, -5317397, -3218014, -999207, -2116466, -4343054, -931397, -1583186, -3815718}, new int[]{9, 10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8}, new String[]{"MIo6r0qGSFAFAAAAtL8TsDzNX60", "dhf9pceaQVACAAAAbzdVo4SCiZA", "fqv01SQemVIBAAAApND8LDRUhRU", "p-pXcflrmFIBAAAAvXYQk-mCwZU", "JqSUrO0-mFIBAAAAWwTvLzoWGQI", "F5oWoCs7QFACAAAAgf2bD_mg8Bw", "fqv01SQemVIBAAAApND8LDRUhRU", "RepJ5uE_SVABAAAAr4d0YhgB850", "PllZ-bf_SFAEAAAA8crRfwZiDNg", "pgJfpFNRSFABAAAACDT8s5sEjfc", "ptuUd96JSFACAAAATobI23sPpz0", "dhf9pceaQVACAAAAbzdVo4SCiZA", "JqSUrO0-mFIBAAAAWwTvLzoWGQI", "9iklpvIPQVABAAAAORQXKur_Eyc", "F5oWoCs7QFACAAAAgf2bD_mg8Bw"}, new int[]{ds7.l5, ds7.l5, ds7.B3, ds7.l5, 0, ds7.J2, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{50, 50, 58, 47, 46, 50, 49, 46, 51, 50, 49, 34, 54, 50, 40});
+        vtbVar8.t(new int[]{-12537374, -12472227, -3240928, -11033621, -2194124, -3382903, -13332245, -12342073, -11359164, -3317869, -2981834, -8165684, -3256745, -2904512, -8681301}, new int[]{-13525046, -14113959, -7579073, -13597229, -3581840, -8883763, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{-11616542, -9716647, -6400452, -12008744, -2592697, -4297041, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{-3808528, -2433367, -2700891, -1838093, -1120848, -1712148, -2037779, -4202261, -4005713, -1058332, -925763, -1975316, -1189672, -1318451, -2302235}, new int[]{-1510157, -4398164, -1647697, -3610898, -1130838, -1980692, -4270093, -4202261, -3415654, -1259815, -1521765, -4341268, -1127744, -1318219, -3945761}, new int[]{-4924688, -3283031, -1523567, -2494477, -1126510, -595210, -2037517, -3478548, -4661623, -927514, -796762, -2696971, -1188403, -1319735, -1577487}, new int[]{-3149585, -5714021, -1978209, -4925720, -1134713, -1718833, -3613709, -5317397, -3218014, -999207, -2116466, -4343054, -931397, -1583186, -3815718}, new int[]{9, 10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8}, new String[]{"MIo6r0qGSFAFAAAAtL8TsDzNX60", "dhf9pceaQVACAAAAbzdVo4SCiZA", "fqv01SQemVIBAAAApND8LDRUhRU", "p-pXcflrmFIBAAAAvXYQk-mCwZU", "JqSUrO0-mFIBAAAAWwTvLzoWGQI", "F5oWoCs7QFACAAAAgf2bD_mg8Bw", "fqv01SQemVIBAAAApND8LDRUhRU", "RepJ5uE_SVABAAAAr4d0YhgB850", "PllZ-bf_SFAEAAAA8crRfwZiDNg", "pgJfpFNRSFABAAAACDT8s5sEjfc", "ptuUd96JSFACAAAATobI23sPpz0", "dhf9pceaQVACAAAAbzdVo4SCiZA", "JqSUrO0-mFIBAAAAWwTvLzoWGQI", "9iklpvIPQVABAAAAORQXKur_Eyc", "F5oWoCs7QFACAAAAgf2bD_mg8Bw"}, new int[]{es7.l5, es7.l5, es7.B3, es7.l5, 0, es7.J2, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{50, 50, 58, 47, 46, 50, 49, 46, 51, 50, 49, 34, 54, 50, 40});
         H1(vtbVar8);
         arrayList.add(vtbVar8);
         hashMap.put("Arctic Blue", vtbVar8);
@@ -4492,7 +4492,7 @@ public abstract class wtb {
         vtbVar10.R = -9143676;
         vtbVar10.S = -9067802;
         vtbVar10.W = (byte) 4;
-        vtbVar10.t(new int[]{-9781697, -7505693, -2204034, -10913816, -2375398, -12678921, -11881005, -11880383, -2534026, -1934037, -7115558, -3128522, -1528292, -8812381}, new int[]{-7712108, -4953061, -5288081, -14258547, -9154889, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{-9939525, -5948598, -10335844, -13659747, -14054507, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{-15330532, -14806760, -15791344, -16184308, -16313063, -15921641, -15656164, -15986420, -15856883, -14871025, -16185078, -14937584, -14869736, -15855598}, new int[]{-14673881, -15724781, -15002342, -15458526, -15987697, -16184820, -16118258, -16250616, -15067624, -15527923, -14804447, -15790836, -15987960, -16316665}, new int[]{-15856877, -14608861, -15528430, -15921391, -15722209, -15197144, -15458015, -15591406, -15528431, -15068401, -16053749, -15594229, -15395825, -15724012}, new int[]{-14804694, -15658986, -14609382, -15656421, -16118509, -15855854, -16315381, -16052981, -14544354, -15791092, -15659241, -16316922, -15988214, -16185077}, new int[]{9, 10, 11, 12, 13, 0, 1, 2, 3, 4, 5, 6, 7, 8}, new String[]{"YIxYGEALQVADAAAAA3QbEH0AowY", "9LW_RcoOSVACAAAAFTk3DTyXN-M", "O-wmAfBPSFADAAAA4zINVfD_bro", "F5oWoCs7QFACAAAAgf2bD_mg8Bw", "-Xc-np9y2VMCAAAARKr0yNNPYW0", "fqv01SQemVIBAAAApND8LDRUhRU", "F5oWoCs7QFACAAAAgf2bD_mg8Bw", "ptuUd96JSFACAAAATobI23sPpz0", "p-pXcflrmFIBAAAAvXYQk-mCwZU", "Nl8Pg2rBQVACAAAA25Lxtb8SDp0", "dhf9pceaQVACAAAAbzdVo4SCiZA", "9GcNVISdSVADAAAAUcw5BYjELW4", "9LW_RcoOSVACAAAAFTk3DTyXN-M", "dk_wwlghOFACAAAAfz9xrxi6euw"}, new int[]{45, 135, 0, ds7.J2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{34, 47, 52, 48, 54, 50, 37, 56, 48, 49, 40, 64, 38, 48});
+        vtbVar10.t(new int[]{-9781697, -7505693, -2204034, -10913816, -2375398, -12678921, -11881005, -11880383, -2534026, -1934037, -7115558, -3128522, -1528292, -8812381}, new int[]{-7712108, -4953061, -5288081, -14258547, -9154889, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{-9939525, -5948598, -10335844, -13659747, -14054507, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{-15330532, -14806760, -15791344, -16184308, -16313063, -15921641, -15656164, -15986420, -15856883, -14871025, -16185078, -14937584, -14869736, -15855598}, new int[]{-14673881, -15724781, -15002342, -15458526, -15987697, -16184820, -16118258, -16250616, -15067624, -15527923, -14804447, -15790836, -15987960, -16316665}, new int[]{-15856877, -14608861, -15528430, -15921391, -15722209, -15197144, -15458015, -15591406, -15528431, -15068401, -16053749, -15594229, -15395825, -15724012}, new int[]{-14804694, -15658986, -14609382, -15656421, -16118509, -15855854, -16315381, -16052981, -14544354, -15791092, -15659241, -16316922, -15988214, -16185077}, new int[]{9, 10, 11, 12, 13, 0, 1, 2, 3, 4, 5, 6, 7, 8}, new String[]{"YIxYGEALQVADAAAAA3QbEH0AowY", "9LW_RcoOSVACAAAAFTk3DTyXN-M", "O-wmAfBPSFADAAAA4zINVfD_bro", "F5oWoCs7QFACAAAAgf2bD_mg8Bw", "-Xc-np9y2VMCAAAARKr0yNNPYW0", "fqv01SQemVIBAAAApND8LDRUhRU", "F5oWoCs7QFACAAAAgf2bD_mg8Bw", "ptuUd96JSFACAAAATobI23sPpz0", "p-pXcflrmFIBAAAAvXYQk-mCwZU", "Nl8Pg2rBQVACAAAA25Lxtb8SDp0", "dhf9pceaQVACAAAAbzdVo4SCiZA", "9GcNVISdSVADAAAAUcw5BYjELW4", "9LW_RcoOSVACAAAAFTk3DTyXN-M", "dk_wwlghOFACAAAAfz9xrxi6euw"}, new int[]{45, 135, 0, es7.J2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, new int[]{34, 47, 52, 48, 54, 50, 37, 56, 48, 49, 40, 64, 38, 48});
         H1(vtbVar10);
         arrayList.add(vtbVar10);
         hashMap.put("Night", vtbVar10);
@@ -4540,11 +4540,11 @@ public abstract class wtb {
                     }
                 }
             } catch (Exception e11) {
-                ue4.f(e11);
+                ve4.f(e11);
             }
         }
-        Collections.sort(F, new xsa((byte) 7));
-        SharedPreferences e12 = yg7.e1();
+        Collections.sort(F, new ysa((byte) 7));
+        SharedPreferences e12 = ah7.e1();
         try {
             HashMap hashMap2 = H;
             vtb vtbVar11 = (vtb) hashMap2.get("Dark Blue");
@@ -4765,7 +4765,7 @@ public abstract class wtb {
                             editor = editor3;
                             vtbVar4 = vtbVar;
                         } catch (Throwable th2) {
-                            ue4.f(th2);
+                            ve4.f(th2);
                             throw new RuntimeException(th2);
                         }
                     }
@@ -4825,27 +4825,27 @@ public abstract class wtb {
                 boolean z13 = e12.getBoolean("overrideThemeWallpaper", false);
                 long j12 = e12.getLong("selectedBackground2", 1000001L);
                 if (j12 == -1 || (z13 && j12 != -2 && j12 != 1000001)) {
-                    qtb qtbVar = new qtb();
-                    qtbVar.d = e12.getInt("selectedColor", 0);
-                    qtbVar.c = e12.getString("selectedBackgroundSlug", "");
-                    if (j12 < -100 || j12 > -1 || qtbVar.d == 0) {
-                        qtbVar.a = "wallpaper.jpg";
-                        qtbVar.b = "wallpaper_original.jpg";
+                    rtb rtbVar = new rtb();
+                    rtbVar.d = e12.getInt("selectedColor", 0);
+                    rtbVar.c = e12.getString("selectedBackgroundSlug", "");
+                    if (j12 < -100 || j12 > -1 || rtbVar.d == 0) {
+                        rtbVar.a = "wallpaper.jpg";
+                        rtbVar.b = "wallpaper_original.jpg";
                     } else {
-                        qtbVar.c = "c";
-                        qtbVar.a = "";
-                        qtbVar.b = "";
+                        rtbVar.c = "c";
+                        rtbVar.a = "";
+                        rtbVar.b = "";
                     }
-                    qtbVar.e = e12.getInt("selectedGradientColor", 0);
-                    qtbVar.f = e12.getInt("selectedGradientColor2", 0);
-                    qtbVar.g = e12.getInt("selectedGradientColor3", 0);
-                    qtbVar.h = e12.getInt("selectedGradientRotation", 45);
-                    qtbVar.i = e12.getBoolean("selectedBackgroundBlurred", false);
-                    qtbVar.j = e12.getBoolean("selectedBackgroundMotion", false);
-                    qtbVar.k = e12.getFloat("selectedIntensity", 0.5f);
-                    K.v(qtbVar);
+                    rtbVar.e = e12.getInt("selectedGradientColor", 0);
+                    rtbVar.f = e12.getInt("selectedGradientColor2", 0);
+                    rtbVar.g = e12.getInt("selectedGradientColor3", 0);
+                    rtbVar.h = e12.getInt("selectedGradientRotation", 45);
+                    rtbVar.i = e12.getBoolean("selectedBackgroundBlurred", false);
+                    rtbVar.j = e12.getBoolean("selectedBackgroundMotion", false);
+                    rtbVar.k = e12.getFloat("selectedIntensity", 0.5f);
+                    K.v(rtbVar);
                     if (o != 0) {
-                        J.v(qtbVar);
+                        J.v(rtbVar);
                     }
                 }
                 e12.edit().remove("overrideThemeWallpaper").remove("selectedBackground2").commit();
@@ -4857,8 +4857,8 @@ public abstract class wtb {
                 z10 = false;
             }
             t(vtbVar3, false, z10);
-            ol.d3(new qk6((byte) 4));
-            ym = new itb();
+            pl.e3(new sk6((byte) 4));
+            ym = new jtb();
             zm = new int[2];
             Dm = new HashSet();
             Fm = new Paint(1);
@@ -4883,8 +4883,8 @@ public abstract class wtb {
             paint4.setStrokeWidth(2.0f);
             paint4.setStyle(style);
         } catch (Exception e13) {
-            ue4.f(e13);
-            jnb.h(e13);
+            ve4.f(e13);
+            knb.h(e13);
         }
     }
 
@@ -4892,18 +4892,18 @@ public abstract class wtb {
         if (o != 2) {
             if (k) {
                 k = false;
-                ol.r(m);
+                pl.r(m);
             }
             if (j) {
                 j = false;
-                ol.r(l);
+                pl.r(l);
             }
             if (g) {
                 h = 1.0f;
                 e.unregisterListener(ym, f);
                 g = false;
-                if (d21.a) {
-                    ue4.b("light sensor unregistered");
+                if (e21.a) {
+                    ve4.b("light sensor unregistered");
                 }
             }
         }
@@ -4922,18 +4922,18 @@ public abstract class wtb {
         if (drawable == null) {
             return;
         }
-        if (drawable instanceof v7b) {
-            ((v7b) drawable).b(i10);
+        if (drawable instanceof w7b) {
+            ((w7b) drawable).b(i10);
             return;
         }
-        if (drawable instanceof im7) {
-            ((im7) drawable).a(i10);
+        if (drawable instanceof jm7) {
+            ((jm7) drawable).a(i10);
             return;
         }
         if (drawable instanceof ShapeDrawable) {
             ((ShapeDrawable) drawable).getPaint().setColor(i10);
-        } else if (drawable instanceof hz9) {
-            ((hz9) drawable).b(i10);
+        } else if (drawable instanceof iz9) {
+            ((iz9) drawable).b(i10);
         } else {
             drawable.setColorFilter(new PorterDuffColorFilter(i10, PorterDuff.Mode.MULTIPLY));
         }
@@ -5024,8 +5024,8 @@ public abstract class wtb {
         fArr3[1] = (fArr3[1] * fArr2[1]) / fArr[1];
         fArr3[2] = (((min * fArr2[2]) / fArr[2]) + (1.0f - min)) * fArr3[2];
         int HSVToColor = Color.HSVToColor(Color.alpha(i10), fArr3);
-        float B10 = ol.B(i10);
-        float B11 = ol.B(HSVToColor);
+        float B10 = pl.B(i10);
+        float B11 = pl.B(HSVToColor);
         if (z10) {
             if (B10 <= B11) {
                 return HSVToColor;
@@ -5033,11 +5033,11 @@ public abstract class wtb {
         } else if (B10 >= B11) {
             return HSVToColor;
         }
-        float d10 = my6.d(0.39999998f, B10, B11, 0.6f);
-        int red = (int) (Color.red(HSVToColor) * d10);
-        int green = (int) (Color.green(HSVToColor) * d10);
-        int blue = (int) (Color.blue(HSVToColor) * d10);
-        return Color.argb(Color.alpha(HSVToColor), red < 0 ? 0 : Math.min(red, ds7.d4), green < 0 ? 0 : Math.min(green, ds7.d4), blue >= 0 ? Math.min(blue, ds7.d4) : 0);
+        float A10 = en4.A(0.39999998f, B10, B11, 0.6f);
+        int red = (int) (Color.red(HSVToColor) * A10);
+        int green = (int) (Color.green(HSVToColor) * A10);
+        int blue = (int) (Color.blue(HSVToColor) * A10);
+        return Color.argb(Color.alpha(HSVToColor), red < 0 ? 0 : Math.min(red, es7.d4), green < 0 ? 0 : Math.min(green, es7.d4), blue >= 0 ? Math.min(blue, es7.d4) : 0);
     }
 
     public static int D0(int i10) {
@@ -5049,28 +5049,28 @@ public abstract class wtb {
         return i12 != -1 ? D0(i12) : ((i10 >= qb && i10 < xb) || i10 == D9 || i10 == N9 || i10 == E9 || i10 == Ge || i10 == He) ? 0 : -65536;
     }
 
-    public static void D1(eg0 eg0Var, float f10, float f11, float f12, float f13) {
-        if (np8.A(eg0Var)) {
-            int numberOfLayers = eg0Var.getNumberOfLayers();
+    public static void D1(fg0 fg0Var, float f10, float f11, float f12, float f13) {
+        if (op8.A(fg0Var)) {
+            int numberOfLayers = fg0Var.getNumberOfLayers();
             for (int i10 = 0; i10 < numberOfLayers; i10++) {
-                Drawable drawable = eg0Var.getDrawable(i10);
-                if (drawable instanceof stb) {
-                    stb stbVar = (stb) drawable;
-                    float[] fArr = stbVar.b;
-                    float M10 = ol.M(f10);
+                Drawable drawable = fg0Var.getDrawable(i10);
+                if (drawable instanceof ttb) {
+                    ttb ttbVar = (ttb) drawable;
+                    float[] fArr = ttbVar.b;
+                    float M10 = pl.M(f10);
                     fArr[1] = M10;
                     fArr[0] = M10;
-                    float M11 = ol.M(f11);
+                    float M11 = pl.M(f11);
                     fArr[3] = M11;
                     fArr[2] = M11;
-                    float M12 = ol.M(f12);
+                    float M12 = pl.M(f12);
                     fArr[5] = M12;
                     fArr[4] = M12;
-                    float M13 = ol.M(f13);
+                    float M13 = pl.M(f13);
                     fArr[7] = M13;
                     fArr[6] = M13;
-                    stbVar.c = true;
-                    stbVar.invalidateSelf();
+                    ttbVar.c = true;
+                    ttbVar.invalidateSelf();
                     return;
                 }
             }
@@ -5094,11 +5094,11 @@ public abstract class wtb {
         if (z10) {
             if (k) {
                 k = false;
-                ol.r(m);
+                pl.r(m);
             }
             if (j) {
                 j = false;
-                ol.r(l);
+                pl.r(l);
             }
         }
         A();
@@ -5121,28 +5121,28 @@ public abstract class wtb {
         return qVar2;
     }
 
-    public static void E1(eg0 eg0Var, int i10, int i11) {
-        if (np8.A(eg0Var)) {
-            int numberOfLayers = eg0Var.getNumberOfLayers();
+    public static void E1(fg0 fg0Var, int i10, int i11) {
+        if (op8.A(fg0Var)) {
+            int numberOfLayers = fg0Var.getNumberOfLayers();
             for (int i12 = 0; i12 < numberOfLayers; i12++) {
-                Drawable drawable = eg0Var.getDrawable(i12);
-                if (drawable instanceof stb) {
-                    stb stbVar = (stb) drawable;
+                Drawable drawable = fg0Var.getDrawable(i12);
+                if (drawable instanceof ttb) {
+                    ttb ttbVar = (ttb) drawable;
                     float f10 = i10;
                     float f11 = i11;
-                    float[] fArr = stbVar.b;
-                    float M10 = ol.M(f10);
+                    float[] fArr = ttbVar.b;
+                    float M10 = pl.M(f10);
                     fArr[3] = M10;
                     fArr[2] = M10;
                     fArr[1] = M10;
                     fArr[0] = M10;
-                    float M11 = ol.M(f11);
+                    float M11 = pl.M(f11);
                     fArr[7] = M11;
                     fArr[6] = M11;
                     fArr[5] = M11;
                     fArr[4] = M11;
-                    stbVar.c = true;
-                    stbVar.invalidateSelf();
+                    ttbVar.c = true;
+                    ttbVar.invalidateSelf();
                     return;
                 }
             }
@@ -5156,13 +5156,13 @@ public abstract class wtb {
                 int i11 = 0;
                 while (i11 < 2) {
                     vtb vtbVar = i11 == 0 ? K : J;
-                    if (vtbVar != null && xgc.h(vtbVar.F).o()) {
+                    if (vtbVar != null && ygc.h(vtbVar.F).o()) {
                         utb i12 = vtbVar.i(false);
                         TLRPC.TL_theme tL_theme = vtbVar.G;
                         if (tL_theme != null) {
                             i10 = vtbVar.F;
                         } else if (i12 != null && (tL_theme = i12.r) != null) {
-                            i10 = xgc.t0;
+                            i10 = ygc.t0;
                         }
                         if (tL_theme.document != null) {
                             A++;
@@ -5173,7 +5173,7 @@ public abstract class wtb {
                             tL_inputTheme.access_hash = tL_theme.access_hash;
                             tL_inputTheme.id = tL_theme.id;
                             gettheme.theme = tL_inputTheme;
-                            ConnectionsManager.getInstance(i10).sendRequest(gettheme, new ss8(i12, vtbVar, tL_theme, (byte) 25));
+                            ConnectionsManager.getInstance(i10).sendRequest(gettheme, new ts8(i12, vtbVar, tL_theme, (byte) 25));
                         }
                     }
                     i11++;
@@ -5251,7 +5251,7 @@ public abstract class wtb {
             return;
         }
         int i10 = d6;
-        if (lo2.h(lo2.f(0.5f, G0(sparseIntArray, i10), G0(sparseIntArray, i10))) < 0.5d) {
+        if (mo2.h(mo2.f(0.5f, G0(sparseIntArray, i10), G0(sparseIntArray, i10))) < 0.5d) {
             vtbVar.k0 = 1;
         } else {
             vtbVar.k0 = 0;
@@ -5314,22 +5314,22 @@ public abstract class wtb {
                 vtbVar.G = tL_theme;
                 vtbVar.a = tL_theme.title;
                 File file = new File(vtbVar.b);
-                File file2 = new File(a.h(), ig4.o(str, ".attheme"));
+                File file2 = new File(a.h(), en4.o(str, ".attheme"));
                 if (!file.equals(file2)) {
                     try {
-                        ol.E(file, file2);
+                        pl.E(file, file2);
                         vtbVar.b = file2.getAbsolutePath();
                     } catch (Exception e10) {
-                        ue4.g(e10, true);
+                        ve4.g(e10, true);
                     }
                 }
                 if (z10) {
                     vtbVar.H = false;
                     vtbVar.h0 = null;
                     vtbVar.i0 = null;
-                    ds7.f(vtbVar.F).a(vtbVar, ds7.Y1);
-                    ds7.f(vtbVar.F).a(vtbVar, ds7.Z1);
-                    pe4 H10 = pe4.H(vtbVar.F);
+                    es7.f(vtbVar.F).a(vtbVar, es7.Y1);
+                    es7.f(vtbVar.F).a(vtbVar, es7.Z1);
+                    qe4 H10 = qe4.H(vtbVar.F);
                     TLRPC.TL_theme tL_theme3 = vtbVar.G;
                     H10.Z(tL_theme3.document, tL_theme3, 1, 1);
                 } else {
@@ -5351,7 +5351,7 @@ public abstract class wtb {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static rn2 H(vtb vtbVar, qtb qtbVar, SparseIntArray sparseIntArray, String str, String str2, int i10, int i11, int i12, boolean z10, boolean z11, boolean z12, boolean z13, TLRPC.Document document, boolean z14) {
+    public static sn2 H(vtb vtbVar, rtb rtbVar, SparseIntArray sparseIntArray, String str, String str2, int i10, int i11, int i12, boolean z10, boolean z11, boolean z12, boolean z13, TLRPC.Document document, boolean z14) {
         int width;
         int height;
         Bitmap l12;
@@ -5359,17 +5359,17 @@ public abstract class wtb {
         boolean z15;
         String str3;
         Bitmap bitmap2;
-        rn2 rn2Var = new rn2((byte) 14, false);
+        sn2 sn2Var = new sn2((byte) 14, false);
         Bitmap bitmap3 = null;
-        rn2Var.b = z14 ? null : d0;
+        sn2Var.b = z14 ? null : d0;
         byte b10 = 1;
-        boolean z16 = (!z11 || z12) && qtbVar != null;
-        if (qtbVar != null) {
-            rn2Var.d = Boolean.valueOf(qtbVar.j);
-            rn2Var.e = Boolean.valueOf((qtbVar.d == 0 || "d".equals(qtbVar.c) || "c".equals(qtbVar.c)) ? false : true);
+        boolean z16 = (!z11 || z12) && rtbVar != null;
+        if (rtbVar != null) {
+            sn2Var.d = Boolean.valueOf(rtbVar.j);
+            sn2Var.e = Boolean.valueOf((rtbVar.d == 0 || "d".equals(rtbVar.c) || "c".equals(rtbVar.c)) ? false : true);
         } else {
-            rn2Var.d = Boolean.valueOf(vtbVar.n);
-            rn2Var.e = Boolean.valueOf(vtbVar.r != 0);
+            sn2Var.d = Boolean.valueOf(vtbVar.n);
+            sn2Var.e = Boolean.valueOf(vtbVar.r != 0);
         }
         if (!z16) {
             int i13 = z10 ? 0 : sparseIntArray.get(Ee);
@@ -5385,51 +5385,51 @@ public abstract class wtb {
                     try {
                         bitmap2 = m0(str3, document, !z14);
                     } catch (Throwable th2) {
-                        ue4.g(th2, true);
+                        ve4.g(th2, true);
                     }
                     boolean z17 = (i16 == 0 && i16 != i13) || i15 != 0;
                     if (bitmap2 == null || z17) {
-                        ml7 ml7Var = new ml7(false, i13, i16, i15, i14);
-                        ml7Var.u(i11, bitmap2);
+                        nl7 nl7Var = new nl7(false, i13, i16, i15, i14);
+                        nl7Var.u(i11, bitmap2);
                         if (bitmap2 != null) {
-                            ml7Var.v(ml7Var.e());
+                            nl7Var.v(nl7Var.e());
                         }
-                        ml7Var.w(i12);
-                        rn2Var.b = ml7Var;
+                        nl7Var.w(i12);
+                        sn2Var.b = nl7Var;
                     } else {
-                        rn2Var.b = new ColorDrawable(i13);
+                        sn2Var.b = new ColorDrawable(i13);
                     }
                     if (!TextUtils.isEmpty(str3)) {
-                        rn2Var.d = Boolean.valueOf(z13);
-                        rn2Var.e = Boolean.TRUE;
+                        sn2Var.d = Boolean.valueOf(z13);
+                        sn2Var.e = Boolean.TRUE;
                     }
-                    rn2Var.f = Boolean.TRUE;
+                    sn2Var.f = Boolean.TRUE;
                 }
                 bitmap2 = null;
                 if (i16 == 0) {
                 }
                 if (bitmap2 == null) {
                 }
-                ml7 ml7Var2 = new ml7(false, i13, i16, i15, i14);
-                ml7Var2.u(i11, bitmap2);
+                nl7 nl7Var2 = new nl7(false, i13, i16, i15, i14);
+                nl7Var2.u(i11, bitmap2);
                 if (bitmap2 != null) {
                 }
-                ml7Var2.w(i12);
-                rn2Var.b = ml7Var2;
+                nl7Var2.w(i12);
+                sn2Var.b = nl7Var2;
                 if (!TextUtils.isEmpty(str3)) {
                 }
-                rn2Var.f = Boolean.TRUE;
+                sn2Var.f = Boolean.TRUE;
             } else if (str2 != null) {
                 try {
-                    Bitmap l13 = l1(new FileInputStream(r1d.d(str2)), 0);
+                    Bitmap l13 = l1(new FileInputStream(s1d.d(str2)), 0);
                     if (l13 != null) {
                         BitmapDrawable bitmapDrawable = new BitmapDrawable(l13);
-                        rn2Var.b = bitmapDrawable;
-                        rn2Var.c = bitmapDrawable;
-                        rn2Var.f = Boolean.TRUE;
+                        sn2Var.b = bitmapDrawable;
+                        sn2Var.c = bitmapDrawable;
+                        sn2Var.f = Boolean.TRUE;
                     }
                 } catch (Exception e10) {
-                    ue4.g(e10, true);
+                    ve4.g(e10, true);
                 }
             } else if (i10 > 0 && (vtbVar.b != null || vtbVar.d != null)) {
                 try {
@@ -5438,31 +5438,31 @@ public abstract class wtb {
                     if (l14 != null) {
                         BitmapDrawable bitmapDrawable2 = new BitmapDrawable(l14);
                         d0 = bitmapDrawable2;
-                        rn2Var.c = bitmapDrawable2;
-                        rn2Var.b = bitmapDrawable2;
+                        sn2Var.c = bitmapDrawable2;
+                        sn2Var.b = bitmapDrawable2;
                         bitmapDrawable2.setFilterBitmap(true);
-                        rn2Var.f = Boolean.TRUE;
+                        sn2Var.f = Boolean.TRUE;
                     }
                 } catch (Throwable th3) {
-                    ue4.g(th3, true);
+                    ve4.g(th3, true);
                 }
             }
         }
-        if (((Drawable) rn2Var.b) == null) {
-            int i17 = qtbVar != null ? qtbVar.d : 0;
-            if (qtbVar != null) {
-                if (!"d".equals(qtbVar.c)) {
-                    if (!"c".equals(qtbVar.c) || qtbVar.e != 0) {
+        if (((Drawable) sn2Var.b) == null) {
+            int i17 = rtbVar != null ? rtbVar.d : 0;
+            if (rtbVar != null) {
+                if (!"d".equals(rtbVar.c)) {
+                    if (!"c".equals(rtbVar.c) || rtbVar.e != 0) {
                         if (i17 != 0) {
-                            boolean z18 = (qtbVar.e == 0 || qtbVar.f == 0) ? false : true;
-                            if (((Boolean) rn2Var.e).booleanValue()) {
+                            boolean z18 = (rtbVar.e == 0 || rtbVar.f == 0) ? false : true;
+                            if (((Boolean) sn2Var.e).booleanValue()) {
                                 boolean z19 = !z14;
-                                String str5 = qtbVar.c;
+                                String str5 = rtbVar.c;
                                 if (!TextUtils.isEmpty(str5)) {
-                                    l1d d10 = z1d.d(str5);
+                                    m1d d10 = a2d.d(str5);
                                     if (d10 != null) {
                                         bitmap = d10.a;
-                                        File e11 = (((Boolean) rn2Var.e).booleanValue() || TextUtils.isEmpty(qtbVar.a)) ? null : r1d.e(qtbVar.a);
+                                        File e11 = (((Boolean) sn2Var.e).booleanValue() || TextUtils.isEmpty(rtbVar.a)) ? null : s1d.e(rtbVar.a);
                                         if (bitmap == null) {
                                             if (e11 != null) {
                                                 e11.delete();
@@ -5478,37 +5478,37 @@ public abstract class wtb {
                                             }
                                             if (bitmap3 != null) {
                                                 BitmapDrawable bitmapDrawable3 = new BitmapDrawable(bitmap3);
-                                                rn2Var.b = bitmapDrawable3;
+                                                sn2Var.b = bitmapDrawable3;
                                                 bitmapDrawable3.setFilterBitmap(true);
-                                                rn2Var.f = Boolean.TRUE;
-                                            } else if (bitmap == null && qtbVar.e == 0) {
-                                                rn2Var.b = new ColorDrawable(i17);
+                                                sn2Var.f = Boolean.TRUE;
+                                            } else if (bitmap == null && rtbVar.e == 0) {
+                                                sn2Var.b = new ColorDrawable(i17);
                                             } else {
-                                                ml7 ml7Var3 = new ml7(false, qtbVar.d, qtbVar.e, qtbVar.f, qtbVar.g);
-                                                ml7Var3.w(i12);
+                                                nl7 nl7Var3 = new nl7(false, rtbVar.d, rtbVar.e, rtbVar.f, rtbVar.g);
+                                                nl7Var3.w(i12);
                                                 if (bitmap != null) {
-                                                    ml7Var3.u((int) (qtbVar.k * 100.0f), bitmap);
+                                                    nl7Var3.u((int) (rtbVar.k * 100.0f), bitmap);
                                                     if (!z15) {
-                                                        ml7Var3.v(ml7Var3.e());
+                                                        nl7Var3.v(nl7Var3.e());
                                                     }
-                                                    rn2Var.f = Boolean.TRUE;
+                                                    sn2Var.f = Boolean.TRUE;
                                                 }
-                                                rn2Var.b = ml7Var3;
+                                                sn2Var.b = nl7Var3;
                                             }
                                         }
                                         z15 = false;
                                         if (bitmap3 != null) {
                                         }
                                     } else {
-                                        int i18 = xgc.t0;
-                                        gtb gtbVar = new gtb(z19, str5, b10);
-                                        vq3 vq3Var = x1d.e;
-                                        ol.d3(new ihc(i18, str5, gtbVar));
+                                        int i18 = ygc.t0;
+                                        htb htbVar = new htb(z19, str5, b10);
+                                        wq3 wq3Var = y1d.e;
+                                        pl.e3(new jhc(i18, str5, htbVar));
                                     }
                                 }
                             }
                             bitmap = null;
-                            if (((Boolean) rn2Var.e).booleanValue()) {
+                            if (((Boolean) sn2Var.e).booleanValue()) {
                             }
                             if (bitmap == null) {
                             }
@@ -5516,100 +5516,100 @@ public abstract class wtb {
                             if (bitmap3 != null) {
                             }
                         } else {
-                            File e12 = r1d.e(qtbVar.a);
+                            File e12 = s1d.e(rtbVar.a);
                             if (e12.exists() && (l12 = l1(new FileInputStream(e12), 0)) != null) {
                                 BitmapDrawable bitmapDrawable4 = new BitmapDrawable(l12);
-                                rn2Var.b = bitmapDrawable4;
+                                sn2Var.b = bitmapDrawable4;
                                 bitmapDrawable4.setFilterBitmap(true);
-                                rn2Var.f = Boolean.TRUE;
+                                sn2Var.f = Boolean.TRUE;
                             }
-                            if (((Drawable) rn2Var.b) == null) {
-                                rn2Var.b = R(0, 0);
-                                rn2Var.f = Boolean.FALSE;
+                            if (((Drawable) sn2Var.b) == null) {
+                                sn2Var.b = R(0, 0);
+                                sn2Var.f = Boolean.FALSE;
                             }
                         }
                     }
-                    if (((Drawable) rn2Var.b) == null) {
+                    if (((Drawable) sn2Var.b) == null) {
                         if (i17 == 0) {
                             i17 = -2693905;
                         }
-                        rn2Var.b = new ColorDrawable(i17);
+                        sn2Var.b = new ColorDrawable(i17);
                     }
                 }
             }
-            rn2Var.b = R(0, 0);
-            rn2Var.f = Boolean.FALSE;
-            if (((Drawable) rn2Var.b) == null) {
+            sn2Var.b = R(0, 0);
+            sn2Var.f = Boolean.FALSE;
+            if (((Drawable) sn2Var.b) == null) {
             }
         }
-        if (!fc6.e(32)) {
-            Drawable drawable = (Drawable) rn2Var.b;
-            if (drawable instanceof ml7) {
-                ml7 ml7Var4 = (ml7) drawable;
-                Bitmap bitmap4 = ml7Var4.p;
+        if (!hc6.e(32)) {
+            Drawable drawable = (Drawable) sn2Var.b;
+            if (drawable instanceof nl7) {
+                nl7 nl7Var4 = (nl7) drawable;
+                Bitmap bitmap4 = nl7Var4.t;
                 if (bitmap4 == null) {
-                    Point point = ol.q;
+                    Point point = pl.q;
                     width = Math.min(point.x, point.y);
                     height = Math.max(point.x, point.y);
                 } else {
                     width = bitmap4.getWidth();
-                    height = ml7Var4.p.getHeight();
+                    height = nl7Var4.t.getHeight();
                 }
                 Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
                 Canvas canvas = new Canvas(createBitmap);
-                ((Drawable) rn2Var.b).setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
-                ((Drawable) rn2Var.b).draw(canvas);
-                rn2Var.b = new BitmapDrawable(createBitmap);
+                ((Drawable) sn2Var.b).setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
+                ((Drawable) sn2Var.b).draw(canvas);
+                sn2Var.b = new BitmapDrawable(createBitmap);
             }
         }
-        return rn2Var;
+        return sn2Var;
     }
 
-    public static eg0 H0(int i10, int i11) {
-        return new eg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{(i11 & 16777215) | 419430400}), null, b0(i10, -1));
+    public static fg0 H0(int i10, int i11) {
+        return new fg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{(i11 & 16777215) | 419430400}), null, b0(i10, -1));
     }
 
     public static void H1(vtb vtbVar) {
-        Collections.sort(vtbVar.c0, new xsa((byte) 6));
+        Collections.sort(vtbVar.c0, new ysa((byte) 6));
     }
 
-    public static rn2 I(vtb vtbVar, SparseIntArray sparseIntArray, String str, int i10, boolean z10) {
+    public static sn2 I(vtb vtbVar, SparseIntArray sparseIntArray, String str, int i10, boolean z10) {
         float f10;
         float f11;
         boolean z11 = vtbVar.T && vtbVar.Z == n;
         utb i11 = vtbVar.i(false);
         String str2 = i11 != null ? i11.o : null;
         boolean z12 = i11 != null && i11.q;
-        qtb qtbVar = vtbVar.j0;
-        if (qtbVar != null) {
-            f11 = qtbVar.k;
+        rtb rtbVar = vtbVar.j0;
+        if (rtbVar != null) {
+            f11 = rtbVar.k;
         } else {
             if (i11 == null) {
                 f10 = vtbVar.E;
-                return H(vtbVar, qtbVar, sparseIntArray, str2, str, km.get(g5, -1), (int) f10, i10, z11, false, false, z12, null, z10);
+                return H(vtbVar, rtbVar, sparseIntArray, str2, str, km.get(g5, -1), (int) f10, i10, z11, false, false, z12, null, z10);
             }
             f11 = i11.p;
         }
         f10 = f11 * 100.0f;
-        return H(vtbVar, qtbVar, sparseIntArray, str2, str, km.get(g5, -1), (int) f10, i10, z11, false, false, z12, null, z10);
+        return H(vtbVar, rtbVar, sparseIntArray, str2, str, km.get(g5, -1), (int) f10, i10, z11, false, false, z12, null, z10);
     }
 
     public static String I0() {
-        qtb qtbVar = I.j0;
-        return qtbVar != null ? qtbVar.c : e1() ? "t" : "d";
+        rtb rtbVar = I.j0;
+        return rtbVar != null ? rtbVar.c : e1() ? "t" : "d";
     }
 
     public static void I1(vtb vtbVar, boolean z10, int i10, View view) {
         int[] iArr = new int[2];
         if (view == null || !view.isAttachedToWindow()) {
-            iArr[0] = ol.q.x / 2;
+            iArr[0] = pl.q.x / 2;
             iArr[1] = 0;
         } else {
             view.getLocationInWindow(iArr);
             iArr[0] = (view.getMeasuredWidth() / 2) + iArr[0];
             iArr[1] = (view.getMeasuredHeight() / 2) + iArr[1];
         }
-        ds7.e().k(ds7.w4, vtbVar, Boolean.valueOf(z10), iArr, Integer.valueOf(i10), Boolean.TRUE, null);
+        es7.e().k(es7.w4, vtbVar, Boolean.valueOf(z10), iArr, Integer.valueOf(i10), Boolean.TRUE, null);
     }
 
     public static void J(Context context, boolean z10) {
@@ -5626,17 +5626,17 @@ public abstract class wtb {
             h3 = resources.getDrawable(R.drawable.video_muted);
             l3 = resources.getDrawable(R.drawable.media_live_on).mutate();
             byte b10 = 0;
-            m3 = new r77(0, false, false, null);
-            n3 = new r77(0, false, true, null);
-            o3 = new r77(0, true, false, null);
-            p3 = new r77(0, true, true, null);
-            q3 = new r77(1, false, false, null);
-            r3 = new r77(1, false, true, null);
-            s3 = new r77(1, true, false, null);
-            t3 = new r77(1, true, true, null);
-            o68 o68Var = new o68();
-            x3 = o68Var;
-            o68Var.a("M 34.141 16.042 C 37.384 17.921 40.886 20.001 44.211 21.965 C 46.139 23.104 49.285 24.729 49.586 25.917 C 50.289 28.687 48.484 30 46.274 30 L 6 30.021 C 3.79 30.021 2.075 30.023 2 26.021 L 2.009 3.417 C 2.009 0.417 5.326 -0.58 7.068 0.417 C 10.545 2.406 25.024 10.761 34.141 16.042 Z", 166.0f);
+            m3 = new t77(0, false, false, null);
+            n3 = new t77(0, false, true, null);
+            o3 = new t77(0, true, false, null);
+            p3 = new t77(0, true, true, null);
+            q3 = new t77(1, false, false, null);
+            r3 = new t77(1, false, true, null);
+            s3 = new t77(1, true, false, null);
+            t3 = new t77(1, true, true, null);
+            p68 p68Var = new p68();
+            x3 = p68Var;
+            p68Var.a("M 34.141 16.042 C 37.384 17.921 40.886 20.001 44.211 21.965 C 46.139 23.104 49.285 24.729 49.586 25.917 C 50.289 28.687 48.484 30 46.274 30 L 6 30.021 C 3.79 30.021 2.075 30.023 2 26.021 L 2.009 3.417 C 2.009 0.417 5.326 -0.58 7.068 0.417 C 10.545 2.406 25.024 10.761 34.141 16.042 Z", 166.0f);
             x3.a("M 37.843 17.769 C 41.143 19.508 44.131 21.164 47.429 23.117 C 48.542 23.775 49.623 24.561 49.761 25.993 C 50.074 28.708 48.557 30 46.347 30 L 6 30.012 C 3.79 30.012 2 28.222 2 26.012 L 2.009 4.609 C 2.009 1.626 5.276 0.664 7.074 1.541 C 10.608 3.309 28.488 12.842 37.843 17.769 Z", 200.0f);
             x3.a("M 40.644 18.756 C 43.986 20.389 49.867 23.108 49.884 25.534 C 49.897 27.154 49.88 24.441 49.894 26.059 C 49.911 28.733 48.6 30 46.39 30 L 6 30.013 C 3.79 30.013 2 28.223 2 26.013 L 2.008 5.52 C 2.008 2.55 5.237 1.614 7.079 2.401 C 10.656 4 31.106 14.097 40.644 18.756 Z", 217.0f);
             x3.a("M 43.782 19.218 C 47.117 20.675 50.075 21.538 50.041 24.796 C 50.022 26.606 50.038 24.309 50.039 26.104 C 50.038 28.736 48.663 30 46.453 30 L 6 29.986 C 3.79 29.986 2 28.196 2 25.986 L 2.008 6.491 C 2.008 3.535 5.196 2.627 7.085 3.316 C 10.708 4.731 33.992 14.944 43.782 19.218 Z", 234.0f);
@@ -5653,7 +5653,7 @@ public abstract class wtb {
             D3 = resources.getDrawable(R.drawable.msg_halfcheck).mutate();
             G3 = resources.getDrawable(R.drawable.msg_halfcheck_s).mutate();
             I3 = resources.getDrawable(R.drawable.msg_halfcheck_s).mutate();
-            E3 = new im7();
+            E3 = new jm7();
             L3 = resources.getDrawable(R.drawable.ic_lock_header).mutate();
             M3 = resources.getDrawable(R.drawable.msg_views).mutate();
             N3 = resources.getDrawable(R.drawable.msg_views).mutate();
@@ -5739,58 +5739,58 @@ public abstract class wtb {
             s4 = resources.getDrawable(R.drawable.msg_voiceclose).mutate();
             t4 = resources.getDrawable(R.drawable.media_more).mutate();
             u4 = resources.getDrawable(R.drawable.filled_open_message);
-            int M10 = ol.M(2.0f);
+            int M10 = pl.M(2.0f);
             RectF rectF = new RectF();
             Z4[0] = new Path();
-            Z4[0].moveTo(ol.M(7.0f), ol.M(3.0f));
-            Z4[0].lineTo(ol.M(14.0f), ol.M(3.0f));
+            Z4[0].moveTo(pl.M(7.0f), pl.M(3.0f));
+            Z4[0].lineTo(pl.M(14.0f), pl.M(3.0f));
             f10 = 14.0f;
-            Z4[0].lineTo(ol.M(21.0f), ol.M(10.0f));
-            Z4[0].lineTo(ol.M(21.0f), ol.M(20.0f));
+            Z4[0].lineTo(pl.M(21.0f), pl.M(10.0f));
+            Z4[0].lineTo(pl.M(21.0f), pl.M(20.0f));
             int i11 = M10 << 1;
             f11 = 3.0f;
-            rectF.set(ol.M(21.0f) - i11, ol.M(19.0f) - M10, ol.M(21.0f), ol.M(19.0f) + M10);
+            rectF.set(pl.M(21.0f) - i11, pl.M(19.0f) - M10, pl.M(21.0f), pl.M(19.0f) + M10);
             Z4[0].arcTo(rectF, 0.0f, 90.0f, false);
-            Z4[0].lineTo(ol.M(6.0f), ol.M(21.0f));
-            rectF.set(ol.M(5.0f), ol.M(19.0f) - M10, ol.M(5.0f) + i11, ol.M(19.0f) + M10);
+            Z4[0].lineTo(pl.M(6.0f), pl.M(21.0f));
+            rectF.set(pl.M(5.0f), pl.M(19.0f) - M10, pl.M(5.0f) + i11, pl.M(19.0f) + M10);
             Z4[0].arcTo(rectF, 90.0f, 90.0f, false);
-            Z4[0].lineTo(ol.M(5.0f), ol.M(4.0f));
-            rectF.set(ol.M(5.0f), ol.M(3.0f), ol.M(5.0f) + i11, ol.M(3.0f) + i11);
+            Z4[0].lineTo(pl.M(5.0f), pl.M(4.0f));
+            rectF.set(pl.M(5.0f), pl.M(3.0f), pl.M(5.0f) + i11, pl.M(3.0f) + i11);
             Z4[0].arcTo(rectF, 180.0f, 90.0f, false);
             Z4[0].close();
             Z4[1] = new Path();
-            Z4[1].moveTo(ol.M(14.0f), ol.M(5.0f));
-            Z4[1].lineTo(ol.M(19.0f), ol.M(10.0f));
-            Z4[1].lineTo(ol.M(14.0f), ol.M(10.0f));
+            Z4[1].moveTo(pl.M(14.0f), pl.M(5.0f));
+            Z4[1].lineTo(pl.M(19.0f), pl.M(10.0f));
+            Z4[1].lineTo(pl.M(14.0f), pl.M(10.0f));
             Z4[1].close();
             b5 = resources.getDrawable(R.drawable.filled_fire).mutate();
             c5 = resources.getDrawable(R.drawable.msg_round_gif_m).mutate();
             Drawable[][] drawableArr6 = U4;
-            drawableArr6[0][0] = M(ol.M(44.0f), R.drawable.msg_round_play_m);
-            drawableArr6[0][1] = M(ol.M(44.0f), R.drawable.msg_round_play_m);
-            drawableArr6[1][0] = M(ol.M(44.0f), R.drawable.msg_round_pause_m);
-            drawableArr6[1][1] = M(ol.M(44.0f), R.drawable.msg_round_pause_m);
-            drawableArr6[2][0] = M(ol.M(44.0f), R.drawable.msg_round_load_m);
-            drawableArr6[2][1] = M(ol.M(44.0f), R.drawable.msg_round_load_m);
-            drawableArr6[3][0] = M(ol.M(44.0f), R.drawable.msg_round_file_s);
-            drawableArr6[3][1] = M(ol.M(44.0f), R.drawable.msg_round_file_s);
-            drawableArr6[4][0] = M(ol.M(44.0f), R.drawable.msg_round_cancel_m);
-            drawableArr6[4][1] = M(ol.M(44.0f), R.drawable.msg_round_cancel_m);
-            po2 M11 = M(ol.M(44.0f), R.drawable.msg_contact);
+            drawableArr6[0][0] = M(pl.M(44.0f), R.drawable.msg_round_play_m);
+            drawableArr6[0][1] = M(pl.M(44.0f), R.drawable.msg_round_play_m);
+            drawableArr6[1][0] = M(pl.M(44.0f), R.drawable.msg_round_pause_m);
+            drawableArr6[1][1] = M(pl.M(44.0f), R.drawable.msg_round_pause_m);
+            drawableArr6[2][0] = M(pl.M(44.0f), R.drawable.msg_round_load_m);
+            drawableArr6[2][1] = M(pl.M(44.0f), R.drawable.msg_round_load_m);
+            drawableArr6[3][0] = M(pl.M(44.0f), R.drawable.msg_round_file_s);
+            drawableArr6[3][1] = M(pl.M(44.0f), R.drawable.msg_round_file_s);
+            drawableArr6[4][0] = M(pl.M(44.0f), R.drawable.msg_round_cancel_m);
+            drawableArr6[4][1] = M(pl.M(44.0f), R.drawable.msg_round_cancel_m);
+            qo2 M11 = M(pl.M(44.0f), R.drawable.msg_contact);
             Drawable[] drawableArr7 = T4;
             drawableArr7[0] = M11;
-            drawableArr7[1] = M(ol.M(44.0f), R.drawable.msg_contact);
+            drawableArr7[1] = M(pl.M(44.0f), R.drawable.msg_contact);
             Drawable mutate5 = resources.getDrawable(R.drawable.msg_location).mutate();
             Drawable[] drawableArr8 = S4;
             drawableArr8[0] = mutate5;
             drawableArr8[1] = resources.getDrawable(R.drawable.msg_location).mutate();
-            i3 = z00.e(context, R.drawable.compose_panel_shadow);
-            j3 = z00.e(context, R.drawable.sheet_shadow_round);
-            uu9 uu9Var = new uu9(b10);
+            i3 = a10.e(context, R.drawable.compose_panel_shadow);
+            j3 = a10.e(context, R.drawable.sheet_shadow_round);
+            vu9 vu9Var = new vu9(b10);
             Paint paint = new Paint(1);
-            uu9Var.b = paint;
-            paint.setShadowLayer(ol.M(4.0f), 0.0f, 0.0f, 1593835520);
-            k3 = uu9Var;
+            vu9Var.b = paint;
+            paint.setShadowLayer(pl.M(4.0f), 0.0f, 0.0f, 1593835520);
+            k3 = vu9Var;
             dm.clear();
             em.clear();
             Drawable drawable = x4;
@@ -5863,48 +5863,48 @@ public abstract class wtb {
         if (z10 || (textPaint = C2) == null) {
             return;
         }
-        textPaint.setTextSize(ol.M(12.0f));
-        D2.setTextSize(ol.M(12.0f));
-        E2.setTextSize(ol.M(11.0f));
-        G2.setTextSize(ol.M(15.0f));
-        H2.setTextSize(ol.M(15.0f));
-        I2.setTextSize(ol.M(13.0f));
-        N2.setTextSize(ol.M(12.0f));
-        F2.setTextSize(ol.M(12.0f));
-        O2.setTextSize(ol.M(16.0f));
-        P2.setTextSize(ol.M(15.0f));
-        Q2.setTextSize(ol.M(15.0f));
-        R2.setTextSize(ol.M(15.0f));
-        S2.setTextSize(ol.M(13.0f));
-        J2.setTextSize(ol.M(12.0f));
-        W2.setTextSize(ol.M(r0));
-        Y2.setTextSize(ol.M(r0));
-        Z2.setTextSize(ol.M(r0));
-        float f12 = (((lka.R0 << 1) + 10) / f11) - 1.0f;
-        d3.setTextSize(ol.M(f12));
-        X2.setTextSize(ol.M(r0));
-        U2.setTextSize(ol.M(f12));
-        V2.setTextSize(ol.M(12.0f));
-        T2.setTextSize(ol.M(12.0f));
-        K2.setTextSize(ol.M(13.0f));
-        L2.setTextSize(ol.M(13.0f));
-        M2.setTextSize(ol.M(13.0f));
-        X1.setStrokeWidth(ol.M(1.0f));
-        Z1.setStrokeWidth(ol.M(1.1f));
-        s2.setTextSize(ol.M(Math.max(16, lka.R0) - 2));
-        t2.setTextSize(ol.M(Math.max(16, lka.R0) - 2));
-        u2.setTextSize(ol.M(Math.max(16, lka.R0) - 3));
-        v2.setTextSize(ol.M(Math.max(16, lka.R0)));
-        f3.setTextSize(ol.M(15.0f));
-        g3.setTextSize(ol.M(13.0f));
-        k2.setStrokeWidth(ol.M(f11));
-        l2.setStrokeWidth(ol.M(2.33f));
-        e3.setTextSize(ol.M(f10));
-        e3.setTypeface(ol.o());
+        textPaint.setTextSize(pl.M(12.0f));
+        D2.setTextSize(pl.M(12.0f));
+        E2.setTextSize(pl.M(11.0f));
+        G2.setTextSize(pl.M(15.0f));
+        H2.setTextSize(pl.M(15.0f));
+        I2.setTextSize(pl.M(13.0f));
+        N2.setTextSize(pl.M(12.0f));
+        F2.setTextSize(pl.M(12.0f));
+        O2.setTextSize(pl.M(16.0f));
+        P2.setTextSize(pl.M(15.0f));
+        Q2.setTextSize(pl.M(15.0f));
+        R2.setTextSize(pl.M(15.0f));
+        S2.setTextSize(pl.M(13.0f));
+        J2.setTextSize(pl.M(12.0f));
+        W2.setTextSize(pl.M(r0));
+        Y2.setTextSize(pl.M(r0));
+        Z2.setTextSize(pl.M(r0));
+        float f12 = (((mka.R0 << 1) + 10) / f11) - 1.0f;
+        d3.setTextSize(pl.M(f12));
+        X2.setTextSize(pl.M(r0));
+        U2.setTextSize(pl.M(f12));
+        V2.setTextSize(pl.M(12.0f));
+        T2.setTextSize(pl.M(12.0f));
+        K2.setTextSize(pl.M(13.0f));
+        L2.setTextSize(pl.M(13.0f));
+        M2.setTextSize(pl.M(13.0f));
+        X1.setStrokeWidth(pl.M(1.0f));
+        Z1.setStrokeWidth(pl.M(1.1f));
+        s2.setTextSize(pl.M(Math.max(16, mka.R0) - 2));
+        t2.setTextSize(pl.M(Math.max(16, mka.R0) - 2));
+        u2.setTextSize(pl.M(Math.max(16, mka.R0) - 3));
+        v2.setTextSize(pl.M(Math.max(16, mka.R0)));
+        f3.setTextSize(pl.M(15.0f));
+        g3.setTextSize(pl.M(13.0f));
+        k2.setStrokeWidth(pl.M(f11));
+        l2.setStrokeWidth(pl.M(2.33f));
+        e3.setTextSize(pl.M(f10));
+        e3.setTypeface(pl.o());
     }
 
-    public static eg0 J0(int i10, int i11, rtb rtbVar) {
-        return i11 >= 0 ? new eg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i10}), new ColorDrawable(v0(i11, rtbVar)), new ColorDrawable(-1)) : f0(i10, 2, -1);
+    public static fg0 J0(int i10, int i11, stb stbVar) {
+        return i11 >= 0 ? new fg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i10}), new ColorDrawable(v0(i11, stbVar)), new ColorDrawable(-1)) : f0(i10, 2, -1);
     }
 
     public static int J1(SparseIntArray sparseIntArray) {
@@ -5942,18 +5942,18 @@ public abstract class wtb {
         return shapeDrawable;
     }
 
-    public static eg0 K0(rtb rtbVar, boolean z10) {
-        int v02 = v0(i6, rtbVar);
-        return z10 ? J0(v02, d6, rtbVar) : f0(v02, 2, -1);
+    public static fg0 K0(stb stbVar, boolean z10) {
+        int v02 = v0(i6, stbVar);
+        return z10 ? J0(v02, d6, stbVar) : f0(v02, 2, -1);
     }
 
     public static void K1(e eVar) {
         if (o != 0) {
             if (eVar != null) {
                 try {
-                    b41.b0(eVar).J(R.raw.auto_night_off, o == 3 ? of6.M0(2131753770, "AutoNightSystemModeOff") : of6.M0(2131753775, "AutoNightModeOff"), of6.M0(2131745210, "Settings"), 5000, false, new mx8(eVar, (byte) 27)).j();
+                    c41.b0(eVar).J(R.raw.auto_night_off, o == 3 ? qf6.M0(2131753770, "AutoNightSystemModeOff") : qf6.M0(2131753775, "AutoNightModeOff"), qf6.M0(2131745208, "Settings"), 5000, false, new ox8(eVar, (byte) 7)).j();
                 } catch (Exception e10) {
-                    ue4.g(e10, true);
+                    ve4.g(e10, true);
                 }
             }
             o = 0;
@@ -5973,18 +5973,18 @@ public abstract class wtb {
         return shapeDrawable;
     }
 
-    public static eg0 L0(boolean z10) {
+    public static fg0 L0(boolean z10) {
         int w02 = w0(null, i6, false);
         return z10 ? J0(w02, d6, null) : f0(w02, 2, -1);
     }
 
-    public static void L1(s87 s87Var) {
-        l50 l50Var = d5;
-        if (l50Var == null) {
+    public static void L1(u87 u87Var) {
+        m50 m50Var = d5;
+        if (m50Var == null) {
             return;
         }
-        if (l50Var.i == null || s87Var == null) {
-            l50Var.i = null;
+        if (m50Var.i == null || u87Var == null) {
+            m50Var.i = null;
             return;
         }
         HashMap hashMap = e5;
@@ -5992,23 +5992,23 @@ public abstract class wtb {
             hashMap = new HashMap();
             e5 = hashMap;
         }
-        hashMap.put(s87Var, d5);
+        hashMap.put(u87Var, d5);
         d5.d(false, null);
-        ol.e3(new du1(s87Var, (byte) 3), 200L);
+        pl.f3(new eu1(u87Var, (byte) 3), 200L);
         d5 = null;
     }
 
-    public static po2 M(int i10, int i11) {
-        Drawable e10 = i11 != 0 ? z00.e(a.b, i11) : null;
+    public static qo2 M(int i10, int i11) {
+        Drawable e10 = i11 != 0 ? a10.e(a.b, i11) : null;
         OvalShape ovalShape = new OvalShape();
         float f10 = i10;
         ovalShape.resize(f10, f10);
         ShapeDrawable shapeDrawable = new ShapeDrawable(ovalShape);
         shapeDrawable.getPaint().setColor(-1);
-        po2 po2Var = new po2(shapeDrawable, e10);
-        po2Var.h = i10;
-        po2Var.n = i10;
-        return po2Var;
+        qo2 qo2Var = new qo2(shapeDrawable, e10);
+        qo2Var.h = i10;
+        qo2Var.n = i10;
+        return qo2Var;
     }
 
     public static Drawable M0(int i10, Drawable drawable) {
@@ -6039,9 +6039,9 @@ public abstract class wtb {
         return ((((((float) Color.blue(i11)) / 255.0f) * 0.5f) + (blue * 0.5f)) * 0.0722f) + (((((Color.green(i11) / 255.0f) * 0.5f) + (green * 0.5f)) * 0.7152f) + ((((Color.red(i11) / 255.0f) * 0.5f) + (red * 0.5f)) * 0.2126f)) > 0.705f || (blue * 0.0722f) + ((green * 0.7152f) + (red * 0.2126f)) > 0.705f;
     }
 
-    public static eg0 N(int i10, int i11, int i12) {
+    public static fg0 N(int i10, int i11, int i12) {
         z.setColor(-1);
-        return new eg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i10}), null, new htb(i11, i12));
+        return new fg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i10}), null, new itb(i11, i12));
     }
 
     public static float[] N0(int i10) {
@@ -6061,11 +6061,11 @@ public abstract class wtb {
             C2 = new TextPaint(1);
             TextPaint textPaint = new TextPaint(1);
             D2 = textPaint;
-            TextPaint i10 = cn9.i(textPaint, 1);
-            E2 = i10;
-            TextPaint i11 = cn9.i(i10, 1);
-            G2 = i11;
-            i11.setTypeface(ol.o());
+            TextPaint h10 = ep9.h(textPaint, 1);
+            E2 = h10;
+            TextPaint h11 = ep9.h(h10, 1);
+            G2 = h11;
+            h11.setTypeface(pl.o());
             S1 = new Paint(1);
             Paint paint = new Paint(1);
             T1 = paint;
@@ -6076,16 +6076,16 @@ public abstract class wtb {
             paint2.setStrokeCap(cap);
             TextPaint textPaint2 = new TextPaint(1);
             H2 = textPaint2;
-            I2 = cn9.i(textPaint2, 1);
+            I2 = ep9.h(textPaint2, 1);
             Paint paint3 = new Paint();
             U1 = paint3;
-            paint3.setPathEffect(ca6.c());
+            paint3.setPathEffect(ea6.c());
             Paint paint4 = new Paint();
             V1 = paint4;
-            paint4.setPathEffect(ca6.c());
+            paint4.setPathEffect(ea6.c());
             Paint paint5 = new Paint();
             W1 = paint5;
-            paint5.setPathEffect(ca6.c());
+            paint5.setPathEffect(ea6.c());
             Paint paint6 = new Paint(1);
             k2 = paint6;
             paint6.setStrokeCap(cap);
@@ -6101,32 +6101,32 @@ public abstract class wtb {
             textPaint3.setTypeface(Typeface.DEFAULT_BOLD);
             TextPaint textPaint4 = new TextPaint(1);
             O2 = textPaint4;
-            P2 = cn9.i(textPaint4, 1);
+            P2 = ep9.h(textPaint4, 1);
             TextPaint textPaint5 = new TextPaint(1);
             Q2 = textPaint5;
-            TextPaint i12 = cn9.i(textPaint5, 1);
-            R2 = i12;
-            S2 = cn9.i(i12, 1);
+            TextPaint h12 = ep9.h(textPaint5, 1);
+            R2 = h12;
+            S2 = ep9.h(h12, 1);
             J2 = new TextPaint(1);
             TextPaint textPaint6 = new TextPaint(1);
             K2 = textPaint6;
-            L2 = cn9.i(textPaint6, 1);
+            L2 = ep9.h(textPaint6, 1);
             T2 = new TextPaint(1);
             U2 = new TextPaint(1);
             V2 = new TextPaint(1);
             TextPaint textPaint7 = new TextPaint(1);
             W2 = textPaint7;
-            X2 = cn9.i(textPaint7, 1);
+            X2 = ep9.h(textPaint7, 1);
             TextPaint textPaint8 = new TextPaint(1);
             Y2 = textPaint8;
-            Z2 = cn9.i(textPaint8, 1);
+            Z2 = ep9.h(textPaint8, 1);
             TextPaint textPaint9 = new TextPaint(1);
             d3 = textPaint9;
-            c3 = cn9.i(textPaint9, 1);
+            c3 = ep9.h(textPaint9, 1);
             e3 = new TextPaint(1);
             TextPaint textPaint10 = new TextPaint(1);
             M2 = textPaint10;
-            textPaint10.setTypeface(ol.o());
+            textPaint10.setTypeface(pl.o());
             Paint paint8 = new Paint(1);
             X1 = paint8;
             paint8.setStyle(style);
@@ -6146,16 +6146,16 @@ public abstract class wtb {
             s2 = new TextPaint(1);
             t2 = new TextPaint(1);
             u2 = new TextPaint(1);
-            TextPaint i13 = cn9.i(s2, 1);
-            v2 = i13;
-            i13.setTypeface(ol.o());
+            TextPaint h13 = ep9.h(s2, 1);
+            v2 = h13;
+            h13.setTypeface(pl.o());
             Paint paint11 = new Paint(1);
             h2 = paint11;
             paint11.setColor(352321536);
             i2 = new Paint(1);
             TextPaint textPaint11 = new TextPaint(1);
             f3 = textPaint11;
-            g3 = cn9.i(textPaint11, 1);
+            g3 = ep9.h(textPaint11, 1);
             j2 = new Paint();
             new Paint(1);
             m2 = new Paint(1);
@@ -6165,15 +6165,15 @@ public abstract class wtb {
             g2 = new Paint(7);
             d(yd, e2, "paintChatMessageBackgroundSelected");
             Paint paint12 = f2;
-            int i14 = cd;
-            d(i14, paint12, "paintChatActionBackground");
-            d(i14, h2, "paintChatActionBackgroundDarken");
+            int i10 = cd;
+            d(i10, paint12, "paintChatActionBackground");
+            d(i10, h2, "paintChatActionBackgroundDarken");
             d(dd, g2, "paintChatActionBackgroundSelected");
             TextPaint textPaint12 = s2;
-            int i15 = Zc;
-            d(i15, textPaint12, "paintChatActionText");
-            d(i15, t2, "paintChatActionText2");
-            d(i15, u2, "paintChatActionText3");
+            int i11 = Zc;
+            d(i11, textPaint12, "paintChatActionText");
+            d(i11, t2, "paintChatActionText2");
+            d(i11, u2, "paintChatActionText3");
             d(Ed, Q2, "paintChatBotButton");
             d(Je, j2, "paintChatComposeBackground");
             d(nd, i2, "paintChatTimeBackground");
@@ -6195,20 +6195,20 @@ public abstract class wtb {
                 B2 = new TextPaint(1);
                 TextPaint textPaint = new TextPaint(1);
                 w2 = textPaint;
-                textPaint.setTypeface(ol.o());
+                textPaint.setTypeface(pl.o());
                 TextPaint textPaint2 = new TextPaint(1);
                 W2 = textPaint2;
-                textPaint2.setTypeface(ol.o());
+                textPaint2.setTypeface(pl.o());
                 TextPaint textPaint3 = new TextPaint(1);
                 Y2 = textPaint3;
-                textPaint3.setTypeface(ol.o());
+                textPaint3.setTypeface(pl.o());
                 Z2 = new TextPaint(1);
                 a3 = new TextPaint(1);
                 b3 = new TextPaint(1);
                 c3 = new TextPaint(1);
                 TextPaint textPaint4 = new TextPaint(1);
                 d3 = textPaint4;
-                textPaint4.setTypeface(ol.o());
+                textPaint4.setTypeface(pl.o());
                 X2 = new TextPaint(1);
                 U2 = new TextPaint(1);
                 T2 = new TextPaint(1);
@@ -6231,29 +6231,29 @@ public abstract class wtb {
                 TextPaint[] textPaintArr = y2;
                 if (i10 < textPaintArr.length) {
                     textPaintArr[i10] = new TextPaint(1);
-                    y2[i10].setTextSize(ol.M(fArr[i10] * 120.0f));
+                    y2[i10].setTextSize(pl.M(fArr[i10] * 120.0f));
                     i10++;
                 } else {
-                    z2.setTextSize(ol.M(46.0f));
-                    A2.setTextSize(ol.M(38.0f));
-                    B2.setTextSize(ol.M(30.0f));
-                    o2.setTextSize(ol.M(lka.R0));
-                    x2.setTextSize(ol.M(14.0f));
-                    w2.setTextSize(ol.M(15.0f));
-                    W2.setTextSize(ol.M(r1));
-                    Y2.setTextSize(ol.M(r1));
-                    Z2.setTextSize(ol.M(r1));
-                    float f10 = (((lka.R0 << 1) + 10) / 3.0f) - 1.0f;
-                    a3.setTextSize(ol.M(f10));
-                    b3.setTextSize(ol.M(r1));
-                    V2.setTextSize(ol.M(12.0f));
-                    d3.setTextSize(ol.M(f10));
-                    c3.setTextSize(ol.M(r1 - 2.0f));
-                    X2.setTextSize(ol.M(r1));
-                    U2.setTextSize(ol.M(f10));
-                    p2.setTextSize(ol.M(Math.max(Math.min(10, lka.R0 - 1), lka.R0 - 2)));
-                    q2.setTextSize(ol.M(Math.max(Math.min(10, lka.R0 - 2), lka.R0 - 3)));
-                    r2.setTextSize(ol.M(Math.max(Math.min(10, lka.R0 - 2), lka.R0 - 5)));
+                    z2.setTextSize(pl.M(46.0f));
+                    A2.setTextSize(pl.M(38.0f));
+                    B2.setTextSize(pl.M(30.0f));
+                    o2.setTextSize(pl.M(mka.R0));
+                    x2.setTextSize(pl.M(14.0f));
+                    w2.setTextSize(pl.M(15.0f));
+                    W2.setTextSize(pl.M(r1));
+                    Y2.setTextSize(pl.M(r1));
+                    Z2.setTextSize(pl.M(r1));
+                    float f10 = (((mka.R0 << 1) + 10) / 3.0f) - 1.0f;
+                    a3.setTextSize(pl.M(f10));
+                    b3.setTextSize(pl.M(r1));
+                    V2.setTextSize(pl.M(12.0f));
+                    d3.setTextSize(pl.M(f10));
+                    c3.setTextSize(pl.M(r1 - 2.0f));
+                    X2.setTextSize(pl.M(r1));
+                    U2.setTextSize(pl.M(f10));
+                    p2.setTextSize(pl.M(Math.max(Math.min(10, mka.R0 - 1), mka.R0 - 2)));
+                    q2.setTextSize(pl.M(Math.max(Math.min(10, mka.R0 - 2), mka.R0 - 3)));
+                    r2.setTextSize(pl.M(Math.max(Math.min(10, mka.R0 - 2), mka.R0 - 5)));
                 }
             }
         }
@@ -6275,7 +6275,7 @@ public abstract class wtb {
             Paint paint3 = new Paint(1);
             n0 = paint3;
             paint3.setStyle(Paint.Style.STROKE);
-            n0.setStrokeWidth(ol.M(2.0f));
+            n0.setStrokeWidth(pl.M(2.0f));
             n0.setStrokeCap(Paint.Cap.ROUND);
             Paint paint4 = new Paint(1);
             m0 = paint4;
@@ -6284,7 +6284,7 @@ public abstract class wtb {
             o0 = new Paint(1);
             Paint paint5 = new Paint();
             l0 = paint5;
-            paint5.setPathEffect(ca6.c());
+            paint5.setPathEffect(ea6.c());
             Resources resources = context.getResources();
             Drawable drawable = resources.getDrawable(R.drawable.chats_saved);
             Drawable[] drawableArr = q0;
@@ -6313,63 +6313,63 @@ public abstract class wtb {
             drawableArr[22] = resources.getDrawable(R.drawable.filled_giveaway_premium);
             drawableArr[23] = resources.getDrawable(R.drawable.filled_giveaway_stars);
             drawableArr[24] = resources.getDrawable(R.drawable.filled_suggest_chat_avatar);
-            k79 k79Var = u1;
-            if (k79Var != null) {
-                k79Var.setCallback(null);
+            l79 l79Var = u1;
+            if (l79Var != null) {
+                l79Var.setCallback(null);
                 u1.y(false);
             }
-            k79 k79Var2 = v1;
-            if (k79Var2 != null) {
-                k79Var2.y(false);
+            l79 l79Var2 = v1;
+            if (l79Var2 != null) {
+                l79Var2.y(false);
             }
-            k79 k79Var3 = w1;
-            if (k79Var3 != null) {
-                k79Var3.y(false);
+            l79 l79Var3 = w1;
+            if (l79Var3 != null) {
+                l79Var3.y(false);
             }
-            k79 k79Var4 = x1;
-            if (k79Var4 != null) {
-                k79Var4.y(false);
+            l79 l79Var4 = x1;
+            if (l79Var4 != null) {
+                l79Var4.y(false);
             }
-            k79 k79Var5 = y1;
-            if (k79Var5 != null) {
-                k79Var5.y(false);
+            l79 l79Var5 = y1;
+            if (l79Var5 != null) {
+                l79Var5.y(false);
             }
-            k79 k79Var6 = z1;
-            if (k79Var6 != null) {
-                k79Var6.y(false);
+            l79 l79Var6 = z1;
+            if (l79Var6 != null) {
+                l79Var6.y(false);
             }
-            u1 = new k79(R.raw.chats_archiveavatar, ol.M(36.0f), ol.M(36.0f), false, null);
-            v1 = new k79(R.raw.chats_archive, ol.M(36.0f), ol.M(36.0f), false, null);
-            w1 = new k79(R.raw.chats_unarchive, ol.M(36.0f), ol.M(36.0f), false, null);
-            x1 = new k79(R.raw.chats_hide, ol.M(36.0f), ol.M(36.0f), false, null);
-            y1 = new k79(R.raw.chats_unhide, ol.M(36.0f), ol.M(36.0f), false, null);
-            z1 = new k79(R.raw.chat_audio_record_delete, ol.M(30.0f), ol.M(30.0f), false, null);
-            H1 = new k79(R.raw.swipe_mute, ol.M(36.0f), ol.M(36.0f), false, null);
-            I1 = new k79(R.raw.swipe_unmute, ol.M(36.0f), ol.M(36.0f), false, null);
-            L1 = new k79(R.raw.swipe_read, ol.M(36.0f), ol.M(36.0f), false, null);
-            M1 = new k79(R.raw.swipe_unread, ol.M(36.0f), ol.M(36.0f), false, null);
-            J1 = new k79(R.raw.swipe_delete, ol.M(36.0f), ol.M(36.0f), false, null);
-            O1 = new k79(R.raw.swipe_unpin, ol.M(36.0f), ol.M(36.0f), false, null);
-            N1 = new k79(R.raw.swipe_pin, ol.M(36.0f), ol.M(36.0f), false, null);
-            K1 = new k79(R.raw.swipe_community_ungroup, ol.M(28.0f), ol.M(28.0f), false, null);
+            u1 = new l79(R.raw.chats_archiveavatar, pl.M(36.0f), pl.M(36.0f), false, null);
+            v1 = new l79(R.raw.chats_archive, pl.M(36.0f), pl.M(36.0f), false, null);
+            w1 = new l79(R.raw.chats_unarchive, pl.M(36.0f), pl.M(36.0f), false, null);
+            x1 = new l79(R.raw.chats_hide, pl.M(36.0f), pl.M(36.0f), false, null);
+            y1 = new l79(R.raw.chats_unhide, pl.M(36.0f), pl.M(36.0f), false, null);
+            z1 = new l79(R.raw.chat_audio_record_delete, pl.M(30.0f), pl.M(30.0f), false, null);
+            H1 = new l79(R.raw.swipe_mute, pl.M(36.0f), pl.M(36.0f), false, null);
+            I1 = new l79(R.raw.swipe_unmute, pl.M(36.0f), pl.M(36.0f), false, null);
+            L1 = new l79(R.raw.swipe_read, pl.M(36.0f), pl.M(36.0f), false, null);
+            M1 = new l79(R.raw.swipe_unread, pl.M(36.0f), pl.M(36.0f), false, null);
+            J1 = new l79(R.raw.swipe_delete, pl.M(36.0f), pl.M(36.0f), false, null);
+            O1 = new l79(R.raw.swipe_unpin, pl.M(36.0f), pl.M(36.0f), false, null);
+            N1 = new l79(R.raw.swipe_pin, pl.M(36.0f), pl.M(36.0f), false, null);
+            K1 = new l79(R.raw.swipe_community_ungroup, pl.M(28.0f), pl.M(28.0f), false, null);
             k();
         }
     }
 
-    public static Drawable Q0(String str, rtb rtbVar) {
-        Drawable drawable = rtbVar != null ? rtbVar.getDrawable(str) : null;
+    public static Drawable Q0(String str, stb stbVar) {
+        Drawable drawable = stbVar != null ? stbVar.getDrawable(str) : null;
         return drawable != null ? drawable : (Drawable) dm.get(str);
     }
 
-    public static ml7 R(int i10, int i11) {
+    public static nl7 R(int i10, int i11) {
         int i12;
         int i13;
-        ml7 ml7Var = new ml7(false, -2368069, -9722489, -2762611, -7817084);
+        nl7 nl7Var = new nl7(false, -2368069, -9722489, -2762611, -7817084);
         if (i10 <= 0 || i11 <= 0) {
-            Point point = ol.q;
+            Point point = pl.q;
             int min = Math.min(point.x, point.y);
             int max = Math.max(point.x, point.y);
-            l1d c10 = z1d.c();
+            m1d c10 = a2d.c();
             r1 = c10 != null ? c10.a : null;
             i12 = max;
             i13 = min;
@@ -6378,11 +6378,11 @@ public abstract class wtb {
             i12 = i11;
         }
         if (r1 == null) {
-            r1 = cmb.c(1.0f, R.raw.default_pattern, i13, i12, -16777216, 2);
+            r1 = dmb.c(1.0f, R.raw.default_pattern, i13, i12, -16777216, 2);
         }
-        ml7Var.u(34, r1);
-        ml7Var.v(ml7Var.e());
-        return ml7Var;
+        nl7Var.u(34, r1);
+        nl7Var.v(nl7Var.e());
+        return nl7Var;
     }
 
     public static SparseIntArray R0(File file, String str, String[] strArr) {
@@ -6464,13 +6464,13 @@ public abstract class wtb {
                     fileInputStream2 = fileInputStream;
                     z10 = true;
                     try {
-                        ue4.g(th, true);
+                        ve4.g(th, true);
                         if (fileInputStream2 != null) {
                             try {
                                 fileInputStream2.close();
                             } catch (Exception e10) {
                                 e = e10;
-                                ue4.g(e, z10);
+                                ve4.g(e, z10);
                                 return sparseIntArray;
                             }
                         }
@@ -6488,7 +6488,7 @@ public abstract class wtb {
         } catch (Exception e11) {
             e = e11;
             z10 = true;
-            ue4.g(e, z10);
+            ve4.g(e, z10);
             return sparseIntArray;
         }
         return sparseIntArray;
@@ -6499,47 +6499,47 @@ public abstract class wtb {
         if (K0 == null) {
             TextPaint textPaint = new TextPaint(1);
             K0 = textPaint;
-            TextPaint i10 = cn9.i(textPaint, 1);
-            L0 = i10;
-            i10.setTypeface(ol.o());
+            TextPaint h10 = ep9.h(textPaint, 1);
+            L0 = h10;
+            h10.setTypeface(pl.o());
             v0 = new Paint(1);
             s0 = new Paint(1);
             z0 = new Paint(1);
         }
-        K0.setTextSize(ol.M(12.0f));
-        L0.setTextSize(ol.M(13.0f));
+        K0.setTextSize(pl.M(12.0f));
+        L0.setTextSize(pl.M(13.0f));
         if (A0 == null) {
             Resources resources = context.getResources();
             A0 = new TextPaint[2];
             B0 = new TextPaint[2];
             E0 = new TextPaint[2];
             G0 = new TextPaint[2];
-            for (int i11 = 0; i11 < 2; i11++) {
-                A0[i11] = new TextPaint(1);
-                A0[i11].setTypeface(ol.o());
-                B0[i11] = new TextPaint(1);
-                B0[i11].setTypeface(ol.o());
-                E0[i11] = new TextPaint(1);
-                G0[i11] = new TextPaint(1);
+            for (int i10 = 0; i10 < 2; i10++) {
+                A0[i10] = new TextPaint(1);
+                A0[i10].setTypeface(pl.o());
+                B0[i10] = new TextPaint(1);
+                B0[i10].setTypeface(pl.o());
+                E0[i10] = new TextPaint(1);
+                G0[i10] = new TextPaint(1);
             }
             TextPaint textPaint2 = new TextPaint(1);
             C0 = textPaint2;
-            TextPaint i12 = cn9.i(textPaint2, 1);
-            D0 = i12;
-            TextPaint i13 = cn9.i(i12, 1);
-            F0 = i13;
-            H0 = cn9.i(i13, 1);
+            TextPaint h11 = ep9.h(textPaint2, 1);
+            D0 = h11;
+            TextPaint h12 = ep9.h(h11, 1);
+            F0 = h12;
+            H0 = ep9.h(h12, 1);
             I0 = new TextPaint(1);
             J0 = new TextPaint(1);
             TextPaint textPaint3 = new TextPaint(1);
             M0 = textPaint3;
-            TextPaint i14 = cn9.i(textPaint3, 1);
-            N0 = i14;
-            O0 = cn9.i(i14, 1);
+            TextPaint h13 = ep9.h(textPaint3, 1);
+            N0 = h13;
+            O0 = ep9.h(h13, 1);
             P0 = new TextPaint(1);
             TextPaint textPaint4 = new TextPaint(1);
             Q0 = textPaint4;
-            textPaint4.setTypeface(ol.o());
+            textPaint4.setTypeface(pl.o());
             t0 = new Paint();
             u0 = new Paint(1);
             x0 = new Paint(1);
@@ -6552,16 +6552,16 @@ public abstract class wtb {
             T0 = resources.getDrawable(R.drawable.minithumb_play).mutate();
             U0 = resources.getDrawable(R.drawable.list_check).mutate();
             V0 = resources.getDrawable(R.drawable.list_halfcheck);
-            W0 = new im7();
+            W0 = new jm7();
             X0 = resources.getDrawable(R.drawable.list_warning_sign);
             Y0 = resources.getDrawable(R.drawable.list_reorder).mutate();
             b1 = resources.getDrawable(R.drawable.list_mute).mutate();
             c1 = resources.getDrawable(R.drawable.list_unmute).mutate();
             d1 = resources.getDrawable(R.drawable.mini_ephemeral_hidden_16).mutate();
             e1 = resources.getDrawable(R.drawable.verified_area).mutate();
-            f1 = new hz9(0);
-            g1 = new hz9(1);
-            h1 = new hz9(2);
+            f1 = new iz9(0);
+            g1 = new iz9(1);
+            h1 = new iz9(2);
             i1 = resources.getDrawable(R.drawable.verified_check).mutate();
             m1 = resources.getDrawable(R.drawable.filled_chatlist_mention).mutate();
             n1 = resources.getDrawable(R.drawable.filled_chatlist_reaction).mutate();
@@ -6577,41 +6577,41 @@ public abstract class wtb {
             RectF rectF = new RectF();
             a5[0] = new Path();
             a5[2] = new Path();
-            float M10 = ol.M(12.0f);
-            float M11 = ol.M(12.0f);
-            rectF.set(M10 - ol.M(5.0f), M11 - ol.M(5.0f), ol.M(5.0f) + M10, ol.M(5.0f) + M11);
+            float M10 = pl.M(12.0f);
+            float M11 = pl.M(12.0f);
+            rectF.set(M10 - pl.M(5.0f), M11 - pl.M(5.0f), pl.M(5.0f) + M10, pl.M(5.0f) + M11);
             a5[2].arcTo(rectF, -160.0f, -110.0f, true);
             a5[2].arcTo(rectF, 20.0f, -110.0f, true);
-            a5[0].moveTo(M10, ol.M(8.0f) + M11);
-            a5[0].lineTo(M10, ol.M(2.0f) + M11);
-            a5[0].lineTo(ol.M(3.0f) + M10, ol.M(5.0f) + M11);
+            a5[0].moveTo(M10, pl.M(8.0f) + M11);
+            a5[0].lineTo(M10, pl.M(2.0f) + M11);
+            a5[0].lineTo(pl.M(3.0f) + M10, pl.M(5.0f) + M11);
             a5[0].close();
-            a5[0].moveTo(M10, M11 - ol.M(8.0f));
-            a5[0].lineTo(M10, M11 - ol.M(2.0f));
-            a5[0].lineTo(M10 - ol.M(3.0f), M11 - ol.M(5.0f));
+            a5[0].moveTo(M10, M11 - pl.M(8.0f));
+            a5[0].lineTo(M10, M11 - pl.M(2.0f));
+            a5[0].lineTo(M10 - pl.M(3.0f), M11 - pl.M(5.0f));
             a5[0].close();
             n();
         }
-        F0.setTextSize(ol.M(14.0f));
-        H0.setTextSize(ol.M(12.0f));
-        I0.setTextSize(ol.M(12.0f));
-        I0.setTypeface(ol.o());
-        J0.setTextSize(ol.M(12.0f));
-        J0.setTypeface(ol.o());
-        M0.setTextSize(ol.M(13.0f));
-        N0.setTextSize(ol.M(11.0f));
-        O0.setTextSize(ol.M(15.0f));
-        P0.setTextSize(ol.M(15.0f));
-        Q0.setTextSize(ol.M(10.0f));
-        C0.setTextSize(ol.M(16.0f));
-        D0.setTextSize(ol.M(16.0f));
+        F0.setTextSize(pl.M(14.0f));
+        H0.setTextSize(pl.M(12.0f));
+        I0.setTextSize(pl.M(12.0f));
+        I0.setTypeface(pl.o());
+        J0.setTextSize(pl.M(12.0f));
+        J0.setTypeface(pl.o());
+        M0.setTextSize(pl.M(13.0f));
+        N0.setTextSize(pl.M(11.0f));
+        O0.setTextSize(pl.M(15.0f));
+        P0.setTextSize(pl.M(15.0f));
+        Q0.setTextSize(pl.M(10.0f));
+        C0.setTextSize(pl.M(16.0f));
+        D0.setTextSize(pl.M(16.0f));
     }
 
     public static float S0(float f10) {
         return (f10 >= 0.0f || I.o()) ? f10 : -f10;
     }
 
-    public static ktb T(Context context) {
+    public static ltb T(Context context) {
         return U(context, w0(null, u5, false), w0(null, v5, false));
     }
 
@@ -6619,26 +6619,26 @@ public abstract class wtb {
         return Objects.equals(str, "paintDivider") ? j0 : (Paint) fm.get(str);
     }
 
-    public static ktb U(Context context, int i10, int i11) {
+    public static ltb U(Context context, int i10, int i11) {
         Resources resources = context.getResources();
         Drawable mutate = resources.getDrawable(R.drawable.search_dark).mutate();
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
         mutate.setColorFilter(new PorterDuffColorFilter(i10, mode));
         Drawable mutate2 = resources.getDrawable(R.drawable.search_dark_activated).mutate();
         mutate2.setColorFilter(new PorterDuffColorFilter(i11, mode));
-        ktb ktbVar = new ktb();
-        ktbVar.addState(new int[]{android.R.attr.state_enabled, android.R.attr.state_focused}, mutate2);
-        ktbVar.addState(new int[]{android.R.attr.state_focused}, mutate2);
-        ktbVar.addState(StateSet.WILD_CARD, mutate);
-        return ktbVar;
+        ltb ltbVar = new ltb();
+        ltbVar.addState(new int[]{android.R.attr.state_enabled, android.R.attr.state_focused}, mutate2);
+        ltbVar.addState(new int[]{android.R.attr.state_focused}, mutate2);
+        ltbVar.addState(StateSet.WILD_CARD, mutate);
+        return ltbVar;
     }
 
-    public static Paint U0(String str, rtb rtbVar) {
+    public static Paint U0(String str, stb stbVar) {
         Paint e10;
-        return (rtbVar == null || (e10 = rtbVar.e(str)) == null) ? T0(str) : e10;
+        return (stbVar == null || (e10 = stbVar.e(str)) == null) ? T0(str) : e10;
     }
 
-    public static ktb V(Context context, int i10, int i11, int i12) {
+    public static ltb V(Context context, int i10, int i11, int i12) {
         Resources resources = context.getResources();
         Drawable mutate = resources.getDrawable(i10).mutate();
         if (i11 != 0) {
@@ -6648,26 +6648,26 @@ public abstract class wtb {
         if (i12 != 0) {
             mutate2.setColorFilter(new PorterDuffColorFilter(i12, PorterDuff.Mode.MULTIPLY));
         }
-        ktb ktbVar = new ktb();
-        ktbVar.setEnterFadeDuration(1);
-        ktbVar.setExitFadeDuration(ds7.d3);
-        ktbVar.addState(new int[]{android.R.attr.state_selected}, mutate2);
-        ktbVar.addState(new int[0], mutate);
-        return ktbVar;
+        ltb ltbVar = new ltb();
+        ltbVar.setEnterFadeDuration(1);
+        ltbVar.setExitFadeDuration(es7.d3);
+        ltbVar.addState(new int[]{android.R.attr.state_selected}, mutate2);
+        ltbVar.addState(new int[0], mutate);
+        return ltbVar;
     }
 
     public static Drawable V0(Context context, int i10, int i11) {
         if (context == null) {
             return null;
         }
-        Drawable e10 = z00.e(context, i10);
+        Drawable e10 = a10.e(context, i10);
         e10.setColorFilter(new PorterDuffColorFilter(i11, PorterDuff.Mode.MULTIPLY));
         return e10;
     }
 
-    public static eg0 W(float f10, int i10, int i11, int i12, int i13, int i14) {
+    public static fg0 W(float f10, int i10, int i11, int i12, int i13, int i14) {
         z.setColor(-1);
-        return new eg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i10}), null, new mtb(i11, i12, i13, i14, f10));
+        return new fg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i10}), null, new ntb(i11, i12, i13, i14, f10));
     }
 
     public static Drawable W0(Context context, int i10, int i11) {
@@ -6682,7 +6682,7 @@ public abstract class wtb {
             R1 = resources.getDrawable(R.drawable.verified_check).mutate();
             p();
         }
-        P1.setTextSize(ol.M(16.0f));
+        P1.setTextSize(pl.M(16.0f));
     }
 
     /* JADX WARN: Removed duplicated region for block: B:30:0x0092  */
@@ -6695,7 +6695,7 @@ public abstract class wtb {
         Throwable th2;
         FileInputStream fileInputStream;
         int i11 = lm.get(Ee);
-        l1d l1dVar = null;
+        m1d m1dVar = null;
         if (i11 != 0) {
             int i12 = lm.get(Fe);
             int i13 = lm.get(Ge);
@@ -6703,17 +6703,17 @@ public abstract class wtb {
             lm.get(Ie, -1);
             utb i15 = I.i(false);
             if (i15 != null && !TextUtils.isEmpty(i15.o) && M == null) {
-                l1dVar = z1d.d(i15.o);
+                m1dVar = a2d.d(i15.o);
             }
-            if (i12 == 0 && l1dVar == null) {
+            if (i12 == 0 && m1dVar == null) {
                 return new ColorDrawable(i11);
             }
-            ml7 ml7Var = new ml7(false, i11, i12, i13, i14);
-            if (l1dVar != null) {
-                ml7Var.u((int) (i15.p * 100.0f), l1dVar.a);
-                ml7Var.v(ml7Var.e());
+            nl7 nl7Var = new nl7(false, i11, i12, i13, i14);
+            if (m1dVar != null) {
+                nl7Var.u((int) (i15.p * 100.0f), m1dVar.a);
+                nl7Var.v(nl7Var.e());
             }
-            return ml7Var;
+            return nl7Var;
         }
         if (f0 > 0) {
             vtb vtbVar = I;
@@ -6734,7 +6734,7 @@ public abstract class wtb {
                                     BitmapFactory.decodeStream(fileInputStream2, null, options);
                                     float f10 = options.outWidth;
                                     float f11 = options.outHeight;
-                                    int M10 = ol.M(100.0f);
+                                    int M10 = pl.M(100.0f);
                                     int i16 = 1;
                                     while (true) {
                                         f10 /= 2.0f;
@@ -6761,14 +6761,14 @@ public abstract class wtb {
                                         fileInputStream2.close();
                                         return bitmapDrawable;
                                     } catch (Exception e10) {
-                                        ue4.g(e10, true);
+                                        ve4.g(e10, true);
                                         return bitmapDrawable;
                                     }
                                 } catch (Throwable th3) {
                                     fileInputStream = fileInputStream2;
                                     th2 = th3;
                                     try {
-                                        ue4.g(th2, true);
+                                        ve4.g(th2, true);
                                         if (fileInputStream != null) {
                                             fileInputStream.close();
                                         }
@@ -6787,7 +6787,7 @@ public abstract class wtb {
                             fileInputStream = null;
                         }
                     } catch (Exception e11) {
-                        ue4.g(e11, true);
+                        ve4.g(e11, true);
                     }
                 }
                 return null;
@@ -6800,9 +6800,9 @@ public abstract class wtb {
         return null;
     }
 
-    public static eg0 Y(int i10, int i11, int i12) {
+    public static fg0 Y(int i10, int i11, int i12) {
         z.setColor(-1);
-        return new eg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i10}), null, new stb(i11, i12));
+        return new fg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i10}), null, new ttb(i11, i12));
     }
 
     public static int Y0(int i10) {
@@ -6812,43 +6812,43 @@ public abstract class wtb {
         return i10 | (-16777216);
     }
 
-    public static eg0 Z(int i10, int i11, int i12, int i13) {
+    public static fg0 Z(int i10, int i11, int i12, int i13) {
         z.setColor(-1);
         float f10 = i12;
         float f11 = i13;
-        return new eg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i11}), c0(ol.M(f10), ol.M(f11), i10), new stb(f10, f11));
+        return new fg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i11}), c0(pl.M(f10), pl.M(f11), i10), new ttb(f10, f11));
     }
 
-    public static String Z0(qtb qtbVar) {
+    public static String Z0(rtb rtbVar) {
         String str;
-        if (qtbVar == null || TextUtils.isEmpty(qtbVar.c) || qtbVar.c.equals("d")) {
+        if (rtbVar == null || TextUtils.isEmpty(rtbVar.c) || rtbVar.c.equals("d")) {
             return null;
         }
         StringBuilder sb2 = new StringBuilder();
-        if (qtbVar.i) {
+        if (rtbVar.i) {
             sb2.append("blur");
         }
-        if (qtbVar.j) {
+        if (rtbVar.j) {
             if (sb2.length() > 0) {
                 sb2.append("+");
             }
             sb2.append("motion");
         }
-        int i10 = qtbVar.d;
+        int i10 = rtbVar.d;
         if (i10 == 0) {
-            str = "https://attheme.org?slug=" + qtbVar.c;
+            str = "https://attheme.org?slug=" + rtbVar.c;
         } else {
-            String lowerCase = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i10 >> 16)) & 255), Integer.valueOf(((byte) (qtbVar.d >> 8)) & 255), Byte.valueOf((byte) (qtbVar.d & ds7.d4))).toLowerCase();
-            int i11 = qtbVar.e;
-            String lowerCase2 = i11 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i11 >> 16)) & 255), Integer.valueOf(((byte) (qtbVar.e >> 8)) & 255), Byte.valueOf((byte) (qtbVar.e & ds7.d4))).toLowerCase() : null;
-            int i12 = qtbVar.f;
-            String lowerCase3 = i12 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i12 >> 16)) & 255), Integer.valueOf(((byte) (qtbVar.f >> 8)) & 255), Byte.valueOf((byte) (qtbVar.f & ds7.d4))).toLowerCase() : null;
-            int i13 = qtbVar.g;
-            String lowerCase4 = i13 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i13 >> 16)) & 255), Integer.valueOf(((byte) (qtbVar.g >> 8)) & 255), Byte.valueOf((byte) (qtbVar.g & ds7.d4))).toLowerCase() : null;
+            String lowerCase = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i10 >> 16)) & 255), Integer.valueOf(((byte) (rtbVar.d >> 8)) & 255), Byte.valueOf((byte) (rtbVar.d & es7.d4))).toLowerCase();
+            int i11 = rtbVar.e;
+            String lowerCase2 = i11 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i11 >> 16)) & 255), Integer.valueOf(((byte) (rtbVar.e >> 8)) & 255), Byte.valueOf((byte) (rtbVar.e & es7.d4))).toLowerCase() : null;
+            int i12 = rtbVar.f;
+            String lowerCase3 = i12 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i12 >> 16)) & 255), Integer.valueOf(((byte) (rtbVar.f >> 8)) & 255), Byte.valueOf((byte) (rtbVar.f & es7.d4))).toLowerCase() : null;
+            int i13 = rtbVar.g;
+            String lowerCase4 = i13 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i13 >> 16)) & 255), Integer.valueOf(((byte) (rtbVar.g >> 8)) & 255), Byte.valueOf((byte) (rtbVar.g & es7.d4))).toLowerCase() : null;
             if (lowerCase2 != null) {
                 if (lowerCase3 == null) {
-                    StringBuilder l10 = z00.l(ig4.p(lowerCase, "-", lowerCase2), "&rotation=");
-                    l10.append(qtbVar.h);
+                    StringBuilder l10 = a10.l(en4.p(lowerCase, "-", lowerCase2), "&rotation=");
+                    l10.append(rtbVar.h);
                     lowerCase = l10.toString();
                 } else if (lowerCase4 != null) {
                     StringBuilder sb3 = new StringBuilder();
@@ -6857,17 +6857,17 @@ public abstract class wtb {
                     sb3.append(lowerCase2);
                     sb3.append("~");
                     sb3.append(lowerCase3);
-                    lowerCase = z00.k(sb3, "~", lowerCase4);
+                    lowerCase = a10.k(sb3, "~", lowerCase4);
                 } else {
                     lowerCase = lowerCase + "~" + lowerCase2 + "~" + lowerCase3;
                 }
             }
-            str = "https://attheme.org?slug=" + qtbVar.c + "&intensity=" + ((int) (qtbVar.k * 100.0f)) + "&bg_color=" + lowerCase;
+            str = "https://attheme.org?slug=" + rtbVar.c + "&intensity=" + ((int) (rtbVar.k * 100.0f)) + "&bg_color=" + lowerCase;
         }
         if (sb2.length() <= 0) {
             return str;
         }
-        StringBuilder l11 = z00.l(str, "&mode=");
+        StringBuilder l11 = a10.l(str, "&mode=");
         l11.append(sb2.toString());
         return l11.toString();
     }
@@ -6883,9 +6883,9 @@ public abstract class wtb {
         return Color.HSVToColor(Color.alpha(i10), N02);
     }
 
-    public static eg0 a0(int i10, int i11, int i12, int i13, int i14) {
+    public static fg0 a0(int i10, int i11, int i12, int i13, int i14) {
         z.setColor(-1);
-        return new eg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i10}), null, new stb(i11, i12, i13, i14));
+        return new fg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i10}), null, new ttb(i11, i12, i13, i14));
     }
 
     public static boolean a1() {
@@ -6899,7 +6899,7 @@ public abstract class wtb {
         float f11 = N02[1];
         Color.colorToHSV(i10, N02);
         N02[0] = f10;
-        N02[1] = ol.S1(N02[1], f11, 0.25f);
+        N02[1] = pl.T1(N02[1], f11, 0.25f);
         return Color.HSVToColor(Color.alpha(i10), N02);
     }
 
@@ -6943,8 +6943,8 @@ public abstract class wtb {
         float f10 = i10;
         ShapeDrawable shapeDrawable = new ShapeDrawable(new RoundRectShape(new float[]{f10, f10, f10, f10, f10, f10, f10, f10}, null, null));
         shapeDrawable.getPaint().setColor(i11);
-        shapeDrawable.getPaint().setShadowLayer(ol.O(2.0f), 0.0f, ol.O(0.33f), p1(Color.alpha(i11) / 255.0f, 285212672));
-        return new InsetDrawable((Drawable) shapeDrawable, ol.M(3.0f), ol.M(3.0f), ol.M(3.0f), ol.M(3.0f));
+        shapeDrawable.getPaint().setShadowLayer(pl.O(2.0f), 0.0f, pl.O(0.33f), p1(Color.alpha(i11) / 255.0f, 285212672));
+        return new InsetDrawable((Drawable) shapeDrawable, pl.M(3.0f), pl.M(3.0f), pl.M(3.0f), pl.M(3.0f));
     }
 
     public static boolean d1(int i10) {
@@ -6996,7 +6996,7 @@ public abstract class wtb {
         }
     }
 
-    public static eg0 e0(int i10, int i11) {
+    public static fg0 e0(int i10, int i11) {
         return f0(i10, i11, -1);
     }
 
@@ -7048,30 +7048,30 @@ public abstract class wtb {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static eg0 f0(int i10, int i11, int i12) {
+    public static fg0 f0(int i10, int i11, int i12) {
         Drawable drawable;
         if (i11 != 1 && i11 != 5) {
             if (i11 == 1 || i11 == 3 || i11 == 4 || i11 == 5 || i11 == 6 || i11 == 7) {
                 z.setColor(-1);
-                drawable = new ltb(i11, i12);
+                drawable = new mtb(i11, i12);
             } else if (i11 == 2) {
                 drawable = new ColorDrawable(-1);
             }
-            eg0 eg0Var = new eg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i10}), null, drawable);
+            fg0 fg0Var = new fg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i10}), null, drawable);
             if (i11 == 1) {
                 if (i11 == 5) {
-                    eg0Var.setRadius(-1);
+                    fg0Var.setRadius(-1);
                 }
-                return eg0Var;
+                return fg0Var;
             }
             if (i12 <= 0) {
-                i12 = ol.M(20.0f);
+                i12 = pl.M(20.0f);
             }
-            eg0Var.setRadius(i12);
-            return eg0Var;
+            fg0Var.setRadius(i12);
+            return fg0Var;
         }
         drawable = null;
-        eg0 eg0Var2 = new eg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i10}), null, drawable);
+        fg0 fg0Var2 = new fg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i10}), null, drawable);
         if (i11 == 1) {
         }
     }
@@ -7086,8 +7086,8 @@ public abstract class wtb {
             return;
         }
         int i10 = lm.get(yd);
-        boolean z10 = (drawable instanceof ml7) && lka.o() != 0 && i10 == 0;
-        if (z10 && X != (bitmap = ((ml7) drawable).h)) {
+        boolean z10 = (drawable instanceof nl7) && mka.o() != 0 && i10 == 0;
+        if (z10 && X != (bitmap = ((nl7) drawable).h)) {
             X = bitmap;
             Bitmap bitmap2 = X;
             Shader.TileMode tileMode = Shader.TileMode.CLAMP;
@@ -7098,8 +7098,8 @@ public abstract class wtb {
         }
         if (Y != null && i10 == 0 && z10) {
             ColorMatrix colorMatrix = new ColorMatrix();
-            ol.i(colorMatrix, 2.5f);
-            ol.m2(colorMatrix, 0.75f);
+            pl.i(colorMatrix, 2.5f);
+            pl.n2(colorMatrix, 0.75f);
             e2.setShader(Y);
             e2.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
             e2.setAlpha(64);
@@ -7114,12 +7114,12 @@ public abstract class wtb {
         e2.setShader(null);
     }
 
-    public static eg0 g0(int i10, int i11) {
-        return new eg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i11}), new ColorDrawable(i10), new ColorDrawable(i10));
+    public static fg0 g0(int i10, int i11) {
+        return new fg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i11}), new ColorDrawable(i10), new ColorDrawable(i10));
     }
 
-    public static boolean g1(rtb rtbVar) {
-        return rtbVar != null ? rtbVar.f() : lka.C0;
+    public static boolean g1(stb stbVar) {
+        return stbVar != null ? stbVar.f() : mka.C0;
     }
 
     public static void h() {
@@ -7129,7 +7129,7 @@ public abstract class wtb {
         }
     }
 
-    public static eg0 h0(int i10, int i11, int i12) {
+    public static fg0 h0(int i10, int i11, int i12) {
         OvalShape ovalShape = new OvalShape();
         float f10 = i10;
         ovalShape.resize(f10, f10);
@@ -7137,7 +7137,7 @@ public abstract class wtb {
         shapeDrawable.getPaint().setColor(i11);
         ShapeDrawable shapeDrawable2 = new ShapeDrawable(ovalShape);
         shapeDrawable2.getPaint().setColor(-1);
-        return new eg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i12}), shapeDrawable, shapeDrawable2);
+        return new fg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i12}), shapeDrawable, shapeDrawable2);
     }
 
     public static boolean h1() {
@@ -7157,13 +7157,13 @@ public abstract class wtb {
         }
         W = b0;
         a0 = c0;
-        boolean z11 = lka.C0;
+        boolean z11 = mka.C0;
         int i13 = cd;
         if (z11) {
             int w02 = w0(null, ua, false);
             int w03 = w0(null, Ea, false);
-            valueAt = lo2.k(w03, w02);
-            valueAt2 = lo2.k(lo2.o(w03, Math.min(ds7.d4, Color.alpha(w03) << 1)), w02);
+            valueAt = mo2.k(w03, w02);
+            valueAt2 = mo2.k(mo2.o(w03, Math.min(es7.d4, Color.alpha(w03) << 1)), w02);
             W = valueAt;
             a0 = valueAt2;
         } else {
@@ -7172,7 +7172,7 @@ public abstract class wtb {
             int indexOfKey2 = lm.indexOfKey(dd);
             valueAt2 = indexOfKey2 >= 0 ? lm.valueAt(indexOfKey2) : a0;
         }
-        if (z11 || !((((z10 = drawable instanceof ml7)) || (drawable instanceof BitmapDrawable)) && lka.o() != 0 && fc6.e(32))) {
+        if (z11 || !((((z10 = drawable instanceof nl7)) || (drawable instanceof BitmapDrawable)) && mka.o() != 0 && hc6.e(32))) {
             X = null;
             Y = null;
             if (z11) {
@@ -7221,7 +7221,7 @@ public abstract class wtb {
             }
         } else {
             if (z10) {
-                bitmap = ((ml7) drawable).h;
+                bitmap = ((nl7) drawable).h;
             } else {
                 if (drawable instanceof BitmapDrawable) {
                     WeakReference weakReference = Am;
@@ -7241,7 +7241,7 @@ public abstract class wtb {
                             ColorFilter colorFilter = drawable.getColorFilter();
                             ColorMatrix colorMatrix = new ColorMatrix();
                             colorMatrix.setSaturation(1.3f);
-                            ol.m2(colorMatrix, 0.94f);
+                            pl.n2(colorMatrix, 0.94f);
                             drawable.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
                             drawable.draw(new Canvas(createBitmap));
                             drawable.setColorFilter(colorFilter);
@@ -7290,7 +7290,7 @@ public abstract class wtb {
         }
         f2.setColor(valueAt);
         g2.setColor(valueAt2);
-        if (Y == null || !(lm.indexOfKey(i13) < 0 || (drawable instanceof ml7) || (drawable instanceof BitmapDrawable))) {
+        if (Y == null || !(lm.indexOfKey(i13) < 0 || (drawable instanceof nl7) || (drawable instanceof BitmapDrawable))) {
             f2.setColorFilter(null);
             f2.setShader(null);
             g2.setColorFilter(null);
@@ -7299,37 +7299,37 @@ public abstract class wtb {
             return;
         }
         ColorMatrix colorMatrix2 = new ColorMatrix();
-        if (drawable instanceof ml7) {
-            if (((ml7) drawable).o >= 0.0f) {
+        if (drawable instanceof nl7) {
+            if (((nl7) drawable).s >= 0.0f) {
                 colorMatrix2.setSaturation(1.6f);
-                ol.m2(colorMatrix2, I.o() ? 0.97f : 0.92f);
-                ol.h(colorMatrix2, I.o() ? 0.12f : -0.06f);
+                pl.n2(colorMatrix2, I.o() ? 0.97f : 0.92f);
+                pl.h(colorMatrix2, I.o() ? 0.12f : -0.06f);
             } else {
                 colorMatrix2.setSaturation(1.1f);
-                ol.m2(colorMatrix2, I.o() ? 0.4f : 0.8f);
-                ol.h(colorMatrix2, I.o() ? 0.08f : -0.06f);
+                pl.n2(colorMatrix2, I.o() ? 0.4f : 0.8f);
+                pl.h(colorMatrix2, I.o() ? 0.08f : -0.06f);
             }
         } else {
             colorMatrix2.setSaturation(1.6f);
-            ol.m2(colorMatrix2, I.o() ? 0.9f : 0.84f);
-            ol.h(colorMatrix2, I.o() ? -0.04f : 0.06f);
+            pl.n2(colorMatrix2, I.o() ? 0.9f : 0.84f);
+            pl.h(colorMatrix2, I.o() ? -0.04f : 0.06f);
         }
         f2.setFilterBitmap(true);
         f2.setShader(Y);
         f2.setColorFilter(new ColorMatrixColorFilter(colorMatrix2));
-        f2.setAlpha(ds7.d4);
+        f2.setAlpha(es7.d4);
         g2.setFilterBitmap(true);
         g2.setShader(Y);
         ColorMatrix colorMatrix3 = new ColorMatrix(colorMatrix2);
-        ol.i(colorMatrix3, 0.26f);
+        pl.i(colorMatrix3, 0.26f);
         h1();
-        ol.m2(colorMatrix3, 0.92f);
+        pl.n2(colorMatrix3, 0.92f);
         g2.setColorFilter(new ColorMatrixColorFilter(colorMatrix3));
-        g2.setAlpha(ds7.d4);
+        g2.setAlpha(es7.d4);
         h2.setAlpha(0);
     }
 
-    public static eg0 i0(int i10, int i11, int i12, int i13, int i14, int i15, int i16) {
+    public static fg0 i0(int i10, int i11, int i12, int i13, int i14, int i15, int i16) {
         float f10 = i10;
         float f11 = i11;
         float f12 = i12;
@@ -7341,7 +7341,7 @@ public abstract class wtb {
         ShapeDrawable shapeDrawable2 = new ShapeDrawable(new RoundRectShape(fArr, null, null));
         shapeDrawable2.getPaint().setColor(i16);
         shapeDrawable2.setPadding(0, 0, 0, 0);
-        return new eg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i15}), shapeDrawable, shapeDrawable2);
+        return new fg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i15}), shapeDrawable, shapeDrawable2);
     }
 
     public static boolean i1() {
@@ -7376,12 +7376,12 @@ public abstract class wtb {
         paint2.setColor(w0(null, i12, false));
         i2.setColor(w0(null, nd, false));
         B1(be, h3);
-        r77 r77Var = m3;
+        t77 t77Var = m3;
         int i13 = ra;
-        B1(i13, r77Var);
-        r77 r77Var2 = n3;
+        B1(i13, t77Var);
+        t77 t77Var2 = n3;
         int i14 = Uc;
-        B1(i14, r77Var2);
+        B1(i14, t77Var2);
         B1(i13, q3);
         B1(i14, r3);
         B1(Ab, y3);
@@ -7486,11 +7486,11 @@ public abstract class wtb {
         B1(i31, Y4);
         int i32 = 0;
         while (true) {
-            v7b[] v7bVarArr = u3;
-            if (i32 >= v7bVarArr.length) {
+            w7b[] w7bVarArr = u3;
+            if (i32 >= w7bVarArr.length) {
                 break;
             }
-            B1(p9, v7bVarArr[i32]);
+            B1(p9, w7bVarArr[i32]);
             i32++;
         }
         for (int i33 = 0; i33 < 5; i33++) {
@@ -7521,7 +7521,7 @@ public abstract class wtb {
         A1(w02, L4[1]);
         A1(w0(null, da, false), R4);
         if (z11 || b) {
-            if (!lka.C0 || b) {
+            if (!mka.C0 || b) {
                 return;
             }
             h();
@@ -7544,9 +7544,9 @@ public abstract class wtb {
         if (tL_theme != null) {
             vtbVar.d0.remove(tL_theme.id);
         }
-        qtb qtbVar = utbVar.y;
-        if (qtbVar != null) {
-            qtbVar.a();
+        rtb rtbVar = utbVar.y;
+        if (rtbVar != null) {
+            rtbVar.a();
         }
         if (z12) {
             vtbVar.u(((utb) vtbVar.c0.get(0)).a);
@@ -7554,11 +7554,11 @@ public abstract class wtb {
         if (z10) {
             x1(vtbVar, true, false, false, false, false);
             if (utbVar.r != null) {
-                yg7 s12 = yg7.s1(utbVar.t);
+                ah7 s12 = ah7.s1(utbVar.t);
                 if (z12 && vtbVar == J) {
                     z11 = true;
                 }
-                s12.H4(vtbVar, utbVar, z11, true);
+                s12.J4(vtbVar, utbVar, z11, true);
             }
         }
         return z12;
@@ -7591,47 +7591,47 @@ public abstract class wtb {
             int length = drawableArr.length;
             int i11 = J7;
             if (i10 >= length) {
-                k79 k79Var = u1;
-                k79Var.a0 = true;
+                l79 l79Var = u1;
+                l79Var.a0 = true;
                 int i12 = M7;
-                k79Var.M(w0(null, i12, true), "Arrow1");
+                l79Var.M(w0(null, i12, true), "Arrow1");
                 u1.M(w0(null, i12, true), "Arrow2");
                 u1.M(w0(null, i11, true), "Box2");
                 u1.M(w0(null, i11, true), "Box1");
                 u1.j();
                 C1 = false;
                 u1.F(true);
-                k79 k79Var2 = x1;
-                k79Var2.a0 = true;
+                l79 l79Var2 = x1;
+                l79Var2.a0 = true;
                 int i13 = e9;
-                k79Var2.M(w0(null, i13, true), "Arrow");
+                l79Var2.M(w0(null, i13, true), "Arrow");
                 x1.M(w0(null, i13, true), "Line");
                 x1.j();
-                k79 k79Var3 = y1;
-                k79Var3.a0 = true;
-                k79Var3.M(w0(null, i13, true), "Arrow");
+                l79 l79Var3 = y1;
+                l79Var3.a0 = true;
+                l79Var3.M(w0(null, i13, true), "Arrow");
                 y1.M(w0(null, i13, true), "Line");
                 y1.j();
-                k79 k79Var4 = z1;
-                k79Var4.a0 = true;
+                l79 l79Var4 = z1;
+                l79Var4.a0 = true;
                 int i14 = c9;
-                k79Var4.M(w0(null, i14, true), "Line 1");
+                l79Var4.M(w0(null, i14, true), "Line 1");
                 z1.M(w0(null, i14, true), "Line 2");
                 z1.M(w0(null, i14, true), "Line 3");
                 z1.M(w0(null, i13, true), "Cup Red");
                 z1.M(w0(null, i13, true), "Box");
                 z1.j();
                 B1 = false;
-                k79 k79Var5 = v1;
-                k79Var5.a0 = true;
-                k79Var5.M(w0(null, i14, true), "Arrow");
+                l79 l79Var5 = v1;
+                l79Var5.a0 = true;
+                l79Var5.M(w0(null, i14, true), "Arrow");
                 v1.M(w0(null, i13, true), "Box2");
                 v1.M(w0(null, i13, true), "Box1");
                 v1.j();
                 A1 = false;
-                k79 k79Var6 = w1;
-                k79Var6.a0 = true;
-                k79Var6.M(w0(null, i13, true), "Arrow1");
+                l79 l79Var6 = w1;
+                l79Var6.a0 = true;
+                l79Var6.M(w0(null, i13, true), "Arrow1");
                 w1.M(w0(null, d9, true), "Arrow2");
                 w1.M(w0(null, i13, true), "Box2");
                 w1.M(w0(null, i13, true), "Box1");
@@ -7640,7 +7640,7 @@ public abstract class wtb {
                 PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
                 v3 = new PorterDuffColorFilter(w02, mode);
                 w3 = new PorterDuffColorFilter(w0(null, Wc, false), mode);
-                gq8.d().b();
+                hq8.d().b();
                 return;
             }
             B1(i11, drawableArr[i10]);
@@ -7655,7 +7655,7 @@ public abstract class wtb {
             vtbVar.a = str;
             vtbVar.G = tL_theme;
             vtbVar.b = file.getAbsolutePath();
-            vtbVar.F = xgc.t0;
+            vtbVar.F = ygc.t0;
             String[] strArr = new String[1];
             G(R0(new File(vtbVar.b), null, strArr), vtbVar);
             if (TextUtils.isEmpty(strArr[0])) {
@@ -7663,7 +7663,7 @@ public abstract class wtb {
                 return vtbVar;
             }
             String str2 = strArr[0];
-            vtbVar.c = r1d.d(str2).getAbsolutePath();
+            vtbVar.c = s1d.d(str2).getAbsolutePath();
             try {
                 Uri parse = Uri.parse(str2);
                 vtbVar.e = parse.getQueryParameter("slug");
@@ -7683,13 +7683,13 @@ public abstract class wtb {
                         String queryParameter3 = parse.getQueryParameter("bg_color");
                         if (!TextUtils.isEmpty(queryParameter3)) {
                             vtbVar.r = Integer.parseInt(queryParameter3.substring(0, 6), 16) | (-16777216);
-                            if (queryParameter3.length() >= 13 && ol.R1(queryParameter3.charAt(6))) {
+                            if (queryParameter3.length() >= 13 && pl.S1(queryParameter3.charAt(6))) {
                                 vtbVar.s = Integer.parseInt(queryParameter3.substring(7, 13), 16) | (-16777216);
                             }
-                            if (queryParameter3.length() >= 20 && ol.R1(queryParameter3.charAt(13))) {
+                            if (queryParameter3.length() >= 20 && pl.S1(queryParameter3.charAt(13))) {
                                 vtbVar.w = Integer.parseInt(queryParameter3.substring(14, 20), 16) | (-16777216);
                             }
-                            if (queryParameter3.length() == 27 && ol.R1(queryParameter3.charAt(20))) {
+                            if (queryParameter3.length() == 27 && pl.S1(queryParameter3.charAt(20))) {
                                 vtbVar.x = Integer.parseInt(queryParameter3.substring(21), 16) | (-16777216);
                             }
                         }
@@ -7710,11 +7710,11 @@ public abstract class wtb {
                     }
                 }
             } catch (Throwable th2) {
-                ue4.g(th2, true);
+                ve4.g(th2, true);
             }
             return vtbVar;
         } catch (Exception e10) {
-            ue4.g(e10, true);
+            ve4.g(e10, true);
             return null;
         }
     }
@@ -7724,17 +7724,17 @@ public abstract class wtb {
         if (zArr[i10]) {
             return;
         }
-        if ((z10 || Math.abs((System.currentTimeMillis() / 1000) - D[i10]) >= 3600) && xgc.h(i10).o()) {
+        if ((z10 || Math.abs((System.currentTimeMillis() / 1000) - D[i10]) >= 3600) && ygc.h(i10).o()) {
             zArr[i10] = true;
             TL_account.getThemes getthemes = new TL_account.getThemes();
             getthemes.format = "android";
-            if (!gw6.d0(i10).B0.isEmpty()) {
+            if (!iw6.d0(i10).B0.isEmpty()) {
                 getthemes.hash = E[i10];
             }
-            if (d21.a) {
+            if (e21.a) {
                 Log.i("theme", "loading remote themes, hash " + getthemes.hash);
             }
-            ConnectionsManager.getInstance(i10).sendRequest(getthemes, new cx0(i10, (byte) 4));
+            ConnectionsManager.getInstance(i10).sendRequest(getthemes, new dx0(i10, (byte) 4));
         }
     }
 
@@ -7796,7 +7796,7 @@ public abstract class wtb {
                 }
                 return null;
             }
-            Point point = ol.q;
+            Point point = pl.q;
             long j11 = (point.x << 1) * point.y;
             int i11 = 1;
             while ((options.outWidth / i11) * (options.outHeight / i11) > j11) {
@@ -7808,7 +7808,7 @@ public abstract class wtb {
             return BitmapFactory.decodeStream(fileInputStream, null, options);
         } catch (Throwable th2) {
             try {
-                ue4.g(th2, true);
+                ve4.g(th2, true);
                 try {
                     fileInputStream.close();
                 } catch (Exception unused2) {
@@ -7824,29 +7824,29 @@ public abstract class wtb {
     }
 
     public static void m(Paint paint) {
-        paint.setShadowLayer(ol.O(1.0f), 0.0f, ol.O(0.33f), a);
+        paint.setShadowLayer(pl.O(1.0f), 0.0f, pl.O(0.33f), a);
     }
 
     public static Bitmap m0(String str, TLRPC.Document document, boolean z10) {
         if (TextUtils.isEmpty(str)) {
             return null;
         }
-        jm5 c10 = jm5.c(str);
-        l1d d10 = z1d.d(str);
+        lm5 c10 = lm5.c(str);
+        m1d d10 = a2d.d(str);
         if (d10 == null && document != null) {
-            pe4.H(xgc.t0);
-            File L10 = pe4.L(document, null, true, true);
+            qe4.H(ygc.t0);
+            File L10 = qe4.L(document, null, true, true);
             if (L10.exists()) {
-                d10 = z1d.e(c10, new sdb(L10, (byte) 2));
+                d10 = a2d.e(c10, new tdb(L10, (byte) 2));
             }
         }
         if (d10 != null) {
             return d10.a;
         }
-        int i10 = xgc.t0;
-        gtb gtbVar = new gtb(z10, str, (byte) 0);
-        vq3 vq3Var = x1d.e;
-        ol.d3(new ihc(i10, str, gtbVar));
+        int i10 = ygc.t0;
+        htb htbVar = new htb(z10, str, (byte) 0);
+        wq3 wq3Var = y1d.e;
+        pl.e3(new jhc(i10, str, htbVar));
         return null;
     }
 
@@ -7886,27 +7886,27 @@ public abstract class wtb {
             z11 = false;
         }
         vtb vtbVar2 = I;
-        qtb qtbVar = vtbVar2.j0;
-        if (qtbVar != null) {
-            f11 = qtbVar.k;
+        rtb rtbVar = vtbVar2.j0;
+        if (rtbVar != null) {
+            f11 = rtbVar.k;
         } else {
             if (i10 == null) {
                 f10 = vtbVar2.E;
                 int i11 = (int) f10;
                 if (!z10) {
-                    uq3 uq3Var = Utilities.i;
-                    iv6 iv6Var = new iv6(qtbVar, str, i11, z11, document, z12);
-                    d = iv6Var;
-                    uq3Var.c(iv6Var);
+                    vq3 vq3Var = Utilities.i;
+                    kv6 kv6Var = new kv6(rtbVar, str, i11, z11, document, z12);
+                    d = kv6Var;
+                    vq3Var.b(kv6Var);
                     return;
                 }
-                Drawable n12 = n1(qtbVar, str, i11, z11, document, z12);
+                Drawable n12 = n1(rtbVar, str, i11, z11, document, z12);
                 O();
                 if (!b) {
                     i(n12);
                     g(n12);
                 }
-                ds7.e().k(ds7.C4, new Object[0]);
+                es7.e().k(es7.C4, new Object[0]);
                 return;
             }
             f11 = i10.p;
@@ -7990,9 +7990,9 @@ public abstract class wtb {
                 B1(z9, e1);
                 B1(A9, i1);
                 B1(A8, s1);
-                hz9 hz9Var = f1;
+                iz9 iz9Var = f1;
                 int i23 = j9;
-                B1(i23, hz9Var);
+                B1(i23, iz9Var);
                 B1(i23, g1);
                 B1(i23, h1);
                 return;
@@ -8008,12 +8008,12 @@ public abstract class wtb {
         }
     }
 
-    public static ColorFilter n0(rtb rtbVar) {
-        return rtbVar != null ? rtbVar.d() : v3;
+    public static ColorFilter n0(stb stbVar) {
+        return stbVar != null ? stbVar.d() : v3;
     }
 
-    public static Drawable n1(qtb qtbVar, String str, int i10, boolean z10, TLRPC.Document document, boolean z11) {
-        rn2 H10 = H(I, qtbVar, lm, str, g0, f0, i10, S, z11, O, P, z10, document, false);
+    public static Drawable n1(rtb rtbVar, String str, int i10, boolean z10, TLRPC.Document document, boolean z11) {
+        sn2 H10 = H(I, rtbVar, lm, str, g0, f0, i10, S, z11, O, P, z10, document, false);
         Boolean bool = (Boolean) H10.d;
         h0 = bool != null ? bool.booleanValue() : h0;
         Boolean bool2 = (Boolean) H10.e;
@@ -8022,7 +8022,7 @@ public abstract class wtb {
         V = bool3 != null ? bool3.booleanValue() : V;
         Drawable drawable = (Drawable) H10.b;
         d0 = drawable != null ? drawable : d0;
-        int[] q10 = ol.q(drawable);
+        int[] q10 = pl.q(drawable);
         int i11 = q10[0];
         b0 = i11;
         W = i11;
@@ -8050,12 +8050,12 @@ public abstract class wtb {
         E(false);
     }
 
-    public static l50 o0(s87 s87Var) {
+    public static m50 o0(u87 u87Var) {
         HashMap hashMap = e5;
-        if (hashMap == null || s87Var == null) {
+        if (hashMap == null || u87Var == null) {
             return null;
         }
-        return (l50) hashMap.get(s87Var);
+        return (m50) hashMap.get(u87Var);
     }
 
     public static void o1(int i10, int i11, int... iArr) {
@@ -8082,27 +8082,27 @@ public abstract class wtb {
             j10 = open.available();
             open.close();
         } catch (Exception e10) {
-            ue4.g(e10, true);
+            ve4.g(e10, true);
             j10 = 0;
         }
         if (!file.exists() || (j10 != 0 && file.length() != j10)) {
             try {
                 InputStream open2 = a.b.getAssets().open(str);
                 try {
-                    Typeface typeface = ol.a;
-                    ol.D(open2, new FileOutputStream(file));
+                    Typeface typeface = pl.a;
+                    pl.D(open2, new FileOutputStream(file));
                     open2.close();
                 } finally {
                 }
             } catch (Exception e11) {
-                ue4.g(e11, true);
+                ve4.g(e11, true);
             }
         }
         return file;
     }
 
     public static int p1(float f10, int i10) {
-        return f10 == 1.0f ? i10 : lo2.o(i10, yze.b((int) (Color.alpha(i10) * f10), 0, ds7.d4));
+        return f10 == 1.0f ? i10 : mo2.o(i10, yze.b((int) (Color.alpha(i10) * f10), 0, es7.d4));
     }
 
     public static void q(float f10, float f11, int i10, int i11) {
@@ -8139,7 +8139,7 @@ public abstract class wtb {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static int q1() {
-        itb itbVar;
+        jtb jtbVar;
         int i10;
         int i11;
         int i12 = o;
@@ -8178,11 +8178,11 @@ public abstract class wtb {
                 sensor = sensorManager.getDefaultSensor(5);
                 f = sensor;
             }
-            if (!g && sensor != null && (itbVar = ym) != null) {
-                e.registerListener(itbVar, sensor, 500000);
+            if (!g && sensor != null && (jtbVar = ym) != null) {
+                e.registerListener(jtbVar, sensor, 500000);
                 g = true;
-                if (d21.a) {
-                    ue4.b("light sensor registered");
+                if (e21.a) {
+                    ve4.b("light sensor registered");
                 }
             }
             if (h <= q) {
@@ -8225,11 +8225,11 @@ public abstract class wtb {
             return s02;
         }
         CountDownLatch countDownLatch = new CountDownLatch(1);
-        Utilities.i.c(new np3(countDownLatch, (byte) 1));
+        Utilities.i.b(new op3(countDownLatch, (byte) 1));
         try {
             countDownLatch.await();
         } catch (Exception e10) {
-            ue4.g(e10, true);
+            ve4.g(e10, true);
         }
         return s0();
     }
@@ -8243,16 +8243,16 @@ public abstract class wtb {
         nm = d10;
         lm = clone;
         if (!z11) {
-            s1(!(LaunchActivity.Q() instanceof bw1));
+            s1(!(LaunchActivity.Q() instanceof cw1));
         }
         k();
         n();
         p();
         j(false, z10);
-        ol.d3(new qk4((byte) 4, !O));
+        pl.e3(new rk4((byte) 4, !O));
     }
 
-    public static void s(View view, View view2, rtb rtbVar) {
+    public static void s(View view, View view2, stb stbVar) {
         if (view == null || view2 == null) {
             return;
         }
@@ -8271,8 +8271,8 @@ public abstract class wtb {
             }
             i11 = (int) (i11 + (-((cwb) view2).K));
         }
-        if (rtbVar != null) {
-            rtbVar.c(i10, i11 - iArr[1], view2.getMeasuredWidth(), view2.getMeasuredHeight());
+        if (stbVar != null) {
+            stbVar.c(i10, i11 - iArr[1], view2.getMeasuredWidth(), view2.getMeasuredHeight());
         } else {
             q(i10, i11 - iArr[1], view2.getMeasuredWidth(), view2.getMeasuredHeight());
         }
@@ -8285,8 +8285,8 @@ public abstract class wtb {
 
     public static void s1(boolean z10) {
         Drawable drawable = d0;
-        if (drawable instanceof ml7) {
-            S = ((ml7) drawable).g;
+        if (drawable instanceof nl7) {
+            S = ((nl7) drawable).g;
         } else {
             S = 0;
         }
@@ -8307,7 +8307,7 @@ public abstract class wtb {
             try {
                 if (vtbVar.b == null && vtbVar.d == null) {
                     if (!z11 && z10) {
-                        SharedPreferences.Editor edit = yg7.e1().edit();
+                        SharedPreferences.Editor edit = ah7.e1().edit();
                         edit.remove("theme");
                         edit.commit();
                     }
@@ -8318,7 +8318,7 @@ public abstract class wtb {
                     e0 = null;
                 } else {
                     if (!z11 && z10) {
-                        SharedPreferences.Editor edit2 = yg7.e1().edit();
+                        SharedPreferences.Editor edit2 = ah7.e1().edit();
                         edit2.putString("theme", vtbVar.k());
                         edit2.apply();
                     }
@@ -8344,7 +8344,7 @@ public abstract class wtb {
                     } else {
                         String str2 = strArr[0];
                         g0 = str2;
-                        String absolutePath = r1d.d(str2).getAbsolutePath();
+                        String absolutePath = s1d.d(str2).getAbsolutePath();
                         try {
                             String str3 = vtbVar.c;
                             if (str3 != null && !str3.equals(absolutePath)) {
@@ -8372,13 +8372,13 @@ public abstract class wtb {
                                 String queryParameter2 = parse.getQueryParameter("bg_color");
                                 if (!TextUtils.isEmpty(queryParameter2)) {
                                     vtbVar.r = Integer.parseInt(queryParameter2.substring(0, 6), 16) | (-16777216);
-                                    if (queryParameter2.length() >= 13 && ol.R1(queryParameter2.charAt(6))) {
+                                    if (queryParameter2.length() >= 13 && pl.S1(queryParameter2.charAt(6))) {
                                         vtbVar.s = Integer.parseInt(queryParameter2.substring(7, 13), 16) | (-16777216);
                                     }
-                                    if (queryParameter2.length() >= 20 && ol.R1(queryParameter2.charAt(13))) {
+                                    if (queryParameter2.length() >= 20 && pl.S1(queryParameter2.charAt(13))) {
                                         vtbVar.w = Integer.parseInt(queryParameter2.substring(14, 20), 16) | (-16777216);
                                     }
-                                    if (queryParameter2.length() == 27 && ol.R1(queryParameter2.charAt(20))) {
+                                    if (queryParameter2.length() == 27 && pl.S1(queryParameter2.charAt(20))) {
                                         vtbVar.x = Integer.parseInt(queryParameter2.substring(21), 16) | (-16777216);
                                     }
                                 }
@@ -8392,7 +8392,7 @@ public abstract class wtb {
                             } catch (Exception unused4) {
                             }
                         } catch (Throwable th2) {
-                            ue4.g(th2, true);
+                            ve4.g(th2, true);
                         }
                     }
                 }
@@ -8401,48 +8401,48 @@ public abstract class wtb {
                     if (I == J) {
                         T = 2000;
                         U = SystemClock.elapsedRealtime();
-                        ol.e3(new qk6((byte) 4), 2100L);
+                        pl.f3(new sk6((byte) 4), 2100L);
                     }
                 }
                 I = vtbVar;
                 r1(false, false);
             } catch (Exception e10) {
-                ue4.g(e10, true);
+                ve4.g(e10, true);
             }
-            float f10 = vl0.i1;
-            vl0.k1 = 1.0f - (Color.alpha(w0(null, og, true)) / 255.0f);
+            float f10 = wl0.i1;
+            wl0.k1 = 1.0f - (Color.alpha(w0(null, og, true)) / 255.0f);
             if (M == null && z10 && !Q) {
-                yg7.s1(vtbVar.F).H4(vtbVar, vtbVar.i(false), z11, false);
+                ah7.s1(vtbVar.F).J4(vtbVar, vtbVar.i(false), z11, false);
             }
         }
     }
 
-    public static v7b t0(int i10) {
+    public static w7b t0(int i10) {
         if (i10 < 0 || i10 > 5) {
             return null;
         }
-        v7b[] v7bVarArr = u3;
-        v7b v7bVar = v7bVarArr[i10];
-        if (v7bVar != null) {
-            return v7bVar;
+        w7b[] w7bVarArr = u3;
+        w7b w7bVar = w7bVarArr[i10];
+        if (w7bVar != null) {
+            return w7bVar;
         }
         if (i10 == 0) {
-            v7bVarArr[0] = new zdc(true);
+            w7bVarArr[0] = new aec(true);
         } else if (i10 == 1) {
-            v7bVarArr[1] = new wi2(true);
+            w7bVarArr[1] = new xi2(true);
         } else if (i10 == 2) {
-            v7bVarArr[2] = new qda(true);
+            w7bVarArr[2] = new rda(true);
         } else if (i10 == 3) {
-            v7bVarArr[3] = new ul8(null, true);
+            w7bVarArr[3] = new vl8(null, true);
         } else if (i10 == 4) {
-            v7bVarArr[4] = new ns9(true);
+            w7bVarArr[4] = new os9(true);
         } else if (i10 == 5) {
-            v7bVarArr[5] = new wi2();
+            w7bVarArr[5] = new xi2();
         }
-        v7b v7bVar2 = v7bVarArr[i10];
-        v7bVar2.d();
-        v7bVar2.b(w0(null, p9, false));
-        return v7bVar2;
+        w7b w7bVar2 = w7bVarArr[i10];
+        w7bVar2.d();
+        w7bVar2.b(w0(null, p9, false));
+        return w7bVar2;
     }
 
     public static void t1(boolean z10) {
@@ -8462,12 +8462,12 @@ public abstract class wtb {
                 str = str.concat(".attheme");
             }
             if (z10) {
-                ds7.e().k(ds7.x4, new Object[0]);
+                es7.e().k(es7.x4, new Object[0]);
                 vtb vtbVar = new vtb();
                 vtbVar.a = str;
                 vtbVar.G = tL_theme;
                 vtbVar.b = file.getAbsolutePath();
-                vtbVar.F = xgc.t0;
+                vtbVar.F = ygc.t0;
                 M = B0();
                 O = true;
                 P = false;
@@ -8481,7 +8481,7 @@ public abstract class wtb {
                 file2 = new File(a.h(), str);
                 str2 = str;
             }
-            if (!ol.E(file, file2)) {
+            if (!pl.E(file, file2)) {
                 o();
                 return null;
             }
@@ -8493,11 +8493,11 @@ public abstract class wtb {
             if (vtbVar2 == null) {
                 vtbVar2 = new vtb();
                 vtbVar2.a = str;
-                vtbVar2.F = xgc.t0;
+                vtbVar2.F = ygc.t0;
                 ArrayList arrayList = F;
                 arrayList.add(vtbVar2);
                 G.add(vtbVar2);
-                Collections.sort(arrayList, new xsa((byte) 7));
+                Collections.sort(arrayList, new ysa((byte) 7));
             } else {
                 hashMap.remove(str2);
             }
@@ -8508,7 +8508,7 @@ public abstract class wtb {
             t(vtbVar2, true, false);
             return vtbVar2;
         } catch (Exception e10) {
-            ue4.g(e10, true);
+            ve4.g(e10, true);
             return null;
         }
     }
@@ -8518,7 +8518,7 @@ public abstract class wtb {
     }
 
     public static void u1() {
-        SharedPreferences.Editor edit = yg7.e1().edit();
+        SharedPreferences.Editor edit = ah7.e1().edit();
         edit.putInt("selectedAutoNightType", o);
         edit.putBoolean("autoNightScheduleByLocation", p);
         edit.putFloat("autoNightBrighnessThreshold", q);
@@ -8550,9 +8550,9 @@ public abstract class wtb {
         return Color.argb((int) (255.0f * f11), (int) ((((Color.red(i10) * alpha2) * f10) + (Color.red(i11) * alpha)) / f11), (int) ((((Color.green(i10) * alpha2) * f10) + (Color.green(i11) * alpha)) / f11), (int) ((((Color.blue(i10) * alpha2) * f10) + (Color.blue(i11) * alpha)) / f11));
     }
 
-    public static int v0(int i10, rtb rtbVar) {
+    public static int v0(int i10, stb stbVar) {
         Integer y02;
-        return rtbVar != null ? (!rtbVar.f() || (y02 = y0(i10, rtbVar)) == null) ? rtbVar.i(i10) : y02.intValue() : w0(null, i10, false);
+        return stbVar != null ? (!stbVar.f() || (y02 = y0(i10, stbVar)) == null) ? stbVar.i(i10) : y02.intValue() : w0(null, i10, false);
     }
 
     /* JADX WARN: Can't wrap try/catch for region: R(24:0|1|(1:3)(1:148)|(1:5)(1:147)|(1:8)|9|(1:146)(1:13)|(1:15)(1:145)|16|(2:(1:19)(1:33)|(4:22|(2:24|(1:26))|(1:32)(1:30)|31))|34|(12:36|(2:37|(3:39|(2:42|43)|44)(0))|54|55|56|(1:62)|63|(2:65|(1:69))(2:92|(3:94|(1:96)|(1:99)))|(6:71|(1:73)|74|(1:76)|(1:78)|79)|81|82|(2:84|85)(1:87))(2:128|(4:131|(2:134|135)|136|129))|53|54|55|56|(3:58|60|62)|63|(0)(0)|(0)|81|82|(0)(0)|(1:(0))) */
@@ -8567,7 +8567,7 @@ public abstract class wtb {
      */
     /* JADX WARN: Code restructure failed: missing block: B:103:0x01db, code lost:
     
-        ue4.g(r0, r4);
+        ve4.g(r0, r4);
      */
     /* JADX WARN: Code restructure failed: missing block: B:104:0x01de, code lost:
     
@@ -8607,7 +8607,7 @@ public abstract class wtb {
      */
     /* JADX WARN: Code restructure failed: missing block: B:118:0x0200, code lost:
     
-        ue4.g(r0, true);
+        ve4.g(r0, true);
      */
     /* JADX WARN: Code restructure failed: missing block: B:119:0x0204, code lost:
     
@@ -8654,7 +8654,7 @@ public abstract class wtb {
      */
     /* JADX WARN: Code restructure failed: missing block: B:91:0x01cc, code lost:
     
-        ue4.g(r0, r4);
+        ve4.g(r0, r4);
      */
     /* JADX WARN: Removed duplicated region for block: B:113:0x01fb A[EXC_TOP_SPLITTER, SYNTHETIC] */
     /* JADX WARN: Removed duplicated region for block: B:120:? A[SYNTHETIC] */
@@ -8671,8 +8671,8 @@ public abstract class wtb {
         int i11;
         int i12;
         int i13;
-        qtb qtbVar = vtbVar.j0;
-        String Z02 = qtbVar != null ? Z0(qtbVar) : g0;
+        rtb rtbVar = vtbVar.j0;
+        String Z02 = rtbVar != null ? Z0(rtbVar) : g0;
         Drawable drawable = z11 ? d0 : e0;
         if (z11 && drawable != null) {
             e0 = d0;
@@ -8728,11 +8728,11 @@ public abstract class wtb {
             if (sb2.length() == 0 && !(drawable instanceof BitmapDrawable) && TextUtils.isEmpty(Z02)) {
                 sb2.append(' ');
             }
-            fileOutputStream.write(ol.h1(sb2.toString()));
+            fileOutputStream.write(pl.i1(sb2.toString()));
             if (TextUtils.isEmpty(Z02)) {
-                fileOutputStream.write(ol.h1("WLS=" + Z02 + "\n"));
+                fileOutputStream.write(pl.i1("WLS=" + Z02 + "\n"));
                 if (z11 && (drawable instanceof BitmapDrawable)) {
-                    r1d.c(((BitmapDrawable) drawable).getBitmap(), Bitmap.CompressFormat.JPEG, r1d.d(Z02));
+                    s1d.c(((BitmapDrawable) drawable).getBitmap(), Bitmap.CompressFormat.JPEG, s1d.d(Z02));
                 }
             } else if (drawable instanceof BitmapDrawable) {
                 Bitmap bitmap = ((BitmapDrawable) drawable).getBitmap();
@@ -8753,7 +8753,7 @@ public abstract class wtb {
                     hashMap.put(vtbVar.k(), vtbVar);
                     G.add(vtbVar);
                     w1(true, false);
-                    Collections.sort(arrayList, new xsa((byte) 7));
+                    Collections.sort(arrayList, new ysa((byte) 7));
                 }
                 I = vtbVar;
                 if (vtbVar != J) {
@@ -8763,13 +8763,13 @@ public abstract class wtb {
                     km.clear();
                     r1(false, false);
                 }
-                SharedPreferences.Editor edit = yg7.e1().edit();
+                SharedPreferences.Editor edit = ah7.e1().edit();
                 edit.putString("theme", K.k());
                 edit.apply();
             }
             fileOutputStream.close();
             if (z10) {
-                yg7.s1(vtbVar.F).I4(vtbVar, vtbVar.i(false));
+                ah7.s1(vtbVar.F).K4(vtbVar, vtbVar.i(false));
                 return;
             }
             return;
@@ -8788,7 +8788,7 @@ public abstract class wtb {
         if (sb2.length() == 0) {
             sb2.append(' ');
         }
-        fileOutputStream2.write(ol.h1(sb2.toString()));
+        fileOutputStream2.write(pl.i1(sb2.toString()));
         if (TextUtils.isEmpty(Z02)) {
         }
         if (!z12) {
@@ -8812,7 +8812,7 @@ public abstract class wtb {
         SparseIntArray sparseIntArray;
         int indexOfKey;
         Integer y02;
-        return (!lka.C0 || (y02 = y0(i10, null)) == null) ? (z10 || (sparseIntArray = mm) == null || (indexOfKey = sparseIntArray.indexOfKey(i10)) < 0) ? x0(lm, i10, zArr) : mm.valueAt(indexOfKey) : y02.intValue();
+        return (!mka.C0 || (y02 = y0(i10, null)) == null) ? (z10 || (sparseIntArray = mm) == null || (indexOfKey = sparseIntArray.indexOfKey(i10)) < 0) ? x0(lm, i10, zArr) : mm.valueAt(indexOfKey) : y02.intValue();
     }
 
     public static void w1(boolean z10, boolean z11) {
@@ -8844,7 +8844,7 @@ public abstract class wtb {
                     }
                     jSONObject.put("loaded", vtbVar.H);
                 } catch (Exception e10) {
-                    ue4.g(e10, true);
+                    ve4.g(e10, true);
                     jSONObject = null;
                 }
                 if (jSONObject != null) {
@@ -9034,10 +9034,10 @@ public abstract class wtb {
                 }
                 edit.putString("accents_" + vtbVar.d, Base64.encodeToString(serializedData.toByteArray(), 3));
                 if (!z14) {
-                    ds7.e().k(ds7.t4, new Object[0]);
+                    es7.e().k(es7.t4, new Object[0]);
                 }
                 if (z13) {
-                    yg7.s1(xgc.t0).I4(vtbVar, vtbVar.i(false));
+                    ah7.s1(ygc.t0).K4(vtbVar, vtbVar.i(false));
                 }
             }
             edit.putInt("accent_current_" + vtbVar.d, vtbVar.Z);
@@ -9091,9 +9091,9 @@ public abstract class wtb {
         return Color.HSVToColor(Color.alpha(i10), N02);
     }
 
-    public static Integer y0(int i10, rtb rtbVar) {
+    public static Integer y0(int i10, stb stbVar) {
         int i11;
-        if (!g1(rtbVar) || i10 < 0 || i10 >= (i11 = f5)) {
+        if (!g1(stbVar) || i10 < 0 || i10 >= (i11 = f5)) {
             return null;
         }
         if (Cm == null) {
@@ -9123,7 +9123,7 @@ public abstract class wtb {
         int i13 = 65535 & i12;
         int i14 = i12 >> 16;
         int i15 = ua;
-        return i14 != 2 ? i14 != 3 ? Integer.valueOf(v0(i13, rtbVar)) : Integer.valueOf(lo2.k(v0(i13, rtbVar), v0(i15, rtbVar))) : Integer.valueOf(lo2.k(v0(i13, rtbVar), lo2.k(v0(La, rtbVar), v0(i15, rtbVar))));
+        return i14 != 2 ? i14 != 3 ? Integer.valueOf(v0(i13, stbVar)) : Integer.valueOf(mo2.k(v0(i13, stbVar), v0(i15, stbVar))) : Integer.valueOf(mo2.k(v0(i13, stbVar), mo2.k(v0(La, stbVar), v0(i15, stbVar))));
     }
 
     public static void y1(int i10, int i11, boolean z10) {
@@ -9154,14 +9154,14 @@ public abstract class wtb {
             s1(true);
             return;
         }
-        int i18 = ds7.u4;
+        int i18 = es7.u4;
         if (i10 == i12) {
-            ds7.e().k(i18, new Object[0]);
+            es7.e().k(i18, new Object[0]);
         } else {
             if (i10 != i13 || Build.VERSION.SDK_INT < 26) {
                 return;
             }
-            ds7.e().k(i18, new Object[0]);
+            es7.e().k(i18, new Object[0]);
         }
     }
 
@@ -9195,8 +9195,8 @@ public abstract class wtb {
     /* JADX WARN: Code restructure failed: missing block: B:15:0x0055, code lost:
     
         wtb.s1 = org.telegram.messenger.a.b.getResources().getDrawable(org.telegram.messenger.beta.R.drawable.newyear);
-        wtb.D1 = -ol.M(3.0f);
-        wtb.E1 = -ol.M(-7.0f);
+        wtb.D1 = -pl.M(3.0f);
+        wtb.E1 = -pl.M(-7.0f);
      */
     /* JADX WARN: Code restructure failed: missing block: B:17:0x0053, code lost:
     
@@ -9221,7 +9221,7 @@ public abstract class wtb {
             }
             if (s1 == null) {
                 if (i10 == 11) {
-                    boolean z10 = d21.a;
+                    boolean z10 = e21.a;
                     if (i11 >= 31) {
                     }
                 }
@@ -9233,8 +9233,8 @@ public abstract class wtb {
     }
 
     public static void z1(Drawable drawable, int i10, boolean z10) {
-        if (drawable instanceof po2) {
-            Drawable drawable2 = z10 ? ((po2) drawable).b : ((po2) drawable).a;
+        if (drawable instanceof qo2) {
+            Drawable drawable2 = z10 ? ((qo2) drawable).b : ((qo2) drawable).a;
             if (drawable2 instanceof ColorDrawable) {
                 ((ColorDrawable) drawable2).setColor(i10);
             } else {

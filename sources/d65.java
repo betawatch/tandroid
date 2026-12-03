@@ -1,47 +1,33 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
 public final class d65 implements Runnable {
     public volatile boolean a;
     public Runnable b;
     public final /* synthetic */ String c;
-    public final /* synthetic */ TL_wallet.nftItem d;
+    public final /* synthetic */ long d;
     public final /* synthetic */ String e;
-    public final /* synthetic */ iic f;
-    public final /* synthetic */ c h;
+    public final /* synthetic */ byte[] f;
+    public final /* synthetic */ jic h;
+    public final /* synthetic */ c n;
 
-    public d65(c cVar, String str, TL_wallet.nftItem nftitem, String str2, iic iicVar) {
-        this.h = cVar;
+    public d65(c cVar, String str, long j, String str2, byte[] bArr, jic jicVar) {
+        this.n = cVar;
         this.c = str;
-        this.d = nftitem;
+        this.d = j;
         this.e = str2;
-        this.f = iicVar;
+        this.f = bArr;
+        this.h = jicVar;
     }
 
     @Override // java.lang.Runnable
     public final synchronized void run() {
-        try {
-            try {
-                if (this.a) {
-                    return;
-                }
-                WalletEngine2 walletEngine2 = this.h.b;
-                String str = this.c;
-                TL_wallet.nftItem nftitem = this.d;
-                String str2 = nftitem.address;
-                String str3 = this.e;
-                this.b = walletEngine2.emulateSendNFT(str, str2, str3, new lv0((Object) this, (Object) nftitem, (Object) str3, (Object) this.f, (byte) 6));
-            } catch (Throwable th) {
-                th = th;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            th = th2;
+        if (this.a) {
+            return;
         }
+        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new hg2((Object) this, (Object) this.h, (byte) 20));
     }
 }

@@ -1,33 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uy8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jz8 b;
-    public final /* synthetic */ int c;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-    public /* synthetic */ uy8(jz8 jz8Var, int i, byte b) {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uy8 implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pz8 b;
+
+    public /* synthetic */ uy8(pz8 pz8Var, byte b) {
         this.a = b;
-        this.b = jz8Var;
-        this.c = i;
+        this.b = pz8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qic
+    public final void a(Object obj) {
         byte b = this.a;
-        int i = this.c;
-        jz8 jz8Var = this.b;
+        pz8 pz8Var = this.b;
         switch (b) {
             case 0:
-                jz8Var.f.scrollBy(0, i);
+                pz8Var.f(true);
+                voc vocVar = pz8Var.n;
+                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
+                vocVar.e(i, pz8Var.e.f(i) + 1);
+                e eVar = pz8Var.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).k3(true);
+                }
+                pz8Var.q();
                 break;
             default:
-                wa waVar = jz8Var.f;
-                if (waVar != null) {
-                    waVar.setSpanCount(i);
-                    break;
-                }
+                pz8Var.e.b(new uy8(pz8Var, (byte) 0), (String) obj);
                 break;
         }
     }

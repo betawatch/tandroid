@@ -1,17 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class lk5 {
-    public final xk5 a;
-    public final long b;
-    public final int c;
-    public final boolean d;
+import java.util.List;
 
-    public lk5(xk5 xk5Var, long j, int i) {
-        this.a = xk5Var;
-        this.b = j;
-        this.c = i;
-        this.d = (xk5Var instanceof uk5) && ((uk5) xk5Var).y;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class lk5 extends ph0 {
+    public final List d;
+    public final long e;
+
+    public lk5(long j, List list) {
+        super(0L, list.size() - 1);
+        this.e = j;
+        this.d = list;
+    }
+
+    @Override // gq6
+    public final long a() {
+        b();
+        return this.e + ((zk5) this.d.get((int) this.c)).e;
+    }
+
+    @Override // gq6
+    public final long i() {
+        b();
+        zk5 zk5Var = (zk5) this.d.get((int) this.c);
+        return this.e + zk5Var.e + zk5Var.c;
     }
 }

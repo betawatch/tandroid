@@ -4,24 +4,24 @@ import android.content.Context;
 import android.os.Bundle;
 import java.util.Set;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class qdd extends hcd implements t35, u35 {
-    public static final lv5 l = vdd.a;
+public final class qdd extends hcd implements v35, w35 {
+    public static final nv5 l = vdd.a;
     public final Context c;
-    public final ke9 d;
-    public final lv5 e;
+    public final le9 d;
+    public final nv5 e;
     public final Set f;
-    public final yf4 i;
-    public nqa j;
+    public final ag4 i;
+    public oqa j;
     public edd k;
 
-    public qdd(Context context, ke9 ke9Var, yf4 yf4Var) {
+    public qdd(Context context, le9 le9Var, ag4 ag4Var) {
         super((byte) 1);
         this.c = context;
-        this.d = ke9Var;
-        this.i = yf4Var;
-        this.f = (Set) yf4Var.b;
+        this.d = le9Var;
+        this.i = ag4Var;
+        this.f = (Set) ag4Var.b;
         this.e = l;
     }
 
@@ -30,23 +30,23 @@ public final class qdd extends hcd implements t35, u35 {
         this.d.post(new cxd((Object) this, (Object) kedVar, false, (byte) 13));
     }
 
-    @Override // t35
+    @Override // v35
     public final void onConnected(Bundle bundle) {
         this.j.B(this);
     }
 
-    @Override // u35
-    public final void onConnectionFailed(ru2 ru2Var) {
-        this.k.b(ru2Var);
+    @Override // w35
+    public final void onConnectionFailed(su2 su2Var) {
+        this.k.b(su2Var);
     }
 
-    @Override // t35
+    @Override // v35
     public final void onConnectionSuspended(int i) {
         edd eddVar = this.k;
         cdd cddVar = (cdd) eddVar.f.s.get(eddVar.b);
         if (cddVar != null) {
             if (cddVar.k) {
-                cddVar.k(new ru2(17, null, null));
+                cddVar.k(new su2(17, null, null));
             } else {
                 cddVar.onConnectionSuspended(i);
             }

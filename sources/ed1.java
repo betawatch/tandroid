@@ -1,31 +1,28 @@
 // default package
 
-import android.widget.FrameLayout;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public interface ed1 {
-    long G();
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ed1 implements kxc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TextPaint b;
 
-    void H(kd1 kd1Var);
+    public /* synthetic */ ed1(TextPaint textPaint, byte b) {
+        this.a = b;
+        this.b = textPaint;
+    }
 
-    void M(long j);
+    public final float a(CharSequence charSequence) {
+        byte b = this.a;
+        TextPaint textPaint = this.b;
+        switch (b) {
+        }
+        return textPaint.measureText(charSequence, 0, charSequence.length());
+    }
 
-    void N(j64 j64Var);
-
-    void f(boolean z);
-
-    FrameLayout k();
-
-    rtb l();
-
-    kd1 m();
-
-    kd1 p();
-
-    long r();
-
-    FrameLayout y();
-
-    long z();
+    @Override // kxc
+    public final void b(float f, float f2, int i) {
+        this.b.setShadowLayer(f, 0.0f, f2, i);
+    }
 }

@@ -3,7 +3,7 @@
 import java.util.Arrays;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public enum qmd {
     b(-999),
@@ -45,16 +45,16 @@ public enum qmd {
     /* JADX WARN: Type inference failed for: r2v9 */
     static {
         boolean z = false;
-        wp wpVar = new wp((byte) 19, z);
-        wpVar.c = new Object[8];
-        wpVar.b = 0;
+        xp xpVar = new xp((byte) 19, z);
+        xpVar.c = new Object[8];
+        xpVar.b = 0;
         qmd[] values = values();
         int length = values.length;
         for (?? r2 = z; r2 < length; r2++) {
             qmd qmdVar = values[r2];
             Integer valueOf = Integer.valueOf(qmdVar.a);
-            int i = wpVar.b + 1;
-            Object[] objArr = (Object[]) wpVar.c;
+            int i = xpVar.b + 1;
+            Object[] objArr = (Object[]) xpVar.c;
             int length2 = objArr.length;
             int i2 = i << 1;
             if (i2 > length2) {
@@ -66,20 +66,20 @@ public enum qmd {
                     }
                 }
                 objArr = Arrays.copyOf(objArr, length2);
-                wpVar.c = objArr;
+                xpVar.c = objArr;
             }
-            int i3 = wpVar.b;
+            int i3 = xpVar.b;
             int i4 = i3 << 1;
             objArr[i4] = valueOf;
             objArr[i4 + 1] = qmdVar;
-            wpVar.b = i3 + 1;
+            xpVar.b = i3 + 1;
         }
-        sqd sqdVar = (sqd) wpVar.d;
+        sqd sqdVar = (sqd) xpVar.d;
         if (sqdVar != null) {
             throw sqdVar.a();
         }
-        ztd c2 = ztd.c(wpVar.b, (Object[]) wpVar.c, wpVar);
-        sqd sqdVar2 = (sqd) wpVar.d;
+        ztd c2 = ztd.c(xpVar.b, (Object[]) xpVar.c, xpVar);
+        sqd sqdVar2 = (sqd) xpVar.d;
         if (sqdVar2 != null) {
             throw sqdVar2.a();
         }

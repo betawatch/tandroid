@@ -1,40 +1,38 @@
 // default package
 
-import java.util.regex.Pattern;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xe0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kx4 b;
+    public final /* synthetic */ Object c;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class xe0 extends pt5 {
-    public static final Pattern e = ep6.m;
-
-    @Override // pt5
-    public final xm6 b() {
-        int i = this.d + 1;
-        this.d = i;
-        ep6 ep6Var = this.a;
-        ep6Var.g = i;
-        if (ep6Var.d() == '\n') {
-            s44 s44Var = new s44((byte) 1);
-            this.d++;
-            return s44Var;
-        }
-        if (this.d < this.c.length()) {
-            String str = this.c;
-            int i2 = this.d;
-            if (e.matcher(str.substring(i2, i2 + 1)).matches()) {
-                String str2 = this.c;
-                int i3 = this.d;
-                this.a.getClass();
-                nqb nqbVar = new nqb(str2.substring(i3, i3 + 1));
-                this.d++;
-                return nqbVar;
-            }
-        }
-        return e("\\");
+    public /* synthetic */ xe0(kx4 kx4Var, Object obj, byte b) {
+        this.a = b;
+        this.b = kx4Var;
+        this.c = obj;
     }
 
-    @Override // pt5
-    public final char c() {
-        return '\\';
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        kx4 kx4Var = this.b;
+        switch (b) {
+            case 0:
+                if (kx4Var.a == 0) {
+                    kx4Var.t(obj);
+                    break;
+                }
+                break;
+            default:
+                int i = kx4Var.a - 1;
+                kx4Var.a = i;
+                if (i == 0) {
+                    kx4Var.t(obj);
+                    break;
+                }
+                break;
+        }
     }
 }

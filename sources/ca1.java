@@ -1,45 +1,33 @@
 // default package
 
-import android.os.Bundle;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ca1 extends lg5 {
-    public final /* synthetic */ int w0;
-    public final /* synthetic */ e x0;
+public final class ca1 extends zja {
+    public final /* synthetic */ ly0 Q2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ca1(Bundle bundle, int i, e eVar) {
-        super(bundle);
-        this.w0 = i;
-        this.x0 = eVar;
+    public ca1(Context context, String str, String str2, stb stbVar, ly0 ly0Var) {
+        super(context, null, str, false, str2, false, stbVar);
+        this.Q2 = ly0Var;
     }
 
-    @Override // lg5
-    public final void r0(HashSet hashSet) {
-        int size = hashSet.size();
-        int i = this.w0;
-        if (size == 1) {
-            TLRPC.User X1 = yg7.s1(i).X1((Long) hashSet.iterator().next());
-            TLRPC.UserFull Y1 = yg7.s1(i).Y1(X1.id);
-            if (Y1 == null) {
-                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
-                tL_users_getFullUser.id = yg7.s1(i).o1(X1.id);
-                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new kf7((Object) this, i, (Object) X1, (byte) 2));
-                return;
+    @Override // zja
+    public final void G0(bm6 bm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String a0;
+        if (z) {
+            if (bm6Var == null || bm6Var.m() != 1) {
+                a0 = qf6.a0(null, null, 2131748933, qf6.G(bm6Var == null ? 1 : bm6Var.m(), "Chats", new Object[0]));
+            } else {
+                long j = ((TLRPC.Dialog) bm6Var.n(0)).id;
+                a0 = (j == 0 || j == ygc.h(this.a).e()) ? qf6.M0(2131748931, null) : qf6.a0(null, null, 2131748930, ah7.s1(this.a).A1(j, true));
             }
-            arc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, k5.a(i));
-        } else {
-            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
-            createconferencecall.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new kf7(i, (Object) hashSet, (Object) this.x0, (byte) 3));
+            u31 Q = new c41(this.Q2.E, this.H0).Q(R.raw.forward, 36, pl.U2(a0));
+            Q.s = false;
+            Q.j();
         }
-        finishFragment();
     }
 }

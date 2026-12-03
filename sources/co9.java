@@ -18,31 +18,31 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class co9 extends FrameLayout implements otb {
+public final class co9 extends FrameLayout implements ptb {
     public final LinearLayout E;
     public final ImageView F;
-    public final bk3 G;
+    public final ck3 G;
     public final kub H;
     public final FrameLayout I;
-    public final n79 J;
+    public final o79 J;
     public final LinearLayout K;
     public int L;
     public final LinearLayout M;
     public final LinearLayout N;
     public final LinearLayout O;
-    public final cm9 P;
-    public final cm9 Q;
-    public final cm9 R;
-    public final cm9 S;
-    public final cm9 T;
+    public final dm9 P;
+    public final dm9 Q;
+    public final dm9 R;
+    public final dm9 S;
+    public final dm9 T;
     public final ArrayList U;
     public final ArrayList V;
     public final ArrayList W;
-    public final f92 a;
+    public final g92 a;
     public boolean a0;
-    public final rtb b;
+    public final stb b;
     public int b0;
     public final View c;
     public int c0;
@@ -67,9 +67,9 @@ public final class co9 extends FrameLayout implements otb {
     public final FrameLayout s;
     public final FrameLayout w;
     public final LinearLayout x;
-    public final j02 y;
+    public final k02 y;
 
-    public co9(Context context, final f92 f92Var) {
+    public co9(Context context, final g92 g92Var) {
         super(context);
         this.L = ConnectionsManager.DEFAULT_DATACENTER_ID;
         this.U = new ArrayList();
@@ -83,22 +83,22 @@ public final class co9 extends FrameLayout implements otb {
         this.i0 = new ArrayList();
         this.j0 = new ArrayList();
         this.k0 = new ArrayList();
-        this.a = f92Var;
-        rtb rtbVar = f92Var.a.c;
-        this.b = rtbVar;
+        this.a = g92Var;
+        stb stbVar = g92Var.a.c;
+        this.b = stbVar;
         setClipChildren(false);
         setClipToPadding(false);
         View view = new View(context);
         this.c = view;
         GradientDrawable.Orientation orientation = GradientDrawable.Orientation.TOP_BOTTOM;
         int i = wtb.d6;
-        GradientDrawable gradientDrawable = new GradientDrawable(orientation, new int[]{wtb.v0(i, rtbVar), wtb.p1(0.0f, wtb.v0(i, rtbVar))});
+        GradientDrawable gradientDrawable = new GradientDrawable(orientation, new int[]{wtb.v0(i, stbVar), wtb.p1(0.0f, wtb.v0(i, stbVar))});
         this.e0 = gradientDrawable;
         view.setBackground(gradientDrawable);
         addView(view, sye.e(-1, 68, 55));
         View view2 = new View(context);
         this.d = view2;
-        GradientDrawable gradientDrawable2 = new GradientDrawable(orientation, new int[]{wtb.p1(0.0f, wtb.v0(i, rtbVar)), wtb.v0(i, rtbVar)});
+        GradientDrawable gradientDrawable2 = new GradientDrawable(orientation, new int[]{wtb.p1(0.0f, wtb.v0(i, stbVar)), wtb.v0(i, stbVar)});
         this.f0 = gradientDrawable2;
         view2.setBackground(gradientDrawable2);
         addView(view2, sye.e(-1, 68, 87));
@@ -113,35 +113,35 @@ public final class co9 extends FrameLayout implements otb {
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         int i2 = wtb.Pl;
-        int v0 = wtb.v0(i2, rtbVar);
-        int v02 = wtb.v0(i2, rtbVar);
+        int v0 = wtb.v0(i2, stbVar);
+        int v02 = wtb.v0(i2, stbVar);
         int i3 = wtb.i6;
-        Drawable Z = wtb.Z(v0, wtb.v(v02, wtb.v0(i3, rtbVar)), ol.M(22.0f), ol.M(22.0f));
+        Drawable Z = wtb.Z(v0, wtb.v(v02, wtb.v0(i3, stbVar)), pl.M(22.0f), pl.M(22.0f));
         f(imageView, i2, Z);
-        imageView.setBackground(new fm9(Z));
+        imageView.setBackground(new gm9(Z));
         int i4 = wtb.G6;
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        uub.s(imageView, i4, rtbVar, mode);
+        uub.s(imageView, i4, stbVar, mode);
         d5f.a(imageView);
-        imageView.setContentDescription(of6.M0(2131754874, null));
-        imageView.setOnClickListener(new v10(f92Var, (byte) 14));
+        imageView.setContentDescription(qf6.M0(2131754874, null));
+        imageView.setOnClickListener(new w10(g92Var, (byte) 14));
         frameLayout.addView(imageView, sye.d(44, 44.0f, 51, 8.0f, 8.0f, 8.0f, 8.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.h = linearLayout;
         linearLayout.setOrientation(0);
-        Drawable b0 = wtb.b0(ol.M(22.0f), wtb.v0(i2, rtbVar));
+        Drawable b0 = wtb.b0(pl.M(22.0f), wtb.v0(i2, stbVar));
         f(linearLayout, i2, b0);
-        linearLayout.setBackground(new fm9(b0));
+        linearLayout.setBackground(new gm9(b0));
         frameLayout.addView(linearLayout, sye.d(82, 44.0f, 53, 8.0f, 8.0f, 8.0f, 8.0f));
         ImageView imageView2 = new ImageView(context);
         this.n = imageView2;
         imageView2.setImageResource(R.drawable.iv_undo);
         imageView2.setScaleType(scaleType);
-        eg0 f0 = wtb.f0(wtb.v0(i3, rtbVar), 1, -1);
+        fg0 f0 = wtb.f0(wtb.v0(i3, stbVar), 1, -1);
         qub M = uub.M(i3);
         imageView2.setBackground(f0);
-        uub.j(imageView2, f0, null, M, rtbVar);
-        uub.s(imageView2, i4, rtbVar, mode);
+        uub.j(imageView2, f0, null, M, stbVar);
+        uub.s(imageView2, i4, stbVar, mode);
         d5f.a(imageView2);
         imageView2.setContentDescription("Undo");
         final byte b = 7;
@@ -149,67 +149,67 @@ public final class co9 extends FrameLayout implements otb {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view3) {
                 byte b2 = b;
-                f92 f92Var2 = f92Var;
+                g92 g92Var2 = g92Var;
                 switch (b2) {
                     case 0:
-                        j92 j92Var = f92Var2.a;
-                        j92Var.K.a5();
-                        j92Var.t0();
+                        k92 k92Var = g92Var2.a;
+                        k92Var.K.a5();
+                        k92Var.t0();
                         break;
                     case 1:
-                        f92Var2.a.K.g4(view3);
+                        g92Var2.a.K.g4(view3);
                         break;
                     case 2:
-                        f92Var2.a.K.h4();
+                        g92Var2.a.K.h4();
                         break;
                     case 3:
-                        f92Var2.a.K.e4();
+                        g92Var2.a.K.e4();
                         break;
                     case 4:
-                        f92Var2.a.K.i4();
+                        g92Var2.a.K.i4();
                         break;
                     case 5:
-                        j92 j92Var2 = f92Var2.a;
-                        on9 j2 = j92Var2.K.j2();
+                        k92 k92Var2 = g92Var2.a;
+                        on9 j2 = k92Var2.K.j2();
                         if (j2 != null) {
                             TL_iv.RichMessage a = j2.a();
                             if (!a.blocks.isEmpty()) {
-                                b1 b1Var = new b1(j92Var2.getContext(), j92Var2.c);
+                                b1 b1Var = new b1(k92Var2.getContext(), k92Var2.c);
                                 b1Var.j1(a);
-                                b1Var.b2 = new jg2(j2, (byte) 20);
+                                b1Var.b2 = new kg2(j2, (byte) 20);
                                 b1Var.show();
                                 break;
                             }
                         }
                         break;
                     case 6:
-                        f92Var2.a.W(true, 0, 0, 0L, false);
+                        g92Var2.a.W(true, 0, 0, 0L, false);
                         break;
                     case 7:
-                        km9 km9Var = f92Var2.a.K.R3;
-                        if (km9Var != null) {
-                            km9Var.k();
+                        lm9 lm9Var = g92Var2.a.K.R3;
+                        if (lm9Var != null) {
+                            lm9Var.k();
                             break;
                         }
                         break;
                     case 8:
-                        km9 km9Var2 = f92Var2.a.K.R3;
-                        if (km9Var2 != null) {
-                            km9Var2.i();
+                        lm9 lm9Var2 = g92Var2.a.K.R3;
+                        if (lm9Var2 != null) {
+                            lm9Var2.i();
                             break;
                         }
                         break;
                     case 9:
-                        j92 j92Var3 = f92Var2.a;
-                        new fk9(j92Var3.J, j92Var3.c, new jg2(f92Var2, (byte) 21), j92Var3.getContext()).show();
+                        k92 k92Var3 = g92Var2.a;
+                        new gk9(k92Var3.J, k92Var3.c, new kg2(g92Var2, (byte) 21), k92Var3.getContext()).show();
                         break;
                     case 10:
-                        f92Var2.a.q0();
+                        g92Var2.a.q0();
                         break;
                     default:
-                        j92 j92Var4 = f92Var2.a;
-                        j92Var4.K.j4 = null;
-                        j92Var4.k0(90, 0);
+                        k92 k92Var4 = g92Var2.a;
+                        k92Var4.K.j4 = null;
+                        k92Var4.k0(90, 0);
                         break;
                 }
             }
@@ -219,11 +219,11 @@ public final class co9 extends FrameLayout implements otb {
         this.r = imageView3;
         imageView3.setImageResource(R.drawable.iv_redo);
         imageView3.setScaleType(scaleType);
-        eg0 f02 = wtb.f0(wtb.v0(i3, rtbVar), 1, -1);
+        fg0 f02 = wtb.f0(wtb.v0(i3, stbVar), 1, -1);
         qub M2 = uub.M(i3);
         imageView3.setBackground(f02);
-        uub.j(imageView3, f02, null, M2, rtbVar);
-        uub.s(imageView3, i4, rtbVar, mode);
+        uub.j(imageView3, f02, null, M2, stbVar);
+        uub.s(imageView3, i4, stbVar, mode);
         d5f.a(imageView3);
         imageView3.setContentDescription("Redo");
         final byte b2 = 8;
@@ -231,67 +231,67 @@ public final class co9 extends FrameLayout implements otb {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view3) {
                 byte b22 = b2;
-                f92 f92Var2 = f92Var;
+                g92 g92Var2 = g92Var;
                 switch (b22) {
                     case 0:
-                        j92 j92Var = f92Var2.a;
-                        j92Var.K.a5();
-                        j92Var.t0();
+                        k92 k92Var = g92Var2.a;
+                        k92Var.K.a5();
+                        k92Var.t0();
                         break;
                     case 1:
-                        f92Var2.a.K.g4(view3);
+                        g92Var2.a.K.g4(view3);
                         break;
                     case 2:
-                        f92Var2.a.K.h4();
+                        g92Var2.a.K.h4();
                         break;
                     case 3:
-                        f92Var2.a.K.e4();
+                        g92Var2.a.K.e4();
                         break;
                     case 4:
-                        f92Var2.a.K.i4();
+                        g92Var2.a.K.i4();
                         break;
                     case 5:
-                        j92 j92Var2 = f92Var2.a;
-                        on9 j2 = j92Var2.K.j2();
+                        k92 k92Var2 = g92Var2.a;
+                        on9 j2 = k92Var2.K.j2();
                         if (j2 != null) {
                             TL_iv.RichMessage a = j2.a();
                             if (!a.blocks.isEmpty()) {
-                                b1 b1Var = new b1(j92Var2.getContext(), j92Var2.c);
+                                b1 b1Var = new b1(k92Var2.getContext(), k92Var2.c);
                                 b1Var.j1(a);
-                                b1Var.b2 = new jg2(j2, (byte) 20);
+                                b1Var.b2 = new kg2(j2, (byte) 20);
                                 b1Var.show();
                                 break;
                             }
                         }
                         break;
                     case 6:
-                        f92Var2.a.W(true, 0, 0, 0L, false);
+                        g92Var2.a.W(true, 0, 0, 0L, false);
                         break;
                     case 7:
-                        km9 km9Var = f92Var2.a.K.R3;
-                        if (km9Var != null) {
-                            km9Var.k();
+                        lm9 lm9Var = g92Var2.a.K.R3;
+                        if (lm9Var != null) {
+                            lm9Var.k();
                             break;
                         }
                         break;
                     case 8:
-                        km9 km9Var2 = f92Var2.a.K.R3;
-                        if (km9Var2 != null) {
-                            km9Var2.i();
+                        lm9 lm9Var2 = g92Var2.a.K.R3;
+                        if (lm9Var2 != null) {
+                            lm9Var2.i();
                             break;
                         }
                         break;
                     case 9:
-                        j92 j92Var3 = f92Var2.a;
-                        new fk9(j92Var3.J, j92Var3.c, new jg2(f92Var2, (byte) 21), j92Var3.getContext()).show();
+                        k92 k92Var3 = g92Var2.a;
+                        new gk9(k92Var3.J, k92Var3.c, new kg2(g92Var2, (byte) 21), k92Var3.getContext()).show();
                         break;
                     case 10:
-                        f92Var2.a.q0();
+                        g92Var2.a.q0();
                         break;
                     default:
-                        j92 j92Var4 = f92Var2.a;
-                        j92Var4.K.j4 = null;
-                        j92Var4.k0(90, 0);
+                        k92 k92Var4 = g92Var2.a;
+                        k92Var4.K.j4 = null;
+                        k92Var4.k0(90, 0);
                         break;
                 }
             }
@@ -311,15 +311,15 @@ public final class co9 extends FrameLayout implements otb {
         this.x = linearLayout2;
         linearLayout2.setClipToPadding(false);
         linearLayout2.setClipChildren(false);
-        linearLayout2.setPadding(ol.M(8.0f), ol.M(8.0f), ol.M(8.0f), ol.M(8.0f));
+        linearLayout2.setPadding(pl.M(8.0f), pl.M(8.0f), pl.M(8.0f), pl.M(8.0f));
         frameLayout3.addView(linearLayout2, sye.e(-1, 60, 87));
         ImageView imageView4 = new ImageView(context);
-        imageView4.setImageDrawable(new oc(context));
+        imageView4.setImageDrawable(new pc(context));
         imageView4.setScaleType(scaleType);
-        uub.s(imageView4, i4, rtbVar, mode);
-        Drawable Z2 = wtb.Z(wtb.v0(i2, rtbVar), wtb.v(wtb.v0(i2, rtbVar), wtb.v0(i3, rtbVar)), ol.M(22.0f), ol.M(22.0f));
+        uub.s(imageView4, i4, stbVar, mode);
+        Drawable Z2 = wtb.Z(wtb.v0(i2, stbVar), wtb.v(wtb.v0(i2, stbVar), wtb.v0(i3, stbVar)), pl.M(22.0f), pl.M(22.0f));
         f(imageView4, i2, Z2);
-        imageView4.setBackground(new fm9(Z2));
+        imageView4.setBackground(new gm9(Z2));
         linearLayout2.addView(imageView4, sye.q(44, 44, 0.0f, 19, 0, 0, 8, 0));
         d5f.a(imageView4);
         imageView4.setContentDescription("AI");
@@ -328,67 +328,67 @@ public final class co9 extends FrameLayout implements otb {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view3) {
                 byte b22 = b3;
-                f92 f92Var2 = f92Var;
+                g92 g92Var2 = g92Var;
                 switch (b22) {
                     case 0:
-                        j92 j92Var = f92Var2.a;
-                        j92Var.K.a5();
-                        j92Var.t0();
+                        k92 k92Var = g92Var2.a;
+                        k92Var.K.a5();
+                        k92Var.t0();
                         break;
                     case 1:
-                        f92Var2.a.K.g4(view3);
+                        g92Var2.a.K.g4(view3);
                         break;
                     case 2:
-                        f92Var2.a.K.h4();
+                        g92Var2.a.K.h4();
                         break;
                     case 3:
-                        f92Var2.a.K.e4();
+                        g92Var2.a.K.e4();
                         break;
                     case 4:
-                        f92Var2.a.K.i4();
+                        g92Var2.a.K.i4();
                         break;
                     case 5:
-                        j92 j92Var2 = f92Var2.a;
-                        on9 j2 = j92Var2.K.j2();
+                        k92 k92Var2 = g92Var2.a;
+                        on9 j2 = k92Var2.K.j2();
                         if (j2 != null) {
                             TL_iv.RichMessage a = j2.a();
                             if (!a.blocks.isEmpty()) {
-                                b1 b1Var = new b1(j92Var2.getContext(), j92Var2.c);
+                                b1 b1Var = new b1(k92Var2.getContext(), k92Var2.c);
                                 b1Var.j1(a);
-                                b1Var.b2 = new jg2(j2, (byte) 20);
+                                b1Var.b2 = new kg2(j2, (byte) 20);
                                 b1Var.show();
                                 break;
                             }
                         }
                         break;
                     case 6:
-                        f92Var2.a.W(true, 0, 0, 0L, false);
+                        g92Var2.a.W(true, 0, 0, 0L, false);
                         break;
                     case 7:
-                        km9 km9Var = f92Var2.a.K.R3;
-                        if (km9Var != null) {
-                            km9Var.k();
+                        lm9 lm9Var = g92Var2.a.K.R3;
+                        if (lm9Var != null) {
+                            lm9Var.k();
                             break;
                         }
                         break;
                     case 8:
-                        km9 km9Var2 = f92Var2.a.K.R3;
-                        if (km9Var2 != null) {
-                            km9Var2.i();
+                        lm9 lm9Var2 = g92Var2.a.K.R3;
+                        if (lm9Var2 != null) {
+                            lm9Var2.i();
                             break;
                         }
                         break;
                     case 9:
-                        j92 j92Var3 = f92Var2.a;
-                        new fk9(j92Var3.J, j92Var3.c, new jg2(f92Var2, (byte) 21), j92Var3.getContext()).show();
+                        k92 k92Var3 = g92Var2.a;
+                        new gk9(k92Var3.J, k92Var3.c, new kg2(g92Var2, (byte) 21), k92Var3.getContext()).show();
                         break;
                     case 10:
-                        f92Var2.a.q0();
+                        g92Var2.a.q0();
                         break;
                     default:
-                        j92 j92Var4 = f92Var2.a;
-                        j92Var4.K.j4 = null;
-                        j92Var4.k0(90, 0);
+                        k92 k92Var4 = g92Var2.a;
+                        k92Var4.K.j4 = null;
+                        k92Var4.k0(90, 0);
                         break;
                 }
             }
@@ -397,98 +397,98 @@ public final class co9 extends FrameLayout implements otb {
         frameLayout4.setClipToPadding(false);
         frameLayout4.setClipChildren(false);
         FrameLayout frameLayout5 = new FrameLayout(context);
-        Drawable b02 = wtb.b0(ol.M(22.0f), wtb.v0(i, rtbVar));
+        Drawable b02 = wtb.b0(pl.M(22.0f), wtb.v0(i, stbVar));
         f(frameLayout5, i, b02);
-        frameLayout5.setBackground(new fm9(b02));
+        frameLayout5.setBackground(new gm9(b02));
         frameLayout4.addView(frameLayout5, sye.e(-2, 44, 81));
-        zb4 zb4Var = new zb4(context, (byte) 2);
-        zb4Var.setClipToOutline(true);
-        zb4Var.setOutlineProvider(new fj((byte) 15));
+        ac4 ac4Var = new ac4(context, (byte) 2);
+        ac4Var.setClipToOutline(true);
+        ac4Var.setOutlineProvider(new gj((byte) 15));
         LinearLayout linearLayout3 = new LinearLayout(context);
         this.E = linearLayout3;
-        linearLayout3.setPadding(ol.M(2.0f), 0, ol.M(2.0f), 0);
+        linearLayout3.setPadding(pl.M(2.0f), 0, pl.M(2.0f), 0);
         linearLayout3.setOrientation(0);
-        zb4Var.addView(linearLayout3);
-        frameLayout5.addView(zb4Var, sye.c(-1.0f, -1));
-        j02 j02Var = new j02(context, 24);
-        this.y = j02Var;
-        j02Var.setPadding(ol.M(7.0f), ol.M(7.0f), ol.M(7.0f), ol.M(7.0f));
-        uub.s(j02Var, i4, rtbVar, mode);
-        eg0 Z3 = wtb.Z(wtb.v0(i, rtbVar), wtb.v0(i3, rtbVar), ol.M(20.0f), ol.M(20.0f));
+        ac4Var.addView(linearLayout3);
+        frameLayout5.addView(ac4Var, sye.c(-1.0f, -1));
+        k02 k02Var = new k02(context, 24);
+        this.y = k02Var;
+        k02Var.setPadding(pl.M(7.0f), pl.M(7.0f), pl.M(7.0f), pl.M(7.0f));
+        uub.s(k02Var, i4, stbVar, mode);
+        fg0 Z3 = wtb.Z(wtb.v0(i, stbVar), wtb.v0(i3, stbVar), pl.M(20.0f), pl.M(20.0f));
         qub M3 = uub.M(i);
         qub M4 = uub.M(i3);
-        j02Var.setBackground(Z3);
-        uub.j(j02Var, Z3, M3, M4, rtbVar);
-        j02Var.j(h02.e, false);
-        linearLayout3.addView(j02Var, sye.r(38, 38, 16));
-        d5f.a(j02Var);
-        j02Var.setContentDescription("Emoji");
+        k02Var.setBackground(Z3);
+        uub.j(k02Var, Z3, M3, M4, stbVar);
+        k02Var.j(i02.e, false);
+        linearLayout3.addView(k02Var, sye.r(38, 38, 16));
+        d5f.a(k02Var);
+        k02Var.setContentDescription("Emoji");
         final byte b4 = 10;
-        j02Var.setOnClickListener(new View.OnClickListener() { // from class: yn9
+        k02Var.setOnClickListener(new View.OnClickListener() { // from class: yn9
             @Override // android.view.View.OnClickListener
             public final void onClick(View view3) {
                 byte b22 = b4;
-                f92 f92Var2 = f92Var;
+                g92 g92Var2 = g92Var;
                 switch (b22) {
                     case 0:
-                        j92 j92Var = f92Var2.a;
-                        j92Var.K.a5();
-                        j92Var.t0();
+                        k92 k92Var = g92Var2.a;
+                        k92Var.K.a5();
+                        k92Var.t0();
                         break;
                     case 1:
-                        f92Var2.a.K.g4(view3);
+                        g92Var2.a.K.g4(view3);
                         break;
                     case 2:
-                        f92Var2.a.K.h4();
+                        g92Var2.a.K.h4();
                         break;
                     case 3:
-                        f92Var2.a.K.e4();
+                        g92Var2.a.K.e4();
                         break;
                     case 4:
-                        f92Var2.a.K.i4();
+                        g92Var2.a.K.i4();
                         break;
                     case 5:
-                        j92 j92Var2 = f92Var2.a;
-                        on9 j2 = j92Var2.K.j2();
+                        k92 k92Var2 = g92Var2.a;
+                        on9 j2 = k92Var2.K.j2();
                         if (j2 != null) {
                             TL_iv.RichMessage a = j2.a();
                             if (!a.blocks.isEmpty()) {
-                                b1 b1Var = new b1(j92Var2.getContext(), j92Var2.c);
+                                b1 b1Var = new b1(k92Var2.getContext(), k92Var2.c);
                                 b1Var.j1(a);
-                                b1Var.b2 = new jg2(j2, (byte) 20);
+                                b1Var.b2 = new kg2(j2, (byte) 20);
                                 b1Var.show();
                                 break;
                             }
                         }
                         break;
                     case 6:
-                        f92Var2.a.W(true, 0, 0, 0L, false);
+                        g92Var2.a.W(true, 0, 0, 0L, false);
                         break;
                     case 7:
-                        km9 km9Var = f92Var2.a.K.R3;
-                        if (km9Var != null) {
-                            km9Var.k();
+                        lm9 lm9Var = g92Var2.a.K.R3;
+                        if (lm9Var != null) {
+                            lm9Var.k();
                             break;
                         }
                         break;
                     case 8:
-                        km9 km9Var2 = f92Var2.a.K.R3;
-                        if (km9Var2 != null) {
-                            km9Var2.i();
+                        lm9 lm9Var2 = g92Var2.a.K.R3;
+                        if (lm9Var2 != null) {
+                            lm9Var2.i();
                             break;
                         }
                         break;
                     case 9:
-                        j92 j92Var3 = f92Var2.a;
-                        new fk9(j92Var3.J, j92Var3.c, new jg2(f92Var2, (byte) 21), j92Var3.getContext()).show();
+                        k92 k92Var3 = g92Var2.a;
+                        new gk9(k92Var3.J, k92Var3.c, new kg2(g92Var2, (byte) 21), k92Var3.getContext()).show();
                         break;
                     case 10:
-                        f92Var2.a.q0();
+                        g92Var2.a.q0();
                         break;
                     default:
-                        j92 j92Var4 = f92Var2.a;
-                        j92Var4.K.j4 = null;
-                        j92Var4.k0(90, 0);
+                        k92 k92Var4 = g92Var2.a;
+                        k92Var4.K.j4 = null;
+                        k92Var4.k0(90, 0);
                         break;
                 }
             }
@@ -501,12 +501,12 @@ public final class co9 extends FrameLayout implements otb {
         this.F = imageView5;
         imageView5.setImageResource(R.drawable.outline_poll_attach_24);
         imageView5.setScaleType(scaleType);
-        uub.s(imageView5, i4, rtbVar, mode);
-        eg0 Z4 = wtb.Z(wtb.v0(i, rtbVar), wtb.v0(i3, rtbVar), ol.M(20.0f), ol.M(20.0f));
+        uub.s(imageView5, i4, stbVar, mode);
+        fg0 Z4 = wtb.Z(wtb.v0(i, stbVar), wtb.v0(i3, stbVar), pl.M(20.0f), pl.M(20.0f));
         qub M5 = uub.M(i);
         qub M6 = uub.M(i3);
         imageView5.setBackground(Z4);
-        uub.j(imageView5, Z4, M5, M6, rtbVar);
+        uub.j(imageView5, Z4, M5, M6, stbVar);
         linearLayout3.addView(imageView5, sye.t(38, 38, 16, 2, 0, 0, 0));
         d5f.a(imageView5);
         imageView5.setContentDescription("Attach");
@@ -515,67 +515,67 @@ public final class co9 extends FrameLayout implements otb {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view3) {
                 byte b22 = b5;
-                f92 f92Var2 = f92Var;
+                g92 g92Var2 = g92Var;
                 switch (b22) {
                     case 0:
-                        j92 j92Var = f92Var2.a;
-                        j92Var.K.a5();
-                        j92Var.t0();
+                        k92 k92Var = g92Var2.a;
+                        k92Var.K.a5();
+                        k92Var.t0();
                         break;
                     case 1:
-                        f92Var2.a.K.g4(view3);
+                        g92Var2.a.K.g4(view3);
                         break;
                     case 2:
-                        f92Var2.a.K.h4();
+                        g92Var2.a.K.h4();
                         break;
                     case 3:
-                        f92Var2.a.K.e4();
+                        g92Var2.a.K.e4();
                         break;
                     case 4:
-                        f92Var2.a.K.i4();
+                        g92Var2.a.K.i4();
                         break;
                     case 5:
-                        j92 j92Var2 = f92Var2.a;
-                        on9 j2 = j92Var2.K.j2();
+                        k92 k92Var2 = g92Var2.a;
+                        on9 j2 = k92Var2.K.j2();
                         if (j2 != null) {
                             TL_iv.RichMessage a = j2.a();
                             if (!a.blocks.isEmpty()) {
-                                b1 b1Var = new b1(j92Var2.getContext(), j92Var2.c);
+                                b1 b1Var = new b1(k92Var2.getContext(), k92Var2.c);
                                 b1Var.j1(a);
-                                b1Var.b2 = new jg2(j2, (byte) 20);
+                                b1Var.b2 = new kg2(j2, (byte) 20);
                                 b1Var.show();
                                 break;
                             }
                         }
                         break;
                     case 6:
-                        f92Var2.a.W(true, 0, 0, 0L, false);
+                        g92Var2.a.W(true, 0, 0, 0L, false);
                         break;
                     case 7:
-                        km9 km9Var = f92Var2.a.K.R3;
-                        if (km9Var != null) {
-                            km9Var.k();
+                        lm9 lm9Var = g92Var2.a.K.R3;
+                        if (lm9Var != null) {
+                            lm9Var.k();
                             break;
                         }
                         break;
                     case 8:
-                        km9 km9Var2 = f92Var2.a.K.R3;
-                        if (km9Var2 != null) {
-                            km9Var2.i();
+                        lm9 lm9Var2 = g92Var2.a.K.R3;
+                        if (lm9Var2 != null) {
+                            lm9Var2.i();
                             break;
                         }
                         break;
                     case 9:
-                        j92 j92Var3 = f92Var2.a;
-                        new fk9(j92Var3.J, j92Var3.c, new jg2(f92Var2, (byte) 21), j92Var3.getContext()).show();
+                        k92 k92Var3 = g92Var2.a;
+                        new gk9(k92Var3.J, k92Var3.c, new kg2(g92Var2, (byte) 21), k92Var3.getContext()).show();
                         break;
                     case 10:
-                        f92Var2.a.q0();
+                        g92Var2.a.q0();
                         break;
                     default:
-                        j92 j92Var4 = f92Var2.a;
-                        j92Var4.K.j4 = null;
-                        j92Var4.k0(90, 0);
+                        k92 k92Var4 = g92Var2.a;
+                        k92Var4.K.j4 = null;
+                        k92Var4.k0(90, 0);
                         break;
                 }
             }
@@ -586,43 +586,43 @@ public final class co9 extends FrameLayout implements otb {
         kubVar.setOrientation(0);
         kubVar.setClipToPadding(false);
         kubVar.setClipChildren(false);
-        kubVar.setPadding(ol.M(8.0f), ol.M(8.0f), ol.M(8.0f), ol.M(8.0f));
+        kubVar.setPadding(pl.M(8.0f), pl.M(8.0f), pl.M(8.0f), pl.M(8.0f));
         frameLayout2.addView(kubVar, sye.e(-2, 60, 81));
         FrameLayout frameLayout6 = new FrameLayout(context);
         this.I = frameLayout6;
         frameLayout6.setClipChildren(false);
         frameLayout6.setClipToPadding(false);
-        frameLayout6.setPadding(ol.M(8.0f), ol.M(8.0f), ol.M(8.0f), ol.M(8.0f));
+        frameLayout6.setPadding(pl.M(8.0f), pl.M(8.0f), pl.M(8.0f), pl.M(8.0f));
         frameLayout2.addView(frameLayout6, sye.e(80, 60, 81));
-        n79 n79Var = new n79(context);
-        this.J = n79Var;
-        n79Var.f(R.raw.group_pip_delete_icon, ol.M(16.0f), ol.M(16.0f), null);
-        k79 animatedDrawable = n79Var.getAnimatedDrawable();
+        o79 o79Var = new o79(context);
+        this.J = o79Var;
+        o79Var.f(R.raw.group_pip_delete_icon, pl.M(16.0f), pl.M(16.0f), null);
+        l79 animatedDrawable = o79Var.getAnimatedDrawable();
         if (animatedDrawable != null) {
             animatedDrawable.h = true;
             animatedDrawable.G(0);
             animatedDrawable.L(0);
         }
-        n79Var.setScaleType(scaleType);
-        n79Var.setColorFilter(new PorterDuffColorFilter(wtb.v0(i4, rtbVar), mode));
-        Drawable b03 = wtb.b0(ol.M(22.0f), wtb.v0(i2, rtbVar));
-        f(n79Var, i2, b03);
-        n79Var.setBackground(new fm9(b03));
-        frameLayout6.addView(n79Var, sye.e(-1, -1, ds7.D1));
+        o79Var.setScaleType(scaleType);
+        o79Var.setColorFilter(new PorterDuffColorFilter(wtb.v0(i4, stbVar), mode));
+        Drawable b03 = wtb.b0(pl.M(22.0f), wtb.v0(i2, stbVar));
+        f(o79Var, i2, b03);
+        o79Var.setBackground(new gm9(b03));
+        frameLayout6.addView(o79Var, sye.e(-1, -1, es7.D1));
         FrameLayout frameLayout7 = new FrameLayout(context);
-        Drawable b04 = wtb.b0(ol.M(22.0f), wtb.v0(i2, rtbVar));
+        Drawable b04 = wtb.b0(pl.M(22.0f), wtb.v0(i2, stbVar));
         f(frameLayout7, i2, b04);
-        frameLayout7.setBackground(new fm9(b04));
+        frameLayout7.setBackground(new gm9(b04));
         kubVar.addView(frameLayout7, sye.c(44.0f, -2));
         bo9 bo9Var = new bo9(this, context, (byte) 0);
         bo9Var.setHorizontalScrollBarEnabled(false);
         bo9Var.setClipToOutline(true);
-        bo9Var.setOutlineProvider(new fj((byte) 16));
+        bo9Var.setOutlineProvider(new gj((byte) 16));
         frameLayout7.addView(bo9Var, sye.c(-1.0f, -1));
         LinearLayout linearLayout4 = new LinearLayout(context);
         this.K = linearLayout4;
         linearLayout4.setOrientation(0);
-        linearLayout4.setPadding(ol.M(2.0f), 0, ol.M(2.0f), 0);
+        linearLayout4.setPadding(pl.M(2.0f), 0, pl.M(2.0f), 0);
         bo9Var.addView(linearLayout4, new FrameLayout.LayoutParams(-2, -1));
         b(R.drawable.formatting_bold, 1, false);
         b(R.drawable.formatting_italic, 2, false);
@@ -632,598 +632,598 @@ public final class co9 extends FrameLayout implements otb {
         b(R.drawable.iv_code, 4, false);
         b(R.drawable.iv_sub, TLObject.FLAG_14, true);
         b(R.drawable.iv_super, 32768, true);
-        cm9 cm9Var = new cm9(R.drawable.iv_quote, rtbVar, context);
-        this.T = cm9Var;
-        cm9Var.c(i2);
-        cm9Var.setContentDescription(of6.M0(2131746154, null));
+        dm9 dm9Var = new dm9(R.drawable.iv_quote, stbVar, context);
+        this.T = dm9Var;
+        dm9Var.c(i2);
+        dm9Var.setContentDescription(qf6.M0(2131746154, null));
         final byte b6 = 0;
-        cm9Var.setOnClickListener(new View.OnClickListener() { // from class: yn9
+        dm9Var.setOnClickListener(new View.OnClickListener() { // from class: yn9
             @Override // android.view.View.OnClickListener
             public final void onClick(View view3) {
                 byte b22 = b6;
-                f92 f92Var2 = f92Var;
+                g92 g92Var2 = g92Var;
                 switch (b22) {
                     case 0:
-                        j92 j92Var = f92Var2.a;
-                        j92Var.K.a5();
-                        j92Var.t0();
+                        k92 k92Var = g92Var2.a;
+                        k92Var.K.a5();
+                        k92Var.t0();
                         break;
                     case 1:
-                        f92Var2.a.K.g4(view3);
+                        g92Var2.a.K.g4(view3);
                         break;
                     case 2:
-                        f92Var2.a.K.h4();
+                        g92Var2.a.K.h4();
                         break;
                     case 3:
-                        f92Var2.a.K.e4();
+                        g92Var2.a.K.e4();
                         break;
                     case 4:
-                        f92Var2.a.K.i4();
+                        g92Var2.a.K.i4();
                         break;
                     case 5:
-                        j92 j92Var2 = f92Var2.a;
-                        on9 j2 = j92Var2.K.j2();
+                        k92 k92Var2 = g92Var2.a;
+                        on9 j2 = k92Var2.K.j2();
                         if (j2 != null) {
                             TL_iv.RichMessage a = j2.a();
                             if (!a.blocks.isEmpty()) {
-                                b1 b1Var = new b1(j92Var2.getContext(), j92Var2.c);
+                                b1 b1Var = new b1(k92Var2.getContext(), k92Var2.c);
                                 b1Var.j1(a);
-                                b1Var.b2 = new jg2(j2, (byte) 20);
+                                b1Var.b2 = new kg2(j2, (byte) 20);
                                 b1Var.show();
                                 break;
                             }
                         }
                         break;
                     case 6:
-                        f92Var2.a.W(true, 0, 0, 0L, false);
+                        g92Var2.a.W(true, 0, 0, 0L, false);
                         break;
                     case 7:
-                        km9 km9Var = f92Var2.a.K.R3;
-                        if (km9Var != null) {
-                            km9Var.k();
+                        lm9 lm9Var = g92Var2.a.K.R3;
+                        if (lm9Var != null) {
+                            lm9Var.k();
                             break;
                         }
                         break;
                     case 8:
-                        km9 km9Var2 = f92Var2.a.K.R3;
-                        if (km9Var2 != null) {
-                            km9Var2.i();
+                        lm9 lm9Var2 = g92Var2.a.K.R3;
+                        if (lm9Var2 != null) {
+                            lm9Var2.i();
                             break;
                         }
                         break;
                     case 9:
-                        j92 j92Var3 = f92Var2.a;
-                        new fk9(j92Var3.J, j92Var3.c, new jg2(f92Var2, (byte) 21), j92Var3.getContext()).show();
+                        k92 k92Var3 = g92Var2.a;
+                        new gk9(k92Var3.J, k92Var3.c, new kg2(g92Var2, (byte) 21), k92Var3.getContext()).show();
                         break;
                     case 10:
-                        f92Var2.a.q0();
+                        g92Var2.a.q0();
                         break;
                     default:
-                        j92 j92Var4 = f92Var2.a;
-                        j92Var4.K.j4 = null;
-                        j92Var4.k0(90, 0);
+                        k92 k92Var4 = g92Var2.a;
+                        k92Var4.K.j4 = null;
+                        k92Var4.k0(90, 0);
                         break;
                 }
             }
         });
-        linearLayout4.addView(cm9Var, sye.t(38, 38, 16, linearLayout4.getChildCount() == 0 ? 0 : 2, 0, 0, 0));
-        cm9 cm9Var2 = new cm9(R.drawable.iv_button, rtbVar, context);
-        this.Q = cm9Var2;
-        cm9Var2.c(i2);
-        cm9Var2.setContentDescription(of6.M0(2131745725, null));
+        linearLayout4.addView(dm9Var, sye.t(38, 38, 16, linearLayout4.getChildCount() == 0 ? 0 : 2, 0, 0, 0));
+        dm9 dm9Var2 = new dm9(R.drawable.iv_button, stbVar, context);
+        this.Q = dm9Var2;
+        dm9Var2.c(i2);
+        dm9Var2.setContentDescription(qf6.M0(2131745723, null));
         final byte b7 = 1;
-        cm9Var2.setOnClickListener(new View.OnClickListener() { // from class: yn9
+        dm9Var2.setOnClickListener(new View.OnClickListener() { // from class: yn9
             @Override // android.view.View.OnClickListener
             public final void onClick(View view3) {
                 byte b22 = b7;
-                f92 f92Var2 = f92Var;
+                g92 g92Var2 = g92Var;
                 switch (b22) {
                     case 0:
-                        j92 j92Var = f92Var2.a;
-                        j92Var.K.a5();
-                        j92Var.t0();
+                        k92 k92Var = g92Var2.a;
+                        k92Var.K.a5();
+                        k92Var.t0();
                         break;
                     case 1:
-                        f92Var2.a.K.g4(view3);
+                        g92Var2.a.K.g4(view3);
                         break;
                     case 2:
-                        f92Var2.a.K.h4();
+                        g92Var2.a.K.h4();
                         break;
                     case 3:
-                        f92Var2.a.K.e4();
+                        g92Var2.a.K.e4();
                         break;
                     case 4:
-                        f92Var2.a.K.i4();
+                        g92Var2.a.K.i4();
                         break;
                     case 5:
-                        j92 j92Var2 = f92Var2.a;
-                        on9 j2 = j92Var2.K.j2();
+                        k92 k92Var2 = g92Var2.a;
+                        on9 j2 = k92Var2.K.j2();
                         if (j2 != null) {
                             TL_iv.RichMessage a = j2.a();
                             if (!a.blocks.isEmpty()) {
-                                b1 b1Var = new b1(j92Var2.getContext(), j92Var2.c);
+                                b1 b1Var = new b1(k92Var2.getContext(), k92Var2.c);
                                 b1Var.j1(a);
-                                b1Var.b2 = new jg2(j2, (byte) 20);
+                                b1Var.b2 = new kg2(j2, (byte) 20);
                                 b1Var.show();
                                 break;
                             }
                         }
                         break;
                     case 6:
-                        f92Var2.a.W(true, 0, 0, 0L, false);
+                        g92Var2.a.W(true, 0, 0, 0L, false);
                         break;
                     case 7:
-                        km9 km9Var = f92Var2.a.K.R3;
-                        if (km9Var != null) {
-                            km9Var.k();
+                        lm9 lm9Var = g92Var2.a.K.R3;
+                        if (lm9Var != null) {
+                            lm9Var.k();
                             break;
                         }
                         break;
                     case 8:
-                        km9 km9Var2 = f92Var2.a.K.R3;
-                        if (km9Var2 != null) {
-                            km9Var2.i();
+                        lm9 lm9Var2 = g92Var2.a.K.R3;
+                        if (lm9Var2 != null) {
+                            lm9Var2.i();
                             break;
                         }
                         break;
                     case 9:
-                        j92 j92Var3 = f92Var2.a;
-                        new fk9(j92Var3.J, j92Var3.c, new jg2(f92Var2, (byte) 21), j92Var3.getContext()).show();
+                        k92 k92Var3 = g92Var2.a;
+                        new gk9(k92Var3.J, k92Var3.c, new kg2(g92Var2, (byte) 21), k92Var3.getContext()).show();
                         break;
                     case 10:
-                        f92Var2.a.q0();
+                        g92Var2.a.q0();
                         break;
                     default:
-                        j92 j92Var4 = f92Var2.a;
-                        j92Var4.K.j4 = null;
-                        j92Var4.k0(90, 0);
+                        k92 k92Var4 = g92Var2.a;
+                        k92Var4.K.j4 = null;
+                        k92Var4.k0(90, 0);
                         break;
                 }
             }
         });
-        linearLayout4.addView(cm9Var2, sye.t(38, 38, 16, linearLayout4.getChildCount() == 0 ? 0 : 2, 0, 0, 0));
+        linearLayout4.addView(dm9Var2, sye.t(38, 38, 16, linearLayout4.getChildCount() == 0 ? 0 : 2, 0, 0, 0));
         LinearLayout linearLayout5 = new LinearLayout(context);
         this.N = linearLayout5;
         linearLayout5.setOrientation(0);
-        linearLayout5.setPadding(ol.M(2.0f), 0, ol.M(2.0f), 0);
-        Drawable b05 = wtb.b0(ol.M(22.0f), wtb.v0(i2, rtbVar));
+        linearLayout5.setPadding(pl.M(2.0f), 0, pl.M(2.0f), 0);
+        Drawable b05 = wtb.b0(pl.M(22.0f), wtb.v0(i2, stbVar));
         f(linearLayout5, i2, b05);
-        linearLayout5.setBackground(new fm9(b05));
+        linearLayout5.setBackground(new gm9(b05));
         kubVar.addView(linearLayout5, sye.d(-2, 44.0f, 80, 8.0f, 0.0f, 0.0f, 0.0f));
-        cm9 cm9Var3 = new cm9(R.drawable.media_link_24, rtbVar, context);
-        this.P = cm9Var3;
-        cm9Var3.c(i2);
-        cm9Var3.setContentDescription(of6.M0(2131751701, null));
+        dm9 dm9Var3 = new dm9(R.drawable.media_link_24, stbVar, context);
+        this.P = dm9Var3;
+        dm9Var3.c(i2);
+        dm9Var3.setContentDescription(qf6.M0(2131751701, null));
         final byte b8 = 2;
-        cm9Var3.setOnClickListener(new View.OnClickListener() { // from class: yn9
+        dm9Var3.setOnClickListener(new View.OnClickListener() { // from class: yn9
             @Override // android.view.View.OnClickListener
             public final void onClick(View view3) {
                 byte b22 = b8;
-                f92 f92Var2 = f92Var;
+                g92 g92Var2 = g92Var;
                 switch (b22) {
                     case 0:
-                        j92 j92Var = f92Var2.a;
-                        j92Var.K.a5();
-                        j92Var.t0();
+                        k92 k92Var = g92Var2.a;
+                        k92Var.K.a5();
+                        k92Var.t0();
                         break;
                     case 1:
-                        f92Var2.a.K.g4(view3);
+                        g92Var2.a.K.g4(view3);
                         break;
                     case 2:
-                        f92Var2.a.K.h4();
+                        g92Var2.a.K.h4();
                         break;
                     case 3:
-                        f92Var2.a.K.e4();
+                        g92Var2.a.K.e4();
                         break;
                     case 4:
-                        f92Var2.a.K.i4();
+                        g92Var2.a.K.i4();
                         break;
                     case 5:
-                        j92 j92Var2 = f92Var2.a;
-                        on9 j2 = j92Var2.K.j2();
+                        k92 k92Var2 = g92Var2.a;
+                        on9 j2 = k92Var2.K.j2();
                         if (j2 != null) {
                             TL_iv.RichMessage a = j2.a();
                             if (!a.blocks.isEmpty()) {
-                                b1 b1Var = new b1(j92Var2.getContext(), j92Var2.c);
+                                b1 b1Var = new b1(k92Var2.getContext(), k92Var2.c);
                                 b1Var.j1(a);
-                                b1Var.b2 = new jg2(j2, (byte) 20);
+                                b1Var.b2 = new kg2(j2, (byte) 20);
                                 b1Var.show();
                                 break;
                             }
                         }
                         break;
                     case 6:
-                        f92Var2.a.W(true, 0, 0, 0L, false);
+                        g92Var2.a.W(true, 0, 0, 0L, false);
                         break;
                     case 7:
-                        km9 km9Var = f92Var2.a.K.R3;
-                        if (km9Var != null) {
-                            km9Var.k();
+                        lm9 lm9Var = g92Var2.a.K.R3;
+                        if (lm9Var != null) {
+                            lm9Var.k();
                             break;
                         }
                         break;
                     case 8:
-                        km9 km9Var2 = f92Var2.a.K.R3;
-                        if (km9Var2 != null) {
-                            km9Var2.i();
+                        lm9 lm9Var2 = g92Var2.a.K.R3;
+                        if (lm9Var2 != null) {
+                            lm9Var2.i();
                             break;
                         }
                         break;
                     case 9:
-                        j92 j92Var3 = f92Var2.a;
-                        new fk9(j92Var3.J, j92Var3.c, new jg2(f92Var2, (byte) 21), j92Var3.getContext()).show();
+                        k92 k92Var3 = g92Var2.a;
+                        new gk9(k92Var3.J, k92Var3.c, new kg2(g92Var2, (byte) 21), k92Var3.getContext()).show();
                         break;
                     case 10:
-                        f92Var2.a.q0();
+                        g92Var2.a.q0();
                         break;
                     default:
-                        j92 j92Var4 = f92Var2.a;
-                        j92Var4.K.j4 = null;
-                        j92Var4.k0(90, 0);
+                        k92 k92Var4 = g92Var2.a;
+                        k92Var4.K.j4 = null;
+                        k92Var4.k0(90, 0);
                         break;
                 }
             }
         });
-        linearLayout5.addView(cm9Var3, sye.r(38, 38, 16));
-        cm9 cm9Var4 = new cm9(R.drawable.msg_calendar2, rtbVar, context);
-        this.R = cm9Var4;
-        cm9Var4.c(i2);
-        cm9Var4.setContentDescription(of6.M0(2131754857, null));
+        linearLayout5.addView(dm9Var3, sye.r(38, 38, 16));
+        dm9 dm9Var4 = new dm9(R.drawable.msg_calendar2, stbVar, context);
+        this.R = dm9Var4;
+        dm9Var4.c(i2);
+        dm9Var4.setContentDescription(qf6.M0(2131754857, null));
         final byte b9 = 3;
-        cm9Var4.setOnClickListener(new View.OnClickListener() { // from class: yn9
+        dm9Var4.setOnClickListener(new View.OnClickListener() { // from class: yn9
             @Override // android.view.View.OnClickListener
             public final void onClick(View view3) {
                 byte b22 = b9;
-                f92 f92Var2 = f92Var;
+                g92 g92Var2 = g92Var;
                 switch (b22) {
                     case 0:
-                        j92 j92Var = f92Var2.a;
-                        j92Var.K.a5();
-                        j92Var.t0();
+                        k92 k92Var = g92Var2.a;
+                        k92Var.K.a5();
+                        k92Var.t0();
                         break;
                     case 1:
-                        f92Var2.a.K.g4(view3);
+                        g92Var2.a.K.g4(view3);
                         break;
                     case 2:
-                        f92Var2.a.K.h4();
+                        g92Var2.a.K.h4();
                         break;
                     case 3:
-                        f92Var2.a.K.e4();
+                        g92Var2.a.K.e4();
                         break;
                     case 4:
-                        f92Var2.a.K.i4();
+                        g92Var2.a.K.i4();
                         break;
                     case 5:
-                        j92 j92Var2 = f92Var2.a;
-                        on9 j2 = j92Var2.K.j2();
+                        k92 k92Var2 = g92Var2.a;
+                        on9 j2 = k92Var2.K.j2();
                         if (j2 != null) {
                             TL_iv.RichMessage a = j2.a();
                             if (!a.blocks.isEmpty()) {
-                                b1 b1Var = new b1(j92Var2.getContext(), j92Var2.c);
+                                b1 b1Var = new b1(k92Var2.getContext(), k92Var2.c);
                                 b1Var.j1(a);
-                                b1Var.b2 = new jg2(j2, (byte) 20);
+                                b1Var.b2 = new kg2(j2, (byte) 20);
                                 b1Var.show();
                                 break;
                             }
                         }
                         break;
                     case 6:
-                        f92Var2.a.W(true, 0, 0, 0L, false);
+                        g92Var2.a.W(true, 0, 0, 0L, false);
                         break;
                     case 7:
-                        km9 km9Var = f92Var2.a.K.R3;
-                        if (km9Var != null) {
-                            km9Var.k();
+                        lm9 lm9Var = g92Var2.a.K.R3;
+                        if (lm9Var != null) {
+                            lm9Var.k();
                             break;
                         }
                         break;
                     case 8:
-                        km9 km9Var2 = f92Var2.a.K.R3;
-                        if (km9Var2 != null) {
-                            km9Var2.i();
+                        lm9 lm9Var2 = g92Var2.a.K.R3;
+                        if (lm9Var2 != null) {
+                            lm9Var2.i();
                             break;
                         }
                         break;
                     case 9:
-                        j92 j92Var3 = f92Var2.a;
-                        new fk9(j92Var3.J, j92Var3.c, new jg2(f92Var2, (byte) 21), j92Var3.getContext()).show();
+                        k92 k92Var3 = g92Var2.a;
+                        new gk9(k92Var3.J, k92Var3.c, new kg2(g92Var2, (byte) 21), k92Var3.getContext()).show();
                         break;
                     case 10:
-                        f92Var2.a.q0();
+                        g92Var2.a.q0();
                         break;
                     default:
-                        j92 j92Var4 = f92Var2.a;
-                        j92Var4.K.j4 = null;
-                        j92Var4.k0(90, 0);
+                        k92 k92Var4 = g92Var2.a;
+                        k92Var4.K.j4 = null;
+                        k92Var4.k0(90, 0);
                         break;
                 }
             }
         });
-        linearLayout5.addView(cm9Var4, sye.r(38, 38, 16));
+        linearLayout5.addView(dm9Var4, sye.r(38, 38, 16));
         LinearLayout linearLayout6 = new LinearLayout(context);
         this.O = linearLayout6;
         linearLayout6.setOrientation(0);
-        linearLayout6.setPadding(ol.M(2.0f), 0, ol.M(2.0f), 0);
-        Drawable b06 = wtb.b0(ol.M(22.0f), wtb.v0(i2, rtbVar));
+        linearLayout6.setPadding(pl.M(2.0f), 0, pl.M(2.0f), 0);
+        Drawable b06 = wtb.b0(pl.M(22.0f), wtb.v0(i2, stbVar));
         f(linearLayout6, i2, b06);
-        linearLayout6.setBackground(new fm9(b06));
+        linearLayout6.setBackground(new gm9(b06));
         kubVar.addView(linearLayout6, sye.d(-2, 44.0f, 80, 8.0f, 0.0f, 0.0f, 0.0f));
-        cm9 cm9Var5 = new cm9(R.drawable.iv_math, rtbVar, context);
-        this.S = cm9Var5;
-        cm9Var5.c(i2);
-        cm9Var5.d();
-        arrayList.add(cm9Var5);
-        cm9Var5.setContentDescription(of6.M0(2131754859, null));
+        dm9 dm9Var5 = new dm9(R.drawable.iv_math, stbVar, context);
+        this.S = dm9Var5;
+        dm9Var5.c(i2);
+        dm9Var5.d();
+        arrayList.add(dm9Var5);
+        dm9Var5.setContentDescription(qf6.M0(2131754859, null));
         final byte b10 = 4;
-        cm9Var5.setOnClickListener(new View.OnClickListener() { // from class: yn9
+        dm9Var5.setOnClickListener(new View.OnClickListener() { // from class: yn9
             @Override // android.view.View.OnClickListener
             public final void onClick(View view3) {
                 byte b22 = b10;
-                f92 f92Var2 = f92Var;
+                g92 g92Var2 = g92Var;
                 switch (b22) {
                     case 0:
-                        j92 j92Var = f92Var2.a;
-                        j92Var.K.a5();
-                        j92Var.t0();
+                        k92 k92Var = g92Var2.a;
+                        k92Var.K.a5();
+                        k92Var.t0();
                         break;
                     case 1:
-                        f92Var2.a.K.g4(view3);
+                        g92Var2.a.K.g4(view3);
                         break;
                     case 2:
-                        f92Var2.a.K.h4();
+                        g92Var2.a.K.h4();
                         break;
                     case 3:
-                        f92Var2.a.K.e4();
+                        g92Var2.a.K.e4();
                         break;
                     case 4:
-                        f92Var2.a.K.i4();
+                        g92Var2.a.K.i4();
                         break;
                     case 5:
-                        j92 j92Var2 = f92Var2.a;
-                        on9 j2 = j92Var2.K.j2();
+                        k92 k92Var2 = g92Var2.a;
+                        on9 j2 = k92Var2.K.j2();
                         if (j2 != null) {
                             TL_iv.RichMessage a = j2.a();
                             if (!a.blocks.isEmpty()) {
-                                b1 b1Var = new b1(j92Var2.getContext(), j92Var2.c);
+                                b1 b1Var = new b1(k92Var2.getContext(), k92Var2.c);
                                 b1Var.j1(a);
-                                b1Var.b2 = new jg2(j2, (byte) 20);
+                                b1Var.b2 = new kg2(j2, (byte) 20);
                                 b1Var.show();
                                 break;
                             }
                         }
                         break;
                     case 6:
-                        f92Var2.a.W(true, 0, 0, 0L, false);
+                        g92Var2.a.W(true, 0, 0, 0L, false);
                         break;
                     case 7:
-                        km9 km9Var = f92Var2.a.K.R3;
-                        if (km9Var != null) {
-                            km9Var.k();
+                        lm9 lm9Var = g92Var2.a.K.R3;
+                        if (lm9Var != null) {
+                            lm9Var.k();
                             break;
                         }
                         break;
                     case 8:
-                        km9 km9Var2 = f92Var2.a.K.R3;
-                        if (km9Var2 != null) {
-                            km9Var2.i();
+                        lm9 lm9Var2 = g92Var2.a.K.R3;
+                        if (lm9Var2 != null) {
+                            lm9Var2.i();
                             break;
                         }
                         break;
                     case 9:
-                        j92 j92Var3 = f92Var2.a;
-                        new fk9(j92Var3.J, j92Var3.c, new jg2(f92Var2, (byte) 21), j92Var3.getContext()).show();
+                        k92 k92Var3 = g92Var2.a;
+                        new gk9(k92Var3.J, k92Var3.c, new kg2(g92Var2, (byte) 21), k92Var3.getContext()).show();
                         break;
                     case 10:
-                        f92Var2.a.q0();
+                        g92Var2.a.q0();
                         break;
                     default:
-                        j92 j92Var4 = f92Var2.a;
-                        j92Var4.K.j4 = null;
-                        j92Var4.k0(90, 0);
+                        k92 k92Var4 = g92Var2.a;
+                        k92Var4.K.j4 = null;
+                        k92Var4.k0(90, 0);
                         break;
                 }
             }
         });
-        linearLayout6.addView(cm9Var5, sye.r(38, 38, 16));
+        linearLayout6.addView(dm9Var5, sye.r(38, 38, 16));
         LinearLayout linearLayout7 = new LinearLayout(context);
         this.M = linearLayout7;
         linearLayout7.setOrientation(0);
-        linearLayout7.setPadding(ol.M(2.0f), 0, ol.M(2.0f), 0);
-        Drawable b07 = wtb.b0(ol.M(22.0f), wtb.v0(i2, rtbVar));
+        linearLayout7.setPadding(pl.M(2.0f), 0, pl.M(2.0f), 0);
+        Drawable b07 = wtb.b0(pl.M(22.0f), wtb.v0(i2, stbVar));
         f(linearLayout7, i2, b07);
-        linearLayout7.setBackground(new fm9(b07));
+        linearLayout7.setBackground(new gm9(b07));
         kubVar.addView(linearLayout7, 0, sye.d(-2, 44.0f, 80, 0.0f, 0.0f, 8.0f, 0.0f));
-        cm9 cm9Var6 = new cm9(R.drawable.input_ai, rtbVar, context);
-        cm9Var6.setImageDrawable(new oc(context));
-        cm9Var6.c(i2);
-        cm9Var6.setContentDescription(of6.M0(2131755003, null));
+        dm9 dm9Var6 = new dm9(R.drawable.input_ai, stbVar, context);
+        dm9Var6.setImageDrawable(new pc(context));
+        dm9Var6.c(i2);
+        dm9Var6.setContentDescription(qf6.M0(2131755003, null));
         final byte b11 = 5;
-        cm9Var6.setOnClickListener(new View.OnClickListener() { // from class: yn9
+        dm9Var6.setOnClickListener(new View.OnClickListener() { // from class: yn9
             @Override // android.view.View.OnClickListener
             public final void onClick(View view3) {
                 byte b22 = b11;
-                f92 f92Var2 = f92Var;
+                g92 g92Var2 = g92Var;
                 switch (b22) {
                     case 0:
-                        j92 j92Var = f92Var2.a;
-                        j92Var.K.a5();
-                        j92Var.t0();
+                        k92 k92Var = g92Var2.a;
+                        k92Var.K.a5();
+                        k92Var.t0();
                         break;
                     case 1:
-                        f92Var2.a.K.g4(view3);
+                        g92Var2.a.K.g4(view3);
                         break;
                     case 2:
-                        f92Var2.a.K.h4();
+                        g92Var2.a.K.h4();
                         break;
                     case 3:
-                        f92Var2.a.K.e4();
+                        g92Var2.a.K.e4();
                         break;
                     case 4:
-                        f92Var2.a.K.i4();
+                        g92Var2.a.K.i4();
                         break;
                     case 5:
-                        j92 j92Var2 = f92Var2.a;
-                        on9 j2 = j92Var2.K.j2();
+                        k92 k92Var2 = g92Var2.a;
+                        on9 j2 = k92Var2.K.j2();
                         if (j2 != null) {
                             TL_iv.RichMessage a = j2.a();
                             if (!a.blocks.isEmpty()) {
-                                b1 b1Var = new b1(j92Var2.getContext(), j92Var2.c);
+                                b1 b1Var = new b1(k92Var2.getContext(), k92Var2.c);
                                 b1Var.j1(a);
-                                b1Var.b2 = new jg2(j2, (byte) 20);
+                                b1Var.b2 = new kg2(j2, (byte) 20);
                                 b1Var.show();
                                 break;
                             }
                         }
                         break;
                     case 6:
-                        f92Var2.a.W(true, 0, 0, 0L, false);
+                        g92Var2.a.W(true, 0, 0, 0L, false);
                         break;
                     case 7:
-                        km9 km9Var = f92Var2.a.K.R3;
-                        if (km9Var != null) {
-                            km9Var.k();
+                        lm9 lm9Var = g92Var2.a.K.R3;
+                        if (lm9Var != null) {
+                            lm9Var.k();
                             break;
                         }
                         break;
                     case 8:
-                        km9 km9Var2 = f92Var2.a.K.R3;
-                        if (km9Var2 != null) {
-                            km9Var2.i();
+                        lm9 lm9Var2 = g92Var2.a.K.R3;
+                        if (lm9Var2 != null) {
+                            lm9Var2.i();
                             break;
                         }
                         break;
                     case 9:
-                        j92 j92Var3 = f92Var2.a;
-                        new fk9(j92Var3.J, j92Var3.c, new jg2(f92Var2, (byte) 21), j92Var3.getContext()).show();
+                        k92 k92Var3 = g92Var2.a;
+                        new gk9(k92Var3.J, k92Var3.c, new kg2(g92Var2, (byte) 21), k92Var3.getContext()).show();
                         break;
                     case 10:
-                        f92Var2.a.q0();
+                        g92Var2.a.q0();
                         break;
                     default:
-                        j92 j92Var4 = f92Var2.a;
-                        j92Var4.K.j4 = null;
-                        j92Var4.k0(90, 0);
+                        k92 k92Var4 = g92Var2.a;
+                        k92Var4.K.j4 = null;
+                        k92Var4.k0(90, 0);
                         break;
                 }
             }
         });
-        linearLayout7.addView(cm9Var6, sye.r(38, 38, 16));
-        bk3 bk3Var = new bk3(this, context, rtbVar);
-        this.G = bk3Var;
+        linearLayout7.addView(dm9Var6, sye.r(38, 38, 16));
+        ck3 ck3Var = new ck3(this, context, stbVar);
+        this.G = ck3Var;
         int i5 = wtb.Pe;
-        Drawable b08 = wtb.b0(ol.M(22.0f), wtb.v0(i5, rtbVar));
-        f(bk3Var, i5, b08);
-        bk3Var.setBackground(new fm9(b08));
-        d5f.a(bk3Var);
-        linearLayout2.addView(bk3Var, sye.q(44, 44, 0.0f, 5, 8, 0, 0, 0));
-        bk3Var.setContentDescription("Send");
+        Drawable b08 = wtb.b0(pl.M(22.0f), wtb.v0(i5, stbVar));
+        f(ck3Var, i5, b08);
+        ck3Var.setBackground(new gm9(b08));
+        d5f.a(ck3Var);
+        linearLayout2.addView(ck3Var, sye.q(44, 44, 0.0f, 5, 8, 0, 0, 0));
+        ck3Var.setContentDescription("Send");
         final byte b12 = 6;
-        bk3Var.setOnClickListener(new View.OnClickListener() { // from class: yn9
+        ck3Var.setOnClickListener(new View.OnClickListener() { // from class: yn9
             @Override // android.view.View.OnClickListener
             public final void onClick(View view3) {
                 byte b22 = b12;
-                f92 f92Var2 = f92Var;
+                g92 g92Var2 = g92Var;
                 switch (b22) {
                     case 0:
-                        j92 j92Var = f92Var2.a;
-                        j92Var.K.a5();
-                        j92Var.t0();
+                        k92 k92Var = g92Var2.a;
+                        k92Var.K.a5();
+                        k92Var.t0();
                         break;
                     case 1:
-                        f92Var2.a.K.g4(view3);
+                        g92Var2.a.K.g4(view3);
                         break;
                     case 2:
-                        f92Var2.a.K.h4();
+                        g92Var2.a.K.h4();
                         break;
                     case 3:
-                        f92Var2.a.K.e4();
+                        g92Var2.a.K.e4();
                         break;
                     case 4:
-                        f92Var2.a.K.i4();
+                        g92Var2.a.K.i4();
                         break;
                     case 5:
-                        j92 j92Var2 = f92Var2.a;
-                        on9 j2 = j92Var2.K.j2();
+                        k92 k92Var2 = g92Var2.a;
+                        on9 j2 = k92Var2.K.j2();
                         if (j2 != null) {
                             TL_iv.RichMessage a = j2.a();
                             if (!a.blocks.isEmpty()) {
-                                b1 b1Var = new b1(j92Var2.getContext(), j92Var2.c);
+                                b1 b1Var = new b1(k92Var2.getContext(), k92Var2.c);
                                 b1Var.j1(a);
-                                b1Var.b2 = new jg2(j2, (byte) 20);
+                                b1Var.b2 = new kg2(j2, (byte) 20);
                                 b1Var.show();
                                 break;
                             }
                         }
                         break;
                     case 6:
-                        f92Var2.a.W(true, 0, 0, 0L, false);
+                        g92Var2.a.W(true, 0, 0, 0L, false);
                         break;
                     case 7:
-                        km9 km9Var = f92Var2.a.K.R3;
-                        if (km9Var != null) {
-                            km9Var.k();
+                        lm9 lm9Var = g92Var2.a.K.R3;
+                        if (lm9Var != null) {
+                            lm9Var.k();
                             break;
                         }
                         break;
                     case 8:
-                        km9 km9Var2 = f92Var2.a.K.R3;
-                        if (km9Var2 != null) {
-                            km9Var2.i();
+                        lm9 lm9Var2 = g92Var2.a.K.R3;
+                        if (lm9Var2 != null) {
+                            lm9Var2.i();
                             break;
                         }
                         break;
                     case 9:
-                        j92 j92Var3 = f92Var2.a;
-                        new fk9(j92Var3.J, j92Var3.c, new jg2(f92Var2, (byte) 21), j92Var3.getContext()).show();
+                        k92 k92Var3 = g92Var2.a;
+                        new gk9(k92Var3.J, k92Var3.c, new kg2(g92Var2, (byte) 21), k92Var3.getContext()).show();
                         break;
                     case 10:
-                        f92Var2.a.q0();
+                        g92Var2.a.q0();
                         break;
                     default:
-                        j92 j92Var4 = f92Var2.a;
-                        j92Var4.K.j4 = null;
-                        j92Var4.k0(90, 0);
+                        k92 k92Var4 = g92Var2.a;
+                        k92Var4.K.j4 = null;
+                        k92Var4.k0(90, 0);
                         break;
                 }
             }
         });
-        bk3Var.setOnLongClickListener(new lt(f92Var, (byte) 14));
+        ck3Var.setOnLongClickListener(new mt(g92Var, (byte) 14));
         g(0, false);
     }
 
     public final void a(int i, int i2, boolean z) {
         LinearLayout linearLayout = this.E;
-        cm9 cm9Var = new cm9(i, this.b, linearLayout.getContext());
-        cm9Var.c(wtb.d6);
+        dm9 dm9Var = new dm9(i, this.b, linearLayout.getContext());
+        dm9Var.c(wtb.d6);
         if (z) {
-            cm9Var.d();
-            this.W.add(cm9Var);
+            dm9Var.d();
+            this.W.add(dm9Var);
         }
-        cm9Var.setTag(Integer.valueOf(i2));
-        cm9Var.setContentDescription(gm9.d0(i2));
-        cm9Var.setOnClickListener(new ib(this, i2, (byte) 6));
-        this.U.add(cm9Var);
-        linearLayout.addView(cm9Var, sye.t(38, 38, 16, linearLayout.getChildCount() == 0 ? 0 : 2, 0, 0, 0));
+        dm9Var.setTag(Integer.valueOf(i2));
+        dm9Var.setContentDescription(hm9.d0(i2));
+        dm9Var.setOnClickListener(new ib(this, i2, (byte) 6));
+        this.U.add(dm9Var);
+        linearLayout.addView(dm9Var, sye.t(38, 38, 16, linearLayout.getChildCount() == 0 ? 0 : 2, 0, 0, 0));
     }
 
     public final void b(int i, final int i2, boolean z) {
-        cm9 cm9Var = new cm9(i, this.b, getContext());
-        cm9Var.c(wtb.Pl);
+        dm9 dm9Var = new dm9(i, this.b, getContext());
+        dm9Var.c(wtb.Pl);
         if (z) {
-            cm9Var.d();
-            this.W.add(cm9Var);
+            dm9Var.d();
+            this.W.add(dm9Var);
         }
-        cm9Var.setTag(Integer.valueOf(i2));
-        cm9Var.setContentDescription(gm9.f0(i2));
-        cm9Var.setOnClickListener(new View.OnClickListener() { // from class: zn9
+        dm9Var.setTag(Integer.valueOf(i2));
+        dm9Var.setContentDescription(hm9.f0(i2));
+        dm9Var.setOnClickListener(new View.OnClickListener() { // from class: zn9
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 co9.this.a.a.K.f4(i2);
             }
         });
-        this.V.add(cm9Var);
+        this.V.add(dm9Var);
         LinearLayout linearLayout = this.K;
-        linearLayout.addView(cm9Var, sye.t(38, 38, 16, linearLayout.getChildCount() == 0 ? 0 : 2, 0, 0, 0));
+        linearLayout.addView(dm9Var, sye.t(38, 38, 16, linearLayout.getChildCount() == 0 ? 0 : 2, 0, 0, 0));
     }
 
     public final void c(int i, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
@@ -1233,20 +1233,20 @@ public final class co9 extends FrameLayout implements otb {
         while (i2 < size) {
             Object obj = arrayList.get(i2);
             i2++;
-            cm9 cm9Var = (cm9) obj;
-            int intValue = ((Integer) cm9Var.getTag()).intValue();
-            cm9Var.setSelected((i & intValue) != 0);
+            dm9 dm9Var = (dm9) obj;
+            int intValue = ((Integer) dm9Var.getTag()).intValue();
+            dm9Var.setSelected((i & intValue) != 0);
             if (intValue == 1 || intValue == 2) {
-                cm9Var.setEnabled(z5);
+                dm9Var.setEnabled(z5);
             }
         }
-        cm9 cm9Var2 = this.P;
-        cm9Var2.setSelected(z);
-        cm9 cm9Var3 = this.R;
-        cm9Var3.setSelected(z2);
-        cm9Var2.setEnabled(z3);
+        dm9 dm9Var2 = this.P;
+        dm9Var2.setSelected(z);
+        dm9 dm9Var3 = this.R;
+        dm9Var3.setSelected(z2);
+        dm9Var2.setEnabled(z3);
         this.Q.setEnabled(z4);
-        cm9Var3.setEnabled(z3);
+        dm9Var3.setEnabled(z3);
         this.S.setEnabled(z3);
     }
 
@@ -1257,13 +1257,13 @@ public final class co9 extends FrameLayout implements otb {
         while (i3 < size) {
             Object obj = arrayList.get(i3);
             i3++;
-            cm9 cm9Var = (cm9) obj;
-            boolean z = i == ((Integer) cm9Var.getTag()).intValue();
-            cm9Var.setSelected(z);
+            dm9 dm9Var = (dm9) obj;
+            boolean z = i == ((Integer) dm9Var.getTag()).intValue();
+            dm9Var.setSelected(z);
             if (!z || i2 == 0) {
-                cm9Var.a();
+                dm9Var.a();
             } else {
-                cm9Var.e(i2);
+                dm9Var.e(i2);
             }
         }
     }
@@ -1274,16 +1274,16 @@ public final class co9 extends FrameLayout implements otb {
         }
         this.d0 = z;
         float f = z ? 1.15f : 1.0f;
-        n79 n79Var = this.J;
+        o79 o79Var = this.J;
         if (z2) {
-            n79Var.animate().scaleX(f).scaleY(f).setDuration(180L).setInterpolator(j63.h).start();
+            o79Var.animate().scaleX(f).scaleY(f).setDuration(180L).setInterpolator(k63.h).start();
         } else {
-            n79Var.animate().cancel();
-            n79Var.setScaleX(f);
-            n79Var.setScaleY(f);
+            o79Var.animate().cancel();
+            o79Var.setScaleX(f);
+            o79Var.setScaleY(f);
         }
-        n79Var.setColorFilter(new PorterDuffColorFilter(wtb.v0(z ? wtb.q7 : wtb.G6, this.b), PorterDuff.Mode.SRC_IN));
-        k79 animatedDrawable = n79Var.getAnimatedDrawable();
+        o79Var.setColorFilter(new PorterDuffColorFilter(wtb.v0(z ? wtb.q7 : wtb.G6, this.b), PorterDuff.Mode.SRC_IN));
+        l79 animatedDrawable = o79Var.getAnimatedDrawable();
         if (animatedDrawable != null) {
             if (z) {
                 if (animatedDrawable.b0 > 34) {
@@ -1301,9 +1301,9 @@ public final class co9 extends FrameLayout implements otb {
         this.g0.add(view);
         this.h0.add(drawable);
         this.i0.add(Integer.valueOf(i));
-        rtb rtbVar = this.b;
-        this.j0.add(Integer.valueOf(wtb.v0(i, rtbVar)));
-        this.k0.add(Integer.valueOf(drawable instanceof RippleDrawable ? wtb.v(wtb.v0(i, rtbVar), wtb.v0(wtb.i6, rtbVar)) : 0));
+        stb stbVar = this.b;
+        this.j0.add(Integer.valueOf(wtb.v0(i, stbVar)));
+        this.k0.add(Integer.valueOf(drawable instanceof RippleDrawable ? wtb.v(wtb.v0(i, stbVar), wtb.v0(wtb.i6, stbVar)) : 0));
     }
 
     public final void g(int i, boolean z) {
@@ -1318,9 +1318,9 @@ public final class co9 extends FrameLayout implements otb {
         final byte b2 = 1;
         if (z) {
             linearLayout.setVisibility(0);
-            ViewPropertyAnimator duration = linearLayout.animate().alpha(i == 0 ? 1.0f : 0.0f).scaleX(i == 0 ? 1.0f : 0.8f).scaleY(i == 0 ? 1.0f : 0.8f).translationY(i == 0 ? 0.0f : ol.M(30.0f)).setDuration(420L);
-            j63 j63Var = j63.h;
-            duration.setInterpolator(j63Var).withEndAction(new Runnable(this) { // from class: ao9
+            ViewPropertyAnimator duration = linearLayout.animate().alpha(i == 0 ? 1.0f : 0.0f).scaleX(i == 0 ? 1.0f : 0.8f).scaleY(i == 0 ? 1.0f : 0.8f).translationY(i == 0 ? 0.0f : pl.M(30.0f)).setDuration(420L);
+            k63 k63Var = k63.h;
+            duration.setInterpolator(k63Var).withEndAction(new Runnable(this) { // from class: ao9
                 public final /* synthetic */ co9 b;
 
                 {
@@ -1354,7 +1354,7 @@ public final class co9 extends FrameLayout implements otb {
                 }
             }).start();
             kubVar.setVisibility(0);
-            kubVar.animate().alpha(i == 1 ? 1.0f : 0.0f).scaleX(i == 1 ? 1.0f : 0.8f).scaleY(i == 1 ? 1.0f : 0.8f).translationY(i == 1 ? 0.0f : ol.M(30.0f)).setDuration(420L).setInterpolator(j63Var).withEndAction(new Runnable(this) { // from class: ao9
+            kubVar.animate().alpha(i == 1 ? 1.0f : 0.0f).scaleX(i == 1 ? 1.0f : 0.8f).scaleY(i == 1 ? 1.0f : 0.8f).translationY(i == 1 ? 0.0f : pl.M(30.0f)).setDuration(420L).setInterpolator(k63Var).withEndAction(new Runnable(this) { // from class: ao9
                 public final /* synthetic */ co9 b;
 
                 {
@@ -1388,7 +1388,7 @@ public final class co9 extends FrameLayout implements otb {
                 }
             }).start();
             frameLayout.setVisibility(0);
-            frameLayout.animate().alpha(i == 2 ? 1.0f : 0.0f).scaleX(i == 2 ? 1.0f : 0.8f).scaleY(i == 2 ? 1.0f : 0.8f).setDuration(420L).setInterpolator(j63Var).withEndAction(new Runnable(this) { // from class: ao9
+            frameLayout.animate().alpha(i == 2 ? 1.0f : 0.0f).scaleX(i == 2 ? 1.0f : 0.8f).scaleY(i == 2 ? 1.0f : 0.8f).setDuration(420L).setInterpolator(k63Var).withEndAction(new Runnable(this) { // from class: ao9
                 public final /* synthetic */ co9 b;
 
                 {
@@ -1427,12 +1427,12 @@ public final class co9 extends FrameLayout implements otb {
         linearLayout.setAlpha(i == 0 ? 1.0f : 0.0f);
         linearLayout.setScaleX(i == 0 ? 1.0f : 0.8f);
         linearLayout.setScaleY(i == 0 ? 1.0f : 0.8f);
-        linearLayout.setTranslationY(i == 0 ? 0.0f : ol.M(30.0f));
+        linearLayout.setTranslationY(i == 0 ? 0.0f : pl.M(30.0f));
         kubVar.setVisibility(i == 1 ? 0 : 8);
         kubVar.setAlpha(i == 1 ? 1.0f : 0.0f);
         kubVar.setScaleX(i == 1 ? 1.0f : 0.8f);
         kubVar.setScaleY(i == 1 ? 1.0f : 0.8f);
-        kubVar.setTranslationY(i == 1 ? 0.0f : ol.M(30.0f));
+        kubVar.setTranslationY(i == 1 ? 0.0f : pl.M(30.0f));
         frameLayout.setVisibility(i != 2 ? (byte) 8 : (byte) 0);
         frameLayout.setAlpha(i == 2 ? 1.0f : 0.0f);
         frameLayout.setScaleX(i == 2 ? 1.0f : 0.8f);
@@ -1459,7 +1459,7 @@ public final class co9 extends FrameLayout implements otb {
         return this.y;
     }
 
-    public c02 getSendButton() {
+    public d02 getSendButton() {
         return this.G;
     }
 
@@ -1472,10 +1472,10 @@ public final class co9 extends FrameLayout implements otb {
     }
 
     public void setEmojiOpened(boolean z) {
-        h02 h02Var = z ? h02.d : h02.e;
-        j02 j02Var = this.y;
-        j02Var.j(h02Var, true);
-        j02Var.setContentDescription(z ? "Keyboard" : "Emoji");
+        i02 i02Var = z ? i02.d : i02.e;
+        k02 k02Var = this.y;
+        k02Var.j(i02Var, true);
+        k02Var.setContentDescription(z ? "Keyboard" : "Emoji");
     }
 
     public void setPremiumLocked(boolean z) {
@@ -1485,7 +1485,7 @@ public final class co9 extends FrameLayout implements otb {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((cm9) obj).setPremiumLocked(z);
+            ((dm9) obj).setPremiumLocked(z);
         }
     }
 
@@ -1502,12 +1502,12 @@ public final class co9 extends FrameLayout implements otb {
     }
 
     public void setSendEnabled(boolean z) {
-        bk3 bk3Var = this.G;
-        if (bk3Var.isEnabled() == z) {
+        ck3 ck3Var = this.G;
+        if (ck3Var.isEnabled() == z) {
             return;
         }
-        bk3Var.setEnabled(z);
-        np8.s(bk3Var.animate(), z ? 1.0f : 0.5f, 150L);
+        ck3Var.setEnabled(z);
+        op8.s(ck3Var.animate(), z ? 1.0f : 0.5f, 150L);
     }
 
     public void setSendLoading(boolean z) {
@@ -1549,7 +1549,7 @@ public final class co9 extends FrameLayout implements otb {
 
     /* JADX WARN: Removed duplicated region for block: B:22:0x00aa A[Catch: Exception -> 0x00e2, TryCatch #0 {Exception -> 0x00e2, blocks: (B:3:0x0007, B:5:0x0011, B:8:0x003a, B:10:0x0040, B:13:0x005c, B:15:0x0072, B:16:0x0078, B:18:0x0084, B:20:0x00a1, B:22:0x00aa, B:24:0x00b4, B:30:0x008f, B:32:0x009b, B:37:0x00be, B:39:0x00c2, B:40:0x00c7, B:42:0x00cf, B:46:0x00d3, B:49:0x00c5, B:51:0x0015, B:53:0x001e, B:54:0x0029, B:56:0x002d), top: B:2:0x0007 }] */
     /* JADX WARN: Removed duplicated region for block: B:28:0x00b7 A[ADDED_TO_REGION, SYNTHETIC] */
-    @Override // otb
+    @Override // ptb
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -1558,9 +1558,9 @@ public final class co9 extends FrameLayout implements otb {
         View view;
         ArrayList arrayList = this.k0;
         ArrayList arrayList2 = this.h0;
-        rtb rtbVar = this.b;
+        stb stbVar = this.b;
         try {
-            int v0 = wtb.v0(wtb.d6, rtbVar);
+            int v0 = wtb.v0(wtb.d6, stbVar);
             if (!this.m0 || v0 != this.l0) {
                 this.m0 = true;
                 this.l0 = v0;
@@ -1575,11 +1575,11 @@ public final class co9 extends FrameLayout implements otb {
             }
             for (int i = 0; i < arrayList2.size(); i++) {
                 Drawable drawable = (Drawable) arrayList2.get(i);
-                int v02 = wtb.v0(((Integer) this.i0.get(i)).intValue(), rtbVar);
+                int v02 = wtb.v0(((Integer) this.i0.get(i)).intValue(), stbVar);
                 boolean z2 = drawable instanceof RippleDrawable;
                 ArrayList arrayList3 = this.j0;
                 if (z2) {
-                    int v = wtb.v(v02, wtb.v0(wtb.i6, rtbVar));
+                    int v = wtb.v(v02, wtb.v0(wtb.i6, stbVar));
                     if (v02 != ((Integer) arrayList3.get(i)).intValue()) {
                         wtb.F1(drawable, v02, false);
                         z = true;
@@ -1609,22 +1609,22 @@ public final class co9 extends FrameLayout implements otb {
                     }
                 }
             }
-            n79 n79Var = this.J;
-            if (n79Var != null) {
-                int v03 = wtb.v0(this.d0 ? wtb.q7 : wtb.G6, rtbVar);
+            o79 o79Var = this.J;
+            if (o79Var != null) {
+                int v03 = wtb.v0(this.d0 ? wtb.q7 : wtb.G6, stbVar);
                 if (this.o0 && v03 == this.n0) {
                     return;
                 }
                 this.o0 = true;
                 this.n0 = v03;
-                n79Var.setColorFilter(new PorterDuffColorFilter(v03, PorterDuff.Mode.SRC_IN));
+                o79Var.setColorFilter(new PorterDuffColorFilter(v03, PorterDuff.Mode.SRC_IN));
             }
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         }
     }
 
-    @Override // otb
+    @Override // ptb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

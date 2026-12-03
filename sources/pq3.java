@@ -2,35 +2,34 @@
 
 import java.util.concurrent.Executor;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class pq3 implements Executor {
-    public static final pq3 a;
-    public static final /* synthetic */ pq3[] b;
+    public static final pq3 b = new pq3(0);
+    public static final /* synthetic */ pq3 c = new pq3(1);
+    public static final /* synthetic */ pq3 d = new pq3(2);
+    public static final /* synthetic */ pq3 e = new pq3(3);
+    public final /* synthetic */ byte a;
 
-    static {
-        pq3 pq3Var = new pq3("INSTANCE", 0);
-        a = pq3Var;
-        b = new pq3[]{pq3Var};
-    }
-
-    public static pq3 valueOf(String str) {
-        return (pq3) Enum.valueOf(pq3.class, str);
-    }
-
-    public static pq3[] values() {
-        return (pq3[]) b.clone();
+    public /* synthetic */ pq3(byte b2) {
+        this.a = b2;
     }
 
     @Override // java.util.concurrent.Executor
     public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "DirectExecutor";
+        switch (this.a) {
+            case 0:
+                runnable.run();
+                break;
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                runnable.run();
+                break;
+            default:
+                runnable.run();
+                break;
+        }
     }
 }

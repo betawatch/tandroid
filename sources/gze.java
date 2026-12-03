@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class gze {
     /* JADX WARN: Removed duplicated region for block: B:23:0x0077 A[RETURN] */
@@ -70,9 +70,9 @@ public abstract class gze {
     public static int b(int i, CharSequence charSequence) {
         while (i < charSequence.length()) {
             switch (charSequence.charAt(i)) {
-                case ds7.b1 /* 91 */:
+                case es7.b1 /* 91 */:
                     return -1;
-                case ds7.c1 /* 92 */:
+                case es7.c1 /* 92 */:
                     int i2 = i + 1;
                     if (!z1f.a(i2, charSequence)) {
                         break;
@@ -80,7 +80,7 @@ public abstract class gze {
                         i = i2;
                         break;
                     }
-                case ds7.d1 /* 93 */:
+                case es7.d1 /* 93 */:
                     return i;
             }
             i++;

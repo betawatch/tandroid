@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract /* synthetic */ class hud {
     public static final /* synthetic */ int a = 0;
@@ -28,16 +28,16 @@ public abstract /* synthetic */ class hud {
         }
     }
 
-    public static mse b(int i, int i2, ej0 ej0Var, String str, kve kveVar) {
+    public static mse b(int i, int i2, fj0 fj0Var, String str, kve kveVar) {
         try {
             tte s = mue.s();
-            int i3 = ej0Var.a;
+            int i3 = fj0Var.a;
             s.b();
             mue.r((mue) s.b, i3);
-            String str2 = ej0Var.c;
+            String str2 = fj0Var.c;
             s.b();
             mue.o((mue) s.b, str2);
-            int i4 = ej0Var.b;
+            int i4 = fj0Var.b;
             if (i4 != 0) {
                 s.b();
                 mue.p((mue) s.b, i4);

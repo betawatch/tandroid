@@ -1,269 +1,144 @@
 // default package
 
 import android.content.Context;
-import android.util.Pair;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.File;
-import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class hq0 extends o21 {
-    public final rtb a;
-    public final fq0 b;
-    public final gq0 c;
-    public final TextView d;
-    public final TextView e;
-    public iq0 f;
-    public int h;
+public final class hq0 extends Drawable {
+    public final ImageView a;
+    public final Paint b;
+    public final RectF c;
+    public final long d;
+    public final Drawable e;
+    public boolean f;
+    public float g;
+    public boolean h;
+    public final um i;
+    public final um j;
+    public final um k;
+    public l79 l;
 
-    public hq0(Context context, rtb rtbVar) {
-        super(context, rtbVar);
-        this.h = 0;
-        this.a = rtbVar;
-        fq0 fq0Var = new fq0(ol.M(10.0f));
-        fq0Var.a.setColor(wtb.v0(wtb.wj, rtbVar));
-        this.b = fq0Var;
-        setBackground(fq0Var);
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        gq0 gq0Var = new gq0(context, imageView);
-        this.c = gq0Var;
-        imageView.setImageDrawable(gq0Var);
-        addView(imageView, sye.d(40, 40.0f, 23, 7.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, sye.d(-1, -2.0f, 23, 54.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 14.0f);
-        int i = wtb.yj;
-        uub.X(textView, i, rtbVar);
-        textView.setTypeface(ol.o());
-        TextView m = np8.m(linearLayout, textView, sye.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.e = m;
-        m.setTextSize(1, 13.0f);
-        uub.X(m, i, rtbVar);
-        linearLayout.addView(m, sye.t(-1, -2, 55, 0, 0, 0, 0));
+    public hq0(Context context, ImageView imageView) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new RectF();
+        this.h = false;
+        f00 f00Var = new f00(this, (byte) 21);
+        k63 k63Var = k63.h;
+        this.i = new um(f00Var, 320L, k63Var, 0);
+        this.j = new um(new f00(this, (byte) 21), 320L, k63Var, 0);
+        this.k = new um(new f00(this, (byte) 21), 320L, k63Var, 0);
+        this.a = imageView;
+        this.d = System.currentTimeMillis();
+        this.e = a10.e(context, R.drawable.search_files_filled);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(pl.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    private void setButton(int i) {
-        if (this.h != i) {
-            this.h = i;
-            if (i == 0) {
-                setButton((n21) null);
-                return;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float f;
+        float f2;
+        l79 l79Var;
+        Canvas canvas2 = canvas;
+        Rect bounds = getBounds();
+        int centerX = bounds.centerX();
+        int centerY = bounds.centerY();
+        float d = this.k.d(this.h);
+        float f3 = 0.0f;
+        char c = 2;
+        if (d < 1.0f) {
+            float f4 = 1.0f - d;
+            float f5 = (0.4f * f4) + 0.6f;
+            canvas2.save();
+            float f6 = centerX;
+            float f7 = centerY;
+            canvas2.scale(f5, f5, f6, f7);
+            Drawable drawable = this.e;
+            drawable.setBounds(dq1.A(2, centerX, drawable), dq1.y(2, centerY, drawable), dq1.w(2, centerX, drawable), dq1.j(2, centerY, drawable));
+            drawable.setAlpha((int) (f4 * 255.0f));
+            drawable.draw(canvas2);
+            float M = pl.M(14.0f);
+            int p1 = wtb.p1(0.2f * f4, -1);
+            Paint paint = this.b;
+            paint.setColor(p1);
+            canvas2.drawCircle(f6, f7, M, paint);
+            float f8 = f4 * 1.0f;
+            paint.setColor(wtb.p1(f8, -1));
+            float f9 = f6 - M;
+            f2 = 255.0f;
+            float f10 = f7 - M;
+            float f11 = f6 + M;
+            float f12 = f7 + M;
+            RectF rectF = this.c;
+            rectF.set(f9, f10, f11, f12);
+            float d2 = this.i.d(this.f);
+            paint.setColor(wtb.p1((1.0f - d2) * f4 * 0.15f, -1));
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = this.d;
+            canvas2.drawArc(rectF, (-(((((currentTimeMillis - j) % 600) / 600.0f) - 1.0f) * 360.0f)) - 90.0f, -90.0f, false, paint);
+            float currentTimeMillis2 = ((System.currentTimeMillis() - j) * 0.45f) % 5400.0f;
+            float max = Math.max(0.0f, ((1520.0f * currentTimeMillis2) / 5400.0f) - 20.0f);
+            int i = 0;
+            while (i < 4) {
+                ya4 ya4Var = tj2.h;
+                float f13 = f3;
+                ya4Var.getInterpolation((currentTimeMillis2 - (i * 1350)) / 667.0f);
+                max += ya4Var.getInterpolation((currentTimeMillis2 - (r10 + 667)) / 667.0f) * 250.0f;
+                i++;
+                f3 = f13;
+                c = c;
             }
-            rtb rtbVar = this.a;
-            final byte b = 1;
-            if (i == 1) {
-                r31 r31Var = new r31(rtbVar, getContext(), true);
-                r31Var.e(of6.M0(2131753059, null));
-                final byte b2 = 0;
-                r31Var.b = new Runnable(this) { // from class: eq0
-                    public final /* synthetic */ hq0 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        File file;
-                        byte b3 = b2;
-                        hq0 hq0Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                t31 bulletin = hq0Var.getBulletin();
-                                if (bulletin != null) {
-                                    bulletin.j = 2750;
-                                    bulletin.i(true);
-                                }
-                                iq0 iq0Var = hq0Var.f;
-                                if (iq0Var != null) {
-                                    iq0Var.a();
-                                    break;
-                                }
-                                break;
-                            default:
-                                t31 bulletin2 = hq0Var.getBulletin();
-                                if (bulletin2 != null) {
-                                    bulletin2.b();
-                                }
-                                iq0 iq0Var2 = hq0Var.f;
-                                if (iq0Var2 != null && (file = iq0Var2.d) != null && file.exists()) {
-                                    File file2 = iq0Var2.d;
-                                    ol.t2(file2, file2.getName(), null, LaunchActivity.H1, null, true);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                };
-                if (getBulletin() != null) {
-                    r31Var.d = getBulletin();
-                }
-                setButton(r31Var);
-                return;
-            }
-            if (i == 2) {
-                r31 r31Var2 = new r31(rtbVar, getContext(), true);
-                r31Var2.e(of6.M0(2131753058, null));
-                r31Var2.b = new Runnable(this) { // from class: eq0
-                    public final /* synthetic */ hq0 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        File file;
-                        byte b3 = b;
-                        hq0 hq0Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                t31 bulletin = hq0Var.getBulletin();
-                                if (bulletin != null) {
-                                    bulletin.j = 2750;
-                                    bulletin.i(true);
-                                }
-                                iq0 iq0Var = hq0Var.f;
-                                if (iq0Var != null) {
-                                    iq0Var.a();
-                                    break;
-                                }
-                                break;
-                            default:
-                                t31 bulletin2 = hq0Var.getBulletin();
-                                if (bulletin2 != null) {
-                                    bulletin2.b();
-                                }
-                                iq0 iq0Var2 = hq0Var.f;
-                                if (iq0Var2 != null && (file = iq0Var2.d) != null && file.exists()) {
-                                    File file2 = iq0Var2.d;
-                                    ol.t2(file2, file2.getName(), null, LaunchActivity.H1, null, true);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                };
-                if (getBulletin() != null) {
-                    r31Var2.d = getBulletin();
-                }
-                setButton(r31Var2);
-            }
+            f = f3;
+            paint.setColor(wtb.p1(f8, -1));
+            canvas2 = canvas;
+            canvas2.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, this.j.e(false, this.g)) * (-360.0f) * d2, false, paint);
+            invalidateSelf();
+            canvas2.restore();
+        } else {
+            f = 0.0f;
+            f2 = 255.0f;
         }
+        if (d <= f || (l79Var = this.l) == null) {
+            return;
+        }
+        int i2 = l79Var.b / 2;
+        int i3 = l79Var.c / 2;
+        l79Var.setBounds(centerX - i2, centerY - i3, i2 + centerX, i3 + centerY);
+        this.l.setAlpha((int) (d * f2));
+        this.l.draw(canvas2);
     }
 
-    public final boolean g(iq0 iq0Var) {
-        iq0 iq0Var2 = this.f;
-        gq0 gq0Var = this.c;
-        if (iq0Var2 != iq0Var) {
-            tm tmVar = gq0Var.k;
-            gq0Var.h = false;
-            tmVar.getClass();
-            tmVar.e(true, 0.0f);
-            k79 k79Var = gq0Var.l;
-            if (k79Var != null) {
-                k79Var.y(true);
-                gq0Var.l = null;
-            }
-            tm tmVar2 = gq0Var.i;
-            gq0Var.f = false;
-            tmVar2.getClass();
-            tmVar2.e(true, 0.0f);
-        }
-        this.f = iq0Var;
-        this.d.setText(iq0Var.c);
-        boolean c = iq0Var.c();
-        TextView textView = this.e;
-        if (c) {
-            Pair b = iq0Var.b();
-            gq0Var.getClass();
-            boolean z = ((Long) b.second).longValue() > 0;
-            gq0Var.f = z;
-            if (z) {
-                gq0Var.g = Utilities.i(((Long) b.first).longValue() / ((Long) b.second).longValue(), 1.0f, 0.0f);
-            }
-            gq0Var.invalidateSelf();
-            if (((Long) b.first).longValue() <= 0) {
-                textView.setText(of6.M0(2131753056, null));
-            } else {
-                long longValue = ((Long) b.second).longValue();
-                Object obj = b.first;
-                if (longValue <= 0) {
-                    textView.setText(ol.j0(((Long) obj).longValue(), false, false));
-                } else {
-                    textView.setText(ol.j0(((Long) obj).longValue(), false, false) + " / " + ol.j0(((Long) b.second).longValue(), false, false));
-                }
-            }
-            setButton(1);
-            return false;
-        }
-        if (iq0Var.i) {
-            t31 bulletin = getBulletin();
-            if (bulletin != null) {
-                bulletin.b();
-            }
-            return true;
-        }
-        if (iq0Var.h) {
-            textView.setText(of6.M0(2131753057, null));
-            setButton(2);
-            if (!gq0Var.h) {
-                gq0Var.h = true;
-                k79 k79Var2 = new k79(R.raw.contact_check, ol.M(40.0f), ol.M(40.0f));
-                gq0Var.l = k79Var2;
-                k79Var2.N(gq0Var.a);
-                gq0Var.l.F(true);
-                gq0Var.l.start();
-                gq0Var.g = 1.0f;
-            }
-            t31 bulletin2 = getBulletin();
-            if (bulletin2 != null) {
-                bulletin2.i(false);
-                bulletin2.j = 5000;
-                bulletin2.i(true);
-            }
-        }
-        return false;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return pl.M(40.0f);
     }
 
-    @Override // o21, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(68.0f), TLObject.FLAG_30));
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return pl.M(40.0f);
     }
 
-    public void setArrow(int i) {
-        fq0 fq0Var = this.b;
-        fq0Var.getClass();
-        boolean z = i >= 0;
-        fq0Var.e = z;
-        if (z) {
-            fq0Var.f = i;
-        }
-        fq0Var.invalidateSelf();
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // x21, otb
-    public final void updateColors() {
-        super.updateColors();
-        fq0 fq0Var = this.b;
-        if (fq0Var != null) {
-            try {
-                fq0Var.a.setColor(wtb.v0(wtb.wj, this.a));
-                fq0Var.invalidateSelf();
-            } catch (Exception e) {
-                ue4.g(e, true);
-            }
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

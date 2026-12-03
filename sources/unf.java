@@ -9,7 +9,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.RunnableFuture;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class unf extends AbstractExecutorService implements AutoCloseable, ExecutorService {
     public final ExecutorService a;
@@ -60,7 +60,7 @@ public class unf extends AbstractExecutorService implements AutoCloseable, Execu
 
     @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
     public final /* synthetic */ Future submit(Runnable runnable) {
-        return (ub6) super.submit(runnable);
+        return (wb6) super.submit(runnable);
     }
 
     public final String toString() {
@@ -69,12 +69,12 @@ public class unf extends AbstractExecutorService implements AutoCloseable, Execu
 
     @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
     public final /* synthetic */ Future submit(Runnable runnable, Object obj) {
-        return (ub6) super.submit(runnable, obj);
+        return (wb6) super.submit(runnable, obj);
     }
 
     @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
     public final /* synthetic */ Future submit(Callable callable) {
-        return (ub6) super.submit(callable);
+        return (wb6) super.submit(callable);
     }
 
     @Override // java.util.concurrent.AbstractExecutorService

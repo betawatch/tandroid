@@ -1,37 +1,38 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class l97 implements zb9 {
-    public final /* synthetic */ o97 a;
+public final /* synthetic */ class l97 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m97 b;
 
-    public l97(o97 o97Var) {
-        this.a = o97Var;
+    public /* synthetic */ l97(m97 m97Var, byte b) {
+        this.a = b;
+        this.b = m97Var;
     }
 
-    @Override // zb9
-    public final void c(int i, View view) {
-        o97 o97Var = this.a;
-        if (o97Var.a != 1 || o97Var.r.f.size() <= 1) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        m97 m97Var = this.b;
+        switch (b) {
+            case 0:
+                if (m97Var.W != -1) {
+                    es7.f(m97Var.Y.d0.x).j(m97Var.W);
+                    m97Var.W = -1;
+                    break;
+                }
+                break;
+            case 1:
+                m97Var.Y.i();
+                break;
+            default:
+                if (m97Var.W != -1) {
+                    es7.f(m97Var.Y.d0.x).j(m97Var.W);
+                    m97Var.W = -1;
+                    break;
+                }
+                break;
         }
-        int e1 = ((s87) o97Var.r.f.get(i)).e1();
-        boolean z = o97Var.r.g.get(e1, false);
-        boolean z2 = !z;
-        if (o97Var.r.g.size() == 1 && z) {
-            return;
-        }
-        u87 u87Var = o97Var.r;
-        if (z) {
-            u87Var.g.delete(e1);
-        } else {
-            u87Var.g.put(e1, z2);
-        }
-        if (view instanceof ld2) {
-            ((ld2) view).o3(z2, z2, true);
-        }
-        o97Var.l(true);
     }
 }

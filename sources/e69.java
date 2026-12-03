@@ -1,115 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.TextUtils;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.FrameLayout;
 import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class e69 extends FrameLayout implements otb {
-    public final oc0 a;
-    public final ImageReceiver b;
-    public final TextView c;
-    public final TextView d;
-    public final di2 e;
-    private final Path f;
-    public final Paint h;
-    public final rtb n;
-    public final int[] r;
-    public boolean s;
+public final class e69 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ o52 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ k69 c;
+    public final /* synthetic */ TextView d;
+    public final /* synthetic */ jv0 e;
+    public final /* synthetic */ qic f;
+    public final /* synthetic */ qd[] g;
+    public final /* synthetic */ View h;
 
-    public e69(Context context, rtb rtbVar) {
-        super(context);
-        this.a = new oc0((rtb) null);
-        this.b = new ImageReceiver(this);
-        this.f = new Path();
-        this.h = new Paint(1);
-        this.r = new int[1];
-        this.n = rtbVar;
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setSingleLine();
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        uub.X(textView, wtb.G6, rtbVar);
-        textView.setTypeface(ol.o());
-        textView.setTextSize(1, 16.0f);
-        boolean z = of6.a0;
-        addView(textView, sye.d(-1, -2.0f, 7, z ? 40.0f : 78.0f, 10.33f, z ? 78.0f : 40.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setLines(2);
-        textView2.setEllipsize(truncateAt);
-        uub.X(textView2, wtb.z6, rtbVar);
-        textView2.setTextSize(1, 15.0f);
-        boolean z2 = of6.a0;
-        addView(textView2, sye.d(-1, -2.0f, 7, z2 ? 40.0f : 78.0f, 32.0f, z2 ? 78.0f : 40.0f, 0.0f));
-        di2 di2Var = new di2(21, rtbVar, getContext());
-        this.e = di2Var;
-        di2Var.b(-1, wtb.d6, wtb.k7);
-        di2Var.setDrawUnchecked(false);
-        di2Var.setDrawBackgroundAsArc(3);
-        addView(di2Var, sye.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
+    public e69(o52 o52Var, int i, k69 k69Var, TextView textView, jv0 jv0Var, qic qicVar, qd[] qdVarArr, View view) {
+        this.a = o52Var;
+        this.b = i;
+        this.c = k69Var;
+        this.d = textView;
+        this.e = jv0Var;
+        this.f = qicVar;
+        this.g = qdVarArr;
+        this.h = view;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = of6.a0 ? getMeasuredWidth() - ol.M(65.0f) : ol.M(9.0f);
-        float M = ol.M(11.33f);
-        float M2 = ol.M(56.0f);
-        float M3 = ol.M(56.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.i0(measuredWidth, M, M2, M3);
-        imageReceiver.h(canvas, null);
-        super.onDraw(canvas);
-        canvas.drawPath(this.f, this.h);
-        if (this.s) {
-            Paint U0 = wtb.U0("paintDivider", this.n);
-            if (U0 == null) {
-                U0 = wtb.j0;
-            }
-            canvas.drawRect(ol.M(of6.a0 ? 0.0f : 78.0f), getMeasuredHeight() - 1, getWidth() - ol.M(of6.a0 ? 78.0f : 0.0f), getMeasuredHeight(), U0);
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(78.0f) + (this.s ? 1 : 0), TLObject.FLAG_30));
-        Paint.Style style = Paint.Style.STROKE;
-        Paint paint = this.h;
-        paint.setStyle(style);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(ol.O(1.66f));
-        paint.setColor(wtb.p1(0.85f, wtb.v0(wtb.z6, this.n)));
-        this.f.rewind();
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        float O = of6.a0 ? ol.O(29.66f) : getMeasuredWidth() - ol.O(24.33f);
-        this.f.moveTo(O, measuredHeight - ol.O(5.66f));
-        this.f.lineTo((ol.O(5.33f) * (of6.a0 ? -1 : 1)) + O, measuredHeight);
-        this.f.lineTo(O, ol.O(5.66f) + measuredHeight);
-    }
-
-    @Override // otb
-    public final void updateColors() {
-        try {
-            this.h.setColor(wtb.p1(0.85f, wtb.v0(wtb.z6, this.n)));
-            invalidate();
-        } catch (Exception e) {
-            ue4.g(e, true);
+        o52 o52Var = this.a;
+        String obj = o52Var.getText().toString();
+        if (obj.length() <= 0 || obj.length() > 32) {
+            pl.B3(o52Var);
+            return true;
         }
-    }
-
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
+        l69 f = l69.f(this.b);
+        k69 k69Var = this.c;
+        int i2 = k69Var == null ? -1 : k69Var.a;
+        k69 d = f.d(obj);
+        if (d != null && d.a != i2) {
+            pl.B3(o52Var);
+            this.d.setText(qf6.M0(2131752635, null));
+            this.e.a(Boolean.TRUE);
+            return true;
+        }
+        this.f.a(obj);
+        qd[] qdVarArr = this.g;
+        qd qdVar = qdVarArr[0];
+        if (qdVar != null) {
+            qdVar.dismiss();
+        }
+        if (qdVarArr[0] == h69.f) {
+            h69.f = null;
+        }
+        View view = this.h;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

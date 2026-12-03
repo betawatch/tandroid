@@ -1,24 +1,40 @@
 // default package
 
 import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public abstract class lz9 {
-    public final String a;
+public final class lz9 extends mz9 {
+    public final /* synthetic */ TLRPC.Chat b;
 
-    public lz9(String str) {
-        this.a = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lz9(String str, TLRPC.Chat chat) {
+        super(str);
+        this.b = chat;
     }
 
-    public String a() {
-        return of6.M0(2131743184, null);
+    @Override // mz9
+    public final String a() {
+        return qf6.M0(2131754814, null);
     }
 
-    public abstract String b();
+    @Override // mz9
+    public final String b() {
+        return this.b.title;
+    }
 
-    public abstract void c(e eVar);
+    @Override // mz9
+    public final void c(e eVar) {
+        eVar.presentFragment(cw1.ga(-this.b.id));
+    }
 
-    public abstract void d(ImageReceiver imageReceiver);
+    @Override // mz9
+    public final void d(ImageReceiver imageReceiver) {
+        pc0 pc0Var = new pc0((stb) null);
+        TLRPC.Chat chat = this.b;
+        pc0Var.p(chat);
+        imageReceiver.U(chat, pc0Var, null);
+    }
 }

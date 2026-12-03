@@ -1,40 +1,38 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class oz8 {
-    public final long a;
-    public final TLRPC.Document b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public p5b f;
-    public RadialGradient h;
-    public Paint i;
-    public dm j;
-    public tm k;
-    public final t51 m;
-    public int g = -1;
-    public final RectF l = new RectF();
+public final class oz8 extends ly0 {
+    public long h1;
 
-    public oz8(pz8 pz8Var, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        this.m = new t51(pz8Var);
-        this.a = tL_starGiftUnique.id;
-        TLRPC.Document document = tL_starGiftUnique.getDocument();
-        this.b = document;
-        this.c = document == null ? 0L : document.id;
-        this.d = ((TL_stars.starGiftAttributeBackdrop) b3b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class)).center_color | (-16777216);
-        this.e = tL_starGiftUnique.slug;
-        this.f = new p5b(1, 6);
-        float M = ol.M(36.0f);
-        float f = (-M) / 2.0f;
-        float f2 = M / 2.0f;
-        this.f.c.set(f, f, f2, f2);
+    public oz8(Context context, long j, TL_stars.SavedStarGift savedStarGift, stb stbVar, iic iicVar) {
+        super(1, stbVar, context, false);
+        this.h1 = 0L;
+        F();
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        TextView b = t6f.b(context, 20.0f, wtb.G6, true, stbVar);
+        b.setText(qf6.M0(2131749819, null));
+        linearLayout.addView(b, sye.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
+        TextView b2 = t6f.b(context, 14.0f, wtb.y6, false, stbVar);
+        b2.setText(qf6.M0(2131749820, null));
+        linearLayout.addView(b2, sye.k(22.0f, 4.33f, 22.0f, 10.0f, -1, -2));
+        b61 b61Var = new b61(stbVar, context, true);
+        t2b D = c3b.v(this.a, false).D(j, true);
+        nz8 nz8Var = new nz8(context, this.a, 0, false, new ne7(this, D, (byte) 9), new md8(this, b61Var, (byte) 16), null, stbVar);
+        nz8Var.setSpanCount(3);
+        nz8Var.setOverScrollMode(2);
+        nz8Var.setScrollEnabled(false);
+        linearLayout.addView(nz8Var, sye.k(11.0f, 0.0f, 11.0f, 0.0f, -1, -2));
+        b61Var.i(qf6.M0(2131749821, null), false, true);
+        linearLayout.addView(b61Var, sye.k(22.0f, 9.0f, 22.0f, 9.0f, -1, 48));
+        b61Var.setEnabled(false);
+        b61Var.setOnClickListener(new kg((Object) this, (Object) D, (Object) savedStarGift, (Object) iicVar, (byte) 15));
+        this.N = linearLayout;
     }
 }

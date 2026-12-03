@@ -14,7 +14,7 @@ import java.util.HashSet;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlSerializer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class q5f {
     public static String a(XmlPullParser xmlPullParser, String str) {
@@ -22,9 +22,9 @@ public abstract class q5f {
         return attributeValue == null ? xmlPullParser.getAttributeValue(null, str) : attributeValue;
     }
 
-    public static bt b(File file, Context context) {
-        dqa c;
-        bt btVar = new bt(0);
+    public static ct b(File file, Context context) {
+        eqa c;
+        ct ctVar = new ct(0);
         try {
             FileInputStream fileInputStream = new FileInputStream(file);
             try {
@@ -37,23 +37,23 @@ public abstract class q5f {
                             break;
                         }
                         if (next == 2 && newPullParser.getName().equals("target") && (c = c(newPullParser, context)) != null) {
-                            btVar.put(c.c.b, c);
+                            ctVar.put(c.c.b, c);
                         }
                     }
                 }
                 fileInputStream.close();
-                return btVar;
+                return ctVar;
             } finally {
             }
         } catch (Exception e) {
             file.delete();
             Log.e("ShortcutInfoCompatSaver", "Failed to load saved values from file " + file.getAbsolutePath() + ". Old state removed, new added", e);
-            return btVar;
+            return ctVar;
         }
     }
 
-    public static dqa c(XmlPullParser xmlPullParser, Context context) {
-        dqa dqaVar;
+    public static eqa c(XmlPullParser xmlPullParser, Context context) {
+        eqa eqaVar;
         Intent intent;
         if (!xmlPullParser.getName().equals("target")) {
             return null;
@@ -75,11 +75,11 @@ public abstract class q5f {
         while (true) {
             int next = xmlPullParser.next();
             if (next == 1) {
-                dqaVar = null;
+                eqaVar = null;
                 break;
             }
             if (next != 2) {
-                dqaVar = null;
+                eqaVar = null;
                 if (next == 3 && xmlPullParser.getName().equals("target")) {
                     break;
                 }
@@ -109,38 +109,38 @@ public abstract class q5f {
                 }
             }
         }
-        wpa wpaVar = new wpa();
-        wpaVar.a = context;
-        wpaVar.b = a;
-        wpaVar.e = a2;
-        wpaVar.m = parseInt;
+        xpa xpaVar = new xpa();
+        xpaVar.a = context;
+        xpaVar.b = a;
+        xpaVar.e = a2;
+        xpaVar.m = parseInt;
         if (!TextUtils.isEmpty(a3)) {
-            wpaVar.f = a3;
+            xpaVar.f = a3;
         }
         if (!TextUtils.isEmpty(a4)) {
-            wpaVar.g = a4;
+            xpaVar.g = a4;
         }
         if (unflattenFromString != null) {
-            wpaVar.d = unflattenFromString;
+            xpaVar.d = unflattenFromString;
         }
         if (!arrayList.isEmpty()) {
-            wpaVar.c = (Intent[]) arrayList.toArray(new Intent[0]);
+            xpaVar.c = (Intent[]) arrayList.toArray(new Intent[0]);
         }
         if (!hashSet.isEmpty()) {
-            dt dtVar = new dt(0);
-            dtVar.addAll(hashSet);
-            wpaVar.j = dtVar;
+            et etVar = new et(0);
+            etVar.addAll(hashSet);
+            xpaVar.j = etVar;
         }
-        if (TextUtils.isEmpty(wpaVar.e)) {
-            nf6.i("Shortcut must have a non-empty label");
-            return dqaVar;
+        if (TextUtils.isEmpty(xpaVar.e)) {
+            pf6.i("Shortcut must have a non-empty label");
+            return eqaVar;
         }
-        Intent[] intentArr = wpaVar.c;
+        Intent[] intentArr = xpaVar.c;
         if (intentArr != null && intentArr.length != 0) {
-            return new dqa(wpaVar, a6, a7);
+            return new eqa(xpaVar, a6, a7);
         }
-        nf6.i("Shortcut must have an intent");
-        return dqaVar;
+        pf6.i("Shortcut must have an intent");
+        return eqaVar;
     }
 
     public static void d(XmlSerializer xmlSerializer, String str, String str2) {
@@ -150,21 +150,21 @@ public abstract class q5f {
         xmlSerializer.attribute(null, str, str2);
     }
 
-    public static void e(XmlSerializer xmlSerializer, dqa dqaVar) {
+    public static void e(XmlSerializer xmlSerializer, eqa eqaVar) {
         xmlSerializer.startTag(null, "target");
-        wpa wpaVar = dqaVar.c;
-        String str = dqaVar.b;
-        String str2 = dqaVar.a;
-        d(xmlSerializer, "id", wpaVar.b);
-        d(xmlSerializer, "short_label", wpaVar.e.toString());
-        d(xmlSerializer, "rank", Integer.toString(wpaVar.m));
-        if (!TextUtils.isEmpty(wpaVar.f)) {
-            d(xmlSerializer, "long_label", wpaVar.f.toString());
+        xpa xpaVar = eqaVar.c;
+        String str = eqaVar.b;
+        String str2 = eqaVar.a;
+        d(xmlSerializer, "id", xpaVar.b);
+        d(xmlSerializer, "short_label", xpaVar.e.toString());
+        d(xmlSerializer, "rank", Integer.toString(xpaVar.m));
+        if (!TextUtils.isEmpty(xpaVar.f)) {
+            d(xmlSerializer, "long_label", xpaVar.f.toString());
         }
-        if (!TextUtils.isEmpty(wpaVar.g)) {
-            d(xmlSerializer, "disabled_message", wpaVar.g.toString());
+        if (!TextUtils.isEmpty(xpaVar.g)) {
+            d(xmlSerializer, "disabled_message", xpaVar.g.toString());
         }
-        ComponentName componentName = wpaVar.d;
+        ComponentName componentName = xpaVar.d;
         if (componentName != null) {
             d(xmlSerializer, "component", componentName.flattenToString());
         }
@@ -174,7 +174,7 @@ public abstract class q5f {
         if (!TextUtils.isEmpty(str)) {
             d(xmlSerializer, "icon_bitmap_path", str);
         }
-        Intent[] intentArr = wpaVar.c;
+        Intent[] intentArr = xpaVar.c;
         for (Intent intent : (Intent[]) Arrays.copyOf(intentArr, intentArr.length)) {
             xmlSerializer.startTag(null, "intent");
             d(xmlSerializer, "action", intent.getAction());
@@ -184,7 +184,7 @@ public abstract class q5f {
             }
             xmlSerializer.endTag(null, "intent");
         }
-        for (String str3 : wpaVar.j) {
+        for (String str3 : xpaVar.j) {
             if (!TextUtils.isEmpty(str3)) {
                 xmlSerializer.startTag(null, "categories");
                 d(xmlSerializer, "name", str3);

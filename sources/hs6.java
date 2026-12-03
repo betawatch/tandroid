@@ -1,1406 +1,205 @@
 // default package
 
-import android.os.RemoteException;
-import java.lang.ref.WeakReference;
+import android.os.Build;
+import android.os.Environment;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class hs6 implements gl8 {
-    public final /* synthetic */ byte a = 0;
-    public final Object b;
-    public final Object c;
+public final /* synthetic */ class hs6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ is6 b;
 
-    public hs6(u17 u17Var, tl8 tl8Var) {
-        this.b = new WeakReference(u17Var);
-        this.c = new WeakReference(tl8Var);
+    public /* synthetic */ hs6(is6 is6Var, byte b) {
+        this.a = b;
+        this.b = is6Var;
     }
 
-    @Override // gl8
-    public final void A(int i, hl8 hl8Var, hl8 hl8Var2) {
-        z7c z7cVar;
+    @Override // java.lang.Runnable
+    public final void run() {
         boolean z;
+        File file;
+        File file2;
         byte b = this.a;
-        Object obj = this.c;
+        byte b2 = 0;
+        is6 is6Var = this.b;
         switch (b) {
             case 0:
-                is6 is6Var = (is6) obj;
-                if (i == 1) {
-                    long j = is6Var.c;
-                    if (j != -9223372036854775807L) {
-                        is6Var.c(j, hl8Var.f);
-                    }
-                    is6Var.c = ((t84) this.b).g() ? hl8Var2.f : -9223372036854775807L;
-                    ol.r(is6Var.e);
+                is6Var.s.a(is6Var.n);
+                break;
+            case 1:
+                if (!is6Var.h) {
+                    is6Var.b.show();
                     break;
                 }
                 break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) obj).get()) != null) {
-                        pl8 pl8Var = h.s;
-                        f84 f84Var = pl8Var.a;
-                        int i2 = pl8Var.b;
-                        pfa pfaVar = pl8Var.c;
-                        tk8 tk8Var = pl8Var.g;
-                        int i3 = pl8Var.h;
-                        boolean z2 = pl8Var.i;
-                        wxb wxbVar = pl8Var.j;
-                        int i4 = pl8Var.k;
-                        hmc hmcVar = pl8Var.l;
-                        jx6 jx6Var = pl8Var.m;
-                        float f = pl8Var.n;
-                        float f2 = pl8Var.o;
-                        int i5 = pl8Var.p;
-                        n00 n00Var = pl8Var.q;
-                        m63 m63Var = pl8Var.r;
-                        vg3 vg3Var = pl8Var.s;
-                        int i6 = pl8Var.t;
-                        boolean z3 = pl8Var.u;
-                        boolean z4 = pl8Var.v;
-                        int i7 = pl8Var.w;
-                        boolean z5 = pl8Var.x;
-                        boolean z6 = pl8Var.y;
-                        int i8 = pl8Var.z;
-                        int i9 = pl8Var.A;
-                        jx6 jx6Var2 = pl8Var.B;
-                        long j2 = pl8Var.C;
-                        long j3 = pl8Var.D;
-                        long j4 = pl8Var.E;
-                        c8c c8cVar = pl8Var.F;
-                        z7c z7cVar2 = pl8Var.G;
-                        try {
-                            if (!wxbVar.p()) {
-                                z7cVar = z7cVar2;
-                                if (pfaVar.a.b >= wxbVar.o()) {
-                                    z = false;
-                                    v2f.p(z);
-                                    h.s = new pl8(f84Var, i2, pfaVar, hl8Var, hl8Var2, i, tk8Var, i3, z2, hmcVar, wxbVar, i4, jx6Var, f, f2, n00Var, i5, m63Var, vg3Var, i6, z3, z4, i7, i8, i9, z5, z6, jx6Var2, j2, j3, j4, c8cVar, z7cVar);
-                                    h.c.a(true, true);
-                                    m27 m27Var = (m27) h.h.l.e;
-                                    u17 u17Var = m27Var.j;
-                                    u17Var.t();
-                                    m27Var.q0(u17Var.t);
-                                    break;
+            case 2:
+                boolean z2 = is6Var.w;
+                k5 k5Var = is6Var.a;
+                ArrayList arrayList = is6Var.c;
+                try {
+                    byte b3 = 4;
+                    try {
+                        if (Build.VERSION.SDK_INT >= 29) {
+                            int size = arrayList.size();
+                            for (int i = 0; i < size; i++) {
+                                u87 u87Var = (u87) arrayList.get(i);
+                                if (!is6Var.b(u87Var)) {
+                                    String str = u87Var.k.attachPath;
+                                    TLRPC.Document F0 = u87Var.F0();
+                                    TLRPC.Document document = u87Var.f3;
+                                    if (document != null) {
+                                        str = null;
+                                        F0 = document;
+                                    }
+                                    String C = qe4.C(F0);
+                                    if (str != null && str.length() > 0 && !new File(str).exists()) {
+                                        str = null;
+                                    }
+                                    if (TextUtils.isEmpty(str)) {
+                                        qe4.H(k5Var.a);
+                                        TLRPC.MessageMedia n1 = u87.n1(u87Var);
+                                        TLRPC.Document document2 = u87Var.f3;
+                                        if (document2 != null) {
+                                            file2 = qe4.L(document2, null, false, true);
+                                        } else {
+                                            File O = qe4.O(u87Var.k, false, true);
+                                            if (n1 instanceof TLRPC.TL_messageMediaDocument) {
+                                                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = (TLRPC.TL_messageMediaDocument) n1;
+                                                if (!tL_messageMediaDocument.alt_documents.isEmpty()) {
+                                                    file2 = qe4.L(tL_messageMediaDocument.alt_documents.get(0), null, false, true);
+                                                }
+                                            }
+                                            file2 = O;
+                                        }
+                                        str = file2.toString();
+                                    }
+                                    File file3 = new File(str);
+                                    if (!file3.exists()) {
+                                        is6Var.r = new CountDownLatch(1);
+                                        pl.e3(new nr6(is6Var, u87Var, b3));
+                                        is6Var.r.await();
+                                    }
+                                    if (!is6Var.f) {
+                                        if (!file3.exists()) {
+                                            qe4.H(k5Var.a);
+                                            file3 = qe4.L(u87Var.k, null, true, true);
+                                            StringBuilder sb = new StringBuilder();
+                                            sb.append("saving file: correcting path from ");
+                                            sb.append(str);
+                                            sb.append(" to ");
+                                            sb.append(file3 == null ? null : file3.getAbsolutePath());
+                                            ve4.b(sb.toString());
+                                        }
+                                        if (file3 != null && file3.exists()) {
+                                            MediaController.h0(z2 ? 3 : 2, file3, C);
+                                            is6Var.n++;
+                                        }
+                                    }
                                 }
-                            } else {
-                                z7cVar = z7cVar2;
                             }
-                            m27 m27Var2 = (m27) h.h.l.e;
-                            u17 u17Var2 = m27Var2.j;
-                            u17Var2.t();
-                            m27Var2.q0(u17Var2.t);
-                        } catch (RemoteException e) {
-                            amd.d("MediaSessionImpl", "Exception in using media1 API", e);
+                        } else {
+                            File externalStoragePublicDirectory = z2 ? Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC) : Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+                            externalStoragePublicDirectory.mkdir();
+                            int size2 = arrayList.size();
+                            for (int i2 = 0; i2 < size2; i2++) {
+                                u87 u87Var2 = (u87) arrayList.get(i2);
+                                if (!is6Var.b(u87Var2)) {
+                                    TLRPC.Document F02 = u87Var2.F0();
+                                    TLRPC.Document document3 = u87Var2.f3;
+                                    if (document3 != null) {
+                                        F02 = document3;
+                                    }
+                                    String C2 = qe4.C(F02);
+                                    File file4 = new File(externalStoragePublicDirectory, C2);
+                                    if (file4.exists()) {
+                                        int lastIndexOf = C2.lastIndexOf(46);
+                                        for (int i3 = 0; i3 < 10; i3++) {
+                                            file4 = new File(externalStoragePublicDirectory, lastIndexOf != -1 ? C2.substring(0, lastIndexOf) + "(" + (i3 + 1) + ")" + C2.substring(lastIndexOf) : C2 + "(" + (i3 + 1) + ")");
+                                            if (file4.exists()) {
+                                            }
+                                        }
+                                    }
+                                    if (!file4.exists()) {
+                                        file4.createNewFile();
+                                    }
+                                    String str2 = u87Var2.k.attachPath;
+                                    if (u87Var2.f3 != null) {
+                                        str2 = null;
+                                    }
+                                    if (str2 != null && str2.length() > 0 && !new File(str2).exists()) {
+                                        str2 = null;
+                                    }
+                                    if (u87Var2.f3 != null) {
+                                        qe4.H(k5Var.a);
+                                        file = qe4.L(u87Var2.f3, null, false, true);
+                                    } else {
+                                        if (str2 == null || str2.length() == 0) {
+                                            qe4.H(k5Var.a);
+                                            str2 = qe4.O(u87Var2.k, false, true).toString();
+                                        }
+                                        file = new File(str2);
+                                    }
+                                    if (!file.exists()) {
+                                        is6Var.r = new CountDownLatch(1);
+                                        pl.e3(new nr6((Object) is6Var, (Object) u87Var2, (byte) 4));
+                                        is6Var.r.await();
+                                    }
+                                    if (file.exists()) {
+                                        is6Var.a(file, file4, u87Var2.u1());
+                                        is6Var.n++;
+                                    }
+                                }
+                            }
                         }
+                        if (is6Var.d.isEmpty()) {
+                            pl.e3(new hs6(is6Var, (byte) 4));
+                            break;
+                        }
+                    } catch (Exception e) {
+                        e = e;
                         z = true;
-                        v2f.p(z);
-                        h.s = new pl8(f84Var, i2, pfaVar, hl8Var, hl8Var2, i, tk8Var, i3, z2, hmcVar, wxbVar, i4, jx6Var, f, f2, n00Var, i5, m63Var, vg3Var, i6, z3, z4, i7, i8, i9, z5, z6, jx6Var2, j2, j3, j4, c8cVar, z7cVar);
-                        h.c.a(true, true);
+                        ve4.g(e, z);
+                        return;
                     }
+                } catch (Exception e2) {
+                    e = e2;
+                    z = true;
                 }
                 break;
-        }
-    }
-
-    @Override // gl8
-    public final void B(jx6 jx6Var) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) this.c).get()) != null) {
-                        pl8 pl8Var = h.s;
-                        f84 f84Var = pl8Var.a;
-                        int i = pl8Var.b;
-                        pfa pfaVar = pl8Var.c;
-                        hl8 hl8Var = pl8Var.d;
-                        hl8 hl8Var2 = pl8Var.e;
-                        int i2 = pl8Var.f;
-                        tk8 tk8Var = pl8Var.g;
-                        int i3 = pl8Var.h;
-                        boolean z = pl8Var.i;
-                        wxb wxbVar = pl8Var.j;
-                        int i4 = pl8Var.k;
-                        hmc hmcVar = pl8Var.l;
-                        jx6 jx6Var2 = pl8Var.m;
-                        float f = pl8Var.n;
-                        float f2 = pl8Var.o;
-                        int i5 = pl8Var.p;
-                        n00 n00Var = pl8Var.q;
-                        m63 m63Var = pl8Var.r;
-                        vg3 vg3Var = pl8Var.s;
-                        int i6 = pl8Var.t;
-                        boolean z2 = pl8Var.u;
-                        boolean z3 = pl8Var.v;
-                        int i7 = pl8Var.w;
-                        boolean z4 = pl8Var.x;
-                        boolean z5 = pl8Var.y;
-                        int i8 = pl8Var.z;
-                        int i9 = pl8Var.A;
-                        long j = pl8Var.C;
-                        long j2 = pl8Var.D;
-                        long j3 = pl8Var.E;
-                        c8c c8cVar = pl8Var.F;
-                        z7c z7cVar = pl8Var.G;
-                        v2f.p(wxbVar.p() || pfaVar.a.b < wxbVar.o());
-                        h.s = new pl8(f84Var, i, pfaVar, hl8Var, hl8Var2, i2, tk8Var, i3, z, hmcVar, wxbVar, i4, jx6Var2, f, f2, n00Var, i5, m63Var, vg3Var, i6, z2, z3, i7, i8, i9, z4, z5, jx6Var, j, j2, j3, c8cVar, z7cVar);
-                        h.c.a(true, true);
-                        try {
-                            h.h.l.v();
-                            break;
-                        } catch (RemoteException e) {
-                            amd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                        }
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void C(jx6 jx6Var) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    pl8 pl8Var = h.s;
-                    f84 f84Var = pl8Var.a;
-                    int i = pl8Var.b;
-                    pfa pfaVar = pl8Var.c;
-                    hl8 hl8Var = pl8Var.d;
-                    hl8 hl8Var2 = pl8Var.e;
-                    int i2 = pl8Var.f;
-                    tk8 tk8Var = pl8Var.g;
-                    int i3 = pl8Var.h;
-                    boolean z = pl8Var.i;
-                    wxb wxbVar = pl8Var.j;
-                    int i4 = pl8Var.k;
-                    hmc hmcVar = pl8Var.l;
-                    float f = pl8Var.n;
-                    float f2 = pl8Var.o;
-                    int i5 = pl8Var.p;
-                    n00 n00Var = pl8Var.q;
-                    m63 m63Var = pl8Var.r;
-                    vg3 vg3Var = pl8Var.s;
-                    int i6 = pl8Var.t;
-                    boolean z2 = pl8Var.u;
-                    boolean z3 = pl8Var.v;
-                    int i7 = pl8Var.w;
-                    boolean z4 = pl8Var.x;
-                    boolean z5 = pl8Var.y;
-                    int i8 = pl8Var.z;
-                    int i9 = pl8Var.A;
-                    jx6 jx6Var2 = pl8Var.B;
-                    long j = pl8Var.C;
-                    long j2 = pl8Var.D;
-                    long j3 = pl8Var.E;
-                    c8c c8cVar = pl8Var.F;
-                    z7c z7cVar = pl8Var.G;
-                    v2f.p(wxbVar.p() || pfaVar.a.b < wxbVar.o());
-                    h.s = new pl8(f84Var, i, pfaVar, hl8Var, hl8Var2, i2, tk8Var, i3, z, hmcVar, wxbVar, i4, jx6Var, f, f2, n00Var, i5, m63Var, vg3Var, i6, z2, z3, i7, i8, i9, z4, z5, jx6Var2, j, j2, j3, c8cVar, z7cVar);
-                    h.c.a(true, true);
-                    try {
-                        h.h.l.q(jx6Var);
-                        break;
-                    } catch (RemoteException e) {
-                        amd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void D(wxb wxbVar, int i) {
-        z7c z7cVar;
-        boolean z;
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    tl8 tl8Var = (tl8) ((WeakReference) this.c).get();
-                    if (tl8Var != null) {
-                        pfa R0 = tl8Var.R0();
-                        if (i == 0 && h.s.j.p()) {
-                            pl8 pl8Var = h.s;
-                            f84 f84Var = pl8Var.a;
-                            int i2 = pl8Var.b;
-                            pfa pfaVar = pl8Var.c;
-                            int i3 = pl8Var.f;
-                            tk8 tk8Var = pl8Var.g;
-                            int i4 = pl8Var.h;
-                            boolean z2 = pl8Var.i;
-                            wxb wxbVar2 = pl8Var.j;
-                            int i5 = pl8Var.k;
-                            hmc hmcVar = pl8Var.l;
-                            jx6 jx6Var = pl8Var.m;
-                            float f = pl8Var.n;
-                            float f2 = pl8Var.o;
-                            int i6 = pl8Var.p;
-                            n00 n00Var = pl8Var.q;
-                            m63 m63Var = pl8Var.r;
-                            vg3 vg3Var = pl8Var.s;
-                            int i7 = pl8Var.t;
-                            boolean z3 = pl8Var.u;
-                            boolean z4 = pl8Var.v;
-                            int i8 = pl8Var.w;
-                            boolean z5 = pl8Var.x;
-                            boolean z6 = pl8Var.y;
-                            int i9 = pl8Var.z;
-                            int i10 = pl8Var.A;
-                            jx6 jx6Var2 = pl8Var.B;
-                            long j = pl8Var.C;
-                            long j2 = pl8Var.D;
-                            long j3 = pl8Var.E;
-                            c8c c8cVar = pl8Var.F;
-                            z7c z7cVar2 = pl8Var.G;
-                            hl8 hl8Var = pl8Var.e;
-                            hl8 hl8Var2 = R0.a;
-                            if (wxbVar2.p()) {
-                                z7cVar = z7cVar2;
-                            } else {
-                                z7cVar = z7cVar2;
-                                if (pfaVar.a.b >= wxbVar2.o()) {
-                                    z = false;
-                                    v2f.p(z);
-                                    h.s = new pl8(f84Var, i2, pfaVar, hl8Var, hl8Var2, i3, tk8Var, i4, z2, hmcVar, wxbVar2, i5, jx6Var, f, f2, n00Var, i6, m63Var, vg3Var, i7, z3, z4, i8, i9, i10, z5, z6, jx6Var2, j, j2, j3, c8cVar, z7cVar);
-                                }
-                            }
-                            z = true;
-                            v2f.p(z);
-                            h.s = new pl8(f84Var, i2, pfaVar, hl8Var, hl8Var2, i3, tk8Var, i4, z2, hmcVar, wxbVar2, i5, jx6Var, f, f2, n00Var, i6, m63Var, vg3Var, i7, z3, z4, i8, i9, i10, z5, z6, jx6Var2, j, j2, j3, c8cVar, z7cVar);
-                        }
-                        h.s = h.s.c(wxbVar, R0, i);
-                        h.c.a(false, true);
-                        try {
-                            h.h.l.t(wxbVar);
-                            break;
-                        } catch (RemoteException e) {
-                            amd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                        }
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void E(f84 f84Var) {
-        byte b = this.a;
-    }
-
-    @Override // gl8
-    public final void F(f84 f84Var) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) this.c).get()) != null) {
-                        pl8 pl8Var = h.s;
-                        int i = pl8Var.b;
-                        pfa pfaVar = pl8Var.c;
-                        hl8 hl8Var = pl8Var.d;
-                        hl8 hl8Var2 = pl8Var.e;
-                        int i2 = pl8Var.f;
-                        tk8 tk8Var = pl8Var.g;
-                        int i3 = pl8Var.h;
-                        boolean z = pl8Var.i;
-                        wxb wxbVar = pl8Var.j;
-                        int i4 = pl8Var.k;
-                        hmc hmcVar = pl8Var.l;
-                        jx6 jx6Var = pl8Var.m;
-                        float f = pl8Var.n;
-                        float f2 = pl8Var.o;
-                        int i5 = pl8Var.p;
-                        n00 n00Var = pl8Var.q;
-                        m63 m63Var = pl8Var.r;
-                        vg3 vg3Var = pl8Var.s;
-                        int i6 = pl8Var.t;
-                        boolean z2 = pl8Var.u;
-                        boolean z3 = pl8Var.v;
-                        int i7 = pl8Var.w;
-                        boolean z4 = pl8Var.x;
-                        boolean z5 = pl8Var.y;
-                        int i8 = pl8Var.z;
-                        int i9 = pl8Var.A;
-                        jx6 jx6Var2 = pl8Var.B;
-                        long j = pl8Var.C;
-                        long j2 = pl8Var.D;
-                        long j3 = pl8Var.E;
-                        c8c c8cVar = pl8Var.F;
-                        z7c z7cVar = pl8Var.G;
-                        v2f.p(wxbVar.p() || pfaVar.a.b < wxbVar.o());
-                        h.s = new pl8(f84Var, i, pfaVar, hl8Var, hl8Var2, i2, tk8Var, i3, z, hmcVar, wxbVar, i4, jx6Var, f, f2, n00Var, i5, m63Var, vg3Var, i6, z2, z3, i7, i8, i9, z4, z5, jx6Var2, j, j2, j3, c8cVar, z7cVar);
-                        h.c.a(true, true);
-                        try {
-                            m27 m27Var = (m27) h.h.l.e;
-                            u17 u17Var = m27Var.j;
-                            u17Var.t();
-                            m27Var.q0(u17Var.t);
-                            break;
-                        } catch (RemoteException e) {
-                            amd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                        }
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void G(se9 se9Var) {
-        byte b = this.a;
-    }
-
-    @Override // gl8
-    public final void H(int i, boolean z) {
-        byte b = this.a;
-    }
-
-    @Override // gl8
-    public final void J(tk8 tk8Var) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) this.c).get()) != null) {
-                        pl8 pl8Var = h.s;
-                        f84 f84Var = pl8Var.a;
-                        int i = pl8Var.b;
-                        pfa pfaVar = pl8Var.c;
-                        hl8 hl8Var = pl8Var.d;
-                        hl8 hl8Var2 = pl8Var.e;
-                        int i2 = pl8Var.f;
-                        int i3 = pl8Var.h;
-                        boolean z = pl8Var.i;
-                        wxb wxbVar = pl8Var.j;
-                        int i4 = pl8Var.k;
-                        hmc hmcVar = pl8Var.l;
-                        jx6 jx6Var = pl8Var.m;
-                        float f = pl8Var.n;
-                        float f2 = pl8Var.o;
-                        int i5 = pl8Var.p;
-                        n00 n00Var = pl8Var.q;
-                        m63 m63Var = pl8Var.r;
-                        vg3 vg3Var = pl8Var.s;
-                        int i6 = pl8Var.t;
-                        boolean z2 = pl8Var.u;
-                        boolean z3 = pl8Var.v;
-                        int i7 = pl8Var.w;
-                        boolean z4 = pl8Var.x;
-                        boolean z5 = pl8Var.y;
-                        int i8 = pl8Var.z;
-                        int i9 = pl8Var.A;
-                        jx6 jx6Var2 = pl8Var.B;
-                        long j = pl8Var.C;
-                        long j2 = pl8Var.D;
-                        long j3 = pl8Var.E;
-                        c8c c8cVar = pl8Var.F;
-                        z7c z7cVar = pl8Var.G;
-                        v2f.p(wxbVar.p() || pfaVar.a.b < wxbVar.o());
-                        h.s = new pl8(f84Var, i, pfaVar, hl8Var, hl8Var2, i2, tk8Var, i3, z, hmcVar, wxbVar, i4, jx6Var, f, f2, n00Var, i5, m63Var, vg3Var, i6, z2, z3, i7, i8, i9, z4, z5, jx6Var2, j, j2, j3, c8cVar, z7cVar);
-                        h.c.a(true, true);
-                        try {
-                            m27 m27Var = (m27) h.h.l.e;
-                            u17 u17Var = m27Var.j;
-                            u17Var.t();
-                            m27Var.q0(u17Var.t);
-                            break;
-                        } catch (RemoteException e) {
-                            amd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                        }
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void K(el8 el8Var) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) this.c).get()) != null) {
-                        h.f(el8Var);
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void L(zj7 zj7Var) {
-        byte b = this.a;
-    }
-
-    @Override // gl8
-    public final void M(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) this.c).get()) != null) {
-                        h.d(new jm0(i, i2, (byte) 3));
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void P(boolean z) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                t84 t84Var = (t84) this.b;
-                is6 is6Var = (is6) obj;
-                pc6 pc6Var = is6Var.e;
-                if (z) {
-                    is6Var.c = t84Var.k();
-                } else {
-                    long k = t84Var.k();
-                    long j = is6Var.c;
-                    if (j != -9223372036854775807L && k > j) {
-                        is6Var.c(j, k);
-                    }
-                    is6Var.c = -9223372036854775807L;
-                }
-                ol.r(pc6Var);
-                if (!z) {
-                    ol.e3(pc6Var, 60000L);
+            case 3:
+                try {
+                    is6Var.b.dismiss();
                     break;
+                } catch (Exception e3) {
+                    ve4.g(e3, true);
+                    return;
                 }
-                break;
             default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) obj).get()) != null) {
-                        pl8 pl8Var = h.s;
-                        f84 f84Var = pl8Var.a;
-                        int i = pl8Var.b;
-                        pfa pfaVar = pl8Var.c;
-                        hl8 hl8Var = pl8Var.d;
-                        hl8 hl8Var2 = pl8Var.e;
-                        int i2 = pl8Var.f;
-                        tk8 tk8Var = pl8Var.g;
-                        int i3 = pl8Var.h;
-                        boolean z2 = pl8Var.i;
-                        wxb wxbVar = pl8Var.j;
-                        int i4 = pl8Var.k;
-                        hmc hmcVar = pl8Var.l;
-                        jx6 jx6Var = pl8Var.m;
-                        float f = pl8Var.n;
-                        float f2 = pl8Var.o;
-                        int i5 = pl8Var.p;
-                        n00 n00Var = pl8Var.q;
-                        m63 m63Var = pl8Var.r;
-                        vg3 vg3Var = pl8Var.s;
-                        int i6 = pl8Var.t;
-                        boolean z3 = pl8Var.u;
-                        boolean z4 = pl8Var.v;
-                        int i7 = pl8Var.w;
-                        boolean z5 = pl8Var.y;
-                        int i8 = pl8Var.z;
-                        int i9 = pl8Var.A;
-                        jx6 jx6Var2 = pl8Var.B;
-                        long j2 = pl8Var.C;
-                        long j3 = pl8Var.D;
-                        long j4 = pl8Var.E;
-                        c8c c8cVar = pl8Var.F;
-                        z7c z7cVar = pl8Var.G;
-                        v2f.p(wxbVar.p() || pfaVar.a.b < wxbVar.o());
-                        h.s = new pl8(f84Var, i, pfaVar, hl8Var, hl8Var2, i2, tk8Var, i3, z2, hmcVar, wxbVar, i4, jx6Var, f, f2, n00Var, i5, m63Var, vg3Var, i6, z3, z4, i7, i8, i9, z, z5, jx6Var2, j2, j3, j4, c8cVar, z7cVar);
-                        h.c.a(true, true);
-                        try {
-                            m27 m27Var = (m27) h.h.l.e;
-                            u17 u17Var = m27Var.j;
-                            u17Var.t();
-                            m27Var.q0(u17Var.t);
-                        } catch (RemoteException e) {
-                            amd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                        }
-                        h.r();
-                        break;
+                qd qdVar = is6Var.b;
+                k5 k5Var2 = is6Var.a;
+                try {
+                    if (qdVar.isShowing()) {
+                        qdVar.dismiss();
+                    } else {
+                        is6Var.h = true;
                     }
+                    if (is6Var.s != null) {
+                        pl.e3(new hs6(is6Var, b2));
+                    }
+                } catch (Exception e4) {
+                    ve4.g(e4, true);
                 }
+                int i4 = k5Var2.a;
+                es7.f(i4).n(is6Var, es7.Y1);
+                es7.f(i4).n(is6Var, es7.X1);
+                es7.f(i4).n(is6Var, es7.Z1);
                 break;
         }
-    }
-
-    @Override // gl8
-    public final void a(hmc hmcVar) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    pl8 pl8Var = h.s;
-                    f84 f84Var = pl8Var.a;
-                    int i = pl8Var.b;
-                    pfa pfaVar = pl8Var.c;
-                    hl8 hl8Var = pl8Var.d;
-                    hl8 hl8Var2 = pl8Var.e;
-                    int i2 = pl8Var.f;
-                    tk8 tk8Var = pl8Var.g;
-                    int i3 = pl8Var.h;
-                    boolean z = pl8Var.i;
-                    wxb wxbVar = pl8Var.j;
-                    int i4 = pl8Var.k;
-                    jx6 jx6Var = pl8Var.m;
-                    float f = pl8Var.n;
-                    float f2 = pl8Var.o;
-                    int i5 = pl8Var.p;
-                    n00 n00Var = pl8Var.q;
-                    m63 m63Var = pl8Var.r;
-                    vg3 vg3Var = pl8Var.s;
-                    int i6 = pl8Var.t;
-                    boolean z2 = pl8Var.u;
-                    boolean z3 = pl8Var.v;
-                    int i7 = pl8Var.w;
-                    boolean z4 = pl8Var.x;
-                    boolean z5 = pl8Var.y;
-                    int i8 = pl8Var.z;
-                    int i9 = pl8Var.A;
-                    jx6 jx6Var2 = pl8Var.B;
-                    long j = pl8Var.C;
-                    long j2 = pl8Var.D;
-                    long j3 = pl8Var.E;
-                    c8c c8cVar = pl8Var.F;
-                    z7c z7cVar = pl8Var.G;
-                    v2f.p(wxbVar.p() || pfaVar.a.b < wxbVar.o());
-                    h.s = new pl8(f84Var, i, pfaVar, hl8Var, hl8Var2, i2, tk8Var, i3, z, hmcVar, wxbVar, i4, jx6Var, f, f2, n00Var, i5, m63Var, vg3Var, i6, z2, z3, i7, i8, i9, z4, z5, jx6Var2, j, j2, j3, c8cVar, z7cVar);
-                    h.c.a(true, true);
-                    try {
-                        h.h.l.getClass();
-                        break;
-                    } catch (RemoteException e) {
-                        amd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void b(int i) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) this.c).get()) != null) {
-                        pl8 pl8Var = h.s;
-                        h.s = pl8Var.b(pl8Var.w, i, pl8Var.v);
-                        h.c.a(true, true);
-                        try {
-                            m27 m27Var = (m27) h.h.l.e;
-                            u17 u17Var = m27Var.j;
-                            u17Var.t();
-                            m27Var.q0(u17Var.t);
-                            break;
-                        } catch (RemoteException e) {
-                            amd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                        }
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void c(fl8 fl8Var) {
-        byte b = this.a;
-    }
-
-    @Override // gl8
-    public final void d(boolean z) {
-        byte b = this.a;
-    }
-
-    @Override // gl8
-    public final void e(int i) {
-        byte b = this.a;
-    }
-
-    @Override // gl8
-    public final void f(int i) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) this.c).get()) != null) {
-                        pl8 pl8Var = h.s;
-                        f84 f84Var = pl8Var.a;
-                        int i2 = pl8Var.b;
-                        pfa pfaVar = pl8Var.c;
-                        hl8 hl8Var = pl8Var.d;
-                        hl8 hl8Var2 = pl8Var.e;
-                        int i3 = pl8Var.f;
-                        tk8 tk8Var = pl8Var.g;
-                        int i4 = pl8Var.h;
-                        boolean z = pl8Var.i;
-                        wxb wxbVar = pl8Var.j;
-                        int i5 = pl8Var.k;
-                        hmc hmcVar = pl8Var.l;
-                        jx6 jx6Var = pl8Var.m;
-                        float f = pl8Var.n;
-                        float f2 = pl8Var.o;
-                        n00 n00Var = pl8Var.q;
-                        m63 m63Var = pl8Var.r;
-                        vg3 vg3Var = pl8Var.s;
-                        int i6 = pl8Var.t;
-                        boolean z2 = pl8Var.u;
-                        boolean z3 = pl8Var.v;
-                        int i7 = pl8Var.w;
-                        boolean z4 = pl8Var.x;
-                        boolean z5 = pl8Var.y;
-                        int i8 = pl8Var.z;
-                        int i9 = pl8Var.A;
-                        jx6 jx6Var2 = pl8Var.B;
-                        long j = pl8Var.C;
-                        long j2 = pl8Var.D;
-                        long j3 = pl8Var.E;
-                        c8c c8cVar = pl8Var.F;
-                        z7c z7cVar = pl8Var.G;
-                        v2f.p(wxbVar.p() || pfaVar.a.b < wxbVar.o());
-                        h.s = new pl8(f84Var, i2, pfaVar, hl8Var, hl8Var2, i3, tk8Var, i4, z, hmcVar, wxbVar, i5, jx6Var, f, f2, n00Var, i, m63Var, vg3Var, i6, z2, z3, i7, i8, i9, z4, z5, jx6Var2, j, j2, j3, c8cVar, z7cVar);
-                        h.c.a(true, true);
-                        try {
-                            h.h.l.getClass();
-                            break;
-                        } catch (RemoteException e) {
-                            amd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                        }
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void g(int i) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) this.c).get()) != null) {
-                        pl8 pl8Var = h.s;
-                        f84 f84Var = pl8Var.a;
-                        int i2 = pl8Var.b;
-                        pfa pfaVar = pl8Var.c;
-                        hl8 hl8Var = pl8Var.d;
-                        hl8 hl8Var2 = pl8Var.e;
-                        int i3 = pl8Var.f;
-                        tk8 tk8Var = pl8Var.g;
-                        boolean z = pl8Var.i;
-                        wxb wxbVar = pl8Var.j;
-                        int i4 = pl8Var.k;
-                        hmc hmcVar = pl8Var.l;
-                        jx6 jx6Var = pl8Var.m;
-                        float f = pl8Var.n;
-                        float f2 = pl8Var.o;
-                        int i5 = pl8Var.p;
-                        n00 n00Var = pl8Var.q;
-                        m63 m63Var = pl8Var.r;
-                        vg3 vg3Var = pl8Var.s;
-                        int i6 = pl8Var.t;
-                        boolean z2 = pl8Var.u;
-                        boolean z3 = pl8Var.v;
-                        int i7 = pl8Var.w;
-                        boolean z4 = pl8Var.x;
-                        boolean z5 = pl8Var.y;
-                        int i8 = pl8Var.z;
-                        int i9 = pl8Var.A;
-                        jx6 jx6Var2 = pl8Var.B;
-                        long j = pl8Var.C;
-                        long j2 = pl8Var.D;
-                        long j3 = pl8Var.E;
-                        c8c c8cVar = pl8Var.F;
-                        z7c z7cVar = pl8Var.G;
-                        v2f.p(wxbVar.p() || pfaVar.a.b < wxbVar.o());
-                        h.s = new pl8(f84Var, i2, pfaVar, hl8Var, hl8Var2, i3, tk8Var, i, z, hmcVar, wxbVar, i4, jx6Var, f, f2, n00Var, i5, m63Var, vg3Var, i6, z2, z3, i7, i8, i9, z4, z5, jx6Var2, j, j2, j3, c8cVar, z7cVar);
-                        h.c.a(true, true);
-                        try {
-                            h.h.l.r(i);
-                            break;
-                        } catch (RemoteException e) {
-                            amd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                        }
-                    }
-                }
-                break;
-        }
-    }
-
-    public final u17 h() {
-        return (u17) ((WeakReference) this.b).get();
-    }
-
-    @Override // gl8
-    public final void i(boolean z) {
-        byte b = this.a;
-    }
-
-    @Override // gl8
-    public final void l(n00 n00Var) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) this.c).get()) != null) {
-                        pl8 pl8Var = h.s;
-                        f84 f84Var = pl8Var.a;
-                        int i = pl8Var.b;
-                        pfa pfaVar = pl8Var.c;
-                        hl8 hl8Var = pl8Var.d;
-                        hl8 hl8Var2 = pl8Var.e;
-                        int i2 = pl8Var.f;
-                        tk8 tk8Var = pl8Var.g;
-                        int i3 = pl8Var.h;
-                        boolean z = pl8Var.i;
-                        wxb wxbVar = pl8Var.j;
-                        int i4 = pl8Var.k;
-                        hmc hmcVar = pl8Var.l;
-                        jx6 jx6Var = pl8Var.m;
-                        float f = pl8Var.n;
-                        float f2 = pl8Var.o;
-                        int i5 = pl8Var.p;
-                        m63 m63Var = pl8Var.r;
-                        vg3 vg3Var = pl8Var.s;
-                        int i6 = pl8Var.t;
-                        boolean z2 = pl8Var.u;
-                        boolean z3 = pl8Var.v;
-                        int i7 = pl8Var.w;
-                        boolean z4 = pl8Var.x;
-                        boolean z5 = pl8Var.y;
-                        int i8 = pl8Var.z;
-                        int i9 = pl8Var.A;
-                        jx6 jx6Var2 = pl8Var.B;
-                        long j = pl8Var.C;
-                        long j2 = pl8Var.D;
-                        long j3 = pl8Var.E;
-                        c8c c8cVar = pl8Var.F;
-                        z7c z7cVar = pl8Var.G;
-                        v2f.p(wxbVar.p() || pfaVar.a.b < wxbVar.o());
-                        h.s = new pl8(f84Var, i, pfaVar, hl8Var, hl8Var2, i2, tk8Var, i3, z, hmcVar, wxbVar, i4, jx6Var, f, f2, n00Var, i5, m63Var, vg3Var, i6, z2, z3, i7, i8, i9, z4, z5, jx6Var2, j, j2, j3, c8cVar, z7cVar);
-                        h.c.a(true, true);
-                        try {
-                            m27 m27Var = (m27) h.h.l.e;
-                            u17 u17Var = m27Var.j;
-                            u17Var.t();
-                            u17Var.t.H().getClass();
-                            ((c17) m27Var.p.b).a.setPlaybackToLocal(n00Var.b());
-                            break;
-                        } catch (RemoteException e) {
-                            amd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                        }
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void m(z7c z7cVar) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) this.c).get()) != null) {
-                        h.s = h.s.d(z7cVar);
-                        h.c.a(true, true);
-                        h.d(new nf6(z7cVar, (byte) 16));
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void o(boolean z) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) this.c).get()) != null) {
-                        pl8 pl8Var = h.s;
-                        f84 f84Var = pl8Var.a;
-                        int i = pl8Var.b;
-                        pfa pfaVar = pl8Var.c;
-                        hl8 hl8Var = pl8Var.d;
-                        hl8 hl8Var2 = pl8Var.e;
-                        int i2 = pl8Var.f;
-                        tk8 tk8Var = pl8Var.g;
-                        int i3 = pl8Var.h;
-                        boolean z2 = pl8Var.i;
-                        wxb wxbVar = pl8Var.j;
-                        int i4 = pl8Var.k;
-                        hmc hmcVar = pl8Var.l;
-                        jx6 jx6Var = pl8Var.m;
-                        float f = pl8Var.n;
-                        float f2 = pl8Var.o;
-                        int i5 = pl8Var.p;
-                        n00 n00Var = pl8Var.q;
-                        m63 m63Var = pl8Var.r;
-                        vg3 vg3Var = pl8Var.s;
-                        int i6 = pl8Var.t;
-                        boolean z3 = pl8Var.u;
-                        boolean z4 = pl8Var.v;
-                        int i7 = pl8Var.w;
-                        boolean z5 = pl8Var.x;
-                        int i8 = pl8Var.z;
-                        int i9 = pl8Var.A;
-                        jx6 jx6Var2 = pl8Var.B;
-                        long j = pl8Var.C;
-                        long j2 = pl8Var.D;
-                        long j3 = pl8Var.E;
-                        c8c c8cVar = pl8Var.F;
-                        z7c z7cVar = pl8Var.G;
-                        v2f.p(wxbVar.p() || pfaVar.a.b < wxbVar.o());
-                        h.s = new pl8(f84Var, i, pfaVar, hl8Var, hl8Var2, i2, tk8Var, i3, z2, hmcVar, wxbVar, i4, jx6Var, f, f2, n00Var, i5, m63Var, vg3Var, i6, z3, z4, i7, i8, i9, z5, z, jx6Var2, j, j2, j3, c8cVar, z7cVar);
-                        h.c.a(true, true);
-                        try {
-                            h.h.l.getClass();
-                        } catch (RemoteException e) {
-                            amd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                        }
-                        h.r();
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void onRenderedFirstFrame() {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    n17 n17Var = h.g.b;
-                    is5 M = n17Var.M();
-                    for (int i = 0; i < M.size(); i++) {
-                        t07 t07Var = (t07) M.get(i);
-                        n17Var.F0();
-                        h.c(t07Var, new nf6((byte) 15));
-                    }
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void p(int i, boolean z) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) this.c).get()) != null) {
-                        pl8 pl8Var = h.s;
-                        h.s = pl8Var.b(i, pl8Var.z, z);
-                        h.c.a(true, true);
-                        try {
-                            m27 m27Var = (m27) h.h.l.e;
-                            u17 u17Var = m27Var.j;
-                            u17Var.t();
-                            m27Var.q0(u17Var.t);
-                            break;
-                        } catch (RemoteException e) {
-                            amd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                        }
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void q(float f) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    pl8 pl8Var = h.s;
-                    f84 f84Var = pl8Var.a;
-                    int i = pl8Var.b;
-                    pfa pfaVar = pl8Var.c;
-                    hl8 hl8Var = pl8Var.d;
-                    hl8 hl8Var2 = pl8Var.e;
-                    int i2 = pl8Var.f;
-                    tk8 tk8Var = pl8Var.g;
-                    int i3 = pl8Var.h;
-                    boolean z = pl8Var.i;
-                    wxb wxbVar = pl8Var.j;
-                    int i4 = pl8Var.k;
-                    hmc hmcVar = pl8Var.l;
-                    jx6 jx6Var = pl8Var.m;
-                    float f2 = pl8Var.n;
-                    int i5 = pl8Var.p;
-                    n00 n00Var = pl8Var.q;
-                    m63 m63Var = pl8Var.r;
-                    vg3 vg3Var = pl8Var.s;
-                    int i6 = pl8Var.t;
-                    boolean z2 = pl8Var.u;
-                    boolean z3 = pl8Var.v;
-                    int i7 = pl8Var.w;
-                    boolean z4 = pl8Var.x;
-                    boolean z5 = pl8Var.y;
-                    int i8 = pl8Var.z;
-                    int i9 = pl8Var.A;
-                    jx6 jx6Var2 = pl8Var.B;
-                    long j = pl8Var.C;
-                    long j2 = pl8Var.D;
-                    long j3 = pl8Var.E;
-                    c8c c8cVar = pl8Var.F;
-                    z7c z7cVar = pl8Var.G;
-                    if (f != 0.0f) {
-                        f2 = f;
-                    }
-                    v2f.p(wxbVar.p() || pfaVar.a.b < wxbVar.o());
-                    h.s = new pl8(f84Var, i, pfaVar, hl8Var, hl8Var2, i2, tk8Var, i3, z, hmcVar, wxbVar, i4, jx6Var, f, f2, n00Var, i5, m63Var, vg3Var, i6, z2, z3, i7, i8, i9, z4, z5, jx6Var2, j, j2, j3, c8cVar, z7cVar);
-                    h.c.a(true, true);
-                    try {
-                        h.h.l.getClass();
-                        break;
-                    } catch (RemoteException e) {
-                        amd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void r(int i, bx6 bx6Var) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) this.c).get()) != null) {
-                        pl8 pl8Var = h.s;
-                        f84 f84Var = pl8Var.a;
-                        pfa pfaVar = pl8Var.c;
-                        hl8 hl8Var = pl8Var.d;
-                        hl8 hl8Var2 = pl8Var.e;
-                        int i2 = pl8Var.f;
-                        tk8 tk8Var = pl8Var.g;
-                        int i3 = pl8Var.h;
-                        boolean z = pl8Var.i;
-                        wxb wxbVar = pl8Var.j;
-                        int i4 = pl8Var.k;
-                        hmc hmcVar = pl8Var.l;
-                        jx6 jx6Var = pl8Var.m;
-                        float f = pl8Var.n;
-                        float f2 = pl8Var.o;
-                        int i5 = pl8Var.p;
-                        n00 n00Var = pl8Var.q;
-                        m63 m63Var = pl8Var.r;
-                        vg3 vg3Var = pl8Var.s;
-                        int i6 = pl8Var.t;
-                        boolean z2 = pl8Var.u;
-                        boolean z3 = pl8Var.v;
-                        int i7 = pl8Var.w;
-                        boolean z4 = pl8Var.x;
-                        boolean z5 = pl8Var.y;
-                        int i8 = pl8Var.z;
-                        int i9 = pl8Var.A;
-                        jx6 jx6Var2 = pl8Var.B;
-                        long j = pl8Var.C;
-                        long j2 = pl8Var.D;
-                        long j3 = pl8Var.E;
-                        c8c c8cVar = pl8Var.F;
-                        z7c z7cVar = pl8Var.G;
-                        v2f.p(wxbVar.p() || pfaVar.a.b < wxbVar.o());
-                        h.s = new pl8(f84Var, i, pfaVar, hl8Var, hl8Var2, i2, tk8Var, i3, z, hmcVar, wxbVar, i4, jx6Var, f, f2, n00Var, i5, m63Var, vg3Var, i6, z2, z3, i7, i8, i9, z4, z5, jx6Var2, j, j2, j3, c8cVar, z7cVar);
-                        h.c.a(true, true);
-                        try {
-                            h.h.l.o(bx6Var);
-                            break;
-                        } catch (RemoteException e) {
-                            amd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                        }
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void t(int i) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    tl8 tl8Var = (tl8) ((WeakReference) this.c).get();
-                    if (tl8Var != null) {
-                        pl8 pl8Var = h.s;
-                        f84 U = tl8Var.U();
-                        int i2 = pl8Var.b;
-                        pfa pfaVar = pl8Var.c;
-                        hl8 hl8Var = pl8Var.d;
-                        hl8 hl8Var2 = pl8Var.e;
-                        int i3 = pl8Var.f;
-                        tk8 tk8Var = pl8Var.g;
-                        int i4 = pl8Var.h;
-                        boolean z = pl8Var.i;
-                        wxb wxbVar = pl8Var.j;
-                        int i5 = pl8Var.k;
-                        hmc hmcVar = pl8Var.l;
-                        jx6 jx6Var = pl8Var.m;
-                        float f = pl8Var.n;
-                        float f2 = pl8Var.o;
-                        int i6 = pl8Var.p;
-                        n00 n00Var = pl8Var.q;
-                        m63 m63Var = pl8Var.r;
-                        vg3 vg3Var = pl8Var.s;
-                        int i7 = pl8Var.t;
-                        boolean z2 = pl8Var.u;
-                        boolean z3 = pl8Var.v;
-                        int i8 = pl8Var.w;
-                        boolean z4 = pl8Var.y;
-                        int i9 = pl8Var.z;
-                        jx6 jx6Var2 = pl8Var.B;
-                        long j = pl8Var.C;
-                        long j2 = pl8Var.D;
-                        long j3 = pl8Var.E;
-                        c8c c8cVar = pl8Var.F;
-                        z7c z7cVar = pl8Var.G;
-                        boolean z5 = false;
-                        if (i == 3 && z3 && i9 == 0) {
-                            z5 = true;
-                        }
-                        v2f.p(wxbVar.p() || pfaVar.a.b < wxbVar.o());
-                        h.s = new pl8(U, i2, pfaVar, hl8Var, hl8Var2, i3, tk8Var, i4, z, hmcVar, wxbVar, i5, jx6Var, f, f2, n00Var, i6, m63Var, vg3Var, i7, z2, z3, i8, i9, i, z5, z4, jx6Var2, j, j2, j3, c8cVar, z7cVar);
-                        h.c.a(true, true);
-                        try {
-                            x70 x70Var = h.h.l;
-                            tl8Var.U();
-                            m27 m27Var = (m27) x70Var.e;
-                            u17 u17Var = m27Var.j;
-                            u17Var.t();
-                            m27Var.q0(u17Var.t);
-                            break;
-                        } catch (RemoteException e) {
-                            amd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                        }
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void v(boolean z) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) this.c).get()) != null) {
-                        pl8 pl8Var = h.s;
-                        f84 f84Var = pl8Var.a;
-                        int i = pl8Var.b;
-                        pfa pfaVar = pl8Var.c;
-                        hl8 hl8Var = pl8Var.d;
-                        hl8 hl8Var2 = pl8Var.e;
-                        int i2 = pl8Var.f;
-                        tk8 tk8Var = pl8Var.g;
-                        int i3 = pl8Var.h;
-                        wxb wxbVar = pl8Var.j;
-                        int i4 = pl8Var.k;
-                        hmc hmcVar = pl8Var.l;
-                        jx6 jx6Var = pl8Var.m;
-                        float f = pl8Var.n;
-                        float f2 = pl8Var.o;
-                        int i5 = pl8Var.p;
-                        n00 n00Var = pl8Var.q;
-                        m63 m63Var = pl8Var.r;
-                        vg3 vg3Var = pl8Var.s;
-                        int i6 = pl8Var.t;
-                        boolean z2 = pl8Var.u;
-                        boolean z3 = pl8Var.v;
-                        int i7 = pl8Var.w;
-                        boolean z4 = pl8Var.x;
-                        boolean z5 = pl8Var.y;
-                        int i8 = pl8Var.z;
-                        int i9 = pl8Var.A;
-                        jx6 jx6Var2 = pl8Var.B;
-                        long j = pl8Var.C;
-                        long j2 = pl8Var.D;
-                        long j3 = pl8Var.E;
-                        c8c c8cVar = pl8Var.F;
-                        z7c z7cVar = pl8Var.G;
-                        v2f.p(wxbVar.p() || pfaVar.a.b < wxbVar.o());
-                        h.s = new pl8(f84Var, i, pfaVar, hl8Var, hl8Var2, i2, tk8Var, i3, z, hmcVar, wxbVar, i4, jx6Var, f, f2, n00Var, i5, m63Var, vg3Var, i6, z2, z3, i7, i8, i9, z4, z5, jx6Var2, j, j2, j3, c8cVar, z7cVar);
-                        h.c.a(true, true);
-                        try {
-                            h.h.l.s(z);
-                            break;
-                        } catch (RemoteException e) {
-                            amd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                        }
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void x(m63 m63Var) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) this.c).get()) != null) {
-                        pl8 pl8Var = h.s;
-                        f84 f84Var = pl8Var.a;
-                        int i = pl8Var.b;
-                        pfa pfaVar = pl8Var.c;
-                        hl8 hl8Var = pl8Var.d;
-                        hl8 hl8Var2 = pl8Var.e;
-                        int i2 = pl8Var.f;
-                        tk8 tk8Var = pl8Var.g;
-                        int i3 = pl8Var.h;
-                        boolean z = pl8Var.i;
-                        wxb wxbVar = pl8Var.j;
-                        int i4 = pl8Var.k;
-                        hmc hmcVar = pl8Var.l;
-                        jx6 jx6Var = pl8Var.m;
-                        float f = pl8Var.n;
-                        float f2 = pl8Var.o;
-                        int i5 = pl8Var.p;
-                        n00 n00Var = pl8Var.q;
-                        vg3 vg3Var = pl8Var.s;
-                        int i6 = pl8Var.t;
-                        boolean z2 = pl8Var.u;
-                        boolean z3 = pl8Var.v;
-                        int i7 = pl8Var.w;
-                        boolean z4 = pl8Var.x;
-                        boolean z5 = pl8Var.y;
-                        int i8 = pl8Var.z;
-                        int i9 = pl8Var.A;
-                        jx6 jx6Var2 = pl8Var.B;
-                        long j = pl8Var.C;
-                        long j2 = pl8Var.D;
-                        long j3 = pl8Var.E;
-                        c8c c8cVar = pl8Var.F;
-                        z7c z7cVar = pl8Var.G;
-                        v2f.p(wxbVar.p() || pfaVar.a.b < wxbVar.o());
-                        h.s = new pl8(f84Var, i, pfaVar, hl8Var, hl8Var2, i2, tk8Var, i3, z, hmcVar, wxbVar, i4, jx6Var, f, f2, n00Var, i5, m63Var, vg3Var, i6, z2, z3, i7, i8, i9, z4, z5, jx6Var2, j, j2, j3, c8cVar, z7cVar);
-                        h.c.a(true, true);
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // gl8
-    public final void z(c8c c8cVar) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                u17 h = h();
-                if (h != null) {
-                    h.t();
-                    if (((tl8) ((WeakReference) this.c).get()) != null) {
-                        h.s = h.s.a(c8cVar);
-                        h.c.a(true, false);
-                        h.d(new nf6(c8cVar, (byte) 14));
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    private final void h0() {
-    }
-
-    public hs6(is6 is6Var, t84 t84Var) {
-        this.c = is6Var;
-        this.b = t84Var;
-    }
-
-    private final void I(fl8 fl8Var) {
-    }
-
-    private final void N(boolean z) {
-    }
-
-    private final void O(boolean z) {
-    }
-
-    private final void Q(boolean z) {
-    }
-
-    private final void S(jx6 jx6Var) {
-    }
-
-    private final void T(zj7 zj7Var) {
-    }
-
-    private final void U(zj7 zj7Var) {
-    }
-
-    private final void W(tk8 tk8Var) {
-    }
-
-    private final void X(int i) {
-    }
-
-    private final void Y(int i) {
-    }
-
-    private final void Z(f84 f84Var) {
-    }
-
-    private final void a0(f84 f84Var) {
-    }
-
-    private final void b0(f84 f84Var) {
-    }
-
-    private final void e0(jx6 jx6Var) {
-    }
-
-    private final void f0(int i) {
-    }
-
-    private final void g0(int i) {
-    }
-
-    private final void i0(int i) {
-    }
-
-    private final void j(n00 n00Var) {
-    }
-
-    private final void j0(boolean z) {
-    }
-
-    private final void k(int i) {
-    }
-
-    private final void k0(boolean z) {
-    }
-
-    private final void l0(boolean z) {
-    }
-
-    private final void n(el8 el8Var) {
-    }
-
-    private final void o0(z7c z7cVar) {
-    }
-
-    private final void p0(c8c c8cVar) {
-    }
-
-    private final void q0(hmc hmcVar) {
-    }
-
-    private final void r0(float f) {
-    }
-
-    private final void s(m63 m63Var) {
-    }
-
-    private final void u(se9 se9Var) {
-    }
-
-    private final void w(se9 se9Var) {
-    }
-
-    private final void y(fl8 fl8Var) {
-    }
-
-    private final void R(int i, bx6 bx6Var) {
-    }
-
-    private final void V(int i, boolean z) {
-    }
-
-    private final void c0(int i, boolean z) {
-    }
-
-    private final void d0(int i, boolean z) {
-    }
-
-    private final void m0(int i, int i2) {
-    }
-
-    private final void n0(wxb wxbVar, int i) {
     }
 }

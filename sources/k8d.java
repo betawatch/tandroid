@@ -8,11 +8,11 @@ import android.view.animation.PathInterpolator;
 import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class k8d extends n8d {
     public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
-    public static final xa4 f = new xa4((byte) 0);
+    public static final ya4 f = new ya4((byte) 0);
     public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
     public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
 
@@ -61,16 +61,16 @@ public final class k8d extends n8d {
         }
     }
 
-    public static void h(View view, o8d o8dVar, ipb ipbVar) {
+    public static void h(View view, o8d o8dVar, jpb jpbVar) {
         b8d i = i(view);
         if (i != null) {
-            i.e(o8dVar, ipbVar);
+            i.e(o8dVar, jpbVar);
             return;
         }
         if (view instanceof ViewGroup) {
             ViewGroup viewGroup = (ViewGroup) view;
             for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                h(viewGroup.getChildAt(i2), o8dVar, ipbVar);
+                h(viewGroup.getChildAt(i2), o8dVar, jpbVar);
             }
         }
     }

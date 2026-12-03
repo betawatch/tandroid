@@ -14,7 +14,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public abstract class eo9 {
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -83,35 +83,35 @@ public abstract class eo9 {
                             }
                             i = -1;
                             break;
-                        case ds7.h1 /* 97 */:
+                        case es7.h1 /* 97 */:
                             if (str3.equals("a")) {
                                 i = 4;
                                 break;
                             }
                             i = -1;
                             break;
-                        case ds7.i1 /* 98 */:
+                        case es7.i1 /* 98 */:
                             if (str3.equals("b")) {
                                 i = 5;
                                 break;
                             }
                             i = -1;
                             break;
-                        case ds7.p1 /* 105 */:
+                        case es7.p1 /* 105 */:
                             if (str3.equals("i")) {
                                 i = 6;
                                 break;
                             }
                             i = -1;
                             break;
-                        case ds7.z1 /* 115 */:
+                        case es7.z1 /* 115 */:
                             if (str3.equals("s")) {
                                 i = 7;
                                 break;
                             }
                             i = -1;
                             break;
-                        case ds7.B1 /* 117 */:
+                        case es7.B1 /* 117 */:
                             if (str3.equals("u")) {
                                 i = 8;
                                 break;
@@ -245,7 +245,7 @@ public abstract class eo9 {
                                     }
                                     i2 = -1;
                                     break;
-                                case ds7.w1 /* 112 */:
+                                case es7.w1 /* 112 */:
                                     if (str3.equals("p")) {
                                         i2 = 3;
                                         break;
@@ -425,7 +425,7 @@ public abstract class eo9 {
                                 case 1:
                                     int size2 = arrayList3.size();
                                     int i10 = 0;
-                                    jl0 jl0Var = null;
+                                    kl0 kl0Var = null;
                                     CharSequence charSequence = null;
                                     while (i10 < size2) {
                                         Object obj2 = arrayList3.get(i10);
@@ -434,24 +434,24 @@ public abstract class eo9 {
                                         if (!do9Var3.b) {
                                             if ("figcaption".equals(do9Var3.a)) {
                                                 charSequence = w(do9Var3);
-                                            } else if (jl0Var == null) {
-                                                jl0Var = m(do9Var3);
+                                            } else if (kl0Var == null) {
+                                                kl0Var = m(do9Var3);
                                             }
                                         }
                                     }
-                                    if (jl0Var == null) {
+                                    if (kl0Var == null) {
                                         if (charSequence != null && charSequence.length() > 0) {
                                             TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
-                                            pageblockparagraph.text = vr9.f(charSequence);
+                                            pageblockparagraph.text = wr9.f(charSequence);
                                             i3 = 0;
-                                            arrayList2.add(new jl0(pageblockparagraph, 0, 0));
+                                            arrayList2.add(new kl0(pageblockparagraph, 0, 0));
                                             break;
                                         }
                                     } else {
                                         if (charSequence != null && charSequence.length() > 0) {
-                                            I(jl0Var.b, charSequence);
+                                            I(kl0Var.b, charSequence);
                                         }
-                                        arrayList2.add(jl0Var);
+                                        arrayList2.add(kl0Var);
                                     }
                                     i3 = 0;
                                     break;
@@ -489,7 +489,7 @@ public abstract class eo9 {
                                     break;
                                 case 10:
                                     int i11 = i7;
-                                    arrayList2.add(new jl0(new TL_iv.pageBlockDivider(), i11, i11));
+                                    arrayList2.add(new kl0(new TL_iv.pageBlockDivider(), i11, i11));
                                     i3 = 0;
                                     break;
                                 case 11:
@@ -533,7 +533,7 @@ public abstract class eo9 {
                                             do9 do9Var4 = (do9) obj3;
                                             if (pageblockbuttonrow.buttons.size() >= 8) {
                                                 i4 = 0;
-                                                arrayList2.add(new jl0(pageblockbuttonrow, 0, 0));
+                                                arrayList2.add(new kl0(pageblockbuttonrow, 0, 0));
                                                 i3 = i4;
                                                 break;
                                             } else if (!do9Var4.b && "button".equals(do9Var4.a) && (v = v(do9Var4)) != null) {
@@ -542,7 +542,7 @@ public abstract class eo9 {
                                                 CharSequence L = L(spannableStringBuilder3);
                                                 if (L.length() != 0) {
                                                     TL_keyboard.PageButton pageButton = new TL_keyboard.PageButton();
-                                                    pageButton.text = vr9.f(L);
+                                                    pageButton.text = wr9.f(L);
                                                     pageButton.type = v;
                                                     pageButton.style = u(do9Var4);
                                                     pageblockbuttonrow.buttons.add(pageButton);
@@ -550,7 +550,7 @@ public abstract class eo9 {
                                             }
                                         }
                                         i4 = 0;
-                                        arrayList2.add(new jl0(pageblockbuttonrow, 0, 0));
+                                        arrayList2.add(new kl0(pageblockbuttonrow, 0, 0));
                                         i3 = i4;
                                     }
                                     break;
@@ -593,10 +593,10 @@ public abstract class eo9 {
                                         TL_iv.pageTableRow pagetablerow = new TL_iv.pageTableRow();
                                         ArrayList<TL_iv.pageTableCell> arrayList4 = new ArrayList<>();
                                         pagetablerow.cells = arrayList4;
-                                        arrayList4.add(wob.f());
+                                        arrayList4.add(xob.f());
                                         pageblocktable.rows.add(pagetablerow);
                                     }
-                                    arrayList2.add(new jl0(pageblocktable, 0, 0));
+                                    arrayList2.add(new kl0(pageblocktable, 0, 0));
                                     i3 = 0;
                                     break;
                                 case 23:
@@ -622,12 +622,12 @@ public abstract class eo9 {
                                         SpannableStringBuilder spannableStringBuilder4 = new SpannableStringBuilder();
                                         f(spannableStringBuilder4, do9Var2);
                                         TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
-                                        tr9.b(pageblockpullquote, L(spannableStringBuilder4));
-                                        TL_iv.RichText f = (do9Var == null || (w2 = w(do9Var)) == null || w2.length() == 0) ? null : vr9.f(w2);
+                                        ur9.b(pageblockpullquote, L(spannableStringBuilder4));
+                                        TL_iv.RichText f = (do9Var == null || (w2 = w(do9Var)) == null || w2.length() == 0) ? null : wr9.f(w2);
                                         if (f != null) {
                                             pageblockpullquote.caption = f;
                                         }
-                                        arrayList2.add(new jl0(pageblockpullquote, i7, i7));
+                                        arrayList2.add(new kl0(pageblockpullquote, i7, i7));
                                         i3 = i7;
                                         break;
                                     } else {
@@ -672,35 +672,35 @@ public abstract class eo9 {
                                                             }
                                                             i6 = -1;
                                                             break;
-                                                        case ds7.h1 /* 97 */:
+                                                        case es7.h1 /* 97 */:
                                                             if (str4.equals("a")) {
                                                                 i6 = 4;
                                                                 break;
                                                             }
                                                             i6 = -1;
                                                             break;
-                                                        case ds7.i1 /* 98 */:
+                                                        case es7.i1 /* 98 */:
                                                             if (str4.equals("b")) {
                                                                 i6 = 5;
                                                                 break;
                                                             }
                                                             i6 = -1;
                                                             break;
-                                                        case ds7.p1 /* 105 */:
+                                                        case es7.p1 /* 105 */:
                                                             if (str4.equals("i")) {
                                                                 i6 = 6;
                                                                 break;
                                                             }
                                                             i6 = -1;
                                                             break;
-                                                        case ds7.z1 /* 115 */:
+                                                        case es7.z1 /* 115 */:
                                                             if (str4.equals("s")) {
                                                                 i6 = 7;
                                                                 break;
                                                             }
                                                             i6 = -1;
                                                             break;
-                                                        case ds7.B1 /* 117 */:
+                                                        case es7.B1 /* 117 */:
                                                             if (str4.equals("u")) {
                                                                 i6 = 8;
                                                                 break;
@@ -811,19 +811,19 @@ public abstract class eo9 {
                                                 }
                                             }
                                         }
-                                        TL_iv.RichText f2 = (do9Var5 == null || (w = w(do9Var5)) == null || w.length() == 0) ? null : vr9.f(w);
+                                        TL_iv.RichText f2 = (do9Var5 == null || (w = w(do9Var5)) == null || w.length() == 0) ? null : wr9.f(w);
                                         if (i16 == 0) {
                                             SpannableStringBuilder spannableStringBuilder5 = new SpannableStringBuilder();
                                             f(spannableStringBuilder5, do9Var2);
                                             TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
                                             pageblockblockquote.collapsed = (do9Var2.b("data-collapsed") || do9Var2.b("collapsed")) ? 1 : i7;
-                                            tr9.b(pageblockblockquote, L(spannableStringBuilder5));
+                                            ur9.b(pageblockblockquote, L(spannableStringBuilder5));
                                             if (f2 != null) {
                                                 pageblockblockquote.caption = f2;
                                             }
-                                            arrayList2.add(new jl0(pageblockblockquote, i7, i7));
+                                            arrayList2.add(new kl0(pageblockblockquote, i7, i7));
                                         } else {
-                                            long a5 = wk9.a();
+                                            long a5 = xk9.a();
                                             int size6 = arrayList2.size();
                                             ArrayList arrayList5 = new ArrayList();
                                             int size7 = arrayList3.size();
@@ -839,9 +839,9 @@ public abstract class eo9 {
                                             A(arrayList5, arrayList2, hashMap);
                                             if (arrayList2.size() == size6) {
                                                 i5 = 0;
-                                                arrayList2.add(new jl0(new TL_iv.pageBlockParagraph(), 0, 0));
+                                                arrayList2.add(new kl0(new TL_iv.pageBlockParagraph(), 0, 0));
                                                 while (size6 < arrayList2.size()) {
-                                                    ((jl0) arrayList2.get(size6)).k.add(i5, Long.valueOf(a5));
+                                                    ((kl0) arrayList2.get(size6)).k.add(i5, Long.valueOf(a5));
                                                     size6++;
                                                 }
                                                 if (f2 != null && hashMap != null) {
@@ -872,16 +872,16 @@ public abstract class eo9 {
                                             e(spannableStringBuilder6, do9Var8, 0, null, 0L);
                                         }
                                     }
-                                    pageblockdetails.title = vr9.f(L(spannableStringBuilder6));
-                                    arrayList2.add(new jl0(pageblockdetails, i7, i7));
+                                    pageblockdetails.title = wr9.f(L(spannableStringBuilder6));
+                                    arrayList2.add(new kl0(pageblockdetails, i7, i7));
                                     int size9 = arrayList2.size();
                                     A(arrayList6, arrayList2, hashMap);
                                     if (arrayList2.size() == size9) {
-                                        arrayList2.add(new jl0(new TL_iv.pageBlockParagraph(), i7, i7));
+                                        arrayList2.add(new kl0(new TL_iv.pageBlockParagraph(), i7, i7));
                                     }
-                                    jl0 jl0Var2 = new jl0(new TL_iv.pageBlockParagraph(), i7, i7);
-                                    jl0Var2.i = true;
-                                    arrayList2.add(jl0Var2);
+                                    kl0 kl0Var2 = new kl0(new TL_iv.pageBlockParagraph(), i7, i7);
+                                    kl0Var2.i = true;
+                                    arrayList2.add(kl0Var2);
                                     i3 = i7;
                                     break;
                                 case 26:
@@ -910,7 +910,7 @@ public abstract class eo9 {
         }
     }
 
-    public static jl0 B(do9 do9Var, boolean z) {
+    public static kl0 B(do9 do9Var, boolean z) {
         TL_iv.PageBlock pageblockslideshow = z ? new TL_iv.pageBlockSlideshow() : new TL_iv.pageBlockCollage();
         ArrayList j3 = xn9.j3(pageblockslideshow);
         ArrayList arrayList = do9Var.e;
@@ -945,13 +945,13 @@ public abstract class eo9 {
             if (charSequence != null && charSequence.length() > 0) {
                 I(pageBlock, charSequence);
             }
-            return new jl0(pageBlock, 0, 0);
+            return new kl0(pageBlock, 0, 0);
         }
         J(pageblockslideshow);
         if (charSequence != null && charSequence.length() > 0) {
             I(pageblockslideshow, charSequence);
         }
-        return new jl0(pageblockslideshow, 0, 0);
+        return new kl0(pageblockslideshow, 0, 0);
     }
 
     public static int C(int i, String str) {
@@ -1006,11 +1006,11 @@ public abstract class eo9 {
                     size2 = i2;
                 }
                 TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
-                pageblockparagraph.text = vr9.f(L(spannableStringBuilder));
-                jl0 jl0Var = new jl0(pageblockparagraph, i3, z ? i4 : 0);
-                jl0Var.e = do9Var2.b("data-checkbox") || ((a = do9Var2.a("class")) != null && a.toLowerCase().contains("checkbox"));
-                jl0Var.f = do9Var2.b("data-checked");
-                arrayList.add(jl0Var);
+                pageblockparagraph.text = wr9.f(L(spannableStringBuilder));
+                kl0 kl0Var = new kl0(pageblockparagraph, i3, z ? i4 : 0);
+                kl0Var.e = do9Var2.b("data-checkbox") || ((a = do9Var2.a("class")) != null && a.toLowerCase().contains("checkbox"));
+                kl0Var.f = do9Var2.b("data-checked");
+                arrayList.add(kl0Var);
                 int size3 = arrayList4.size();
                 int i8 = 0;
                 while (i8 < size3) {
@@ -1035,7 +1035,7 @@ public abstract class eo9 {
         }
     }
 
-    public static void F(StringBuilder sb, ArrayList arrayList, int[] iArr, int i, int i2, int i3, int i4, int i5, yz6 yz6Var, boolean z, int i6, HashMap hashMap) {
+    public static void F(StringBuilder sb, ArrayList arrayList, int[] iArr, int i, int i2, int i3, int i4, int i5, zz6 zz6Var, boolean z, int i6, HashMap hashMap) {
         int i7;
         ArrayList arrayList2;
         boolean z2;
@@ -1044,19 +1044,19 @@ public abstract class eo9 {
         StringBuilder sb2 = sb;
         ArrayList arrayList3 = arrayList;
         int i8 = i;
-        yz6 yz6Var2 = yz6Var;
+        zz6 zz6Var2 = zz6Var;
         int i9 = i6;
-        ArrayList arrayList4 = yz6Var2.a;
+        ArrayList arrayList4 = zz6Var2.a;
         while (true) {
             int i10 = iArr[0];
             if (i10 > i8) {
                 return;
             }
-            jl0 jl0Var = (jl0) arrayList3.get(i10);
-            if (!jl0Var.i) {
-                if (jl0Var.k.size() > i9) {
-                    yz6Var2.d(sb2);
-                    Long l = (Long) ((jl0) arrayList3.get(iArr[0])).k.get(i9);
+            kl0 kl0Var = (kl0) arrayList3.get(i10);
+            if (!kl0Var.i) {
+                if (kl0Var.k.size() > i9) {
+                    zz6Var2.d(sb2);
+                    Long l = (Long) ((kl0) arrayList3.get(iArr[0])).k.get(i9);
                     long longValue = l.longValue();
                     int i11 = iArr[0];
                     while (true) {
@@ -1064,37 +1064,37 @@ public abstract class eo9 {
                         if (i12 > i8) {
                             break;
                         }
-                        jl0 jl0Var2 = (jl0) arrayList3.get(i12);
-                        if (jl0Var2.k.size() <= i9 || ((Long) jl0Var2.k.get(i9)).longValue() != longValue) {
+                        kl0 kl0Var2 = (kl0) arrayList3.get(i12);
+                        if (kl0Var2.k.size() <= i9 || ((Long) kl0Var2.k.get(i9)).longValue() != longValue) {
                             break;
                         } else {
                             i11 = i12;
                         }
                     }
                     sb2.append("<blockquote>");
-                    yz6 yz6Var3 = new yz6();
-                    F(sb2, arrayList3, iArr, i11, i2, i3, i4, i5, yz6Var3, z, i9 + 1, hashMap);
-                    yz6Var3.d(sb2);
+                    zz6 zz6Var3 = new zz6();
+                    F(sb2, arrayList3, iArr, i11, i2, i3, i4, i5, zz6Var3, z, i9 + 1, hashMap);
+                    zz6Var3.d(sb2);
                     c(sb2, hashMap != null ? k((TL_iv.RichText) hashMap.get(l)) : null);
                     sb2.append("</blockquote>");
                     i8 = i;
                     i9 = i6;
                 } else {
-                    if (xn9.A3(jl0Var)) {
-                        yz6Var2.d(sb2);
-                        jl0 jl0Var3 = (jl0) arrayList3.get(iArr[0]);
-                        sb2.append(((TL_iv.pageBlockDetails) jl0Var3.b).open ? "<details open>" : "<details>");
+                    if (xn9.A3(kl0Var)) {
+                        zz6Var2.d(sb2);
+                        kl0 kl0Var3 = (kl0) arrayList3.get(iArr[0]);
+                        sb2.append(((TL_iv.pageBlockDetails) kl0Var3.b).open ? "<details open>" : "<details>");
                         sb2.append("<summary>");
-                        g(sb2, K(jl0Var3, iArr[0], i2, i3, i4, i5));
+                        g(sb2, K(kl0Var3, iArr[0], i2, i3, i4, i5));
                         sb2.append("</summary>");
                         iArr[0] = iArr[0] + 1;
-                        yz6 yz6Var4 = new yz6();
-                        F(sb2, arrayList3, iArr, i, i2, i3, i4, i5, yz6Var4, true, i6, hashMap);
+                        zz6 zz6Var4 = new zz6();
+                        F(sb2, arrayList3, iArr, i, i2, i3, i4, i5, zz6Var4, true, i6, hashMap);
                         arrayList2 = arrayList3;
                         i7 = i;
-                        yz6Var4.d(sb2);
+                        zz6Var4.d(sb2);
                         int i13 = iArr[0];
-                        if (i13 <= i7 && i13 < arrayList2.size() && ((jl0) arrayList2.get(iArr[0])).i) {
+                        if (i13 <= i7 && i13 < arrayList2.size() && ((kl0) arrayList2.get(iArr[0])).i) {
                             iArr[0] = iArr[0] + 1;
                         }
                         sb2.append("</details>");
@@ -1102,10 +1102,10 @@ public abstract class eo9 {
                         i7 = i;
                         arrayList2 = arrayList3;
                         boolean z3 = true;
-                        if (jl0Var.c <= 0 || l(jl0Var.b) == null) {
-                            yz6Var2.d(sb2);
+                        if (kl0Var.c <= 0 || l(kl0Var.b) == null) {
+                            zz6Var2.d(sb2);
                             int i14 = iArr[0];
-                            TL_iv.PageBlock pageBlock = jl0Var.b;
+                            TL_iv.PageBlock pageBlock = kl0Var.b;
                             if (pageBlock instanceof TL_iv.pageBlockDivider) {
                                 sb2.append("<hr>");
                             } else if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
@@ -1138,17 +1138,17 @@ public abstract class eo9 {
                             } else if (pageBlock instanceof TL_iv.pageBlockTable) {
                                 H(sb2, (TL_iv.pageBlockTable) pageBlock);
                             } else if (pageBlock instanceof TL_iv.pageBlockPhoto) {
-                                G(sb2, "img", ((TL_iv.pageBlockPhoto) pageBlock).photo_id, jl0Var.g, pageBlock);
+                                G(sb2, "img", ((TL_iv.pageBlockPhoto) pageBlock).photo_id, kl0Var.g, pageBlock);
                                 sb2 = sb;
                             } else if (pageBlock instanceof TL_iv.pageBlockVideo) {
                                 sb2 = sb;
-                                G(sb2, MediaStreamTrack.VIDEO_TRACK_KIND, ((TL_iv.pageBlockVideo) pageBlock).video_id, jl0Var.g, pageBlock);
+                                G(sb2, MediaStreamTrack.VIDEO_TRACK_KIND, ((TL_iv.pageBlockVideo) pageBlock).video_id, kl0Var.g, pageBlock);
                             } else if (pageBlock instanceof TL_iv.pageBlockAudio) {
                                 sb2 = sb;
-                                G(sb2, MediaStreamTrack.AUDIO_TRACK_KIND, ((TL_iv.pageBlockAudio) pageBlock).audio_id, jl0Var.g, pageBlock);
+                                G(sb2, MediaStreamTrack.AUDIO_TRACK_KIND, ((TL_iv.pageBlockAudio) pageBlock).audio_id, kl0Var.g, pageBlock);
                             } else if (pageBlock instanceof TL_iv.pageBlockDocument) {
                                 sb2 = sb;
-                                G(sb2, "document", ((TL_iv.pageBlockDocument) pageBlock).document_id, jl0Var.g, pageBlock);
+                                G(sb2, "document", ((TL_iv.pageBlockDocument) pageBlock).document_id, kl0Var.g, pageBlock);
                             } else {
                                 sb2 = sb;
                                 String str3 = "<figcaption>";
@@ -1162,14 +1162,14 @@ public abstract class eo9 {
                                         int i16 = 0;
                                         while (i16 < j3.size()) {
                                             TL_iv.PageBlock pageBlock2 = (TL_iv.PageBlock) j3.get(i16);
-                                            ArrayList arrayList6 = jl0Var.h;
-                                            m47 m47Var = (arrayList6 == null || i16 >= arrayList6.size()) ? null : (m47) jl0Var.h.get(i16);
+                                            ArrayList arrayList6 = kl0Var.h;
+                                            o47 o47Var = (arrayList6 == null || i16 >= arrayList6.size()) ? null : (o47) kl0Var.h.get(i16);
                                             if (pageBlock2 instanceof TL_iv.pageBlockVideo) {
                                                 z2 = z3;
                                                 long j = ((TL_iv.pageBlockVideo) pageBlock2).video_id;
                                                 if (j != 0) {
                                                     str = str3;
-                                                    i(sb2, MediaStreamTrack.VIDEO_TRACK_KIND, j, m47Var, pageBlock2);
+                                                    i(sb2, MediaStreamTrack.VIDEO_TRACK_KIND, j, o47Var, pageBlock2);
                                                 } else {
                                                     str = str3;
                                                 }
@@ -1180,7 +1180,7 @@ public abstract class eo9 {
                                                     long j2 = ((TL_iv.pageBlockPhoto) pageBlock2).photo_id;
                                                     if (j2 != 0) {
                                                         sb2 = sb;
-                                                        i(sb2, "img", j2, m47Var, pageBlock2);
+                                                        i(sb2, "img", j2, o47Var, pageBlock2);
                                                         i16++;
                                                         str3 = str;
                                                         z3 = z2;
@@ -1261,11 +1261,11 @@ public abstract class eo9 {
                                             sb2.append(s(str6));
                                             sb2.append("\">");
                                         }
-                                        g(sb2, K(jl0Var, i14, i2, i3, i4, i5));
+                                        g(sb2, K(kl0Var, i14, i2, i3, i4, i5));
                                         sb2.append("</pre>");
                                     } else if (pageBlock instanceof TL_iv.pageBlockPullquote) {
                                         sb2.append("<blockquote class=\"pull\">");
-                                        g(sb2, K(jl0Var, i14, i2, i3, i4, i5));
+                                        g(sb2, K(kl0Var, i14, i2, i3, i4, i5));
                                         c(sb2, k(((TL_iv.pageBlockPullquote) pageBlock).caption));
                                         sb2.append("</blockquote>");
                                     } else if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
@@ -1275,29 +1275,29 @@ public abstract class eo9 {
                                         } else {
                                             sb2.append("<blockquote>");
                                         }
-                                        g(sb2, K(jl0Var, i14, i2, i3, i4, i5));
+                                        g(sb2, K(kl0Var, i14, i2, i3, i4, i5));
                                         c(sb2, k(pageblockblockquote.caption));
                                         sb2.append("</blockquote>");
                                     } else {
                                         sb2.append('<');
                                         sb2.append(l2);
                                         sb2.append('>');
-                                        g(sb2, K(jl0Var, i14, i2, i3, i4, i5));
+                                        g(sb2, K(kl0Var, i14, i2, i3, i4, i5));
                                         sb2.append("</");
                                         sb2.append(l2);
                                         sb2.append('>');
                                     }
                                 }
                                 iArr[0] = iArr[0] + 1;
-                                yz6Var2 = yz6Var;
+                                zz6Var2 = zz6Var;
                             }
                             iArr[0] = iArr[0] + 1;
-                            yz6Var2 = yz6Var;
+                            zz6Var2 = zz6Var;
                         } else {
-                            int i17 = jl0Var.c;
-                            boolean z5 = jl0Var.d > 0;
+                            int i17 = kl0Var.c;
+                            boolean z5 = kl0Var.d > 0;
                             while (arrayList4.size() > i17) {
-                                yz6Var2.c(sb2);
+                                zz6Var2.c(sb2);
                             }
                             while (true) {
                                 str2 = "<ul>";
@@ -1310,13 +1310,13 @@ public abstract class eo9 {
                                 sb2.append(str2);
                                 arrayList4.add(Boolean.valueOf(z5));
                             }
-                            if (!arrayList4.isEmpty() && ((Boolean) z00.g(1, arrayList4)).booleanValue() != z5) {
-                                yz6Var2.c(sb2);
+                            if (!arrayList4.isEmpty() && ((Boolean) a10.g(1, arrayList4)).booleanValue() != z5) {
+                                zz6Var2.c(sb2);
                                 sb2.append(z5 ? "<ol>" : "<ul>");
                                 arrayList4.add(Boolean.valueOf(z5));
                             }
                             sb2.append("<li>");
-                            g(sb2, K(jl0Var, iArr[0], i2, i3, i4, i5));
+                            g(sb2, K(kl0Var, iArr[0], i2, i3, i4, i5));
                             sb2.append("</li>");
                             iArr[0] = iArr[0] + 1;
                         }
@@ -1333,14 +1333,14 @@ public abstract class eo9 {
         }
     }
 
-    public static void G(StringBuilder sb, String str, long j, m47 m47Var, TL_iv.PageBlock pageBlock) {
+    public static void G(StringBuilder sb, String str, long j, o47 o47Var, TL_iv.PageBlock pageBlock) {
         if (j != 0) {
             SpannableStringBuilder o = o(pageBlock);
             boolean z = o != null && o.length() > 0;
             if (z) {
                 sb.append("<figure>");
             }
-            i(sb, str, j, m47Var, pageBlock);
+            i(sb, str, j, o47Var, pageBlock);
             if (z) {
                 sb.append("<figcaption>");
                 g(sb, o);
@@ -1370,7 +1370,7 @@ public abstract class eo9 {
         }
         sb.append('>');
         TL_iv.RichText richText = pageblocktable.title;
-        SpannableStringBuilder r = richText != null ? vr9.r(richText, null, true) : null;
+        SpannableStringBuilder r = richText != null ? wr9.r(richText, null, true) : null;
         if (r != null && r.length() > 0) {
             sb.append("<caption>");
             g(sb, r);
@@ -1427,7 +1427,7 @@ public abstract class eo9 {
                                 sb.append('\"');
                             }
                             sb.append('>');
-                            g(sb, wob.h(pagetablecell2));
+                            g(sb, xob.h(pagetablecell2));
                             sb.append("</");
                             sb.append(str);
                             sb.append('>');
@@ -1442,7 +1442,7 @@ public abstract class eo9 {
 
     public static void I(TL_iv.PageBlock pageBlock, CharSequence charSequence) {
         TL_iv.PageCaption pageCaption = new TL_iv.PageCaption();
-        pageCaption.text = vr9.f(charSequence);
+        pageCaption.text = wr9.f(charSequence);
         pageCaption.credit = new TL_iv.textEmpty();
         pageBlock.caption = pageCaption;
     }
@@ -1454,10 +1454,10 @@ public abstract class eo9 {
         pageBlock.caption = pageCaption;
     }
 
-    public static CharSequence K(jl0 jl0Var, int i, int i2, int i3, int i4, int i5) {
-        boolean A3 = xn9.A3(jl0Var);
-        TL_iv.PageBlock pageBlock = jl0Var.b;
-        CharSequence r = A3 ? vr9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true) : tr9.z(pageBlock);
+    public static CharSequence K(kl0 kl0Var, int i, int i2, int i3, int i4, int i5) {
+        boolean A3 = xn9.A3(kl0Var);
+        TL_iv.PageBlock pageBlock = kl0Var.b;
+        CharSequence r = A3 ? wr9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true) : ur9.z(pageBlock);
         if (r == null) {
             r = "";
         }
@@ -1489,17 +1489,17 @@ public abstract class eo9 {
         return (i == 0 && length == spannableStringBuilder.length()) ? spannableStringBuilder : spannableStringBuilder.subSequence(i, length);
     }
 
-    public static void a(jl0 jl0Var, ArrayList arrayList) {
-        if (jl0Var != null) {
-            arrayList.add(jl0Var);
+    public static void a(kl0 kl0Var, ArrayList arrayList) {
+        if (kl0Var != null) {
+            arrayList.add(kl0Var);
         }
     }
 
     public static void b(ArrayList arrayList, TL_iv.PageBlock pageBlock, do9 do9Var) {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         e(spannableStringBuilder, do9Var, 0, null, 0L);
-        tr9.b(pageBlock, L(spannableStringBuilder));
-        arrayList.add(new jl0(pageBlock, 0, 0));
+        ur9.b(pageBlock, L(spannableStringBuilder));
+        arrayList.add(new kl0(pageBlock, 0, 0));
     }
 
     public static void c(StringBuilder sb, SpannableStringBuilder spannableStringBuilder) {
@@ -1528,10 +1528,10 @@ public abstract class eo9 {
                 sb.append("\"");
             }
             if (richButtonStyle != null) {
-                np8.z(" data-style=\"", richButtonStyle.bg_primary ? "primary" : richButtonStyle.bg_danger ? "danger" : richButtonStyle.bg_success ? "success" : "default", "\"", sb);
+                op8.z(" data-style=\"", richButtonStyle.bg_primary ? "primary" : richButtonStyle.bg_danger ? "danger" : richButtonStyle.bg_success ? "success" : "default", "\"", sb);
             }
             sb.append(">");
-            g(sb, vr9.r(richText, null, true));
+            g(sb, wr9.r(richText, null, true));
             sb.append("</button>");
         }
     }
@@ -1666,24 +1666,24 @@ public abstract class eo9 {
                 i12 = Math.min(length, i);
             } else {
                 int nextSpanTransition = spanned.nextSpanTransition(i12, length, CharacterStyle.class);
-                psb[] psbVarArr = (psb[]) spanned.getSpans(i12, nextSpanTransition, psb.class);
-                int length3 = psbVarArr.length;
+                qsb[] qsbVarArr = (qsb[]) spanned.getSpans(i12, nextSpanTransition, qsb.class);
+                int length3 = qsbVarArr.length;
                 int i14 = i11;
                 int i15 = i14;
                 while (i14 < length3) {
-                    osb osbVar = psbVarArr[i14].b;
-                    if (osbVar != null) {
-                        i15 |= osbVar.a;
+                    psb psbVar = qsbVarArr[i14].b;
+                    if (psbVar != null) {
+                        i15 |= psbVar.a;
                     }
                     i14++;
                 }
-                hec[] hecVarArr = (hec[]) spanned.getSpans(i12, nextSpanTransition, hec.class);
-                String url = hecVarArr.length > 0 ? hecVarArr[i11].getURL() : null;
-                om[] omVarArr = (om[]) spanned.getSpans(i12, nextSpanTransition, om.class);
-                if (omVarArr.length > 0) {
-                    om omVar = omVarArr[i11];
-                    if (!omVar.standard) {
-                        j = omVar.getDocumentId();
+                iec[] iecVarArr = (iec[]) spanned.getSpans(i12, nextSpanTransition, iec.class);
+                String url = iecVarArr.length > 0 ? iecVarArr[i11].getURL() : null;
+                pm[] pmVarArr = (pm[]) spanned.getSpans(i12, nextSpanTransition, pm.class);
+                if (pmVarArr.length > 0) {
+                    pm pmVar = pmVarArr[i11];
+                    if (!pmVar.standard) {
+                        j = pmVar.getDocumentId();
                         i2 = i15 & 256;
                         if (i2 != 0) {
                             sb.append("<spoiler>");
@@ -1851,7 +1851,7 @@ public abstract class eo9 {
                 int length = spannableStringBuilder.length();
                 spannableStringBuilder.append((CharSequence) spannableStringBuilder2);
                 TL_iv.textButton textbutton = new TL_iv.textButton();
-                textbutton.text = vr9.f(spannableStringBuilder2);
+                textbutton.text = wr9.f(spannableStringBuilder2);
                 textbutton.type = v;
                 textbutton.style = u(do9Var);
                 spannableStringBuilder.setSpan(new lo9(textbutton), length, spannableStringBuilder.length(), 33);
@@ -1995,21 +1995,21 @@ public abstract class eo9 {
         }
     }
 
-    public static void i(StringBuilder sb, String str, long j, m47 m47Var, TL_iv.PageBlock pageBlock) {
+    public static void i(StringBuilder sb, String str, long j, o47 o47Var, TL_iv.PageBlock pageBlock) {
         sb.append('<');
         sb.append(str);
         sb.append(" src=\"");
         sb.append(j);
         sb.append('\"');
-        if (m47Var != null) {
-            if (m47Var.j > 0) {
+        if (o47Var != null) {
+            if (o47Var.j > 0) {
                 sb.append(" width=\"");
-                sb.append(m47Var.j);
+                sb.append(o47Var.j);
                 sb.append('\"');
             }
-            if (m47Var.k > 0) {
+            if (o47Var.k > 0) {
                 sb.append(" height=\"");
-                sb.append(m47Var.k);
+                sb.append(o47Var.k);
                 sb.append('\"');
             }
         }
@@ -2028,22 +2028,22 @@ public abstract class eo9 {
             spannableStringBuilder.append((CharSequence) str);
             int length2 = spannableStringBuilder.length();
             if (j != 0) {
-                spannableStringBuilder.setSpan(new om(j, (Paint.FontMetricsInt) null), length, length2, 33);
+                spannableStringBuilder.setSpan(new pm(j, (Paint.FontMetricsInt) null), length, length2, 33);
             }
             if (i != 0) {
-                osb osbVar = new osb();
-                osbVar.a = i & 114975;
-                spannableStringBuilder.setSpan(new psb(osbVar, ol.M(lka.R0)), length, length2, 33);
+                psb psbVar = new psb();
+                psbVar.a = i & 114975;
+                spannableStringBuilder.setSpan(new qsb(psbVar, pl.M(mka.R0)), length, length2, 33);
             }
             if (str2 != null) {
-                spannableStringBuilder.setSpan(vr9.k(str2), length, length2, 33);
+                spannableStringBuilder.setSpan(wr9.k(str2), length, length2, 33);
             }
         }
     }
 
     public static SpannableStringBuilder k(TL_iv.RichText richText) {
         if (richText != null && !(richText instanceof TL_iv.textEmpty)) {
-            SpannableStringBuilder r = vr9.r(richText, null, true);
+            SpannableStringBuilder r = wr9.r(richText, null, true);
             if (r.length() > 0) {
                 return r;
             }
@@ -2089,7 +2089,7 @@ public abstract class eo9 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static jl0 m(do9 do9Var) {
+    public static kl0 m(do9 do9Var) {
         double parseDouble;
         String a;
         String str = do9Var.a;
@@ -2115,7 +2115,7 @@ public abstract class eo9 {
                 TL_iv.pageBlockAudio pageblockaudio = new TL_iv.pageBlockAudio();
                 pageblockaudio.audio_id = E;
                 J(pageblockaudio);
-                return new jl0(pageblockaudio, 0, 0);
+                return new kl0(pageblockaudio, 0, 0);
             case "video":
                 return n(do9Var, true);
             case "document":
@@ -2126,7 +2126,7 @@ public abstract class eo9 {
                 TL_iv.pageBlockDocument pageblockdocument = new TL_iv.pageBlockDocument();
                 pageblockdocument.document_id = E2;
                 J(pageblockdocument);
-                return new jl0(pageblockdocument, 0, 0);
+                return new kl0(pageblockdocument, 0, 0);
             case "location":
                 TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
                 TLRPC.TL_geoPoint tL_geoPoint = new TLRPC.TL_geoPoint();
@@ -2152,7 +2152,7 @@ public abstract class eo9 {
                     pageblockmap.w = C(600, do9Var.a("w"));
                     pageblockmap.h = C(400, do9Var.a("h"));
                     J(pageblockmap);
-                    return new jl0(pageblockmap, 0, 0);
+                    return new kl0(pageblockmap, 0, 0);
                 }
                 parseDouble = 0.0d;
                 tL_geoPoint.lat = parseDouble;
@@ -2166,27 +2166,27 @@ public abstract class eo9 {
                 pageblockmap.w = C(600, do9Var.a("w"));
                 pageblockmap.h = C(400, do9Var.a("h"));
                 J(pageblockmap);
-                return new jl0(pageblockmap, 0, 0);
+                return new kl0(pageblockmap, 0, 0);
             default:
                 return null;
         }
     }
 
-    public static jl0 n(do9 do9Var, boolean z) {
+    public static kl0 n(do9 do9Var, boolean z) {
         long E = E(do9Var.a("src"));
         if (E <= 0) {
             return null;
         }
         TL_iv.PageBlock y = y(E, z, do9Var.b("data-spoiler"));
         J(y);
-        return new jl0(y, 0, 0);
+        return new kl0(y, 0, 0);
     }
 
     public static SpannableStringBuilder o(TL_iv.PageBlock pageBlock) {
         TL_iv.PageCaption pageCaption;
         TL_iv.RichText richText;
         if (pageBlock != null && (pageCaption = pageBlock.caption) != null && (richText = pageCaption.text) != null) {
-            SpannableStringBuilder r = vr9.r(richText, null, true);
+            SpannableStringBuilder r = wr9.r(richText, null, true);
             if (r.length() > 0) {
                 return r;
             }
@@ -2260,8 +2260,8 @@ public abstract class eo9 {
                                     TL_iv.pageTableCell pagetablecell = new TL_iv.pageTableCell();
                                     pagetablecell.colspan = C(i, do9Var3.a("colspan"));
                                     pagetablecell.rowspan = C(i, do9Var3.a("rowspan"));
-                                    wob.d(pagetablecell, w(do9Var3));
-                                    wob.l(pagetablecell, ("th".equals(do9Var3.a) || do9Var3.b("header")) ? 1 : i);
+                                    xob.d(pagetablecell, w(do9Var3));
+                                    xob.l(pagetablecell, ("th".equals(do9Var3.a) || do9Var3.b("header")) ? 1 : i);
                                     String a = do9Var3.a("align");
                                     if (a == null) {
                                         String a2 = do9Var3.a("style");
@@ -2275,15 +2275,15 @@ public abstract class eo9 {
                                         a = null;
                                     }
                                     if ("center".equalsIgnoreCase(a)) {
-                                        wob.k(pagetablecell, 1);
+                                        xob.k(pagetablecell, 1);
                                     } else if ("right".equalsIgnoreCase(a)) {
-                                        wob.k(pagetablecell, 2);
+                                        xob.k(pagetablecell, 2);
                                     }
                                     String a3 = do9Var3.a("valign");
                                     if ("middle".equalsIgnoreCase(a3)) {
-                                        wob.m(pagetablecell, 1);
+                                        xob.m(pagetablecell, 1);
                                     } else if ("bottom".equalsIgnoreCase(a3)) {
-                                        wob.m(pagetablecell, 2);
+                                        xob.m(pagetablecell, 2);
                                     }
                                     pagetablerow.cells.add(pagetablecell);
                                 }
@@ -2291,7 +2291,7 @@ public abstract class eo9 {
                             i = 0;
                         }
                         if (pagetablerow.cells.isEmpty()) {
-                            pagetablerow.cells.add(wob.f());
+                            pagetablerow.cells.add(xob.f());
                         }
                         arrayList2.add(pagetablerow);
                         break;
@@ -2301,7 +2301,7 @@ public abstract class eo9 {
                         p(do9Var2, pageblocktable);
                         break;
                     case 4:
-                        pageblocktable.title = vr9.f(w(do9Var2));
+                        pageblocktable.title = wr9.f(w(do9Var2));
                         break;
                 }
                 i = 0;
@@ -2402,8 +2402,8 @@ public abstract class eo9 {
             return;
         }
         TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
-        pageblockparagraph.text = vr9.f(L(spannableStringBuilder));
-        arrayList.add(new jl0(pageblockparagraph, 0, 0));
+        pageblockparagraph.text = wr9.f(L(spannableStringBuilder));
+        arrayList.add(new kl0(pageblockparagraph, 0, 0));
     }
 
     public static TL_keyboard.RichButtonStyle u(do9 do9Var) {
@@ -2520,7 +2520,7 @@ public abstract class eo9 {
                             if (arrayList3.isEmpty()) {
                                 arrayList2.add(do9Var);
                             } else {
-                                ((do9) z00.g(1, arrayList3)).e.add(do9Var);
+                                ((do9) a10.g(1, arrayList3)).e.add(do9Var);
                             }
                         }
                     } else if (str.startsWith("<!--", i3)) {
@@ -2556,7 +2556,7 @@ public abstract class eo9 {
                             indexOf = i4 + 1;
                             boolean endsWith = substring2.endsWith("/");
                             if (endsWith) {
-                                substring2 = wt2.n(1, 0, substring2);
+                                substring2 = zt2.m(1, 0, substring2);
                             }
                             String trim = substring2.trim();
                             do9 do9Var2 = null;
@@ -2637,7 +2637,7 @@ public abstract class eo9 {
                                 if (arrayList3.isEmpty()) {
                                     arrayList2.add(do9Var2);
                                 } else {
-                                    ((do9) z00.g(1, arrayList3)).e.add(do9Var2);
+                                    ((do9) a10.g(1, arrayList3)).e.add(do9Var2);
                                 }
                                 if (!endsWith) {
                                     String str3 = do9Var2.a;
@@ -2715,7 +2715,7 @@ public abstract class eo9 {
                                 if (arrayList3.isEmpty()) {
                                     arrayList2.add(do9Var3);
                                 } else {
-                                    ((do9) z00.g(1, arrayList3)).e.add(do9Var3);
+                                    ((do9) a10.g(1, arrayList3)).e.add(do9Var3);
                                 }
                             }
                         }
@@ -2728,7 +2728,7 @@ public abstract class eo9 {
                             if (size >= 0) {
                                 if (((do9) arrayList3.get(size)).a.equals(lowerCase3)) {
                                     while (arrayList3.size() > size) {
-                                        ig4.v(1, arrayList3);
+                                        en4.v(1, arrayList3);
                                     }
                                 } else {
                                     size--;
@@ -2741,7 +2741,7 @@ public abstract class eo9 {
             }
             A(arrayList2, arrayList, hashMap);
             if (arrayList.isEmpty()) {
-                arrayList.add(new jl0(new TL_iv.pageBlockParagraph(), 0, 0));
+                arrayList.add(new kl0(new TL_iv.pageBlockParagraph(), 0, 0));
             }
         }
         return arrayList;

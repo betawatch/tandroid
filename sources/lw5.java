@@ -1,55 +1,27 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lw5 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.User b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ kc9 h;
+public final class lw5 extends fd9 {
+    public final /* synthetic */ w86 a;
+    public final /* synthetic */ yw5 b;
 
-    public /* synthetic */ lw5(kc9 kc9Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
-        this.a = b;
-        this.h = kc9Var;
-        this.b = user;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
-        this.f = z3;
+    public lw5(yw5 yw5Var, w86 w86Var) {
+        this.b = yw5Var;
+        this.a = w86Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        int i;
-        rtb rtbVar;
-        byte b = this.a;
-        kc9 kc9Var = this.h;
-        switch (b) {
-            case 0:
-                ww5 ww5Var = ((rw5) kc9Var).c;
-                opb.b(ww5Var.getContext(), ww5Var.a, -ww5Var.W1, this.b, this.c, this.d, this.e, this.f, ww5Var.H0);
-                break;
-            case 1:
-                ProfileActivity profileActivity = ((fx8) kc9Var).e;
-                Activity parentActivity = profileActivity.getParentActivity();
-                i = ((e) profileActivity).currentAccount;
-                long a = profileActivity.a();
-                rtbVar = ((e) profileActivity).resourceProvider;
-                opb.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, rtbVar);
-                break;
-            default:
-                toa toaVar = ((fna) kc9Var).f;
-                opb.b(toaVar.getContext(), toaVar.y1.getCurrentAccount(), toaVar.m1, this.b, this.c, this.d, this.e, this.f, toaVar.I1);
-                break;
+    @Override // fd9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        yw5 yw5Var = this.b;
+        yw5Var.D0();
+        if (!yw5Var.H1 || yw5Var.G1) {
+            return;
+        }
+        if (yw5Var.I1 - this.a.M0() < 10) {
+            yw5Var.z0();
         }
     }
 }

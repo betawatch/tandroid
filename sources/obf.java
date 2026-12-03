@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class obf extends bgc {
-    @Override // bgc
+public final class obf extends cgc {
+    @Override // cgc
     public final void m(Object obj, long j, double d) {
         this.a.putDouble(obj, j, d);
     }
 
-    @Override // bgc
+    @Override // cgc
     public final void n(Object obj, long j, float f) {
         this.a.putFloat(obj, j, f);
     }
 
-    @Override // bgc
+    @Override // cgc
     public final void o(Object obj, long j, boolean z) {
         this.a.putBoolean(obj, j, z);
     }

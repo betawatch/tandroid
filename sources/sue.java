@@ -2,12 +2,12 @@
 
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class sue {
     public static final Logger e = Logger.getLogger(sue.class.getName());
     public static final boolean f = rbf.e;
-    public xc9 a;
+    public yc9 a;
     public final byte[] b;
     public final int c;
     public int d;
@@ -44,7 +44,7 @@ public final class sue {
     public static int i(int i, zte zteVar) {
         int t = t(i << 3);
         int i2 = zteVar.i();
-        return ttb.A(i2, i2, t);
+        return zzb.A(i2, i2, t);
     }
 
     public static int m(int i) {
@@ -153,7 +153,7 @@ public final class sue {
                         return;
                     } else {
                         this.d = i + 1;
-                        bArr[i] = (byte) ((((int) j) & ds7.K1) | 128);
+                        bArr[i] = (byte) ((((int) j) & es7.K1) | 128);
                         j >>>= 7;
                     }
                 } catch (IndexOutOfBoundsException e2) {
@@ -170,7 +170,7 @@ public final class sue {
                     return;
                 } else {
                     this.d = i2 + 1;
-                    rbf.e(bArr, i2, (byte) ((((int) j) & ds7.K1) | 128));
+                    rbf.e(bArr, i2, (byte) ((((int) j) & es7.K1) | 128));
                     j >>>= 7;
                 }
             }
@@ -239,7 +239,7 @@ public final class sue {
                     return;
                 } else {
                     this.d = i15 + 1;
-                    bArr[i15] = (byte) ((i & ds7.K1) | 128);
+                    bArr[i15] = (byte) ((i & es7.K1) | 128);
                     i >>>= 7;
                 }
             } catch (IndexOutOfBoundsException e2) {

@@ -1,34 +1,30 @@
 // default package
 
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zrc implements RequestDelegate {
+public final /* synthetic */ class zrc implements jic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ oj7 c;
 
-    public /* synthetic */ zrc(VoIPService voIPService, oj7 oj7Var, byte b) {
+    public /* synthetic */ zrc(VoIPService voIPService, byte b) {
         this.a = b;
         this.b = voIPService;
-        this.c = oj7Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // jic
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        oj7 oj7Var = this.c;
         VoIPService voIPService = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
         switch (b) {
             case 0:
-                voIPService.lambda$startOutgoingCall$11(oj7Var, tLObject, tL_error);
+                voIPService.lambda$switchToSpeaker$88(bool, bool2);
                 break;
             default:
-                voIPService.lambda$acceptIncomingCall$100(oj7Var, tLObject, tL_error);
+                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
                 break;
         }
     }

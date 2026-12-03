@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public abstract class cp9 {
     public static ArrayList a(int i, ArrayList arrayList) {
@@ -20,7 +20,7 @@ public abstract class cp9 {
             b((TL_iv.PageBlock) obj, linkedHashSet);
         }
         ArrayList arrayList2 = new ArrayList(linkedHashSet.size());
-        yg7 s1 = yg7.s1(i);
+        ah7 s1 = ah7.s1(i);
         Iterator it = linkedHashSet.iterator();
         while (it.hasNext()) {
             Long l = (Long) it.next();

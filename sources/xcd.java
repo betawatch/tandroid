@@ -2,7 +2,7 @@
 
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public interface xcd {
     void F0(int i);
@@ -13,9 +13,9 @@ public interface xcd {
 
     void a();
 
-    hh0 c(hh0 hh0Var);
+    ih0 c(ih0 ih0Var);
 
     boolean m1();
 
-    void x1(ru2 ru2Var, mo moVar, boolean z);
+    void x1(su2 su2Var, no noVar, boolean z);
 }

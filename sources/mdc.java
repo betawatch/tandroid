@@ -1,56 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class mdc extends ViewGroup {
-    public final /* synthetic */ m38 a;
-    public final /* synthetic */ odc b;
+public final class mdc extends d6 {
+    public final /* synthetic */ pdc a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mdc(odc odcVar, Context context, m38 m38Var) {
-        super(context);
-        this.b = odcVar;
-        this.a = m38Var;
+    public mdc(pdc pdcVar) {
+        this.a = pdcVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        odc odcVar = this.b;
-        aVar = ((e) odcVar).actionBar;
-        aVar2 = ((e) odcVar).actionBar;
-        int measuredWidth = aVar2.getMeasuredWidth();
-        aVar3 = ((e) odcVar).actionBar;
-        aVar.layout(0, 0, measuredWidth, aVar3.getMeasuredHeight());
-        y81 y81Var = odcVar.E;
-        y81Var.layout(0, 0, y81Var.getMeasuredWidth(), odcVar.E.getMeasuredHeight());
-        m38 m38Var = this.a;
-        m38Var.layout(0, 0, m38Var.getMeasuredWidth(), m38Var.getMeasuredHeight());
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        a aVar;
-        a aVar2;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        odc odcVar = this.b;
-        aVar = ((e) odcVar).actionBar;
-        aVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
-        y81 y81Var = odcVar.E;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-        aVar2 = ((e) odcVar).actionBar;
-        y81Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(ol.M(3.0f) + aVar2.getMeasuredHeight(), TLObject.FLAG_30));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
-        setMeasuredDimension(size, size2);
+    @Override // d6
+    public final void b(int i) {
+        so5 so5Var;
+        pdc pdcVar = this.a;
+        if (i == -1) {
+            if (pdcVar.H >= 0) {
+                so5Var = ((e) pdcVar).parentLayout;
+                if (so5Var.getFragmentStack().size() == 1) {
+                    pdcVar.N0();
+                    return;
+                }
+            }
+            pdcVar.finishFragment();
+            return;
+        }
+        if (i == 1) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pdcVar.getParentActivity());
+            TL_account.Password password = pdcVar.V;
+            String M0 = (password == null || !password.has_password) ? qf6.M0(2131752551, null) : qf6.M0(2131752559, null);
+            String M02 = qf6.M0(2131752558, null);
+            String M03 = qf6.M0(2131754946, null);
+            qd qdVar = alertDialog$Builder.a;
+            qdVar.U = M0;
+            qdVar.S = M02;
+            alertDialog$Builder.j(M03, new dzb(this, (byte) 3));
+            alertDialog$Builder.g(qf6.M0(2131752562, null), null);
+            pdcVar.showDialog(qdVar);
+            TextView textView = (TextView) qdVar.c(-1);
+            if (textView != null) {
+                uub.X(textView, wtb.q7, null);
+            }
+        }
     }
 }

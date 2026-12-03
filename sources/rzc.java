@@ -1,151 +1,291 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ShapeDrawable;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.Build;
 import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.animation.LinearInterpolator;
+import java.util.Arrays;
+import java.util.Random;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class rzc extends FrameLayout {
-    public final rtb a;
-    public final FrameLayout b;
-    public final oc0 c;
-    public final af0 d;
-    public ShapeDrawable e;
-    public final TextView f;
-    public final qzc h;
-    public final ImageView n;
-    public TLRPC.User r;
-    public String s;
+public final class rzc extends View {
+    public ValueAnimator E;
+    public final /* synthetic */ szc F;
+    public final Paint a;
+    public final char[] b;
+    public final Random c;
+    public final int[] d;
+    public final float[] e;
+    public final float f;
+    public final float h;
+    public final float n;
+    public final float r;
+    public final Paint.FontMetrics s;
+    public String w;
+    public float x;
+    public boolean y;
 
-    public rzc(rtb rtbVar, Context context, Runnable runnable, Runnable runnable2) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rzc(szc szcVar, Context context) {
         super(context);
-        this.c = new oc0((rtb) null);
-        this.a = rtbVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        frameLayout.setDuplicateParentStateEnabled(true);
-        frameLayout.setPivotX(0.0f);
-        frameLayout.setPivotY(0.0f);
-        addView(frameLayout, sye.c(-1.0f, -1));
-        int i = wtb.a7;
-        int v0 = wtb.v0(i, rtbVar);
-        int v02 = wtb.v0(i, rtbVar);
-        int i2 = wtb.i6;
-        eg0 Z = wtb.Z(v0, wtb.v(v02, wtb.v0(i2, rtbVar)), ol.M(32.0f), ol.M(32.0f));
-        qub M = uub.M(i);
-        qub p = uub.p(i, i2);
-        frameLayout.setBackground(Z);
-        uub.j(frameLayout, Z, M, p, rtbVar);
-        d5f.b(this, 0.02f, 1.2f);
-        af0 af0Var = new af0(context);
-        this.d = af0Var;
-        af0Var.setRoundRadius(ol.M(18.0f));
-        frameLayout.addView(af0Var, sye.d(34, 34.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.f = textView;
-        textView.setTextSize(1, 14.0f);
-        uub.X(textView, wtb.G6, rtbVar);
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTypeface(ol.o());
-        frameLayout.addView(textView, sye.d(-1, -2.0f, 51, 60.0f, 7.0f, 52.0f, 0.0f));
-        qzc qzcVar = new qzc(this, context);
-        this.h = qzcVar;
-        frameLayout.addView(qzcVar, sye.d(-1, -2.0f, 51, 60.0f, 26.0f, 52.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.n = imageView;
-        imageView.setImageResource(R.drawable.msg2_help);
-        uub.s(imageView, wtb.D6, rtbVar, PorterDuff.Mode.SRC_IN);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setScaleX(0.9f);
-        imageView.setScaleY(0.9f);
-        frameLayout.addView(imageView, sye.d(24, 24.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
-        setOnClickListener(new jg((Object) this, (Object) rtbVar, (Object) runnable, (Object) runnable2, (byte) 20));
+        this.F = szcVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new char[1];
+        this.c = new Random();
+        this.d = new int[48];
+        this.e = new float[48];
+        paint.setTypeface(pl.p1("fonts/rmono.ttf"));
+        paint.setTextSize(pl.M(12.0f));
+        this.f = paint.measureText("U");
+        Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+        this.s = fontMetrics;
+        float f = fontMetrics.top;
+        this.n = -f;
+        float f2 = fontMetrics.descent - fontMetrics.ascent;
+        this.h = f2;
+        this.r = (fontMetrics.bottom - f) + f2;
+        setImportantForAccessibility(1);
+        setContentDescription(qf6.M0(2131748522, null));
     }
 
-    public final void a(String str, TLRPC.User user) {
-        TLRPC.User user2 = this.r;
-        boolean z = (user2 == null ? 0L : user2.id) != (user != null ? user.id : 0L);
-        this.r = user;
-        this.s = str;
-        setClickable(!TextUtils.isEmpty(str));
-        TLRPC.User user3 = this.r;
-        TextView textView = this.f;
-        ImageView imageView = this.n;
-        qzc qzcVar = this.h;
-        af0 af0Var = this.d;
-        if (user3 != null) {
-            setClickable(true);
-            setVisibility(0);
-            TLRPC.User user4 = this.r;
-            oc0 oc0Var = this.c;
-            oc0Var.q(user4);
-            af0Var.g(this.r, oc0Var);
-            textView.setText(lhc.r(this.r));
-            if (TextUtils.isEmpty(str)) {
-                qzcVar.c(null, z);
-                imageView.setVisibility(8);
-                return;
-            } else {
-                qzcVar.c(str, z);
-                imageView.setVisibility(0);
+    public final float a() {
+        String str = this.w;
+        int min = str != null ? Math.min(24, str.length()) : 24;
+        return this.f * (Math.max(0, (min - 1) / 4) + min);
+    }
+
+    public final int b() {
+        int max = Math.max(0, Math.min(24, this.w.length()) - 1);
+        return (((max / 4) + max) * 18) + 560;
+    }
+
+    public final void c(String str, boolean z) {
+        if (TextUtils.isEmpty(str)) {
+            str = null;
+        }
+        if (z || !TextUtils.equals(this.w, str)) {
+            ValueAnimator valueAnimator = this.E;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.E = null;
+            }
+            this.w = str;
+            this.x = 0.0f;
+            Arrays.fill(this.d, -1);
+            String str2 = this.w;
+            this.y = str2 != null;
+            if (str2 == null) {
+                str2 = qf6.M0(2131748522, null);
+            }
+            setContentDescription(str2);
+            requestLayout();
+            d();
+            invalidate();
+        }
+    }
+
+    public final void d() {
+        if (this.y && isAttachedToWindow() && isShown()) {
+            this.y = false;
+            int b = b();
+            if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) {
+                this.x = b;
+                invalidate();
                 return;
             }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, b);
+            this.E = ofFloat;
+            ofFloat.setDuration(b);
+            this.E.setInterpolator(new LinearInterpolator());
+            this.E.addUpdateListener(new t2c(this, (byte) 19));
+            this.E.start();
         }
-        if (TextUtils.isEmpty(str)) {
-            setClickable(false);
-            setVisibility(8);
-            qzcVar.c(null, true);
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        d();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.E = null;
+        }
+        if (this.w != null && !this.y) {
+            this.x = b();
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        float f;
+        float f2;
+        Paint paint;
+        int i2;
+        float f3;
+        float f4;
+        float f5;
+        int i3;
+        float f6;
+        float cos;
+        float f7;
+        char charAt;
+        float[] fArr;
+        float f8;
+        int i4;
+        int i5;
+        super.onDraw(canvas);
+        int i6 = wtb.D6;
+        stb stbVar = this.F.a;
+        int v0 = wtb.v0(i6, stbVar);
+        int v02 = wtb.v0(wtb.G6, stbVar);
+        String str = this.w;
+        int min = str != null ? Math.min(48, str.length()) : 48;
+        int i7 = 0;
+        while (true) {
+            int i8 = i7 << 2;
+            if (i8 >= min) {
+                return;
+            }
+            int i9 = i8 / 24;
+            int i10 = (i7 % 6) * 5;
+            float f9 = this.f;
+            float f10 = i10 * f9;
+            float f11 = i9 * this.h;
+            float f12 = this.n;
+            float f13 = f11 + f12;
+            float max = this.w == null ? 1.0f : 1.0f - Math.max(0.0f, Math.min(1.0f, (this.x - (r1 * 90)) / 180.0f));
+            float f14 = 0.0f;
+            Paint.FontMetrics fontMetrics = this.s;
+            Paint paint2 = this.a;
+            if (max > 0.0f) {
+                paint2.setColor(v0);
+                paint2.setAlpha(Math.round(paint2.getAlpha() * 0.22f * max));
+                i = i10;
+                float e = en4.e(fontMetrics.ascent, fontMetrics.descent, 2.0f, f13);
+                f = f9;
+                f2 = f12;
+                i2 = i7;
+                f3 = 1.0f;
+                f5 = f13;
+                canvas2 = canvas;
+                canvas2.drawRoundRect(f10, e - pl.M(2.0f), (Math.min(4, min - i8) * f9) + f10, e + pl.M(2.0f), pl.M(2.0f), pl.M(2.0f), paint2);
+                paint = paint2;
+                f4 = f10;
+            } else {
+                canvas2 = canvas;
+                i = i10;
+                f = f9;
+                f2 = f12;
+                paint = paint2;
+                i2 = i7;
+                f3 = 1.0f;
+                f4 = f10;
+                f5 = f13;
+            }
+            if (this.w != null) {
+                int i11 = 0;
+                int i12 = 4;
+                while (i11 < i12) {
+                    int i13 = i8 + i11;
+                    if (i13 < min) {
+                        float f15 = this.x - ((i + i11) * 18);
+                        if (f15 <= f14) {
+                            i5 = i12;
+                            i3 = i8;
+                            f8 = f14;
+                            i4 = i11;
+                        } else {
+                            if (x07.d(f15, 560.0f, f3, f14) >= f3) {
+                                f6 = f15;
+                                i3 = i8;
+                                cos = 0.0f;
+                            } else {
+                                i3 = i8;
+                                f6 = f15;
+                                cos = (float) (Math.cos(r5 * 12.0f) * Math.exp((-8.0f) * r5));
+                            }
+                            int i14 = (int) (f6 / 50.0f);
+                            boolean z = f6 < 260.0f;
+                            if (z) {
+                                f7 = f6;
+                                charAt = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_".charAt(((i14 * 13) + (i13 * 17)) % 64);
+                            } else {
+                                f7 = f6;
+                                charAt = this.w.charAt(i13);
+                            }
+                            this.b[0] = charAt;
+                            float[] fArr2 = this.e;
+                            if (z) {
+                                int[] iArr = this.d;
+                                fArr = fArr2;
+                                if (iArr[i13] != i14) {
+                                    iArr[i13] = i14;
+                                    fArr[i13] = this.c.nextFloat();
+                                }
+                            } else {
+                                fArr = fArr2;
+                            }
+                            paint.setColor(z ? mo2.f(fArr[i13], v0, v02) : (i2 + i9) % 2 == 0 ? v0 : v02);
+                            paint.setAlpha(Math.round(Math.max(0.0f, Math.min(1.0f, f7 / 100.0f)) * paint.getAlpha()));
+                            int save = canvas2.save();
+                            float M = pl.M(1.0f) + f2 + fontMetrics.descent;
+                            float f16 = i9 == 0 ? 0.0f : M;
+                            float width = getWidth();
+                            if (i9 != 0) {
+                                M = getHeight();
+                            }
+                            f8 = 0.0f;
+                            canvas2.clipRect(0.0f, f16, width, M);
+                            i4 = i11;
+                            i5 = 4;
+                            canvas2.drawText(this.b, 0, 1, (i11 * f) + f4, f5 - (pl.M(24.0f) * cos), paint);
+                            canvas2.restoreToCount(save);
+                        }
+                        i11 = i4 + 1;
+                        f14 = f8;
+                        i12 = i5;
+                        i8 = i3;
+                        f3 = 1.0f;
+                    }
+                }
+            }
+            i7 = i2 + 1;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.resolveSize((int) Math.ceil(a()), i), View.resolveSize((int) Math.ceil(this.r), i2));
+    }
+
+    @Override // android.view.View
+    public final void onVisibilityChanged(View view, int i) {
+        super.onVisibilityChanged(view, i);
+        if (isShown()) {
+            d();
             return;
         }
-        setClickable(false);
-        setVisibility(0);
-        if (this.e == null) {
-            ShapeDrawable K = wtb.K(ol.M(34.0f), -1);
-            this.e = K;
-            uub.x(af0Var, K, wtb.Fi, this.a, PorterDuff.Mode.SRC_IN);
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null) {
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.E = null;
+            }
+            this.x = this.w == null ? 0.0f : b();
         }
-        af0Var.setImageDrawable(new po2(this.e, getContext().getResources().getDrawable(R.drawable.menu_gram_24).mutate()));
-        textView.setText(of6.M0(2131742735, null));
-        qzcVar.c(str, z);
-        imageView.setVisibility(8);
-    }
-
-    public float getContentBottom() {
-        FrameLayout frameLayout = this.b;
-        return (frameLayout.getScaleY() * (frameLayout.getHeight() - frameLayout.getPivotY())) + frameLayout.getPivotY() + frameLayout.getY();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        float measuredHeight = getMeasuredHeight();
-        FrameLayout frameLayout = this.b;
-        int round = Math.round((measuredHeight - (frameLayout.getScaleY() * frameLayout.getMeasuredHeight())) / 2.0f);
-        frameLayout.layout(0, round, frameLayout.getMeasuredWidth(), frameLayout.getMeasuredHeight() + round);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.h.getLayoutParams();
-        int ceil = ((int) Math.ceil(r5.a())) + 1 + layoutParams.leftMargin + layoutParams.rightMargin;
-        setMeasuredDimension(View.resolveSize(Math.max(getMeasuredWidth(), ceil), i), getMeasuredHeight());
-        int max = Math.max(getMeasuredWidth(), ceil);
-        float measuredWidth = getMeasuredWidth() / max;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_30);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30);
-        FrameLayout frameLayout = this.b;
-        frameLayout.measure(makeMeasureSpec, makeMeasureSpec2);
-        frameLayout.setScaleX(measuredWidth);
-        frameLayout.setScaleY(measuredWidth);
     }
 }

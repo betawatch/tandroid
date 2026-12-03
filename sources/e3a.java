@@ -1,41 +1,59 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class e3a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ g3a b;
-    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ h3a b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ qd d;
 
-    public /* synthetic */ e3a(g3a g3aVar, ArrayList arrayList, byte b) {
+    public /* synthetic */ e3a(h3a h3aVar, Activity activity, qd qdVar, byte b) {
         this.a = b;
-        this.b = g3aVar;
-        this.c = arrayList;
+        this.b = h3aVar;
+        this.c = activity;
+        this.d = qdVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ArrayList arrayList = this.c;
-        g3a g3aVar = this.b;
+        qd qdVar = this.d;
+        Activity activity = this.c;
+        h3a h3aVar = this.b;
         switch (b) {
             case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    s87 s87Var = new s87(g3aVar.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
-                    s87Var.C0 = true;
-                    g3aVar.getSendMessagesHelper().j0(0L, s87Var, true);
+                h3aVar.n = false;
+                if (!activity.isFinishing()) {
+                    try {
+                        qdVar.dismiss();
+                        break;
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                        return;
+                    }
                 }
                 break;
             default:
-                g3aVar.getClass();
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    s87 s87Var2 = (s87) g3aVar.getMessagesController().T.f(((Long) arrayList.get(i2)).longValue());
-                    if (s87Var2 != null) {
-                        s87Var2.Z = true;
+                if (!activity.isFinishing()) {
+                    h3aVar.n = false;
+                    try {
+                        qdVar.dismiss();
+                    } catch (Exception e2) {
+                        ve4.g(e2, true);
                     }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+                    String M0 = qf6.M0(R.string.AppName, null);
+                    qd qdVar2 = alertDialog$Builder.a;
+                    qdVar2.S = M0;
+                    qdVar2.U = qf6.M0(2131751707, null);
+                    alertDialog$Builder.j(qf6.M0(2131747545, null), null);
+                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
+                    break;
                 }
                 break;
         }

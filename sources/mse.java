@@ -2,7 +2,7 @@
 
 import java.io.IOException;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class mse extends kde {
     private static final mse zzb;
@@ -29,15 +29,15 @@ public final class mse extends kde {
             ?? r2 = (kde) mseVar.d(4);
             try {
                 ?? a = qle.c.a(r2.getClass());
-                np6 np6Var = new np6();
+                pp6 pp6Var = new pp6();
                 v8eVar.getClass();
-                a.a(r2, bArr, 0, length, np6Var);
+                a.a(r2, bArr, 0, length, pp6Var);
                 a.zzf(r2);
                 mseVar = r2;
             } catch (bfe e) {
                 throw e;
             } catch (cpe e2) {
-                g7d.n(e2.getMessage());
+                h7d.n(e2.getMessage());
                 return null;
             } catch (IOException e3) {
                 if (e3.getCause() instanceof bfe) {
@@ -45,14 +45,14 @@ public final class mse extends kde {
                 }
                 throw new bfe(e3.getMessage(), e3);
             } catch (IndexOutOfBoundsException unused) {
-                g7d.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                h7d.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
                 return null;
             }
         }
         if (mseVar == null || kde.c(mseVar, true)) {
             return mseVar;
         }
-        g7d.n(new cpe().getMessage());
+        h7d.n(new cpe().getMessage());
         return null;
     }
 

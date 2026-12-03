@@ -4,7 +4,7 @@ import java.security.AccessController;
 import java.security.PrivilegedActionException;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class zmf extends sff {
     public static final Unsafe a;
@@ -30,12 +30,12 @@ public final class zmf extends sff {
                 f = unsafe.objectFieldOffset(anf.class.getDeclaredField("b"));
                 a = unsafe;
             } catch (NoSuchFieldException e2) {
-                jnb.h(e2);
+                knb.h(e2);
             } catch (RuntimeException e3) {
                 throw e3;
             }
         } catch (PrivilegedActionException e4) {
-            qkc.f("Could not initialize intrinsics", e4.getCause());
+            rkc.f("Could not initialize intrinsics", e4.getCause());
         }
     }
 

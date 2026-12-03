@@ -11,25 +11,25 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public abstract class h1f {
     public static NinePatchDrawable a(Bitmap bitmap, Rect rect, int i, int i2) {
         if (bitmap == null) {
-            nf6.i("bitmap == null");
+            pf6.i("bitmap == null");
             return null;
         }
         if (bitmap.isRecycled()) {
-            nf6.i("bitmap is recycled");
+            pf6.i("bitmap is recycled");
             return null;
         }
         if (i >= 0 && i < bitmap.getWidth() && i2 >= 0 && i2 < bitmap.getHeight()) {
             return new NinePatchDrawable(a.b.getResources(), bitmap, c(i, i + 1, i2, i2 + 1, rect.left, rect.top, rect.right, rect.bottom, bitmap.getPixel(i, i2)).array(), rect, null);
         }
-        StringBuilder p = wt2.p("center pixel is outside bitmap: (", i, ", ", i2, ") for ");
-        p.append(bitmap.getWidth());
-        p.append("x");
-        g7d.h(bitmap.getHeight(), p);
+        StringBuilder o = zt2.o("center pixel is outside bitmap: (", i, ", ", i2, ") for ");
+        o.append(bitmap.getWidth());
+        o.append("x");
+        h7d.h(bitmap.getHeight(), o);
         return null;
     }
 
@@ -46,7 +46,7 @@ public abstract class h1f {
         Bitmap bitmap;
         Bitmap bitmap2;
         if (fArr.length != 8) {
-            nf6.i("radii must have 8 values: TLx,TLy, TRx,TRy, BRx,BRy, BLx,BLy");
+            pf6.i("radii must have 8 values: TLx,TLy, TRx,TRy, BRx,BRy, BLx,BLy");
             return null;
         }
         float max = Math.max(0.0f, fArr[0]);

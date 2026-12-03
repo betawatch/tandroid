@@ -1,28 +1,28 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-final class zzbm extends tlb implements zu4 {
+final class zzbm extends ulb implements bv4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzhk zzc;
     final /* synthetic */ zzbo zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzbm(zzhk zzhkVar, zzbo zzboVar, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzbm(zzhk zzhkVar, zzbo zzboVar, xy2 xy2Var) {
+        super(2, xy2Var);
         this.zzc = zzhkVar;
         this.zzd = zzboVar;
     }
 
-    @Override // ng0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        return new zzbm(this.zzc, this.zzd, wy2Var);
+    @Override // og0
+    public final xy2 create(Object obj, xy2 xy2Var) {
+        return new zzbm(this.zzc, this.zzd, xy2Var);
     }
 
-    @Override // zu4
+    @Override // bv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzbm) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffc.a);
+        return ((zzbm) create((sz2) obj, (xy2) obj2)).invokeSuspend(gfc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0039, code lost:
@@ -37,14 +37,14 @@ final class zzbm extends tlb implements zu4 {
     
         if (r6 != r4) goto L9;
      */
-    @Override // ng0
+    @Override // og0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zzb;
-        sz2 sz2Var = sz2.a;
+        tz2 tz2Var = tz2.a;
         if (i == 0) {
             j4f.b(obj);
             zzhkVar = this.zzc;
@@ -55,7 +55,7 @@ final class zzbm extends tlb implements zu4 {
         } else {
             if (i != 1) {
                 j4f.b(obj);
-                return ffc.a;
+                return gfc.a;
             }
             zzhkVar = (zzhk) this.zza;
             j4f.b(obj);

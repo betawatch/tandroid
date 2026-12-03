@@ -1,38 +1,30 @@
 // default package
 
-import android.view.View;
+import android.content.DialogInterface;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xt implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ nw b;
-    public final /* synthetic */ View c;
+public final /* synthetic */ class xt implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o b;
 
-    public /* synthetic */ xt(nw nwVar, View view) {
-        this.b = nwVar;
-        this.c = view;
+    public /* synthetic */ xt(o oVar, byte b) {
+        this.a = b;
+        this.b = oVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        View view = this.c;
-        nw nwVar = this.b;
+        o oVar = this.b;
         switch (b) {
             case 0:
-                view.post(new xt(nwVar, view));
+                oVar.l0 = null;
                 break;
             default:
-                nwVar.J.clear();
-                nwVar.L.set(null);
-                view.invalidate();
+                oVar.c.e(true);
                 break;
         }
-    }
-
-    public /* synthetic */ xt(View view, nw nwVar) {
-        this.c = view;
-        this.b = nwVar;
     }
 }

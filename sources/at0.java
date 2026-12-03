@@ -1,84 +1,34 @@
 // default package
 
-import android.content.DialogInterface;
-import android.view.View;
-import com.google.android.gms.tasks.CancellationTokenSource;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.web.HttpGetFileTask;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class at0 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final /* synthetic */ class at0 implements qic {
+    public final /* synthetic */ qd a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ TLRPC.TL_messages_preparedInlineMessage e;
+    public final /* synthetic */ stb f;
+    public final /* synthetic */ av0 g;
+    public final /* synthetic */ p h;
 
-    public /* synthetic */ at0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ at0(qd qdVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, stb stbVar, av0 av0Var, p pVar) {
+        this.a = qdVar;
+        this.b = context;
+        this.c = i;
+        this.d = j;
+        this.e = tL_messages_preparedInlineMessage;
+        this.f = stbVar;
+        this.g = av0Var;
+        this.h = pVar;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((ej7) obj).run();
-                break;
-            case 1:
-                ((HttpGetFileTask) obj).cancel(true);
-                break;
-            case 2:
-                bw1 bw1Var = (bw1) obj;
-                bw1Var.v9 = true;
-                bw1Var.t9 = 0;
-                bw1Var.jc = 0;
-                bw1Var.b5 = 0;
-                bw1Var.P7();
-                bw1Var.pc(false);
-                break;
-            case 3:
-                ((w22) obj).D0();
-                break;
-            case 4:
-                ((View) obj).setTag(null);
-                break;
-            case 5:
-                ((o82) obj).d.D0();
-                break;
-            case 6:
-                ua2 ua2Var = (ua2) obj;
-                ua2Var.N0 = false;
-                ua2Var.b = null;
-                ua2Var.O0 = false;
-                break;
-            case 7:
-                ((cc2) obj).n = null;
-                break;
-            case 8:
-                vq2 vq2Var = (vq2) obj;
-                ConnectionsManager.getInstance(vq2Var.d).cancelRequest(vq2Var.r, true);
-                vq2Var.q = null;
-                vq2Var.r = 0;
-                break;
-            case 9:
-                ((a63) obj).J = false;
-                break;
-            case 10:
-                ((h75) obj).c("AUTH_CANCELED");
-                break;
-            case 11:
-                ((ba6) obj).b();
-                break;
-            case 12:
-                ((CancellationTokenSource) obj).cancel();
-                break;
-            case 13:
-                ((gs6) obj).f = true;
-                break;
-            default:
-                ((pzc) obj).run();
-                break;
-        }
+    @Override // qic
+    public final void a(Object obj) {
+        this.a.dismiss();
+        new kt0(this.b, this.c, this.d, this.e, null, (TLRPC.WebPage) obj, this.f, this.g, this.h).show();
     }
 }

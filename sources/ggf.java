@@ -12,7 +12,7 @@ import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class ggf implements hyd {
     public static final boolean d = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
@@ -86,7 +86,7 @@ public class ggf implements hyd {
         try {
             executor.execute(runnable);
         } catch (RuntimeException e2) {
-            e.logp(Level.SEVERE, "com.android.billingclient.util.concurrent.AbstractResolvableFuture", "executeListener", ig4.q("RuntimeException while executing runnable ", String.valueOf(runnable), " with executor ", String.valueOf(executor)), (Throwable) e2);
+            e.logp(Level.SEVERE, "com.android.billingclient.util.concurrent.AbstractResolvableFuture", "executeListener", en4.q("RuntimeException while executing runnable ", String.valueOf(runnable), " with executor ", String.valueOf(executor)), (Throwable) e2);
         }
     }
 
@@ -109,7 +109,7 @@ public class ggf implements hyd {
     /* JADX WARN: Multi-variable type inference failed */
     public String a() {
         if (this instanceof ScheduledFuture) {
-            return np8.n(((ScheduledFuture) this).getDelay(TimeUnit.MILLISECONDS), "remaining delay=[", " ms]");
+            return op8.n(((ScheduledFuture) this).getDelay(TimeUnit.MILLISECONDS), "remaining delay=[", " ms]");
         }
         return null;
     }
@@ -282,14 +282,14 @@ public class ggf implements hyd {
                 concat = str2.concat(" ");
             }
             if (z) {
-                concat = np8.n(nanos2, concat, " nanoseconds ");
+                concat = op8.n(nanos2, concat, " nanoseconds ");
             }
             str = concat.concat("delay)");
         }
         if (isDone()) {
             throw new TimeoutException(str.concat(" but future completed as timeout expired"));
         }
-        throw new TimeoutException(ig4.y(str, " for ", ggfVar));
+        throw new TimeoutException(en4.x(str, " for ", ggfVar));
     }
 
     @Override // java.util.concurrent.Future
@@ -318,7 +318,7 @@ public class ggf implements hyd {
                 concat = "Exception thrown from implementation: ".concat(String.valueOf(e2.getClass()));
             }
             if (concat != null && !concat.isEmpty()) {
-                np8.z("PENDING, info=[", concat, "]", sb);
+                op8.z("PENDING, info=[", concat, "]", sb);
             } else if (isDone()) {
                 e(sb);
             } else {

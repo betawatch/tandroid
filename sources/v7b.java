@@ -1,22 +1,71 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public abstract class v7b extends Drawable {
-    public final void a() {
-        yi2 d = yi2.d();
-        yi2.c();
-        d.d.add(this);
+public final class v7b {
+    public final cm a;
+    public qo2 b;
+
+    public v7b(int i, View view) {
+        this.a = new cm(pl.M(i), view);
     }
 
-    public abstract void c(boolean z);
+    public final cm a(TLObject tLObject, int i, boolean z) {
+        return tLObject instanceof TLRPC.User ? b((TLRPC.User) tLObject, null, i, z) : tLObject instanceof TLRPC.Chat ? b(null, (TLRPC.Chat) tLObject, i, z) : b(null, null, i, z);
+    }
 
-    public abstract void d();
+    public final cm b(TLRPC.User user, TLRPC.Chat chat, int i, boolean z) {
+        cm cmVar = this.a;
+        if (chat != null) {
+            if (chat.verified) {
+                qo2 qo2Var = this.b;
+                if (qo2Var == null) {
+                    qo2Var = new qo2(wtb.e1, wtb.i1);
+                }
+                this.b = qo2Var;
+                cmVar.g(qo2Var, z);
+                cmVar.k(null);
+                return cmVar;
+            }
+            if (vh3.f(chat.emoji_status) != 0) {
+                cmVar.j(vh3.f(chat.emoji_status), z);
+                cmVar.k(Integer.valueOf(i));
+                return cmVar;
+            }
+        }
+        if (user != null) {
+            if (user.verified) {
+                qo2 qo2Var2 = this.b;
+                if (qo2Var2 == null) {
+                    qo2Var2 = new qo2(wtb.e1, wtb.i1);
+                }
+                this.b = qo2Var2;
+                cmVar.g(qo2Var2, z);
+                cmVar.k(null);
+                return cmVar;
+            }
+            if (vh3.f(user.emoji_status) != 0) {
+                cmVar.j(vh3.f(user.emoji_status), z);
+                cmVar.k(Integer.valueOf(i));
+                return cmVar;
+            }
+            if (user.premium) {
+                cmVar.g(hq8.d().e, z);
+                cmVar.k(Integer.valueOf(i));
+                return cmVar;
+            }
+        }
+        cmVar.g(null, z);
+        cmVar.k(null);
+        return cmVar;
+    }
 
-    public abstract void e();
-
-    public void b(int i) {
+    public v7b(FrameLayout frameLayout) {
+        this(18, frameLayout);
     }
 }

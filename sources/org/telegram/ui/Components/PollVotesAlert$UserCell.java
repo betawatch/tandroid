@@ -12,17 +12,17 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public class PollVotesAlert$UserCell extends LinearLayout implements otb {
+public class PollVotesAlert$UserCell extends LinearLayout implements ptb {
     public ArrayList E;
-    public final /* synthetic */ ao8 F;
-    public final af0 a;
-    public final tra b;
+    public final /* synthetic */ bo8 F;
+    public final bf0 a;
+    public final ura b;
     public final TextView c;
     public final TextView d;
-    public final oc0 e;
-    public final u7b f;
+    public final pc0 e;
+    public final v7b f;
     public TLRPC.User h;
     public TLRPC.Chat n;
     public CharSequence r;
@@ -32,27 +32,27 @@ public class PollVotesAlert$UserCell extends LinearLayout implements otb {
     public float y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public PollVotesAlert$UserCell(ao8 ao8Var, Context context) {
+    public PollVotesAlert$UserCell(bo8 bo8Var, Context context) {
         super(context);
-        this.F = ao8Var;
+        this.F = bo8Var;
         this.y = 1.0f;
         setOrientation(0);
         setLayoutDirection(3);
         setWillNotDraw(false);
-        setPadding(ol.M(12.0f), 0, ol.M(12.0f), 0);
-        this.e = new oc0((rtb) null);
-        af0 af0Var = new af0(context);
-        this.a = af0Var;
-        af0Var.setRoundRadius(ol.M(18.0f));
-        addView(af0Var, sye.t(34, 34, 16, 0, 0, 11, 0));
-        tra traVar = new tra(context);
-        this.b = traVar;
+        setPadding(pl.M(12.0f), 0, pl.M(12.0f), 0);
+        this.e = new pc0((stb) null);
+        bf0 bf0Var = new bf0(context);
+        this.a = bf0Var;
+        bf0Var.setRoundRadius(pl.M(18.0f));
+        addView(bf0Var, sye.t(34, 34, 16, 0, 0, 11, 0));
+        ura uraVar = new ura(context);
+        this.b = uraVar;
         int i = wtb.j5;
-        uub.W(traVar, i, null);
-        traVar.setTypeface(ol.o());
-        traVar.setTextSize(16);
-        traVar.setGravity((of6.a0 ? 5 : 3) | 16);
-        addView(traVar, sye.q(0, 24, 1.0f, 16, 0, 0, 0, 0));
+        uub.W(uraVar, i, null);
+        uraVar.setTypeface(pl.o());
+        uraVar.setTextSize(16);
+        uraVar.setGravity((qf6.a0 ? 5 : 3) | 16);
+        addView(uraVar, sye.q(0, 24, 1.0f, 16, 0, 0, 0, 0));
         TextView textView = new TextView(context);
         this.c = textView;
         uub.X(textView, wtb.r5, null);
@@ -63,10 +63,10 @@ public class PollVotesAlert$UserCell extends LinearLayout implements otb {
         uub.X(textView2, i, null);
         textView2.setTextSize(1, 13.0f);
         addView(textView2, sye.q(-2, -2, 0.0f, 21, 2, 0, 4, 0));
-        this.f = new u7b(20, traVar);
+        this.f = new v7b(20, uraVar);
     }
 
-    @Override // otb
+    @Override // ptb
     public final void addColorKeys(HashSet hashSet) {
         hashSet.add(Integer.valueOf(wtb.z9));
     }
@@ -98,46 +98,46 @@ public class PollVotesAlert$UserCell extends LinearLayout implements otb {
         int M2;
         int M3;
         int M4;
-        ao8 ao8Var = this.F;
-        RectF rectF = ao8Var.C1;
-        Paint paint = ao8Var.w1;
+        bo8 bo8Var = this.F;
+        RectF rectF = bo8Var.C1;
+        Paint paint = bo8Var.w1;
         if (this.x || this.y != 0.0f) {
             paint.setAlpha((int) (this.y * 255.0f));
-            af0 af0Var = this.a;
-            canvas.drawCircle((af0Var.getMeasuredWidth() / 2) + af0Var.getLeft(), (af0Var.getMeasuredHeight() / 2) + af0Var.getTop(), af0Var.getMeasuredWidth() / 2, paint);
+            bf0 bf0Var = this.a;
+            canvas.drawCircle((bf0Var.getMeasuredWidth() / 2) + bf0Var.getLeft(), (bf0Var.getMeasuredHeight() / 2) + bf0Var.getTop(), bf0Var.getMeasuredWidth() / 2, paint);
             if (this.w % 2 == 0) {
-                M = ol.M(65.0f);
-                M2 = ol.M(48.0f);
+                M = pl.M(65.0f);
+                M2 = pl.M(48.0f);
             } else {
-                M = ol.M(65.0f);
-                M2 = ol.M(60.0f);
+                M = pl.M(65.0f);
+                M2 = pl.M(60.0f);
             }
-            if (of6.a0) {
+            if (qf6.a0) {
                 M = (getMeasuredWidth() - M) - M2;
             }
-            rectF.set(M, r6 - ol.M(4.0f), M + M2, ol.M(4.0f) + r6);
-            canvas.drawRoundRect(rectF, ol.M(4.0f), ol.M(4.0f), paint);
+            rectF.set(M, r6 - pl.M(4.0f), M + M2, pl.M(4.0f) + r6);
+            canvas.drawRoundRect(rectF, pl.M(4.0f), pl.M(4.0f), paint);
             if (this.w % 2 == 0) {
-                M3 = ol.M(119.0f);
-                M4 = ol.M(60.0f);
+                M3 = pl.M(119.0f);
+                M4 = pl.M(60.0f);
             } else {
-                M3 = ol.M(131.0f);
-                M4 = ol.M(80.0f);
+                M3 = pl.M(131.0f);
+                M4 = pl.M(80.0f);
             }
-            if (of6.a0) {
+            if (qf6.a0) {
                 M3 = (getMeasuredWidth() - M3) - M4;
             }
-            rectF.set(M3, r6 - ol.M(4.0f), M3 + M4, ol.M(4.0f) + r6);
-            canvas.drawRoundRect(rectF, ol.M(4.0f), ol.M(4.0f), paint);
+            rectF.set(M3, r6 - pl.M(4.0f), M3 + M4, pl.M(4.0f) + r6);
+            canvas.drawRoundRect(rectF, pl.M(4.0f), pl.M(4.0f), paint);
         }
         if (this.s) {
-            canvas.drawLine(of6.a0 ? 0.0f : ol.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (of6.a0 ? ol.M(64.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
+            canvas.drawLine(qf6.a0 ? 0.0f : pl.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qf6.a0 ? pl.M(64.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
         }
     }
 
     @Override // android.widget.LinearLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f) + (this.s ? 1 : 0), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(48.0f) + (this.s ? 1 : 0), TLObject.FLAG_30));
     }
 
     public void setPlaceholderAlpha(float f) {
@@ -145,25 +145,25 @@ public class PollVotesAlert$UserCell extends LinearLayout implements otb {
         invalidate();
     }
 
-    @Override // otb
+    @Override // ptb
     public final void updateColors() {
-        u7b u7bVar = this.f;
-        if (u7bVar != null) {
+        v7b v7bVar = this.f;
+        if (v7bVar != null) {
             try {
-                bm bmVar = u7bVar.a;
-                if (!(bmVar != null) || bmVar.G == null) {
+                cm cmVar = v7bVar.a;
+                if (!(cmVar != null) || cmVar.G == null) {
                     return;
                 }
                 int i = wtb.z9;
-                ao8 ao8Var = this.F;
-                cn cnVar = ao8.H1;
-                bmVar.k(Integer.valueOf(wtb.v0(i, ao8Var.H0)));
-                tra traVar = this.b;
-                if (traVar != null) {
-                    traVar.invalidate();
+                bo8 bo8Var = this.F;
+                dn dnVar = bo8.H1;
+                cmVar.k(Integer.valueOf(wtb.v0(i, bo8Var.H0)));
+                ura uraVar = this.b;
+                if (uraVar != null) {
+                    uraVar.invalidate();
                 }
             } catch (Exception e) {
-                ue4.g(e, true);
+                ve4.g(e, true);
             }
         }
     }

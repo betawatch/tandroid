@@ -1,115 +1,80 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.NativeByteBuffer;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class yd8 {
-    public float a = 0.0f;
-    public float b = 25.0f;
-    public float c = 50.0f;
-    public float d = 75.0f;
-    public float e = 100.0f;
-    public float[] f;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class yd8 implements TextureView.SurfaceTextureListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ rm0 b;
+    public final /* synthetic */ ce8 c;
 
-    public final float[] a() {
-        float f = this.a;
-        float f2 = this.b / 100.0f;
-        float f3 = this.c / 100.0f;
-        float f4 = this.d / 100.0f;
-        float f5 = this.e;
-        char c = 2;
-        int i = 5;
-        char c2 = '\f';
-        char c3 = '\r';
-        float[] fArr = {-0.001f, f / 100.0f, 0.0f, f / 100.0f, 0.25f, f2, 0.5f, f3, 0.75f, f4, 1.0f, f5 / 100.0f, 1.001f, f5 / 100.0f};
-        int i2 = 100;
-        ArrayList arrayList = new ArrayList(100);
-        ArrayList arrayList2 = new ArrayList(100);
-        arrayList2.add(Float.valueOf(fArr[0]));
-        arrayList2.add(Float.valueOf(fArr[1]));
-        int i3 = 1;
-        while (i3 < i) {
-            int i4 = (i3 - 1) << 1;
-            float f6 = fArr[i4];
-            float f7 = fArr[i4 + 1];
-            int i5 = i3 << 1;
-            float f8 = fArr[i5];
-            float f9 = fArr[i5 + 1];
-            int i6 = i3 + 1;
-            int i7 = i6 << 1;
-            char c4 = c;
-            float f10 = fArr[i7];
-            char c5 = c2;
-            float f11 = fArr[i7 + 1];
-            int i8 = (i3 + 2) << 1;
-            float f12 = fArr[i8];
-            float f13 = fArr[i8 + 1];
-            char c6 = c3;
-            int i9 = 1;
-            while (i9 < i2) {
-                float f14 = i9 * 0.01f;
-                float f15 = f14 * f14;
-                float f16 = f15 * f14;
-                float A = ((((((f8 * 3.0f) - f6) - (f10 * 3.0f)) + f12) * f16) + ((((f10 * 4.0f) + ((f6 * 2.0f) - (f8 * 5.0f))) - f12) * f15) + ig4.A(f10, f6, f14, f8 * 2.0f)) * 0.5f;
-                float max = Math.max(0.0f, Math.min(1.0f, ((((((f9 * 3.0f) - f7) - (f11 * 3.0f)) + f13) * f16) + ((((4.0f * f11) + ((2.0f * f7) - (5.0f * f9))) - f13) * f15) + ig4.A(f11, f7, f14, f9 * 2.0f)) * 0.5f));
-                if (A > f6) {
-                    arrayList2.add(Float.valueOf(A));
-                    arrayList2.add(Float.valueOf(max));
-                }
-                if ((i9 - 1) % 2 == 0) {
-                    arrayList.add(Float.valueOf(max));
-                }
-                i9++;
-                i2 = 100;
+    public yd8(ce8 ce8Var, boolean z, rm0 rm0Var) {
+        this.c = ce8Var;
+        this.a = z;
+        this.b = rm0Var;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        ce8 ce8Var = this.c;
+        TextureView textureView = ce8Var.j0;
+        if (ce8Var.m0 != null || surfaceTexture == null) {
+            return;
+        }
+        mi4 mi4Var = new mi4(surfaceTexture, ce8Var.D0, ce8Var.I0, ce8Var.x0, this.a, this.b, i, i2);
+        ce8Var.m0 = mi4Var;
+        if (!this.a) {
+            mi4Var.f(ce8Var.K0, ce8Var.L0);
+            mi4 mi4Var2 = ce8Var.m0;
+            Matrix transform = textureView.getTransform(null);
+            int width = textureView.getWidth();
+            int height = textureView.getHeight();
+            wm0 wm0Var = mi4Var2.J;
+            if (wm0Var != null) {
+                Matrix matrix = wm0Var.v;
+                transform.invert(matrix);
+                float f = width;
+                float f2 = height;
+                matrix.preScale(f, f2);
+                matrix.postScale(1.0f / f, 1.0f / f2);
+                wm0Var.c(matrix);
+                mi4Var2.b(false, false, false);
             }
-            arrayList2.add(Float.valueOf(f10));
-            arrayList2.add(Float.valueOf(f11));
-            i3 = i6;
-            c = c4;
-            c2 = c5;
-            c3 = c6;
-            i = 5;
-            i2 = 100;
         }
-        arrayList2.add(Float.valueOf(fArr[c2]));
-        arrayList2.add(Float.valueOf(fArr[c3]));
-        this.f = new float[arrayList.size()];
-        int i10 = 0;
-        while (true) {
-            float[] fArr2 = this.f;
-            if (i10 >= fArr2.length) {
-                break;
-            }
-            fArr2[i10] = ((Float) arrayList.get(i10)).floatValue();
-            i10++;
-        }
-        int size = arrayList2.size();
-        float[] fArr3 = new float[size];
-        for (int i11 = 0; i11 < size; i11++) {
-            fArr3[i11] = ((Float) arrayList2.get(i11)).floatValue();
-        }
-        return fArr3;
+        ce8Var.m0.c(ce8Var);
+        mi4 mi4Var3 = ce8Var.m0;
+        mi4Var3.getClass();
+        mi4Var3.postRunnable(new ii4(mi4Var3, i, i2, (byte) 1));
+        ce8Var.m0.b(true, true, false);
     }
 
-    public final boolean b() {
-        return ((double) Math.abs(this.a - 0.0f)) < 1.0E-5d && ((double) Math.abs(this.b - 25.0f)) < 1.0E-5d && ((double) Math.abs(this.c - 50.0f)) < 1.0E-5d && ((double) Math.abs(this.d - 75.0f)) < 1.0E-5d && ((double) Math.abs(this.e - 100.0f)) < 1.0E-5d;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ce8 ce8Var = this.c;
+        mi4 mi4Var = ce8Var.m0;
+        if (mi4Var == null) {
+            return true;
+        }
+        mi4Var.postRunnable(new ki4(mi4Var, (byte) 0));
+        ce8Var.m0 = null;
+        return true;
     }
 
-    public final void c(NativeByteBuffer nativeByteBuffer) {
-        this.a = nativeByteBuffer.readFloat(true);
-        this.b = nativeByteBuffer.readFloat(true);
-        this.c = nativeByteBuffer.readFloat(true);
-        this.d = nativeByteBuffer.readFloat(true);
-        this.e = nativeByteBuffer.readFloat(true);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        ce8 ce8Var = this.c;
+        mi4 mi4Var = ce8Var.m0;
+        if (mi4Var != null) {
+            mi4Var.postRunnable(new ii4(mi4Var, i, i2, (byte) 1));
+            ce8Var.m0.b(false, true, false);
+            ce8Var.m0.postRunnable(new v58(this, (byte) 10));
+        }
     }
 
-    public final void d(NativeByteBuffer nativeByteBuffer) {
-        nativeByteBuffer.writeFloat(this.a);
-        nativeByteBuffer.writeFloat(this.b);
-        nativeByteBuffer.writeFloat(this.c);
-        nativeByteBuffer.writeFloat(this.d);
-        nativeByteBuffer.writeFloat(this.e);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

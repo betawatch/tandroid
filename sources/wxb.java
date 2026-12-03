@@ -2,7 +2,7 @@
 
 import android.util.Pair;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class wxb {
     public static final sxb a = new sxb();
@@ -11,7 +11,7 @@ public abstract class wxb {
     public static final String d;
 
     static {
-        String str = gic.a;
+        String str = hic.a;
         b = "0";
         c = "1";
         d = "2";
@@ -22,7 +22,7 @@ public abstract class wxb {
     }
 
     public int b(Object obj) {
-        return obj == ip6.h ? 0 : -1;
+        return obj == kp6.h ? 0 : -1;
     }
 
     public int c(boolean z) {
@@ -50,7 +50,7 @@ public abstract class wxb {
                 return i;
             }
             if (i2 != 2) {
-                jnb.c();
+                knb.c();
                 return 0;
             }
             if (i == c(z)) {
@@ -113,7 +113,7 @@ public abstract class wxb {
         Object obj;
         if (z) {
             num = 0;
-            obj = ip6.h;
+            obj = kp6.h;
         } else {
             num = null;
             obj = null;
@@ -135,7 +135,7 @@ public abstract class wxb {
         int i;
         vxb vxbVar = new vxb();
         txb txbVar = new txb();
-        int o = o() + ds7.t3;
+        int o = o() + es7.t3;
         int i2 = 0;
         while (true) {
             i = o * 31;
@@ -199,7 +199,7 @@ public abstract class wxb {
                 return i;
             }
             if (i2 != 2) {
-                jnb.c();
+                knb.c();
                 return 0;
             }
             if (i == a(z)) {
@@ -212,7 +212,7 @@ public abstract class wxb {
     }
 
     public Object l(int i) {
-        return ip6.h;
+        return kp6.h;
     }
 
     public vxb m(int i, vxb vxbVar, long j) {

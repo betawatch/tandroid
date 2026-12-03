@@ -1,111 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
 import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ly3 extends my3 implements zr7 {
-    public final ru b;
-    public final jy3 c;
-    public final vy3 d;
-    public final ky3 e;
-    public final iy3 f;
-    public final ArrayList h;
-    public final ArrayList n;
-    public final /* synthetic */ cz3 r;
+public final class ly3 extends s94 {
+    public final gsa X;
+    public final /* synthetic */ my3 Y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ly3(cz3 cz3Var, Context context) {
-        super(context);
-        this.r = cz3Var;
-        this.f = new iy3();
-        this.h = new ArrayList();
-        this.n = new ArrayList();
-        ru ruVar = new ru((byte) 15, context, (Object) this);
-        this.b = ruVar;
-        jy3 jy3Var = new jy3(this);
-        this.c = jy3Var;
-        ruVar.setAdapter(jy3Var);
-        ky3 ky3Var = new ky3(this);
-        this.e = ky3Var;
-        ruVar.setLayoutManager(ky3Var);
-        byte b = 3;
-        ruVar.i(new wr(this, b));
-        ruVar.setClipToPadding(true);
-        ruVar.setVerticalScrollBarEnabled(false);
-        byte b2 = 22;
-        u uVar = new u(this, b2);
-        ruVar.setOnTouchListener(new f8(this, uVar, b));
-        ruVar.setOnItemClickListener(uVar);
-        ruVar.setOnScrollListener(new gq2(this, (byte) 7));
-        addView(ruVar, sye.d(-1, -1.0f, ds7.D1, 0.0f, 58.0f, 0.0f, 40.0f));
-        int i = cz3.y1;
-        vy3 vy3Var = new vy3(context, cz3Var.H0);
-        this.d = vy3Var;
-        vy3Var.x = new ba2(this, b2);
-        vy3Var.a(2, false);
-        addView(vy3Var, sye.e(-1, -2, 48));
+    public ly3(my3 my3Var) {
+        super(100, true);
+        this.Y = my3Var;
+        this.X = new gsa();
+        this.O = new bs1(this, (byte) 3);
     }
 
-    @Override // my3
-    public final void a(int i) {
-        jy3 jy3Var = this.c;
-        jy3Var.H(false);
-        if (this.n.isEmpty() && TextUtils.isEmpty(this.r.h1)) {
-            jy3Var.F();
-        }
-        jy3Var.G(null);
-    }
-
-    @Override // my3
-    public final float b() {
-        int i = 0;
-        while (true) {
-            ru ruVar = this.b;
-            if (i >= ruVar.getChildCount()) {
-                return 0.0f;
+    @Override // s94
+    public final gsa B1(int i) {
+        TLRPC.Document document;
+        ArrayList<TLRPC.DocumentAttribute> arrayList;
+        TLRPC.PhotoSize x;
+        int i2;
+        int i3;
+        gsa gsaVar = this.X;
+        gsaVar.c = false;
+        Object E = this.Y.c.E(i);
+        if (E instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) E;
+            document = botInlineResult.document;
+            if (document != null) {
+                arrayList = document.attributes;
+            } else {
+                TLRPC.WebDocument webDocument = botInlineResult.content;
+                if (webDocument != null) {
+                    arrayList = webDocument.attributes;
+                } else {
+                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
+                    arrayList = webDocument2 != null ? webDocument2.attributes : null;
+                }
             }
-            Object tag = ruVar.getChildAt(i).getTag();
-            if ((tag instanceof Integer) && ((Integer) tag).intValue() == 34) {
-                return Math.max(0, r2.getBottom());
+        } else {
+            if (!(E instanceof TLRPC.Document)) {
+                gsaVar.c = true;
+                return gsaVar;
             }
-            i++;
+            document = (TLRPC.Document) E;
+            arrayList = document.attributes;
         }
-    }
-
-    @Override // my3
-    public final void c() {
-        this.d.setTranslationY(ol.M(10.0f) + Math.max(0.0f, b()));
-    }
-
-    @Override // zr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ds7.X0) {
-            this.c.H(true);
+        gsaVar.b = 100.0f;
+        gsaVar.a = 100.0f;
+        gsaVar.c = false;
+        if (document != null && (x = qe4.x(document.thumbs, 90, false, null, false)) != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
+            gsaVar.a = i2;
+            gsaVar.b = i3;
         }
+        if (arrayList != null) {
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    gsaVar.a = documentAttribute.w;
+                    gsaVar.b = documentAttribute.h;
+                    break;
+                }
+            }
+        }
+        return gsaVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = cz3.y1;
-        ds7.f(this.r.a).b(this, ds7.X0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = cz3.y1;
-        ds7.f(this.r.a).n(this, ds7.X0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = cz3.y1;
-        int i4 = this.r.s0;
-        setPadding(i4, 0, i4, ol.n);
-        super.onMeasure(i, i2);
+    @Override // ad9
+    public final int z() {
+        return A();
     }
 }

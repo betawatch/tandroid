@@ -8,90 +8,90 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class wyd extends yr4 implements c76 {
+public final class wyd extends as4 implements e76 {
     public static final WeakHashMap m0 = new WeakHashMap();
-    public final uj8 l0 = new uj8();
+    public final vj8 l0 = new vj8();
 
-    @Override // yr4
+    @Override // as4
     public final void A() {
         this.V = true;
-        uj8 uj8Var = this.l0;
-        uj8Var.a = (byte) 5;
-        Iterator it = ((Map) uj8Var.b).values().iterator();
+        vj8 vj8Var = this.l0;
+        vj8Var.a = (byte) 5;
+        Iterator it = ((Map) vj8Var.b).values().iterator();
         while (it.hasNext()) {
-            ((y66) it.next()).onDestroy();
+            ((a76) it.next()).onDestroy();
         }
     }
 
-    @Override // yr4
+    @Override // as4
     public final void F() {
         this.V = true;
-        uj8 uj8Var = this.l0;
-        uj8Var.a = (byte) 3;
-        Iterator it = ((Map) uj8Var.b).values().iterator();
+        vj8 vj8Var = this.l0;
+        vj8Var.a = (byte) 3;
+        Iterator it = ((Map) vj8Var.b).values().iterator();
         while (it.hasNext()) {
-            ((y66) it.next()).onResume();
+            ((a76) it.next()).onResume();
         }
     }
 
-    @Override // yr4
+    @Override // as4
     public final void G(Bundle bundle) {
         this.l0.c(bundle);
     }
 
-    @Override // yr4
+    @Override // as4
     public final void H() {
         this.V = true;
-        uj8 uj8Var = this.l0;
-        uj8Var.a = (byte) 2;
-        Iterator it = ((Map) uj8Var.b).values().iterator();
+        vj8 vj8Var = this.l0;
+        vj8Var.a = (byte) 2;
+        Iterator it = ((Map) vj8Var.b).values().iterator();
         while (it.hasNext()) {
-            ((y66) it.next()).onStart();
+            ((a76) it.next()).onStart();
         }
     }
 
-    @Override // yr4
+    @Override // as4
     public final void I() {
         this.V = true;
-        uj8 uj8Var = this.l0;
-        uj8Var.a = (byte) 4;
-        Iterator it = ((Map) uj8Var.b).values().iterator();
+        vj8 vj8Var = this.l0;
+        vj8Var.a = (byte) 4;
+        Iterator it = ((Map) vj8Var.b).values().iterator();
         while (it.hasNext()) {
-            ((y66) it.next()).onStop();
+            ((a76) it.next()).onStop();
         }
     }
 
-    @Override // c76
-    public final void a(String str, y66 y66Var) {
-        this.l0.a(str, y66Var);
+    @Override // e76
+    public final void a(String str, a76 a76Var) {
+        this.l0.a(str, a76Var);
     }
 
-    @Override // c76
-    public final y66 b(Class cls, String str) {
-        return (y66) cls.cast(((Map) this.l0.b).get(str));
+    @Override // e76
+    public final a76 b(Class cls, String str) {
+        return (a76) cls.cast(((Map) this.l0.b).get(str));
     }
 
-    @Override // yr4
+    @Override // as4
     public final void i(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
         super.i(str, fileDescriptor, printWriter, strArr);
         Iterator it = ((Map) this.l0.b).values().iterator();
         while (it.hasNext()) {
-            ((y66) it.next()).dump(str, fileDescriptor, printWriter, strArr);
+            ((a76) it.next()).dump(str, fileDescriptor, printWriter, strArr);
         }
     }
 
-    @Override // yr4
+    @Override // as4
     public final void x(int i, int i2, Intent intent) {
         super.x(i, i2, intent);
         Iterator it = ((Map) this.l0.b).values().iterator();
         while (it.hasNext()) {
-            ((y66) it.next()).onActivityResult(i, i2, intent);
+            ((a76) it.next()).onActivityResult(i, i2, intent);
         }
     }
 
-    @Override // yr4
+    @Override // as4
     public final void z(Bundle bundle) {
         super.z(bundle);
         this.l0.b(bundle);

@@ -1,61 +1,232 @@
 // default package
 
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import j$.util.Objects;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
 public final class ac8 {
-    public CharSequence a;
-    public IconCompat b;
-    public String c;
-    public String d;
+    public static final List m;
+    public static final List n;
+    public static final int o;
+    public static final int p;
+    public static final int q;
+    public static final ac8[] r;
+    public final SharedPreferences a;
+    public final ArrayList b;
+    public final HashMap c;
+    public List d;
     public boolean e;
-    public boolean f;
+    public int f;
+    public int g;
+    public int h;
+    public float i;
+    public String j;
+    public boolean k;
+    public boolean l;
 
-    public static ac8 a(Bundle bundle) {
-        Bundle bundle2 = bundle.getBundle("icon");
-        CharSequence charSequence = bundle.getCharSequence("name");
-        IconCompat a = bundle2 != null ? IconCompat.a(bundle2) : null;
-        String string = bundle.getString("uri");
-        String string2 = bundle.getString("key");
-        boolean z = bundle.getBoolean("isBot");
-        boolean z2 = bundle.getBoolean("isImportant");
-        ac8 ac8Var = new ac8();
-        ac8Var.a = charSequence;
-        ac8Var.b = a;
-        ac8Var.c = string;
-        ac8Var.d = string2;
-        ac8Var.e = z;
-        ac8Var.f = z2;
-        return ac8Var;
+    static {
+        List asList = Arrays.asList(-2645892, -8409090, -5926949, -2386514, -4531041);
+        m = asList;
+        List asList2 = Arrays.asList(-47814, -30208, -10742, -13318311, -10230046, -16087809, -4236558, -16777216, -1);
+        n = asList2;
+        int size = asList.size();
+        o = size;
+        int size2 = asList2.size();
+        p = size2;
+        q = size + size2;
+        r = new ac8[4];
     }
 
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        bundle.putCharSequence("name", this.a);
-        IconCompat iconCompat = this.b;
-        bundle.putBundle("icon", iconCompat != null ? iconCompat.l() : null);
-        bundle.putString("uri", this.c);
-        bundle.putString("key", this.d);
-        bundle.putBoolean("isBot", this.e);
-        bundle.putBoolean("isImportant", this.f);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null || !(obj instanceof ac8)) {
-            return false;
+    public ac8(int i) {
+        int i2 = q;
+        this.b = new ArrayList(i2);
+        HashMap hashMap = new HashMap(u11.a.size());
+        this.c = hashMap;
+        this.d = new ArrayList(i2);
+        int i3 = 0;
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("photo_color_palette_" + i, 0);
+        this.a = sharedPreferences;
+        this.f = sharedPreferences.getInt("brush", 0);
+        this.i = sharedPreferences.getFloat("weight", 0.5f);
+        this.j = sharedPreferences.getString("typeface", "roboto");
+        this.g = sharedPreferences.getInt("text_alignment", 0);
+        this.h = sharedPreferences.getInt("text_type", 0);
+        this.k = sharedPreferences.getBoolean("fill_shapes", false);
+        int i4 = 0;
+        while (i4 < o) {
+            i4 = en4.g((int) sharedPreferences.getLong(ep9.j(i4, "color_"), ((Integer) m.get(i4)).intValue()), i4, 1, this.b);
         }
-        ac8 ac8Var = (ac8) obj;
-        String str = this.d;
-        String str2 = ac8Var.d;
-        return (str == null && str2 == null) ? Objects.equals(Objects.toString(this.a), Objects.toString(ac8Var.a)) && Objects.equals(this.c, ac8Var.c) && Boolean.valueOf(this.e).equals(Boolean.valueOf(ac8Var.e)) && Boolean.valueOf(this.f).equals(Boolean.valueOf(ac8Var.f)) : Objects.equals(str, str2);
+        while (true) {
+            if (i3 >= u11.a.size()) {
+                hashMap.put(-1, Integer.valueOf((int) sharedPreferences.getLong("brush_color_-1", -1L)));
+                return;
+            } else {
+                hashMap.put(Integer.valueOf(i3), Integer.valueOf((int) sharedPreferences.getLong(ep9.j(i3, "brush_color_"), ((u11) r7.get(i3)).b())));
+                i3++;
+            }
+        }
     }
 
-    public final int hashCode() {
-        String str = this.d;
-        return str != null ? str.hashCode() : Objects.hash(this.a, this.c, Boolean.valueOf(this.e), Boolean.valueOf(this.f));
+    public static ac8 e(int i) {
+        ac8[] ac8VarArr = r;
+        if (ac8VarArr[i] == null) {
+            ac8VarArr[i] = new ac8(i);
+        }
+        return ac8VarArr[i];
+    }
+
+    public final void a() {
+        this.d.clear();
+        this.d.addAll(m);
+        SharedPreferences.Editor edit = this.a.edit();
+        for (int i = 0; i < u11.a.size(); i++) {
+            edit.remove("brush_color_" + i);
+        }
+        edit.remove("brush_color_-1");
+        this.c.clear();
+        edit.apply();
+        g();
+    }
+
+    public final int b(int i) {
+        int i2 = q;
+        if (i < 0 || i >= i2) {
+            yt3.g(ep9.j(i2, "Color palette index should be in range 0 ... "));
+            return 0;
+        }
+        List list = n;
+        ArrayList arrayList = new ArrayList(list);
+        arrayList.addAll(this.b);
+        if (i < arrayList.size()) {
+            return ((Integer) arrayList.get(i)).intValue();
+        }
+        int i3 = p;
+        return i < i3 ? ((Integer) list.get(i)).intValue() : ((Integer) m.get(i - i3)).intValue();
+    }
+
+    public final int c() {
+        Integer valueOf = Integer.valueOf(this.f);
+        HashMap hashMap = this.c;
+        Integer num = (Integer) hashMap.get(valueOf);
+        if (num == null) {
+            num = Integer.valueOf((int) this.a.getLong("brush_color_" + this.f, this.f == -1 ? -1L : ((u11) u11.a.get(r2)).b()));
+            hashMap.put(Integer.valueOf(this.f), num);
+        }
+        return num.intValue();
+    }
+
+    public final int d() {
+        int c = c();
+        ArrayList arrayList = new ArrayList(n);
+        arrayList.addAll(this.b);
+        for (int i = 0; i < arrayList.size(); i++) {
+            if (((Integer) arrayList.get(i)).intValue() == c) {
+                return i;
+            }
+        }
+        return 0;
+    }
+
+    public final float f(String str, float f) {
+        return this.a.getFloat("weight_" + str, f);
+    }
+
+    public final void g() {
+        if (!this.d.isEmpty() || this.e) {
+            SharedPreferences.Editor edit = this.a.edit();
+            if (!this.d.isEmpty()) {
+                int i = 0;
+                while (i < o) {
+                    edit.putLong(ep9.j(i, "color_"), ((Integer) (i < this.d.size() ? this.d : m).get(i)).intValue());
+                    i++;
+                }
+                ArrayList arrayList = this.b;
+                arrayList.clear();
+                arrayList.addAll(this.d);
+                this.d.clear();
+            }
+            if (this.e) {
+                if (((Integer) this.c.get(Integer.valueOf(this.f))) != null) {
+                    edit.putLong("brush_color_" + this.f, r1.intValue());
+                }
+                this.e = false;
+            }
+            edit.apply();
+        }
+    }
+
+    public final void h(int i, boolean z) {
+        List list;
+        ArrayList arrayList = new ArrayList(n);
+        Collection collection = this.b;
+        arrayList.addAll(collection);
+        int indexOf = arrayList.indexOf(Integer.valueOf(i));
+        HashMap hashMap = this.c;
+        if (indexOf != -1) {
+            if (z) {
+                hashMap.put(Integer.valueOf(this.f), Integer.valueOf(b(indexOf)));
+                this.e = true;
+                return;
+            }
+            return;
+        }
+        if (!this.d.isEmpty()) {
+            collection = this.d;
+        }
+        ArrayList arrayList2 = new ArrayList(collection);
+        this.d.clear();
+        this.d.add(Integer.valueOf(i));
+        int i2 = 0;
+        while (true) {
+            int size = arrayList2.size() - 1;
+            list = this.d;
+            if (i2 >= size) {
+                break;
+            }
+            list.add((Integer) arrayList2.get(i2));
+            i2++;
+        }
+        int size2 = list.size();
+        List list2 = m;
+        int size3 = list2.size();
+        List list3 = this.d;
+        if (size2 < size3) {
+            for (int size4 = list3.size(); size4 < list2.size(); size4++) {
+                this.d.add((Integer) list2.get(size4));
+            }
+        } else if (list3.size() > list2.size()) {
+            this.d = this.d.subList(0, list2.size());
+        }
+        if (z) {
+            hashMap.put(Integer.valueOf(this.f), Integer.valueOf(i));
+            this.e = true;
+        }
+    }
+
+    public final void i(int i, boolean z) {
+        this.f = i;
+        if (z) {
+            this.a.edit().putInt("brush", i).apply();
+        }
+        Integer num = (Integer) this.c.get(Integer.valueOf(i));
+        if (num != null) {
+            h(num.intValue(), false);
+            g();
+        }
+    }
+
+    public final void j(float f) {
+        this.i = f;
+        this.a.edit().putFloat("weight", f).apply();
+    }
+
+    public final void k(String str, float f) {
+        this.a.edit().putFloat("weight_" + str, f).apply();
     }
 }

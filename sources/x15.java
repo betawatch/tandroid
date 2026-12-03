@@ -1,28 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class x15 implements Runnable {
+public final class x15 implements eoc {
     public int a;
-    public int b;
-    public final /* synthetic */ x3a c;
-    public final /* synthetic */ d25 d;
+    public final /* synthetic */ h24 b;
+    public final /* synthetic */ f25 c;
 
-    public x15(d25 d25Var, x3a x3aVar) {
-        this.d = d25Var;
-        this.c = x3aVar;
+    public x15(f25 f25Var, h24 h24Var) {
+        this.c = f25Var;
+        this.b = h24Var;
+        this.a = h24Var.getScrollX();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        x3a x3aVar = this.c;
-        int scrollX = x3aVar.getScrollX();
-        int scrollY = x3aVar.getScrollY();
-        d25 d25Var = this.d;
-        d25Var.k = (scrollX - this.a) + d25Var.k;
-        d25Var.l = (scrollY - this.b) + d25Var.l;
+    @Override // eoc
+    public final void b(float f, int i, int i2) {
+        int scrollX = this.b.getScrollX();
+        this.c.h(scrollX - this.a, 0);
         this.a = scrollX;
-        this.b = scrollY;
-        d25Var.g++;
+    }
+
+    @Override // eoc
+    public final void c(int i) {
+        this.c.g++;
+    }
+
+    @Override // eoc
+    public final void a(int i) {
     }
 }

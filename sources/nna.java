@@ -1,130 +1,157 @@
 // default package
 
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public abstract class nna extends FrameLayout {
-    public d07 E;
-    public int F;
-    public rw8 G;
-    public jca H;
-    public boolean I;
-    public int J;
-    public boolean K;
-    public float L;
-    public boolean M;
-    public final Paint N;
-    public rtb O;
-    public Drawable P;
-    public long a;
-    public boolean b;
-    public ObjectAnimator c;
-    public yd3 d;
-    public gd9 e;
-    public gd9 f;
-    public xla h;
-    public mna n;
-    public yla r;
-    public hma s;
-    public jma w;
-    public vla x;
-    public gma y;
+public final class nna extends lc9 {
+    public final Context c;
+    public final c1a e;
+    public mna f;
+    public final TLRPC.Chat n;
+    public final /* synthetic */ uoa s;
+    public ArrayList d = new ArrayList();
+    public int h = 0;
+    public int r = 0;
 
-    public nna(Context context) {
-        super(context);
-        this.N = new Paint();
+    public nna(uoa uoaVar, Context context) {
+        this.s = uoaVar;
+        this.c = context;
+        c1a c1aVar = new c1a(true);
+        this.e = c1aVar;
+        c1aVar.a = new lna(this);
+        this.n = uoaVar.G1.f();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public void setDrawPageBackground(boolean z) {
-        if (this.M != z) {
-            this.M = z;
-            invalidate();
+    @Override // sc9
+    public final void A(pd9 pd9Var) {
+        View view = pd9Var.a;
+        if (view instanceof mn6) {
+            ((mn6) view).a();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public void setWallpaper(Drawable drawable) {
-        Drawable drawable2 = this.P;
-        if (drawable2 != drawable) {
-            if (drawable2 != null) {
-                drawable2.setCallback(null);
-            }
-            this.P = drawable;
-            if (drawable != null) {
-                drawable.setCallback(this);
-            }
-            invalidate();
-        }
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
+        return true;
     }
 
-    public final void c(Canvas canvas) {
-        int min = Math.min(0, this.h.getTop());
-        int max = Math.max(getHeight(), this.h.getBottom());
-        int M = ol.M(2.0f);
-        if (this.P != null) {
-            canvas.save();
-            int i = -M;
-            canvas.clipRect(i, min, getWidth() + M, max);
-            this.P.setBounds(i, min, getWidth() + M, max);
-            this.P.draw(canvas);
-            canvas.restore();
+    public final TLObject E(int i) {
+        c1a c1aVar = this.e;
+        int size = c1aVar.g.size();
+        if (i < 0 || i >= size) {
+            return null;
+        }
+        return (TLObject) c1aVar.g.get(i);
+    }
+
+    public final void F(String str, boolean z) {
+        if (this.f != null) {
+            Utilities.g.a(this.f);
+            this.f = null;
+        }
+        this.d.clear();
+        this.e.f(null, null);
+        this.e.g(null, true, false, true, false, oe2.T(this.n) ? this.n.id : 0L, false, 2, 0);
+        f();
+        byte b = 0;
+        int i = 0;
+        while (true) {
+            pna[] pnaVarArr = this.s.n0;
+            if (i >= pnaVarArr.length) {
+                break;
+            }
+            if (pnaVarArr[i].F == 7 && !TextUtils.isEmpty(str)) {
+                this.s.n0[i].w.e(true, z);
+            }
+            i++;
+        }
+        if (TextUtils.isEmpty(str)) {
             return;
         }
-        if (this.M) {
-            int v0 = wtb.v0(wtb.a7, this.O);
-            Paint paint = this.N;
-            paint.setColor(v0);
-            canvas.drawRect(-M, min, getWidth() + M, max, paint);
-        }
+        vq3 vq3Var = Utilities.g;
+        mna mnaVar = new mna(this, str, b);
+        this.f = mnaVar;
+        vq3Var.c(mnaVar, 300L);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        c(canvas);
-        super.dispatchDraw(canvas);
-        rw8 rw8Var = this.G;
-        if (rw8Var == null || rw8Var.getVisibility() != 0) {
+    @Override // sc9
+    public final int b() {
+        return this.h;
+    }
+
+    @Override // sc9
+    public final int d(int i) {
+        return 22;
+    }
+
+    @Override // sc9
+    public final void f() {
+        int size = this.e.g.size();
+        this.h = size;
+        if (size > 0) {
+            uoa uoaVar = this.s;
+            if (uoaVar.Y0) {
+                pna pnaVar = uoaVar.n0[0];
+                if (pnaVar.F == 7 && pnaVar.h.getAdapter() != this) {
+                    uoaVar.E1(false);
+                }
+            }
+        }
+        super.f();
+    }
+
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        TLRPC.User X1;
+        SpannableStringBuilder spannableStringBuilder;
+        uoa uoaVar = this.s;
+        e eVar = uoaVar.y1;
+        TLObject E = E(i);
+        if (E instanceof TLRPC.ChannelParticipant) {
+            X1 = eVar.getMessagesController().X1(Long.valueOf(u87.C1(((TLRPC.ChannelParticipant) E).peer)));
+        } else if (!(E instanceof TLRPC.ChatParticipant)) {
             return;
+        } else {
+            X1 = eVar.getMessagesController().X1(Long.valueOf(((TLRPC.ChatParticipant) E).user_id));
         }
-        sb9 fastScroll = this.h.getFastScroll();
-        if (fastScroll != null) {
-            float M = ol.M(36.0f) + fastScroll.getScrollBarY();
-            if (this.F == 9) {
-                M += ol.M(64.0f);
+        mhc.p(X1);
+        c1a c1aVar = this.e;
+        c1aVar.g.size();
+        String str = c1aVar.n;
+        if (str != null) {
+            String r = mhc.r(X1);
+            spannableStringBuilder = new SpannableStringBuilder(r);
+            int A1 = pl.A1(r, str);
+            if (A1 != -1) {
+                spannableStringBuilder.setSpan(new br4(wtb.q6, uoaVar.I1), A1, str.length() + A1, 33);
             }
-            int i = this.F;
-            if (i == 8 || toa.t0(i)) {
-                M += ol.M(42.0f);
-            }
-            float measuredWidth = (getMeasuredWidth() - this.G.getMeasuredWidth()) - ol.M(16.0f);
-            this.G.setPivotX(r2.getMeasuredWidth());
-            this.G.setPivotY(0.0f);
-            this.G.setTranslationX(measuredWidth);
-            this.G.setTranslationY(M);
+        } else {
+            spannableStringBuilder = null;
         }
-        if (fastScroll.getProgress() > 0.85f) {
-            toa.m1(this, null, false);
+        View view = pd9Var.a;
+        if (view instanceof mn6) {
+            mn6 mn6Var = (mn6) view;
+            mn6Var.setTag(Integer.valueOf(i));
+            mn6Var.c(X1, spannableStringBuilder, null, false);
         }
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.n) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.P || super.verifyDrawable(drawable);
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        uoa uoaVar = this.s;
+        mn6 mn6Var = new mn6(this.c, 9, 5, true, uoaVar.I1);
+        uub.h(wtb.d6, uoaVar.I1, mn6Var);
+        mn6Var.setDelegate(new lna(this));
+        return new wb9(mn6Var);
     }
 }

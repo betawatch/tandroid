@@ -1,131 +1,71 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.ViewPropertyAnimator;
-import android.widget.ImageView;
-import java.util.HashSet;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.HorizontalScrollView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class cm9 extends ImageView implements otb {
-    public final int a;
-    public int b;
-    public boolean c;
-    public boolean d;
-    public byte e;
-    public int f;
-    public final rtb h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+public final class cm9 extends HorizontalScrollView {
+    public final oo3 a;
+    public final um b;
+    public final um c;
+    public final /* synthetic */ hm9 d;
 
-    public cm9(int i, rtb rtbVar, Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cm9(hm9 hm9Var, Context context) {
         super(context);
-        this.e = (byte) 20;
-        this.f = wtb.d6;
-        this.n = true;
-        this.s = true;
-        this.b = i;
-        this.a = i;
-        this.h = rtbVar;
-        if (i != 0) {
-            setImageResource(i);
-        }
-        setScaleType(ImageView.ScaleType.CENTER);
-        d5f.a(this);
-        updateColors();
+        this.d = hm9Var;
+        this.a = new oo3((byte) 8);
+        k63 k63Var = k63.h;
+        this.b = new um(300L, this, k63Var);
+        this.c = new um(300L, this, k63Var);
     }
 
-    public final void a() {
-        e(this.a);
-    }
-
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.Fi));
-        hashSet.add(Integer.valueOf(wtb.G6));
-        hashSet.add(Integer.valueOf(wtb.i6));
-        hashSet.add(Integer.valueOf(this.f));
-    }
-
-    public final void b() {
-        if (this.s) {
-            this.s = false;
-            updateColors();
-        }
-    }
-
-    public final void c(int i) {
-        if (this.f == i) {
-            return;
-        }
-        this.f = i;
-        updateColors();
-    }
-
-    public final void d() {
-        this.c = true;
-        em9 em9Var = new em9(getContext(), this.b);
-        em9Var.d = this.f;
-        em9Var.a(this.d);
-        setImageDrawable(em9Var);
-    }
-
-    public final void e(int i) {
-        if (this.b == i) {
-            return;
-        }
-        this.b = i;
-        if (!this.c) {
-            ol.M3(this, i);
-            return;
-        }
-        em9 em9Var = new em9(getContext(), i);
-        em9Var.d = this.f;
-        em9Var.a(this.d);
-        ol.N3(this, em9Var);
-    }
-
-    @Override // android.view.View
-    public void setEnabled(boolean z) {
-        if (this.n == z) {
-            return;
-        }
-        setClickable(z);
-        ViewPropertyAnimator animate = animate();
-        this.n = z;
-        animate.alpha(z ? 1.0f : 0.5f).setDuration(320L).setInterpolator(j63.h).start();
-    }
-
-    public void setPremiumLocked(boolean z) {
-        this.d = z;
-        if (getDrawable() instanceof em9) {
-            ((em9) getDrawable()).a(z);
-        }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public void setSelected(boolean z) {
-        if (this.r == z) {
-            return;
-        }
-        this.r = z;
-        updateColors();
-    }
-
-    @Override // otb
-    public final void updateColors() {
-        boolean z = this.r;
-        rtb rtbVar = this.h;
-        if (!z) {
-            setBackground(wtb.Z(wtb.v0(this.f, rtbVar), wtb.v0(wtb.i6, rtbVar), ol.M(this.e), ol.M(this.e)));
-            setColorFilter(new PorterDuffColorFilter(wtb.v0(wtb.G6, rtbVar), PorterDuff.Mode.SRC_IN));
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(canScrollHorizontally(-1));
+        float d2 = this.c.d(canScrollHorizontally(1));
+        if (d > 0.0f || d2 > 0.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), es7.d4, 31);
         } else {
-            int w0 = wtb.w0(null, this.s ? wtb.Fi : wtb.G6, false);
-            setBackground(wtb.Z(wtb.v(wtb.v0(this.f, rtbVar), wtb.p1(0.1f, w0)), wtb.p1(0.1f, w0), ol.M(this.e), ol.M(this.e)));
-            setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+            canvas2 = canvas;
         }
+        super.dispatchDraw(canvas2);
+        if (d > 0.0f || d2 > 0.0f) {
+            canvas2.save();
+            oo3 oo3Var = this.a;
+            if (d > 0.0f) {
+                RectF rectF = pl.P;
+                rectF.set(getScrollX(), 0.0f, pl.M(48.0f) + getScrollX(), getHeight());
+                oo3Var.r(canvas2, rectF, 0, d);
+            }
+            if (d2 > 0.0f) {
+                RectF rectF2 = pl.P;
+                rectF2.set((getWidth() + getScrollX()) - pl.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
+                oo3Var.r(canvas2, rectF2, 2, d2);
+            }
+            canvas2.restore();
+        }
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        if (mode == 1073741824) {
+            super.onMeasure(i, i2);
+            return;
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+        int measuredWidth = getMeasuredWidth();
+        int i3 = this.d.l0;
+        if (mode == Integer.MIN_VALUE) {
+            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+        }
+        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
     }
 }

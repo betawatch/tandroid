@@ -11,10 +11,10 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class hub extends FrameLayout implements otb {
-    public final e4a a;
+public final class hub extends FrameLayout implements ptb {
+    public final f4a a;
     public final byte b;
     public final TextPaint c;
     public int d;
@@ -28,17 +28,17 @@ public final class hub extends FrameLayout implements otb {
         setWillNotDraw(false);
         TextPaint textPaint = new TextPaint(1);
         this.c = textPaint;
-        textPaint.setTextSize(ol.M(16.0f));
-        e4a e4aVar = new e4a(context);
-        this.a = e4aVar;
-        e4aVar.setReportChanges(true);
-        e4aVar.setSeparatorsCount(18);
-        e4aVar.setDelegate(new u59(this, (byte) 15));
-        e4aVar.setImportantForAccessibility(2);
-        addView(e4aVar, sye.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
+        textPaint.setTextSize(pl.M(16.0f));
+        f4a f4aVar = new f4a(context);
+        this.a = f4aVar;
+        f4aVar.setReportChanges(true);
+        f4aVar.setSeparatorsCount(18);
+        f4aVar.setDelegate(new v59(this, (byte) 15));
+        f4aVar.setImportantForAccessibility(2);
+        addView(f4aVar, sye.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
     }
 
-    @Override // otb
+    @Override // ptb
     public final void addColorKeys(HashSet hashSet) {
         hashSet.add(Integer.valueOf(wtb.Mj));
     }
@@ -54,7 +54,7 @@ public final class hub extends FrameLayout implements otb {
         int w0 = wtb.w0(null, wtb.I6, false);
         TextPaint textPaint = this.c;
         textPaint.setColor(w0);
-        canvas.drawText(String.valueOf(lka.T0), getMeasuredWidth() - ol.M(39.0f), ol.M(28.0f), textPaint);
+        canvas.drawText(String.valueOf(mka.T0), getMeasuredWidth() - pl.M(39.0f), pl.M(28.0f), textPaint);
     }
 
     @Override // android.view.View
@@ -66,7 +66,7 @@ public final class hub extends FrameLayout implements otb {
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-        this.a.setProgress(lka.T0 / this.b);
+        this.a.setProgress(mka.T0 / this.b);
     }
 
     @Override // android.view.View
@@ -74,21 +74,21 @@ public final class hub extends FrameLayout implements otb {
         return super.performAccessibilityAction(i, bundle) || this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle);
     }
 
-    @Override // otb
+    @Override // ptb
     public final void updateColors() {
-        e4a e4aVar = this.a;
-        if (e4aVar == null) {
+        f4a f4aVar = this.a;
+        if (f4aVar == null) {
             return;
         }
         try {
             int w0 = wtb.w0(null, wtb.Mj, false);
             if (w0 != this.d) {
                 this.d = w0;
-                e4aVar.setOuterColor(w0);
+                f4aVar.setOuterColor(w0);
             }
             invalidate();
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         }
     }
 }

@@ -3,7 +3,7 @@
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class sod {
     public final xld a;
@@ -15,14 +15,14 @@ public final class sod {
         if (xldVar != null) {
             this.a = xldVar;
         } else {
-            g7d.j("ticker");
+            h7d.j("ticker");
             throw null;
         }
     }
 
     public final void a() {
         if (this.b) {
-            jnb.g("This stopwatch is already running.");
+            knb.g("This stopwatch is already running.");
         } else {
             this.b = true;
             this.d = this.a.a();
@@ -57,9 +57,9 @@ public final class sod {
                 str = "d";
                 break;
             default:
-                u95.g();
+                w95.h();
                 return null;
         }
-        return ig4.y(format, " ", str);
+        return en4.x(format, " ", str);
     }
 }

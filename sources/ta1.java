@@ -1,38 +1,118 @@
 // default package
 
 import java.io.Serializable;
+import java.lang.annotation.Annotation;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ta1 {
-    public Serializable a;
-    public va1 b;
-    public cj9 c;
-    public boolean d;
+public abstract class ta1 implements a16, Serializable {
+    public static final Object NO_RECEIVER = sa1.a;
+    private final boolean isTopLevel;
+    private final String name;
+    private final Class owner;
+    protected final Object receiver;
+    private transient a16 reflected;
+    private final String signature;
 
-    public final void a() {
-        this.d = true;
-        va1 va1Var = this.b;
-        if (va1Var == null || !va1Var.b.k(null)) {
-            return;
-        }
-        this.a = null;
-        this.b = null;
-        this.c = null;
+    public ta1(Object obj, Class cls, String str, String str2, boolean z) {
+        this.receiver = obj;
+        this.owner = cls;
+        this.name = str;
+        this.signature = str2;
+        this.isTopLevel = z;
     }
 
-    public final void finalize() {
-        cj9 cj9Var;
-        va1 va1Var = this.b;
-        if (va1Var != null) {
-            ua1 ua1Var = va1Var.b;
-            if (!ua1Var.isDone()) {
-                ua1Var.l(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
-            }
+    @Override // a16
+    public Object call(Object... objArr) {
+        return getReflected().call(objArr);
+    }
+
+    @Override // a16
+    public Object callBy(Map map) {
+        return getReflected().callBy(map);
+    }
+
+    public a16 compute() {
+        a16 a16Var = this.reflected;
+        if (a16Var != null) {
+            return a16Var;
         }
-        if (this.d || (cj9Var = this.c) == null) {
-            return;
+        a16 computeReflected = computeReflected();
+        this.reflected = computeReflected;
+        return computeReflected;
+    }
+
+    public a16 computeReflected() {
+        ce9.a.getClass();
+        return this;
+    }
+
+    @Override // z06
+    public List<Annotation> getAnnotations() {
+        return getReflected().getAnnotations();
+    }
+
+    public Object getBoundReceiver() {
+        return this.receiver;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public b16 getOwner() {
+        Class cls = this.owner;
+        if (cls == null) {
+            return null;
         }
-        cj9Var.k(null);
+        if (!this.isTopLevel) {
+            return ce9.a(cls);
+        }
+        ce9.a.getClass();
+        return new nz7(cls);
+    }
+
+    @Override // a16
+    public List<Object> getParameters() {
+        return getReflected().getParameters();
+    }
+
+    public abstract a16 getReflected();
+
+    @Override // a16
+    public f16 getReturnType() {
+        getReflected().getReturnType();
+        return null;
+    }
+
+    public String getSignature() {
+        return this.signature;
+    }
+
+    @Override // a16
+    public List<Object> getTypeParameters() {
+        return getReflected().getTypeParameters();
+    }
+
+    @Override // a16
+    public g16 getVisibility() {
+        return getReflected().getVisibility();
+    }
+
+    @Override // a16
+    public boolean isAbstract() {
+        return getReflected().isAbstract();
+    }
+
+    @Override // a16
+    public boolean isFinal() {
+        return getReflected().isFinal();
+    }
+
+    @Override // a16
+    public boolean isOpen() {
+        return getReflected().isOpen();
     }
 }

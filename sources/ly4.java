@@ -1,28 +1,11 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ly4 implements d6b {
-    public final TaskCompletionSource a;
+public final class ly4 {
+    public final c43 a;
 
-    public ly4(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
-    }
-
-    @Override // d6b
-    public final boolean a(Exception exc) {
-        return false;
-    }
-
-    @Override // d6b
-    public final boolean b(fb0 fb0Var) {
-        int i = fb0Var.b;
-        if (i != 3 && i != 4 && i != 5) {
-            return false;
-        }
-        this.a.trySetResult(fb0Var.a);
-        return true;
+    public ly4(c43 c43Var) {
+        this.a = c43Var;
     }
 }

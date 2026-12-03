@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class vnf {
     public final Boolean a;
@@ -11,12 +11,12 @@ public final class vnf {
     public final Boolean d;
     public final Boolean e;
 
-    public /* synthetic */ vnf(rn2 rn2Var) {
-        this.a = (Boolean) rn2Var.b;
-        this.b = (Boolean) rn2Var.c;
-        this.c = (Boolean) rn2Var.d;
-        this.d = (Boolean) rn2Var.e;
-        this.e = (Boolean) rn2Var.f;
+    public /* synthetic */ vnf(sn2 sn2Var) {
+        this.a = (Boolean) sn2Var.b;
+        this.b = (Boolean) sn2Var.c;
+        this.c = (Boolean) sn2Var.d;
+        this.d = (Boolean) sn2Var.e;
+        this.e = (Boolean) sn2Var.f;
     }
 
     public final boolean equals(Object obj) {

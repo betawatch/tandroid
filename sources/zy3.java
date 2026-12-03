@@ -1,118 +1,71 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Timer;
-import org.telegram.tgnet.TLRPC;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.net.Socket;
+import java.util.ArrayDeque;
+import java.util.TimerTask;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final class zy3 extends wy3 {
-    public y89 i;
-    public y89 j;
-    public int k;
-    public final tm l;
-    public Timer m;
-    public final ufb n;
-    public final ArrayList o;
-    public final /* synthetic */ az3 p;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class zy3 extends TimerTask {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zy3(az3 az3Var) {
-        super(az3Var);
-        ArrayList arrayList;
-        this.p = az3Var;
-        this.i = new y89(az3Var);
-        this.j = new y89(az3Var);
-        this.l = new tm(az3Var);
-        this.n = new ufb(az3Var);
-        this.o = new ArrayList();
-        this.a = (byte) 3;
-        this.b = ol.M(44.0f);
-        this.c = ol.M(36.0f);
-        cz3 cz3Var = az3Var.f;
-        int i = cz3.y1;
-        ArrayList arrayList2 = gw6.d0(cz3Var.a).h;
-        int i2 = 0;
-        while (true) {
-            int min = Math.min(arrayList2.size(), 8);
-            arrayList = this.o;
-            if (i2 >= min) {
+    public /* synthetic */ zy3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // java.util.TimerTask, java.lang.Runnable
+    public final void run() {
+        BasePendingResult basePendingResult;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                pl.e3(new yx3((Object) this, (byte) 4));
                 break;
-            }
-            arrayList.add(ea9.c((TLRPC.TL_availableReaction) arrayList2.get(i2)));
-            i2++;
-        }
-        Collections.sort(arrayList, new b23((byte) 15));
-        if (!this.o.isEmpty()) {
-            this.i.e((ea9) this.o.get(this.k));
-        }
-        this.l.e(true, 1.0f);
-    }
-
-    @Override // wy3
-    public final void a(Canvas canvas, float f, float f2) {
-        float M = f2 - ol.M(4.0f);
-        float f3 = (int) f;
-        float f4 = (int) M;
-        float f5 = this.b;
-        float f6 = (int) (f + f5);
-        float f7 = (int) (M + f5);
-        RectF rectF = this.f;
-        rectF.set(f3, f4, f6, f7);
-        float a = this.g.a(0.05f);
-        canvas.save();
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        int i = (int) rectF.left;
-        int i2 = (int) rectF.top;
-        int i3 = (int) rectF.right;
-        int i4 = (int) rectF.bottom;
-        ufb ufbVar = this.n;
-        ufbVar.setBounds(i, i2, i3, i4);
-        ufbVar.draw(canvas);
-        float M2 = ol.M(30.0f);
-        Rect rect = ol.Q;
-        float f8 = M2 / 2.0f;
-        rect.set((int) (rectF.centerX() - f8), (int) (rectF.centerY() - f8), (int) (rectF.centerX() + f8), (int) (rectF.centerY() + f8));
-        float e = this.l.e(false, 1.0f);
-        this.j.c(rect);
-        this.i.c(rect);
-        if (e == 1.0f) {
-            this.i.a(canvas);
-        } else {
-            canvas.save();
-            float f9 = 1.0f - e;
-            canvas.scale(f9, f9, rectF.centerX(), rectF.top);
-            y89 y89Var = this.j;
-            y89Var.h = f9;
-            y89Var.a(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.scale(e, e, rectF.centerX(), rectF.bottom);
-            y89 y89Var2 = this.i;
-            y89Var2.h = e;
-            y89Var2.a(canvas);
-            canvas.restore();
-        }
-        canvas.restore();
-    }
-
-    @Override // wy3
-    public final void b(boolean z) {
-        this.i.b(z);
-        this.j.b(z);
-        Timer timer = this.m;
-        if (timer != null) {
-            timer.cancel();
-            this.m = null;
-        }
-        if (z) {
-            Timer timer2 = new Timer();
-            this.m = timer2;
-            timer2.schedule(new yy3(this, (byte) 0), 2000L, 2000L);
+            case 1:
+                if (((vj6) obj).O != null) {
+                    pl.e3(new rc6(this, (byte) 10));
+                    break;
+                }
+                break;
+            case 2:
+                pl.e3(new pf7(this, (byte) 29));
+                break;
+            case 3:
+                try {
+                    Socket socket = ((ma9) obj).a.a.g;
+                    if (socket != null) {
+                        socket.close();
+                        break;
+                    }
+                } catch (Throwable unused) {
+                    return;
+                }
+                break;
+            default:
+                zx6 zx6Var = (zx6) obj;
+                ArrayDeque arrayDeque = zx6Var.h;
+                if (!arrayDeque.isEmpty() && zx6Var.k == null && zx6Var.b != 0) {
+                    ff9 ff9Var = zx6Var.c;
+                    int[] e = re1.e(arrayDeque);
+                    ff9Var.getClass();
+                    u2f.e("Must be called from the main thread.");
+                    if (ff9Var.w()) {
+                        zkd zkdVar = new zkd(ff9Var, e);
+                        ff9.x(zkdVar);
+                        basePendingResult = zkdVar;
+                    } else {
+                        basePendingResult = ff9.t();
+                    }
+                    zx6Var.k = basePendingResult;
+                    basePendingResult.i(new sgf(zx6Var, (byte) 1));
+                    arrayDeque.clear();
+                    break;
+                }
+                break;
         }
     }
 }

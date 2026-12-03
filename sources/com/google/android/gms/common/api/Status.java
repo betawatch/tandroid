@@ -10,13 +10,13 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class Status extends c4 implements sj9, ReflectedParcelable {
+public final class Status extends c4 implements tj9, ReflectedParcelable {
     public final int a;
     public final String b;
     public final PendingIntent c;
-    public final ru2 d;
+    public final su2 d;
     public static final Status e = new Status(0, null, null, null);
     public static final Status f = new Status(14, null, null, null);
     public static final Status h = new Status(8, null, null, null);
@@ -24,11 +24,11 @@ public final class Status extends c4 implements sj9, ReflectedParcelable {
     public static final Status r = new Status(16, null, null, null);
     public static final Parcelable.Creator<Status> CREATOR = new z0e(19);
 
-    public Status(int i, String str, PendingIntent pendingIntent, ru2 ru2Var) {
+    public Status(int i, String str, PendingIntent pendingIntent, su2 su2Var) {
         this.a = i;
         this.b = str;
         this.c = pendingIntent;
-        this.d = ru2Var;
+        this.d = su2Var;
     }
 
     public final boolean b() {
@@ -57,14 +57,14 @@ public final class Status extends c4 implements sj9, ReflectedParcelable {
     }
 
     public final String toString() {
-        sp4 sp4Var = new sp4(this);
+        up4 up4Var = new up4(this);
         String str = this.b;
         if (str == null) {
             str = h4e.a(this.a);
         }
-        sp4Var.a(str, "statusCode");
-        sp4Var.a(this.c, "resolution");
-        return sp4Var.toString();
+        up4Var.a(str, "statusCode");
+        up4Var.a(this.c, "resolution");
+        return up4Var.toString();
     }
 
     @Override // android.os.Parcelable
@@ -78,7 +78,7 @@ public final class Status extends c4 implements sj9, ReflectedParcelable {
         v4f.s(parcel, r2);
     }
 
-    @Override // sj9
+    @Override // tj9
     public final Status a() {
         return this;
     }

@@ -1,28 +1,45 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Iterator;
-import org.telegram.tgnet.TLObject;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class v83 extends xy2 {
-    public Serializable a;
-    public Iterator b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ jqf d;
-    public int e;
+public final class v83 extends b2 {
+    public final /* synthetic */ byte f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v83(jqf jqfVar, xy2 xy2Var) {
-        super(xy2Var);
-        this.d = jqfVar;
+    public /* synthetic */ v83(String str, byte b) {
+        super(str);
+        this.f = b;
     }
 
-    @Override // ng0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.P(null, null, this);
+    @Override // b2, pz0
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        switch (this.f) {
+            case 1:
+                writableByteChannel.write(d());
+                ByteBuffer allocate = ByteBuffer.allocate(8);
+                wwe.f(0, allocate);
+                wwe.e(0, allocate);
+                allocate.putInt(this.b.size());
+                writableByteChannel.write((ByteBuffer) allocate.rewind());
+                c(writableByteChannel);
+                break;
+            default:
+                super.getBox(writableByteChannel);
+                break;
+        }
+    }
+
+    @Override // b2, pz0
+    public final long getSize() {
+        switch (this.f) {
+            case 1:
+                long b = b();
+                return 8 + b + (b + 16 >= 4294967296L ? 16 : 8);
+            default:
+                return super.getSize();
+        }
     }
 }

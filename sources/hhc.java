@@ -1,54 +1,32 @@
 // default package
 
-import android.view.View;
 import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class hhc {
-    public static final hhc[] f = new hhc[4];
-    public final int a;
-    public final LongSparseLongArray b = new LongSparseLongArray();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final ghc e = new ghc(this);
+public final class hhc implements Runnable {
+    public final /* synthetic */ ihc a;
 
-    public hhc(int i) {
-        this.a = i;
+    public hhc(ihc ihcVar) {
+        this.a = ihcVar;
     }
 
-    public final void a(lc9 lc9Var) {
-        TLRPC.UserStatus userStatus;
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        for (int i = 0; i < lc9Var.getChildCount(); i++) {
-            View childAt = lc9Var.getChildAt(i);
-            long dialogId = childAt instanceof mh3 ? ((mh3) childAt).getDialogId() : childAt instanceof ugc ? ((ugc) childAt).getDialogId() : 0L;
-            LongSparseLongArray longSparseLongArray = this.b;
-            int i2 = this.a;
-            if (dialogId > 0) {
-                TLRPC.User X1 = yg7.s1(i2).X1(Long.valueOf(dialogId));
-                if (X1 != null && !X1.bot && !X1.self && !X1.contact && (userStatus = X1.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
-                    longSparseLongArray.put(dialogId, currentTimeMillis);
-                    arrayList.add(Long.valueOf(dialogId));
-                }
-            } else {
-                TLRPC.Chat M0 = yg7.s1(i2).M0(Long.valueOf(-dialogId));
-                if (ne2.T(M0) && !ne2.p0(M0) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
-                    longSparseLongArray.put(dialogId, currentTimeMillis);
-                    arrayList.add(Long.valueOf(dialogId));
-                }
-            }
-        }
+    @Override // java.lang.Runnable
+    public final void run() {
+        ihc ihcVar = this.a;
+        int i = ihcVar.a;
+        ArrayList arrayList = ihcVar.d;
         if (arrayList.isEmpty()) {
             return;
         }
-        this.d.addAll(arrayList);
-        ghc ghcVar = this.e;
-        ol.r(ghcVar);
-        ol.e3(ghcVar, 300L);
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        arrayList.clear();
+        TL_stories.TL_stories_getPeerMaxIDs tL_stories_getPeerMaxIDs = new TL_stories.TL_stories_getPeerMaxIDs();
+        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+            tL_stories_getPeerMaxIDs.id.add(ah7.s1(i).j1(((Long) arrayList2.get(i2)).longValue()));
+        }
+        ConnectionsManager.getInstance(i).sendRequestTyped(tL_stories_getPeerMaxIDs, new qc((byte) 0), new ne7(this, arrayList2, (byte) 18));
     }
 }

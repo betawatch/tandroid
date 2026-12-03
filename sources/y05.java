@@ -1,36 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y05 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a15 b;
-    public final /* synthetic */ boolean c;
+import android.graphics.drawable.Drawable;
+import android.view.ViewGroup;
 
-    public /* synthetic */ y05(a15 a15Var, boolean z, byte b) {
-        this.a = b;
-        this.b = a15Var;
-        this.c = z;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class y05 extends cm {
+    public final /* synthetic */ z05 N;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y05(z05 z05Var, ViewGroup viewGroup, int i) {
+        super(i, viewGroup);
+        this.N = z05Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        a15 a15Var = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    a15Var.H.setVisibility(8);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    a15Var.w.setVisibility(8);
-                    break;
-                }
-                break;
+    @Override // cm, mm
+    public final void invalidate() {
+        super.invalidate();
+        Drawable drawable = this.N;
+        if (drawable.getCallback() != null) {
+            drawable.getCallback().invalidateDrawable(drawable);
         }
     }
 }

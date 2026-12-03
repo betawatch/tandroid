@@ -3,7 +3,7 @@
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class ja extends rpe {
     public final /* synthetic */ byte a = 0;
@@ -41,9 +41,9 @@ public final class ja extends rpe {
                 }
                 return false;
             default:
-                h6c h6cVar = (h6c) this.b.get(i);
-                h6c h6cVar2 = (h6c) this.c.get(i2);
-                return h6cVar.a == h6cVar2.a && Objects.equals(h6cVar.b, h6cVar2.b);
+                i6c i6cVar = (i6c) this.b.get(i);
+                i6c i6cVar2 = (i6c) this.c.get(i2);
+                return i6cVar.a == i6cVar2.a && Objects.equals(i6cVar.b, i6cVar2.b);
         }
     }
 

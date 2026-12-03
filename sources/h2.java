@@ -2,18 +2,18 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class h2 extends z1 {
-    public static final /* synthetic */ fj4 c;
-    public static final /* synthetic */ fj4 d;
+    public static final /* synthetic */ gj4 c;
+    public static final /* synthetic */ gj4 d;
     public int a;
     public int b;
 
     static {
-        ua4 ua4Var = new ua4(h2.class, "AbstractFullBox.java");
-        c = ua4Var.e(ua4Var.d("setVersion", "com.googlecode.mp4parser.AbstractFullBox", "int", "version", "void"));
-        d = ua4Var.e(ua4Var.d("setFlags", "com.googlecode.mp4parser.AbstractFullBox", "int", "flags", "void"));
+        va4 va4Var = new va4(h2.class, "AbstractFullBox.java");
+        c = va4Var.e(va4Var.d("setVersion", "com.googlecode.mp4parser.AbstractFullBox", "int", "version", "void"));
+        d = va4Var.e(va4Var.d("setFlags", "com.googlecode.mp4parser.AbstractFullBox", "int", "flags", "void"));
     }
 
     @Override // z1
@@ -41,7 +41,7 @@ public abstract class h2 extends z1 {
     }
 
     public final void g(int i) {
-        cq1.r(ua4.c(d, this, this, new Integer(i)));
+        dq1.r(va4.c(d, this, this, new Integer(i)));
         this.b = i;
     }
 
@@ -51,7 +51,7 @@ public abstract class h2 extends z1 {
     }
 
     public final void h() {
-        cq1.r(ua4.c(c, this, this, new Integer(1)));
+        dq1.r(va4.c(c, this, this, new Integer(1)));
         this.a = 1;
     }
 

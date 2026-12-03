@@ -1,48 +1,38 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.KeyEvent;
 import android.view.View;
 import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class j8a extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ k8a c;
+public final class j8a implements View.OnKeyListener {
+    public boolean a;
+    public final /* synthetic */ HashSet b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ m8a d;
 
-    public /* synthetic */ j8a(k8a k8aVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = k8aVar;
-        this.b = arrayList;
+    public j8a(m8a m8aVar, HashSet hashSet, Runnable runnable) {
+        this.d = m8aVar;
+        this.b = hashSet;
+        this.c = runnable;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        k8a k8aVar = this.c;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    k8aVar.removeView((View) arrayList.get(i));
-                }
-                k8aVar.getClass();
-                k8aVar.h.clear();
-                k8aVar.b = null;
-                k8aVar.c = false;
-                ((l8a) k8aVar.n).b.setAllowDrawCursor(true);
-                break;
-            default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    k8aVar.removeView((View) arrayList.get(i2));
-                }
-                k8aVar.h.clear();
-                k8aVar.b = null;
-                k8aVar.c = false;
-                ((l8a) k8aVar.n).b.setAllowDrawCursor(true);
-                break;
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        m8a m8aVar = this.d;
+        ArrayList arrayList = m8aVar.e;
+        if (i == 67) {
+            if (keyEvent.getAction() == 0) {
+                this.a = m8aVar.b.length() == 0;
+                return false;
+            }
+            if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
+                m8aVar.a((vg5) a10.g(1, arrayList), this.b, this.c);
+                return true;
+            }
         }
+        return false;
     }
 }

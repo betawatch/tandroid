@@ -2,15 +2,15 @@
 
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class uke {
-    public static final void a(jz2 jz2Var, Throwable th) {
+    public static final void a(kz2 kz2Var, Throwable th) {
         Throwable runtimeException;
-        Iterator it = nz2.a.iterator();
+        Iterator it = oz2.a.iterator();
         while (it.hasNext()) {
             try {
-                ((lk) it.next()).c(th);
+                ((mk) it.next()).c(th);
             } catch (Throwable th2) {
                 if (th == th2) {
                     runtimeException = th;
@@ -23,7 +23,7 @@ public abstract class uke {
             }
         }
         try {
-            gre.a(th, new yg3(jz2Var));
+            gre.a(th, new zg3(kz2Var));
         } catch (Throwable unused) {
         }
         Thread currentThread2 = Thread.currentThread();

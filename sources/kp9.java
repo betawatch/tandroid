@@ -1,15 +1,21 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_iv;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class kp9 {
-    public final TL_iv.RichText a;
+    public final int a;
     public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    public kp9(TL_iv.RichText richText, int i) {
-        this.a = richText;
-        this.b = i;
+    public kp9(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 }

@@ -1,29 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r58 implements md {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w58 b;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-    public /* synthetic */ r58(w58 w58Var, byte b) {
-        this.a = b;
-        this.b = w58Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class r58 extends ClickableSpan {
+    public final /* synthetic */ b68 a;
+
+    public r58(b68 b68Var) {
+        this.a = b68Var;
     }
 
-    @Override // md
-    public final void n(pd pdVar, int i) {
-        byte b = this.a;
-        w58 w58Var = this.b;
-        switch (b) {
-            case 0:
-                w58Var.c(true);
-                w58Var.R.N1(null, 0, true);
-                break;
-            default:
-                w58Var.c(true);
-                w58Var.R.finishFragment();
-                break;
-        }
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        b68 b68Var = this.a;
+        l11.u(b68Var.getParentActivity(), b68Var.E.privacy_policy_url);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(true);
+        textPaint.setTypeface(pl.o());
     }
 }

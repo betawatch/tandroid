@@ -5,7 +5,7 @@ import android.provider.Settings;
 import android.view.View;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public class n9d implements k9d, j9d, a8d {
     public b8d E;
@@ -13,12 +13,12 @@ public class n9d implements k9d, j9d, a8d {
     public int G;
     public int H;
     public boolean I;
-    public final ta4 a;
-    public final ajc b = new ajc(0.0f);
-    public final bjc c = new bjc();
-    public final bjc d = new bjc();
-    public final bo e = new bo((int[]) null);
-    public final jm4 f;
+    public final ua4 a;
+    public final bjc b = new bjc(0.0f);
+    public final cjc c = new cjc();
+    public final cjc d = new cjc();
+    public final co e = new co((int[]) null);
+    public final km4 f;
     public final Runnable h;
     public boolean n;
     public d9d r;
@@ -30,22 +30,22 @@ public class n9d implements k9d, j9d, a8d {
     public n9d(Runnable runnable) {
         byte b = 0;
         l9d l9dVar = new l9d(this, (byte) 0);
-        jm4 jm4Var = new jm4();
-        jm4Var.c = n16.a;
-        jm4Var.d = new qc5(jm4Var, (byte) 23);
-        jm4Var.b = l9dVar;
-        Typeface typeface = ol.a;
+        km4 km4Var = new km4();
+        km4Var.c = p16.a;
+        km4Var.d = new sc5(km4Var, (byte) 23);
+        km4Var.b = l9dVar;
+        Typeface typeface = pl.a;
         float f = 1.0f;
         try {
             f = Settings.Global.getFloat(a.b.getContentResolver(), "animator_duration_scale", 1.0f);
         } catch (Exception unused) {
         }
-        jm4Var.a = (long) (f * 250.0f * 1.1f);
-        this.f = jm4Var;
+        km4Var.a = (long) (f * 250.0f * 1.1f);
+        this.f = km4Var;
         this.s = (byte) 1;
         this.y = new m9d(this, b);
         this.h = runnable;
-        this.a = new ta4(0, new pib(this, runnable, (byte) 8), hb.w, 250L);
+        this.a = new ua4(0, new qib(this, runnable, (byte) 8), hb.w, 250L);
     }
 
     @Override // a8d
@@ -64,44 +64,44 @@ public class n9d implements k9d, j9d, a8d {
     public final void a() {
         boolean z = this.a.h;
         boolean z2 = this.n;
-        bo boVar = this.e;
+        co coVar = this.e;
         if (!z2 && z) {
             this.n = true;
-            boVar.d();
+            coVar.d();
         }
         if (!this.n || z) {
             return;
         }
         this.n = false;
-        boVar.e();
+        coVar.e();
     }
 
     public final float c() {
         b8d b8dVar = this.E;
-        bjc bjcVar = this.d;
-        return (b8dVar == null || this.H <= 0) ? bjcVar.d.a : Math.max(this.G, bjcVar.d.a);
+        cjc cjcVar = this.d;
+        return (b8dVar == null || this.H <= 0) ? cjcVar.d.a : Math.max(this.G, cjcVar.d.a);
     }
 
     public final float d() {
         b8d b8dVar = this.E;
-        bjc bjcVar = this.c;
-        return (b8dVar == null || this.H <= 0) ? bjcVar.d.a : Math.max(this.G, bjcVar.d.a);
+        cjc cjcVar = this.c;
+        return (b8dVar == null || this.H <= 0) ? cjcVar.d.a : Math.max(this.G, cjcVar.d.a);
     }
 
     public final int e() {
         return (this.E == null || this.H <= 0) ? Math.max(f(527).d, this.w) : Math.max(this.G, Math.max(f(527).d, this.w));
     }
 
-    public final eu5 f(int i) {
+    public final gu5 f(int i) {
         d9d d9dVar = this.r;
-        return d9dVar != null ? d9dVar.a.f(i) : eu5.e;
+        return d9dVar != null ? d9dVar.a.f(i) : gu5.e;
     }
 
     public final void g(int i) {
         if (this.w == i && this.s == 0) {
             return;
         }
-        ol.r(this.y);
+        pl.r(this.y);
         this.x = Math.max(this.w, i);
         this.w = i;
         this.s = (byte) 0;
@@ -110,7 +110,7 @@ public class n9d implements k9d, j9d, a8d {
 
     public final void h(int i) {
         if (i > 0) {
-            g(i + ol.n);
+            g(i + pl.n);
         } else {
             i(true);
         }
@@ -119,11 +119,11 @@ public class n9d implements k9d, j9d, a8d {
     public final void i(boolean z) {
         if (this.w != 0) {
             m9d m9dVar = this.y;
-            ol.r(m9dVar);
+            pl.r(m9dVar);
             this.s = z ? (byte) 3 : (byte) 2;
             j(this.r);
             if (z) {
-                ol.e3(m9dVar, 1000L);
+                pl.f3(m9dVar, 1000L);
             }
         }
     }
@@ -133,77 +133,77 @@ public class n9d implements k9d, j9d, a8d {
     }
 
     public final void k(d9d d9dVar, boolean z) {
-        eu5 eu5Var;
-        eu5 eu5Var2;
+        gu5 gu5Var;
+        gu5 gu5Var2;
         int i;
-        ta4 ta4Var;
+        ua4 ua4Var;
         d9d b = b(d9dVar);
         this.r = b;
         if (b != null) {
             a9d a9dVar = b.a;
-            eu5Var = eu5.a(a9dVar.f(647), a9dVar.g(647));
-            eu5Var2 = a9dVar.f(8);
+            gu5Var = gu5.a(a9dVar.f(647), a9dVar.g(647));
+            gu5Var2 = a9dVar.f(8);
         } else {
-            eu5Var = eu5.e;
-            eu5Var2 = eu5Var;
+            gu5Var = gu5.e;
+            gu5Var2 = gu5Var;
         }
-        jm4 jm4Var = this.f;
-        n16 n16Var = (n16) jm4Var.c;
-        boolean z2 = eu5Var2.d > 0;
-        n16 n16Var2 = !z ? z2 ? n16.d : n16.a : z2 ? n16.c : n16.b;
-        if (n16Var != n16Var2) {
-            jm4Var.a(n16Var2, false);
+        km4 km4Var = this.f;
+        p16 p16Var = (p16) km4Var.c;
+        boolean z2 = gu5Var2.d > 0;
+        p16 p16Var2 = !z ? z2 ? p16.d : p16.a : z2 ? p16.c : p16.b;
+        if (p16Var != p16Var2) {
+            km4Var.a(p16Var2, false);
         }
         byte b2 = this.s;
         if (b2 == 2) {
             this.w = 0;
         }
-        if (b2 == 3 && eu5Var2.d > 0) {
+        if (b2 == 3 && gu5Var2.d > 0) {
             this.w = 0;
         }
-        eu5 a = eu5.a(eu5Var2, eu5.b(0, 0, 0, this.w));
+        gu5 a = gu5.a(gu5Var2, gu5.b(0, 0, 0, this.w));
         int i2 = a.c;
         int i3 = a.b;
         int i4 = a.a;
         int i5 = a.d;
-        eu5 a2 = eu5.a(eu5Var, a);
+        gu5 a2 = gu5.a(gu5Var, a);
         int i6 = a2.d;
         int i7 = a2.c;
         int i8 = a2.b;
         int i9 = a2.a;
         Runnable runnable = this.h;
-        ta4 ta4Var2 = this.a;
-        bjc bjcVar = this.d;
-        bjc bjcVar2 = this.c;
-        ajc ajcVar = this.b;
+        ua4 ua4Var2 = this.a;
+        cjc cjcVar = this.d;
+        cjc cjcVar2 = this.c;
+        bjc bjcVar = this.b;
         if (z) {
-            if (ajcVar.b(i5 > 0 ? 1.0f : 0.0f)) {
+            if (bjcVar.b(i5 > 0 ? 1.0f : 0.0f)) {
                 i = i7;
-                ta4Var = ta4Var2;
+                ua4Var = ua4Var2;
             } else {
-                ta4Var = ta4Var2;
+                ua4Var = ua4Var2;
                 i = i7;
-                if (!bjcVar2.b(i9, i8, i7, i6) && !bjcVar.b(i4, i3, i2, i5)) {
-                    if (n16Var != n16Var2) {
+                if (!cjcVar2.b(i9, i8, i7, i6) && !cjcVar.b(i4, i3, i2, i5)) {
+                    if (p16Var != p16Var2) {
                         runnable.run();
                     }
                 }
             }
-            ta4Var.b();
-            ajcVar.c(false);
-            bjcVar2.c(false);
+            ua4Var.b();
             bjcVar.c(false);
-            ajcVar.c = i5 > 0 ? 1.0f : 0.0f;
-            bjcVar2.e(i9, i8, i, i6);
-            bjcVar.e(i4, i3, i2, i5);
-            ta4 ta4Var3 = ta4Var;
-            ta4Var3.c(0.0f);
-            ta4Var3.a(1.0f);
+            cjcVar2.c(false);
+            cjcVar.c(false);
+            bjcVar.c = i5 > 0 ? 1.0f : 0.0f;
+            cjcVar2.e(i9, i8, i, i6);
+            cjcVar.e(i4, i3, i2, i5);
+            ua4 ua4Var3 = ua4Var;
+            ua4Var3.c(0.0f);
+            ua4Var3.a(1.0f);
         } else {
-            ta4Var2.b();
-            ajcVar.d(i5 > 0 ? 1.0f : 0.0f);
-            bjcVar2.d(i9, i8, i7, i6);
-            bjcVar.d(i4, i3, i2, i5);
+            ua4Var2.b();
+            bjcVar.d(i5 > 0 ? 1.0f : 0.0f);
+            cjcVar2.d(i9, i8, i7, i6);
+            cjcVar.d(i4, i3, i2, i5);
             runnable.run();
         }
         a();

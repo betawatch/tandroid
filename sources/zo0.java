@@ -1,28 +1,48 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zo0 implements pic {
+public final /* synthetic */ class zo0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ip0 b;
+    public final /* synthetic */ jp0 b;
 
-    public /* synthetic */ zo0(ip0 ip0Var, byte b) {
+    public /* synthetic */ zo0(jp0 jp0Var, byte b) {
         this.a = b;
-        this.b = ip0Var;
+        this.b = jp0Var;
     }
 
-    @Override // pic
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ip0 ip0Var = this.b;
+        byte b2 = 0;
+        jp0 jp0Var = this.b;
         switch (b) {
             case 0:
-                ip0Var.V = (xh1) obj;
+                jp0Var.h0 = false;
+                jp0Var.J0(true);
+                break;
+            case 1:
+                CountDownLatch countDownLatch = new CountDownLatch(2);
+                jp0Var.F0(countDownLatch, null);
+                jp0Var.G0(countDownLatch, null);
+                try {
+                    countDownLatch.await();
+                } catch (InterruptedException unused) {
+                }
+                es7.f(jp0Var.T).d(new zo0(jp0Var, (byte) 4));
+                break;
+            case 2:
+                jp0Var.h0 = false;
+                jp0Var.J0(true);
+                break;
+            case 3:
+                jp0Var.h0 = false;
+                jp0Var.J0(true);
                 break;
             default:
-                ol.d3(new w30(ip0Var, (TL_stories.TL_premium_boostsStatus) obj, (byte) 14));
+                pl.e3(new zo0(jp0Var, b2));
                 break;
         }
     }

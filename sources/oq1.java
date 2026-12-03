@@ -1,68 +1,23 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
+import android.app.Activity;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class oq1 implements View.OnClickListener {
-    public final /* synthetic */ ca7 a;
-    public final /* synthetic */ lc9 b;
-    public final /* synthetic */ LinearLayout c;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ bw1 f;
+public final class oq1 extends p04 {
+    public final /* synthetic */ cw1 M1;
 
-    public oq1(bw1 bw1Var, ca7 ca7Var, lc9 lc9Var, LinearLayout linearLayout, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.f = bw1Var;
-        this.a = ca7Var;
-        this.b = lc9Var;
-        this.c = linearLayout;
-        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.e = iArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oq1(cw1 cw1Var, e eVar, Activity activity, stb stbVar, ArrayList arrayList) {
+        super(eVar, activity, stbVar, arrayList);
+        this.M1 = cw1Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        ca7 ca7Var = this.a;
-        ArrayList arrayList = ca7Var.b;
-        ArrayList arrayList2 = ca7Var.c;
-        bw1 bw1Var = this.f;
-        if (bw1Var.i9 == null || arrayList2.isEmpty()) {
-            return;
-        }
-        if (arrayList2.size() == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-            TLObject tLObject = (TLObject) arrayList2.get(0);
-            if (tLObject != null) {
-                Bundle bundle = new Bundle();
-                if (tLObject instanceof TLRPC.User) {
-                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-                } else if (tLObject instanceof TLRPC.Chat) {
-                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
-                }
-                bw1Var.presentFragment(new ProfileActivity(bundle, null));
-                bw1Var.M5(true);
-                return;
-            }
-            return;
-        }
-        if (lka.X0 > 0 && bw1Var.m1.getKeyboardHeight() < ol.M(20.0f)) {
-            t31 t = new b41(m21.a(bw1Var.getParentActivity()), bw1Var.Da).t(ol.T2(of6.M0(2131748231, null)), null);
-            bw1Var.C1 = t;
-            t.j = 4000;
-            t.j();
-            lka.P(lka.X0 - 1);
-        }
-        lc9 lc9Var = this.b;
-        lc9Var.requestLayout();
-        this.c.requestLayout();
-        lc9Var.getAdapter().f();
-        this.d.getSwipeBack().e(this.e[0]);
+    @Override // p04, ly0, android.app.Dialog, android.content.DialogInterface, yg0
+    public final void dismiss() {
+        super.dismiss();
+        this.M1.y6(false, true, 0.0f);
     }
 }

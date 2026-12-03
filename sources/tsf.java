@@ -8,13 +8,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class tsf {
-    public static final ii6 n = new ii6("SessionFlowSummary", null);
+    public static final ki6 n = new ki6("SessionFlowSummary", null);
     public static final String o = "21.4.0";
     public static long p = System.currentTimeMillis();
-    public final py2 a;
+    public final qy2 a;
     public final List b;
     public final List c;
     public final List d;
@@ -23,16 +23,16 @@ public final class tsf {
     public final String g;
     public final long h;
     public final long i;
-    public me1 j;
+    public ne1 j;
     public String k;
     public String l;
     public String m;
 
     public tsf(ohe oheVar, String str) {
         qaf qafVar = qaf.F;
-        py2 py2Var = new py2((byte) 2);
-        py2Var.c = qafVar;
-        this.a = py2Var;
+        qy2 qy2Var = new qy2((byte) 2);
+        qy2Var.c = qafVar;
+        this.a = qy2Var;
         this.b = DesugarCollections.synchronizedList(new ArrayList());
         this.c = DesugarCollections.synchronizedList(new ArrayList());
         this.d = DesugarCollections.synchronizedList(new ArrayList());
@@ -45,24 +45,24 @@ public final class tsf {
         this.i = j;
     }
 
-    public final void a(me1 me1Var) {
-        if (me1Var == null) {
+    public final void a(ne1 ne1Var) {
+        if (ne1Var == null) {
             b(2);
             return;
         }
         u2f.e("Must be called from the main thread.");
-        CastDevice castDevice = me1Var.k;
+        CastDevice castDevice = ne1Var.k;
         if (castDevice == null) {
             b(3);
             return;
         }
-        this.j = me1Var;
+        this.j = ne1Var;
         String str = this.l;
         String str2 = castDevice.x;
         if (str == null) {
             this.l = str2;
             this.m = castDevice.e;
-            me1Var.e();
+            ne1Var.e();
         } else {
             if (TextUtils.equals(str, str2)) {
                 return;
@@ -79,7 +79,7 @@ public final class tsf {
             khdVar.d.incrementAndGet();
             khdVar.b = System.currentTimeMillis();
         } else {
-            khd khdVar2 = new khd(new b10(i));
+            khd khdVar2 = new khd(new c10(i));
             khdVar2.c = this.h;
             map.put(valueOf, khdVar2);
         }

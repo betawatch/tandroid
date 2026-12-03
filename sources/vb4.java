@@ -1,109 +1,180 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class vb4 extends ViewGroup implements zr7 {
-    public static final /* synthetic */ int e = 0;
-    public final rtb a;
-    public final TextView b;
-    public final int c;
-    public ArrayList d;
+public final class vb4 extends TextView implements ptb {
+    public cm a;
+    public final Paint b;
+    private final Path c;
+    public final RectF d;
+    public ValueAnimator e;
+    public float f;
+    public float h;
+    public float n;
+    public boolean r;
+    public int s;
+    public final /* synthetic */ wb4 w;
 
-    public vb4(int i, rtb rtbVar, Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vb4(wb4 wb4Var, Context context) {
         super(context);
-        this.a = rtbVar;
-        this.c = i;
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setText(of6.M0(2131747978, null));
-        textView.setTextSize(13.0f);
-        textView.setTypeface(ol.o());
-        textView.setIncludeFontPadding(false);
-        textView.setGravity(1);
-        uub.X(textView, wtb.G6, rtbVar);
-        addView(textView);
+        this.w = wb4Var;
+        this.b = new Paint(1);
+        this.c = new Path();
+        this.d = new RectF();
+        this.h = -1.0f;
+        int M = pl.M(14.0f);
+        int p1 = wtb.p1(0.25f, wtb.v0(wtb.n6, wb4Var.a));
+        setForeground(wtb.i0(M, M, M, M, 0, p1, p1));
     }
 
-    @Override // zr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        for (int i3 = 1; i3 < getChildCount(); i3++) {
-            getChildAt(i3).invalidate();
+    public final void a(boolean z, boolean z2) {
+        if (z2 && isSelected() == z) {
+            return;
+        }
+        setSelected(z);
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (!z2) {
+            this.f = z ? 1.0f : 0.0f;
+            b();
+            invalidate();
+        } else {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.f, z ? 1.0f : 0.0f);
+            this.e = ofFloat;
+            ofFloat.setDuration(280L);
+            this.e.setInterpolator(k63.h);
+            this.e.addUpdateListener(new ht1(this, (byte) 29));
+            this.e.start();
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ds7.e().b(this, ds7.l4);
+    public final void b() {
+        this.r = true;
+        int i = wtb.n6;
+        stb stbVar = this.w.a;
+        int f = mo2.f(this.f, wtb.v0(i, stbVar), wtb.v0(wtb.Ji, stbVar));
+        if (getCurrentTextColor() != f) {
+            setTextColor(f);
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override // android.widget.TextView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        cm cmVar = this.a;
+        if (cmVar != null) {
+            cmVar.a();
+        }
+    }
+
+    @Override // android.view.View
     public final void onDetachedFromWindow() {
-        ds7.e().n(this, ds7.l4);
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.f = isSelected() ? 1.0f : 0.0f;
+        b();
+        cm cmVar = this.a;
+        if (cmVar != null) {
+            cmVar.b();
+        }
         super.onDetachedFromWindow();
     }
 
-    @Override // android.view.View
+    @Override // android.widget.TextView, android.view.View
     public final void onDraw(Canvas canvas) {
-        canvas.drawLine(ol.M(14.0f), getHeight() - 1, getWidth() - ol.M(14.0f), getHeight() - 1, wtb.j0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        this.b.layout(ol.M(14.0f), ol.M(11.0f), getWidth() - ol.M(14.0f), ol.M(31.0f));
-        int width = getWidth() - ol.M(28.0f);
-        int childCount = getChildCount();
-        int M = ol.M(36.0f);
-        for (int i6 = 1; i6 < childCount; i6 = i5) {
-            int i7 = 0;
-            i5 = i6;
-            while (i5 < childCount) {
-                int measuredWidth = getChildAt(i5).getMeasuredWidth();
-                if (i7 != 0) {
-                    measuredWidth = cn9.w(5.0f, i7, measuredWidth);
-                }
-                if (i7 > 0 && measuredWidth > width) {
-                    break;
-                }
-                i5++;
-                i7 = measuredWidth;
+        int i = wtb.n6;
+        stb stbVar = this.w.a;
+        int v0 = wtb.v0(i, stbVar);
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.d;
+        rectF.set(0.0f, 0.0f, width, height);
+        this.c.rewind();
+        Path path = this.c;
+        float M = pl.M(14.0f);
+        float M2 = pl.M(14.0f);
+        Path.Direction direction = Path.Direction.CW;
+        path.addRoundRect(rectF, M, M2, direction);
+        canvas.save();
+        canvas.clipPath(this.c);
+        int p1 = wtb.p1(0.1f, v0);
+        Paint paint = this.b;
+        paint.setColor(p1);
+        canvas.drawRect(rectF, paint);
+        if (this.f > 0.0f) {
+            float f = this.h;
+            if (f < 0.0f) {
+                f = getWidth() / 2.0f;
             }
-            int width2 = (getWidth() - i7) / 2;
-            for (int i8 = i6; i8 < i5; i8++) {
-                View childAt = getChildAt(of6.a0 ? ((i6 + i5) - 1) - i8 : i8);
-                childAt.layout(width2, M, childAt.getMeasuredWidth() + width2, ol.M(28.0f) + M);
-                width2 = cn9.w(5.0f, childAt.getMeasuredWidth(), width2);
-            }
-            M += ol.M(34.0f);
+            float height2 = this.h < 0.0f ? getHeight() / 2.0f : this.n;
+            float hypot = (float) Math.hypot(Math.max(f, getWidth() - f), Math.max(height2, getHeight() - height2));
+            this.c.rewind();
+            this.c.addCircle(f, height2, hypot * this.f, direction);
+            canvas.clipPath(this.c);
+            paint.setColor(wtb.v0(wtb.Fi, stbVar));
+            canvas.drawRect(rectF, paint);
         }
+        canvas.restore();
+        super.onDraw(canvas);
     }
 
     @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - ol.M(28.0f);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(20.0f), TLObject.FLAG_30));
-        int M2 = ol.M(36.0f);
-        int i3 = 0;
-        for (int i4 = 1; i4 < getChildCount(); i4++) {
-            View childAt = getChildAt(i4);
-            childAt.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(ol.M(28.0f), TLObject.FLAG_30));
-            if (i3 > 0 && childAt.getMeasuredWidth() + i3 > M) {
-                M2 = ol.M(34.0f) + M2;
-                i3 = 0;
-            }
-            i3 = cn9.w(5.0f, childAt.getMeasuredWidth(), i3);
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(isSelected());
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() == 0) {
+            this.h = motionEvent.getX();
+            this.n = motionEvent.getY();
         }
-        setMeasuredDimension(size, ol.M(13.0f) + M2 + (getChildCount() > 1 ? ol.M(28.0f) : 0));
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        try {
+            if (this.r) {
+                b();
+            }
+            int p1 = wtb.p1(0.25f, wtb.v0(wtb.n6, this.w.a));
+            if (p1 != this.s) {
+                this.s = p1;
+                wtb.F1(getForeground(), p1, true);
+            }
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

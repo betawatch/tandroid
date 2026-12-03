@@ -2,89 +2,89 @@
 
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class l8f implements ofa {
+public final class l8f implements pfa {
     public Object a;
 
-    @Override // ofa
-    public final void a(hea heaVar, int i) {
-        uj8 uj8Var = new uj8(9);
-        uj8Var.b = Integer.valueOf(i);
-        rn2 rn2Var = (rn2) this.a;
-        uj8Var.c = Boolean.valueOf(((zhd) rn2Var.c).c == 2);
-        rn2.L(rn2Var, new etf(uj8Var));
-        rn2Var.N();
+    @Override // pfa
+    public final void a(iea ieaVar, int i) {
+        vj8 vj8Var = new vj8(9);
+        vj8Var.b = Integer.valueOf(i);
+        sn2 sn2Var = (sn2) this.a;
+        vj8Var.c = Boolean.valueOf(((zhd) sn2Var.c).c == 2);
+        sn2.L(sn2Var, new etf(vj8Var));
+        sn2Var.N();
     }
 
-    @Override // ofa
-    public final void b(hea heaVar) {
-        me1 me1Var = (me1) heaVar;
-        uj8 uj8Var = new uj8(2);
-        rn2 rn2Var = (rn2) this.a;
-        uj8Var.c = Boolean.valueOf(((zhd) rn2Var.c).c == 2);
-        rn2.L(rn2Var, new etf(uj8Var));
-        tsf tsfVar = (tsf) rn2Var.e;
+    @Override // pfa
+    public final void b(iea ieaVar) {
+        ne1 ne1Var = (ne1) ieaVar;
+        vj8 vj8Var = new vj8(2);
+        sn2 sn2Var = (sn2) this.a;
+        vj8Var.c = Boolean.valueOf(((zhd) sn2Var.c).c == 2);
+        sn2.L(sn2Var, new etf(vj8Var));
+        tsf tsfVar = (tsf) sn2Var.e;
         u2f.h(tsfVar);
-        tsfVar.a(me1Var);
-        me1Var.l = (mhe) rn2Var.f;
+        tsfVar.a(ne1Var);
+        ne1Var.l = (mhe) sn2Var.f;
     }
 
-    @Override // ofa
-    public final void c(hea heaVar, int i) {
-        uj8 uj8Var = new uj8(6);
-        uj8Var.b = Integer.valueOf(i);
-        etf etfVar = new etf(uj8Var);
-        rn2 rn2Var = (rn2) this.a;
-        rn2.L(rn2Var, etfVar);
-        tsf tsfVar = (tsf) rn2Var.e;
+    @Override // pfa
+    public final void c(iea ieaVar, int i) {
+        vj8 vj8Var = new vj8(6);
+        vj8Var.b = Integer.valueOf(i);
+        etf etfVar = new etf(vj8Var);
+        sn2 sn2Var = (sn2) this.a;
+        sn2.L(sn2Var, etfVar);
+        tsf tsfVar = (tsf) sn2Var.e;
         u2f.h(tsfVar);
-        tsfVar.a((me1) heaVar);
+        tsfVar.a((ne1) ieaVar);
     }
 
-    @Override // ofa
-    public final /* bridge */ /* synthetic */ void d(hea heaVar) {
+    @Override // pfa
+    public final /* bridge */ /* synthetic */ void d(iea ieaVar) {
     }
 
-    @Override // ofa
-    public final /* bridge */ /* synthetic */ void f(hea heaVar, boolean z) {
-        etf etfVar = new etf(new uj8(4));
-        rn2 rn2Var = (rn2) this.a;
-        rn2.L(rn2Var, etfVar);
-        tsf tsfVar = (tsf) rn2Var.e;
+    @Override // pfa
+    public final /* bridge */ /* synthetic */ void f(iea ieaVar, boolean z) {
+        etf etfVar = new etf(new vj8(4));
+        sn2 sn2Var = (sn2) this.a;
+        sn2.L(sn2Var, etfVar);
+        tsf tsfVar = (tsf) sn2Var.e;
         u2f.h(tsfVar);
-        tsfVar.a((me1) heaVar);
+        tsfVar.a((ne1) ieaVar);
     }
 
-    @Override // ofa
-    public final void j(hea heaVar, int i) {
-        uj8 uj8Var = new uj8(8);
-        uj8Var.b = Integer.valueOf(i);
-        etf etfVar = new etf(uj8Var);
-        rn2 rn2Var = (rn2) this.a;
-        rn2.L(rn2Var, etfVar);
-        rn2Var.N();
+    @Override // pfa
+    public final void j(iea ieaVar, int i) {
+        vj8 vj8Var = new vj8(8);
+        vj8Var.b = Integer.valueOf(i);
+        etf etfVar = new etf(vj8Var);
+        sn2 sn2Var = (sn2) this.a;
+        sn2.L(sn2Var, etfVar);
+        sn2Var.N();
     }
 
-    @Override // ofa
-    public final void k(hea heaVar, int i) {
-        uj8 uj8Var = new uj8(5);
-        uj8Var.b = Integer.valueOf(i);
-        etf etfVar = new etf(uj8Var);
-        rn2 rn2Var = (rn2) this.a;
-        rn2.L(rn2Var, etfVar);
-        rn2Var.N();
+    @Override // pfa
+    public final void k(iea ieaVar, int i) {
+        vj8 vj8Var = new vj8(5);
+        vj8Var.b = Integer.valueOf(i);
+        etf etfVar = new etf(vj8Var);
+        sn2 sn2Var = (sn2) this.a;
+        sn2.L(sn2Var, etfVar);
+        sn2Var.N();
     }
 
-    @Override // ofa
-    public final void m(hea heaVar, String str) {
-        etf etfVar = new etf(new uj8(7));
-        rn2 rn2Var = (rn2) this.a;
-        rn2.L(rn2Var, etfVar);
-        tsf tsfVar = (tsf) rn2Var.e;
+    @Override // pfa
+    public final void m(iea ieaVar, String str) {
+        etf etfVar = new etf(new vj8(7));
+        sn2 sn2Var = (sn2) this.a;
+        sn2.L(sn2Var, etfVar);
+        tsf tsfVar = (tsf) sn2Var.e;
         u2f.h(tsfVar);
-        tsfVar.a((me1) heaVar);
-        tsf tsfVar2 = (tsf) rn2Var.e;
+        tsfVar.a((ne1) ieaVar);
+        tsf tsfVar2 = (tsf) sn2Var.e;
         u2f.h(tsfVar2);
         String str2 = tsfVar2.k;
         if (str2 == null) {
@@ -97,15 +97,15 @@ public final class l8f implements ofa {
         }
     }
 
-    @Override // ofa
-    public final void o(hea heaVar, String str) {
-        etf etfVar = new etf(new uj8(4));
-        rn2 rn2Var = (rn2) this.a;
-        rn2.L(rn2Var, etfVar);
-        tsf tsfVar = (tsf) rn2Var.e;
+    @Override // pfa
+    public final void o(iea ieaVar, String str) {
+        etf etfVar = new etf(new vj8(4));
+        sn2 sn2Var = (sn2) this.a;
+        sn2.L(sn2Var, etfVar);
+        tsf tsfVar = (tsf) sn2Var.e;
         u2f.h(tsfVar);
-        tsfVar.a((me1) heaVar);
-        tsf tsfVar2 = (tsf) rn2Var.e;
+        tsfVar.a((ne1) ieaVar);
+        tsf tsfVar2 = (tsf) sn2Var.e;
         u2f.h(tsfVar2);
         String str2 = tsfVar2.k;
         if (str2 == null) {

@@ -1,53 +1,47 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class da9 extends ca9 {
-    public final /* synthetic */ fa9 g0;
+public final class da9 implements Comparator {
+    public long a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public da9(fa9 fa9Var, ca9 ca9Var, TLRPC.ReactionCount reactionCount, boolean z) {
-        super(ca9Var, fa9Var.l, fa9Var.w, reactionCount, z, fa9Var.y);
-        this.g0 = fa9Var;
-    }
-
-    @Override // ca9
-    public final float j() {
-        return this.g0.a;
-    }
-
-    @Override // ca9
-    public final ImageReceiver k() {
-        return (ImageReceiver) this.g0.E.get(this.r);
-    }
-
-    @Override // ca9
-    public final boolean l() {
-        return this.g0.x.O3();
-    }
-
-    @Override // ca9
-    public final boolean m() {
-        fa9 fa9Var = this.g0;
-        int e1 = fa9Var.x.e1();
-        long c1 = fa9Var.x.c1();
-        aa9 aa9Var = aa9.B;
-        if (aa9Var == null) {
-            return false;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        ea9 ea9Var = (ea9) obj;
+        ea9 ea9Var2 = (ea9) obj2;
+        if (this.a >= 0) {
+            boolean z = ea9Var.l;
+            if (z != ea9Var2.l) {
+                return z ? -1 : 1;
+            }
+            boolean z2 = ea9Var.P;
+            if (z2 != ea9Var2.P) {
+                return z2 ? -1 : 1;
+            }
+            if (z2 && (i3 = ea9Var.j) != (i4 = ea9Var2.j)) {
+                return i3 - i4;
+            }
+            i = ea9Var.a.lastDrawnPosition;
+            i2 = ea9Var2.a.lastDrawnPosition;
+        } else {
+            boolean z3 = ea9Var.l;
+            if (z3 != ea9Var2.l) {
+                return z3 ? -1 : 1;
+            }
+            int i5 = ea9Var.i;
+            int i6 = ea9Var2.i;
+            if (i5 != i6) {
+                return i6 - i5;
+            }
+            i = ea9Var.a.lastDrawnPosition;
+            i2 = ea9Var2.a.lastDrawnPosition;
         }
-        int i = aa9Var.a;
-        if (i != 2 && i != 0) {
-            return false;
-        }
-        long j = aa9Var.o;
-        return ((j != 0 && c1 == j) || e1 == aa9Var.n) && aa9Var.p.equals(this.r);
-    }
-
-    @Override // ca9
-    public final void n() {
-        this.g0.E.remove(this.r);
+        return i - i2;
     }
 }

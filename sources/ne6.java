@@ -1,9 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface ne6 {
-    void a();
+public final class ne6 {
+    public final byte a;
+    public final long b;
 
-    void e();
+    /* JADX WARN: Multi-variable type inference failed */
+    public ne6(int i, long j) {
+        this.a = i;
+        this.b = j;
+    }
+
+    public final boolean a() {
+        byte b = this.a;
+        return b == 0 || b == 1;
+    }
 }

@@ -1,52 +1,45 @@
 // default package
 
-import android.media.LoudnessCodecController;
-import android.media.MediaCodec;
-import java.util.HashSet;
-import java.util.Iterator;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class fm6 {
-    public final HashSet a = new HashSet();
-    public LoudnessCodecController b;
+public final class fm6 extends aad {
+    public final HashMap l;
+    public final HashMap m;
 
-    public final void a(MediaCodec mediaCodec) {
-        LoudnessCodecController loudnessCodecController = this.b;
-        if (loudnessCodecController == null || loudnessCodecController.addMediaCodec(mediaCodec)) {
-            v2f.p(this.a.add(mediaCodec));
+    public fm6(qh0 qh0Var) {
+        super(new mp6(qh0Var, false));
+        this.l = new HashMap();
+        this.m = new HashMap();
+    }
+
+    @Override // qh0
+    public final vx6 c(t37 t37Var, p17 p17Var, long j) {
+        return this.k.c(t37Var, p17Var, j);
+    }
+
+    @Override // aad, qh0
+    public final wxb h() {
+        return new em6(((mp6) this.k).o, (byte) 0);
+    }
+
+    @Override // aad, qh0
+    public final boolean j() {
+        return false;
+    }
+
+    @Override // qh0
+    public final void o(vx6 vx6Var) {
+        this.k.o(vx6Var);
+        t37 t37Var = (t37) this.m.remove(vx6Var);
+        if (t37Var != null) {
+            this.l.remove(t37Var);
         }
     }
 
-    public final void b() {
-        this.a.clear();
-        LoudnessCodecController loudnessCodecController = this.b;
-        if (loudnessCodecController != null) {
-            loudnessCodecController.close();
-        }
-    }
-
-    public final void c(MediaCodec mediaCodec) {
-        LoudnessCodecController loudnessCodecController;
-        if (!this.a.remove(mediaCodec) || (loudnessCodecController = this.b) == null) {
-            return;
-        }
-        loudnessCodecController.removeMediaCodec(mediaCodec);
-    }
-
-    public final void d(int i) {
-        LoudnessCodecController loudnessCodecController = this.b;
-        if (loudnessCodecController != null) {
-            loudnessCodecController.close();
-            this.b = null;
-        }
-        LoudnessCodecController create = LoudnessCodecController.create(i, nq3.a, new em6());
-        this.b = create;
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            if (!create.addMediaCodec((MediaCodec) it.next())) {
-                it.remove();
-            }
-        }
+    @Override // aad
+    public final t37 z(t37 t37Var) {
+        return t37Var;
     }
 }

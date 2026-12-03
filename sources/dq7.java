@@ -1,36 +1,36 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dq7 implements Runnable {
+public final /* synthetic */ class dq7 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wq7 b;
-    public final /* synthetic */ tq7 c;
+    public final /* synthetic */ xq7 b;
 
-    public /* synthetic */ dq7(wq7 wq7Var, tq7 tq7Var, byte b) {
+    public /* synthetic */ dq7(xq7 xq7Var, byte b) {
         this.a = b;
-        this.b = wq7Var;
-        this.c = tq7Var;
+        this.b = xq7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        tq7 tq7Var = this.c;
-        wq7 wq7Var = this.b;
+        xq7 xq7Var = this.b;
         switch (b) {
             case 0:
-                wq7Var.T0(tq7Var);
+                pl.e3(new sp7(xq7Var, tLObject, (byte) 3));
                 break;
             default:
-                wq7Var.getClass();
-                tq7Var.H = null;
-                TL_feed.TL_feed_readFeed tL_feed_readFeed = new TL_feed.TL_feed_readFeed();
-                tL_feed_readFeed.max_position = tq7Var.G;
-                wq7Var.getConnectionsManager().sendRequest(tL_feed_readFeed, new cq7(wq7Var, (byte) 1));
-                break;
+                if (!(tLObject instanceof TLRPC.Updates)) {
+                    xq7Var.getClass();
+                    break;
+                } else {
+                    xq7Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
         }
     }
 }

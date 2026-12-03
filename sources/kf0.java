@@ -1,22 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class kf0 extends c4 {
-    public static final Parcelable.Creator<kf0> CREATOR = new dgd(0);
-    public int a;
-    public String[] b;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class kf0 extends n86 {
+    public final stb q;
+    public final Paint r;
+    public int s;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        int i2 = this.a;
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        v4f.m(parcel, 3, this.b);
-        v4f.s(parcel, r);
+    public kf0(pl1 pl1Var, stb stbVar) {
+        super(pl1Var, false, null);
+        Paint paint = new Paint();
+        this.r = paint;
+        this.s = 0;
+        this.q = stbVar;
+        Paint paint2 = this.c;
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        paint.setStyle(style);
+        this.c.setAntiAlias(false);
+    }
+
+    @Override // n86
+    public final void a() {
+        super.a();
+        this.s = mo2.f(0.3f, wtb.v0(wtb.d6, this.q), this.m);
     }
 }

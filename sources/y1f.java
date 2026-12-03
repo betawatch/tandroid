@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public abstract class y1f {
     public static String a(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
@@ -20,7 +20,7 @@ public abstract class y1f {
         do {
             b = b(bufferedInputStream, arrayList);
             if (b == null) {
-                xt3.e("Unexpected EOF in header");
+                yt3.e("Unexpected EOF in header");
                 return null;
             }
         } while (b.startsWith("#"));
@@ -90,7 +90,7 @@ public abstract class y1f {
             }
             throw new IOException("Invalid " + str2 + ": " + parseInt);
         } catch (NumberFormatException e) {
-            throw new IOException(ig4.q("Invalid ", str2, ": ", str), e);
+            throw new IOException(en4.q("Invalid ", str2, ": ", str), e);
         }
     }
 
@@ -98,14 +98,14 @@ public abstract class y1f {
         BufferedInputStream bufferedInputStream = new BufferedInputStream(gZIPInputStream);
         String b = b(bufferedInputStream, arrayList);
         if (!"P5".equals(b)) {
-            xt3.e(z00.i("Not a binary PGM (P5), got: ", b));
+            yt3.e(a10.i("Not a binary PGM (P5), got: ", b));
             return null;
         }
         int c = c(a(bufferedInputStream, arrayList), "width");
         int c2 = c(a(bufferedInputStream, arrayList), "height");
         int c3 = c(a(bufferedInputStream, arrayList), "maxval");
         if (c3 != 255) {
-            xt3.e(cn9.k(c3, "Only 8-bit PGM supported (maxval=255), got: "));
+            yt3.e(ep9.j(c3, "Only 8-bit PGM supported (maxval=255), got: "));
             return null;
         }
         Bitmap createBitmap = Bitmap.createBitmap(c, c2, Bitmap.Config.ALPHA_8);
@@ -119,7 +119,7 @@ public abstract class y1f {
             while (i3 < c) {
                 int read = bufferedInputStream.read(bArr2, i3, c - i3);
                 if (read < 0) {
-                    xt3.e("Unexpected EOF");
+                    yt3.e("Unexpected EOF");
                     return null;
                 }
                 i3 += read;
@@ -133,7 +133,7 @@ public abstract class y1f {
 
     public static void e(Bitmap bitmap, GZIPOutputStream gZIPOutputStream, List list) {
         if (bitmap.getConfig() != Bitmap.Config.ALPHA_8) {
-            nf6.i("Only Bitmap.Config.ALPHA_8 is supported");
+            pf6.i("Only Bitmap.Config.ALPHA_8 is supported");
             return;
         }
         int width = bitmap.getWidth();
@@ -143,7 +143,7 @@ public abstract class y1f {
             Iterator it = list.iterator();
             while (it.hasNext()) {
                 String str = (String) it.next();
-                gZIPOutputStream.write(ig4.y("#", str == null ? "" : str.replace('\r', ' ').replace('\n', ' '), "\n").getBytes(StandardCharsets.US_ASCII));
+                gZIPOutputStream.write(en4.x("#", str == null ? "" : str.replace('\r', ' ').replace('\n', ' '), "\n").getBytes(StandardCharsets.US_ASCII));
             }
         }
         Charset charset = StandardCharsets.US_ASCII;

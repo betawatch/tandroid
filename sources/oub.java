@@ -4,7 +4,7 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class oub {
     public int a;
@@ -12,7 +12,7 @@ public final class oub {
     public byte c;
     public float d;
     public WeakReference e;
-    public rtb f;
+    public stb f;
     public int g;
     public PorterDuff.Mode h;
     public PorterDuffColorFilter i;
@@ -33,31 +33,31 @@ public final class oub {
         int i2 = this.b;
         byte b = this.c;
         float f = this.d;
-        rtb rtbVar = this.f;
-        if (rtbVar == null) {
+        stb stbVar = this.f;
+        if (stbVar == null) {
             WeakReference weakReference = this.e;
-            rtbVar = weakReference != null ? (rtb) weakReference.get() : null;
+            stbVar = weakReference != null ? (stb) weakReference.get() : null;
         }
-        return uub.P(i, i2, b, f, rtbVar);
+        return uub.P(i, i2, b, f, stbVar);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public final void c(int i, int i2, int i3, float f, rtb rtbVar) {
+    public final void c(int i, int i2, int i3, float f, stb stbVar) {
         this.a = i;
         this.b = i2;
         this.c = i3;
         this.d = f;
-        if (rtbVar == null) {
+        if (stbVar == null) {
             this.e = null;
             this.f = null;
             return;
         }
-        Class<?> cls = rtbVar.getClass();
+        Class<?> cls = stbVar.getClass();
         if (cls.isSynthetic() || cls.getName().contains("$$Lambda") || cls.getName().contains("$$ExternalSynthetic")) {
             this.e = null;
-            this.f = rtbVar;
+            this.f = stbVar;
         } else {
-            this.e = new WeakReference(rtbVar);
+            this.e = new WeakReference(stbVar);
             this.f = null;
         }
     }

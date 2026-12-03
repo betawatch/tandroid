@@ -2,11 +2,11 @@
 
 import android.os.Looper;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class e1 implements ar4 {
+public final class e1 implements cr4 {
     public final Thread c;
-    public final rc d;
+    public final sc d;
     public volatile boolean e;
     public volatile int f;
     public int g;
@@ -15,18 +15,18 @@ public final class e1 implements ar4 {
     public volatile int h = -1;
     public final d1 b = new d1(this, Looper.getMainLooper(), (byte) 0);
 
-    public e1(rc rcVar) {
-        this.d = rcVar;
+    public e1(sc scVar) {
+        this.d = scVar;
         byte b = 0;
-        gs gsVar = gs.f;
-        this.e = gsVar.a > 0;
-        gsVar.d.add(this);
+        hs hsVar = hs.f;
+        this.e = hsVar.a > 0;
+        hsVar.d.add(this);
         Thread thread = new Thread(new c1(this, b), "ANRDetector");
         this.c = thread;
         thread.start();
     }
 
-    @Override // ar4
+    @Override // cr4
     public final void a() {
         synchronized (this.a) {
             this.f++;
@@ -36,7 +36,7 @@ public final class e1 implements ar4 {
         this.c.interrupt();
     }
 
-    @Override // ar4
+    @Override // cr4
     public final void b() {
         synchronized (this.a) {
             this.f++;

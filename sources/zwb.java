@@ -1,18 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class zwb {
     public static final ThreadLocal a = new ThreadLocal();
 
-    public static a74 a() {
+    public static b74 a() {
         ThreadLocal threadLocal = a;
-        a74 a74Var = (a74) threadLocal.get();
-        if (a74Var != null) {
-            return a74Var;
+        b74 b74Var = (b74) threadLocal.get();
+        if (b74Var != null) {
+            return b74Var;
         }
-        nl0 nl0Var = new nl0(Thread.currentThread());
-        threadLocal.set(nl0Var);
-        return nl0Var;
+        ol0 ol0Var = new ol0(Thread.currentThread());
+        threadLocal.set(ol0Var);
+        return ol0Var;
     }
 }

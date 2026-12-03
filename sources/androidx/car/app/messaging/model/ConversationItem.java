@@ -8,47 +8,47 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public class ConversationItem implements mx5 {
+public class ConversationItem implements ox5 {
     private final List<Action> mActions;
-    private final zy2 mConversationCallbackDelegate;
+    private final az2 mConversationCallbackDelegate;
     private final CarIcon mIcon;
     private final String mId;
     private final boolean mIsGroupConversation;
     private final List<CarMessage> mMessages;
-    private final ac8 mSelf;
+    private final bc8 mSelf;
     private final CarText mTitle;
 
-    public ConversationItem(az2 az2Var) {
-        String str = az2Var.a;
+    public ConversationItem(bz2 bz2Var) {
+        String str = bz2Var.a;
         Objects.requireNonNull(str);
         this.mId = str;
-        CarText carText = az2Var.b;
+        CarText carText = bz2Var.b;
         Objects.requireNonNull(carText);
         this.mTitle = carText;
-        this.mSelf = validateSender(az2Var.c);
-        this.mIcon = az2Var.d;
-        this.mIsGroupConversation = az2Var.e;
-        List<CarMessage> a = j3e.a(az2Var.f);
+        this.mSelf = validateSender(bz2Var.c);
+        this.mIcon = bz2Var.d;
+        this.mIsGroupConversation = bz2Var.e;
+        List<CarMessage> a = j3e.a(bz2Var.f);
         Objects.requireNonNull(a);
         List<CarMessage> list = a;
         this.mMessages = list;
         if (list.isEmpty()) {
-            jnb.g("Message list cannot be empty.");
+            knb.g("Message list cannot be empty.");
             throw null;
         }
-        zy2 zy2Var = az2Var.g;
-        Objects.requireNonNull(zy2Var);
-        this.mConversationCallbackDelegate = zy2Var;
-        this.mActions = j3e.a(az2Var.h);
+        az2 az2Var = bz2Var.g;
+        Objects.requireNonNull(az2Var);
+        this.mConversationCallbackDelegate = az2Var;
+        this.mActions = j3e.a(bz2Var.h);
     }
 
-    public static ac8 validateSender(ac8 ac8Var) {
-        Objects.requireNonNull(ac8Var);
-        Objects.requireNonNull(ac8Var.a);
-        Objects.requireNonNull(ac8Var.d);
-        return ac8Var;
+    public static bc8 validateSender(bc8 bc8Var) {
+        Objects.requireNonNull(bc8Var);
+        Objects.requireNonNull(bc8Var.a);
+        Objects.requireNonNull(bc8Var.d);
+        return bc8Var;
     }
 
     public boolean equals(Object obj) {
@@ -66,7 +66,7 @@ public class ConversationItem implements mx5 {
         return this.mActions;
     }
 
-    public zy2 getConversationCallbackDelegate() {
+    public az2 getConversationCallbackDelegate() {
         return this.mConversationCallbackDelegate;
     }
 
@@ -82,7 +82,7 @@ public class ConversationItem implements mx5 {
         return this.mMessages;
     }
 
-    public ac8 getSelf() {
+    public bc8 getSelf() {
         return this.mSelf;
     }
 
@@ -101,14 +101,14 @@ public class ConversationItem implements mx5 {
     private ConversationItem() {
         this.mId = "";
         this.mTitle = new CarText.Builder("").build();
-        ac8 ac8Var = new ac8();
-        ac8Var.a = "";
-        ac8Var.b = null;
-        ac8Var.c = null;
-        ac8Var.d = null;
-        ac8Var.e = false;
-        ac8Var.f = false;
-        this.mSelf = ac8Var;
+        bc8 bc8Var = new bc8();
+        bc8Var.a = "";
+        bc8Var.b = null;
+        bc8Var.c = null;
+        bc8Var.d = null;
+        bc8Var.e = false;
+        bc8Var.f = false;
+        this.mSelf = bc8Var;
         this.mIcon = null;
         this.mIsGroupConversation = false;
         this.mMessages = new ArrayList();

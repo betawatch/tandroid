@@ -1,60 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class z90 extends k13 {
-    public final long a;
-    public final String b;
-    public final String c;
-    public final long d;
-    public final int e;
+public final class z90 {
+    public long a;
+    public String b;
+    public String c;
+    public long d;
+    public int e;
+    public byte f;
 
-    public z90(String str, int i, String str2, long j, long j2) {
-        this.a = j;
-        this.b = str;
-        this.c = str2;
-        this.d = j2;
-        this.e = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final aa0 a() {
+        String str;
+        if (this.f == 7 && (str = this.b) != null) {
+            return new aa0(str, this.e, this.c, this.a, this.d);
         }
-        if (obj instanceof k13) {
-            z90 z90Var = (z90) ((k13) obj);
-            if (this.a == z90Var.a && this.b.equals(z90Var.b)) {
-                String str = z90Var.c;
-                String str2 = this.c;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    if (this.d == z90Var.d && this.e == z90Var.e) {
-                        return true;
-                    }
-                }
-            }
+        StringBuilder sb = new StringBuilder();
+        if ((this.f & 1) == 0) {
+            sb.append(" pc");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        int hashCode = (((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
-        String str = this.c;
-        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003;
-        long j2 = this.d;
-        return ((hashCode2 ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Frame{pc=");
-        sb.append(this.a);
-        sb.append(", symbol=");
-        sb.append(this.b);
-        sb.append(", file=");
-        sb.append(this.c);
-        sb.append(", offset=");
-        sb.append(this.d);
-        sb.append(", importance=");
-        return cn9.l(sb, this.e, "}");
+        if (this.b == null) {
+            sb.append(" symbol");
+        }
+        if ((this.f & 2) == 0) {
+            sb.append(" offset");
+        }
+        if ((this.f & 4) == 0) {
+            sb.append(" importance");
+        }
+        knb.g(zt2.n("Missing required properties:", sb));
+        return null;
     }
 }

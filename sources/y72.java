@@ -1,36 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class y72 extends ai8 {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ o82 c;
+public final class y72 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p82 b;
 
-    public y72(o82 o82Var, int i) {
-        this.c = o82Var;
-        this.b = i;
+    public /* synthetic */ y72(p82 p82Var, byte b) {
+        this.a = b;
+        this.b = p82Var;
     }
 
-    @Override // ai8, gi8
-    public final void C() {
-        if (this.a) {
-            this.c.r0(this.b);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        p82 p82Var = this.b;
+        switch (b) {
+            case 0:
+                p82Var.Q.setTranslationY(0.0f);
+                break;
+            case 1:
+                p82Var.Q.setTranslationY(0.0f);
+                break;
+            default:
+                p82Var.r1 = false;
+                p82Var.Q.setTranslationY(0.0f);
+                p82Var.o0();
+                break;
         }
-    }
-
-    @Override // ai8, gi8
-    public final void I() {
-        this.c.v0(this.b, null);
-    }
-
-    @Override // ai8, gi8
-    public final void W() {
-        this.a = true;
-    }
-
-    @Override // ai8, gi8
-    public final boolean y() {
-        return false;
     }
 }

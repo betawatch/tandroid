@@ -1,28 +1,13 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface m30 {
-    public static final ByteBuffer a = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
+public final class m30 extends Exception {
+    public m30(String str, j30 j30Var) {
+        super(str + " " + j30Var);
+    }
 
-    boolean a();
-
-    ByteBuffer b();
-
-    void c(k30 k30Var);
-
-    void d(ByteBuffer byteBuffer);
-
-    i30 e(i30 i30Var);
-
-    void f();
-
-    long g(long j);
-
-    boolean isActive();
-
-    void reset();
+    public m30(j30 j30Var) {
+        this("Unhandled input format:", j30Var);
+    }
 }

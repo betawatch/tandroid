@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class ppe {
     public static final ppe f = new ppe(0, new int[0], new Object[0], false);
@@ -44,13 +44,13 @@ public final class ppe {
                     h6e h6eVar = (h6e) this.c[i3];
                     int b3 = k7e.b(i5 << 3);
                     int j = h6eVar.j();
-                    i2 = ttb.h(j, j, b3, i2);
+                    i2 = zzb.h(j, j, b3, i2);
                 } else if (i6 == 3) {
                     b = k7e.b(i5 << 3) << 1;
                     c = ((ppe) this.c[i3]).a();
                 } else {
                     if (i6 != 5) {
-                        bqa.k(new vee());
+                        cqa.k(new vee());
                         return 0;
                     }
                     ((Integer) this.c[i3]).getClass();
@@ -70,7 +70,7 @@ public final class ppe {
 
     public final void c(int i, Object obj) {
         if (!this.e) {
-            g7d.b();
+            h7d.b();
             return;
         }
         e(this.a + 1);
@@ -100,7 +100,7 @@ public final class ppe {
                     ((k7e) gxdVar.a).m(i4, 4);
                 } else {
                     if (i3 != 5) {
-                        jnb.h(new vee());
+                        knb.h(new vee());
                         return;
                     }
                     ((k7e) gxdVar.a).f(i4, ((Integer) obj).intValue());

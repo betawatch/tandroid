@@ -1,57 +1,64 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y14 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l44 b;
+public final class y14 extends FrameLayout {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ s44 b;
 
-    public /* synthetic */ y14(l44 l44Var, byte b) {
-        this.a = b;
-        this.b = l44Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y14(s44 s44Var, Context context, boolean z) {
+        super(context);
+        this.b = s44Var;
+        this.a = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        l44 l44Var = this.b;
-        byte b2 = 0;
-        switch (b) {
-            case 0:
-                d24 d24Var = l44Var.x.R.H0;
-                if (!d24Var.G) {
-                    d24Var.d(true);
-                    Utilities.B(new y14(l44Var, (byte) 1), new k44(l44Var, b2));
-                    break;
-                }
-                break;
-            default:
-                ArrayList arrayList = l44Var.r;
-                ArrayList arrayList2 = l44Var.h;
-                m44 m44Var = l44Var.x;
-                r44 r44Var = m44Var.R;
-                if (m44Var.N == l44Var.b) {
-                    arrayList2.remove(arrayList);
-                    m44Var.F = l44Var.c;
-                    m44Var.G = l44Var.d;
-                    m44Var.H = l44Var.e;
-                    m44Var.I = l44Var.f;
-                    m44Var.J = arrayList2;
-                    m44Var.K = l44Var.n;
-                    m44Var.L = new ArrayList(arrayList);
-                    r44Var.H0.d(false);
-                    rc9 adapter = r44Var.E0.getAdapter();
-                    m44 m44Var2 = r44Var.A0;
-                    if (adapter != m44Var2) {
-                        r44Var.E0.setAdapter(m44Var2);
-                    }
-                    m44Var.f();
-                    break;
-                }
-                break;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        s44 s44Var = this.b;
+        f24 f24Var = s44Var.C0;
+        a24 a24Var = s44Var.E0;
+        e24 e24Var = s44Var.H0;
+        if (this.a || !(view == a24Var || view == e24Var)) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        float y = f24Var.getY() + f24Var.getMeasuredHeight() + 1.0f;
+        if (view == a24Var) {
+            y = Math.max(y, e24Var.getY() + e24Var.getMeasuredHeight() + 1.0f);
+        }
+        canvas.clipRect(0.0f, y - (pl.M(16.0f) * s44Var.a.e), getMeasuredWidth(), getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        s44 s44Var = this.b;
+        s44Var.L0 = true;
+        s44Var.Z();
+        l24 l24Var = s44Var.U0;
+        if (l24Var != null) {
+            l24Var.a();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        s44 s44Var = this.b;
+        s44Var.L0 = false;
+        s44Var.Z();
+        l24 l24Var = s44Var.U0;
+        if (l24Var != null) {
+            l24Var.a();
         }
     }
 }

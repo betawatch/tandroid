@@ -2,46 +2,29 @@
 
 import android.content.Context;
 import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class g05 extends aec {
+public final class g05 extends bec {
     public static final /* synthetic */ int b = 0;
 
     static {
-        aec.h(new g05());
+        bec.h(new g05());
     }
 
-    @Override // aec
-    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
-        o8a o8aVar = (o8a) view;
-        po2 po2Var = becVar.l;
-        CharSequence charSequence = becVar.m;
-        CharSequence charSequence2 = becVar.n;
-        o8aVar.x.setVisibility(8);
-        o8aVar.I = null;
-        o8aVar.J = null;
-        af0 af0Var = o8aVar.c;
-        af0Var.setRoundRadius(ol.M(20.0f));
-        af0Var.setImageDrawable(po2Var);
-        cg0 cg0Var = o8aVar.d;
-        cg0Var.k(charSequence);
-        boolean[] zArr = o8aVar.s;
-        zArr[0] = false;
-        o8aVar.setSubtitle(charSequence2);
-        uub.W(o8aVar.e, zArr[0] ? wtb.n5 : wtb.r5, o8aVar.a);
-        di2 di2Var = o8aVar.w;
-        if (di2Var != null) {
-            di2Var.setAlpha(1.0f);
-        }
-        cg0Var.i(null);
-        o8aVar.setDivider(z);
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        p8a p8aVar = (p8a) view;
+        p8aVar.setUser((TLRPC.User) cecVar.H);
+        p8aVar.c(cecVar.e, false);
+        p8aVar.setDivider(z);
     }
 
-    @Override // aec
-    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
-        o8a o8aVar = new o8a(context, false, false, rtbVar, false);
-        o8aVar.setCellBackgroundVisible(false);
-        return o8aVar;
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        p8a p8aVar = new p8a(context, false, true, stbVar, false);
+        p8aVar.setCellBackgroundVisible(false);
+        return p8aVar;
     }
 }

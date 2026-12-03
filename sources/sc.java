@@ -1,182 +1,315 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.util.LongSparseArray;
+import com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import org.telegram.messenger.AppStartReceiver;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.PushListenerController;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.b;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class sc extends View implements otb {
-    public final ImageReceiver a;
-    public final String b;
-    public final String c;
-    public final TextPaint d;
-    public StaticLayout e;
-    public float f;
-    public float h;
-    public final TextPaint n;
-    public StaticLayout r;
-    public float s;
-    public float w;
-    public final rtb x;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sc implements Runnable {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0134  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0125  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public sc(Context context, ks6 ks6Var, String str, int i, rtb rtbVar) {
-        super(context);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.a = imageReceiver;
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.n = textPaint2;
-        this.x = rtbVar;
-        setPadding(ol.M(16.0f), 0, ol.M(16.0f), 0);
-        setBackground(wtb.L0(false));
-        setMinimumWidth(ol.M(196.0f));
-        setLayoutParams(new LinearLayout.LayoutParams(-1, 48));
-        int i2 = wtb.E8;
-        textPaint.setColor(wtb.v0(i2, rtbVar));
-        textPaint.setTextSize(ol.M(16.0f));
-        textPaint2.setColor(wtb.v0(i2, rtbVar));
-        textPaint2.setAlpha(ds7.m1);
-        textPaint2.setTextSize(ol.M(13.0f));
-        String valueOf = String.valueOf(str);
-        this.b = valueOf;
-        this.c = String.valueOf(i);
-        imageReceiver.q0(ol.M(4.0f));
-        Drawable mutate = context.getResources().getDrawable(R.drawable.msg_media_gallery).mutate();
-        mutate.setColorFilter(new PorterDuffColorFilter(1308622847, PorterDuff.Mode.MULTIPLY));
-        po2 po2Var = new po2(wtb.b0(ol.M(6.0f), -13750737), mutate);
-        po2Var.x = false;
-        int M = ol.M(18.0f);
-        int M2 = ol.M(18.0f);
-        po2Var.e = M;
-        po2Var.f = M2;
-        if (ks6Var != null) {
-            String str2 = ks6Var.c;
-            if (str2 != null) {
-                imageReceiver.a0(cr5.g(str2), "30.0_30.0", null, null, po2Var, null, 0);
-            } else if (ks6Var.I != null) {
-                boolean z = ks6Var.b;
-                int i3 = ks6Var.C;
-                if (z) {
-                    StringBuilder m = cn9.m(i3, "vthumb://", ":");
-                    m.append(ks6Var.I);
-                    imageReceiver.a0(cr5.g(m.toString()), "30.0_30.0", null, null, po2Var, null, 0);
-                } else {
-                    StringBuilder m2 = cn9.m(i3, "thumb://", ":");
-                    m2.append(ks6Var.I);
-                    imageReceiver.a0(cr5.g(m2.toString()), "30.0_30.0", null, null, po2Var, null, 0);
+    public /* synthetic */ sc(byte b) {
+        this.a = b;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 3;
+        int i = 0;
+        switch (this.a) {
+            case 0:
+                int i2 = AlarmManagerSchedulerBroadcastReceiver.a;
+                return;
+            case 1:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    zg0 zg0Var = new zg0();
+                    zg0Var.a = true;
+                    S.showAsSheet(new PremiumPreviewFragment(0, "schedule_repeat"), zg0Var);
+                    return;
                 }
+                return;
+            case 2:
+                pl.r(em.w);
+                try {
+                    if (em.r != null) {
+                        for (int i3 = 0; i3 < em.r.size(); i3++) {
+                            LongSparseArray longSparseArray = (LongSparseArray) em.r.valueAt(i3);
+                            int i4 = 0;
+                            while (i4 < longSparseArray.size()) {
+                                if (!((em) longSparseArray.valueAt(i4)).a) {
+                                    longSparseArray.removeAt(i4);
+                                    i4--;
+                                }
+                                i4++;
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                } catch (Exception unused) {
+                    boolean z = e21.a;
+                    return;
+                }
+            case 3:
+                int i5 = AppStartReceiver.a;
+                mka.s();
+                if (mka.q.length() > 0) {
+                    mka.v = true;
+                    mka.x();
+                }
+                a.w();
+                return;
+            case 4:
+                Utilities.e.b(new sc((byte) 7));
+                return;
+            case 5:
+                boolean z2 = ve4.j;
+                StringBuilder sb = new StringBuilder();
+                for (Map.Entry<Thread, StackTraceElement[]> entry : Thread.getAllStackTraces().entrySet()) {
+                    Thread key = entry.getKey();
+                    StackTraceElement[] value = entry.getValue();
+                    sb.append("Thread: ");
+                    sb.append(key.getName());
+                    sb.append("\n");
+                    for (StackTraceElement stackTraceElement : value) {
+                        sb.append("\tat ");
+                        sb.append(stackTraceElement);
+                        sb.append("\n");
+                    }
+                    sb.append("\n\n");
+                }
+                ve4.d("ANR thread dump\n".concat(sb.toString()));
+                ve4.j();
+                ve4.c(false);
+                return;
+            case 6:
+                a.w();
+                return;
+            case 7:
+                z.d(a.b);
+                Context context = a.b;
+                ExecutorService executorService = DictationLid.a;
+                if (context != null) {
+                    for (mo3 mo3Var : DictationAsr.T()) {
+                        if (DictationAsr.z(mo3Var) && DictationAsr.G(mo3Var)) {
+                            DictationLid.a(context, true, false);
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 8:
+                if (((b) a.k()).hasServices()) {
+                    ((b) a.k()).onRequestPushToken();
+                    return;
+                }
+                if (e21.a) {
+                    a.k();
+                    ve4.b("No valid Google Play Services APK found.");
+                }
+                mka.g = "__NO_GOOGLE_PLAY_SERVICES__";
+                a.k();
+                PushListenerController.sendRegistrationToServer(2, null);
+                return;
+            case 9:
+                xp xpVar = cl0.B;
+                if (xpVar != null) {
+                    ArrayList arrayList = null;
+                    while (i < cl0.y) {
+                        if (((Bitmap[]) xpVar.d)[i] != null) {
+                            if (arrayList == null) {
+                                arrayList = new ArrayList();
+                            }
+                            arrayList.add(((Bitmap[]) xpVar.d)[i]);
+                        }
+                        ((Bitmap[]) xpVar.d)[i] = null;
+                        ((bs5[]) xpVar.c)[i] = null;
+                        i++;
+                    }
+                    if (arrayList != null) {
+                        Utilities.e.b(new af(arrayList, b));
+                    }
+                    cl0.B = null;
+                    return;
+                }
+                return;
+            case 10:
+                return;
+            case 11:
+                Utilities.e.b(new sc((byte) 13));
+                return;
+            case 12:
+                ArrayList arrayList2 = new ArrayList();
+                LongSparseArray longSparseArray2 = new LongSparseArray();
+                try {
+                    File file = new File(qe4.A(4), "webhistory.dat");
+                    if (file.exists()) {
+                        SerializedData serializedData = new SerializedData(file);
+                        long readInt64 = serializedData.readInt64(true);
+                        for (long j = 0; j < readInt64; j++) {
+                            m11 m11Var = new m11();
+                            m11Var.readParams(serializedData, true);
+                            arrayList2.add(m11Var);
+                            longSparseArray2.put(m11Var.a, m11Var);
+                        }
+                    }
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                }
+                pl.e3(new x30(arrayList2, longSparseArray2, (byte) 28));
+                return;
+            case 13:
+                try {
+                    File file2 = new File(qe4.A(4), "webhistory.dat");
+                    if (!file2.exists()) {
+                        file2.createNewFile();
+                    }
+                    long size = x0e.c.size();
+                    SerializedData serializedData2 = new SerializedData(true);
+                    serializedData2.writeInt64(size);
+                    ArrayList arrayList3 = x0e.c;
+                    int size2 = arrayList3.size();
+                    int i6 = 0;
+                    while (i6 < size2) {
+                        Object obj = arrayList3.get(i6);
+                        i6++;
+                        ((m11) obj).serializeToStream(serializedData2);
+                    }
+                    SerializedData serializedData3 = new SerializedData(serializedData2.length());
+                    serializedData3.writeInt64(size);
+                    ArrayList arrayList4 = x0e.c;
+                    int size3 = arrayList4.size();
+                    while (i < size3) {
+                        Object obj2 = arrayList4.get(i);
+                        i++;
+                        ((m11) obj2).serializeToStream(serializedData3);
+                    }
+                    try {
+                        FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                        fileOutputStream.write(serializedData3.toByteArray());
+                        fileOutputStream.close();
+                        return;
+                    } catch (Exception e2) {
+                        ve4.g(e2, true);
+                        return;
+                    }
+                } catch (Exception e3) {
+                    ve4.g(e3, true);
+                    return;
+                }
+            case 14:
+                LaunchActivity launchActivity = LaunchActivity.H1;
+                if (launchActivity == null || launchActivity.isFinishing()) {
+                    return;
+                }
+                Intent intent = new Intent("android.intent.action.VIEW_DOWNLOADS");
+                intent.setFlags(268468224);
+                LaunchActivity.H1.startActivity(intent);
+                return;
+            case 15:
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("user_id", ygc.h(Q.getCurrentAccount()).e());
+                    Q.presentFragment(new cw1(bundle));
+                    return;
+                }
+                return;
+            case 16:
+                e Q2 = LaunchActivity.Q();
+                if (Q2 != null) {
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putLong("user_id", ygc.h(Q2.getCurrentAccount()).e());
+                    bundle2.putInt("chatMode", 1);
+                    Q2.presentFragment(new cw1(bundle2));
+                    return;
+                }
+                return;
+            case 17:
+                ca9.b(true);
+                return;
+            case 18:
+                es7 e4 = es7.e();
+                Boolean bool = Boolean.TRUE;
+                e4.k(es7.q4, Boolean.FALSE, bool, bool);
+                return;
+            case 19:
+                int i7 = ChatActivityEnterView.Y7;
+                return;
+            case 20:
+                MediaController.z().F0(0, 0, false, false);
+                return;
+            case 21:
+                MediaController.z().F0(0, 0, false, false);
+                return;
+            case 22:
+                es7.e().k(100, 512);
+                return;
+            case 23:
+                PhotoViewer.r0().z(false, false);
+                return;
+            case 24:
+                PhotoViewer.r0().z(false, false);
+                return;
+            case 25:
+                ConnectionsManager.lambda$onProxyError$19();
+                return;
+            case 26:
+                break;
+            case 27:
+                return;
+            case 28:
+                z7b.y0();
+                return;
+            default:
+                return;
+        }
+        while (i < 4) {
+            if (ygc.h(i).o()) {
+                ConnectionsManager.getInstance(i).resumeNetworkMaybe();
+                Utilities.e.b(new nw2(jx2.r(i), b));
             }
-            StringBuilder sb = new StringBuilder();
-            sb.append((Object) valueOf);
-            sb.append(i <= 0 ? " ".concat(of6.H(',', "Media", i)) : "");
-            setContentDescription(sb.toString());
-        }
-        imageReceiver.g0(po2Var);
-        StringBuilder sb2 = new StringBuilder();
-        sb2.append((Object) valueOf);
-        sb2.append(i <= 0 ? " ".concat(of6.H(',', "Media", i)) : "");
-        setContentDescription(sb2.toString());
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float paddingLeft = getPaddingLeft();
-        float M = ol.M(30.0f);
-        float M2 = ol.M(30.0f);
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(paddingLeft, (getMeasuredHeight() - ol.M(30.0f)) / 2.0f, M, M2);
-        imageReceiver.h(canvas, null);
-        float M3 = paddingLeft + ol.M(30.0f) + ol.M(12.0f);
-        if (this.e != null) {
-            canvas.save();
-            canvas.translate(M3 - this.h, (getMeasuredHeight() - this.e.getHeight()) / 2.0f);
-            this.e.draw(canvas);
-            M3 = M3 + this.f + ol.M(6.0f);
-            canvas.restore();
-        }
-        if (this.r != null) {
-            canvas.save();
-            canvas.translate(M3 - this.w, ol.O(1.6f) + ((getMeasuredHeight() - this.r.getHeight()) / 2.0f));
-            this.r.draw(canvas);
-            canvas.restore();
+            i++;
         }
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
+    public /* synthetic */ sc(Object obj, byte b) {
+        this.a = b;
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
+    private final void a() {
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = (((View.MeasureSpec.getSize(i) - ol.M(30.0f)) - ol.M(12.0f)) - getPaddingLeft()) - getPaddingRight();
-        StaticLayout staticLayout = this.e;
-        if (staticLayout == null || staticLayout.getWidth() != size) {
-            TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-            String str = this.b;
-            TextPaint textPaint = this.d;
-            CharSequence ellipsize = TextUtils.ellipsize(str, textPaint, size, truncateAt);
-            int max = Math.max(0, size);
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-            StaticLayout staticLayout2 = new StaticLayout(ellipsize, textPaint, max, alignment, 1.0f, 0.0f, false);
-            this.e = staticLayout2;
-            this.h = staticLayout2.getLineCount() > 0 ? this.e.getLineLeft(0) : 0.0f;
-            float lineWidth = this.e.getLineCount() > 0 ? this.e.getLineWidth(0) : 0.0f;
-            this.f = lineWidth;
-            int M = size - ((int) (lineWidth + ol.M(8.0f)));
-            TextPaint textPaint2 = this.n;
-            StaticLayout staticLayout3 = new StaticLayout(TextUtils.ellipsize(this.c, textPaint2, M, truncateAt), textPaint2, Math.max(0, M), alignment, 1.0f, 0.0f, false);
-            this.r = staticLayout3;
-            this.w = staticLayout3.getLineCount() > 0 ? this.r.getLineLeft(0) : 0.0f;
-            this.s = this.r.getLineCount() > 0 ? this.r.getLineWidth(0) : 0.0f;
-        }
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            setMeasuredDimension((int) Math.min(ol.M(12.0f) + ol.M(30.0f) + getPaddingLeft() + this.f + ol.M(8.0f) + this.s + getPaddingRight(), View.MeasureSpec.getSize(i)), ol.M(48.0f));
-        } else if (View.MeasureSpec.getMode(i) == 1073741824) {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), ol.M(48.0f));
-        }
+    private final void b() {
     }
 
-    @Override // otb
-    public final void updateColors() {
-        TextPaint textPaint = this.n;
-        try {
-            int v0 = wtb.v0(wtb.E8, this.x);
-            this.d.setColor(v0);
-            textPaint.setColor(v0);
-            textPaint.setAlpha(ds7.m1);
-            invalidate();
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
-    }
-
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
+    private final void c() {
     }
 }

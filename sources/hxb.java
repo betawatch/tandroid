@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class hxb implements xj7 {
+public final class hxb implements yj7 {
     public final long a;
 
     public hxb(long j) {
         this.a = j;
     }
 
-    @Override // xj7
-    public final cr4 a() {
+    @Override // yj7
+    public final er4 a() {
         return null;
     }
 
-    @Override // xj7
+    @Override // yj7
     public final byte[] c() {
         return null;
     }
@@ -34,7 +34,7 @@ public final class hxb implements xj7 {
         return "ThumbnailMetadata: presentationTimeUs=" + this.a;
     }
 
-    @Override // xj7
-    public final void b(hx6 hx6Var) {
+    @Override // yj7
+    public final void b(jx6 jx6Var) {
     }
 }

@@ -23,50 +23,50 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class kub extends LinearLayout {
     public final /* synthetic */ byte a;
     public Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kub(ContextThemeWrapper contextThemeWrapper, final ff8 ff8Var) {
+    public kub(ContextThemeWrapper contextThemeWrapper, final gf8 gf8Var) {
         super(contextThemeWrapper);
         this.a = (byte) 17;
         this.b = new a8[]{r13, r13, r13, r13, r13};
         final byte b = 1;
         setOrientation(1);
         final byte b2 = 0;
-        a8 c = r7.c(false, false, this, R.drawable.msg_speed_0_2, of6.M0(2131744906, null), false, null);
+        a8 c = r7.c(false, false, this, R.drawable.msg_speed_0_2, qf6.M0(2131744904, null), false, null);
         c.d(-328966, -328966);
-        c.setOnClickListener(new View.OnClickListener() { // from class: pua
+        c.setOnClickListener(new View.OnClickListener() { // from class: qua
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 byte b3 = b2;
-                ff8 ff8Var2 = ff8Var;
+                gf8 gf8Var2 = gf8Var;
                 switch (b3) {
                     case 0:
-                        PhotoViewer photoViewer = ff8Var2.a;
+                        PhotoViewer photoViewer = gf8Var2.a;
                         Drawable[] drawableArr = PhotoViewer.e9;
                         photoViewer.w(true, true, 0.2f);
                         break;
                     case 1:
-                        PhotoViewer photoViewer2 = ff8Var2.a;
+                        PhotoViewer photoViewer2 = gf8Var2.a;
                         Drawable[] drawableArr2 = PhotoViewer.e9;
                         photoViewer2.w(true, true, 0.5f);
                         break;
                     case 2:
-                        PhotoViewer photoViewer3 = ff8Var2.a;
+                        PhotoViewer photoViewer3 = gf8Var2.a;
                         Drawable[] drawableArr3 = PhotoViewer.e9;
                         photoViewer3.w(true, true, 1.0f);
                         break;
                     case 3:
-                        PhotoViewer photoViewer4 = ff8Var2.a;
+                        PhotoViewer photoViewer4 = gf8Var2.a;
                         Drawable[] drawableArr4 = PhotoViewer.e9;
                         photoViewer4.w(true, true, 1.5f);
                         break;
                     default:
-                        PhotoViewer photoViewer5 = ff8Var2.a;
+                        PhotoViewer photoViewer5 = gf8Var2.a;
                         Drawable[] drawableArr5 = PhotoViewer.e9;
                         photoViewer5.w(true, true, 2.0f);
                         break;
@@ -74,36 +74,36 @@ public final class kub extends LinearLayout {
             }
         });
         c.setSelectorColor(268435455);
-        a8 c2 = r7.c(false, false, this, R.drawable.msg_speed_slow, of6.M0(2131744909, null), false, null);
+        a8 c2 = r7.c(false, false, this, R.drawable.msg_speed_slow, qf6.M0(2131744907, null), false, null);
         c2.d(-328966, -328966);
-        c2.setOnClickListener(new View.OnClickListener() { // from class: pua
+        c2.setOnClickListener(new View.OnClickListener() { // from class: qua
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 byte b3 = b;
-                ff8 ff8Var2 = ff8Var;
+                gf8 gf8Var2 = gf8Var;
                 switch (b3) {
                     case 0:
-                        PhotoViewer photoViewer = ff8Var2.a;
+                        PhotoViewer photoViewer = gf8Var2.a;
                         Drawable[] drawableArr = PhotoViewer.e9;
                         photoViewer.w(true, true, 0.2f);
                         break;
                     case 1:
-                        PhotoViewer photoViewer2 = ff8Var2.a;
+                        PhotoViewer photoViewer2 = gf8Var2.a;
                         Drawable[] drawableArr2 = PhotoViewer.e9;
                         photoViewer2.w(true, true, 0.5f);
                         break;
                     case 2:
-                        PhotoViewer photoViewer3 = ff8Var2.a;
+                        PhotoViewer photoViewer3 = gf8Var2.a;
                         Drawable[] drawableArr3 = PhotoViewer.e9;
                         photoViewer3.w(true, true, 1.0f);
                         break;
                     case 3:
-                        PhotoViewer photoViewer4 = ff8Var2.a;
+                        PhotoViewer photoViewer4 = gf8Var2.a;
                         Drawable[] drawableArr4 = PhotoViewer.e9;
                         photoViewer4.w(true, true, 1.5f);
                         break;
                     default:
-                        PhotoViewer photoViewer5 = ff8Var2.a;
+                        PhotoViewer photoViewer5 = gf8Var2.a;
                         Drawable[] drawableArr5 = PhotoViewer.e9;
                         photoViewer5.w(true, true, 2.0f);
                         break;
@@ -111,37 +111,37 @@ public final class kub extends LinearLayout {
             }
         });
         c2.setSelectorColor(268435455);
-        a8 c3 = r7.c(false, false, this, R.drawable.msg_speed_normal, of6.M0(2131744910, null), false, null);
+        a8 c3 = r7.c(false, false, this, R.drawable.msg_speed_normal, qf6.M0(2131744908, null), false, null);
         c3.d(-328966, -328966);
         final byte b3 = 2;
-        c3.setOnClickListener(new View.OnClickListener() { // from class: pua
+        c3.setOnClickListener(new View.OnClickListener() { // from class: qua
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 byte b32 = b3;
-                ff8 ff8Var2 = ff8Var;
+                gf8 gf8Var2 = gf8Var;
                 switch (b32) {
                     case 0:
-                        PhotoViewer photoViewer = ff8Var2.a;
+                        PhotoViewer photoViewer = gf8Var2.a;
                         Drawable[] drawableArr = PhotoViewer.e9;
                         photoViewer.w(true, true, 0.2f);
                         break;
                     case 1:
-                        PhotoViewer photoViewer2 = ff8Var2.a;
+                        PhotoViewer photoViewer2 = gf8Var2.a;
                         Drawable[] drawableArr2 = PhotoViewer.e9;
                         photoViewer2.w(true, true, 0.5f);
                         break;
                     case 2:
-                        PhotoViewer photoViewer3 = ff8Var2.a;
+                        PhotoViewer photoViewer3 = gf8Var2.a;
                         Drawable[] drawableArr3 = PhotoViewer.e9;
                         photoViewer3.w(true, true, 1.0f);
                         break;
                     case 3:
-                        PhotoViewer photoViewer4 = ff8Var2.a;
+                        PhotoViewer photoViewer4 = gf8Var2.a;
                         Drawable[] drawableArr4 = PhotoViewer.e9;
                         photoViewer4.w(true, true, 1.5f);
                         break;
                     default:
-                        PhotoViewer photoViewer5 = ff8Var2.a;
+                        PhotoViewer photoViewer5 = gf8Var2.a;
                         Drawable[] drawableArr5 = PhotoViewer.e9;
                         photoViewer5.w(true, true, 2.0f);
                         break;
@@ -149,37 +149,37 @@ public final class kub extends LinearLayout {
             }
         });
         c3.setSelectorColor(268435455);
-        a8 c4 = r7.c(false, false, this, R.drawable.msg_speed_fast, of6.M0(2131744913, null), false, null);
+        a8 c4 = r7.c(false, false, this, R.drawable.msg_speed_fast, qf6.M0(2131744911, null), false, null);
         c4.d(-328966, -328966);
         final byte b4 = 3;
-        c4.setOnClickListener(new View.OnClickListener() { // from class: pua
+        c4.setOnClickListener(new View.OnClickListener() { // from class: qua
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 byte b32 = b4;
-                ff8 ff8Var2 = ff8Var;
+                gf8 gf8Var2 = gf8Var;
                 switch (b32) {
                     case 0:
-                        PhotoViewer photoViewer = ff8Var2.a;
+                        PhotoViewer photoViewer = gf8Var2.a;
                         Drawable[] drawableArr = PhotoViewer.e9;
                         photoViewer.w(true, true, 0.2f);
                         break;
                     case 1:
-                        PhotoViewer photoViewer2 = ff8Var2.a;
+                        PhotoViewer photoViewer2 = gf8Var2.a;
                         Drawable[] drawableArr2 = PhotoViewer.e9;
                         photoViewer2.w(true, true, 0.5f);
                         break;
                     case 2:
-                        PhotoViewer photoViewer3 = ff8Var2.a;
+                        PhotoViewer photoViewer3 = gf8Var2.a;
                         Drawable[] drawableArr3 = PhotoViewer.e9;
                         photoViewer3.w(true, true, 1.0f);
                         break;
                     case 3:
-                        PhotoViewer photoViewer4 = ff8Var2.a;
+                        PhotoViewer photoViewer4 = gf8Var2.a;
                         Drawable[] drawableArr4 = PhotoViewer.e9;
                         photoViewer4.w(true, true, 1.5f);
                         break;
                     default:
-                        PhotoViewer photoViewer5 = ff8Var2.a;
+                        PhotoViewer photoViewer5 = gf8Var2.a;
                         Drawable[] drawableArr5 = PhotoViewer.e9;
                         photoViewer5.w(true, true, 2.0f);
                         break;
@@ -187,37 +187,37 @@ public final class kub extends LinearLayout {
             }
         });
         c4.setSelectorColor(268435455);
-        a8 c5 = r7.c(false, false, this, R.drawable.msg_speed_superfast, of6.M0(2131744907, null), false, null);
+        a8 c5 = r7.c(false, false, this, R.drawable.msg_speed_superfast, qf6.M0(2131744905, null), false, null);
         c5.d(-328966, -328966);
         final byte b5 = 4;
-        c5.setOnClickListener(new View.OnClickListener() { // from class: pua
+        c5.setOnClickListener(new View.OnClickListener() { // from class: qua
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 byte b32 = b5;
-                ff8 ff8Var2 = ff8Var;
+                gf8 gf8Var2 = gf8Var;
                 switch (b32) {
                     case 0:
-                        PhotoViewer photoViewer = ff8Var2.a;
+                        PhotoViewer photoViewer = gf8Var2.a;
                         Drawable[] drawableArr = PhotoViewer.e9;
                         photoViewer.w(true, true, 0.2f);
                         break;
                     case 1:
-                        PhotoViewer photoViewer2 = ff8Var2.a;
+                        PhotoViewer photoViewer2 = gf8Var2.a;
                         Drawable[] drawableArr2 = PhotoViewer.e9;
                         photoViewer2.w(true, true, 0.5f);
                         break;
                     case 2:
-                        PhotoViewer photoViewer3 = ff8Var2.a;
+                        PhotoViewer photoViewer3 = gf8Var2.a;
                         Drawable[] drawableArr3 = PhotoViewer.e9;
                         photoViewer3.w(true, true, 1.0f);
                         break;
                     case 3:
-                        PhotoViewer photoViewer4 = ff8Var2.a;
+                        PhotoViewer photoViewer4 = gf8Var2.a;
                         Drawable[] drawableArr4 = PhotoViewer.e9;
                         photoViewer4.w(true, true, 1.5f);
                         break;
                     default:
-                        PhotoViewer photoViewer5 = ff8Var2.a;
+                        PhotoViewer photoViewer5 = gf8Var2.a;
                         Drawable[] drawableArr5 = PhotoViewer.e9;
                         photoViewer5.w(true, true, 2.0f);
                         break;
@@ -225,17 +225,17 @@ public final class kub extends LinearLayout {
             }
         });
         c5.setSelectorColor(268435455);
-        View rw8Var = new rw8(contextThemeWrapper, (byte) 9);
-        rw8Var.setMinimumWidth(ol.M(196.0f));
-        rw8Var.setBackgroundColor(-15198184);
-        addView(rw8Var);
-        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) rw8Var.getLayoutParams();
-        if (of6.a0) {
+        View sw8Var = new sw8(contextThemeWrapper, (byte) 9);
+        sw8Var.setMinimumWidth(pl.M(196.0f));
+        sw8Var.setBackgroundColor(-15198184);
+        addView(sw8Var);
+        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) sw8Var.getLayoutParams();
+        if (qf6.a0) {
             layoutParams.gravity = 5;
         }
         layoutParams.width = -1;
-        layoutParams.height = ol.M(8.0f);
-        rw8Var.setLayoutParams(layoutParams);
+        layoutParams.height = pl.M(8.0f);
+        sw8Var.setLayoutParams(layoutParams);
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -259,11 +259,11 @@ public final class kub extends LinearLayout {
             case 11:
                 int width = getWidth() / 2;
                 int height = getHeight() / 2;
-                jqc jqcVar = (jqc) this.b;
-                Camera camera = jqcVar.M;
+                kqc kqcVar = (kqc) this.b;
+                Camera camera = kqcVar.M;
                 camera.save();
                 camera.rotateY(7.0f);
-                Matrix matrix = jqcVar.N;
+                Matrix matrix = kqcVar.N;
                 camera.getMatrix(matrix);
                 camera.restore();
                 float f2 = -width;
@@ -279,7 +279,7 @@ public final class kub extends LinearLayout {
                 canvas.restore();
                 camera.save();
                 camera.rotateY(-7.0f);
-                Matrix matrix2 = jqcVar.O;
+                Matrix matrix2 = kqcVar.O;
                 camera.getMatrix(matrix2);
                 camera.restore();
                 matrix2.preTranslate(f2, f3);
@@ -291,26 +291,26 @@ public final class kub extends LinearLayout {
                 canvas.restore();
                 break;
             case 12:
-                k49 k49Var = (k49) this.b;
-                kub kubVar = k49Var.c;
-                int i = k49Var.e;
+                l49 l49Var = (l49) this.b;
+                kub kubVar = l49Var.c;
+                int i = l49Var.e;
                 if (i >= 0 && i < kubVar.getChildCount()) {
                     float width2 = (r2.getWidth() / 2.0f) + r2.getLeft();
-                    if (kubVar.getChildAt(k49Var.e).getWidth() != 0) {
-                        if (Float.isNaN(k49Var.f)) {
-                            k49Var.f = width2;
+                    if (kubVar.getChildAt(l49Var.e).getWidth() != 0) {
+                        if (Float.isNaN(l49Var.f)) {
+                            l49Var.f = width2;
                         } else {
-                            float f6 = k49Var.f;
+                            float f6 = l49Var.f;
                             if (f6 != width2) {
                                 float f7 = width2 - f6;
                                 if (Math.abs(f7) >= 0.5f) {
-                                    width2 = (f7 * 0.3f) + k49Var.f;
+                                    width2 = (f7 * 0.3f) + l49Var.f;
                                 }
-                                k49Var.f = width2;
+                                l49Var.f = width2;
                                 kubVar.invalidate();
                             }
                         }
-                        canvas.drawCircle(k49Var.f, kubVar.getHeight() / 2.0f, (k49Var.getHeight() - ol.M(6.0f)) / 2.0f, k49Var.d);
+                        canvas.drawCircle(l49Var.f, kubVar.getHeight() / 2.0f, (l49Var.getHeight() - pl.M(6.0f)) / 2.0f, l49Var.d);
                     }
                 }
                 super.dispatchDraw(canvas);
@@ -363,10 +363,10 @@ public final class kub extends LinearLayout {
                         if (scrollSlidingTextTabStrip.n == indexOfChild) {
                             scrollSlidingTextTabStrip.invalidate();
                         }
-                        if (motionEvent.getX() < ol.M(16.0f)) {
-                            scrollSlidingTextTabStrip.scrollBy(-ol.M(1.0f), 0);
-                        } else if (motionEvent.getX() >= getWidth() - ol.M(16.0f)) {
-                            scrollSlidingTextTabStrip.scrollBy(ol.M(1.0f), 0);
+                        if (motionEvent.getX() < pl.M(16.0f)) {
+                            scrollSlidingTextTabStrip.scrollBy(-pl.M(1.0f), 0);
+                        } else if (motionEvent.getX() >= getWidth() - pl.M(16.0f)) {
+                            scrollSlidingTextTabStrip.scrollBy(pl.M(1.0f), 0);
                         }
                         float width = (scrollSlidingTextTabStrip.d0.getWidth() / 2.0f) + scrollSlidingTextTabStrip.d0.getX();
                         int width2 = scrollSlidingTextTabStrip.d0.getWidth();
@@ -387,15 +387,15 @@ public final class kub extends LinearLayout {
                             }
                         }
                         if (i != indexOfChild) {
-                            k0a k0aVar = scrollSlidingTextTabStrip.b;
+                            l0a l0aVar = scrollSlidingTextTabStrip.b;
                             sparseIntArray.get(i);
-                            k0aVar.getClass();
+                            l0aVar.getClass();
                         }
                     }
                 } else if (motionEvent.getAction() == 1) {
                     View view3 = scrollSlidingTextTabStrip.d0;
                     if (view3 != null) {
-                        view3.animate().translationX(0.0f).translationY(0.0f).setDuration(320L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: i0a
+                        view3.animate().translationX(0.0f).translationY(0.0f).setDuration(320L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: j0a
                             public final /* synthetic */ kub b;
 
                             {
@@ -417,13 +417,13 @@ public final class kub extends LinearLayout {
                                         break;
                                 }
                             }
-                        }).setInterpolator(j63.h).start();
+                        }).setInterpolator(k63.h).start();
                     }
                     scrollSlidingTextTabStrip.d0 = null;
                 } else if (motionEvent.getAction() == 3) {
                     View view4 = scrollSlidingTextTabStrip.d0;
                     if (view4 != null) {
-                        view4.animate().translationX(0.0f).translationY(0.0f).setDuration(320L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: i0a
+                        view4.animate().translationX(0.0f).translationY(0.0f).setDuration(320L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: j0a
                             public final /* synthetic */ kub b;
 
                             {
@@ -445,7 +445,7 @@ public final class kub extends LinearLayout {
                                         break;
                                 }
                             }
-                        }).setInterpolator(j63.h).start();
+                        }).setInterpolator(k63.h).start();
                     }
                     scrollSlidingTextTabStrip.d0 = null;
                 }
@@ -454,12 +454,12 @@ public final class kub extends LinearLayout {
             default:
                 return super.dispatchTouchEvent(motionEvent);
             case 18:
-                if (((l0b) this.b).b0.c(0)) {
+                if (((m0b) this.b).b0.c(0)) {
                     return super.dispatchTouchEvent(motionEvent);
                 }
                 return false;
             case 19:
-                if (((e5b) this.b).u0) {
+                if (((f5b) this.b).u0) {
                     return super.dispatchTouchEvent(motionEvent);
                 }
                 return false;
@@ -493,31 +493,31 @@ public final class kub extends LinearLayout {
                 }
                 return false;
             case 2:
-                if (view != ((lc0) this.b).a) {
+                if (view != ((mc0) this.b).a) {
                     return super.drawChild(canvas, view, j);
                 }
                 return true;
             case 8:
                 boolean drawChild = super.drawChild(canvas, view, j);
-                rg5 rg5Var = (rg5) this.b;
-                if (view == rg5Var.b && rg5Var.y != null) {
-                    int measuredHeight = rg5Var.s.getMeasuredHeight();
-                    rg5Var.y.setBounds(0, measuredHeight, getMeasuredWidth(), rg5Var.y.getIntrinsicHeight() + measuredHeight);
-                    rg5Var.y.draw(canvas);
+                tg5 tg5Var = (tg5) this.b;
+                if (view == tg5Var.b && tg5Var.y != null) {
+                    int measuredHeight = tg5Var.s.getMeasuredHeight();
+                    tg5Var.y.setBounds(0, measuredHeight, getMeasuredWidth(), tg5Var.y.getIntrinsicHeight() + measuredHeight);
+                    tg5Var.y.draw(canvas);
                 }
                 return drawChild;
             case 10:
-                pq8 pq8Var = (pq8) ((ly0) this.b).d;
-                if (view == pq8Var.i2 && pq8Var.y2) {
+                qq8 qq8Var = (qq8) ((my0) this.b).d;
+                if (view == qq8Var.i2 && qq8Var.y2) {
                     return true;
                 }
                 return super.drawChild(canvas, view, j);
             case 15:
-                g0a g0aVar = (g0a) this.b;
-                if (view instanceof o9b) {
-                    ((o9b) view).a(g0aVar.j0);
+                h0a h0aVar = (h0a) this.b;
+                if (view instanceof p9b) {
+                    ((p9b) view).a(h0aVar.j0);
                 }
-                if (view != g0aVar.s) {
+                if (view != h0aVar.s) {
                     return super.drawChild(canvas, view, j);
                 }
                 return true;
@@ -533,11 +533,11 @@ public final class kub extends LinearLayout {
                 super.invalidate();
                 int i = 0;
                 while (true) {
-                    ec2[] ec2VarArr = (ec2[]) this.b;
-                    if (i >= ec2VarArr.length) {
+                    fc2[] fc2VarArr = (fc2[]) this.b;
+                    if (i >= fc2VarArr.length) {
                         break;
                     } else {
-                        ec2VarArr[i].invalidate();
+                        fc2VarArr[i].invalidate();
                         i++;
                     }
                 }
@@ -552,7 +552,7 @@ public final class kub extends LinearLayout {
         switch (this.a) {
             case 25:
                 super.onAttachedToWindow();
-                getViewTreeObserver().addOnPreDrawListener(((y0d) this.b).T);
+                getViewTreeObserver().addOnPreDrawListener(((z0d) this.b).T);
                 break;
             default:
                 super.onAttachedToWindow();
@@ -564,7 +564,7 @@ public final class kub extends LinearLayout {
     public final void onDetachedFromWindow() {
         switch (this.a) {
             case 25:
-                getViewTreeObserver().removeOnPreDrawListener(((y0d) this.b).T);
+                getViewTreeObserver().removeOnPreDrawListener(((z0d) this.b).T);
                 super.onDetachedFromWindow();
                 break;
             default:
@@ -578,7 +578,7 @@ public final class kub extends LinearLayout {
         switch (this.a) {
             case 23:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setVisibleToUser(((pqc) this.b).B0);
+                accessibilityNodeInfo.setVisibleToUser(((qqc) this.b).B0);
                 break;
             default:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
@@ -590,7 +590,7 @@ public final class kub extends LinearLayout {
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         switch (this.a) {
             case 6:
-                return ((bp4) this.b).d();
+                return ((dp4) this.b).d();
             default:
                 return super.onInterceptTouchEvent(motionEvent);
         }
@@ -608,14 +608,14 @@ public final class kub extends LinearLayout {
                 int i5 = (i4 - i2) / 2;
                 for (int i6 = 0; i6 < getChildCount(); i6++) {
                     View childAt = getChildAt(i6);
-                    if (childAt != ((z04) this.b).s.F && childAt != null) {
+                    if (childAt != ((a14) this.b).s.F && childAt != null) {
                         childAt.layout(paddingLeft, i5 - (childAt.getMeasuredHeight() / 2), childAt.getMeasuredWidth() + paddingLeft, (childAt.getMeasuredHeight() / 2) + i5);
-                        paddingLeft = cn9.w(2.0f, childAt.getMeasuredWidth(), paddingLeft);
+                        paddingLeft = ep9.v(2.0f, childAt.getMeasuredWidth(), paddingLeft);
                     }
                 }
                 break;
             case 7:
-                ((it4) this.b).c.a(getMeasuredWidth());
+                ((kt4) this.b).c.a(getMeasuredWidth());
                 super.onLayout(z, i, i2, i3, i4);
                 break;
             case 16:
@@ -641,7 +641,7 @@ public final class kub extends LinearLayout {
         int i4 = 0;
         switch (this.a) {
             case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(123.0f), TLObject.FLAG_30));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(123.0f), TLObject.FLAG_30));
                 break;
             case 1:
                 ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.b;
@@ -668,7 +668,7 @@ public final class kub extends LinearLayout {
                                     i7 = Math.max(((Integer) tag).intValue(), childAt.getMeasuredWidth());
                                     int measuredHeight = childAt.getMeasuredHeight();
                                     actionBarPopupWindow$ActionBarPopupWindowLayout.F = measuredHeight;
-                                    actionBarPopupWindow$ActionBarPopupWindowLayout.G = ol.M(6.0f) + measuredHeight;
+                                    actionBarPopupWindow$ActionBarPopupWindowLayout.G = pl.M(6.0f) + measuredHeight;
                                 } else if (tag2 == null) {
                                     i6 = Math.max(i6, childAt.getMeasuredWidth());
                                 }
@@ -692,12 +692,12 @@ public final class kub extends LinearLayout {
                 super.onMeasure(i, i2);
                 break;
             case 5:
-                super.onMeasure(Math.max(View.MeasureSpec.getSize(i), View.MeasureSpec.makeMeasureSpec(ol.M(((z04) this.b).b.getChildCount() << 5), TLObject.FLAG_30)), i3);
+                super.onMeasure(Math.max(View.MeasureSpec.getSize(i), View.MeasureSpec.makeMeasureSpec(pl.M(((a14) this.b).b.getChildCount() << 5), TLObject.FLAG_30)), i3);
                 break;
             case 6:
                 int i8 = i;
-                bp4 bp4Var = (bp4) this.b;
-                if (bp4Var.d() && (size = bp4Var.J) != null) {
+                dp4 dp4Var = (dp4) this.b;
+                if (dp4Var.d() && (size = dp4Var.J) != null) {
                     i8 = View.MeasureSpec.makeMeasureSpec(size.getWidth(), TLObject.FLAG_30);
                 }
                 super.onMeasure(i8, i3);
@@ -713,9 +713,9 @@ public final class kub extends LinearLayout {
                 int size3 = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
                 int size4 = View.MeasureSpec.getSize(i3);
                 if (i9 != 0) {
-                    int min = Math.min(ol.M(56.0f), size3 / i9);
+                    int min = Math.min(pl.M(56.0f), size3 / i9);
                     if (((PhotoViewer) this.b).k1.getVisibility() == 0) {
-                        int max = Math.max(0, (min - ol.M(((PhotoViewer) this.b).e8 < 2 ? 48 : 64)) / 2);
+                        int max = Math.max(0, (min - pl.M(((PhotoViewer) this.b).e8 < 2 ? 48 : 64)) / 2);
                         ((PhotoViewer) this.b).k1.setPadding(max, 0, max, 0);
                     }
                     while (i4 < childCount2) {
@@ -734,26 +734,26 @@ public final class kub extends LinearLayout {
             case 13:
                 int size5 = View.MeasureSpec.getSize(i);
                 int paddingRight = getPaddingRight() + getPaddingLeft();
-                gm9 gm9Var = (gm9) this.b;
-                LinearLayout linearLayout = gm9Var.n0;
+                hm9 hm9Var = (hm9) this.b;
+                LinearLayout linearLayout = hm9Var.n0;
                 if (linearLayout != null) {
-                    linearLayout.measure(View.MeasureSpec.makeMeasureSpec(size5, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(ol.M(44.0f), TLObject.FLAG_30));
-                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) gm9Var.n0.getLayoutParams();
-                    paddingRight += gm9Var.n0.getMeasuredWidth() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin;
+                    linearLayout.measure(View.MeasureSpec.makeMeasureSpec(size5, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(44.0f), TLObject.FLAG_30));
+                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) hm9Var.n0.getLayoutParams();
+                    paddingRight += hm9Var.n0.getMeasuredWidth() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin;
                 }
-                LinearLayout linearLayout2 = gm9Var.o0;
+                LinearLayout linearLayout2 = hm9Var.o0;
                 if (linearLayout2 != null) {
-                    linearLayout2.measure(View.MeasureSpec.makeMeasureSpec(size5, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(ol.M(44.0f), TLObject.FLAG_30));
-                    ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) gm9Var.o0.getLayoutParams();
-                    paddingRight += gm9Var.o0.getMeasuredWidth() + marginLayoutParams2.leftMargin + marginLayoutParams2.rightMargin;
+                    linearLayout2.measure(View.MeasureSpec.makeMeasureSpec(size5, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(44.0f), TLObject.FLAG_30));
+                    ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) hm9Var.o0.getLayoutParams();
+                    paddingRight += hm9Var.o0.getMeasuredWidth() + marginLayoutParams2.leftMargin + marginLayoutParams2.rightMargin;
                 }
-                LinearLayout linearLayout3 = gm9Var.p0;
+                LinearLayout linearLayout3 = hm9Var.p0;
                 if (linearLayout3 != null) {
-                    linearLayout3.measure(View.MeasureSpec.makeMeasureSpec(size5, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(ol.M(44.0f), TLObject.FLAG_30));
-                    ViewGroup.MarginLayoutParams marginLayoutParams3 = (ViewGroup.MarginLayoutParams) gm9Var.p0.getLayoutParams();
-                    paddingRight += gm9Var.p0.getMeasuredWidth() + marginLayoutParams3.leftMargin + marginLayoutParams3.rightMargin;
+                    linearLayout3.measure(View.MeasureSpec.makeMeasureSpec(size5, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(44.0f), TLObject.FLAG_30));
+                    ViewGroup.MarginLayoutParams marginLayoutParams3 = (ViewGroup.MarginLayoutParams) hm9Var.p0.getLayoutParams();
+                    paddingRight += hm9Var.p0.getMeasuredWidth() + marginLayoutParams3.leftMargin + marginLayoutParams3.rightMargin;
                 }
-                gm9Var.l0 = Math.max(0, size5 - paddingRight);
+                hm9Var.l0 = Math.max(0, size5 - paddingRight);
                 super.onMeasure(i, i2);
                 break;
             case 14:
@@ -764,17 +764,17 @@ public final class kub extends LinearLayout {
                 LinearLayout linearLayout5 = co9Var.N;
                 LinearLayout linearLayout6 = co9Var.M;
                 if (linearLayout6 != null) {
-                    linearLayout6.measure(View.MeasureSpec.makeMeasureSpec(size6, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(ol.M(44.0f), TLObject.FLAG_30));
+                    linearLayout6.measure(View.MeasureSpec.makeMeasureSpec(size6, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(44.0f), TLObject.FLAG_30));
                     ViewGroup.MarginLayoutParams marginLayoutParams4 = (ViewGroup.MarginLayoutParams) linearLayout6.getLayoutParams();
                     paddingRight2 += linearLayout6.getMeasuredWidth() + marginLayoutParams4.leftMargin + marginLayoutParams4.rightMargin;
                 }
                 if (linearLayout5 != null) {
-                    linearLayout5.measure(View.MeasureSpec.makeMeasureSpec(size6, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(ol.M(44.0f), TLObject.FLAG_30));
+                    linearLayout5.measure(View.MeasureSpec.makeMeasureSpec(size6, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(44.0f), TLObject.FLAG_30));
                     ViewGroup.MarginLayoutParams marginLayoutParams5 = (ViewGroup.MarginLayoutParams) linearLayout5.getLayoutParams();
                     paddingRight2 += linearLayout5.getMeasuredWidth() + marginLayoutParams5.leftMargin + marginLayoutParams5.rightMargin;
                 }
                 if (linearLayout4 != null) {
-                    linearLayout4.measure(View.MeasureSpec.makeMeasureSpec(size6, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(ol.M(44.0f), TLObject.FLAG_30));
+                    linearLayout4.measure(View.MeasureSpec.makeMeasureSpec(size6, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(44.0f), TLObject.FLAG_30));
                     ViewGroup.MarginLayoutParams marginLayoutParams6 = (ViewGroup.MarginLayoutParams) linearLayout4.getLayoutParams();
                     paddingRight2 += linearLayout4.getMeasuredWidth() + marginLayoutParams6.leftMargin + marginLayoutParams6.rightMargin;
                 }
@@ -783,27 +783,27 @@ public final class kub extends LinearLayout {
                 break;
             case 21:
                 super.onMeasure(i, i2);
-                if (of6.a0) {
-                    ((l9c) this.b).c.setPivotX(getMeasuredWidth());
+                if (qf6.a0) {
+                    ((m9c) this.b).c.setPivotX(getMeasuredWidth());
                     break;
                 }
                 break;
             case 22:
                 super.onMeasure(i, i2);
-                odc odcVar = (odc) this.b;
-                ViewGroup.MarginLayoutParams marginLayoutParams7 = (ViewGroup.MarginLayoutParams) odcVar.c.getLayoutParams();
-                int M = ol.M(8.0f) + (odcVar.a.getVisibility() == 8 ? ol.m : 0);
-                if (odcVar.P == 2 && ol.N1()) {
-                    Point point = ol.q;
+                pdc pdcVar = (pdc) this.b;
+                ViewGroup.MarginLayoutParams marginLayoutParams7 = (ViewGroup.MarginLayoutParams) pdcVar.c.getLayoutParams();
+                int M = pl.M(8.0f) + (pdcVar.a.getVisibility() == 8 ? pl.m : 0);
+                if (pdcVar.P == 2 && pl.O1()) {
+                    Point point = pl.q;
                     if (point.x <= point.y) {
-                        i4 = ol.M(32.0f);
+                        i4 = pl.M(32.0f);
                     }
                 }
                 marginLayoutParams7.topMargin = M + i4;
                 break;
             case 24:
                 super.onMeasure(i, i2);
-                setMeasuredDimension(getMeasuredWidth(), Math.round((1.0f - ((xwc) this.b).I0) * getMeasuredHeight()));
+                setMeasuredDimension(getMeasuredWidth(), Math.round((1.0f - ((ywc) this.b).I0) * getMeasuredHeight()));
                 break;
             case 25:
                 super.onMeasure(i, 0);
@@ -831,15 +831,15 @@ public final class kub extends LinearLayout {
     public final void setVisibility(int i) {
         switch (this.a) {
             case 20:
-                s8b s8bVar = (s8b) this.b;
-                af0 af0Var = s8bVar.b;
+                t8b t8bVar = (t8b) this.b;
+                bf0 bf0Var = t8bVar.b;
                 if (getVisibility() == 8 && i == 0) {
-                    s8bVar.c();
-                    if (fc6.e(3)) {
-                        af0Var.getImageReceiver().w0(false);
+                    t8bVar.c();
+                    if (hc6.e(3)) {
+                        bf0Var.getImageReceiver().w0(false);
                     }
                 } else if (i == 8) {
-                    af0Var.getImageReceiver().f();
+                    bf0Var.getImageReceiver().f();
                 }
                 super.setVisibility(i);
                 break;

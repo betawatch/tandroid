@@ -1,23 +1,25 @@
 // default package
 
-import j$.util.DesugarTimeZone;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
+import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class p06 implements yic {
-    public static final SimpleDateFormat a;
+public final /* synthetic */ class p06 implements xv7 {
+    public final /* synthetic */ byte a;
 
-    static {
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
-        a = simpleDateFormat;
-        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
-    }
-
-    @Override // o54
+    @Override // p54
     public final void a(Object obj, Object obj2) {
-        ((zic) obj2).b(a.format((Date) obj));
+        switch (this.a) {
+            case 0:
+                throw new s54("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                yv7 yv7Var = (yv7) obj2;
+                yv7Var.a(a29.f, entry.getKey());
+                yv7Var.a(a29.g, entry.getValue());
+                return;
+            default:
+                throw new s54("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
+        }
     }
 }

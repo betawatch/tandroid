@@ -4,18 +4,18 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.ShortBuffer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class AudioBufferConverter {
     private static final int BYTES_PER_SHORT = 2;
     private static final String TAG = "AudioBufferConverter";
-    private final f40 mRemixer;
-    private final m40 mResampler;
+    private final g40 mRemixer;
+    private final n40 mResampler;
 
     public AudioBufferConverter() {
         byte b = 17;
-        this.mRemixer = new gl2(b);
-        this.mResampler = new jj5(b);
+        this.mRemixer = new hl2(b);
+        this.mResampler = new lj5(b);
     }
 
     private void checkChannels(int i, int i2) {
@@ -23,12 +23,12 @@ public class AudioBufferConverter {
             return;
         }
         if (i != 1 && i != 2) {
-            qkc.e(ig4.n(i, "Input channel count (", ") not supported."));
+            rkc.e(en4.n(i, "Input channel count (", ") not supported."));
         } else {
             if (i2 == 1 || i2 == 2) {
                 return;
             }
-            qkc.e(ig4.n(i2, "Output channel count (", ") not supported."));
+            rkc.e(en4.n(i2, "Output channel count (", ") not supported."));
         }
     }
 

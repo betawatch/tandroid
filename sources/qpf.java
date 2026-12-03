@@ -4,14 +4,14 @@ import android.content.Context;
 import java.lang.ref.WeakReference;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class qpf {
     public static WeakReference b;
-    public final id4 a;
+    public final jd4 a;
 
     public qpf(Context context) {
-        this.a = new id4(context, l4e.a, jo.g, new lpf((byte) 19));
+        this.a = new jd4(context, l4e.a, ko.g, new lpf((byte) 19));
     }
 
     public static synchronized qpf a(LaunchActivity launchActivity) {

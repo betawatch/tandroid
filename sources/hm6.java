@@ -1,36 +1,52 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.media.LoudnessCodecController;
+import android.media.MediaCodec;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class hm6 extends c4 {
-    public static final Parcelable.Creator<hm6> CREATOR = new yse((byte) 3);
-    public int a;
-    public String b;
-    public double c;
-    public String d;
-    public long e;
-    public int f;
+public final class hm6 {
+    public final HashSet a = new HashSet();
+    public LoudnessCodecController b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        int i2 = this.a;
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        v4f.l(parcel, 3, this.b);
-        double d = this.c;
-        v4f.q(parcel, 4, 8);
-        parcel.writeDouble(d);
-        v4f.l(parcel, 5, this.d);
-        long j = this.e;
-        v4f.q(parcel, 6, 8);
-        parcel.writeLong(j);
-        int i3 = this.f;
-        v4f.q(parcel, 7, 4);
-        parcel.writeInt(i3);
-        v4f.s(parcel, r);
+    public final void a(MediaCodec mediaCodec) {
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController == null || loudnessCodecController.addMediaCodec(mediaCodec)) {
+            v2f.p(this.a.add(mediaCodec));
+        }
+    }
+
+    public final void b() {
+        this.a.clear();
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null) {
+            loudnessCodecController.close();
+        }
+    }
+
+    public final void c(MediaCodec mediaCodec) {
+        LoudnessCodecController loudnessCodecController;
+        if (!this.a.remove(mediaCodec) || (loudnessCodecController = this.b) == null) {
+            return;
+        }
+        loudnessCodecController.removeMediaCodec(mediaCodec);
+    }
+
+    public final void d(int i) {
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null) {
+            loudnessCodecController.close();
+            this.b = null;
+        }
+        LoudnessCodecController create = LoudnessCodecController.create(i, oq3.a, new gm6());
+        this.b = create;
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            if (!create.addMediaCodec((MediaCodec) it.next())) {
+                it.remove();
+            }
+        }
     }
 }

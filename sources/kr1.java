@@ -1,197 +1,35 @@
 // default package
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.view.View;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class kr1 implements ac9 {
-    public final /* synthetic */ bw1 a;
+public final class kr1 extends m8 {
+    public final /* synthetic */ cw1 o;
 
-    public kr1(bw1 bw1Var) {
-        this.a = bw1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kr1(cw1 cw1Var, ir1 ir1Var) {
+        super(ir1Var, -2, -2);
+        this.o = cw1Var;
     }
 
-    @Override // ac9
-    public final void J(View view, float f, float f2) {
-        s87 messageObject;
-        boolean z;
-        TLRPC.ChatFull chatFull;
-        TLRPC.ChatFull chatFull2;
-        bw1 bw1Var = this.a;
-        if (bw1Var.getParentActivity() == null || bw1Var.y() || bw1Var.W7() || bw1Var.isInPreviewMode() || bw1Var.a8()) {
-            return;
-        }
-        if (view instanceof ld2) {
-            messageObject = ((ld2) view).getPrimaryMessageObject();
-        } else {
-            if (!(view instanceof em1)) {
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        cw1 cw1Var = this.o;
+        if (cw1Var.i9 == this) {
+            cw1Var.i9 = null;
+            cw1Var.n9 = null;
+            cw1Var.m9 = null;
+            cw1Var.C0.R = true;
+            if (cw1Var.j9) {
+                cw1Var.y6(false, true, 0.0f);
+            } else {
+                cw1Var.j9 = true;
+            }
+            os1 os1Var = cw1Var.a0;
+            if (os1Var == null || os1Var.getEditField() == null) {
                 return;
             }
-            messageObject = ((em1) view).getMessageObject();
-            if (messageObject.l0) {
-                return;
-            }
-        }
-        s87 s87Var = messageObject;
-        if ((s87Var.k instanceof TLRPC.TL_message_secret) || !s87Var.z() || s87Var.g3() || s87Var.D == 27) {
-            return;
-        }
-        TLRPC.Chat chat = bw1Var.e;
-        if (chat == null || ne2.V(chat) || ne2.w(26, bw1Var.e)) {
-            aa9.b(false);
-            String S = bw1Var.getMediaDataController().S();
-            if (S.startsWith("animated_")) {
-                z = bw1Var.l6 >= 0;
-                if (!z && (chatFull2 = bw1Var.s8) != null) {
-                    z = ne2.w0(chatFull2, S);
-                }
-                if (z) {
-                    bw1Var.wb(view, s87Var, null, null, f, f2, ea9.b(S), true, false, false, false);
-                    return;
-                }
-                return;
-            }
-            TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) bw1Var.getMediaDataController().r.get(S);
-            if (tL_availableReaction == null || s87Var.q4()) {
-                return;
-            }
-            z = bw1Var.l6 >= 0;
-            if (!z && (chatFull = bw1Var.s8) != null) {
-                z = ne2.w0(chatFull, tL_availableReaction.reaction);
-            }
-            if (z) {
-                bw1Var.wb(view, s87Var, null, null, f, f2, ea9.c(tL_availableReaction), true, false, false, false);
-            }
-        }
-    }
-
-    @Override // ac9
-    public final boolean f0(View view) {
-        boolean z;
-        s87 messageObject;
-        a aVar;
-        TLRPC.ChatFull chatFull;
-        bw1 bw1Var = this.a;
-        if (!bw1Var.a8() && (!((z = view instanceof ld2)) || !((ld2) view).S2())) {
-            String S = bw1Var.getMediaDataController().S();
-            TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) bw1Var.getMediaDataController().r.get(S);
-            if (tL_availableReaction != null || (S != null && S.startsWith("animated_"))) {
-                boolean z2 = bw1Var.l6 >= 0;
-                if (!z2 && (chatFull = bw1Var.s8) != null) {
-                    if (tL_availableReaction != null) {
-                        S = tL_availableReaction.reaction;
-                    }
-                    z2 = ne2.w0(chatFull, S);
-                }
-                if (z2) {
-                    if (z) {
-                        messageObject = ((ld2) view).getPrimaryMessageObject();
-                    } else if (view instanceof em1) {
-                        messageObject = ((em1) view).getMessageObject();
-                    }
-                    if (messageObject != null && !messageObject.l0 && !messageObject.n4() && messageObject.z() && !messageObject.Y2()) {
-                        aVar = ((e) bw1Var).actionBar;
-                        if (!aVar.B() && !bw1Var.y() && !bw1Var.W7() && !messageObject.q4()) {
-                            return true;
-                        }
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override // ac9
-    public final void h(float f, float f2, int i, View view) {
-        boolean z;
-        a aVar;
-        ld2 ld2Var;
-        s87 messageObject;
-        s87 messageObject2;
-        int i2;
-        rtb rtbVar;
-        bw1 bw1Var = this.a;
-        z = ((e) bw1Var).inPreviewMode;
-        if (z) {
-            return;
-        }
-        bw1Var.R4 = true;
-        boolean z2 = view instanceof em1;
-        if (z2 && (messageObject2 = ((em1) view).getMessageObject()) != null) {
-            TLRPC.MessageAction messageAction = messageObject2.k.action;
-            if (messageAction instanceof TLRPC.TL_messageActionWalletTonConnectRequest) {
-                TLRPC.TL_messageActionWalletTonConnectRequest tL_messageActionWalletTonConnectRequest = (TLRPC.TL_messageActionWalletTonConnectRequest) messageAction;
-                if (tL_messageActionWalletTonConnectRequest.expires <= bw1Var.getConnectionsManager().getCurrentTime() || messageObject2.N3() || s87.B0(messageObject2.k) != 777000) {
-                    return;
-                }
-                Activity parentActivity = bw1Var.getParentActivity();
-                i2 = ((e) bw1Var).currentAccount;
-                long j = tL_messageActionWalletTonConnectRequest.session_id;
-                int e1 = messageObject2.e1();
-                rtbVar = ((e) bw1Var).resourceProvider;
-                r85.q(parentActivity, i2, j, e1, rtbVar, null);
-                return;
-            }
-        }
-        boolean z3 = false;
-        if (z2) {
-            em1 em1Var = (em1) view;
-            if (em1Var.getMessageObject().l0) {
-                if (bw1Var.ob) {
-                    return;
-                }
-                Bundle bundle = new Bundle();
-                int i3 = em1Var.getMessageObject().k.date;
-                bundle.putLong("dialog_id", bw1Var.l6);
-                bundle.putLong("topic_id", bw1Var.c());
-                bundle.putInt(TeXSymbolParser.TYPE_ATTR, 0);
-                j91 j91Var = new j91(0, i3, bundle);
-                j91Var.O = bw1Var;
-                bw1Var.presentFragment(j91Var);
-                return;
-            }
-            if (em1Var.getMessageObject() != null && (em1Var.getMessageObject().k.action instanceof TLRPC.TL_messageActionBoostApply)) {
-                bw1Var.getNotificationCenter().k(ds7.o3, Long.valueOf(bw1Var.l6));
-                return;
-            }
-        }
-        if (z2) {
-            em1 em1Var2 = (em1) view;
-            if (em1Var2.getMessageObject() != null && (em1Var2.getMessageObject().k.action instanceof TLRPC.TL_messageActionSetSameChatWallPaper)) {
-                ol.e3(new ge(this, em1Var2.getMessageObject().N1(), (byte) 15), 16L);
-                return;
-            }
-        }
-        aVar = ((e) bw1Var).actionBar;
-        if (aVar.B() || bw1Var.b8()) {
-            if (view instanceof ld2) {
-                qu1 qu1Var = bw1Var.w9;
-                ld2 ld2Var2 = (ld2) view;
-                if (qu1Var.y(ld2Var2.getMessageObject())) {
-                    return;
-                } else {
-                    z3 = !ld2Var2.E2(f);
-                }
-            }
-            bw1Var.Ra(view, f, f2, z3);
-            return;
-        }
-        if (!(view instanceof ld2) || (messageObject = (ld2Var = (ld2) view).getMessageObject()) == null || messageObject.D != 27) {
-            bw1Var.Y5(view, true, false, f, f2, true, false, false);
-            return;
-        }
-        messageObject.Y5();
-        messageObject.M1 = true;
-        ld2Var.J1();
-        view.requestLayout();
-        if (i >= 0) {
-            bw1Var.D0.g(i);
+            cw1Var.a0.getEditField().setAllowDrawCursor(true);
         }
     }
 }

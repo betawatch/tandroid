@@ -1,299 +1,198 @@
 // default package
 
-import android.media.SoundPool;
-import android.os.PowerManager;
-import android.os.SystemClock;
-import android.util.Pair;
-import android.util.SparseArray;
+import android.graphics.Bitmap;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.graphics.fonts.Font;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.PeerConnectionFactory;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class rt7 implements Runnable {
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rt7 implements nd, rf3, pra, qra, s08, jr5, bv7, lm0, lw7, NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable, hx4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ eu7 b;
 
-    public /* synthetic */ rt7(eu7 eu7Var, byte b) {
+    public /* synthetic */ rt7(byte b) {
         this.a = b;
-        this.b = eu7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        final byte b2 = 1;
-        boolean z = false;
-        boolean z2 = false;
-        eu7 eu7Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = eu7Var.a;
-                ArrayList arrayList2 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    s87 s87Var = (s87) arrayList.get(i);
-                    long B0 = s87.B0(s87Var.k);
-                    TLRPC.Message message = s87Var.k;
-                    if ((!message.mentioned || !(message.action instanceof TLRPC.TL_messageActionPinMessage)) && !uh3.B(B0) && (s87Var.k.peer_id.channel_id == 0 || s87Var.z4())) {
-                        arrayList2.add(0, s87Var);
-                    }
-                }
-                if (!arrayList2.isEmpty() && !ol.o2(false) && !lka.A) {
-                    ol.d3(new tt7(eu7Var, arrayList2, z2 ? 1 : 0));
-                    break;
-                }
-                break;
-            case 1:
-                int i2 = Calendar.getInstance().get(11);
-                if (i2 < 11 || i2 > 22) {
-                    eu7Var.R();
-                    break;
-                } else {
-                    eu7.m0.b(eu7Var.e0, null);
-                    eu7Var.Z(true);
-                    break;
-                }
-                break;
-            case 2:
-                eu7Var.z();
-                break;
-            case 3:
-                try {
-                    if (Math.abs(SystemClock.elapsedRealtime() - eu7Var.X) > 100) {
-                        eu7Var.X = SystemClock.elapsedRealtime();
-                        if (eu7Var.Y == null) {
-                            SoundPool soundPool = new SoundPool(3, 1, 0);
-                            eu7Var.Y = soundPool;
-                            final boolean z3 = z ? 1 : 0;
-                            soundPool.setOnLoadCompleteListener(new SoundPool.OnLoadCompleteListener() { // from class: au7
-                                @Override // android.media.SoundPool.OnLoadCompleteListener
-                                public final void onLoadComplete(SoundPool soundPool2, int i3, int i4) {
-                                    switch (z3) {
-                                        case 0:
-                                            if (i4 == 0) {
-                                                try {
-                                                    soundPool2.play(i3, 1.0f, 1.0f, 1, 0, 1.0f);
-                                                    break;
-                                                } catch (Exception e) {
-                                                    ue4.g(e, true);
-                                                    return;
-                                                }
-                                            }
-                                            break;
-                                        default:
-                                            if (i4 == 0) {
-                                                try {
-                                                    soundPool2.play(i3, 1.0f, 1.0f, 1, 0, 1.0f);
-                                                    break;
-                                                } catch (Exception e2) {
-                                                    ue4.g(e2, true);
-                                                }
-                                            }
-                                            break;
-                                    }
-                                }
-                            });
-                        }
-                        int i3 = eu7Var.a0;
-                        if (i3 == 0 && !eu7Var.c0) {
-                            eu7Var.c0 = true;
-                            i3 = eu7Var.Y.load(a.b, R.raw.sound_out, 1);
-                            eu7Var.a0 = i3;
-                        }
-                        int i4 = i3;
-                        if (i4 != 0) {
-                            try {
-                                eu7Var.Y.play(i4, 1.0f, 1.0f, 1, 0, 1.0f);
-                                break;
-                            } catch (Exception e) {
-                                ue4.g(e, true);
-                                return;
-                            }
-                        }
-                    }
-                } catch (Exception e2) {
-                    ue4.g(e2, true);
-                    return;
-                }
-                break;
-            case 4:
-                eu7Var.Z(false);
-                break;
+    public static /* bridge */ /* synthetic */ Font f(Object obj) {
+        return (Font) obj;
+    }
+
+    @Override // jr5
+    public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        l79 y;
+        if (!z || z2 || (y = imageReceiver.y()) == null) {
+            return;
+        }
+        y.start();
+    }
+
+    @Override // s08
+    public final Typeface a() {
+        switch (this.a) {
+            case 11:
+                return pl.p1("fonts/rmedium.ttf");
+            case 12:
+                return pl.p1("fonts/rmediumitalic.ttf");
+            case 13:
+                return Typeface.create("serif", 1);
+            case 14:
+                return pl.p1("fonts/rcondensedbold.ttf");
+            case 15:
+                return pl.p1("fonts/rmono.ttf");
+            default:
+                return pl.p1("fonts/mw_bold.ttf");
+        }
+    }
+
+    @Override // hx4
+    public final void b(Object obj, fx4 fx4Var, int[] iArr) {
+        wc8 wc8Var = (wc8) obj;
+        rp rpVar = wc8Var.e;
+        if (rpVar.q(fx4Var, new sc8(wc8Var, (byte) 1)) || wc8Var.d == null) {
+            byte b = wc8Var.E;
+            wc8Var.d = (b == 1 || b == 2 || b == 10 || !wc8Var.F) ? (ArrayList) rpVar.e : (ArrayList) rpVar.d;
+            FrameLayout frameLayout = wc8Var.w;
+            if (frameLayout != null) {
+                frameLayout.setVisibility(8);
+            }
+            mc9 mc9Var = wc8Var.r;
+            if (mc9Var != null && mc9Var.getEmptyView() == null) {
+                wc8Var.r.setEmptyView(wc8Var.x);
+            }
+            q30 q30Var = wc8Var.s;
+            if (q30Var != null) {
+                q30Var.f();
+            }
+            wc8Var.h = false;
+        }
+    }
+
+    @Override // bv7
+    public final String c(int i) {
+        return i == 0 ? qf6.M0(2131753784, null) : i == 1 ? qf6.a0("AutoLockInTime", null, 2131753783, qf6.G(1, "Minutes", new Object[0])) : i == 2 ? qf6.a0("AutoLockInTime", null, 2131753783, qf6.G(5, "Minutes", new Object[0])) : i == 3 ? qf6.a0("AutoLockInTime", null, 2131753783, qf6.G(1, "Hours", new Object[0])) : i == 4 ? qf6.a0("AutoLockInTime", null, 2131753783, qf6.G(5, "Hours", new Object[0])) : "";
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Long lambda$getNativePeerConnectionFactory$13;
+        lambda$getNativePeerConnectionFactory$13 = PeerConnectionFactory.lambda$getNativePeerConnectionFactory$13(j);
+        return lambda$getNativePeerConnectionFactory$13;
+    }
+
+    @Override // qra
+    public final void d(Object obj, float f) {
+        iz7 iz7Var = (iz7) obj;
+        switch (this.a) {
             case 5:
-                eu7Var.getClass();
-                if (Math.abs(SystemClock.elapsedRealtime()) > 500) {
-                    try {
-                        if (eu7Var.Y == null) {
-                            SoundPool soundPool2 = new SoundPool(3, 1, 0);
-                            eu7Var.Y = soundPool2;
-                            soundPool2.setOnLoadCompleteListener(new SoundPool.OnLoadCompleteListener() { // from class: au7
-                                @Override // android.media.SoundPool.OnLoadCompleteListener
-                                public final void onLoadComplete(SoundPool soundPool22, int i32, int i42) {
-                                    switch (b2) {
-                                        case 0:
-                                            if (i42 == 0) {
-                                                try {
-                                                    soundPool22.play(i32, 1.0f, 1.0f, 1, 0, 1.0f);
-                                                    break;
-                                                } catch (Exception e3) {
-                                                    ue4.g(e3, true);
-                                                    return;
-                                                }
-                                            }
-                                            break;
-                                        default:
-                                            if (i42 == 0) {
-                                                try {
-                                                    soundPool22.play(i32, 1.0f, 1.0f, 1, 0, 1.0f);
-                                                    break;
-                                                } catch (Exception e22) {
-                                                    ue4.g(e22, true);
-                                                }
-                                            }
-                                            break;
-                                    }
-                                }
-                            });
-                        }
-                        int i5 = eu7Var.Z;
-                        if (i5 == 0 && !eu7Var.b0) {
-                            eu7Var.b0 = true;
-                            i5 = eu7Var.Y.load(a.b, R.raw.sound_in, 1);
-                            eu7Var.Z = i5;
-                        }
-                        int i6 = i5;
-                        if (i6 != 0) {
-                            try {
-                                eu7Var.Y.play(i6, 1.0f, 1.0f, 1, 0, 1.0f);
-                                break;
-                            } catch (Exception e3) {
-                                ue4.g(e3, true);
-                                return;
-                            }
-                        }
-                    } catch (Exception e4) {
-                        ue4.g(e4, true);
-                        return;
-                    }
+                iz7Var.f = f;
+                if (!iz7Var.E || iz7Var.G) {
+                    iz7Var.c.setStrokeWidth(pl.T1(iz7Var.w, iz7Var.x, f));
+                    iz7Var.f();
                 }
+                iz7Var.invalidate();
                 break;
             case 6:
-                zl6 zl6Var = eu7Var.c;
-                ArrayList arrayList3 = eu7Var.a;
-                int i7 = 0;
-                boolean z4 = false;
-                while (i7 < arrayList3.size()) {
-                    s87 s87Var2 = (s87) arrayList3.get(i7);
-                    if (s87Var2 != null && s87Var2.J) {
-                        arrayList3.remove(i7);
-                        i7--;
-                        SparseArray sparseArray = (SparseArray) zl6Var.f(s87.B0(s87Var2.k));
-                        if (sparseArray != null) {
-                            sparseArray.remove(s87Var2.e1());
-                            if (sparseArray.size() <= 0) {
-                                zl6Var.l(s87.B0(s87Var2.k));
-                            }
-                        }
-                        z4 = true;
-                    }
-                    i7++;
-                    z4 = z4;
-                }
-                oj7 messagesStorage = eu7Var.getMessagesStorage();
-                messagesStorage.a.c(new kh7(messagesStorage, (byte) 16));
-                if (z4) {
-                    eu7Var.Z(false);
-                    break;
-                }
+            default:
+                iz7Var.s = f;
+                iz7Var.f();
                 break;
             case 7:
-                eu7Var.A();
+                iz7Var.n = f;
+                if (!iz7Var.E || iz7Var.G) {
+                    iz7Var.f();
+                }
+                iz7Var.invalidate();
                 break;
-            case 8:
-                ArrayList arrayList4 = eu7Var.E;
-                boolean isEmpty = arrayList4.isEmpty();
-                arrayList4.clear();
-                eu7Var.F.b();
-                oj7 messagesStorage2 = eu7Var.getMessagesStorage();
-                messagesStorage2.a.c(new kh7(messagesStorage2, (byte) 15));
-                if (!isEmpty) {
-                    eu7Var.Z(false);
+        }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        switch (this.a) {
+            case 22:
+                PeerConnection.lambda$dispose$48(j);
+                break;
+            default:
+                PeerConnectionFactory.lambda$dispose$12(j);
+                break;
+        }
+    }
+
+    @Override // pra
+    public final float get(Object obj) {
+        iz7 iz7Var = (iz7) obj;
+        switch (this.a) {
+            case 4:
+                return iz7Var.f;
+            case 5:
+            default:
+                return iz7Var.s;
+            case 6:
+                return iz7Var.n;
+        }
+    }
+
+    @Override // lm0
+    public final int l(stb stbVar, boolean z) {
+        Bitmap bitmap = o49.a;
+        return (((int) en4.A(dod.b[3], 255.0f, 100.0f, 0.5f)) << 24) | 16777215;
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        switch (this.a) {
+            case 1:
+                qdVar.dismiss();
+                break;
+            case 2:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(new ywc());
                     break;
                 }
                 break;
-            case 9:
-                zl6 zl6Var2 = eu7Var.h;
-                eu7.m0.b(eu7Var.e0, null);
-                eu7Var.n.b();
-                for (int i8 = 0; i8 < zl6Var2.m(); i8++) {
-                    eu7.m0.b(((Integer) zl6Var2.n(i8)).intValue(), null);
-                }
-                zl6Var2.b();
+            case 26:
+                qdVar.dismiss();
                 break;
-            case 10:
-                eu7Var.S(eu7Var.t());
-                break;
-            case 11:
-                ArrayList arrayList5 = eu7Var.E;
-                long currentTimeMillis = System.currentTimeMillis();
-                int i9 = 0;
-                boolean z5 = false;
-                while (i9 < arrayList5.size()) {
-                    du7 du7Var = (du7) arrayList5.get(i9);
-                    Iterator it = du7Var.c.entrySet().iterator();
-                    while (it.hasNext()) {
-                        if (currentTimeMillis >= ((Long) ((Pair) ((Map.Entry) it.next()).getValue()).second).longValue()) {
-                            it.remove();
-                            z5 = true;
-                        }
-                    }
-                    if (z5) {
-                        if (du7Var.c.isEmpty()) {
-                            oj7 messagesStorage3 = eu7Var.getMessagesStorage();
-                            messagesStorage3.a.c(new qi7(messagesStorage3, du7Var.a, (byte) 2));
-                            arrayList5.remove(i9);
-                            i9--;
-                        } else {
-                            oj7 messagesStorage4 = eu7Var.getMessagesStorage();
-                            messagesStorage4.a.c(new vc7(messagesStorage4, du7Var, (byte) 25));
-                        }
-                    }
-                    i9++;
-                    z5 = z5;
-                }
-                if (z5) {
-                    eu7Var.Z(false);
-                }
-                eu7Var.d0();
-                break;
-            case 12:
-                PowerManager.WakeLock wakeLock = eu7Var.W;
-                ArrayList arrayList6 = eu7Var.b;
-                if (d21.a) {
-                    ue4.b("delay reached");
-                }
-                if (!arrayList6.isEmpty()) {
-                    eu7Var.Z(true);
-                    arrayList6.clear();
-                }
-                try {
-                    if (wakeLock.isHeld()) {
-                        wakeLock.release();
-                        break;
-                    }
-                } catch (Exception e5) {
-                    ue4.g(e5, true);
-                    return;
-                }
+            case 27:
+                qdVar.dismiss();
                 break;
             default:
-                eu7Var.getNotificationCenter().a(eu7Var, ds7.Y1);
+                Drawable[] drawableArr = PhotoViewer.e9;
                 break;
         }
+    }
+
+    @Override // lw7
+    public final d9d p0(View view, d9d d9dVar) {
+        return d9d.b;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        PeerConnectionFactory.lambda$stopAecDump$11(j);
+    }
+
+    @Override // rf3
+    public final void i(f29 f29Var) {
+    }
+
+    @Override // jr5
+    public final void w(ImageReceiver imageReceiver) {
+    }
+
+    @Override // jr5
+    public final void H(int i, Drawable drawable) {
     }
 }

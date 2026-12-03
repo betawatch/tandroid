@@ -7,7 +7,7 @@ import android.os.Handler;
 import java.lang.reflect.Method;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class m9 implements Runnable {
     public final /* synthetic */ byte a;
@@ -45,10 +45,10 @@ public final /* synthetic */ class m9 implements Runnable {
                                         } else {
                                             activity.recreate();
                                         }
-                                        handler.post(new ov4(application, o9Var, (byte) 2));
+                                        handler.post(new qv4(application, o9Var, (byte) 2));
                                         break;
                                     } catch (Throwable th) {
-                                        handler.post(new ov4(application, o9Var, (byte) 2));
+                                        handler.post(new qv4(application, o9Var, (byte) 2));
                                         throw th;
                                     }
                                 }
@@ -65,19 +65,19 @@ public final /* synthetic */ class m9 implements Runnable {
                 break;
             case 1:
                 int i2 = ChatActivityEnterView.Y7;
-                ol.L3(activity);
+                pl.M3(activity);
                 break;
             case 2:
-                k11.u(activity, "https://promote.telegram.org/guidelines");
+                l11.u(activity, "https://promote.telegram.org/guidelines");
                 break;
             case 3:
-                k11.u(activity, "https://promote.telegram.org/guidelines");
+                l11.u(activity, "https://promote.telegram.org/guidelines");
                 break;
             case 4:
-                k11.u(activity, "https://promote.telegram.org/guidelines");
+                l11.u(activity, "https://promote.telegram.org/guidelines");
                 break;
             default:
-                k11.u(activity, of6.M0(2131744609, null));
+                l11.u(activity, qf6.M0(2131744607, null));
                 break;
         }
     }

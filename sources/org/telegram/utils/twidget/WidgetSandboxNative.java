@@ -1,9 +1,10 @@
 package org.telegram.utils.twidget;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 final class WidgetSandboxNative {
     private static final boolean LOADED = load();
+    private static String loadError;
 
     private WidgetSandboxNative() {
     }
@@ -32,9 +33,17 @@ final class WidgetSandboxNative {
         try {
             System.loadLibrary("twidget");
             return true;
-        } catch (Throwable unused) {
+        } catch (Throwable th) {
+            loadError = String.valueOf(th);
             return false;
         }
+    }
+
+    public static String loadError() {
+        if (LOADED) {
+            return null;
+        }
+        return loadError;
     }
 
     public static native void prepare(byte[] bArr);

@@ -3,17 +3,17 @@
 import android.content.Context;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class za extends di2 {
+public final class za extends ei2 {
     public final /* synthetic */ byte d;
     public final /* synthetic */ ViewGroup e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public za(nw4 nw4Var, Context context, w73 w73Var) {
-        super(24, w73Var, context);
+    public za(pw4 pw4Var, Context context, x73 x73Var) {
+        super(24, x73Var, context);
         this.d = (byte) 2;
-        this.e = nw4Var;
+        this.e = pw4Var;
     }
 
     @Override // android.view.View
@@ -27,18 +27,18 @@ public final class za extends di2 {
                 break;
             case 1:
                 super.invalidate();
-                ((mh3) viewGroup).invalidate();
+                ((nh3) viewGroup).invalidate();
                 break;
             default:
                 super.invalidate();
-                ((nw4) viewGroup).invalidate();
+                ((pw4) viewGroup).invalidate();
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ za(ViewGroup viewGroup, Context context, rtb rtbVar, byte b) {
-        super(21, rtbVar, context);
+    public /* synthetic */ za(ViewGroup viewGroup, Context context, stb stbVar, byte b) {
+        super(21, stbVar, context);
         this.d = b;
         this.e = viewGroup;
     }

@@ -1,93 +1,122 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import android.content.Context;
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.voip.VoIPGroupNotification;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class of7 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final /* synthetic */ class of7 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    public /* synthetic */ of7(yg7 yg7Var, TLRPC.User user, long j, pic picVar, int i) {
-        this.d = yg7Var;
-        this.e = user;
-        this.b = j;
-        this.f = picVar;
-        this.c = i;
+    public /* synthetic */ of7(ah7 ah7Var, long j, int i, int i2, long j2, TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory, boolean z, no1 no1Var) {
+        this.h = ah7Var;
+        this.c = j;
+        this.b = i;
+        this.e = i2;
+        this.d = j2;
+        this.n = tL_messages_affectedHistory;
+        this.f = z;
+        this.r = no1Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x008b, code lost:
+    
+        if (0 == 0) goto L20;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
         byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
         switch (b) {
             case 0:
-                yg7 yg7Var = (yg7) obj3;
-                TLRPC.User user = (TLRPC.User) obj2;
-                pic picVar = (pic) obj;
-                ConcurrentHashMap concurrentHashMap = yg7Var.j1;
-                if (tL_error != null) {
-                    ol.d3(new hb7(yg7Var, user, (byte) 1));
-                    break;
-                } else {
-                    TLRPC.TL_users_userFull tL_users_userFull = (TLRPC.TL_users_userFull) tLObject;
-                    TLRPC.UserFull userFull = tL_users_userFull.full_user;
-                    int size = tL_users_userFull.users.size();
-                    int i = 0;
-                    while (true) {
-                        if (i < size) {
-                            TLRPC.User user2 = tL_users_userFull.users.get(i);
-                            if (user2 != null) {
-                                long j = user2.id;
-                                if (j == user.id && user2.bot && !user2.min) {
-                                    Integer num = (Integer) concurrentHashMap.get(Long.valueOf(j));
-                                    if (num == null || user2.bot_info_version > num.intValue()) {
-                                        concurrentHashMap.put(Long.valueOf(user2.id), Integer.valueOf(user2.bot_info_version));
-                                    }
-                                }
+                final ah7 ah7Var = (ah7) obj3;
+                final long j = this.c;
+                final int i = this.b;
+                final int i2 = this.e;
+                final TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) obj2;
+                final no1 no1Var = (no1) obj;
+                pj7 messagesStorage = ah7Var.getMessagesStorage();
+                messagesStorage.getClass();
+                final ArrayList arrayList = new ArrayList();
+                SQLiteCursor sQLiteCursor = null;
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = messagesStorage.b;
+                        Locale locale = Locale.US;
+                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT mid FROM messages_v2 WHERE uid = " + j + " AND date >= " + i + " AND date <= " + i2, new Object[0]);
+                        while (sQLiteCursor.next()) {
+                            try {
+                                arrayList.add(Integer.valueOf(sQLiteCursor.intValue(0)));
+                            } catch (Exception e) {
+                                messagesStorage.p(e, true);
                             }
-                            i++;
                         }
+                        sQLiteCursor.dispose();
+                    } catch (Throwable th) {
+                        if (0 != 0) {
+                            sQLiteCursor.dispose();
+                        }
+                        throw th;
                     }
-                    yg7Var.i4(tL_users_userFull.users, false);
-                    yg7Var.b4(tL_users_userFull.chats, false);
-                    TLRPC.UserFull userFull2 = tL_users_userFull.full_user;
-                    userFull2.user = yg7Var.X1(Long.valueOf(userFull2.id));
-                    yg7Var.getMessagesStorage().l2(userFull, false);
-                    yg7Var.O1().p0(this.b, userFull.stories);
-                    qg2 e = qg2.e(yg7Var.currentAccount);
-                    TLRPC.UserFull userFull3 = tL_users_userFull.full_user;
-                    e.p(userFull3.id, userFull3.wallpaper);
-                    if (picVar != null) {
-                        picVar.a(userFull);
-                    }
-                    ol.d3(new dt6(yg7Var, userFull, user, this.c, (byte) 1));
+                } catch (Exception e2) {
+                    messagesStorage.p(e2, true);
                     break;
                 }
-                break;
+                sQLiteCursor.dispose();
+                ah7Var.getMessagesStorage().Q0(j, arrayList, false, true, 0, 0);
+                ah7Var.getMessagesStorage().U1(j, 0L, arrayList, null);
+                final long j2 = this.d;
+                final boolean z = this.f;
+                pl.e3(new Runnable() { // from class: tf7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        ah7 ah7Var2 = ah7.this;
+                        es7 notificationCenter = ah7Var2.getNotificationCenter();
+                        long j3 = j2;
+                        notificationCenter.k(es7.v, arrayList, Long.valueOf(j3), Boolean.FALSE);
+                        int i3 = tL_messages_affectedHistory.offset;
+                        no1 no1Var2 = no1Var;
+                        if (i3 > 0) {
+                            ah7Var2.b0(j, j3, i, i2, z, no1Var2);
+                        } else {
+                            no1Var2.run();
+                        }
+                    }
+                });
+                return;
             default:
-                cy8 cy8Var = (cy8) obj3;
-                cy8Var.getClass();
-                ol.d3(new oe(cy8Var, tLObject, (oj7) obj2, this.b, this.c, (ArrayList) obj));
-                break;
+                VoIPGroupNotification.lambda$request$0((TLObject) obj3, this.b, this.c, this.d, this.e, this.f, (Context) obj2, (String) obj);
+                return;
         }
     }
 
-    public /* synthetic */ of7(cy8 cy8Var, oj7 oj7Var, long j, int i, ArrayList arrayList) {
-        this.d = cy8Var;
-        this.e = oj7Var;
-        this.b = j;
-        this.c = i;
-        this.f = arrayList;
+    public /* synthetic */ of7(TLObject tLObject, int i, long j, long j2, int i2, boolean z, Context context, String str) {
+        this.h = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = i2;
+        this.f = z;
+        this.n = context;
+        this.r = str;
     }
 }

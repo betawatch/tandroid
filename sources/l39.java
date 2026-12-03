@@ -2,55 +2,48 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class l39 extends c4 {
-    public static final Parcelable.Creator<l39> CREATOR = new ukd(2);
-    public final xle a;
-    public final String b;
-    public final String c;
-    public final String d;
+public final class l39 implements Parcelable {
 
-    public l39(String str, byte[] bArr, String str2, String str3) {
-        u2f.h(bArr);
-        this.a = xle.o(bArr.length, bArr);
-        u2f.h(str);
-        this.b = str;
-        this.c = str2;
-        u2f.h(str3);
-        this.d = str3;
-    }
+    /* JADX INFO: Fake field, exist only in values array */
+    l39 EF5;
+    public static final /* synthetic */ l39[] a = {new l39("PUBLIC_KEY", 0)};
+    public static final Parcelable.Creator<l39> CREATOR = new ukd(1);
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof l39)) {
-            return false;
+    public static l39 a(String str) {
+        for (l39 l39Var : values()) {
+            l39Var.getClass();
+            if (str.equals("public-key")) {
+                return l39Var;
+            }
         }
-        l39 l39Var = (l39) obj;
-        return p1f.a(this.a, l39Var.a) && p1f.a(this.b, l39Var.b) && p1f.a(this.c, l39Var.c) && p1f.a(this.d, l39Var.d);
+        throw new k39(en4.x("PublicKeyCredentialType ", str, " not supported"));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d});
+    public static l39 valueOf(String str) {
+        return (l39) Enum.valueOf(l39.class, str);
     }
 
+    public static l39[] values() {
+        return (l39[]) a.clone();
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
     public final String toString() {
-        StringBuilder p = np8.p("PublicKeyCredentialUserEntity{\n id=", kzd.b(this.a.p()), ", \n name='");
-        p.append(this.b);
-        p.append("', \n icon='");
-        p.append(this.c);
-        p.append("', \n displayName='");
-        return z00.k(p, this.d, "'}");
+        return "public-key";
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.c(parcel, 2, this.a.p());
-        v4f.l(parcel, 3, this.b);
-        v4f.l(parcel, 4, this.c);
-        v4f.l(parcel, 5, this.d);
-        v4f.s(parcel, r);
+        parcel.writeString("public-key");
     }
 }

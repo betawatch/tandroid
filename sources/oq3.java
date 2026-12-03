@@ -2,34 +2,35 @@
 
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class oq3 implements Executor {
-    public static final oq3 b = new oq3(0);
-    public static final /* synthetic */ oq3 c = new oq3(1);
-    public static final /* synthetic */ oq3 d = new oq3(2);
-    public static final /* synthetic */ oq3 e = new oq3(3);
-    public final /* synthetic */ byte a;
+    public static final oq3 a;
+    public static final /* synthetic */ oq3[] b;
 
-    public /* synthetic */ oq3(byte b2) {
-        this.a = b2;
+    static {
+        oq3 oq3Var = new oq3("INSTANCE", 0);
+        a = oq3Var;
+        b = new oq3[]{oq3Var};
+    }
+
+    public static oq3 valueOf(String str) {
+        return (oq3) Enum.valueOf(oq3.class, str);
+    }
+
+    public static oq3[] values() {
+        return (oq3[]) b.clone();
     }
 
     @Override // java.util.concurrent.Executor
     public final void execute(Runnable runnable) {
-        switch (this.a) {
-            case 0:
-                runnable.run();
-                break;
-            case 1:
-                runnable.run();
-                break;
-            case 2:
-                runnable.run();
-                break;
-            default:
-                runnable.run();
-                break;
-        }
+        runnable.run();
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

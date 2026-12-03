@@ -9,13 +9,13 @@ import java.util.ServiceConfigurationError;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class yae {
-    public static final zj2 a(aea aeaVar) {
-        aeaVar.getClass();
-        if (aeaVar instanceof bea) {
-            return a(((bea) aeaVar).a);
+    public static final ak2 a(bea beaVar) {
+        beaVar.getClass();
+        if (beaVar instanceof cea) {
+            return a(((cea) beaVar).a);
         }
         return null;
     }
@@ -27,7 +27,7 @@ public abstract class yae {
             str = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
         } else {
             if (!v8e.class.getPackage().equals(yae.class.getPackage())) {
-                nf6.i(v8e.class.getName());
+                pf6.i(v8e.class.getName());
                 return null;
             }
             str = v8e.class.getPackage().getName() + ".BlazeGenerated" + v8e.class.getSimpleName() + "Loader";
@@ -35,7 +35,7 @@ public abstract class yae {
         try {
             try {
                 try {
-                    wt2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
+                    zt2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
                     throw null;
                 } catch (IllegalAccessException e) {
                     throw new IllegalStateException(e);
@@ -70,13 +70,13 @@ public abstract class yae {
                 try {
                     return (v8e) v8e.class.getMethod("combine", Collection.class).invoke(null, arrayList);
                 } catch (IllegalAccessException e6) {
-                    bqa.k(e6);
+                    cqa.k(e6);
                     return null;
                 } catch (NoSuchMethodException e7) {
-                    bqa.k(e7);
+                    cqa.k(e7);
                     return null;
                 } catch (InvocationTargetException e8) {
-                    bqa.k(e8);
+                    cqa.k(e8);
                     return null;
                 }
             } catch (Throwable th) {

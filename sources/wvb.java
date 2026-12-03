@@ -1,22 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class wvb extends mwb {
-    public final /* synthetic */ bw1 m2;
+    public final /* synthetic */ cw1 m2;
     public final /* synthetic */ boolean n2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wvb(Object obj, bw1 bw1Var, boolean z) {
+    public wvb(Object obj, cw1 cw1Var, boolean z) {
         super(obj, null, true);
-        this.m2 = bw1Var;
+        this.m2 = cw1Var;
         this.n2 = z;
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentClosed() {
         super.onFragmentClosed();
-        zv1 zv1Var = this.m2.Da;
-        zv1Var.q(zv1Var.f, zv1Var.g, false, Boolean.valueOf(this.n2), false);
+        aw1 aw1Var = this.m2.Da;
+        aw1Var.q(aw1Var.f, aw1Var.g, false, Boolean.valueOf(this.n2), false);
     }
 }

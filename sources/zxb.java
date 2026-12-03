@@ -5,10 +5,10 @@ import android.media.MediaFormat;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public final class zxb {
-    public final tm a;
+    public final um a;
     public final int b;
     public final short[] d;
     public short e;
@@ -23,7 +23,7 @@ public final class zxb {
 
     public zxb(hyb hybVar, String str, int i) {
         this.l = hybVar;
-        this.a = new tm(hybVar, 0L, 600L, j63.h);
+        this.a = new um(hybVar, 0L, 600L, k63.h);
         int i2 = 0;
         MediaExtractor mediaExtractor = new MediaExtractor();
         this.f = mediaExtractor;
@@ -50,18 +50,18 @@ public final class zxb {
                 this.h = mediaFormat.getLong("durationUs") / 1000000;
             }
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         }
-        int min = Math.min(Math.round((((this.h * 1000) / Math.min(hybVar.h != null ? r8.e : !hybVar.s.isEmpty() ? hybVar.getBaseDuration() : hybVar.F ? hybVar.I : this.h * 1000, hybVar.getMaxScrollDuration())) * i) / Math.round(ol.O(3.3333f))), 4000);
+        int min = Math.min(Math.round((((this.h * 1000) / Math.min(hybVar.h != null ? r8.e : !hybVar.s.isEmpty() ? hybVar.getBaseDuration() : hybVar.F ? hybVar.I : this.h * 1000, hybVar.getMaxScrollDuration())) * i) / Math.round(pl.O(3.3333f))), 4000);
         this.b = min;
         this.d = new short[min];
         if (this.h <= 0 || this.g == null) {
             return;
         }
         if ("audio/mpeg".equals(str2) || "audio/mp3".equals(str2) || "audio/mp4a".equals(str2) || "audio/mp4a-latm".equals(str2)) {
-            this.k = new FfmpegAudioWaveformLoader(str, min, new z9b(this, (byte) 6));
+            this.k = new FfmpegAudioWaveformLoader(str, min, new aab(this, (byte) 6));
         } else {
-            Utilities.h.c(new ncb(this, (byte) 28));
+            Utilities.h.b(new jcb(this, (byte) 29));
         }
     }
 
@@ -70,7 +70,7 @@ public final class zxb {
         if (ffmpegAudioWaveformLoader != null) {
             ffmpegAudioWaveformLoader.destroy();
         }
-        Utilities.h.a(new ncb(this, (byte) 28));
+        Utilities.h.a(new jcb(this, (byte) 29));
         synchronized (this.i) {
             this.j = true;
         }

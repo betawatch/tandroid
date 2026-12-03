@@ -1,189 +1,238 @@
 // default package
 
-import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public class mo2 extends ReplacementSpan {
-    public int E;
-    public int F;
-    public final byte G;
-    public float H;
-    public float I;
-    public float J;
-    public boolean K;
-    public Paint.FontMetricsInt L;
-    public boolean a;
-    public int b;
-    public Drawable c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public int h;
-    public int n;
-    public float r;
-    public float s;
-    public float w;
-    public float x;
-    public int y;
+public abstract class mo2 {
+    public static final ThreadLocal a = new ThreadLocal();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public mo2(int i, Drawable drawable) {
-        this.a = true;
-        this.d = true;
-        this.e = true;
-        this.f = false;
-        this.n = 0;
-        this.x = 1.0f;
-        this.H = 1.0f;
-        this.I = 1.0f;
-        this.J = 1.0f;
-        this.c = drawable;
-        if (drawable != null) {
-            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+    public static int a(float[] fArr) {
+        int round;
+        int round2;
+        int i = 0;
+        float f = fArr[0];
+        float f2 = fArr[1];
+        float f3 = fArr[2];
+        float abs = (1.0f - Math.abs((f3 * 2.0f) - 1.0f)) * f2;
+        float f4 = f3 - (0.5f * abs);
+        float abs2 = (1.0f - Math.abs(((f / 60.0f) % 2.0f) - 1.0f)) * abs;
+        switch (((int) f) / 60) {
+            case 0:
+                i = Math.round((abs + f4) * 255.0f);
+                round = Math.round((abs2 + f4) * 255.0f);
+                round2 = Math.round(f4 * 255.0f);
+                break;
+            case 1:
+                i = Math.round((abs2 + f4) * 255.0f);
+                round = Math.round((abs + f4) * 255.0f);
+                round2 = Math.round(f4 * 255.0f);
+                break;
+            case 2:
+                i = Math.round(f4 * 255.0f);
+                round = Math.round((abs + f4) * 255.0f);
+                round2 = Math.round((abs2 + f4) * 255.0f);
+                break;
+            case 3:
+                i = Math.round(f4 * 255.0f);
+                round = Math.round((abs2 + f4) * 255.0f);
+                round2 = Math.round((abs + f4) * 255.0f);
+                break;
+            case 4:
+                i = Math.round((abs2 + f4) * 255.0f);
+                round = Math.round(f4 * 255.0f);
+                round2 = Math.round((abs + f4) * 255.0f);
+                break;
+            case 5:
+            case 6:
+                i = Math.round((abs + f4) * 255.0f);
+                round = Math.round(f4 * 255.0f);
+                round2 = Math.round((abs2 + f4) * 255.0f);
+                break;
+            default:
+                round2 = 0;
+                round = 0;
+                break;
         }
-        this.G = i;
+        return Color.rgb(m(i), m(round), m(round2));
     }
 
-    public final void a(int i) {
-        this.h = i;
-        this.e = i < 0;
-    }
-
-    public final void b(Paint.FontMetricsInt fontMetricsInt) {
-        this.K = true;
-        this.L = fontMetricsInt;
-        if (fontMetricsInt != null) {
-            c(Math.abs(this.L.ascent) + Math.abs(fontMetricsInt.descent));
-            if (this.E == 0) {
-                c(ol.M(20.0f));
-            }
+    public static int b(double d, double d2, double d3) {
+        ThreadLocal threadLocal = a;
+        double[] dArr = (double[]) threadLocal.get();
+        if (dArr == null) {
+            dArr = new double[3];
+            threadLocal.set(dArr);
         }
+        double d4 = (d + 16.0d) / 116.0d;
+        double d5 = (d2 / 500.0d) + d4;
+        double d6 = d4 - (d3 / 200.0d);
+        double pow = Math.pow(d5, 3.0d);
+        if (pow <= 0.008856d) {
+            pow = ((d5 * 116.0d) - 16.0d) / 903.3d;
+        }
+        double pow2 = d > 7.9996247999999985d ? Math.pow(d4, 3.0d) : d / 903.3d;
+        double pow3 = Math.pow(d6, 3.0d);
+        if (pow3 <= 0.008856d) {
+            pow3 = ((d6 * 116.0d) - 16.0d) / 903.3d;
+        }
+        double d7 = pow * 95.047d;
+        dArr[0] = d7;
+        double d8 = pow2 * 100.0d;
+        dArr[1] = d8;
+        double d9 = pow3 * 108.883d;
+        dArr[2] = d9;
+        return e(d7, d8, d9);
     }
 
-    public final void c(int i) {
-        this.E = i;
-        this.c.setBounds(0, 0, i, i);
+    public static void c(int i, int i2, int i3, float[] fArr) {
+        float z;
+        float abs;
+        float f = i / 255.0f;
+        float f2 = i2 / 255.0f;
+        float f3 = i3 / 255.0f;
+        float max = Math.max(f, Math.max(f2, f3));
+        float min = Math.min(f, Math.min(f2, f3));
+        float f4 = max - min;
+        float f5 = (max + min) / 2.0f;
+        if (max == min) {
+            z = 0.0f;
+            abs = 0.0f;
+        } else {
+            z = max == f ? ((f2 - f3) / f4) % 6.0f : max == f2 ? dq1.z(f3, f, f4, 2.0f) : dq1.z(f, f2, f4, 4.0f);
+            abs = f4 / (1.0f - Math.abs((2.0f * f5) - 1.0f));
+        }
+        float f6 = (z * 60.0f) % 360.0f;
+        if (f6 < 0.0f) {
+            f6 += 360.0f;
+        }
+        fArr[0] = f6 < 0.0f ? 0.0f : Math.min(f6, 360.0f);
+        fArr[1] = abs < 0.0f ? 0.0f : Math.min(abs, 1.0f);
+        fArr[2] = f5 >= 0.0f ? Math.min(f5, 1.0f) : 0.0f;
     }
 
-    public final void d(float f) {
-        this.r = 0.0f;
-        this.s = f;
+    public static void d(int i, int i2, int i3, double[] dArr) {
+        if (dArr.length != 3) {
+            pf6.i("outXyz must have a length of 3.");
+            return;
+        }
+        double d = i / 255.0d;
+        double pow = d < 0.04045d ? d / 12.92d : Math.pow((d + 0.055d) / 1.055d, 2.4d);
+        double d2 = i2 / 255.0d;
+        double pow2 = d2 < 0.04045d ? d2 / 12.92d : Math.pow((d2 + 0.055d) / 1.055d, 2.4d);
+        double d3 = i3 / 255.0d;
+        double pow3 = d3 < 0.04045d ? d3 / 12.92d : Math.pow((d3 + 0.055d) / 1.055d, 2.4d);
+        dArr[0] = ((0.1805d * pow3) + (0.3576d * pow2) + (0.4124d * pow)) * 100.0d;
+        dArr[1] = ((0.0722d * pow3) + (0.7152d * pow2) + (0.2126d * pow)) * 100.0d;
+        dArr[2] = ((pow3 * 0.9505d) + (pow2 * 0.1192d) + (pow * 0.0193d)) * 100.0d;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0035  */
-    @Override // android.text.style.ReplacementSpan
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        boolean z;
-        if (this.a) {
-            if (this.d) {
-                int i6 = this.y;
-                if (i6 == 0) {
-                    if (this.f && (paint instanceof TextPaint)) {
-                        i6 = ((TextPaint) paint).linkColor;
-                    } else if (this.e) {
-                        i6 = paint.getColor();
-                        z = true;
-                        if (this.b != i6) {
-                            this.b = i6;
-                            this.c.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
-                        }
-                    } else {
-                        i6 = wtb.w0(null, this.h, false);
-                    }
-                }
-                z = false;
-                if (this.b != i6) {
-                }
+    public static int e(double d, double d2, double d3) {
+        double d4 = (((-0.4986d) * d3) + (((-1.5372d) * d2) + (3.2406d * d))) / 100.0d;
+        double d5 = ((0.0415d * d3) + ((1.8758d * d2) + ((-0.9689d) * d))) / 100.0d;
+        double d6 = ((1.057d * d3) + (((-0.204d) * d2) + (0.0557d * d))) / 100.0d;
+        return Color.rgb(m((int) Math.round((d4 > 0.0031308d ? (Math.pow(d4, 0.4166666666666667d) * 1.055d) - 0.055d : d4 * 12.92d) * 255.0d)), m((int) Math.round((d5 > 0.0031308d ? (Math.pow(d5, 0.4166666666666667d) * 1.055d) - 0.055d : d5 * 12.92d) * 255.0d)), m((int) Math.round((d6 > 0.0031308d ? (Math.pow(d6, 0.4166666666666667d) * 1.055d) - 0.055d : d6 * 12.92d) * 255.0d)));
+    }
+
+    public static int f(float f, int i, int i2) {
+        float f2 = 1.0f - f;
+        return Color.argb((int) ((Color.alpha(i2) * f) + (Color.alpha(i) * f2)), (int) ((Color.red(i2) * f) + (Color.red(i) * f2)), (int) ((Color.green(i2) * f) + (Color.green(i) * f2)), (int) ((Color.blue(i2) * f) + (Color.blue(i) * f2)));
+    }
+
+    public static double g(int i, int i2) {
+        if (Color.alpha(i2) != 255) {
+            l32.b(Integer.toHexString(i2), "background can not be translucent: #");
+            return 0.0d;
+        }
+        if (Color.alpha(i) < 255) {
+            i = k(i, i2);
+        }
+        double h = h(i) + 0.05d;
+        double h2 = h(i2) + 0.05d;
+        return Math.max(h, h2) / Math.min(h, h2);
+    }
+
+    public static double h(int i) {
+        ThreadLocal threadLocal = a;
+        double[] dArr = (double[]) threadLocal.get();
+        if (dArr == null) {
+            dArr = new double[3];
+            threadLocal.set(dArr);
+        }
+        d(Color.red(i), Color.green(i), Color.blue(i), dArr);
+        return dArr[1] / 100.0d;
+    }
+
+    public static int i(float f, int i, int i2) {
+        int alpha = Color.alpha(i2);
+        int i3 = es7.d4;
+        if (alpha != 255) {
+            l32.b(Integer.toHexString(i2), "background can not be translucent: #");
+            return 0;
+        }
+        double d = f;
+        if (g(o(i, es7.d4), i2) < d) {
+            return -1;
+        }
+        int i4 = 0;
+        for (int i5 = 0; i5 <= 10 && i3 - i4 > 1; i5++) {
+            int i6 = (i4 + i3) / 2;
+            if (g(o(i, i6), i2) < d) {
+                i4 = i6;
             } else {
-                z = false;
+                i3 = i6;
             }
-            canvas.save();
-            Drawable drawable = this.c;
-            int i7 = i5 - (drawable != null ? drawable.getBounds().bottom : i5);
-            byte b = this.G;
-            if (b != 1) {
-                if (b == 2) {
-                    int g = np8.g(i5, i3, 2, i3);
-                    Drawable drawable2 = this.c;
-                    i7 = g - (drawable2 != null ? drawable2.getBounds().height() / 2 : 0);
-                } else if (b == 0) {
-                    int i8 = i5 - i3;
-                    int i9 = this.E;
-                    if (i9 == 0) {
-                        i9 = this.c.getIntrinsicHeight();
-                    }
-                    i7 = np8.g(i8, i9, 2, i3) + ol.M(this.n);
-                }
-            }
-            canvas.translate(f + this.r, i7 + this.s);
-            if (this.c != null) {
-                float f2 = this.I;
-                if (f2 != 1.0f || this.J != 1.0f) {
-                    canvas.scale(f2, this.J, 0.0f, r5.getBounds().centerY());
-                }
-                float f3 = this.w;
-                if (f3 != 1.0f) {
-                    canvas.rotate(f3, this.c.getBounds().centerX(), this.c.getBounds().centerY());
-                }
-                Drawable drawable3 = this.c;
-                if (z) {
-                    drawable3.setAlpha((int) ((paint.getAlpha() / Color.alpha(this.b)) * this.x * 255.0f));
-                } else {
-                    drawable3.setAlpha((int) (paint.getAlpha() * this.x));
-                }
-                this.c.draw(canvas);
-            }
-            canvas.restore();
         }
+        return i3;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (this.K && this.L != null) {
-            if (fontMetricsInt == null) {
-                fontMetricsInt = new Paint.FontMetricsInt();
-            }
-            Paint.FontMetricsInt fontMetricsInt2 = this.L;
-            fontMetricsInt.ascent = fontMetricsInt2.ascent;
-            fontMetricsInt.descent = fontMetricsInt2.descent;
-            fontMetricsInt.top = fontMetricsInt2.top;
-            fontMetricsInt.bottom = fontMetricsInt2.bottom;
-            return (int) (Math.abs(this.H) * Math.abs(this.I) * this.E);
+    public static void j(int i, double[] dArr) {
+        d(Color.red(i), Color.green(i), Color.blue(i), dArr);
+        double d = dArr[0];
+        double d2 = dArr[1];
+        double d3 = dArr[2];
+        if (dArr.length != 3) {
+            pf6.i("outLab must have a length of 3.");
+            return;
         }
-        int i3 = this.F;
-        float f = this.I;
-        if (i3 != 0) {
-            return (int) (Math.abs(f) * this.F);
-        }
-        float abs = Math.abs(this.H) * Math.abs(f);
-        int i4 = this.E;
-        if (i4 == 0) {
-            i4 = this.c.getIntrinsicWidth();
-        }
-        return (int) (abs * i4);
+        double n = n(d / 95.047d);
+        double n2 = n(d2 / 100.0d);
+        double n3 = n(d3 / 108.883d);
+        dArr[0] = Math.max(0.0d, (116.0d * n2) - 16.0d);
+        dArr[1] = (n - n2) * 500.0d;
+        dArr[2] = (n2 - n3) * 200.0d;
     }
 
-    public mo2(Drawable drawable) {
-        this(0, drawable);
+    public static int k(int i, int i2) {
+        int alpha = Color.alpha(i2);
+        int alpha2 = Color.alpha(i);
+        int i3 = 255 - (((255 - alpha2) * (255 - alpha)) / es7.d4);
+        return Color.argb(i3, l(Color.red(i), alpha2, Color.red(i2), alpha, i3), l(Color.green(i), alpha2, Color.green(i2), alpha, i3), l(Color.blue(i), alpha2, Color.blue(i2), alpha, i3));
     }
 
-    public mo2(int i, int i2) {
-        this(i2, a.b.getDrawable(i).mutate());
+    public static int l(int i, int i2, int i3, int i4, int i5) {
+        if (i5 == 0) {
+            return 0;
+        }
+        return dq1.i(es7.d4, i2, i3 * i4, (i * es7.d4) * i2) / (i5 * es7.d4);
     }
 
-    public mo2(int i) {
-        this(i, 0);
+    public static int m(int i) {
+        if (i < 0) {
+            return 0;
+        }
+        return Math.min(i, es7.d4);
+    }
+
+    public static double n(double d) {
+        return d > 0.008856d ? Math.pow(d, 0.3333333333333333d) : ((d * 903.3d) + 16.0d) / 116.0d;
+    }
+
+    public static int o(int i, int i2) {
+        if (i2 >= 0 && i2 <= 255) {
+            return (i & 16777215) | (i2 << 24);
+        }
+        pf6.i("alpha must be between 0 and 255.");
+        return 0;
     }
 }

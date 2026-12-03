@@ -15,7 +15,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class pad {
     public static final HashMap o = new HashMap();
@@ -25,7 +25,7 @@ public final class pad {
     public boolean g;
     public final Intent h;
     public final gcd i;
-    public fea m;
+    public gea m;
     public IInterface n;
     public final ArrayList d = new ArrayList();
     public final HashSet e = new HashSet();
@@ -37,7 +37,7 @@ public final class pad {
             int i = 0;
             padVar.b.b("reportBinderDeath", new Object[0]);
             if (padVar.j.get() != null) {
-                qkc.c();
+                rkc.c();
                 return;
             }
             padVar.b.b("%s : Binder has died.", padVar.c);
@@ -83,10 +83,10 @@ public final class pad {
         }
         ybdVar.b("Initiate binding to the service.", new Object[0]);
         arrayList.add(acdVar);
-        fea feaVar = new fea(padVar, (byte) 1);
-        padVar.m = feaVar;
+        gea geaVar = new gea(padVar, (byte) 1);
+        padVar.m = geaVar;
         padVar.g = true;
-        if (padVar.a.bindService(padVar.h, feaVar, 1)) {
+        if (padVar.a.bindService(padVar.h, geaVar, 1)) {
             return;
         }
         ybdVar.b("Failed to bind to the service.", new Object[0]);

@@ -1,58 +1,67 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import androidx.mediarouter.app.MediaRouteButton;
-import java.lang.reflect.Field;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public abstract class ke1 extends MediaRouteButton {
-    public boolean a;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class ke1 extends c4 {
+    public final String a;
+    public final String b;
+    public final nmd c;
+    public final kt7 d;
+    public final boolean e;
+    public final boolean f;
+    public static final ki6 h = new ki6("CastMediaOptions", null);
+    public static final Parcelable.Creator<ke1> CREATOR = new jcd((byte) 28);
 
-    public final void a() {
-        boolean b = b();
-        if (this.a != b) {
-            this.a = b;
-            c(b);
+    public ke1(String str, String str2, IBinder iBinder, kt7 kt7Var, boolean z, boolean z2) {
+        nmd nmdVar;
+        this.a = str;
+        this.b = str2;
+        if (iBinder == null) {
+            nmdVar = null;
+        } else {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.IImagePicker");
+            nmdVar = queryLocalInterface instanceof nmd ? (nmd) queryLocalInterface : new nmd(iBinder, "com.google.android.gms.cast.framework.media.IImagePicker", (byte) 3);
+        }
+        this.c = nmdVar;
+        this.d = kt7Var;
+        this.e = z;
+        this.f = z2;
+    }
+
+    public final void b() {
+        nmd nmdVar = this.c;
+        if (nmdVar != null) {
+            try {
+                Parcel T = nmdVar.T(nmdVar.R(), 2);
+                wo5 T2 = zv7.T(T.readStrongBinder());
+                T.recycle();
+                if (zv7.U(T2) != null) {
+                    throw new ClassCastException();
+                }
+            } catch (RemoteException e) {
+                h.a(e, "Unable to call %s on %s.", "getWrappedClientObject", nmd.class.getSimpleName());
+            }
         }
     }
 
-    public final boolean b() {
-        Field declaredField;
-        try {
-            declaredField = MediaRouteButton.class.getDeclaredField("mConnectionState");
-            declaredField.setAccessible(true);
-        } catch (Exception unused) {
-        }
-        return ((Integer) declaredField.get(this)).intValue() > 0;
-    }
-
-    public abstract void c(boolean z);
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        a();
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        a();
-    }
-
-    @Override // androidx.mediarouter.app.MediaRouteButton, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override // androidx.mediarouter.app.MediaRouteButton, android.view.View
-    public final void onDraw(Canvas canvas) {
-        a();
-    }
-
-    @Override // android.view.View
-    public void setBackground(Drawable drawable) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 2, this.a);
+        v4f.l(parcel, 3, this.b);
+        nmd nmdVar = this.c;
+        v4f.f(parcel, 4, nmdVar == null ? null : nmdVar.b);
+        v4f.k(parcel, 5, this.d, i);
+        v4f.q(parcel, 6, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        v4f.q(parcel, 7, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        v4f.s(parcel, r);
     }
 }

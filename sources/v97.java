@@ -2,31 +2,153 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class v97 extends tra {
-    public final Paint N0;
-    public final /* synthetic */ rtb O0;
+public final class v97 extends View implements ptb {
+    public final un a;
+    public final stb b;
+    public final r97 c;
+    public boolean d;
+    public boolean e;
+    public final String f;
+    public final String h;
+    public final int n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v97(Context context, rtb rtbVar) {
+    public v97(Context context, int i, String str, int i2, String str2, stb stbVar) {
         super(context);
-        this.O0 = rtbVar;
-        this.N0 = new Paint(1);
+        this.d = true;
+        this.f = str;
+        this.h = str2;
+        this.b = stbVar;
+        int i3 = wtb.i6;
+        fg0 f0 = wtb.f0(wtb.v0(i3, stbVar), 2, -1);
+        qub M = uub.M(i3);
+        setBackground(f0);
+        uub.j(this, f0, null, M, stbVar);
+        un unVar = new un(true, true, true);
+        this.a = unVar;
+        unVar.n(0.35f, 300L, k63.h);
+        unVar.w(pl.M(16.0f));
+        unVar.u(wtb.v0(wtb.E8, stbVar));
+        unVar.setCallback(this);
+        unVar.q(!qf6.a0);
+        if (qf6.a0) {
+            unVar.b = 5;
+        }
+        float M2 = pl.M(77.0f);
+        TextPaint textPaint = unVar.a;
+        int max = (int) (Math.max(textPaint.measureText(str), textPaint.measureText(str2)) + M2);
+        this.n = max;
+        unVar.N = max;
+        r97 r97Var = new r97((byte) 0);
+        l79 l79Var = new l79(i, pl.M(24.0f), pl.M(24.0f));
+        r97Var.c = l79Var;
+        l79Var.N(this);
+        l79Var.F(true);
+        l79Var.h = true;
+        l79Var.G(0);
+        l79 l79Var2 = new l79(i2, pl.M(24.0f), pl.M(24.0f));
+        r97Var.d = l79Var2;
+        l79Var2.N(this);
+        l79Var2.F(true);
+        l79Var2.h = true;
+        l79Var2.G(0);
+        r97Var.e = l79Var;
+        this.c = r97Var;
+        uub.x(this, r97Var, wtb.F8, stbVar, PorterDuff.Mode.SRC_IN);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        if (this.d || z != this.e) {
+            this.e = z;
+            String str = z ? this.f : this.h;
+            boolean z3 = z2 && !qf6.a0;
+            un unVar = this.a;
+            unVar.t(str, z3, true);
+            r97 r97Var = this.c;
+            l79 l79Var = (l79) r97Var.d;
+            l79 l79Var2 = (l79) r97Var.c;
+            r97Var.b = z;
+            if (z2) {
+                r97Var.e = z ? l79Var2 : l79Var;
+                l79Var2.I(0);
+                l79Var.I(0);
+                ((l79) r97Var.e).start();
+            } else {
+                if (z) {
+                    l79Var = l79Var2;
+                }
+                r97Var.e = l79Var;
+                l79Var.I(l79Var.e[0] - 1);
+            }
+            this.d = false;
+            setContentDescription(unVar.i);
+        }
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.E8));
     }
 
     @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        int v0 = wtb.v0(wtb.K5, this.O0);
-        Paint paint = this.N0;
-        paint.setColor(v0);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(1.0f);
-        float height = getHeight() / 2.0f;
-        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - (getTextWidth() / 2.0f)) - ol.M(8.0f), height, paint);
-        canvas.drawLine((getTextWidth() / 2.0f) + (getWidth() / 2.0f) + ol.M(8.0f), height, getWidth(), height, paint);
-        super.dispatchDraw(canvas);
+        boolean z = qf6.a0;
+        un unVar = this.a;
+        r97 r97Var = this.c;
+        if (z) {
+            r97Var.setBounds(getMeasuredWidth() - pl.M(41.0f), op8.D(24.0f, getMeasuredHeight(), 2), getMeasuredWidth() - pl.M(17.0f), (pl.M(24.0f) + getMeasuredHeight()) / 2);
+            unVar.setBounds(0, 0, getMeasuredWidth() - pl.M(59.0f), getMeasuredHeight());
+        } else {
+            r97Var.setBounds(pl.M(17.0f), op8.D(24.0f, getMeasuredHeight(), 2), pl.M(41.0f), (pl.M(24.0f) + getMeasuredHeight()) / 2);
+            unVar.setBounds(pl.M(59.0f), 0, getMeasuredWidth(), getMeasuredHeight());
+        }
+        unVar.draw(canvas);
+        r97Var.draw(canvas);
+    }
+
+    public boolean getState() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        int i3 = this.n;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(mode == 1073741824 ? Math.max(View.MeasureSpec.getSize(i), i3) : Math.min(View.MeasureSpec.getSize(i), i3), mode), View.MeasureSpec.makeMeasureSpec(pl.M(48.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (getVisibility() != 0 || getAlpha() < 0.5f) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // ptb
+    public final void updateColors() {
+        try {
+            un unVar = this.a;
+            if (unVar != null) {
+                unVar.u(wtb.v0(wtb.E8, this.b));
+                invalidate();
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

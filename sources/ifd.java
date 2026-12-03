@@ -13,55 +13,55 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ifd extends m35 {
+public final class ifd extends o35 {
     public final GoogleSignInOptions F;
 
-    public ifd(Context context, Looper looper, yf4 yf4Var, GoogleSignInOptions googleSignInOptions, t35 t35Var, u35 u35Var) {
-        super(91, yf4Var, t35Var, u35Var, context, looper);
-        m45 m45Var;
-        Set<Scope> set = (Set) yf4Var.c;
+    public ifd(Context context, Looper looper, ag4 ag4Var, GoogleSignInOptions googleSignInOptions, v35 v35Var, w35 w35Var) {
+        super(91, ag4Var, v35Var, w35Var, context, looper);
+        o45 o45Var;
+        Set<Scope> set = (Set) ag4Var.c;
         if (googleSignInOptions != null) {
-            m45Var = new m45();
-            m45Var.a = new HashSet();
-            m45Var.h = new HashMap();
-            m45Var.a = new HashSet(googleSignInOptions.b);
-            m45Var.b = googleSignInOptions.e;
-            m45Var.c = googleSignInOptions.f;
-            m45Var.d = googleSignInOptions.d;
-            m45Var.e = googleSignInOptions.h;
-            m45Var.f = googleSignInOptions.c;
-            m45Var.g = googleSignInOptions.n;
-            m45Var.h = GoogleSignInOptions.c(googleSignInOptions.r);
-            m45Var.i = googleSignInOptions.s;
+            o45Var = new o45();
+            o45Var.a = new HashSet();
+            o45Var.h = new HashMap();
+            o45Var.a = new HashSet(googleSignInOptions.b);
+            o45Var.b = googleSignInOptions.e;
+            o45Var.c = googleSignInOptions.f;
+            o45Var.d = googleSignInOptions.d;
+            o45Var.e = googleSignInOptions.h;
+            o45Var.f = googleSignInOptions.c;
+            o45Var.g = googleSignInOptions.n;
+            o45Var.h = GoogleSignInOptions.c(googleSignInOptions.r);
+            o45Var.i = googleSignInOptions.s;
         } else {
-            m45Var = new m45();
-            m45Var.a = new HashSet();
-            m45Var.h = new HashMap();
+            o45Var = new o45();
+            o45Var.a = new HashSet();
+            o45Var.h = new HashMap();
         }
-        m45Var.i = bfd.a();
+        o45Var.i = bfd.a();
         if (!set.isEmpty()) {
             for (Scope scope : set) {
-                HashSet hashSet = m45Var.a;
+                HashSet hashSet = o45Var.a;
                 hashSet.add(scope);
                 hashSet.addAll(Arrays.asList(new Scope[0]));
             }
         }
-        HashSet hashSet2 = m45Var.a;
+        HashSet hashSet2 = o45Var.a;
         if (hashSet2.contains(GoogleSignInOptions.F)) {
             Scope scope2 = GoogleSignInOptions.E;
             if (hashSet2.contains(scope2)) {
                 hashSet2.remove(scope2);
             }
         }
-        if (m45Var.d && (m45Var.f == null || !hashSet2.isEmpty())) {
+        if (o45Var.d && (o45Var.f == null || !hashSet2.isEmpty())) {
             hashSet2.add(GoogleSignInOptions.y);
         }
-        this.F = new GoogleSignInOptions(3, new ArrayList(hashSet2), m45Var.f, m45Var.d, m45Var.b, m45Var.c, m45Var.e, m45Var.g, m45Var.h, m45Var.i);
+        this.F = new GoogleSignInOptions(3, new ArrayList(hashSet2), o45Var.f, o45Var.d, o45Var.b, o45Var.c, o45Var.e, o45Var.g, o45Var.h, o45Var.i);
     }
 
-    @Override // fh0
+    @Override // gh0
     public final IInterface b(IBinder iBinder) {
         if (iBinder == null) {
             return null;
@@ -70,22 +70,22 @@ public final class ifd extends m35 {
         return queryLocalInterface instanceof sfd ? (sfd) queryLocalInterface : new sfd(iBinder, "com.google.android.gms.auth.api.signin.internal.ISignInService", (byte) 2);
     }
 
-    @Override // fh0
+    @Override // gh0
     public final int i() {
         return 12451000;
     }
 
-    @Override // fh0
+    @Override // gh0
     public final String l() {
         return "com.google.android.gms.auth.api.signin.internal.ISignInService";
     }
 
-    @Override // fh0
+    @Override // gh0
     public final Intent m() {
         return qfd.a(this.h, this.F);
     }
 
-    @Override // fh0
+    @Override // gh0
     public final String n() {
         return "com.google.android.gms.auth.api.signin.service.START";
     }

@@ -5,19 +5,19 @@ import com.google.android.gms.common.api.internal.BasePendingResult;
 import j$.util.Objects;
 import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ued implements qb8 {
+public final class ued implements rb8 {
     public final /* synthetic */ BasePendingResult a;
-    public final /* synthetic */ pib b;
+    public final /* synthetic */ qib b;
 
-    public ued(pib pibVar, BasePendingResult basePendingResult) {
+    public ued(qib qibVar, BasePendingResult basePendingResult) {
         this.a = basePendingResult;
-        Objects.requireNonNull(pibVar);
-        this.b = pibVar;
+        Objects.requireNonNull(qibVar);
+        this.b = qibVar;
     }
 
-    @Override // qb8
+    @Override // rb8
     public final void a(Status status) {
         ((Map) this.b.b).remove(this.a);
     }

@@ -9,9 +9,9 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h6 implements kw7, md, a25 {
+public final /* synthetic */ class h6 implements lw7, nd, c25 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ e b;
 
@@ -20,33 +20,33 @@ public final /* synthetic */ class h6 implements kw7, md, a25 {
         this.b = eVar;
     }
 
-    @Override // a25
+    @Override // c25
     public final int g() {
         return this.b.getThemedColor(wtb.a7);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:26:0x006e  */
     /* JADX WARN: Removed duplicated region for block: B:28:0x0090  */
-    @Override // md
+    @Override // nd
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void n(pd pdVar, int i) {
+    public final void n(qd qdVar, int i) {
         TLRPC.User user;
         String string;
         byte b = this.a;
         e eVar = this.b;
         switch (b) {
             case 2:
-                yg7.s1(eVar.getCurrentAccount()).G3("spambot", eVar, 1, null);
+                ah7.s1(eVar.getCurrentAccount()).I3("spambot", eVar, 1, null);
                 break;
             case 3:
                 e eVar2 = this.b;
                 int currentAccount = eVar2.getCurrentAccount();
-                SharedPreferences sharedPreferences = yg7.s1(currentAccount).Y3;
-                long b1 = ol.b1(sharedPreferences, "support_id2", 0L);
-                if (b1 != 0) {
-                    user = yg7.s1(currentAccount).X1(Long.valueOf(b1));
+                SharedPreferences sharedPreferences = ah7.s1(currentAccount).a4;
+                long c1 = pl.c1(sharedPreferences, "support_id2", 0L);
+                if (c1 != 0) {
+                    user = ah7.s1(currentAccount).X1(Long.valueOf(c1));
                     if (user == null && (string = sharedPreferences.getString("support_user", null)) != null) {
                         try {
                             byte[] decode = Base64.decode(string, 0);
@@ -60,20 +60,20 @@ public final /* synthetic */ class h6 implements kw7, md, a25 {
                                 user = TLdeserialize;
                             }
                         } catch (Exception e) {
-                            ue4.g(e, true);
+                            ve4.g(e, true);
                         }
                     }
                     if (user == null) {
-                        yg7.s1(currentAccount).h4(user, true, false);
+                        ah7.s1(currentAccount).j4(user, true, false);
                         Bundle bundle = new Bundle();
                         bundle.putLong("user_id", user.id);
-                        eVar2.presentFragment(new bw1(bundle));
+                        eVar2.presentFragment(new cw1(bundle));
                         break;
                     } else {
-                        pd pdVar2 = new pd(3, null, eVar2.getParentActivity());
-                        pdVar2.j0 = false;
-                        pdVar2.show();
-                        ConnectionsManager.getInstance(currentAccount).sendRequest(new TLRPC.TL_help_getSupport(), new sh((Object) sharedPreferences, (Object) pdVar2, currentAccount, (Object) eVar2, (byte) 0));
+                        qd qdVar2 = new qd(3, null, eVar2.getParentActivity());
+                        qdVar2.j0 = false;
+                        qdVar2.show();
+                        ConnectionsManager.getInstance(currentAccount).sendRequest(new TLRPC.TL_help_getSupport(), new th((Object) sharedPreferences, (Object) qdVar2, currentAccount, (Object) eVar2, (byte) 0));
                         break;
                     }
                 }
@@ -82,12 +82,12 @@ public final /* synthetic */ class h6 implements kw7, md, a25 {
                 }
                 break;
             default:
-                eVar.presentFragment(new odc(6, null));
+                eVar.presentFragment(new pdc(6, null));
                 break;
         }
     }
 
-    @Override // kw7
+    @Override // lw7
     public final d9d p0(View view, d9d d9dVar) {
         byte b = this.a;
         return this.b.onInsetsInternal(view, d9dVar);

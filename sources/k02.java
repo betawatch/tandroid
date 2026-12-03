@@ -2,222 +2,181 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
-import java.util.HashSet;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class k02 extends View implements otb {
-    public LinearGradient E;
-    public int F;
-    public int G;
-    public int H;
-    public int I;
-    public int J;
-    public om0 a;
-    public om0 b;
-    public int c;
-    public int d;
-    public x25 e;
-    public int f;
-    public int h;
-    public final Paint n;
-    public LinearGradient r;
-    public LinearGradient s;
-    public rtb w;
-    public final Paint x;
-    public LinearGradient y;
+public class k02 extends o79 {
+    public final um E;
+    public final h02 F;
+    public i02 r;
+    public j02 s;
+    public final byte w;
+    public boolean x;
+    public Drawable y;
 
-    public k02(Context context) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public k02(Context context, int i) {
         super(context);
-        this.n = new Paint();
-        this.x = new Paint();
+        this.E = new um(this, 0L, 320L, k63.h);
+        this.F = new h02(this, (byte) 0);
+        this.w = i;
     }
 
-    public final void a() {
-        this.a.setBounds(0, 0, getMeasuredWidth(), this.c);
-        this.b.setBounds(0, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight());
-        this.s = null;
-        this.r = null;
+    public i02 getCurrentState() {
+        return this.r;
     }
 
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(this.f));
-    }
-
-    public final LinearGradient b(boolean z) {
-        int i = this.h;
-        int o = lo2.o(i, (Color.alpha(i) << 1) / 3);
-        int o2 = lo2.o(this.h, 0);
-        return z ? new LinearGradient(0.0f, 0.0f, 0.0f, this.c, new int[]{i, o, o2}, new float[]{0.0f, 0.82f, 1.0f}, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, getMeasuredHeight() - this.d, 0.0f, getMeasuredHeight(), new int[]{o2, o, i}, new float[]{0.0f, 0.18f, 1.0f}, Shader.TileMode.CLAMP);
-    }
-
-    public final void c(im0 im0Var, lm0 lm0Var) {
-        gm0 c = im0Var.c(this, null, false);
-        c.q(lm0Var);
-        om0 om0Var = new om0(c);
-        this.a = om0Var;
-        om0Var.b(-ol.M(30.0f), true);
-        gm0 c2 = im0Var.c(this, null, false);
-        c2.q(lm0Var);
-        om0 om0Var2 = new om0(c2);
-        this.b = om0Var2;
-        om0Var2.b(ol.M(30.0f), true);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        Paint paint;
-        super.onDraw(canvas);
-        if (wtb.g1(this.w)) {
-            int w0 = wtb.w0(null, wtb.Ca, false);
-            int w02 = wtb.w0(null, wtb.Da, false);
-            int measuredHeight = getMeasuredHeight();
-            if (this.y == null || this.G != w0 || this.F != w02 || this.H != this.c || this.I != this.d || this.J != measuredHeight) {
-                this.G = w0;
-                this.F = w02;
-                this.H = this.c;
-                this.I = this.d;
-                this.J = measuredHeight;
-                int[] iArr = {w0, w02, lo2.o(w02, 0)};
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                this.y = new LinearGradient(0.0f, 0.0f, 0.0f, Math.max(1, this.c), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
-                this.E = new LinearGradient(0.0f, measuredHeight, 0.0f, measuredHeight - Math.max(1, this.d), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
-            }
-            int i = this.c;
-            Paint paint2 = this.x;
-            if (i > 0 && this.a.H > 0) {
-                paint2.setShader(this.y);
-                paint2.setAlpha(this.a.H);
-                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint2);
-            }
-            if (this.d > 0) {
-                paint2.setShader(this.E);
-                paint2.setAlpha(ds7.d4);
-                canvas2 = canvas;
-                canvas2.drawRect(0.0f, measuredHeight - this.d, getMeasuredWidth(), measuredHeight, paint2);
-            } else {
-                canvas2 = canvas;
-            }
-        } else {
-            canvas2 = canvas;
-            this.a.draw(canvas2);
-            this.b.draw(canvas2);
-        }
-        if (Color.alpha(this.h) != 0) {
-            int i2 = this.c;
-            Paint paint3 = this.n;
-            if (i2 <= 0 || this.a.H <= 0) {
-                paint = paint3;
-            } else {
-                LinearGradient linearGradient = this.r;
-                if (linearGradient == null) {
-                    linearGradient = b(true);
-                    this.r = linearGradient;
-                }
-                paint3.setShader(linearGradient);
-                paint3.setAlpha(this.a.H);
-                paint = paint3;
-                canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint);
-            }
-            if (this.d > 0) {
-                LinearGradient linearGradient2 = this.s;
-                if (linearGradient2 == null) {
-                    linearGradient2 = b(false);
-                    this.s = linearGradient2;
-                }
-                paint.setShader(linearGradient2);
-                paint.setAlpha(ds7.d4);
-                canvas.drawRect(0.0f, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight(), paint);
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
-    }
-
-    public void setFadeHeightBottom(int i) {
-        this.b.b(i, true);
-    }
-
-    public void setFadeHeightTop(int i) {
-        this.a.b(-i, true);
-    }
-
-    public void setFadeTopAlpha(int i) {
-        om0 om0Var = this.a;
-        if (om0Var.H != i) {
-            om0Var.H = i;
-            invalidate();
-        }
-    }
-
-    public void setFadeZoneBottom(int i) {
-        if (this.d != i) {
-            this.d = i;
-            a();
-            invalidate();
-        }
-    }
-
-    public void setFadeZoneTop(int i) {
-        if (this.c != i) {
-            this.c = i;
-            a();
-            invalidate();
-        }
-    }
-
-    public void setIgnoreFastWay(boolean z) {
-        this.a.G = z;
-        this.b.G = z;
-    }
-
-    public void setOverlayColor(int i) {
-        if (this.h != i) {
-            this.h = i;
-            this.s = null;
-            this.r = null;
-            invalidate();
-        }
-    }
-
-    public void setResourcesProvider(rtb rtbVar) {
-        this.w = rtbVar;
-    }
-
-    public void setup(im0 im0Var) {
-        c(im0Var, null);
-    }
-
-    public void setupColorKey(int i) {
-        this.f = i;
-        if (this.e == null) {
-            x25 x25Var = new x25();
-            this.e = x25Var;
-            x25Var.a(wtb.w0(null, i, false));
-            x25 x25Var2 = this.e;
-            setup(new im0(x25Var2, x25Var2, x25Var2));
-        }
-    }
-
-    @Override // otb
-    public final void updateColors() {
-        int i;
-        x25 x25Var = this.e;
-        if (x25Var == null || (i = this.f) == -1) {
+    /* JADX WARN: Removed duplicated region for block: B:32:0x00b9  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00c8  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void j(i02 i02Var, boolean z) {
+        j02 j02Var;
+        int ordinal;
+        j02 j02Var2;
+        j02 j02Var3;
+        if (z && i02Var == this.r) {
             return;
         }
-        x25Var.a(wtb.w0(null, i, false));
-        invalidate();
+        i02 i02Var2 = this.r;
+        this.r = i02Var;
+        h02 h02Var = this.F;
+        if (z && i02Var2 != null) {
+            j02[] values = j02.values();
+            int length = values.length;
+            int i = 0;
+            while (true) {
+                if (i >= length) {
+                    j02Var2 = null;
+                    break;
+                }
+                j02Var2 = values[i];
+                if (j02Var2.a == i02Var2 && j02Var2.b == i02Var) {
+                    break;
+                } else {
+                    i++;
+                }
+            }
+            if (j02Var2 != null) {
+                i02 i02Var3 = this.r;
+                j02[] values2 = j02.values();
+                int length2 = values2.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= length2) {
+                        j02Var3 = null;
+                        break;
+                    }
+                    j02Var3 = values2[i2];
+                    if (j02Var3.a == i02Var2 && j02Var3.b == i02Var3) {
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+                if (j02Var3 != this.s) {
+                    this.s = j02Var3;
+                    l79 l79Var = (l79) h02Var.get(j02Var3);
+                    l79Var.stop();
+                    if (j02Var3 == j02.e) {
+                        l79Var.L(30);
+                        l79Var.P(false, 0.0f);
+                    } else if (j02Var3 == j02.d) {
+                        l79Var.L(60);
+                        l79Var.P(false, 0.5f);
+                    } else {
+                        l79Var.P(false, 0.0f);
+                    }
+                    l79Var.G(0);
+                    l79Var.u0 = new cp1(this, (byte) 19);
+                    setAnimation(l79Var);
+                    pl.e3(new bm1(l79Var, (byte) 8));
+                    ordinal = i02Var.ordinal();
+                    if (ordinal != 0) {
+                        setContentDescription(qf6.M0(2131754729, null));
+                        return;
+                    } else {
+                        if (ordinal != 1) {
+                            return;
+                        }
+                        setContentDescription(qf6.M0(2131754731, null));
+                        return;
+                    }
+                }
+                return;
+            }
+        }
+        i02 i02Var4 = this.r;
+        j02[] values3 = j02.values();
+        int length3 = values3.length;
+        int i3 = 0;
+        while (true) {
+            if (i3 >= length3) {
+                j02Var = null;
+                break;
+            }
+            j02Var = values3[i3];
+            if (j02Var.a == i02Var4) {
+                break;
+            } else {
+                i3++;
+            }
+        }
+        l79 l79Var2 = (l79) h02Var.get(j02Var);
+        l79Var2.stop();
+        l79Var2.P(false, i02Var != i02.a ? 0.0f : 0.5f);
+        setAnimation(l79Var2);
+        ordinal = i02Var.ordinal();
+        if (ordinal != 0) {
+        }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.E.d(this.x);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        if (d < 1.0f) {
+            if (d > 0.0f) {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+            } else {
+                canvas2 = canvas;
+                canvas2.save();
+            }
+            float z = en4.z(1.0f, d, 0.6f, 0.4f);
+            canvas2.scale(z, z, width, height);
+            super.onDraw(canvas);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
+        }
+        if (d > 0.0f) {
+            Drawable drawable = this.y;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(R.drawable.msg_edit).mutate();
+                this.y = drawable;
+            }
+            int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
+            int intrinsicHeight = this.y.getIntrinsicHeight() / 2;
+            int i = (int) width;
+            int i2 = (int) height;
+            this.y.setBounds(i - intrinsicWidth, i2 - intrinsicHeight, i + intrinsicWidth, i2 + intrinsicHeight);
+            this.y.setColorFilter(getColorFilter());
+            this.y.setAlpha((int) (255.0f * d));
+            canvas2.save();
+            float f = (d * 0.6f) + 0.4f;
+            canvas2.scale(f, f, width, height);
+            this.y.draw(canvas2);
+            canvas2.restore();
+        }
+    }
+
+    public k02(Context context) {
+        this(context, 32);
     }
 }

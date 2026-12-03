@@ -1,33 +1,55 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
+import android.animation.ValueAnimator;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class vc5 extends tf5 {
-    public final /* synthetic */ yc5 h0;
+public final class vc5 extends zd3 {
+    public float F;
+    public ValueAnimator G;
+    public final HashSet H = new HashSet();
+    public final HashSet I = new HashSet();
+    public float J;
+    public float K;
+    public final /* synthetic */ fd5 L;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vc5(yc5 yc5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.h0 = yc5Var;
+    public vc5(fd5 fd5Var) {
+        this.L = fd5Var;
     }
 
-    @Override // tf5
-    public final void d(tf5 tf5Var) {
-        dd5 dd5Var = this.h0.N;
-        dd5 dd5Var2 = dd5.o5;
-        dd5Var.v1(tf5Var);
+    @Override // zd3, xc9
+    public final void g() {
+        super.g();
+        this.I.clear();
+        this.H.clear();
+        this.K = Float.MAX_VALUE;
+        this.L.F1.invalidate();
     }
 
-    @Override // tf5, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (ol.P1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
-        } else {
-            super.onMeasure(i, i2);
+    @Override // zd3, xc9
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.q.isEmpty();
+        ValueAnimator valueAnimator = this.G;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.G = null;
         }
+        if (!isEmpty || !isEmpty2 || !isEmpty3) {
+            this.F = 0.0f;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.G = ofFloat;
+            ofFloat.addUpdateListener(new yh4(this, (byte) 10));
+            this.G.addListener(new fi2(this, (byte) 29));
+            this.G.setDuration(350L);
+            this.G.setInterpolator(k63.f);
+            this.G.start();
+            fd5 fd5Var = this.L;
+            fd5Var.F1.invalidate();
+            fd5Var.P3.invalidate();
+        }
+        super.m();
     }
 }

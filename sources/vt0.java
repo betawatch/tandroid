@@ -2,93 +2,55 @@
 
 import android.content.Context;
 import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class vt0 extends EditTextBoldCursor {
-    public final /* synthetic */ byte N1;
+public final class vt0 extends iz7 {
+    public final /* synthetic */ byte M;
+    public final /* synthetic */ Object N;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vt0(m1a m1aVar, Context context) {
-        super(context);
-        this.N1 = (byte) 5;
+    public /* synthetic */ vt0(byte b, Context context, Object obj) {
+        super(context, null);
+        this.M = b;
+        this.N = obj;
     }
 
-    @Override // dw3, android.view.View
+    @Override // android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.N1) {
-            case 4:
-                return false;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, dw3, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.N1) {
+        byte b = this.M;
+        Object obj = this.N;
+        switch (b) {
             case 0:
-                super.onDetachedFromWindow();
-                ol.u1(this);
-                break;
-            case 1:
-                super.onDetachedFromWindow();
-                ol.u1(this);
+                zt0 zt0Var = (zt0) obj;
+                wt0 wt0Var = zt0Var.a0;
+                if (wt0Var != null && !wt0Var.isFocusable()) {
+                    zt0Var.a0.setFocusable(true);
+                    zt0Var.a0.setFocusableInTouchMode(true);
+                    int H1 = zt0Var.e.H1(1);
+                    if (H1 >= 0 && H1 < zt0Var.e.g3.E.size()) {
+                        zt0Var.e.G0();
+                        zt0Var.e.C0(H1);
+                    }
+                    zt0Var.a0.requestFocus();
+                }
                 break;
             default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.N1) {
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(64.0f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.N1) {
-            case 2:
-                if (isEnabled()) {
-                    break;
-                }
-                break;
-            case 5:
-                if (isEnabled()) {
-                    motionEvent.getAction();
-                    break;
-                }
-                break;
-            case 6:
-                if (motionEvent.getAction() == 0 && !ol.F3(this)) {
-                    clearFocus();
-                    requestFocus();
-                }
-                break;
-            case 7:
-                if (motionEvent.getAction() == 0 && !ol.F3(this)) {
-                    clearFocus();
-                    requestFocus();
+                kk1 kk1Var = (kk1) obj;
+                qfc qfcVar = kk1Var.X0;
+                wt0 wt0Var2 = kk1Var.O0;
+                if (wt0Var2 != null && !wt0Var2.isFocusable()) {
+                    wt0Var2.setFocusable(true);
+                    wt0Var2.setFocusableInTouchMode(true);
+                    int H12 = qfcVar.H1(3);
+                    if (H12 >= 0 && H12 < qfcVar.g3.E.size()) {
+                        qfcVar.G0();
+                        qfcVar.C0(H12);
+                    }
+                    wt0Var2.requestFocus();
                 }
                 break;
         }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vt0(Context context, byte b) {
-        super(context);
-        this.N1 = b;
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

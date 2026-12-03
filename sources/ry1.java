@@ -1,54 +1,34 @@
 // default package
 
-import android.util.Property;
-import android.view.View;
+import android.content.Context;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ry1 extends Property {
-    public final /* synthetic */ byte a;
+public final class ry1 extends ua7 {
+    public final /* synthetic */ byte E0;
+    public final /* synthetic */ Object F0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ry1(Class cls, String str, byte b) {
-        super(cls, str);
-        this.a = b;
+    public /* synthetic */ ry1(Object obj, Context context, stb stbVar, byte b) {
+        super(context, stbVar);
+        this.E0 = b;
+        this.F0 = obj;
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.a) {
+    @Override // ua7
+    public final void m(long j) {
+        byte b = this.E0;
+        Object obj = this.F0;
+        switch (b) {
             case 0:
-                return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
-            case 1:
-                return Float.valueOf(((ld2) obj).Ad);
-            case 2:
-                return Float.valueOf(((mi8) obj).a);
-            case 3:
-                return Float.valueOf(((q99) obj).w);
-            default:
-                return Float.valueOf(((qwb) obj).h);
-        }
-    }
-
-    @Override // android.util.Property
-    public final void set(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                ((View) obj).setTranslationY(((Integer) obj2).intValue());
-                break;
-            case 1:
-                ((ld2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
-                break;
-            case 2:
-                ((mi8) obj).b(((Float) obj2).floatValue());
-                break;
-            case 3:
-                ((q99) obj).setTransitionProgress(((Float) obj2).floatValue());
+                ((ChatActivityEnterView) obj).setEffectId(j);
                 break;
             default:
-                qwb qwbVar = (qwb) obj;
-                qwbVar.h = ((Float) obj2).floatValue();
-                qwbVar.invalidate();
+                x22 x22Var = (x22) obj;
+                z12 z12Var = x22Var.R1;
+                x22Var.W1 = j;
+                z12Var.setEffect(j);
                 break;
         }
     }

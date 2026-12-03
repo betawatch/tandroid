@@ -1,171 +1,454 @@
 // default package
 
 import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
 import android.text.Layout;
-import android.text.Spanned;
-import android.text.TextPaint;
+import android.text.StaticLayout;
+import android.view.View;
+import android.view.ViewParent;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class w69 {
-    public final dw3 a;
+public class w69 extends Path {
+    public static final /* synthetic */ int v = 0;
+    public final md2 a;
     public final int b;
     public final int c;
     public final int d;
-    public final a79 e;
-    public final TextPaint f;
-    public RectF g;
+    public final boolean e;
+    public final boolean f;
+    public final byte[] g;
+    public int h;
+    public final Paint i;
+    public final hz2 j;
+    public final um k;
+    public final ArrayList l;
+    public final ArrayList m;
+    public final float n;
+    public final float o;
+    public final float p;
+    public v69 q;
+    public final int r;
+    public final jsb s;
+    public final int t;
+    public final ArrayList u;
 
-    public w69(dw3 dw3Var, Layout layout, Spanned spanned, a79 a79Var) {
-        int i;
-        int i2;
-        this.a = dw3Var;
-        this.e = a79Var;
-        this.f = layout.getPaint();
-        a79Var.c = spanned.getSpanStart(a79Var);
-        boolean z = a79Var.a;
-        int spanEnd = spanned.getSpanEnd(a79Var);
-        a79Var.d = spanEnd;
-        if (spanEnd - 1 >= 0 && spanEnd < spanned.length() && spanned.charAt(a79Var.d) != '\n' && spanned.charAt(a79Var.d - 1) == '\n') {
-            a79Var.d--;
-        }
-        int lineForOffset = layout.getLineForOffset(a79Var.c);
-        int lineForOffset2 = layout.getLineForOffset(a79Var.d);
-        a79Var.f = lineForOffset2 - lineForOffset < 1;
-        a79Var.h = lineForOffset <= 0;
-        a79Var.n = lineForOffset2 + 1 >= layout.getLineCount();
-        if (z) {
-            int lineTop = layout.getLineTop(lineForOffset);
-            if (a79Var.f) {
-                i = 0;
-            } else {
-                i = (a79Var.h ? 2 : 0) + 3;
+    public w69(final View view, final ViewParent viewParent, int i, ArrayList<r87> arrayList, int i2, int i3, float f) {
+        int i4;
+        Paint paint = new Paint(1);
+        this.i = paint;
+        this.j = new hz2();
+        this.l = new ArrayList();
+        this.m = new ArrayList();
+        this.t = 1;
+        this.u = new ArrayList();
+        this.a = null;
+        final byte b = 0;
+        this.k = new um(0.0f, new Runnable() { // from class: u69
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b2 = b;
+                Object obj = viewParent;
+                View view2 = view;
+                switch (b2) {
+                    case 0:
+                        int i5 = w69.v;
+                        if (view2 != null) {
+                            view2.invalidate();
+                        }
+                        if (obj instanceof View) {
+                            ((View) obj).invalidate();
+                            break;
+                        }
+                        break;
+                    default:
+                        int i6 = w69.v;
+                        if (view2 != null) {
+                            view2.invalidate();
+                        }
+                        if (obj instanceof View) {
+                            ((View) obj).invalidate();
+                            break;
+                        }
+                        break;
+                }
             }
-            this.b = ol.M(3 - i) + lineTop;
-            int lineBottom = layout.getLineBottom(lineForOffset2);
-            if (a79Var.f) {
-                i2 = 0;
-            } else {
-                i2 = (a79Var.n ? 2 : 0) + 3;
+        }, 350L, 420L, k63.h);
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = false;
+        this.f = false;
+        if (arrayList == null) {
+            return;
+        }
+        int M = pl.M(4.0f);
+        this.h = M;
+        paint.setPathEffect(new CornerPathEffect(M));
+        boolean z = false;
+        for (int i5 = 0; i5 < arrayList.size(); i5++) {
+            r87 r87Var = arrayList.get(i5);
+            if (r87Var != null && i2 <= r87Var.r && i3 >= (i4 = r87Var.n)) {
+                int max = Math.max(0, i2 - i4);
+                int i6 = r87Var.n;
+                int min = Math.min(i3 - i6, r87Var.r - i6);
+                float f2 = -f;
+                this.n = f2;
+                if (r87Var.I && !r87Var.J) {
+                    this.n = f2 + (r87Var.V ? pl.M(14.0f) : pl.M(10.0f));
+                }
+                this.o = r87Var.q(arrayList) + r87Var.f;
+                this.p = r87Var.J ? pl.M(10.0f) : 0.0f;
+                z = z || pl.L1(r87Var.e.getText());
+                StaticLayout staticLayout = r87Var.e;
+                if (z) {
+                    staticLayout.getSelectionPath(max, min, this);
+                } else {
+                    e(staticLayout, max, min);
+                }
+                if (r87Var.K && r87Var.h()) {
+                    this.m.add(Integer.valueOf(r87Var.c));
+                }
             }
-            this.c = lineBottom - ol.M(2 - i2);
-        } else {
-            this.b = ol.M(3 - (a79Var.f ? 1 : 2)) + layout.getLineTop(lineForOffset);
-            this.c = layout.getLineBottom(lineForOffset2) - ol.M(2 - (a79Var.f ? 1 : 2));
         }
-        a79Var.r = false;
-        float f = 0.0f;
-        while (lineForOffset <= lineForOffset2) {
-            f = Math.max(f, layout.getLineRight(lineForOffset));
-            if (layout.getLineLeft(lineForOffset) > 0.0f) {
-                a79Var.r = true;
-            }
-            lineForOffset++;
-        }
-        this.d = (int) Math.ceil(f);
-        if (z && dw3Var != null && a79Var.K == null) {
-            a79Var.K = new re4(dw3Var);
-        }
+        d();
     }
 
-    public final void a(Canvas canvas, int i, int i2) {
-        Path path;
-        Path path2;
-        Path path3;
-        int i3;
-        float f;
-        Path path4;
-        Path path5;
-        Path path6;
-        a79 a79Var = this.e;
-        int i4 = a79Var.J;
-        float[] fArr = a79Var.E;
-        boolean z = a79Var.a;
-        Paint paint = a79Var.y;
-        Paint paint2 = a79Var.G;
-        float[] fArr2 = a79Var.H;
-        Drawable drawable = a79Var.x;
-        if (i4 != i2) {
-            a79Var.J = i2;
-            drawable.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
-            paint2.setColor(i2);
-            paint.setColor(lo2.o(i2, 30));
+    public static void b(hz2 hz2Var, v69 v69Var, float f, float f2, Rect rect, float f3) {
+        float x = v69Var.j != null ? r0.getX() - v69Var.k : 0.0f;
+        float y = v69Var.j != null ? r2.getY() - v69Var.l : 0.0f;
+        hz2Var.addRect(pl.T1(rect.left - f, v69Var.a + x, f3), pl.T1(v69Var.e ? rect.top - f2 : v69Var.g + y, v69Var.c + y, f3), pl.T1(rect.right - f, v69Var.b + x, f3), pl.T1(v69Var.f ? rect.bottom - f2 : v69Var.h + y, v69Var.d + y, f3), Path.Direction.CW);
+    }
+
+    public final void a(float f, float f2, float f3, float f4) {
+        if (f >= f3) {
+            return;
         }
-        int M = z ? i : ol.M(32.0f) + this.d;
-        int i5 = ((double) M) >= ((double) i) * 0.95d ? i : M;
+        float f5 = this.p;
+        float max = Math.max(f5, f);
+        float max2 = Math.max(f5, f3);
+        float f6 = this.n;
+        float f7 = max + f6;
+        float f8 = this.o;
+        float f9 = f2 + f8;
+        float f10 = max2 + f6;
+        v69 v69Var = new v69();
+        v69Var.a = f7 - pl.M(3.0f);
+        v69Var.b = f10 + pl.M(3.0f);
+        v69Var.c = f9;
+        v69Var.d = f4 + f8;
+        v69Var.i = this.r;
+        jsb jsbVar = this.s;
+        v69Var.j = jsbVar;
+        if (jsbVar != null) {
+            v69Var.k = jsbVar.getX();
+            v69Var.l = jsbVar.getY();
+        }
+        v69 v69Var2 = this.q;
+        if (v69Var2 != null) {
+            float f11 = v69Var2.d;
+            v69Var2.h = (f11 + f9) / 2.0f;
+            v69Var.g = (f11 + f9) / 2.0f;
+        }
+        this.l.add(v69Var);
+        this.q = v69Var;
+    }
+
+    @Override // android.graphics.Path
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        a(f, f2, f3, f4);
+    }
+
+    public final void c(Canvas canvas, float f, float f2, Rect rect, float f3) {
+        hz2 hz2Var;
+        ArrayList arrayList;
+        Rect rect2 = rect;
+        int i = 0;
+        float e = this.k.e(false, 1.0f);
         canvas.save();
-        canvas.translate(0.0f, 0.0f);
-        RectF rectF = ol.P;
-        int i6 = this.b;
-        float f2 = i6;
-        float f3 = i5;
-        int i7 = i5;
-        int i8 = this.c;
-        float f4 = i8;
-        rectF.set(0.0f, f2, f3, f4);
-        fArr[7] = 0.0f;
-        fArr[6] = 0.0f;
-        fArr[1] = 0.0f;
-        fArr[0] = 0.0f;
-        float M2 = ol.M(4.0f);
-        fArr[5] = M2;
-        fArr[4] = M2;
-        fArr[3] = M2;
-        fArr[2] = M2;
-        path = a79Var.F;
-        path.rewind();
-        path2 = a79Var.F;
-        Path.Direction direction = Path.Direction.CW;
-        path2.addRoundRect(rectF, fArr, direction);
-        path3 = a79Var.F;
-        canvas.drawPath(path3, paint);
-        if (!z || this.a == null || a79Var.K == null) {
-            i3 = i8;
-            f = f2;
+        boolean z = this.f;
+        hz2 hz2Var2 = this.j;
+        md2 md2Var = this.a;
+        Paint paint = this.i;
+        if (z) {
+            int W1 = pl.W1(e, pl.M(4.0f), 0);
+            if (this.h != W1) {
+                this.h = W1;
+                paint.setPathEffect(new CornerPathEffect(W1));
+            }
+            hz2Var2.rewind();
+            int Y1 = md2Var.Y1(this.g);
+            RectF rectF = pl.P;
+            rectF.set(md2Var.getBackgroundDrawableLeft(), md2Var.X1(Y1), md2Var.getBackgroundDrawableRight(), md2Var.W1(Y1));
+            pl.Z1(rect2, rectF, e, rectF);
+            hz2Var2.addRect(rectF, Path.Direction.CW);
+            hz2Var2.a();
         } else {
-            if (this.g == null) {
-                this.g = new RectF();
+            if (!this.e) {
+                int i2 = this.t;
+                ArrayList arrayList2 = this.l;
+                if (i2 <= 1) {
+                    canvas.translate(f, f2);
+                    hz2Var2.rewind();
+                    while (i < arrayList2.size()) {
+                        hz2 hz2Var3 = hz2Var2;
+                        b(hz2Var3, (v69) arrayList2.get(i), f, f2, rect2, e);
+                        i++;
+                        rect2 = rect;
+                        hz2Var2 = hz2Var3;
+                    }
+                    hz2Var = hz2Var2;
+                    hz2Var.a();
+                    int alpha = paint.getAlpha();
+                    paint.setAlpha((int) (alpha * f3));
+                    canvas.drawPath(hz2Var, paint);
+                    paint.setAlpha(alpha);
+                    canvas.restore();
+                }
+                canvas.translate(f, f2);
+                hz2 hz2Var4 = null;
+                int i3 = -1;
+                int i4 = 0;
+                while (true) {
+                    int size = arrayList2.size();
+                    arrayList = this.u;
+                    if (i4 >= size) {
+                        break;
+                    }
+                    v69 v69Var = (v69) arrayList2.get(i4);
+                    if (hz2Var4 != null) {
+                        if (v69Var.e) {
+                            hz2Var4.a();
+                        }
+                        hz2 hz2Var5 = hz2Var4;
+                        float f4 = e;
+                        Rect rect3 = rect2;
+                        b(hz2Var5, v69Var, f, f2, rect3, f4);
+                        hz2Var4 = hz2Var5;
+                        rect2 = rect3;
+                        e = f4;
+                        i4++;
+                    }
+                    i3++;
+                    if (i3 >= arrayList.size()) {
+                        arrayList.add(new hz2());
+                    }
+                    hz2Var4 = (hz2) arrayList.get(i3);
+                    hz2Var4.rewind();
+                    hz2 hz2Var52 = hz2Var4;
+                    float f42 = e;
+                    Rect rect32 = rect2;
+                    b(hz2Var52, v69Var, f, f2, rect32, f42);
+                    hz2Var4 = hz2Var52;
+                    rect2 = rect32;
+                    e = f42;
+                    i4++;
+                }
+                if (hz2Var4 != null) {
+                    hz2Var4.a();
+                }
+                int alpha2 = paint.getAlpha();
+                canvas.saveLayerAlpha(rect2.left - f, rect2.top - f2, rect2.right - f, rect2.bottom - f2, (int) (alpha2 * f3), 31);
+                paint.setAlpha(es7.d4);
+                while (i <= i3) {
+                    canvas.drawPath((Path) arrayList.get(i), paint);
+                    i++;
+                }
+                paint.setAlpha(alpha2);
+                canvas.restore();
+                canvas.restore();
+                return;
             }
-            int M3 = ol.M(3.333f);
-            i3 = i8;
-            f = f2;
-            a79Var.K.c(canvas, this.g, i7 - M3, i8 - M3, i2, a79Var.e, b());
-        }
-        rectF.set(-ol.M(3.0f), f, 0.0f, f4);
-        float M4 = ol.M(4.0f);
-        fArr2[7] = M4;
-        fArr2[6] = M4;
-        fArr2[1] = M4;
-        fArr2[0] = M4;
-        fArr2[5] = 0.0f;
-        fArr2[4] = 0.0f;
-        fArr2[3] = 0.0f;
-        fArr2[2] = 0.0f;
-        path4 = a79Var.I;
-        path4.rewind();
-        path5 = a79Var.I;
-        path5.addRoundRect(rectF, fArr2, direction);
-        path6 = a79Var.I;
-        canvas.drawPath(path6, paint2);
-        if (!a79Var.r) {
-            int intrinsicHeight = (int) (((i6 + i3) - drawable.getIntrinsicHeight()) / 2.0f);
-            if (intrinsicHeight > ol.M(8.0f) + i6) {
-                intrinsicHeight = ol.M(4.0f) + i6;
+            int W12 = pl.W1(e, pl.M(4.0f), 0);
+            if (this.h != W12) {
+                this.h = W12;
+                paint.setPathEffect(new CornerPathEffect(W12));
             }
-            drawable.setBounds((i7 - drawable.getIntrinsicWidth()) - ol.M(4.0f), intrinsicHeight, i7 - ol.M(4.0f), drawable.getIntrinsicHeight() + intrinsicHeight);
-            drawable.setAlpha(ds7.d4);
-            drawable.draw(canvas);
+            hz2Var2.rewind();
+            int e2 = md2Var.e2(-this.c);
+            RectF rectF2 = pl.P;
+            rectF2.set(md2Var.getBackgroundDrawableLeft(), md2Var.X1(e2), md2Var.getBackgroundDrawableRight(), md2Var.W1(e2));
+            pl.Z1(rect2, rectF2, e, rectF2);
+            hz2Var2.addRect(rectF2, Path.Direction.CW);
+            hz2Var2.a();
         }
+        hz2Var = hz2Var2;
+        int alpha3 = paint.getAlpha();
+        paint.setAlpha((int) (alpha3 * f3));
+        canvas.drawPath(hz2Var, paint);
+        paint.setAlpha(alpha3);
         canvas.restore();
     }
 
-    public final boolean b() {
-        return this.e.a && ((float) (this.c - this.b)) > (this.f.getTextSize() * 1.3f) * 3.0f;
+    public final void d() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.l;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            v69 v69Var = (v69) arrayList.get(i);
+            if (i == 0 || ((v69) arrayList.get(i - 1)).i != v69Var.i) {
+                v69Var.e = true;
+                v69Var.c -= pl.M(0.66f);
+            }
+            if (i == arrayList.size() - 1 || ((v69) arrayList.get(i + 1)).i != v69Var.i) {
+                v69Var.f = true;
+                v69Var.d += pl.M(0.66f);
+            }
+            i++;
+        }
+    }
+
+    public final void e(Layout layout, int i, int i2) {
+        if (i != i2) {
+            if (i2 < i) {
+                i2 = i;
+                i = i2;
+            }
+            int lineForOffset = layout.getLineForOffset(i);
+            int lineForOffset2 = layout.getLineForOffset(i2);
+            int i3 = lineForOffset;
+            while (i3 <= lineForOffset2) {
+                int lineStart = layout.getLineStart(i3);
+                int lineEnd = layout.getLineEnd(i3);
+                if (lineEnd != lineStart && (lineStart + 1 != lineEnd || !Character.isWhitespace(layout.getText().charAt(lineStart)))) {
+                    float lineLeft = (i3 != lineForOffset || i <= lineStart) ? layout.getLineLeft(i3) : layout.getPrimaryHorizontal(i);
+                    float lineRight = (i3 != lineForOffset2 || i2 >= lineEnd) ? layout.getLineRight(i3) : layout.getPrimaryHorizontal(i2);
+                    a(Math.min(lineLeft, lineRight), layout.getLineTop(i3), Math.max(lineLeft, lineRight), layout.getLineBottom(i3));
+                }
+                i3++;
+            }
+        }
+    }
+
+    public w69(md2 md2Var, int i, byte[] bArr) {
+        Paint paint = new Paint(1);
+        this.i = paint;
+        this.j = new hz2();
+        this.l = new ArrayList();
+        this.m = new ArrayList();
+        this.t = 1;
+        this.u = new ArrayList();
+        this.a = md2Var;
+        this.k = new um(0.0f, new wc2(md2Var, (byte) 13), 350L, 420L, k63.h);
+        this.b = i;
+        this.g = bArr;
+        this.c = 0;
+        this.d = 0;
+        this.e = false;
+        this.f = true;
+        int M = pl.M(4.0f);
+        this.h = M;
+        paint.setPathEffect(new CornerPathEffect(M));
+    }
+
+    public w69(md2 md2Var, int i, int i2) {
+        Paint paint = new Paint(1);
+        this.i = paint;
+        this.j = new hz2();
+        this.l = new ArrayList();
+        this.m = new ArrayList();
+        this.t = 1;
+        this.u = new ArrayList();
+        this.a = md2Var;
+        this.k = new um(0.0f, new wc2(md2Var, (byte) 12), 350L, 420L, k63.h);
+        this.b = i;
+        int i3 = -i2;
+        this.c = i3;
+        this.d = i3;
+        this.e = true;
+        this.f = false;
+        int M = pl.M(4.0f);
+        this.h = M;
+        paint.setPathEffect(new CornerPathEffect(M));
+    }
+
+    public w69(final View view, final ViewParent viewParent, int i, rq9 rq9Var, int i2, int i3) {
+        final byte b = 1;
+        Paint paint = new Paint(1);
+        this.i = paint;
+        this.j = new hz2();
+        this.l = new ArrayList();
+        this.m = new ArrayList();
+        this.t = 1;
+        this.u = new ArrayList();
+        this.a = null;
+        this.k = new um(0.0f, new Runnable() { // from class: u69
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b2 = b;
+                Object obj = viewParent;
+                View view2 = view;
+                switch (b2) {
+                    case 0:
+                        int i5 = w69.v;
+                        if (view2 != null) {
+                            view2.invalidate();
+                        }
+                        if (obj instanceof View) {
+                            ((View) obj).invalidate();
+                            break;
+                        }
+                        break;
+                    default:
+                        int i6 = w69.v;
+                        if (view2 != null) {
+                            view2.invalidate();
+                        }
+                        if (obj instanceof View) {
+                            ((View) obj).invalidate();
+                            break;
+                        }
+                        break;
+                }
+            }
+        }, 350L, 420L, k63.h);
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = false;
+        this.f = false;
+        if (rq9Var == null) {
+            return;
+        }
+        ArrayList arrayList = rq9Var.n;
+        int M = pl.M(4.0f);
+        this.h = M;
+        paint.setPathEffect(new CornerPathEffect(M));
+        this.p = -3.4028235E38f;
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            jsb jsbVar = (jsb) arrayList.get(i4);
+            Layout a = jsbVar == null ? null : jsbVar.a();
+            if (a != null && a.getText() != null) {
+                int intValue = ((Integer) rq9Var.o.get(i4)).intValue();
+                int length = a.getText().length();
+                int j = Utilities.j(i2 - intValue, length, 0);
+                int j2 = Utilities.j(i3 - intValue, length, 0);
+                if (j < j2) {
+                    this.n = jsbVar.getX();
+                    this.o = jsbVar.getY();
+                    this.s = jsbVar;
+                    this.q = null;
+                    int size = this.l.size();
+                    if (pl.L1(a.getText())) {
+                        a.getSelectionPath(j, j2, this);
+                    } else {
+                        e(a, j, j2);
+                    }
+                    if (this.l.size() > size) {
+                        this.r++;
+                    }
+                }
+            }
+        }
+        this.t = Math.max(1, this.r);
+        d();
     }
 }

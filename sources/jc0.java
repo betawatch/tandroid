@@ -2,264 +2,124 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class jc0 extends af0 {
-    public final /* synthetic */ byte H;
-    public final /* synthetic */ Object I;
+public final class jc0 extends View {
+    public hc0 a;
+    public final um b;
+    public boolean c;
+    public boolean d;
+    public final z45 e;
+    public Drawable f;
+    public Drawable h;
+    public boolean n;
+    public Paint r;
+    public Paint s;
+    public boolean w;
+    public final /* synthetic */ mc0 x;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jc0(ow0 ow0Var, Context context) {
+    public jc0(mc0 mc0Var, Context context) {
         super(context);
-        this.H = (byte) 1;
-        this.I = ow0Var;
-        this.a = new ul(this, this, (byte) 1);
+        this.x = mc0Var;
+        um umVar = new um(400L, pl.H);
+        this.b = umVar;
+        this.e = new z45();
+        umVar.a = this;
     }
 
-    @Override // af0
-    public final ImageReceiver c() {
-        switch (this.H) {
-            case 6:
-                return new ul(this, this, (byte) 4);
-            default:
-                return super.c();
-        }
-    }
-
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x00b3, code lost:
+    
+        if (r14.n != (r14.d && r14.a == null)) goto L28;
+     */
     @Override // android.view.View
-    public final void invalidate() {
-        byte b = this.H;
-        Object obj = this.I;
-        switch (b) {
-            case 0:
-                super.invalidate();
-                ((kc0) obj).invalidate();
-                break;
-            case 1:
-            case 6:
-            default:
-                super.invalidate();
-                break;
-            case 2:
-                y81 y81Var = ((hj1) obj).h;
-                if (y81Var != null) {
-                    y81Var.invalidate();
-                }
-                super.invalidate();
-                break;
-            case 3:
-                y81 y81Var2 = ((ua2) obj).f;
-                if (y81Var2 != null) {
-                    y81Var2.invalidate();
-                }
-                super.invalidate();
-                break;
-            case 4:
-                if (!lm5.b(this)) {
-                    super.invalidate();
-                    ((x04) obj).f();
-                    break;
-                }
-                break;
-            case 5:
-                y81 y81Var3 = ((rg5) obj).e;
-                if (y81Var3 != null) {
-                    y81Var3.invalidate();
-                }
-                super.invalidate();
-                break;
-            case 7:
-                y81 y81Var4 = ((dk6) obj).h;
-                if (y81Var4 != null) {
-                    y81Var4.invalidate();
-                }
-                super.invalidate();
-                break;
-        }
-    }
-
-    @Override // af0, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void onDraw(Canvas canvas) {
-        byte b = this.H;
-        Object obj = this.I;
-        switch (b) {
-            case 1:
-                if (!((ow0) obj).w) {
-                    if (this.a.t() != null) {
-                        this.a.i0(0.0f, 0.0f, getWidth(), (getWidth() / r2.getIntrinsicWidth()) * r2.getIntrinsicHeight());
-                        this.a.h(canvas, null);
-                        break;
-                    }
-                } else {
-                    super.onDraw(canvas);
-                    break;
+        Paint paint;
+        super.onDraw(canvas);
+        float f = this.c ? 1.0f : 0.0f;
+        um umVar = this.b;
+        umVar.e(false, f);
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        hc0 hc0Var = this.a;
+        if (hc0Var != null) {
+            int i = hc0Var.c;
+            int i2 = hc0Var.d;
+            int i3 = hc0Var.e;
+            int i4 = hc0Var.f;
+            z45 z45Var = this.e;
+            z45Var.d(i, i2, i3, i4);
+            z45Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            paint = z45Var.c;
+        } else {
+            if (this.s == null) {
+                Paint paint2 = new Paint(1);
+                this.s = paint2;
+                paint2.setColor(wtb.w0(null, wtb.zf, false));
+            }
+            paint = this.s;
+        }
+        if (umVar.c == 0.0f) {
+            canvas.drawCircle(measuredWidth, measuredHeight, pl.M(15.0f), paint);
+        } else {
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(pl.M(2.0f));
+            canvas.drawCircle(measuredWidth, measuredHeight, pl.O(13.5f), paint);
+            paint.setStyle(Paint.Style.FILL);
+            canvas.drawCircle(measuredWidth, measuredHeight, en4.z(1.0f, umVar.c, pl.M(5.0f), pl.M(10.0f)), paint);
+        }
+        if (this.w) {
+            if (this.h != null) {
+            }
+            this.h = getContext().getResources().getDrawable(R.drawable.msg_mini_lock2).mutate();
+            boolean z = this.d && this.a == null;
+            this.n = z;
+            this.h.setColorFilter(new PorterDuffColorFilter(z ? wtb.w0(null, wtb.Bf, false) : -1, PorterDuff.Mode.SRC_IN));
+            this.h.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.h.getIntrinsicHeight() / 2.0f)), (int) ((this.h.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.h.getIntrinsicHeight() / 2.0f) + measuredHeight));
+            float T1 = pl.T1(1.05f, 0.92f, umVar.c);
+            canvas.save();
+            canvas.scale(T1, T1, measuredWidth, measuredHeight);
+            this.h.draw(canvas);
+            canvas.restore();
+            return;
+        }
+        if (this.d) {
+            if (this.a == null) {
+                if (this.f == null) {
+                    Drawable drawable = getContext().getDrawable(R.drawable.msg_filled_plus);
+                    this.f = drawable;
+                    drawable.setColorFilter(new PorterDuffColorFilter(wtb.w0(null, wtb.Bf, false), PorterDuff.Mode.MULTIPLY));
                 }
-                break;
-            case 8:
-                if (this.a.R0) {
-                    RectF rectF = ol.P;
-                    rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                    ((kb8) obj).a(1.0f, canvas, rectF, true);
-                }
-                super.onDraw(canvas);
-                break;
-            case 9:
-                nka nkaVar = (nka) obj;
-                jc0 jc0Var = nkaVar.b;
-                float f = jc0Var.getImageReceiver().B() ? 1.0f - jc0Var.getImageReceiver().i1 : 1.0f;
-                nkaVar.d.setAlpha(f);
-                nkaVar.a.setAlpha(f);
-                super.onDraw(canvas);
-                break;
-            case 10:
-                ugc ugcVar = (ugc) obj;
-                o92 o92Var = ugcVar.U;
-                if (!ugcVar.G) {
-                    super.onDraw(canvas);
-                    break;
-                } else {
-                    o92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                    mcb.h(ugcVar.V, canvas, this.a, o92Var);
-                    break;
-                }
-            case 11:
-                super.onDraw(canvas);
-                o1d o1dVar = (o1d) obj;
-                p1d p1dVar = o1dVar.s;
-                Object obj2 = o1dVar.h;
-                if ((obj2 instanceof n2d) || (obj2 instanceof o2d)) {
-                    canvas.drawLine(1.0f, 0.0f, getMeasuredWidth() - 1, 0.0f, p1dVar.n);
-                    canvas.drawLine(0.0f, 0.0f, 0.0f, getMeasuredHeight(), p1dVar.n);
-                    canvas.drawLine(getMeasuredWidth() - 1, 0.0f, getMeasuredWidth() - 1, getMeasuredHeight(), p1dVar.n);
-                    canvas.drawLine(1.0f, getMeasuredHeight() - 1, getMeasuredWidth() - 1, getMeasuredHeight() - 1, p1dVar.n);
-                }
-                if (o1dVar.e) {
-                    p1dVar.r.setColor(wtb.b0);
-                    int measuredWidth = getMeasuredWidth() / 2;
-                    int measuredHeight = getMeasuredHeight() / 2;
-                    canvas.drawCircle(measuredWidth, measuredHeight, ol.M(20.0f), p1dVar.r);
-                    Drawable drawable = p1dVar.w;
-                    drawable.setBounds(cq1.A(2, measuredWidth, drawable), cq1.y(2, measuredHeight, p1dVar.w), cq1.w(2, measuredWidth, p1dVar.w), cq1.i(2, measuredHeight, p1dVar.w));
-                    p1dVar.w.draw(canvas);
-                    break;
-                }
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+                this.f.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.f.getIntrinsicHeight() / 2.0f)), (int) ((this.f.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.f.getIntrinsicHeight() / 2.0f) + measuredHeight));
+                this.f.draw(canvas);
+                return;
+            }
+            if (this.r == null) {
+                Paint paint3 = new Paint(1);
+                this.r = paint3;
+                paint3.setColor(-1);
+            }
+            this.r.setAlpha(Math.round(Utilities.i(umVar.c, 1.0f, 0.0f) * 255.0f));
+            canvas.drawCircle(measuredWidth, measuredHeight, pl.M(1.5f), this.r);
+            canvas.drawCircle(measuredWidth - (pl.M(5.0f) * umVar.c), measuredHeight, pl.M(1.5f), this.r);
+            canvas.drawCircle((pl.M(5.0f) * umVar.c) + measuredWidth, measuredHeight, pl.M(1.5f), this.r);
         }
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        switch (this.H) {
-            case 6:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(240.0f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.H) {
-            case 10:
-                if (!((ugc) this.I).U.a(this, motionEvent)) {
-                    break;
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // af0, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.H) {
-            case 6:
-                return drawable == ((tg6) this.I).n || super.verifyDrawable(drawable);
-            default:
-                return super.verifyDrawable(drawable);
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jc0(byte b, Context context, Object obj) {
-        super(context);
-        this.H = b;
-        this.I = obj;
-    }
-
-    @Override // android.view.View
-    public final void invalidate(Rect rect) {
-        switch (this.H) {
-            case 0:
-                super.invalidate(rect);
-                ((kc0) this.I).invalidate();
-                break;
-            default:
-                super.invalidate(rect);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        byte b = this.H;
-        Object obj = this.I;
-        switch (b) {
-            case 0:
-                super.invalidate(i, i2, i3, i4);
-                ((kc0) obj).invalidate();
-                break;
-            case 1:
-            case 6:
-            default:
-                super.invalidate(i, i2, i3, i4);
-                break;
-            case 2:
-                y81 y81Var = ((hj1) obj).h;
-                if (y81Var != null) {
-                    y81Var.invalidate();
-                }
-                super.invalidate(i, i2, i3, i4);
-                break;
-            case 3:
-                y81 y81Var2 = ((ua2) obj).f;
-                if (y81Var2 != null) {
-                    y81Var2.invalidate();
-                }
-                super.invalidate(i, i2, i3, i4);
-                break;
-            case 4:
-                if (!lm5.b(this)) {
-                    super.invalidate(i, i2, i3, i4);
-                    break;
-                }
-                break;
-            case 5:
-                y81 y81Var3 = ((rg5) obj).e;
-                if (y81Var3 != null) {
-                    y81Var3.invalidate();
-                }
-                super.invalidate(i, i2, i3, i4);
-                break;
-            case 7:
-                y81 y81Var4 = ((dk6) obj).h;
-                if (y81Var4 != null) {
-                    y81Var4.invalidate();
-                }
-                super.invalidate(i, i2, i3, i4);
-                break;
-        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.x.Q, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(48.0f), TLObject.FLAG_30));
     }
 }

@@ -1,12 +1,20 @@
 // default package
 
-import android.view.MotionEvent;
+import android.content.Context;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class yga extends tz8 {
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
+public final class yga extends qx8 {
+    public final /* synthetic */ gha H;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yga(gha ghaVar, gha ghaVar2, Context context) {
+        super(ghaVar2, context);
+        this.H = ghaVar;
+    }
+
+    @Override // sc9
+    public final void f() {
+        this.H.c.g3.O(true);
     }
 }

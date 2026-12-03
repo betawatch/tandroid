@@ -1,23 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final class qm2 {
-    public final rm2 a;
-    public final int b;
-    public final int c;
+import android.text.InputFilter;
+import android.text.Spanned;
 
-    public qm2(rm2 rm2Var, int i, int i2) {
-        this.a = rm2Var;
-        this.b = i;
-        this.c = i2;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public abstract class qm2 implements InputFilter {
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public qm2(int i) {
+        this.a = i;
     }
 
-    public final float a(float f) {
-        return (f / this.a.d[this.c]) * this.b;
-    }
-
-    public final float b(float f) {
-        return (f / this.a.d[this.c]) * (this.b + 1);
+    @Override // android.text.InputFilter
+    public CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        int codePointCount = this.a - (Character.codePointCount(spanned, 0, spanned.length()) - Character.codePointCount(spanned, i3, i4));
+        if (codePointCount <= 0) {
+            return "";
+        }
+        if (codePointCount >= Character.codePointCount(charSequence, i, i2)) {
+            return null;
+        }
+        int i5 = codePointCount + i;
+        return (Character.isHighSurrogate(charSequence.charAt(i5 + (-1))) && (i5 = i5 + (-1)) == i) ? "" : charSequence.subSequence(i, i5);
     }
 }

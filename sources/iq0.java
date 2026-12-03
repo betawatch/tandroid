@@ -1,146 +1,269 @@
 // default package
 
-import android.app.DownloadManager;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Environment;
-import android.text.TextUtils;
+import android.content.Context;
 import android.util.Pair;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.io.File;
-import org.json.JSONObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class iq0 {
-    public Long a;
-    public final String b;
-    public final String c;
-    public File d;
-    public final String e;
-    public long f;
-    public long g;
-    public boolean h;
-    public boolean i;
-    public long j;
-    public boolean k;
-    public boolean l;
-    public final Runnable m = new e00(this, 22);
-    public final /* synthetic */ jq0 n;
+public final class iq0 extends p21 {
+    public final stb a;
+    public final gq0 b;
+    public final hq0 c;
+    public final TextView d;
+    public final TextView e;
+    public jq0 f;
+    public int h;
 
-    public iq0(jq0 jq0Var, String str, String str2) {
-        this.n = jq0Var;
-        this.b = str;
-        this.c = str2;
-        TLRPC.User X1 = yg7.s1(jq0Var.b).X1(Long.valueOf(jq0Var.c));
-        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(lhc.r(X1));
-        request.setDescription(TextUtils.isEmpty(str2) ? "Downloading file..." : ig4.y("Downloading ", str2, "..."));
-        request.setNotificationVisibility(0);
-        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
-        this.a = Long.valueOf(jq0Var.d.enqueue(request));
+    public iq0(Context context, stb stbVar) {
+        super(context, stbVar);
+        this.h = 0;
+        this.a = stbVar;
+        gq0 gq0Var = new gq0(pl.M(10.0f));
+        gq0Var.a.setColor(wtb.v0(wtb.wj, stbVar));
+        this.b = gq0Var;
+        setBackground(gq0Var);
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        hq0 hq0Var = new hq0(context, imageView);
+        this.c = hq0Var;
+        imageView.setImageDrawable(hq0Var);
+        addView(imageView, sye.d(40, 40.0f, 23, 7.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, sye.d(-1, -2.0f, 23, 54.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 14.0f);
+        int i = wtb.yj;
+        uub.X(textView, i, stbVar);
+        textView.setTypeface(pl.o());
+        TextView m = op8.m(linearLayout, textView, sye.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.e = m;
+        m.setTextSize(1, 13.0f);
+        uub.X(m, i, stbVar);
+        linearLayout.addView(m, sye.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
-    public final void a() {
-        jq0 jq0Var = this.n;
-        jq0Var.getClass();
-        this.i = true;
-        Long l = this.a;
-        if (l != null) {
-            jq0Var.d.remove(l.longValue());
-            this.a = null;
-        }
-        jq0Var.e.remove(this);
-        jq0Var.e();
-    }
+    private void setButton(int i) {
+        if (this.h != i) {
+            this.h = i;
+            if (i == 0) {
+                setButton((o21) null);
+                return;
+            }
+            stb stbVar = this.a;
+            final byte b = 1;
+            if (i == 1) {
+                s31 s31Var = new s31(stbVar, getContext(), true);
+                s31Var.e(qf6.M0(2131753059, null));
+                final byte b2 = 0;
+                s31Var.b = new Runnable(this) { // from class: fq0
+                    public final /* synthetic */ iq0 b;
 
-    public final Pair b() {
-        if (this.h) {
-            return new Pair(Long.valueOf(this.g), Long.valueOf(this.g));
-        }
-        if (this.a == null || this.i) {
-            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
-        }
-        if (System.currentTimeMillis() - this.j < 150) {
-            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
-        }
-        d();
-        return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
-    }
-
-    public final boolean c() {
-        return (this.h || this.a == null) ? false : true;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x00a7, code lost:
-    
-        if (0 == 0) goto L29;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d() {
-        jq0 jq0Var = this.n;
-        if (this.h || this.i) {
-            return;
-        }
-        Runnable runnable = this.m;
-        ol.r(runnable);
-        this.j = System.currentTimeMillis();
-        DownloadManager.Query query = new DownloadManager.Query();
-        query.setFilterById(this.a.longValue());
-        Cursor cursor = null;
-        try {
-            try {
-                cursor = jq0Var.d.query(query);
-                if (cursor.moveToFirst()) {
-                    int i = cursor.getInt(cursor.getColumnIndex("status"));
-                    if (i == 8) {
-                        File file = new File(Uri.parse(cursor.getString(cursor.getColumnIndex("local_uri"))).getPath());
-                        this.d = file;
-                        this.h = true;
-                        long length = file.length();
-                        this.g = length;
-                        if (length <= 0) {
-                            a();
-                        }
-                        jq0Var.f();
-                    } else if (i == 16) {
-                        a();
-                        cursor.close();
-                        return;
-                    } else {
-                        this.f = cursor.getLong(cursor.getColumnIndex("bytes_so_far"));
-                        this.g = cursor.getLong(cursor.getColumnIndex("total_size"));
-                        ol.e3(runnable, 160L);
+                    {
+                        this.b = this;
                     }
-                } else if (!this.h) {
-                    a();
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        File file;
+                        byte b3 = b2;
+                        iq0 iq0Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                u31 bulletin = iq0Var.getBulletin();
+                                if (bulletin != null) {
+                                    bulletin.j = 2750;
+                                    bulletin.i(true);
+                                }
+                                jq0 jq0Var = iq0Var.f;
+                                if (jq0Var != null) {
+                                    jq0Var.a();
+                                    break;
+                                }
+                                break;
+                            default:
+                                u31 bulletin2 = iq0Var.getBulletin();
+                                if (bulletin2 != null) {
+                                    bulletin2.b();
+                                }
+                                jq0 jq0Var2 = iq0Var.f;
+                                if (jq0Var2 != null && (file = jq0Var2.d) != null && file.exists()) {
+                                    File file2 = jq0Var2.d;
+                                    pl.u2(file2, file2.getName(), null, LaunchActivity.H1, null, true);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                };
+                if (getBulletin() != null) {
+                    s31Var.d = getBulletin();
                 }
-            } catch (Exception e) {
-                ue4.g(e, true);
+                setButton(s31Var);
+                return;
             }
-            cursor.close();
-            jq0Var.e();
-        } catch (Throwable th) {
-            if (0 != 0) {
-                cursor.close();
+            if (i == 2) {
+                s31 s31Var2 = new s31(stbVar, getContext(), true);
+                s31Var2.e(qf6.M0(2131753058, null));
+                s31Var2.b = new Runnable(this) { // from class: fq0
+                    public final /* synthetic */ iq0 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        File file;
+                        byte b3 = b;
+                        iq0 iq0Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                u31 bulletin = iq0Var.getBulletin();
+                                if (bulletin != null) {
+                                    bulletin.j = 2750;
+                                    bulletin.i(true);
+                                }
+                                jq0 jq0Var = iq0Var.f;
+                                if (jq0Var != null) {
+                                    jq0Var.a();
+                                    break;
+                                }
+                                break;
+                            default:
+                                u31 bulletin2 = iq0Var.getBulletin();
+                                if (bulletin2 != null) {
+                                    bulletin2.b();
+                                }
+                                jq0 jq0Var2 = iq0Var.f;
+                                if (jq0Var2 != null && (file = jq0Var2.d) != null && file.exists()) {
+                                    File file2 = jq0Var2.d;
+                                    pl.u2(file2, file2.getName(), null, LaunchActivity.H1, null, true);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                };
+                if (getBulletin() != null) {
+                    s31Var2.d = getBulletin();
+                }
+                setButton(s31Var2);
             }
-            throw th;
         }
     }
 
-    public iq0(jq0 jq0Var, JSONObject jSONObject) {
-        this.n = jq0Var;
-        this.b = jSONObject.optString("url");
-        this.c = jSONObject.optString("file_name");
-        this.g = jSONObject.optLong("size");
-        this.h = jSONObject.optBoolean("done");
-        this.e = jSONObject.optString("mime");
-        String optString = jSONObject.optString("path");
-        if (TextUtils.isEmpty(optString)) {
-            return;
+    public final boolean g(jq0 jq0Var) {
+        jq0 jq0Var2 = this.f;
+        hq0 hq0Var = this.c;
+        if (jq0Var2 != jq0Var) {
+            um umVar = hq0Var.k;
+            hq0Var.h = false;
+            umVar.getClass();
+            umVar.e(true, 0.0f);
+            l79 l79Var = hq0Var.l;
+            if (l79Var != null) {
+                l79Var.y(true);
+                hq0Var.l = null;
+            }
+            um umVar2 = hq0Var.i;
+            hq0Var.f = false;
+            umVar2.getClass();
+            umVar2.e(true, 0.0f);
         }
-        this.d = new File(optString);
+        this.f = jq0Var;
+        this.d.setText(jq0Var.c);
+        boolean c = jq0Var.c();
+        TextView textView = this.e;
+        if (c) {
+            Pair b = jq0Var.b();
+            hq0Var.getClass();
+            boolean z = ((Long) b.second).longValue() > 0;
+            hq0Var.f = z;
+            if (z) {
+                hq0Var.g = Utilities.i(((Long) b.first).longValue() / ((Long) b.second).longValue(), 1.0f, 0.0f);
+            }
+            hq0Var.invalidateSelf();
+            if (((Long) b.first).longValue() <= 0) {
+                textView.setText(qf6.M0(2131753056, null));
+            } else {
+                long longValue = ((Long) b.second).longValue();
+                Object obj = b.first;
+                if (longValue <= 0) {
+                    textView.setText(pl.j0(((Long) obj).longValue(), false, false));
+                } else {
+                    textView.setText(pl.j0(((Long) obj).longValue(), false, false) + " / " + pl.j0(((Long) b.second).longValue(), false, false));
+                }
+            }
+            setButton(1);
+            return false;
+        }
+        if (jq0Var.i) {
+            u31 bulletin = getBulletin();
+            if (bulletin != null) {
+                bulletin.b();
+            }
+            return true;
+        }
+        if (jq0Var.h) {
+            textView.setText(qf6.M0(2131753057, null));
+            setButton(2);
+            if (!hq0Var.h) {
+                hq0Var.h = true;
+                l79 l79Var2 = new l79(R.raw.contact_check, pl.M(40.0f), pl.M(40.0f));
+                hq0Var.l = l79Var2;
+                l79Var2.N(hq0Var.a);
+                hq0Var.l.F(true);
+                hq0Var.l.start();
+                hq0Var.g = 1.0f;
+            }
+            u31 bulletin2 = getBulletin();
+            if (bulletin2 != null) {
+                bulletin2.i(false);
+                bulletin2.j = 5000;
+                bulletin2.i(true);
+            }
+        }
+        return false;
+    }
+
+    @Override // p21, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(68.0f), TLObject.FLAG_30));
+    }
+
+    public void setArrow(int i) {
+        gq0 gq0Var = this.b;
+        gq0Var.getClass();
+        boolean z = i >= 0;
+        gq0Var.e = z;
+        if (z) {
+            gq0Var.f = i;
+        }
+        gq0Var.invalidateSelf();
+    }
+
+    @Override // y21, ptb
+    public final void updateColors() {
+        super.updateColors();
+        gq0 gq0Var = this.b;
+        if (gq0Var != null) {
+            try {
+                gq0Var.a.setColor(wtb.v0(wtb.wj, this.a));
+                gq0Var.invalidateSelf();
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
     }
 }

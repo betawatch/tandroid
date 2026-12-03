@@ -2,40 +2,40 @@
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class h8f {
-    public static occ a(occ occVar, String[] strArr, Map map) {
+    public static pcc a(pcc pccVar, String[] strArr, Map map) {
         int i = 0;
-        if (occVar == null) {
+        if (pccVar == null) {
             if (strArr == null) {
                 return null;
             }
             if (strArr.length == 1) {
-                return (occ) map.get(strArr[0]);
+                return (pcc) map.get(strArr[0]);
             }
             if (strArr.length > 1) {
-                occ occVar2 = new occ();
+                pcc pccVar2 = new pcc();
                 int length = strArr.length;
                 while (i < length) {
-                    occVar2.a((occ) map.get(strArr[i]));
+                    pccVar2.a((pcc) map.get(strArr[i]));
                     i++;
                 }
-                return occVar2;
+                return pccVar2;
             }
         } else if (strArr != null) {
             if (strArr.length == 1) {
-                occVar.a((occ) map.get(strArr[0]));
-                return occVar;
+                pccVar.a((pcc) map.get(strArr[0]));
+                return pccVar;
             }
             if (strArr.length > 1) {
                 int length2 = strArr.length;
                 while (i < length2) {
-                    occVar.a((occ) map.get(strArr[i]));
+                    pccVar.a((pcc) map.get(strArr[i]));
                     i++;
                 }
             }
         }
-        return occVar;
+        return pccVar;
     }
 }

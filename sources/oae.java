@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class oae implements wv7 {
+public final class oae implements xv7 {
     public static final oae a = new oae();
-    public static final kd4 b = new kd4("identifiedLanguage", z00.n(ttb.o(sjd.class, new lid(1))));
+    public static final ld4 b = new ld4("identifiedLanguage", a10.n(zzb.o(sjd.class, new lid(1))));
 
-    @Override // o54
+    @Override // p54
     public final void a(Object obj, Object obj2) {
-        ((xv7) obj2).a(b, ((oye) obj).a);
+        ((yv7) obj2).a(b, ((oye) obj).a);
     }
 }

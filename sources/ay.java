@@ -1,44 +1,57 @@
 // default package
 
-import android.media.MediaCodec;
-import android.os.Build;
 import android.os.Handler;
-import android.os.Message;
+import android.os.Looper;
+import android.util.Log;
+import java.util.Iterator;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ay implements MediaCodec.OnFrameRenderedListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yq6 b;
+public final class ay implements Runnable {
+    public static Handler f;
+    public final /* synthetic */ efd e;
+    public volatile int b = 1;
+    public final AtomicBoolean c = new AtomicBoolean();
+    public final AtomicBoolean d = new AtomicBoolean();
+    public final zk7 a = new zk7(this, new yk7(this, 0));
 
-    public /* synthetic */ ay(hq6 hq6Var, yq6 yq6Var, byte b) {
-        this.a = b;
-        this.b = yq6Var;
+    public ay(efd efdVar) {
+        this.e = efdVar;
     }
 
-    @Override // android.media.MediaCodec.OnFrameRenderedListener
-    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
-        byte b = this.a;
-        yq6 yq6Var = this.b;
-        switch (b) {
-            case 0:
-                Handler handler = yq6Var.a;
-                if (Build.VERSION.SDK_INT >= 30) {
-                    yq6Var.a(j);
-                    break;
-                } else {
-                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
-                    break;
-                }
-            default:
-                Handler handler2 = yq6Var.a;
-                if (Build.VERSION.SDK_INT >= 30) {
-                    yq6Var.a(j);
-                    break;
-                } else {
-                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
-                    break;
-                }
+    public final void a() {
+        efd efdVar = this.e;
+        Iterator it = efdVar.j.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            if (((x35) it.next()).a(efdVar)) {
+                i++;
+            }
         }
+        try {
+            efdVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Log.i("GACSignInLoader", "Unexpected InterruptedException", e);
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public final void b(Object obj) {
+        Handler handler;
+        synchronized (ay.class) {
+            handler = f;
+            if (handler == null) {
+                handler = new Handler(Looper.getMainLooper());
+                f = handler;
+            }
+        }
+        handler.post(new cxd((Object) this, obj, false, (byte) 7));
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.e.a();
     }
 }

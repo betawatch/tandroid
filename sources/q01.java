@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class q01 {
-    public final r01 a;
-    public final String b;
-    public final int c;
-    public final int d;
-    public j01 e;
-    public j01 f;
-    public int g;
-    public long h;
-    public boolean i;
+    public long a;
+    public long b;
+    public int c;
+    public int d;
+    public Object e;
 
-    public q01(r01 r01Var, String str, int i, int i2) {
-        this.a = r01Var;
-        this.b = str;
+    public q01(s01 s01Var, long j, int i) {
+        this.a = s01Var.a;
+        this.b = j;
         this.c = i;
-        this.d = i2;
+        this.d = s01Var.e;
+        this.e = s01Var;
     }
 }

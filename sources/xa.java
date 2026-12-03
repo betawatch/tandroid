@@ -8,26 +8,26 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class xa extends aec {
+public final class xa extends bec {
     public static final /* synthetic */ int b = 0;
 
     static {
-        aec.h(new xa());
+        bec.h(new xa());
     }
 
-    @Override // aec
-    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
+    @Override // bec
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
         ya yaVar = (ya) view;
-        if (becVar.H == null) {
-            yaVar.setAsShowMore((fb) becVar.I);
+        if (cecVar.H == null) {
+            yaVar.setAsShowMore((fb) cecVar.I);
             return;
         }
-        int i = becVar.A;
-        String charSequence = becVar.m.toString();
-        View.OnClickListener onClickListener = becVar.E;
-        fb fbVar = (fb) becVar.I;
+        int i = cecVar.A;
+        String charSequence = cecVar.m.toString();
+        View.OnClickListener onClickListener = cecVar.E;
+        fb fbVar = (fb) cecVar.I;
         ImageView imageView = yaVar.a;
         imageView.setVisibility(0);
         int i2 = fbVar.G;
@@ -39,7 +39,7 @@ public final class xa extends aec {
         imageView.setColorFilter(new PorterDuffColorFilter(p1, mode));
         ImageView imageView2 = yaVar.c;
         imageView2.setColorFilter(new PorterDuffColorFilter(wtb.p1(0.6f, i3), mode));
-        imageView2.setBackground(wtb.Z(0, wtb.p1(0.15f, i3), ol.M(4.0f), ol.M(4.0f)));
+        imageView2.setBackground(wtb.Z(0, wtb.p1(0.15f, i3), pl.M(4.0f), pl.M(4.0f)));
         imageView.setImageResource(i == 0 ? R.drawable.msg_clear_recent : R.drawable.msg_search);
         textView.setText(charSequence);
         imageView2.setOnClickListener(onClickListener);
@@ -48,8 +48,8 @@ public final class xa extends aec {
         yaVar.setWillNotDraw(!z);
     }
 
-    @Override // aec
-    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
+    @Override // bec
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
         return new ya(context);
     }
 }

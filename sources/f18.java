@@ -1,34 +1,66 @@
 // default package
 
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLRPC;
+import java.util.List;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f18 implements k8, lic {
-    public final /* synthetic */ b28 a;
+public final /* synthetic */ class f18 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c28 b;
 
-    public /* synthetic */ f18(b28 b28Var) {
-        this.a = b28Var;
+    public /* synthetic */ f18(c28 c28Var, byte b) {
+        this.a = b;
+        this.b = c28Var;
     }
 
-    @Override // lic
-    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
-        b28 b28Var = this.a;
-        b28Var.j2 = true;
-        t18 m0 = b28Var.m0(obj, document);
-        if (bool.booleanValue()) {
-            m0.setScale(1.5f);
-        }
-        b28Var.c0(m0);
-    }
-
-    @Override // k8
-    public final void j(KeyEvent keyEvent) {
-        b28 b28Var;
-        m8 m8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (b28Var = this.a).B1) != null && m8Var.isShowing()) {
-            b28Var.B1.d(true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        c28 c28Var = this.b;
+        switch (b) {
+            case 0:
+                f28 f28Var = c28Var.X0;
+                if (f28Var != null) {
+                    f28Var.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                new dq8((e) new pv0(c28Var, (byte) 8), 14, true).show();
+                break;
+            case 2:
+                f28 f28Var2 = c28Var.X0;
+                if (f28Var2 != null) {
+                    f28Var2.invalidate();
+                    break;
+                }
+                break;
+            case 3:
+                c28Var.A0(false);
+                break;
+            default:
+                boolean z = ac8.e(c28Var.z1).k;
+                int i = 0;
+                while (true) {
+                    List list = t11.c;
+                    if (i >= list.size()) {
+                        break;
+                    } else {
+                        t11 t11Var = (t11) list.get(i);
+                        int l = z ? t11Var.l() : t11Var.d();
+                        String m = t11Var.m();
+                        fa5 fa5Var = new fa5(c28Var, t11Var, l, (byte) 21);
+                        a28 a28Var = new a28(c28Var, c28Var.getContext());
+                        a28Var.setIcon(l);
+                        a28Var.setText(m);
+                        a28Var.setSelected(false);
+                        a28Var.setOnClickListener(new ov7(fa5Var, (byte) 2));
+                        a28Var.setOnLongClickListener(new mt(c28Var, (byte) 6));
+                        c28Var.C1.a(a28Var, sye.o(-1, 48));
+                        i++;
+                    }
+                }
         }
     }
 }

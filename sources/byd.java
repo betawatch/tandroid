@@ -1,33 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class byd {
-    public static final int a(dt dtVar, Object obj, int i) {
-        int i2 = dtVar.c;
+    public static final int a(et etVar, Object obj, int i) {
+        int i2 = etVar.c;
         if (i2 == 0) {
             return -1;
         }
         try {
-            int a = qs3.a(i2, i, dtVar.a);
-            if (a < 0 || ov5.a(obj, dtVar.b[a])) {
+            int a = rs3.a(i2, i, etVar.a);
+            if (a < 0 || qv5.a(obj, etVar.b[a])) {
                 return a;
             }
             int i3 = a + 1;
-            while (i3 < i2 && dtVar.a[i3] == i) {
-                if (ov5.a(obj, dtVar.b[i3])) {
+            while (i3 < i2 && etVar.a[i3] == i) {
+                if (qv5.a(obj, etVar.b[i3])) {
                     return i3;
                 }
                 i3++;
             }
-            for (int i4 = a - 1; i4 >= 0 && dtVar.a[i4] == i; i4--) {
-                if (ov5.a(obj, dtVar.b[i4])) {
+            for (int i4 = a - 1; i4 >= 0 && etVar.a[i4] == i; i4--) {
+                if (qv5.a(obj, etVar.b[i4])) {
                     return i4;
                 }
             }
             return ~i3;
         } catch (IndexOutOfBoundsException unused) {
-            ig.b();
+            jg.b();
             return 0;
         }
     }

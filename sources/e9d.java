@@ -4,15 +4,15 @@ import android.view.View;
 import android.view.Window;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class e9d extends y9f {
     public final Window a;
-    public final xt8 b;
+    public final yt8 b;
 
-    public e9d(Window window, xt8 xt8Var) {
+    public e9d(Window window, yt8 yt8Var) {
         this.a = window;
-        this.b = xt8Var;
+        this.b = yt8Var;
     }
 
     @Override // y9f
@@ -24,7 +24,7 @@ public class e9d extends y9f {
                 } else if (i == 2) {
                     f(2);
                 } else if (i == 8) {
-                    ((xc9) this.b.b).o();
+                    ((yc9) this.b.b).o();
                 }
             }
         }
@@ -59,7 +59,7 @@ public class e9d extends y9f {
                 } else if (i == 2) {
                     g(2);
                 } else if (i == 8) {
-                    ((xc9) this.b.b).q();
+                    ((yc9) this.b.b).q();
                 }
             }
         }

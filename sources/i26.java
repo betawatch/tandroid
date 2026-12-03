@@ -1,30 +1,24 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PointF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class i26 extends p9b {
-    public final /* synthetic */ s26 A0;
+public final class i26 extends dz3 {
+    public final /* synthetic */ u26 z1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i26(s26 s26Var, Context context, PointF pointF, float f, float f2, fsa fsaVar, TLRPC.Document document, Object obj) {
-        super(context, pointF, f, f2, fsaVar, document, obj);
-        this.A0 = s26Var;
+    public i26(u26 u26Var, Context context, v16 v16Var) {
+        super(v16Var, context, false, false);
+        this.z1 = u26Var;
     }
 
-    @Override // p9b
-    public final void q(k79 k79Var) {
-        PhotoViewer photoViewer = ((jh8) this.A0).n2;
-        llc llcVar = photoViewer.G2;
-        if (llcVar == null) {
-            return;
+    @Override // dz3
+    public final boolean z0(Integer num) {
+        if (num.intValue() != 6) {
+            return num.intValue() == 2;
         }
-        long S = llcVar.S();
-        long j = photoViewer.s8;
-        k79Var.Q(S - (j > 0 ? j / 1000 : 0L));
+        gd1 gd1Var = this.z1.T1;
+        return gd1Var != null && gd1Var.c();
     }
 }

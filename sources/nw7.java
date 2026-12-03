@@ -1,27 +1,60 @@
 // default package
 
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class nw7 {
-    public static final nw7 a = new nw7();
+public final class nw7 extends y26 implements lu4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ tw7 c;
 
-    public final OnBackInvokedCallback a(ju4 ju4Var) {
-        ju4Var.getClass();
-        return new gp(ju4Var, (byte) 1);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nw7(tw7 tw7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = tw7Var;
     }
 
-    public final void b(Object obj, int i, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
-    }
-
-    public final void c(Object obj, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r3v2 */
+    /* JADX WARN: Type inference failed for: r3v3 */
+    /* JADX WARN: Type inference failed for: r3v4, types: [java.lang.Object] */
+    @Override // lu4
+    public final Object invoke() {
+        vs4 vs4Var;
+        byte b = this.b;
+        gfc gfcVar = gfc.a;
+        tw7 tw7Var = this.c;
+        switch (b) {
+            case 0:
+                tw7Var.a();
+                break;
+            case 1:
+                vs4 vs4Var2 = tw7Var.c;
+                if (vs4Var2 == null) {
+                    xs xsVar = tw7Var.b;
+                    ListIterator listIterator = xsVar.listIterator(xsVar.c);
+                    while (true) {
+                        if (listIterator.hasPrevious()) {
+                            vs4Var = listIterator.previous();
+                            if (((vs4) vs4Var).a) {
+                            }
+                        } else {
+                            vs4Var = 0;
+                        }
+                    }
+                    vs4Var2 = vs4Var;
+                }
+                tw7Var.c = null;
+                if (vs4Var2 != null) {
+                    vs4Var2.a();
+                    break;
+                }
+                break;
+            default:
+                tw7Var.a();
+                break;
+        }
+        return gfcVar;
     }
 }

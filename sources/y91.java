@@ -1,40 +1,33 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class y91 extends FragmentContextView {
-    public final /* synthetic */ byte X0 = 0;
-    public final /* synthetic */ e Y0;
+public final class y91 extends fd9 {
+    public boolean a;
+    public final /* synthetic */ ja1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y91(q5c q5cVar, Context context, q5c q5cVar2) {
-        super(context, q5cVar2, null, false, null);
-        this.Y0 = q5cVar;
+    public y91(ja1 ja1Var) {
+        this.b = ja1Var;
     }
 
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        byte b = this.X0;
-        e eVar = this.Y0;
-        switch (b) {
-            case 0:
-                ia1 ia1Var = (ia1) eVar;
-                ia1Var.I.j(ia1Var.J, i == 0, true);
-                break;
-            default:
-                q5c q5cVar = (q5c) eVar;
-                q5cVar.V0.j(q5cVar.G0, i == 0, true);
-                break;
+    @Override // fd9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ja1 ja1Var = this.b;
+        ArrayList arrayList = ja1Var.x;
+        int K0 = ja1Var.b.K0();
+        int abs = K0 == -1 ? 0 : Math.abs(ja1Var.b.M0() - K0) + 1;
+        if (abs > 0) {
+            int size = ja1Var.c.g3.E.size();
+            if (!ja1Var.F && !ja1Var.y && !arrayList.isEmpty() && K0 + abs >= size - 5) {
+                pl.e3(new y31(this, (ga1) a10.g(1, arrayList), (byte) 6));
+            }
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y91(ia1 ia1Var, Context context, ia1 ia1Var2, w91 w91Var, rtb rtbVar) {
-        super(context, ia1Var2, w91Var, false, rtbVar);
-        this.Y0 = ia1Var;
+        if (i2 != 0 && this.a) {
+            ja1Var.f.e(i2 < 0, true);
+        }
+        this.a = true;
     }
 }

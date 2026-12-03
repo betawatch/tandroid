@@ -1,83 +1,205 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.messenger.beta.R;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class f78 extends LinearLayout {
+public final class f78 implements TextWatcher {
     public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int[] c;
-    public final /* synthetic */ int[] d;
+    public String b;
+    public boolean c;
+    public int d;
+    public int e;
+    public boolean f;
+    public final char[] h = {',', '.', 1643, 12289, 11841, 65040, 65041, 65104, 65105, 65292, 65380, 699};
+    public final /* synthetic */ p n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f78(Context context, int i, int[] iArr, int[] iArr2) {
-        super(context);
-        this.b = i;
-        this.c = iArr;
-        this.d = iArr2;
+    public f78(p pVar) {
+        this.n = pVar;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.a = true;
-        int M = ol.M(9.0f);
-        int i3 = this.b;
-        int i4 = i3 - 1;
-        int i5 = M * i4;
-        int[] iArr = this.c;
-        int i6 = (iArr[0] * i3) + i5;
-        float f = 1.0f;
-        if (i6 <= size) {
-            setWeightSum(1.0f);
-            int childCount = getChildCount();
-            for (int i7 = 0; i7 < childCount; i7++) {
-                getChildAt(i7).getLayoutParams().width = 0;
-                ((LinearLayout.LayoutParams) getChildAt(i7).getLayoutParams()).weight = 1.0f / childCount;
+    public final int a(String str) {
+        int i = 0;
+        while (true) {
+            char[] cArr = this.h;
+            if (i >= cArr.length) {
+                return -1;
             }
-        } else if (this.d[0] + i5 <= size) {
-            setWeightSum(1.0f);
-            int i8 = size - i5;
-            int childCount2 = getChildCount();
-            for (int i9 = 0; i9 < childCount2; i9++) {
-                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) getChildAt(i9).getLayoutParams();
-                layoutParams.width = 0;
-                float intValue = ((Integer) r9.getTag(R.id.width_tag)).intValue() / i8;
-                layoutParams.weight = intValue;
-                f -= intValue;
+            int indexOf = str.indexOf(cArr[i]);
+            if (indexOf >= 0) {
+                return indexOf;
             }
-            float f2 = f / i4;
-            if (f2 > 0.0f) {
-                int childCount3 = getChildCount();
-                for (int i10 = 0; i10 < childCount3; i10++) {
-                    View childAt = getChildAt(i10);
-                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) childAt.getLayoutParams();
-                    if (((Integer) childAt.getTag(R.id.width_tag)).intValue() != iArr[0]) {
-                        layoutParams2.weight += f2;
-                    }
-                }
-            }
-        } else {
-            setWeightSum(0.0f);
-            int childCount4 = getChildCount();
-            for (int i11 = 0; i11 < childCount4; i11++) {
-                getChildAt(i11).getLayoutParams().width = -2;
-                ((LinearLayout.LayoutParams) getChildAt(i11).getLayoutParams()).weight = 0.0f;
-            }
+            i++;
         }
-        this.a = false;
-        super.onMeasure(i, i2);
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        int i;
+        String str;
+        String str2;
+        p pVar = this.n;
+        if (pVar.n0) {
             return;
         }
-        super.requestLayout();
+        Long l = pVar.I0;
+        long longValue = l != null ? l.longValue() : 0L;
+        String str3 = this.b;
+        if (str3 == null) {
+            str3 = qf6.n(editable.toString());
+        }
+        int a = a(str3);
+        boolean z = a >= 0;
+        String str4 = pVar.D0.invoice.currency;
+        str4.getClass();
+        i = 10;
+        switch (str4) {
+            case "BHD":
+            case "IQD":
+            case "JOD":
+            case "KWD":
+            case "LYD":
+            case "OMR":
+            case "TND":
+                i = 1000;
+                break;
+            case "BIF":
+            case "BYR":
+            case "CLP":
+            case "CVE":
+            case "DJF":
+            case "GNF":
+            case "ISK":
+            case "JPY":
+            case "KMF":
+            case "KRW":
+            case "MGA":
+            case "PYG":
+            case "RWF":
+            case "UGX":
+            case "UYI":
+            case "VND":
+            case "VUV":
+            case "XAF":
+            case "XOF":
+            case "XPF":
+                i = 1;
+                break;
+            case "CLF":
+                i = 10000;
+                break;
+            case "MRO":
+                break;
+            default:
+                i = 100;
+                break;
+        }
+        String str5 = "";
+        if (a >= 0) {
+            str = str3.substring(0, a);
+            str2 = str3.substring(a + 1);
+        } else {
+            str = str3;
+            str2 = "";
+        }
+        long longValue2 = Utilities.A(fc8.i(str, false)).longValue() * i;
+        long longValue3 = Utilities.A(fc8.i(str2, false)).longValue();
+        String valueOf = String.valueOf(longValue3);
+        String valueOf2 = String.valueOf(i - 1);
+        if (a > 0 && valueOf.length() > valueOf2.length()) {
+            longValue3 = Utilities.A(this.e - a < valueOf.length() ? valueOf.substring(0, valueOf2.length()) : valueOf.substring(valueOf.length() - valueOf2.length())).longValue();
+        }
+        Long valueOf3 = Long.valueOf(longValue2 + longValue3);
+        pVar.I0 = valueOf3;
+        if (pVar.D0.invoice.max_tip_amount != 0) {
+            long longValue4 = valueOf3.longValue();
+            long j = pVar.D0.invoice.max_tip_amount;
+            if (longValue4 > j) {
+                pVar.I0 = Long.valueOf(j);
+            }
+        }
+        int selectionStart = pVar.f[0].getSelectionStart();
+        pVar.n0 = true;
+        long longValue5 = pVar.I0.longValue();
+        EditTextBoldCursor[] editTextBoldCursorArr = pVar.f;
+        if (longValue5 == 0) {
+            editTextBoldCursorArr[0].setText("");
+        } else {
+            EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[0];
+            str5 = qf6.D0().q(pVar.I0.longValue(), false, z, true, pVar.D0.invoice.currency);
+            editTextBoldCursor.setText(str5);
+        }
+        if (longValue < pVar.I0.longValue() && longValue != 0 && this.a && selectionStart >= 0) {
+            EditTextBoldCursor editTextBoldCursor2 = pVar.f[0];
+            editTextBoldCursor2.setSelection(Math.min(selectionStart, editTextBoldCursor2.length()));
+        } else if (this.c && this.d != pVar.f[0].length()) {
+            EditTextBoldCursor editTextBoldCursor3 = pVar.f[0];
+            editTextBoldCursor3.setSelection(Math.max(0, Math.min(selectionStart, editTextBoldCursor3.length())));
+        } else if (this.f || !z || a < 0) {
+            EditTextBoldCursor editTextBoldCursor4 = pVar.f[0];
+            editTextBoldCursor4.setSelection(editTextBoldCursor4.length());
+        } else {
+            int a2 = a(str5);
+            EditTextBoldCursor[] editTextBoldCursorArr2 = pVar.f;
+            if (a2 > 0) {
+                editTextBoldCursorArr2[0].setSelection(a2 + 1);
+            } else {
+                EditTextBoldCursor editTextBoldCursor5 = editTextBoldCursorArr2[0];
+                editTextBoldCursor5.setSelection(editTextBoldCursor5.length());
+            }
+        }
+        this.f = z;
+        pVar.R0();
+        this.b = null;
+        pVar.n0 = false;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (this.n.n0) {
+            return;
+        }
+        this.a = !TextUtils.isEmpty(charSequence);
+        this.b = null;
+        this.d = charSequence == null ? 0 : charSequence.length();
+        this.e = i;
+        boolean z = i2 == 1 && i3 == 0;
+        this.c = z;
+        if (!z) {
+            return;
+        }
+        String n = qf6.n(charSequence);
+        char charAt = n.charAt(i);
+        int a = a(n);
+        String substring = a >= 0 ? n.substring(a + 1) : "";
+        long longValue = Utilities.A(fc8.i(substring, false)).longValue();
+        if ((charAt >= '0' && charAt <= '9') || (substring.length() != 0 && longValue == 0)) {
+            if (a <= 0 || i <= a || longValue != 0) {
+                return;
+            }
+            this.b = n.substring(0, a - 1);
+            return;
+        }
+        while (true) {
+            int i4 = i - 1;
+            if (i4 < 0) {
+                return;
+            }
+            char charAt2 = n.charAt(i4);
+            if (charAt2 >= '0' && charAt2 <= '9') {
+                this.b = n.substring(0, i4).concat(n.substring(i));
+                return;
+            }
+            i = i4;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

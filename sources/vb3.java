@@ -1,41 +1,26 @@
 // default package
 
-import android.text.TextUtils;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
 public final class vb3 {
     public final String a;
-    public final cr4 b;
-    public final cr4 c;
-    public final byte d;
-    public final int e;
+    public final ArrayList b;
+    public final String c;
+    public Integer d;
+    public qaf e;
+    public final int f;
+    public final int g;
+    public final byte h;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public vb3(String str, cr4 cr4Var, cr4 cr4Var2, int i, int i2) {
-        v2f.f(i == 0 || i2 == 0);
-        v2f.f(!TextUtils.isEmpty(str));
+    public vb3(byte[] bArr, String str, ArrayList arrayList, String str2, int i, int i2, int i3) {
         this.a = str;
-        cr4Var.getClass();
-        this.b = cr4Var;
-        cr4Var2.getClass();
-        this.c = cr4Var2;
-        this.d = i;
-        this.e = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || vb3.class != obj.getClass()) {
-            return false;
-        }
-        vb3 vb3Var = (vb3) obj;
-        return this.d == vb3Var.d && this.e == vb3Var.e && this.a.equals(vb3Var.a) && this.b.equals(vb3Var.b) && this.c.equals(vb3Var.c);
-    }
-
-    public final int hashCode() {
-        return this.c.hashCode() + ((this.b.hashCode() + wt2.j((((527 + this.d) * 31) + this.e) * 31, 31, this.a)) * 31);
+        this.b = arrayList;
+        this.c = str2;
+        this.f = i2;
+        this.g = i;
+        this.h = i3;
     }
 }

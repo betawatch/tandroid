@@ -1,7 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class tt4 implements ii5, ez9, tnc {
-    public abstract void a();
+public final class tt4 {
+    public int a;
+    public as4 b;
+    public boolean c = false;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public x66 h;
+    public x66 i;
+
+    public tt4(int i, as4 as4Var) {
+        this.a = i;
+        this.b = as4Var;
+        x66 x66Var = x66.e;
+        this.h = x66Var;
+        this.i = x66Var;
+    }
+
+    public tt4(int i, as4 as4Var, int i2) {
+        this.a = i;
+        this.b = as4Var;
+        x66 x66Var = x66.e;
+        this.h = x66Var;
+        this.i = x66Var;
+    }
 }

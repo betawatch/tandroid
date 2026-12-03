@@ -3,35 +3,35 @@
 import j$.util.Objects;
 import java.util.Set;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class edd implements dh0 {
-    public final m35 a;
-    public final to b;
-    public qm5 c;
+public final class edd implements eh0 {
+    public final o35 a;
+    public final uo b;
+    public sm5 c;
     public Set d;
     public boolean e;
-    public final /* synthetic */ w35 f;
+    public final /* synthetic */ y35 f;
 
-    public edd(w35 w35Var, m35 m35Var, to toVar) {
-        Objects.requireNonNull(w35Var);
-        this.f = w35Var;
+    public edd(y35 y35Var, o35 o35Var, uo uoVar) {
+        Objects.requireNonNull(y35Var);
+        this.f = y35Var;
         this.c = null;
         this.d = null;
         this.e = false;
-        this.a = m35Var;
-        this.b = toVar;
+        this.a = o35Var;
+        this.b = uoVar;
     }
 
-    @Override // dh0
-    public final void a(ru2 ru2Var) {
-        this.f.y.post(new cxd((Object) this, (Object) ru2Var, false, (byte) 12));
+    @Override // eh0
+    public final void a(su2 su2Var) {
+        this.f.y.post(new cxd((Object) this, (Object) su2Var, false, (byte) 12));
     }
 
-    public final void b(ru2 ru2Var) {
+    public final void b(su2 su2Var) {
         cdd cddVar = (cdd) this.f.s.get(this.b);
         if (cddVar != null) {
-            cddVar.k(ru2Var);
+            cddVar.k(su2Var);
         }
     }
 }

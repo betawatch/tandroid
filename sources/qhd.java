@@ -14,21 +14,21 @@ public abstract class qhd {
     public static final Object f = new Object();
     public static Context g;
     public static volatile Boolean h;
-    public final xs9 a;
+    public final ys9 a;
     public final String b;
     public final String c;
     public final Object d;
     public volatile zgd e = null;
 
-    public qhd(xs9 xs9Var, String str, Object obj) {
-        if (((Uri) xs9Var.b) == null) {
-            nf6.i("Must pass a valid SharedPreferences file name or ContentProvider URI");
+    public qhd(ys9 ys9Var, String str, Object obj) {
+        if (((Uri) ys9Var.b) == null) {
+            pf6.i("Must pass a valid SharedPreferences file name or ContentProvider URI");
             throw null;
         }
-        this.a = xs9Var;
-        String valueOf = String.valueOf((String) xs9Var.c);
+        this.a = ys9Var;
+        String valueOf = String.valueOf((String) ys9Var.c);
         this.c = str.length() != 0 ? valueOf.concat(str) : new String(valueOf);
-        String valueOf2 = String.valueOf((String) xs9Var.d);
+        String valueOf2 = String.valueOf((String) ys9Var.d);
         this.b = str.length() != 0 ? valueOf2.concat(str) : new String(valueOf2);
         this.d = obj;
     }
@@ -82,10 +82,10 @@ public abstract class qhd {
         String b;
         Object obj2 = null;
         if (g == null) {
-            jnb.g("Must call PhenotypeFlag.init() first");
+            knb.g("Must call PhenotypeFlag.init() first");
             return null;
         }
-        if (e() ? ((Boolean) c(new iv2("gms:phenotype:phenotype_flag:debug_bypass_phenotype"))).booleanValue() : false) {
+        if (e() ? ((Boolean) c(new jv2("gms:phenotype:phenotype_flag:debug_bypass_phenotype"))).booleanValue() : false) {
             String str = this.b;
             Log.w("PhenotypeFlag", str.length() != 0 ? "Bypass reading Phenotype values for flag: ".concat(str) : new String("Bypass reading Phenotype values for flag: "));
         } else if (((Uri) this.a.b) != null) {
@@ -105,7 +105,7 @@ public abstract class qhd {
                 }
                 this.e = zgdVar;
             }
-            String str2 = (String) c(new ipb(this, this.e, false, (byte) 10));
+            String str2 = (String) c(new jpb(this, this.e, false, (byte) 10));
             if (str2 != null) {
                 obj = d(str2);
                 if (obj == null) {

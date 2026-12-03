@@ -4,9 +4,9 @@ import android.content.Intent;
 import android.net.Uri;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o8 implements md {
+public final /* synthetic */ class o8 implements nd {
     public final /* synthetic */ byte a;
     public final /* synthetic */ u8 b;
 
@@ -15,8 +15,8 @@ public final /* synthetic */ class o8 implements md {
         this.b = u8Var;
     }
 
-    @Override // md
-    public final void n(pd pdVar, int i) {
+    @Override // nd
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
         u8 u8Var = this.b;
         switch (b) {
@@ -27,13 +27,13 @@ public final /* synthetic */ class o8 implements md {
                     u8Var.getParentActivity().startActivity(intent);
                     break;
                 } catch (Exception e) {
-                    ue4.g(e, true);
+                    ve4.g(e, true);
                     return;
                 }
             default:
-                rl6 rl6Var = new rl6();
-                rl6Var.G = (byte) 2;
-                u8Var.presentFragment(rl6Var, true);
+                tl6 tl6Var = new tl6();
+                tl6Var.G = (byte) 2;
+                u8Var.presentFragment(tl6Var, true);
                 break;
         }
     }

@@ -1,17 +1,36 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class pg6 {
-    public long a;
-    public TLRPC.Message b;
-    public TLRPC.User c;
-    public TLRPC.Chat d;
-    public f45 e;
-    public f45 f;
-    public boolean g;
-    public ImageReceiver h;
+public final class pg6 extends uoa {
+    public final /* synthetic */ wg6 z2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pg6(wg6 wg6Var, Context context, moa moaVar, wg6 wg6Var2, og6 og6Var, stb stbVar) {
+        super(context, 0L, moaVar, 0, null, null, null, 8, 0, wg6Var2, og6Var, 0, stbVar, null);
+        this.z2 = wg6Var;
+    }
+
+    @Override // uoa
+    public final boolean I() {
+        return true;
+    }
+
+    @Override // uoa
+    public final int M0() {
+        return 32;
+    }
+
+    @Override // uoa
+    public final int d1() {
+        return 3;
+    }
+
+    @Override // uoa
+    public final TL_stories.MediaArea getStoriesArea() {
+        return this.z2.T0;
+    }
 }

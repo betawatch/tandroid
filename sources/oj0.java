@@ -1,36 +1,46 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class oj0 {
-    public final int a;
-    public final CharSequence b;
+public final class oj0 extends vzb {
+    public final int c;
+    public final int d;
 
-    public oj0(int i, CharSequence charSequence) {
-        this.a = i;
-        this.b = charSequence;
+    public oj0(vzb vzbVar, int i, int i2) {
+        super(vzbVar);
+        this.c = i;
+        this.d = i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof oj0)) {
-            return false;
+    @Override // vzb
+    public final void a(pk0 pk0Var, byte[] bArr) {
+        int i = 0;
+        while (true) {
+            int i2 = this.d;
+            if (i >= i2) {
+                return;
+            }
+            if (i == 0 || (i == 31 && i2 <= 62)) {
+                pk0Var.b(31, 5);
+                if (i2 > 62) {
+                    pk0Var.b(i2 - 31, 16);
+                } else if (i == 0) {
+                    pk0Var.b(Math.min(i2, 31), 5);
+                } else {
+                    pk0Var.b(i2 - 31, 5);
+                }
+            }
+            pk0Var.b(bArr[this.c + i], 8);
+            i++;
         }
-        oj0 oj0Var = (oj0) obj;
-        if (this.a != oj0Var.a) {
-            return false;
-        }
-        CharSequence charSequence = oj0Var.b;
-        CharSequence charSequence2 = this.b;
-        String charSequence3 = charSequence2 != null ? charSequence2.toString() : null;
-        String charSequence4 = charSequence != null ? charSequence.toString() : null;
-        return charSequence3 == null ? charSequence4 == null : charSequence3.equals(charSequence4);
     }
 
-    public final int hashCode() {
-        Integer valueOf = Integer.valueOf(this.a);
-        CharSequence charSequence = this.b;
-        return Arrays.hashCode(new Object[]{valueOf, charSequence != null ? charSequence.toString() : null});
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("<");
+        sb.append(this.c);
+        sb.append("::");
+        sb.append((r1 + this.d) - 1);
+        sb.append('>');
+        return sb.toString();
     }
 }

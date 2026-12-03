@@ -17,27 +17,27 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class qo9 extends jk9 implements otb, xrb {
+public final class qo9 extends kk9 implements ptb, yrb {
     public dn9 E;
     public boolean F;
     public final int[] G;
-    public final rtb n;
+    public final stb n;
     public final Paint r;
     public final HorizontalScrollView s;
     public final ImageView w;
     public Bitmap x;
     public int y;
 
-    public qo9(Context context, rtb rtbVar) {
+    public qo9(Context context, stb stbVar) {
         super(context);
         this.r = new Paint(1);
         this.y = 0;
         this.G = new int[4];
-        this.n = rtbVar;
+        this.n = stbVar;
         setWillNotDraw(false);
-        f(ol.M(16.0f), ol.M(6.0f), ol.M(16.0f), ol.M(6.0f));
+        f(pl.M(16.0f), pl.M(6.0f), pl.M(16.0f), pl.M(6.0f));
         ImageView imageView = new ImageView(context);
         this.w = imageView;
         FrameLayout frameLayout = new FrameLayout(context);
@@ -54,39 +54,39 @@ public final class qo9 extends jk9 implements otb, xrb {
     }
 
     private String getSource() {
-        jl0 jl0Var = this.a;
-        if (jl0Var == null) {
+        kl0 kl0Var = this.a;
+        if (kl0Var == null) {
             return null;
         }
-        TL_iv.PageBlock pageBlock = jl0Var.b;
+        TL_iv.PageBlock pageBlock = kl0Var.b;
         if (pageBlock instanceof TL_iv.pageBlockMath) {
             return ((TL_iv.pageBlockMath) pageBlock).source;
         }
         return null;
     }
 
-    @Override // otb
+    @Override // ptb
     public final void addColorKeys(HashSet hashSet) {
         hashSet.add(Integer.valueOf(wtb.lg));
         hashSet.add(Integer.valueOf(wtb.G6));
     }
 
-    public final void g(jl0 jl0Var, dn9 dn9Var) {
-        m36 a;
-        this.a = jl0Var;
+    public final void g(kl0 kl0Var, dn9 dn9Var) {
+        o36 a;
+        this.a = kl0Var;
         this.E = dn9Var;
-        c(jl0Var);
+        c(kl0Var);
         this.x = null;
         this.s.scrollTo(0, 0);
         String source = getSource();
-        if (!TextUtils.isEmpty(source) && (a = m36.a(source, ol.M(lka.R0 + 4), false)) != null) {
+        if (!TextUtils.isEmpty(source) && (a = o36.a(source, pl.M(mka.R0 + 4), false)) != null) {
             this.x = a.a;
         }
         this.w.setImageBitmap(this.x);
         invalidate();
     }
 
-    public jl0 getRow() {
+    public kl0 getRow() {
         return this.a;
     }
 
@@ -103,13 +103,13 @@ public final class qo9 extends jk9 implements otb, xrb {
         Bitmap bitmap = this.x;
         int width = bitmap != null ? bitmap.getWidth() : Math.max(1, getWidth() / 2);
         int width2 = (getWidth() - width) / 2;
-        iArr[0] = width2 - ol.M(4.0f);
+        iArr[0] = width2 - pl.M(4.0f);
         iArr[1] = paddingTop;
-        iArr[2] = ol.M(4.0f) + width2 + width;
+        iArr[2] = pl.M(4.0f) + width2 + width;
         iArr[3] = height;
     }
 
-    @Override // xrb
+    @Override // yrb
     public final void k(ArrayList arrayList) {
         int[] iArr = this.G;
         i(iArr);
@@ -119,7 +119,7 @@ public final class qo9 extends jk9 implements otb, xrb {
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         dn9 dn9Var;
-        yrb textSelectionHelper;
+        zrb textSelectionHelper;
         if (this.y != wtb.v0(wtb.G6, this.n)) {
             updateColors();
         }
@@ -132,7 +132,7 @@ public final class qo9 extends jk9 implements otb, xrb {
             return;
         }
         i(this.G);
-        canvas.drawRoundRect(r0[0], r0[1], r0[2], r0[3], ol.M(4.0f), ol.M(4.0f), this.r);
+        canvas.drawRoundRect(r0[0], r0[1], r0[2], r0[3], pl.M(4.0f), pl.M(4.0f), this.r);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -140,12 +140,12 @@ public final class qo9 extends jk9 implements otb, xrb {
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    @Override // otb
+    @Override // ptb
     public final void updateColors() {
         int i = wtb.lg;
-        rtb rtbVar = this.n;
-        this.r.setColor(wtb.v0(i, rtbVar));
-        int v0 = wtb.v0(wtb.G6, rtbVar);
+        stb stbVar = this.n;
+        this.r.setColor(wtb.v0(i, stbVar));
+        int v0 = wtb.v0(wtb.G6, stbVar);
         if (!this.F || v0 != this.y) {
             this.F = true;
             this.y = v0;

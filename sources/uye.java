@@ -5,7 +5,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Map;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class uye extends xoe {
     private static Map<Object, uye> zzd = new ConcurrentHashMap();
@@ -22,7 +22,7 @@ public abstract class uye extends xoe {
         try {
             return method.invoke(uyeVar, objArr);
         } catch (IllegalAccessException e) {
-            qkc.f("Couldn't use Java reflection to implement protocol message reflection.", e);
+            rkc.f("Couldn't use Java reflection to implement protocol message reflection.", e);
             return null;
         } catch (InvocationTargetException e2) {
             Throwable cause = e2.getCause();
@@ -32,7 +32,7 @@ public abstract class uye extends xoe {
             if (cause instanceof Error) {
                 throw ((Error) cause);
             }
-            qkc.f("Unexpected exception thrown by generated accessor method.", cause);
+            rkc.f("Unexpected exception thrown by generated accessor method.", cause);
             return null;
         }
     }
@@ -44,7 +44,7 @@ public abstract class uye extends xoe {
                 Class.forName(cls.getName(), true, cls.getClassLoader());
                 uyeVar = zzd.get(cls);
             } catch (ClassNotFoundException e) {
-                xt3.f("Class initialization cannot fail.", e);
+                yt3.f("Class initialization cannot fail.", e);
                 return null;
             }
         }
@@ -57,10 +57,10 @@ public abstract class uye extends xoe {
                 zzd.put(cls, uyeVar2);
                 return uyeVar2;
             }
-            jnb.c();
+            knb.c();
             return null;
         } catch (InstantiationException e2) {
-            bqa.k(e2);
+            cqa.k(e2);
             return null;
         }
     }

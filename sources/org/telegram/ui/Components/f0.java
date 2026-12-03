@@ -4,7 +4,7 @@ import android.content.Context;
 import android.view.MotionEvent;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class f0 extends EditTextBoldCursor {
     public final /* synthetic */ h0 N1;
@@ -15,7 +15,7 @@ public final class f0 extends EditTextBoldCursor {
         this.N1 = h0Var;
     }
 
-    @Override // dw3, android.view.View
+    @Override // ew3, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         MotionEvent obtain = MotionEvent.obtain(motionEvent);
         float rawX = obtain.getRawX();

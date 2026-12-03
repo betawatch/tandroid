@@ -1,61 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class ma0 {
-    public final Integer a;
-    public final Object b;
-    public final vr8 c;
-    public final gb0 d;
+import android.content.Context;
 
-    public ma0(Integer num, Object obj, vr8 vr8Var, gb0 gb0Var) {
-        this.a = num;
-        if (obj == null) {
-            g7d.j("Null payload");
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class ma0 extends y33 {
+    public final Context a;
+    public final fl2 b;
+    public final fl2 c;
+    public final String d;
+
+    public ma0(Context context, fl2 fl2Var, fl2 fl2Var2, String str) {
+        if (context == null) {
+            h7d.j("Null applicationContext");
             throw null;
         }
-        this.b = obj;
-        this.c = vr8Var;
-        this.d = gb0Var;
-    }
-
-    public static ma0 a(Object obj) {
-        return new ma0(null, obj, vr8.a, null);
+        this.a = context;
+        if (fl2Var == null) {
+            h7d.j("Null wallClock");
+            throw null;
+        }
+        this.b = fl2Var;
+        if (fl2Var2 == null) {
+            h7d.j("Null monotonicClock");
+            throw null;
+        }
+        this.c = fl2Var2;
+        if (str != null) {
+            this.d = str;
+        } else {
+            h7d.j("Null backendName");
+            throw null;
+        }
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof ma0)) {
-            return false;
-        }
-        ma0 ma0Var = (ma0) obj;
-        Integer num = ma0Var.a;
-        Integer num2 = this.a;
-        if (num2 == null) {
-            if (num != null) {
-                return false;
+        if (obj instanceof y33) {
+            ma0 ma0Var = (ma0) ((y33) obj);
+            if (this.a.equals(ma0Var.a) && this.b.equals(ma0Var.b) && this.c.equals(ma0Var.c) && this.d.equals(ma0Var.d)) {
+                return true;
             }
-        } else if (!num2.equals(num)) {
-            return false;
         }
-        if (!this.b.equals(ma0Var.b) || !this.c.equals(ma0Var.c)) {
-            return false;
-        }
-        gb0 gb0Var = ma0Var.d;
-        gb0 gb0Var2 = this.d;
-        return gb0Var2 == null ? gb0Var == null : gb0Var2.equals(gb0Var);
+        return false;
     }
 
     public final int hashCode() {
-        Integer num = this.a;
-        int hashCode = ((((((num == null ? 0 : num.hashCode()) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
-        gb0 gb0Var = this.d;
-        return (hashCode ^ (gb0Var != null ? gb0Var.hashCode() : 0)) * 1000003;
+        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode();
     }
 
     public final String toString() {
-        return "Event{code=" + this.a + ", payload=" + this.b + ", priority=" + this.c + ", productData=" + this.d + ", eventContext=null}";
+        StringBuilder sb = new StringBuilder("CreationContext{applicationContext=");
+        sb.append(this.a);
+        sb.append(", wallClock=");
+        sb.append(this.b);
+        sb.append(", monotonicClock=");
+        sb.append(this.c);
+        sb.append(", backendName=");
+        return a10.k(sb, this.d, "}");
     }
 }

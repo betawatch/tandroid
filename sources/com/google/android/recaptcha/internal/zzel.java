@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-final class zzel extends tlb implements zu4 {
+final class zzel extends ulb implements bv4 {
     int zza;
     final /* synthetic */ zzeq zzb;
     final /* synthetic */ long zzc;
@@ -12,23 +12,23 @@ final class zzel extends tlb implements zu4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzel(zzeq zzeqVar, long j, RecaptchaAction recaptchaAction, wy2 wy2Var) {
-        super(2, wy2Var);
+    public zzel(zzeq zzeqVar, long j, RecaptchaAction recaptchaAction, xy2 xy2Var) {
+        super(2, xy2Var);
         this.zzb = zzeqVar;
         this.zzc = j;
         this.zzd = recaptchaAction;
     }
 
-    @Override // ng0
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        zzel zzelVar = new zzel(this.zzb, this.zzc, this.zzd, wy2Var);
+    @Override // og0
+    public final xy2 create(Object obj, xy2 xy2Var) {
+        zzel zzelVar = new zzel(this.zzb, this.zzc, this.zzd, xy2Var);
         zzelVar.zze = obj;
         return zzelVar;
     }
 
-    @Override // zu4
+    @Override // bv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzel) create((zzhk) obj, (wy2) obj2)).invokeSuspend(ffc.a);
+        return ((zzel) create((zzhk) obj, (xy2) obj2)).invokeSuspend(gfc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:12:0x0042, code lost:
@@ -43,14 +43,14 @@ final class zzel extends tlb implements zu4 {
     
         if (r11 != r3) goto L13;
      */
-    @Override // ng0
+    @Override // og0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zza;
-        sz2 sz2Var = sz2.a;
+        tz2 tz2Var = tz2.a;
         try {
         } catch (zzcg e) {
             obj = j4f.a(e.zzc());
@@ -67,7 +67,7 @@ final class zzel extends tlb implements zu4 {
         } else {
             if (i != 1) {
                 j4f.b(obj);
-                return new rj9(obj);
+                return new sj9(obj);
             }
             zzhkVar = (zzhk) this.zze;
             j4f.b(obj);

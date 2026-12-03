@@ -1,46 +1,101 @@
 // default package
 
-import org.telegram.ui.Components.l;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a02 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l b;
-    public final /* synthetic */ e02 c;
+public interface a02 {
+    void B();
 
-    public /* synthetic */ a02(l lVar, e02 e02Var, byte b) {
-        this.a = b;
-        this.b = lVar;
-        this.c = e02Var;
-    }
+    void B1();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e02 e02Var = this.c;
-        l lVar = this.b;
-        switch (b) {
-            case 0:
-                lVar.removeView(e02Var);
-                break;
-            case 1:
-                lVar.removeView(e02Var);
-                break;
-            case 2:
-                lVar.removeView(e02Var);
-                if (lVar.a == e02Var) {
-                    lVar.a = null;
-                    break;
-                }
-                break;
-            default:
-                lVar.removeView(e02Var);
-                if (lVar.b == e02Var) {
-                    lVar.b = null;
-                    break;
-                }
-                break;
-        }
-    }
+    void C(boolean z);
+
+    void C1(int i);
+
+    int D0();
+
+    void D1();
+
+    TL_stories.StoryItem E0();
+
+    void E1(boolean z);
+
+    boolean F0(long j);
+
+    boolean H0();
+
+    void H1(int i, int i2, int i3, long j, long j2, boolean z);
+
+    void I();
+
+    rv1 J();
+
+    void L0(CharSequence charSequence, boolean z, boolean z2);
+
+    void O1();
+
+    void P1();
+
+    void R();
+
+    void R0();
+
+    boolean S0();
+
+    void S1();
+
+    void V0();
+
+    void W0();
+
+    void Y0();
+
+    void a();
+
+    void a1(View view, CharSequence charSequence, boolean z);
+
+    boolean b0();
+
+    void c1(CharSequence charSequence);
+
+    boolean d1();
+
+    void e();
+
+    void e0();
+
+    void e1();
+
+    boolean f();
+
+    void f0();
+
+    int j();
+
+    TLRPC.Peer k();
+
+    void m();
+
+    void n(float f);
+
+    void o(boolean z);
+
+    void o1();
+
+    void p0();
+
+    void q();
+
+    void t();
+
+    void w(CharSequence charSequence, boolean z, int i, int i2, long j);
+
+    TLRPC.TL_channels_sendAsPeers x();
+
+    void y(float f, int i);
+
+    void z0(int i);
 }

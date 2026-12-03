@@ -1,36 +1,37 @@
 // default package
 
-import j$.util.function.BiConsumer$-CC;
-import java.util.List;
-import java.util.function.BiConsumer;
+import android.view.View;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k03 implements BiConsumer {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lz0 b;
+public final /* synthetic */ class k03 implements lt4, lw7 {
+    public final /* synthetic */ p03 a;
 
-    public /* synthetic */ k03(lz0 lz0Var, byte b) {
-        this.a = b;
-        this.b = lz0Var;
+    public /* synthetic */ k03(p03 p03Var) {
+        this.a = p03Var;
     }
 
-    @Override // java.util.function.BiConsumer
-    public final void accept(Object obj, Object obj2) {
-        byte b = this.a;
-        lz0 lz0Var = this.b;
-        switch (b) {
-            case 0:
-                ((o03) lz0Var).S1.addAll((List) obj2);
-                break;
-            default:
-                ((d8a) lz0Var).b2.addAll((List) obj2);
-                break;
+    @Override // lt4
+    public final void a(int i) {
+        int min = Math.min(i, pl.M(144.0f));
+        if (i > 0) {
+            min -= pl.M(8.0f);
+        }
+        p03 p03Var = this.a;
+        if (p03Var.c2 != min) {
+            p03Var.c2 = min;
+            p03Var.O1.a(min);
+            p03Var.Y1.postOnAnimation(new ce2(p03Var, (byte) 20));
         }
     }
 
-    public final /* synthetic */ BiConsumer andThen(BiConsumer biConsumer) {
-        byte b = this.a;
-        return BiConsumer$-CC.$default$andThen(this, biConsumer);
+    @Override // lw7
+    public final d9d p0(View view, d9d d9dVar) {
+        WindowInsets g = d9dVar.g();
+        p03 p03Var = this.a;
+        p03Var.m0(g);
+        p03Var.P1.a(d9dVar.a.f(8).d > 0, true);
+        return d9d.b;
     }
 }

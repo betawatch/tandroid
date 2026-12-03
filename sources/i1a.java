@@ -1,12 +1,16 @@
 // default package
 
-import org.telegram.messenger.MediaController;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class i1a extends jka {
-    @Override // jka
-    public final boolean d(s87 s87Var) {
-        return MediaController.y().U(s87Var);
+public final class i1a extends FrameLayout {
+    public oka a;
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.a.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
     }
 }

@@ -1,107 +1,61 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
+import j$.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class y19 extends t3 implements RandomAccess {
-    public static final y19 d = new y19(new Object[0], 0, false);
-    public Object[] b;
-    public int c;
+public final class y19 {
+    public static final y19 c = new y19();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final rfd a = new rfd((byte) 1);
 
-    public y19(Object[] objArr, int i, boolean z) {
-        this.a = z;
-        this.b = objArr;
-        this.c = i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        int i2;
-        h();
-        if (i < 0 || i > (i2 = this.c)) {
-            nf6.g(this.c, cn9.m(i, "Index:", ", Size:"));
-            return;
+    public final pz9 a(Class cls) {
+        y94 y94Var;
+        pz9 w;
+        Class cls2;
+        lv5.a(cls, "messageType");
+        ConcurrentHashMap concurrentHashMap = this.b;
+        pz9 pz9Var = (pz9) concurrentHashMap.get(cls);
+        if (pz9Var != null) {
+            return pz9Var;
         }
-        Object[] objArr = this.b;
-        if (i2 < objArr.length) {
-            System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
+        Class cls3 = sz9.a;
+        if (!tx4.class.isAssignableFrom(cls) && (cls2 = sz9.a) != null && !cls2.isAssignableFrom(cls)) {
+            pf6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+            return null;
+        }
+        f89 a = ((eo6) this.a.a).a(cls);
+        if ((a.d & 2) == 2) {
+            if (tx4.class.isAssignableFrom(cls)) {
+                w = new va7(sz9.c, z94.a, a.a);
+            } else {
+                tfc tfcVar = sz9.b;
+                y94 y94Var2 = z94.b;
+                if (y94Var2 == null) {
+                    knb.g("Protobuf runtime is not correctly loaded.");
+                    return null;
+                }
+                w = new va7(tfcVar, y94Var2, a.a);
+            }
+        } else if (tx4.class.isAssignableFrom(cls)) {
+            w = z97.w(a, wp7.b, hb6.b, sz9.c, op8.F(a.a()) != 1 ? z94.a : null, jo6.b);
         } else {
-            Object[] objArr2 = new Object[my6.y(i2, 3, 2, 1)];
-            System.arraycopy(objArr, 0, objArr2, 0, i);
-            System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
-            this.b = objArr2;
+            vp7 vp7Var = wp7.a;
+            gb6 gb6Var = hb6.a;
+            tfc tfcVar2 = sz9.b;
+            if (op8.F(a.a()) != 1) {
+                y94 y94Var3 = z94.b;
+                if (y94Var3 == null) {
+                    knb.g("Protobuf runtime is not correctly loaded.");
+                    return null;
+                }
+                y94Var = y94Var3;
+            } else {
+                y94Var = null;
+            }
+            w = z97.w(a, vp7Var, gb6Var, tfcVar2, y94Var, jo6.a);
         }
-        this.b[i] = obj;
-        this.c++;
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        i(i);
-        return this.b[i];
-    }
-
-    public final void i(int i) {
-        if (i < 0 || i >= this.c) {
-            nf6.g(this.c, cn9.m(i, "Index:", ", Size:"));
-        }
-    }
-
-    public final y19 j(int i) {
-        if (i >= this.c) {
-            return new y19(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        yf8.d();
-        return null;
-    }
-
-    @Override // t3, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean add(Object obj) {
-        h();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
+        pz9 pz9Var2 = (pz9) concurrentHashMap.putIfAbsent(cls, w);
+        return pz9Var2 != null ? pz9Var2 : w;
     }
 }

@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class yaf {
     public static final yaf f = new yaf(0, new int[0], new Object[0], false);
@@ -25,7 +25,7 @@ public final class yaf {
 
     public final void a(int i, Object obj) {
         if (!this.e) {
-            g7d.b();
+            h7d.b();
             return;
         }
         int i2 = this.a;
@@ -42,10 +42,10 @@ public final class yaf {
         this.a = i4 + 1;
     }
 
-    public final void c(xc9 xc9Var) {
+    public final void c(yc9 yc9Var) {
         if (this.a != 0) {
-            xc9Var.getClass();
-            sue sueVar = (sue) xc9Var.b;
+            yc9Var.getClass();
+            sue sueVar = (sue) yc9Var.b;
             for (int i = 0; i < this.a; i++) {
                 int i2 = this.b[i];
                 Object obj = this.c[i];
@@ -60,13 +60,13 @@ public final class yaf {
                     sueVar.c(i3, 1);
                     sueVar.j(longValue2);
                 } else if (i4 == 2) {
-                    xc9Var.s(i3, (zte) obj);
+                    yc9Var.s(i3, (zte) obj);
                 } else if (i4 == 3) {
                     sueVar.c(i3, 3);
-                    ((yaf) obj).c(xc9Var);
+                    ((yaf) obj).c(yc9Var);
                     sueVar.c(i3, 4);
                 } else if (i4 != 5) {
-                    jnb.h(new c1f("Protocol message tag had invalid wire type."));
+                    knb.h(new c1f("Protocol message tag had invalid wire type."));
                     return;
                 } else {
                     int intValue = ((Integer) obj).intValue();
@@ -99,7 +99,7 @@ public final class yaf {
                 i2 = ((yaf) this.c[i3]).d() + (sue.m(i5) << 1) + i2;
             } else {
                 if (i6 != 5) {
-                    bqa.k(new c1f("Protocol message tag had invalid wire type."));
+                    cqa.k(new c1f("Protocol message tag had invalid wire type."));
                     return 0;
                 }
                 ((Integer) this.c[i3]).getClass();

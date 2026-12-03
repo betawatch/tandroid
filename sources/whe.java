@@ -3,7 +3,7 @@
 import java.math.RoundingMode;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class whe {
     public final String a;
@@ -90,7 +90,7 @@ public final class whe {
                     throw new AssertionError();
             }
         } catch (ArithmeticException e) {
-            throw new IllegalArgumentException(cn9.k(cArr.length, "Illegal alphabet length "), e);
+            throw new IllegalArgumentException(ep9.j(cArr.length, "Illegal alphabet length "), e);
         }
     }
 
@@ -121,11 +121,11 @@ public final class whe {
         for (int i = 0; i < cArr.length; i++) {
             char c = cArr[i];
             if (!(c < 128)) {
-                nf6.i(zbf.a("Non-ASCII character: %s", Character.valueOf(c)));
+                pf6.i(zbf.a("Non-ASCII character: %s", Character.valueOf(c)));
                 throw null;
             }
             if (!(bArr[c] == -1)) {
-                nf6.i(zbf.a("Duplicate character: %s", Character.valueOf(c)));
+                pf6.i(zbf.a("Duplicate character: %s", Character.valueOf(c)));
                 throw null;
             }
             bArr[c] = (byte) i;

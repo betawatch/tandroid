@@ -4,17 +4,17 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.MappedByteBuffer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class n0f {
-    public static dk7 a(MappedByteBuffer mappedByteBuffer) {
+    public static ek7 a(MappedByteBuffer mappedByteBuffer) {
         long j;
         ByteBuffer duplicate = mappedByteBuffer.duplicate();
         duplicate.order(ByteOrder.BIG_ENDIAN);
         duplicate.position(duplicate.position() + 4);
         int i = duplicate.getShort() & 65535;
         if (i > 100) {
-            xt3.e("Cannot read metadata.");
+            yt3.e("Cannot read metadata.");
             return null;
         }
         duplicate.position(duplicate.position() + 6);
@@ -43,19 +43,19 @@ public abstract class n0f {
                 duplicate.getInt();
                 if (1164798569 == i5 || 1701669481 == i5) {
                     duplicate.position((int) (j3 + j));
-                    dk7 dk7Var = new dk7();
+                    ek7 ek7Var = new ek7();
                     duplicate.order(ByteOrder.LITTLE_ENDIAN);
                     int position = duplicate.position() + duplicate.getInt(duplicate.position());
-                    dk7Var.b = duplicate;
-                    dk7Var.a = position;
+                    ek7Var.b = duplicate;
+                    ek7Var.a = position;
                     int i6 = position - duplicate.getInt(position);
-                    dk7Var.c = i6;
-                    dk7Var.d = dk7Var.b.getShort(i6);
-                    return dk7Var;
+                    ek7Var.c = i6;
+                    ek7Var.d = ek7Var.b.getShort(i6);
+                    return ek7Var;
                 }
             }
         }
-        xt3.e("Cannot read metadata.");
+        yt3.e("Cannot read metadata.");
         return null;
     }
 }

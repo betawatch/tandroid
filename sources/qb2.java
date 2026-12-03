@@ -1,76 +1,34 @@
 // default package
 
-import android.content.DialogInterface;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qb2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cc2 b;
-    public final /* synthetic */ pd[] c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ dc2 b;
 
-    public /* synthetic */ qb2(cc2 cc2Var, pd[] pdVarArr, int i, byte b) {
+    public /* synthetic */ qb2(dc2 dc2Var, byte b) {
         this.a = b;
-        this.b = cc2Var;
-        this.c = pdVarArr;
-        this.d = i;
+        this.b = dc2Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        final int i = this.d;
-        pd[] pdVarArr = this.c;
-        final cc2 cc2Var = this.b;
-        final byte b2 = 0;
+        dc2 dc2Var = this.b;
         switch (b) {
             case 0:
-                pd pdVar = pdVarArr[0];
-                if (pdVar != null) {
-                    final byte b3 = 1;
-                    pdVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: rb2
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b4 = b3;
-                            int i2 = i;
-                            cc2 cc2Var2 = cc2Var;
-                            switch (b4) {
-                                case 0:
-                                    cc2Var2.c0(i2);
-                                    break;
-                                default:
-                                    cc2Var2.a0(i2);
-                                    break;
-                            }
-                        }
-                    });
-                    cc2Var.showDialog(pdVarArr[0]);
+                qd qdVar = dc2Var.r;
+                if (qdVar != null) {
+                    qdVar.setOnCancelListener(new bt0(dc2Var, (byte) 7));
+                    dc2Var.showDialog(dc2Var.r);
                     break;
                 }
                 break;
+            case 1:
+                dc2Var.getMessagesController().e3(0, dc2Var.F, true);
+                break;
             default:
-                pd pdVar2 = pdVarArr[0];
-                if (pdVar2 != null) {
-                    pdVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: rb2
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b4 = b2;
-                            int i2 = i;
-                            cc2 cc2Var2 = cc2Var;
-                            switch (b4) {
-                                case 0:
-                                    cc2Var2.c0(i2);
-                                    break;
-                                default:
-                                    cc2Var2.a0(i2);
-                                    break;
-                            }
-                        }
-                    });
-                    cc2Var.showDialog(pdVarArr[0]);
-                    break;
-                }
+                dc2Var.getMessagesController().e3(0, dc2Var.F, true);
                 break;
         }
     }

@@ -22,7 +22,7 @@ public final class ece {
             i3 = a << 8;
         } else {
             if (i2 != 2) {
-                u95.g();
+                w95.h();
                 return 0;
             }
             byte a2 = cbe.a(j, bArr);

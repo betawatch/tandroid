@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class b3f {
     public static final int a(int i, int i2, int i3) {
@@ -22,7 +22,7 @@ public abstract class b3f {
             }
         } else {
             if (i3 >= 0) {
-                nf6.i("Step is zero.");
+                pf6.i("Step is zero.");
                 return 0;
             }
             if (i > i2) {

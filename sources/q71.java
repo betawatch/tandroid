@@ -1,43 +1,18 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
+import android.content.Context;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final class q71 extends View implements otb {
-    public Paint a;
-    public Paint b;
-    public float c;
-    public tm d;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class q71 extends n71 {
+    public final /* synthetic */ y71 d;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        RectF rectF = ol.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, ol.M(3.0f), ol.M(3.0f), this.b);
-        rectF.set(0.0f, 0.0f, this.d.e(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, ol.M(3.0f), ol.M(3.0f), this.a);
-    }
-
-    @Override // otb
-    public final void updateColors() {
-        try {
-            Paint paint = this.a;
-            int i = wtb.N6;
-            paint.setColor(wtb.w0(null, i, false));
-            this.b.setColor(wtb.p1(0.2f, wtb.w0(null, i, false)));
-            invalidate();
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
-    }
-
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q71(y71 y71Var, Context context) {
+        super(context);
+        this.d = y71Var;
+        ((ViewGroup.MarginLayoutParams) this.a.getLayoutParams()).topMargin = pl.M(5.0f);
+        this.a.setOnClickListener(new k1(this, (byte) 27));
     }
 }

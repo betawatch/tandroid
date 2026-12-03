@@ -1,6 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public interface yb9 {
+public final class yb9 extends zc9 implements um5 {
+    public final ric a;
+    public final mc9 b;
+    public final int c;
+    public final boolean d;
+
+    public yb9(mc9 mc9Var, ric ricVar, int i, boolean z) {
+        this.b = mc9Var;
+        this.a = ricVar;
+        this.c = i;
+        this.d = z;
+    }
+
+    @Override // um5
+    public final void a(nkb nkbVar, RectF rectF) {
+        nkbVar.b = true;
+    }
+
+    @Override // zc9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
+        int b;
+        if (((Boolean) this.a.a(view)).booleanValue()) {
+            int i = this.c;
+            rect.right = i;
+            rect.left = i;
+            pd9 U = recyclerView.U(view);
+            sc9 adapter = recyclerView.getAdapter();
+            if (U == null || adapter == null || (b = U.b()) == -1) {
+                return;
+            }
+            boolean z = b == 0;
+            boolean z2 = b == adapter.b() - 1;
+            if (z) {
+                rect.top = this.d ? i : pl.M(4.0f);
+            }
+            if (z2) {
+                rect.bottom = i;
+            }
+        }
+    }
+
+    @Override // um5
+    public final void e(Canvas canvas, RectF rectF) {
+        canvas.save();
+        canvas.clipRect(rectF);
+        this.b.U0(canvas);
+        canvas.restore();
+    }
+
+    @Override // zc9
+    public final void f(Canvas canvas, RecyclerView recyclerView) {
+        if (recyclerView instanceof mc9) {
+            ((mc9) recyclerView).U0(canvas);
+        }
+    }
 }

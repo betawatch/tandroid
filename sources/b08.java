@@ -1,36 +1,36 @@
 // default package
 
 import android.content.Context;
-import android.view.ViewGroup;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class b08 extends rc9 {
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ d08 d;
+public final class b08 extends View {
+    public final Paint a;
+    public float b;
 
-    public b08(d08 d08Var, Context context) {
-        this.d = d08Var;
-        this.c = context;
+    public b08(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(pl.M(2.0f));
     }
 
-    @Override // rc9
-    public final void t(od9 od9Var, int i) {
-        c08 c08Var = (c08) od9Var.a;
-        ViewGroup.LayoutParams layoutParams = c08Var.getLayoutParams();
-        d08 d08Var = this.d;
-        layoutParams.height = ((d08Var.getHeight() - d08Var.getPaddingTop()) - d08Var.getPaddingBottom()) / 2;
-        zb8 zb8Var = d08Var.i3;
-        if (zb8Var != null) {
-            c08Var.a = zb8Var.b(i);
-            c08Var.invalidate();
-            c08Var.b = d08Var.h3 == i ? 1.0f : 0.0f;
-            c08Var.invalidate();
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        Paint paint = this.a;
+        canvas.drawLine((getWidth() / 2.0f) + pl.M(pl.T1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + pl.M(pl.T1(5.33f, 0.0f, this.b)), (getWidth() / 2.0f) + pl.M(pl.T1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + pl.M(pl.T1(-5.33f, -7.0f, this.b)), paint);
+        canvas.drawLine((getWidth() / 2.0f) + pl.M(pl.T1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + pl.M(pl.T1(5.33f, 7.0f, this.b)), (getWidth() / 2.0f) + pl.M(pl.T1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + pl.M(pl.T1(-5.33f, 0.0f, this.b)), paint);
     }
 
-    @Override // rc9
-    public final od9 x(ViewGroup viewGroup, int i) {
-        return new vb9(new c08(this.d, this.c));
+    public void setProgress(float f) {
+        this.b = f;
+        invalidate();
     }
 }

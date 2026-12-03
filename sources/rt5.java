@@ -1,32 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rt5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ut5 b;
+import java.util.regex.Pattern;
 
-    public /* synthetic */ rt5(ut5 ut5Var, byte b) {
-        this.a = b;
-        this.b = ut5Var;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public abstract class rt5 {
+    public gp6 a;
+    public zm6 b;
+    public String c;
+    public int d;
+
+    public final String a(Pattern pattern) {
+        gp6 gp6Var = this.a;
+        gp6Var.g = this.d;
+        String c = gp6Var.c(pattern);
+        this.d = this.a.g;
+        return c;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ut5 ut5Var = this.b;
-        switch (b) {
-            case 0:
-                t11 t11Var = ut5Var.A;
-                if (t11Var != null) {
-                    ut5Var.a.g(t11Var);
-                    ut5Var.A = null;
-                    break;
-                }
-                break;
-            default:
-                ut5Var.a(null, true, null);
-                break;
+    public zm6 b() {
+        String a = a(sb0.e);
+        String str = null;
+        byte b = 1;
+        if (a != null) {
+            String m = zt2.m(1, 1, a);
+            zp5 zp5Var = new zp5("mailto:".concat(m), str, b);
+            zp5Var.b(new oqb(m));
+            return zp5Var;
         }
+        String a2 = a(sb0.f);
+        if (a2 == null) {
+            return null;
+        }
+        String m2 = zt2.m(1, 1, a2);
+        zp5 zp5Var2 = new zp5(m2, str, b);
+        zp5Var2.b(new oqb(m2));
+        return zp5Var2;
+    }
+
+    public char c() {
+        return '<';
+    }
+
+    public final void d() {
+        gp6 gp6Var = this.a;
+        gp6Var.g = this.d;
+        gp6Var.c(gp6.k);
+        this.d = this.a.g;
+    }
+
+    public final oqb e(String str) {
+        this.a.getClass();
+        return new oqb(str);
     }
 }

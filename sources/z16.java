@@ -1,31 +1,29 @@
 // default package
 
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z16 implements k8, lic {
-    public final /* synthetic */ s26 a;
+public final /* synthetic */ class z16 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u26 b;
 
-    public /* synthetic */ z16(s26 s26Var) {
-        this.a = s26Var;
+    public /* synthetic */ z16(u26 u26Var, byte b) {
+        this.a = b;
+        this.b = u26Var;
     }
 
-    @Override // lic
-    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
-        i26 g0 = this.a.g0(obj, document, true);
-        if (bool.booleanValue()) {
-            g0.setScale(1.5f);
-        }
-    }
-
-    @Override // k8
-    public final void j(KeyEvent keyEvent) {
-        s26 s26Var;
-        m8 m8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (s26Var = this.a).L1) != null && m8Var.isShowing()) {
-            s26Var.L1.d(true);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        u26 u26Var = this.b;
+        switch (b) {
+            case 0:
+                u26Var.d2.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                u26Var.d2.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
         }
     }
 }

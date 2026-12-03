@@ -4,13 +4,13 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public class TabTemplate implements hqb {
+public class TabTemplate implements iqb {
     private final String mActiveTabContentId;
     private final Action mHeaderAction;
     private final boolean mIsLoading;
-    private final qnb mTabCallbackDelegate;
+    private final rnb mTabCallbackDelegate;
     private final TabContents mTabContents;
     private final List<Tab> mTabs;
 
@@ -46,10 +46,10 @@ public class TabTemplate implements hqb {
         return action;
     }
 
-    public qnb getTabCallbackDelegate() {
-        qnb qnbVar = this.mTabCallbackDelegate;
-        Objects.requireNonNull(qnbVar);
-        return qnbVar;
+    public rnb getTabCallbackDelegate() {
+        rnb rnbVar = this.mTabCallbackDelegate;
+        Objects.requireNonNull(rnbVar);
+        return rnbVar;
     }
 
     public TabContents getTabContents() {
@@ -75,7 +75,7 @@ public class TabTemplate implements hqb {
         return "TabTemplate";
     }
 
-    public TabTemplate(snb snbVar) {
+    public TabTemplate(tnb tnbVar) {
         throw null;
     }
 }

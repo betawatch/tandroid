@@ -5,7 +5,7 @@ import java.lang.reflect.Array;
 import java.math.RoundingMode;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class kmd {
     public static final byte[] a = {0, 0, 0, 1};
@@ -57,9 +57,9 @@ public abstract class kmd {
         return i2;
     }
 
-    public static String c(cr4 cr4Var) {
-        String str = cr4Var.t;
-        String str2 = cr4Var.l;
+    public static String c(er4 er4Var) {
+        String str = er4Var.t;
+        String str2 = er4Var.l;
         if (Objects.equals(str, "video/dolby-vision") && str2 != null) {
             if (str2.startsWith("dva1") || str2.startsWith("dvav")) {
                 return "video/avc";
@@ -68,40 +68,40 @@ public abstract class kmd {
                 return "video/hevc";
             }
         }
-        return cr4Var.t;
+        return er4Var.t;
     }
 
-    public static boolean d(byte[] bArr, int i, cr4 cr4Var) {
+    public static boolean d(byte[] bArr, int i, er4 er4Var) {
         int i2;
-        if (Objects.equals(cr4Var.t, "video/avc")) {
+        if (Objects.equals(er4Var.t, "video/avc")) {
             byte b2 = bArr[4];
             if (((b2 & 96) >> 5) == 0 && ((i2 = b2 & 31) == 1 || i2 == 9 || i2 == 14)) {
                 return false;
             }
-        } else if (Objects.equals(cr4Var.t, "video/hevc")) {
-            od0 f = f(new bw4(bArr, 4, i + 4));
+        } else if (Objects.equals(er4Var.t, "video/hevc")) {
+            pd0 f = f(new dw4(bArr, 4, i + 4));
             int i3 = f.a;
             if (i3 == 35) {
                 return false;
             }
-            if (i3 <= 14 && i3 % 2 == 0 && f.c == cr4Var.M - 1) {
+            if (i3 <= 14 && i3 % 2 == 0 && f.c == er4Var.M - 1) {
                 return false;
             }
         }
         return true;
     }
 
-    public static int e(cr4 cr4Var) {
-        String c2 = c(cr4Var);
+    public static int e(er4 er4Var) {
+        String c2 = c(er4Var);
         if (Objects.equals(c2, "video/avc")) {
             return 1;
         }
         return (Objects.equals(c2, "video/hevc") || Objects.equals(c2, "video/vvc")) ? 2 : 0;
     }
 
-    public static od0 f(bw4 bw4Var) {
-        bw4Var.k();
-        return new od0(bw4Var.f(6), bw4Var.f(6), bw4Var.f(3) - 1);
+    public static pd0 f(dw4 dw4Var) {
+        dw4Var.k();
+        return new pd0(dw4Var.f(6), dw4Var.f(6), dw4Var.f(3) - 1);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:21:0x005f  */
@@ -109,7 +109,7 @@ public abstract class kmd {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static bo7 g(bw4 bw4Var, boolean z, int i, bo7 bo7Var) {
+    public static co7 g(dw4 dw4Var, boolean z, int i, co7 co7Var) {
         int[] iArr;
         int i2;
         int i3;
@@ -120,64 +120,64 @@ public abstract class kmd {
         int i6;
         int[] iArr2 = new int[6];
         if (z) {
-            int f = bw4Var.f(2);
-            z3 = bw4Var.e();
-            i5 = bw4Var.f(5);
+            int f = dw4Var.f(2);
+            z3 = dw4Var.e();
+            i5 = dw4Var.f(5);
             i6 = 0;
             for (int i7 = 0; i7 < 32; i7++) {
-                if (bw4Var.e()) {
+                if (dw4Var.e()) {
                     i6 |= 1 << i7;
                 }
             }
             for (int i8 = 0; i8 < 6; i8++) {
-                iArr2[i8] = bw4Var.f(8);
+                iArr2[i8] = dw4Var.f(8);
             }
             i2 = f;
         } else {
-            if (bo7Var == null) {
+            if (co7Var == null) {
                 iArr = iArr2;
                 i2 = 0;
                 i3 = 0;
                 i4 = 0;
                 z2 = false;
-                int f2 = bw4Var.f(8);
+                int f2 = dw4Var.f(8);
                 int i9 = 0;
                 for (int i10 = 0; i10 < i; i10++) {
-                    if (bw4Var.e()) {
+                    if (dw4Var.e()) {
                         i9 += 88;
                     }
-                    if (bw4Var.e()) {
+                    if (dw4Var.e()) {
                         i9 += 8;
                     }
                 }
-                bw4Var.l(i9);
+                dw4Var.l(i9);
                 if (i > 0) {
-                    bw4Var.l((8 - i) << 1);
+                    dw4Var.l((8 - i) << 1);
                 }
-                return new bo7(i2, i3, i4, f2, z2, iArr);
+                return new co7(i2, i3, i4, f2, z2, iArr);
             }
-            int i11 = bo7Var.a;
-            z3 = bo7Var.b;
-            i5 = bo7Var.c;
-            i6 = bo7Var.d;
-            iArr2 = bo7Var.e;
+            int i11 = co7Var.a;
+            z3 = co7Var.b;
+            i5 = co7Var.c;
+            i6 = co7Var.d;
+            iArr2 = co7Var.e;
             i2 = i11;
         }
         iArr = iArr2;
         z2 = z3;
         i3 = i5;
         i4 = i6;
-        int f22 = bw4Var.f(8);
+        int f22 = dw4Var.f(8);
         int i92 = 0;
         while (i10 < i) {
         }
-        bw4Var.l(i92);
+        dw4Var.l(i92);
         if (i > 0) {
         }
-        return new bo7(i2, i3, i4, f22, z2, iArr);
+        return new co7(i2, i3, i4, f22, z2, iArr);
     }
 
-    public static d40 h(int i, int i2, byte[] bArr) {
+    public static e40 h(int i, int i2, byte[] bArr) {
         int i3 = i + 2;
         do {
             i2--;
@@ -185,53 +185,53 @@ public abstract class kmd {
                 if (i2 <= i3) {
                     return null;
                 }
-                bw4 bw4Var = new bw4(bArr, i3, i2 + 1);
-                while (bw4Var.c(16)) {
-                    int f = bw4Var.f(8);
+                dw4 dw4Var = new dw4(bArr, i3, i2 + 1);
+                while (dw4Var.c(16)) {
+                    int f = dw4Var.f(8);
                     int i4 = 0;
                     while (f == 255) {
-                        i4 += ds7.d4;
-                        f = bw4Var.f(8);
+                        i4 += es7.d4;
+                        f = dw4Var.f(8);
                     }
                     int i5 = i4 + f;
-                    int f2 = bw4Var.f(8);
+                    int f2 = dw4Var.f(8);
                     int i6 = 0;
                     while (f2 == 255) {
-                        i6 += ds7.d4;
-                        f2 = bw4Var.f(8);
+                        i6 += es7.d4;
+                        f2 = dw4Var.f(8);
                     }
                     int i7 = i6 + f2;
-                    if (i7 == 0 || !bw4Var.c(i7)) {
+                    if (i7 == 0 || !dw4Var.c(i7)) {
                         return null;
                     }
                     if (i5 == 176) {
-                        int g = bw4Var.g();
-                        boolean e = bw4Var.e();
-                        int g2 = e ? bw4Var.g() : 0;
-                        int g3 = bw4Var.g();
+                        int g = dw4Var.g();
+                        boolean e = dw4Var.e();
+                        int g2 = e ? dw4Var.g() : 0;
+                        int g3 = dw4Var.g();
                         int i8 = -1;
                         for (int i9 = 0; i9 <= g3; i9++) {
-                            i8 = bw4Var.g();
-                            bw4Var.g();
-                            int f3 = bw4Var.f(6);
+                            i8 = dw4Var.g();
+                            dw4Var.g();
+                            int f3 = dw4Var.f(6);
                             if (f3 == 63) {
                                 return null;
                             }
-                            bw4Var.f(f3 == 0 ? Math.max(0, g - 30) : Math.max(0, (f3 + g) - 31));
+                            dw4Var.f(f3 == 0 ? Math.max(0, g - 30) : Math.max(0, (f3 + g) - 31));
                             if (e) {
-                                int f4 = bw4Var.f(6);
+                                int f4 = dw4Var.f(6);
                                 if (f4 == 63) {
                                     return null;
                                 }
-                                bw4Var.f(f4 == 0 ? Math.max(0, g2 - 30) : Math.max(0, (f4 + g2) - 31));
+                                dw4Var.f(f4 == 0 ? Math.max(0, g2 - 30) : Math.max(0, (f4 + g2) - 31));
                             }
-                            if (bw4Var.e()) {
-                                bw4Var.l(10);
+                            if (dw4Var.e()) {
+                                dw4Var.l(10);
                             }
                         }
-                        return new d40(i8);
+                        return new e40(i8);
                     }
-                    bw4Var.l(i7 << 3);
+                    dw4Var.l(i7 << 3);
                 }
                 return null;
             }
@@ -254,7 +254,7 @@ public abstract class kmd {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static eo7 i(byte[] bArr, int i, int i2, c5d c5dVar) {
+    public static fo7 i(byte[] bArr, int i, int i2, d5d d5dVar) {
         int i3;
         int i4;
         int i5;
@@ -267,7 +267,7 @@ public abstract class kmd {
         int i10;
         int g3;
         int i11;
-        bo7 bo7Var;
+        co7 co7Var;
         int i12;
         int i13;
         int i14;
@@ -278,48 +278,48 @@ public abstract class kmd {
         int i18;
         int i19;
         byte b3;
-        co7 co7Var;
+        do7 do7Var;
         int i20;
         int i21;
         int i22;
-        sp4 sp4Var;
-        od0 f = f(new bw4(bArr, i, i2));
-        bw4 bw4Var = new bw4(bArr, i + 2, i2);
+        up4 up4Var;
+        pd0 f = f(new dw4(bArr, i, i2));
+        dw4 dw4Var = new dw4(bArr, i + 2, i2);
         int i23 = 4;
-        bw4Var.l(4);
-        int f2 = bw4Var.f(3);
+        dw4Var.l(4);
+        int f2 = dw4Var.f(3);
         int i24 = f.b;
         boolean z = i24 != 0 && f2 == 7;
-        if (c5dVar != null) {
-            is5 is5Var = (is5) c5dVar.b;
-            if (!is5Var.isEmpty()) {
-                i3 = ((ao7) is5Var.get(Math.min(i24, is5Var.size() - 1))).a;
-                bo7 bo7Var2 = null;
+        if (d5dVar != null) {
+            ks5 ks5Var = (ks5) d5dVar.b;
+            if (!ks5Var.isEmpty()) {
+                i3 = ((bo7) ks5Var.get(Math.min(i24, ks5Var.size() - 1))).a;
+                co7 co7Var2 = null;
                 if (z) {
-                    bw4Var.k();
-                    bo7Var2 = g(bw4Var, true, f2, null);
-                } else if (c5dVar != null) {
-                    co7 co7Var2 = (co7) c5dVar.c;
-                    int[] iArr = co7Var2.b;
-                    is5 is5Var2 = co7Var2.a;
+                    dw4Var.k();
+                    co7Var2 = g(dw4Var, true, f2, null);
+                } else if (d5dVar != null) {
+                    do7 do7Var2 = (do7) d5dVar.c;
+                    int[] iArr = do7Var2.b;
+                    ks5 ks5Var2 = do7Var2.a;
                     int i25 = iArr[i3];
-                    if (is5Var2.size() > i25) {
-                        bo7Var2 = (bo7) is5Var2.get(i25);
+                    if (ks5Var2.size() > i25) {
+                        co7Var2 = (co7) ks5Var2.get(i25);
                     }
                 }
-                bw4Var.g();
+                dw4Var.g();
                 if (z) {
-                    int g4 = bw4Var.g();
+                    int g4 = dw4Var.g();
                     if (g4 == 3) {
-                        bw4Var.k();
+                        dw4Var.k();
                     }
-                    int g5 = bw4Var.g();
-                    int g6 = bw4Var.g();
-                    if (bw4Var.e()) {
-                        int g7 = bw4Var.g();
-                        int g8 = bw4Var.g();
-                        int g9 = bw4Var.g();
-                        int g10 = bw4Var.g();
+                    int g5 = dw4Var.g();
+                    int g6 = dw4Var.g();
+                    if (dw4Var.e()) {
+                        int g7 = dw4Var.g();
+                        int g8 = dw4Var.g();
+                        int g9 = dw4Var.g();
+                        int g10 = dw4Var.g();
                         i4 = g5 - ((g7 + g8) * ((g4 == 1 || g4 == 2) ? 2 : 1));
                         i5 = g6 - ((g9 + g10) * (g4 == 1 ? 2 : 1));
                     } else {
@@ -327,25 +327,25 @@ public abstract class kmd {
                         i5 = g6;
                     }
                     i6 = i5;
-                    g = bw4Var.g();
+                    g = dw4Var.g();
                     i7 = i4;
-                    g2 = bw4Var.g();
+                    g2 = dw4Var.g();
                     i8 = g6;
                     i9 = g5;
                 } else {
-                    int f3 = bw4Var.e() ? bw4Var.f(8) : -1;
-                    if (c5dVar != null && (sp4Var = (sp4) c5dVar.d) != null) {
-                        is5 is5Var3 = (is5) sp4Var.b;
+                    int f3 = dw4Var.e() ? dw4Var.f(8) : -1;
+                    if (d5dVar != null && (up4Var = (up4) d5dVar.d) != null) {
+                        ks5 ks5Var3 = (ks5) up4Var.b;
                         if (f3 == -1) {
-                            f3 = ((int[]) sp4Var.c)[i3];
+                            f3 = ((int[]) up4Var.c)[i3];
                         }
-                        if (f3 != -1 && is5Var3.size() > f3) {
-                            do7 do7Var = (do7) is5Var3.get(f3);
-                            int i26 = do7Var.a;
-                            i7 = do7Var.d;
-                            int i27 = do7Var.e;
-                            g = do7Var.b;
-                            g2 = do7Var.c;
+                        if (f3 != -1 && ks5Var3.size() > f3) {
+                            eo7 eo7Var = (eo7) ks5Var3.get(f3);
+                            int i26 = eo7Var.a;
+                            i7 = eo7Var.d;
+                            int i27 = eo7Var.e;
+                            g = eo7Var.b;
+                            g2 = eo7Var.c;
                             i6 = i27;
                             i8 = i6;
                             i9 = i7;
@@ -358,42 +358,42 @@ public abstract class kmd {
                     i6 = 0;
                     i8 = 0;
                 }
-                int g11 = bw4Var.g();
+                int g11 = dw4Var.g();
                 if (z) {
                     i10 = -1;
-                    for (int i28 = bw4Var.e() ? 0 : f2; i28 <= f2; i28++) {
-                        bw4Var.g();
-                        i10 = Math.max(bw4Var.g(), i10);
-                        bw4Var.g();
+                    for (int i28 = dw4Var.e() ? 0 : f2; i28 <= f2; i28++) {
+                        dw4Var.g();
+                        i10 = Math.max(dw4Var.g(), i10);
+                        dw4Var.g();
                     }
                 } else {
                     i10 = -1;
                 }
-                bw4Var.g();
-                bw4Var.g();
-                bw4Var.g();
-                bw4Var.g();
-                bw4Var.g();
-                bw4Var.g();
-                if (bw4Var.e()) {
+                dw4Var.g();
+                dw4Var.g();
+                dw4Var.g();
+                dw4Var.g();
+                dw4Var.g();
+                dw4Var.g();
+                if (dw4Var.e()) {
                     int i29 = 6;
-                    if (z ? bw4Var.e() : false) {
-                        bw4Var.l(6);
-                    } else if (bw4Var.e()) {
+                    if (z ? dw4Var.e() : false) {
+                        dw4Var.l(6);
+                    } else if (dw4Var.e()) {
                         int i30 = 0;
                         while (i30 < i23) {
                             int i31 = 0;
                             while (i31 < i29) {
-                                if (bw4Var.e()) {
+                                if (dw4Var.e()) {
                                     int min = Math.min(64, 1 << ((i30 << 1) + 4));
                                     if (i30 > 1) {
-                                        bw4Var.h();
+                                        dw4Var.h();
                                     }
                                     for (int i32 = 0; i32 < min; i32++) {
-                                        bw4Var.h();
+                                        dw4Var.h();
                                     }
                                 } else {
-                                    bw4Var.g();
+                                    dw4Var.g();
                                 }
                                 i31 += i30 == 3 ? 3 : 1;
                                 i29 = 6;
@@ -404,38 +404,38 @@ public abstract class kmd {
                         }
                     }
                 }
-                bw4Var.l(2);
-                if (bw4Var.e()) {
-                    bw4Var.l(8);
-                    bw4Var.g();
-                    bw4Var.g();
-                    bw4Var.k();
+                dw4Var.l(2);
+                if (dw4Var.e()) {
+                    dw4Var.l(8);
+                    dw4Var.g();
+                    dw4Var.g();
+                    dw4Var.k();
                 }
-                g3 = bw4Var.g();
+                g3 = dw4Var.g();
                 int[] iArr2 = new int[0];
                 int[] iArr3 = new int[0];
                 i11 = 0;
                 int i33 = -1;
                 int i34 = -1;
                 while (i11 < g3) {
-                    if (i11 == 0 || !bw4Var.e()) {
+                    if (i11 == 0 || !dw4Var.e()) {
                         i20 = g3;
                         i21 = i3;
                         i22 = i11;
-                        int g12 = bw4Var.g();
-                        i33 = bw4Var.g();
+                        int g12 = dw4Var.g();
+                        i33 = dw4Var.g();
                         int[] iArr4 = new int[g12];
                         int i35 = 0;
                         while (i35 < g12) {
-                            iArr4[i35] = (i35 > 0 ? iArr4[i35 - 1] : 0) - (bw4Var.g() + 1);
-                            bw4Var.k();
+                            iArr4[i35] = (i35 > 0 ? iArr4[i35 - 1] : 0) - (dw4Var.g() + 1);
+                            dw4Var.k();
                             i35++;
                         }
                         int[] iArr5 = new int[i33];
                         int i36 = 0;
                         while (i36 < i33) {
-                            iArr5[i36] = bw4Var.g() + 1 + (i36 > 0 ? iArr5[i36 - 1] : 0);
-                            bw4Var.k();
+                            iArr5[i36] = dw4Var.g() + 1 + (i36 > 0 ? iArr5[i36 - 1] : 0);
+                            dw4Var.k();
                             i36++;
                         }
                         i34 = g12;
@@ -444,16 +444,16 @@ public abstract class kmd {
                     } else {
                         i20 = g3;
                         int i37 = i34 + i33;
-                        int g13 = (1 - ((bw4Var.e() ? 1 : 0) << 1)) * (bw4Var.g() + 1);
+                        int g13 = (1 - ((dw4Var.e() ? 1 : 0) << 1)) * (dw4Var.g() + 1);
                         i21 = i3;
                         int i38 = i37 + 1;
                         i22 = i11;
                         boolean[] zArr = new boolean[i38];
                         for (int i39 = 0; i39 <= i37; i39++) {
-                            if (bw4Var.e()) {
+                            if (dw4Var.e()) {
                                 zArr[i39] = true;
                             } else {
-                                zArr[i39] = bw4Var.e();
+                                zArr[i39] = dw4Var.e();
                             }
                         }
                         int[] iArr6 = new int[i38];
@@ -511,16 +511,16 @@ public abstract class kmd {
                     i3 = i21;
                 }
                 int i53 = i3;
-                if (bw4Var.e()) {
-                    int g14 = bw4Var.g();
+                if (dw4Var.e()) {
+                    int g14 = dw4Var.g();
                     for (int i54 = 0; i54 < g14; i54++) {
-                        bw4Var.l(g11 + 5);
+                        dw4Var.l(g11 + 5);
                     }
                 }
-                bw4Var.l(2);
+                dw4Var.l(2);
                 float f4 = 1.0f;
-                if (bw4Var.e()) {
-                    bo7Var = bo7Var2;
+                if (dw4Var.e()) {
+                    co7Var = co7Var2;
                     i12 = g;
                     i13 = i7;
                     i14 = i9;
@@ -529,45 +529,45 @@ public abstract class kmd {
                     b2 = -1;
                     i17 = -1;
                 } else {
-                    if (bw4Var.e()) {
-                        int f5 = bw4Var.f(8);
+                    if (dw4Var.e()) {
+                        int f5 = dw4Var.f(8);
                         if (f5 == 255) {
-                            int f6 = bw4Var.f(16);
-                            int f7 = bw4Var.f(16);
+                            int f6 = dw4Var.f(16);
+                            int f7 = dw4Var.f(16);
                             if (f6 != 0 && f7 != 0) {
                                 f4 = f6 / f7;
                             }
                         } else if (f5 < 17) {
                             f4 = b[f5];
                         } else {
-                            z00.p(f5, "Unexpected aspect_ratio_idc value: ", "NalUnitUtil");
+                            a10.p(f5, "Unexpected aspect_ratio_idc value: ", "NalUnitUtil");
                         }
                     }
-                    if (bw4Var.e()) {
-                        bw4Var.k();
+                    if (dw4Var.e()) {
+                        dw4Var.k();
                     }
-                    if (bw4Var.e()) {
-                        bw4Var.l(3);
-                        b3 = bw4Var.e() ? (byte) 1 : (byte) 2;
-                        if (bw4Var.e()) {
-                            int f8 = bw4Var.f(8);
-                            int f9 = bw4Var.f(8);
-                            bw4Var.l(8);
-                            i18 = sn2.f(f8);
-                            i19 = sn2.g(f9);
+                    if (dw4Var.e()) {
+                        dw4Var.l(3);
+                        b3 = dw4Var.e() ? (byte) 1 : (byte) 2;
+                        if (dw4Var.e()) {
+                            int f8 = dw4Var.f(8);
+                            int f9 = dw4Var.f(8);
+                            dw4Var.l(8);
+                            i18 = tn2.f(f8);
+                            i19 = tn2.g(f9);
                         } else {
                             i18 = -1;
                             i19 = -1;
                         }
                     } else {
-                        if (c5dVar != null && (co7Var = (co7) c5dVar.e) != null) {
-                            is5 is5Var4 = co7Var.a;
-                            int i55 = co7Var.b[i53];
-                            if (is5Var4.size() > i55) {
-                                fo7 fo7Var = (fo7) is5Var4.get(i55);
-                                int i56 = fo7Var.a;
-                                byte b4 = fo7Var.b;
-                                i19 = fo7Var.c;
+                        if (d5dVar != null && (do7Var = (do7) d5dVar.e) != null) {
+                            ks5 ks5Var4 = do7Var.a;
+                            int i55 = do7Var.b[i53];
+                            if (ks5Var4.size() > i55) {
+                                go7 go7Var = (go7) ks5Var4.get(i55);
+                                int i56 = go7Var.a;
+                                byte b4 = go7Var.b;
+                                i19 = go7Var.c;
                                 i18 = i56;
                                 b3 = b4;
                             }
@@ -576,48 +576,48 @@ public abstract class kmd {
                         i19 = -1;
                         b3 = -1;
                     }
-                    if (bw4Var.e()) {
-                        bw4Var.g();
-                        bw4Var.g();
+                    if (dw4Var.e()) {
+                        dw4Var.g();
+                        dw4Var.g();
                     }
-                    bw4Var.k();
-                    if (bw4Var.e()) {
+                    dw4Var.k();
+                    if (dw4Var.e()) {
                         i6 <<= 1;
                     }
                     i16 = i18;
                     i17 = i19;
                     b2 = b3;
-                    bo7Var = bo7Var2;
+                    co7Var = co7Var2;
                     i12 = g;
                     i13 = i7;
                     i14 = i9;
                     i15 = i8;
                 }
-                return new eo7(f2, bo7Var, i12, g2, i13, i6, i14, i15, f4, i10, i16, b2, i17);
+                return new fo7(f2, co7Var, i12, g2, i13, i6, i14, i15, f4, i10, i16, b2, i17);
             }
         }
         i3 = 0;
-        bo7 bo7Var22 = null;
+        co7 co7Var22 = null;
         if (z) {
         }
-        bw4Var.g();
+        dw4Var.g();
         if (z) {
         }
-        int g112 = bw4Var.g();
+        int g112 = dw4Var.g();
         if (z) {
         }
-        bw4Var.g();
-        bw4Var.g();
-        bw4Var.g();
-        bw4Var.g();
-        bw4Var.g();
-        bw4Var.g();
-        if (bw4Var.e()) {
+        dw4Var.g();
+        dw4Var.g();
+        dw4Var.g();
+        dw4Var.g();
+        dw4Var.g();
+        dw4Var.g();
+        if (dw4Var.e()) {
         }
-        bw4Var.l(2);
-        if (bw4Var.e()) {
+        dw4Var.l(2);
+        if (dw4Var.e()) {
         }
-        g3 = bw4Var.g();
+        g3 = dw4Var.g();
         int[] iArr22 = new int[0];
         int[] iArr32 = new int[0];
         i11 = 0;
@@ -626,13 +626,13 @@ public abstract class kmd {
         while (i11 < g3) {
         }
         int i532 = i3;
-        if (bw4Var.e()) {
+        if (dw4Var.e()) {
         }
-        bw4Var.l(2);
+        dw4Var.l(2);
         float f42 = 1.0f;
-        if (bw4Var.e()) {
+        if (dw4Var.e()) {
         }
-        return new eo7(f2, bo7Var, i12, g2, i13, i6, i14, i15, f42, i10, i16, b2, i17);
+        return new fo7(f2, co7Var, i12, g2, i13, i6, i14, i15, f42, i10, i16, b2, i17);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -640,14 +640,14 @@ public abstract class kmd {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static c5d j(int i, int i2, byte[] bArr) {
+    public static d5d j(int i, int i2, byte[] bArr) {
         int[] iArr;
         int[] iArr2;
-        co7 co7Var;
+        do7 do7Var;
         int i3;
         int i4;
         int i5;
-        se9 se9Var;
+        te9 te9Var;
         boolean[][] zArr;
         boolean[][] zArr2;
         int[] iArr3;
@@ -663,31 +663,31 @@ public abstract class kmd {
         int i12;
         boolean z;
         boolean z2;
-        bw4 bw4Var = new bw4(bArr, i, i2);
-        f(bw4Var);
-        bw4Var.l(4);
-        boolean e3 = bw4Var.e();
-        boolean e4 = bw4Var.e();
-        int f = bw4Var.f(6);
+        dw4 dw4Var = new dw4(bArr, i, i2);
+        f(dw4Var);
+        dw4Var.l(4);
+        boolean e3 = dw4Var.e();
+        boolean e4 = dw4Var.e();
+        int f = dw4Var.f(6);
         int i13 = f + 1;
-        int f2 = bw4Var.f(3);
-        bw4Var.l(17);
-        bo7 g = g(bw4Var, true, f2, null);
-        for (int i14 = bw4Var.e() ? 0 : f2; i14 <= f2; i14++) {
-            bw4Var.g();
-            bw4Var.g();
-            bw4Var.g();
+        int f2 = dw4Var.f(3);
+        dw4Var.l(17);
+        co7 g = g(dw4Var, true, f2, null);
+        for (int i14 = dw4Var.e() ? 0 : f2; i14 <= f2; i14++) {
+            dw4Var.g();
+            dw4Var.g();
+            dw4Var.g();
         }
-        int f3 = bw4Var.f(6);
-        int g2 = bw4Var.g() + 1;
+        int f3 = dw4Var.f(6);
+        int g2 = dw4Var.g() + 1;
         int i15 = 6;
-        co7 co7Var2 = new co7(is5.u(g), new int[1], (byte) 0);
+        do7 do7Var2 = new do7(ks5.u(g), new int[1], (byte) 0);
         boolean z3 = i13 >= 2 && g2 >= 2;
         boolean z4 = e3 && e4;
         int i16 = f3 + 1;
         boolean z5 = i16 >= i13;
         if (!z3 || !z4 || !z5) {
-            return new c5d(null, co7Var2, null, null);
+            return new d5d(null, do7Var2, null, null);
         }
         Class cls = Integer.TYPE;
         int[][] iArr5 = (int[][]) Array.newInstance((Class<?>) cls, g2, i16);
@@ -700,7 +700,7 @@ public abstract class kmd {
         for (int i18 = 1; i18 < g2; i18++) {
             int i19 = 0;
             for (int i20 = 0; i20 <= f3; i20++) {
-                if (bw4Var.e()) {
+                if (dw4Var.e()) {
                     iArr5[i18][i19] = i20;
                     iArr7[i18] = i20;
                     i19++;
@@ -708,50 +708,50 @@ public abstract class kmd {
                 iArr6[i18] = i19;
             }
         }
-        if (bw4Var.e()) {
-            bw4Var.l(64);
-            if (bw4Var.e()) {
-                bw4Var.g();
+        if (dw4Var.e()) {
+            dw4Var.l(64);
+            if (dw4Var.e()) {
+                dw4Var.g();
             }
-            int g3 = bw4Var.g();
+            int g3 = dw4Var.g();
             int i21 = 0;
             while (i21 < g3) {
-                bw4Var.g();
-                if (i21 == 0 || bw4Var.e()) {
-                    boolean e5 = bw4Var.e();
-                    boolean e6 = bw4Var.e();
+                dw4Var.g();
+                if (i21 == 0 || dw4Var.e()) {
+                    boolean e5 = dw4Var.e();
+                    boolean e6 = dw4Var.e();
                     z2 = e5;
                     z = e6;
                     if (e5 || e6) {
-                        e = bw4Var.e();
+                        e = dw4Var.e();
                         if (e) {
-                            bw4Var.l(19);
+                            dw4Var.l(19);
                         }
-                        bw4Var.l(8);
+                        dw4Var.l(8);
                         if (e) {
-                            bw4Var.l(4);
+                            dw4Var.l(4);
                         }
-                        bw4Var.l(15);
+                        dw4Var.l(15);
                         i9 = e5;
                         i8 = e6;
                         i10 = 0;
                         while (i10 <= f2) {
-                            boolean e7 = bw4Var.e();
+                            boolean e7 = dw4Var.e();
                             if (!e7) {
-                                e7 = bw4Var.e();
+                                e7 = dw4Var.e();
                             }
                             if (e7) {
-                                bw4Var.g();
+                                dw4Var.g();
                                 e2 = false;
                             } else {
-                                e2 = bw4Var.e();
+                                e2 = dw4Var.e();
                             }
                             if (e2) {
                                 i11 = i21;
                                 i12 = 0;
                             } else {
                                 i11 = i21;
-                                i12 = bw4Var.g();
+                                i12 = dw4Var.g();
                             }
                             int[][] iArr8 = iArr5;
                             int i22 = i9 + i8;
@@ -760,13 +760,13 @@ public abstract class kmd {
                             while (i23 < i22) {
                                 int i24 = i22;
                                 for (int i25 = 0; i25 <= i12; i25++) {
-                                    bw4Var.g();
-                                    bw4Var.g();
+                                    dw4Var.g();
+                                    dw4Var.g();
                                     if (e) {
-                                        bw4Var.g();
-                                        bw4Var.g();
+                                        dw4Var.g();
+                                        dw4Var.g();
                                     }
-                                    bw4Var.k();
+                                    dw4Var.k();
                                 }
                                 i23++;
                                 i22 = i24;
@@ -793,30 +793,30 @@ public abstract class kmd {
         }
         int[][] iArr10 = iArr5;
         int[] iArr11 = iArr7;
-        if (!bw4Var.e()) {
-            return new c5d(null, co7Var2, null, null);
+        if (!dw4Var.e()) {
+            return new d5d(null, do7Var2, null, null);
         }
-        int i26 = bw4Var.d;
+        int i26 = dw4Var.d;
         if (i26 > 0) {
-            bw4Var.l(8 - i26);
+            dw4Var.l(8 - i26);
         }
-        bo7 g4 = g(bw4Var, false, f2, g);
-        boolean e8 = bw4Var.e();
+        co7 g4 = g(dw4Var, false, f2, g);
+        boolean e8 = dw4Var.e();
         boolean[] zArr3 = new boolean[16];
         int i27 = 0;
         for (int i28 = 0; i28 < 16; i28++) {
-            boolean e9 = bw4Var.e();
+            boolean e9 = dw4Var.e();
             zArr3[i28] = e9;
             if (e9) {
                 i27++;
             }
         }
         if (i27 == 0 || !zArr3[1]) {
-            return new c5d(null, co7Var2, null, null);
+            return new d5d(null, do7Var2, null, null);
         }
         int[] iArr12 = new int[i27];
         for (int i29 = 0; i29 < i27 - (e8 ? 1 : 0); i29++) {
-            iArr12[i29] = bw4Var.f(3);
+            iArr12[i29] = dw4Var.f(3);
         }
         int[] iArr13 = new int[i27 + 1];
         if (e8) {
@@ -839,12 +839,12 @@ public abstract class kmd {
         int[][] iArr14 = (int[][]) Array.newInstance((Class<?>) cls, i13, i27);
         int[] iArr15 = new int[i13];
         iArr15[0] = 0;
-        boolean e10 = bw4Var.e();
+        boolean e10 = dw4Var.e();
         int i32 = 1;
         while (i32 < i13) {
             int i33 = i32;
             if (e10) {
-                iArr15[i33] = bw4Var.f(i15);
+                iArr15[i33] = dw4Var.f(i15);
             } else {
                 iArr15[i33] = i33;
             }
@@ -857,7 +857,7 @@ public abstract class kmd {
             } else {
                 while (i34 < i27) {
                     int i35 = i34;
-                    iArr14[i33][i35] = bw4Var.f(iArr12[i34] + 1);
+                    iArr14[i33][i35] = dw4Var.f(iArr12[i34] + 1);
                     i34 = i35 + 1;
                 }
             }
@@ -896,34 +896,34 @@ public abstract class kmd {
             i17 = 1;
         }
         int[] iArr18 = iArr16;
-        int f4 = bw4Var.f(4);
+        int f4 = dw4Var.f(4);
         if (i36 < 2 || f4 == 0) {
-            return new c5d(null, co7Var2, null, null);
+            return new d5d(null, do7Var2, null, null);
         }
         int[] iArr19 = new int[i36];
         for (int i40 = 0; i40 < i36; i40++) {
-            iArr19[i40] = bw4Var.f(f4);
+            iArr19[i40] = dw4Var.f(f4);
         }
         int[] iArr20 = new int[i16];
         for (int i41 = 0; i41 < i13; i41++) {
             iArr20[Math.min(iArr15[i41], f3)] = i41;
         }
-        fs5 p = is5.p();
+        hs5 p = ks5.p();
         int i42 = 0;
         while (i42 <= f3) {
             int[] iArr21 = iArr20;
             int i43 = i36;
             int min = Math.min(iArr18[i42], i43 - 1);
-            p.c(new ao7(iArr21[i42], min >= 0 ? iArr19[min] : -1));
+            p.c(new bo7(iArr21[i42], min >= 0 ? iArr19[min] : -1));
             i42++;
             iArr20 = iArr21;
             iArr15 = iArr15;
             i36 = i43;
         }
         int[] iArr22 = iArr15;
-        se9 f5 = p.f();
-        if (((ao7) f5.get(0)).b == -1) {
-            return new c5d(null, co7Var2, null, null);
+        te9 f5 = p.f();
+        if (((bo7) f5.get(0)).b == -1) {
+            return new d5d(null, do7Var2, null, null);
         }
         int i44 = 1;
         while (true) {
@@ -931,13 +931,13 @@ public abstract class kmd {
                 i44 = -1;
                 break;
             }
-            if (((ao7) f5.get(i44)).b != -1) {
+            if (((bo7) f5.get(i44)).b != -1) {
                 break;
             }
             i44++;
         }
         if (i44 == -1) {
-            return new c5d(null, co7Var2, null, null);
+            return new d5d(null, do7Var2, null, null);
         }
         Class cls2 = Boolean.TYPE;
         boolean[][] zArr4 = (boolean[][]) Array.newInstance((Class<?>) cls2, i13, i13);
@@ -946,7 +946,7 @@ public abstract class kmd {
             for (int i46 = 0; i46 < i45; i46++) {
                 boolean[] zArr6 = zArr4[i45];
                 boolean[] zArr7 = zArr5[i45];
-                boolean e11 = bw4Var.e();
+                boolean e11 = dw4Var.e();
                 zArr7[i46] = e11;
                 zArr6[i46] = e11;
             }
@@ -986,16 +986,16 @@ public abstract class kmd {
             }
         }
         if (i53 > 1) {
-            return new c5d(null, co7Var2, null, null);
+            return new d5d(null, do7Var2, null, null);
         }
         int[] iArr24 = new int[i13];
         int[] iArr25 = new int[g2];
-        if (bw4Var.e()) {
+        if (dw4Var.e()) {
             iArr2 = iArr23;
             int i55 = 0;
             while (i55 < i13) {
                 int i56 = i55;
-                iArr24[i56] = bw4Var.f(3);
+                iArr24[i56] = dw4Var.f(3);
                 i55 = i56 + 1;
             }
         } else {
@@ -1009,7 +1009,7 @@ public abstract class kmd {
             int[] iArr26 = iArr24;
             int i59 = 0;
             for (int i60 = 0; i60 < iArr6[i58]; i60++) {
-                i59 = Math.max(i59, iArr26[((ao7) f5.get(iArr10[i58][i60])).a]);
+                i59 = Math.max(i59, iArr26[((bo7) f5.get(iArr10[i58][i60])).a]);
             }
             iArr25[i58] = i59 + 1;
             i57 = i58 + 1;
@@ -1017,7 +1017,7 @@ public abstract class kmd {
             iArr24 = iArr26;
         }
         boolean[][] zArr12 = zArr5;
-        if (bw4Var.e()) {
+        if (dw4Var.e()) {
             int i61 = 0;
             while (i61 < f) {
                 int i62 = i61 + 1;
@@ -1025,7 +1025,7 @@ public abstract class kmd {
                 while (i63 < i13) {
                     if (zArr10[i63][i61]) {
                         i6 = f;
-                        bw4Var.l(3);
+                        dw4Var.l(3);
                     } else {
                         i6 = f;
                     }
@@ -1035,23 +1035,23 @@ public abstract class kmd {
                 i61 = i62;
             }
         }
-        bw4Var.k();
-        int g5 = bw4Var.g() + 1;
-        fs5 p2 = is5.p();
+        dw4Var.k();
+        int g5 = dw4Var.g() + 1;
+        hs5 p2 = ks5.p();
         p2.c(g);
         if (g5 > 1) {
             p2.c(g4);
             for (int i64 = 2; i64 < g5; i64++) {
-                g4 = g(bw4Var, bw4Var.e(), f2, g4);
+                g4 = g(dw4Var, dw4Var.e(), f2, g4);
                 p2.c(g4);
             }
         }
-        se9 f6 = p2.f();
-        int g6 = bw4Var.g() + g2;
+        te9 f6 = p2.f();
+        int g6 = dw4Var.g() + g2;
         if (g6 > g2) {
-            return new c5d(null, co7Var2, null, null);
+            return new d5d(null, do7Var2, null, null);
         }
-        int f7 = bw4Var.f(2);
+        int f7 = dw4Var.f(2);
         boolean[][] zArr13 = (boolean[][]) Array.newInstance((Class<?>) cls2, g6, i16);
         int[] iArr27 = new int[g6];
         int i65 = 0;
@@ -1107,7 +1107,7 @@ public abstract class kmd {
         while (i71 < g6) {
             if (f7 == i70) {
                 for (int i73 = 0; i73 < iArr6[i71]; i73++) {
-                    zArr14[i71][i73] = bw4Var.e();
+                    zArr14[i71][i73] = dw4Var.e();
                     int i74 = iArr29[i71];
                     boolean z6 = zArr14[i71][i73];
                     iArr29[i71] = i74 + (z6 ? 1 : 0);
@@ -1127,19 +1127,19 @@ public abstract class kmd {
             while (i76 < iArr6[i71]) {
                 if (g5 > 1) {
                     zArr15[i71][i76] = zArr14[i71][i76];
-                    se9Var = f6;
+                    te9Var = f6;
                     zArr = zArr15;
                     RoundingMode roundingMode = RoundingMode.CEILING;
                     int c2 = cqe.c(g5);
                     if (!zArr[i71][i76]) {
-                        int i77 = ((ao7) f5.get(iArr10[i71][i76])).a;
+                        int i77 = ((bo7) f5.get(iArr10[i71][i76])).a;
                         int i78 = 0;
                         while (true) {
                             if (i78 >= i76) {
                                 break;
                             }
                             int i79 = i78;
-                            if (zArr12[i77][((ao7) f5.get(iArr10[i71][i79])).a]) {
+                            if (zArr12[i77][((bo7) f5.get(iArr10[i71][i79])).a]) {
                                 zArr[i71][i76] = true;
                                 break;
                             }
@@ -1148,35 +1148,35 @@ public abstract class kmd {
                     }
                     if (zArr[i71][i76]) {
                         if (i72 <= 0 || i71 != i72) {
-                            bw4Var.l(c2);
+                            dw4Var.l(c2);
                         } else {
-                            iArr31[i76] = bw4Var.f(c2);
+                            iArr31[i76] = dw4Var.f(c2);
                         }
                     }
                 } else {
-                    se9Var = f6;
+                    te9Var = f6;
                     zArr = zArr15;
                 }
                 i76++;
-                f6 = se9Var;
+                f6 = te9Var;
                 zArr15 = zArr;
             }
-            se9 se9Var2 = f6;
+            te9 te9Var2 = f6;
             boolean[][] zArr16 = zArr15;
             if (iArr29[i71] == 1 && iArr2[iArr28[i71]] > 0) {
-                bw4Var.k();
+                dw4Var.k();
             }
             i71++;
-            f6 = se9Var2;
+            f6 = te9Var2;
             zArr15 = zArr16;
             i70 = 2;
         }
-        se9 se9Var3 = f6;
+        te9 te9Var3 = f6;
         boolean[][] zArr17 = zArr15;
         if (i72 == 0) {
-            return new c5d(null, co7Var2, null, null);
+            return new d5d(null, do7Var2, null, null);
         }
-        int g7 = bw4Var.g();
+        int g7 = dw4Var.g();
         int i80 = g7 + 1;
         e3e.b(i80, "expectedSize");
         e3e.b(i80, "initialCapacity");
@@ -1187,42 +1187,42 @@ public abstract class kmd {
         boolean z7 = false;
         while (i81 < i80) {
             int i83 = i81;
-            int f8 = bw4Var.f(16);
-            int f9 = bw4Var.f(16);
+            int f8 = dw4Var.f(16);
+            int f9 = dw4Var.f(16);
             boolean z8 = z7;
-            if (bw4Var.e()) {
-                i3 = bw4Var.f(2);
+            if (dw4Var.e()) {
+                i3 = dw4Var.f(2);
                 if (i3 == 3) {
-                    bw4Var.k();
+                    dw4Var.k();
                 }
-                i4 = bw4Var.f(4);
-                i5 = bw4Var.f(4);
+                i4 = dw4Var.f(4);
+                i5 = dw4Var.f(4);
             } else {
                 i3 = 0;
                 i4 = 0;
                 i5 = 0;
             }
-            if (bw4Var.e()) {
-                int g8 = bw4Var.g();
-                int g9 = bw4Var.g();
-                int g10 = bw4Var.g();
-                int g11 = bw4Var.g();
+            if (dw4Var.e()) {
+                int g8 = dw4Var.g();
+                int g9 = dw4Var.g();
+                int g10 = dw4Var.g();
+                int g11 = dw4Var.g();
                 f8 -= (g8 + g9) * ((i3 == 1 || i3 == 2) ? 2 : 1);
                 f9 -= (g10 + g11) * (i3 == 1 ? 2 : 1);
             }
-            do7 do7Var = new do7(i3, i4, i5, f8, f9);
-            int b2 = bs5.b(objArr.length, i82 + 1);
+            eo7 eo7Var = new eo7(i3, i4, i5, f8, f9);
+            int b2 = ds5.b(objArr.length, i82 + 1);
             if (b2 > objArr.length || z8) {
                 objArr = Arrays.copyOf(objArr, b2);
                 z7 = false;
             } else {
                 z7 = z8;
             }
-            objArr[i82] = do7Var;
+            objArr[i82] = eo7Var;
             i82++;
             i81 = i83 + 1;
         }
-        if (i80 <= 1 || !bw4Var.e()) {
+        if (i80 <= 1 || !dw4Var.e()) {
             for (int i84 = 1; i84 < i13; i84++) {
                 iArr33[i84] = Math.min(i84, g7);
             }
@@ -1230,74 +1230,74 @@ public abstract class kmd {
             RoundingMode roundingMode2 = RoundingMode.CEILING;
             int c3 = cqe.c(i80);
             for (int i85 = 1; i85 < i13; i85++) {
-                iArr33[i85] = bw4Var.f(c3);
+                iArr33[i85] = dw4Var.f(c3);
             }
         }
-        sp4 sp4Var = new sp4(is5.o(i82, objArr), iArr33);
-        bw4Var.l(2);
+        up4 up4Var = new up4(ks5.o(i82, objArr), iArr33);
+        dw4Var.l(2);
         for (int i86 = 1; i86 < i13; i86++) {
             if (iArr2[iArr22[i86]] == 0) {
-                bw4Var.k();
+                dw4Var.k();
             }
         }
         for (int i87 = 1; i87 < g6; i87++) {
-            boolean e12 = bw4Var.e();
+            boolean e12 = dw4Var.e();
             int i88 = 0;
             while (i88 < iArr30[i87]) {
-                if ((i88 <= 0 || !e12) ? i88 == 0 : bw4Var.e()) {
+                if ((i88 <= 0 || !e12) ? i88 == 0 : dw4Var.e()) {
                     for (int i89 = 0; i89 < iArr6[i87]; i89++) {
                         if (zArr17[i87][i89]) {
-                            bw4Var.g();
+                            dw4Var.g();
                         }
                     }
-                    bw4Var.g();
-                    bw4Var.g();
+                    dw4Var.g();
+                    dw4Var.g();
                 }
                 i88++;
             }
         }
-        int g12 = bw4Var.g() + 2;
-        if (bw4Var.e()) {
-            bw4Var.l(g12);
+        int g12 = dw4Var.g() + 2;
+        if (dw4Var.e()) {
+            dw4Var.l(g12);
         } else {
             for (int i90 = 1; i90 < i13; i90++) {
                 for (int i91 = 0; i91 < i90; i91++) {
                     if (zArr10[i90][i91]) {
-                        bw4Var.l(g12);
+                        dw4Var.l(g12);
                     }
                 }
             }
         }
-        int g13 = bw4Var.g();
+        int g13 = dw4Var.g();
         for (int i92 = 1; i92 <= g13; i92++) {
-            bw4Var.l(8);
+            dw4Var.l(8);
         }
-        if (bw4Var.e()) {
-            int i93 = bw4Var.d;
+        if (dw4Var.e()) {
+            int i93 = dw4Var.d;
             if (i93 > 0) {
-                bw4Var.l(8 - i93);
+                dw4Var.l(8 - i93);
             }
-            if (!bw4Var.e() ? bw4Var.e() : true) {
-                bw4Var.k();
+            if (!dw4Var.e() ? dw4Var.e() : true) {
+                dw4Var.k();
             }
-            boolean e13 = bw4Var.e();
-            boolean e14 = bw4Var.e();
+            boolean e13 = dw4Var.e();
+            boolean e14 = dw4Var.e();
             if (e13 || e14) {
                 for (int i94 = 0; i94 < g2; i94++) {
                     for (int i95 = 0; i95 < iArr30[i94]; i95++) {
-                        boolean e15 = e13 ? bw4Var.e() : false;
-                        boolean e16 = e14 ? bw4Var.e() : false;
+                        boolean e15 = e13 ? dw4Var.e() : false;
+                        boolean e16 = e14 ? dw4Var.e() : false;
                         if (e15) {
-                            bw4Var.l(32);
+                            dw4Var.l(32);
                         }
                         if (e16) {
-                            bw4Var.l(18);
+                            dw4Var.l(18);
                         }
                     }
                 }
             }
-            boolean e17 = bw4Var.e();
-            int f10 = e17 ? bw4Var.f(4) + 1 : i13;
+            boolean e17 = dw4Var.e();
+            int f10 = e17 ? dw4Var.f(4) + 1 : i13;
             e3e.b(f10, "expectedSize");
             e3e.b(f10, "initialCapacity");
             int[] iArr34 = new int[i13];
@@ -1306,33 +1306,33 @@ public abstract class kmd {
             int i97 = 0;
             boolean z9 = false;
             while (i96 < f10) {
-                bw4Var.l(3);
-                int i98 = bw4Var.e() ? 1 : 2;
-                int f11 = sn2.f(bw4Var.f(8));
+                dw4Var.l(3);
+                int i98 = dw4Var.e() ? 1 : 2;
+                int f11 = tn2.f(dw4Var.f(8));
                 boolean z10 = e17;
-                int g14 = sn2.g(bw4Var.f(8));
-                bw4Var.l(8);
-                fo7 fo7Var = new fo7(f11, i98, g14);
-                int b3 = bs5.b(objArr2.length, i97 + 1);
+                int g14 = tn2.g(dw4Var.f(8));
+                dw4Var.l(8);
+                go7 go7Var = new go7(f11, i98, g14);
+                int b3 = ds5.b(objArr2.length, i97 + 1);
                 if (b3 > objArr2.length || z9) {
                     objArr2 = Arrays.copyOf(objArr2, b3);
                     z9 = false;
                 }
-                objArr2[i97] = fo7Var;
+                objArr2[i97] = go7Var;
                 i96++;
                 i97++;
                 e17 = z10;
             }
             if (e17 && f10 > 1) {
                 for (int i99 = 0; i99 < i13; i99++) {
-                    iArr34[i99] = bw4Var.f(4);
+                    iArr34[i99] = dw4Var.f(4);
                 }
             }
-            co7Var = new co7(is5.o(i97, objArr2), iArr34, (byte) 1);
+            do7Var = new do7(ks5.o(i97, objArr2), iArr34, (byte) 1);
         } else {
-            co7Var = null;
+            do7Var = null;
         }
-        return new c5d(f5, new co7(se9Var3, iArr31, (byte) 0), sp4Var, co7Var);
+        return new d5d(f5, new do7(te9Var3, iArr31, (byte) 0), up4Var, do7Var);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:101:0x024f  */
@@ -1350,7 +1350,7 @@ public abstract class kmd {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static ho7 k(int i, int i2, byte[] bArr) {
+    public static io7 k(int i, int i2, byte[] bArr) {
         int g;
         int g2;
         boolean z;
@@ -1374,28 +1374,28 @@ public abstract class kmd {
         boolean e2;
         boolean e3;
         int i17;
-        bw4 bw4Var = new bw4(bArr, i + 1, i2);
-        int f2 = bw4Var.f(8);
-        int f3 = bw4Var.f(8);
-        int f4 = bw4Var.f(8);
-        int g3 = bw4Var.g();
+        dw4 dw4Var = new dw4(bArr, i + 1, i2);
+        int f2 = dw4Var.f(8);
+        int f3 = dw4Var.f(8);
+        int f4 = dw4Var.f(8);
+        int g3 = dw4Var.g();
         if (f2 == 100 || f2 == 110 || f2 == 122 || f2 == 244 || f2 == 44 || f2 == 83 || f2 == 86 || f2 == 118 || f2 == 128 || f2 == 138) {
-            g = bw4Var.g();
-            boolean e4 = g == 3 ? bw4Var.e() : false;
-            int g4 = bw4Var.g();
-            g2 = bw4Var.g();
-            bw4Var.k();
-            if (bw4Var.e()) {
+            g = dw4Var.g();
+            boolean e4 = g == 3 ? dw4Var.e() : false;
+            int g4 = dw4Var.g();
+            g2 = dw4Var.g();
+            dw4Var.k();
+            if (dw4Var.e()) {
                 int i18 = g != 3 ? 8 : 12;
                 int i19 = 0;
                 while (i19 < i18) {
-                    if (bw4Var.e()) {
+                    if (dw4Var.e()) {
                         int i20 = i19 < 6 ? 16 : 64;
                         int i21 = 8;
                         int i22 = 8;
                         for (int i23 = 0; i23 < i20; i23++) {
                             if (i21 != 0) {
-                                i21 = ((bw4Var.h() + i22) + 256) % 256;
+                                i21 = ((dw4Var.h() + i22) + 256) % 256;
                             }
                             if (i21 != 0) {
                                 i22 = i21;
@@ -1413,45 +1413,45 @@ public abstract class kmd {
             z = false;
             g2 = 0;
         }
-        int g5 = bw4Var.g() + 4;
-        int g6 = bw4Var.g();
+        int g5 = dw4Var.g() + 4;
+        int g6 = dw4Var.g();
         if (g6 == 0) {
-            i7 = bw4Var.g() + 4;
+            i7 = dw4Var.g() + 4;
             i4 = f2;
             i5 = g6;
             i6 = g2;
         } else {
             if (g6 == 1) {
-                boolean e5 = bw4Var.e();
-                bw4Var.h();
-                bw4Var.h();
+                boolean e5 = dw4Var.e();
+                dw4Var.h();
+                dw4Var.h();
                 i4 = f2;
-                long g7 = bw4Var.g();
+                long g7 = dw4Var.g();
                 i5 = g6;
                 for (int i24 = 0; i24 < g7; i24++) {
-                    bw4Var.g();
+                    dw4Var.g();
                 }
                 i6 = g2;
                 z2 = e5;
                 i7 = 0;
-                bw4Var.g();
-                bw4Var.k();
-                int g8 = bw4Var.g() + 1;
-                int g9 = bw4Var.g() + 1;
-                e = bw4Var.e();
+                dw4Var.g();
+                dw4Var.k();
+                int g8 = dw4Var.g() + 1;
+                int g9 = dw4Var.g() + 1;
+                e = dw4Var.e();
                 int i25 = 2 - (e ? 1 : 0);
                 int i26 = g9 * i25;
                 if (!e) {
-                    bw4Var.k();
+                    dw4Var.k();
                 }
-                bw4Var.k();
+                dw4Var.k();
                 int i27 = g8 << 4;
                 int i28 = i26 << 4;
-                if (bw4Var.e()) {
-                    int g10 = bw4Var.g();
-                    int g11 = bw4Var.g();
-                    int g12 = bw4Var.g();
-                    int g13 = bw4Var.g();
+                if (dw4Var.e()) {
+                    int g10 = dw4Var.g();
+                    int g11 = dw4Var.g();
+                    int g12 = dw4Var.g();
+                    int g13 = dw4Var.g();
                     if (g == 0) {
                         i17 = 1;
                     } else {
@@ -1467,7 +1467,7 @@ public abstract class kmd {
                 int i32 = ((i31 != 44 || i31 == 86 || i31 == 100 || i31 == 110 || i31 == 122 || i31 == 244) && (f3 & 16) != 0) ? 0 : 16;
                 int i33 = -1;
                 float f5 = 1.0f;
-                if (bw4Var.e()) {
+                if (dw4Var.e()) {
                     i8 = g5;
                     i9 = i6;
                     i10 = i32;
@@ -1477,11 +1477,11 @@ public abstract class kmd {
                     f = 1.0f;
                     i14 = -1;
                 } else {
-                    if (bw4Var.e()) {
-                        int f6 = bw4Var.f(8);
+                    if (dw4Var.e()) {
+                        int f6 = dw4Var.f(8);
                         if (f6 == 255) {
-                            int f7 = bw4Var.f(16);
-                            int f8 = bw4Var.f(16);
+                            int f7 = dw4Var.f(16);
+                            int f8 = dw4Var.f(16);
                             if (f7 != 0 && f8 != 0) {
                                 f5 = f7 / f8;
                             }
@@ -1489,53 +1489,53 @@ public abstract class kmd {
                             f5 = b[f6];
                         } else {
                             i8 = g5;
-                            z00.p(f6, "Unexpected aspect_ratio_idc value: ", "NalUnitUtil");
-                            if (bw4Var.e()) {
-                                bw4Var.k();
+                            a10.p(f6, "Unexpected aspect_ratio_idc value: ", "NalUnitUtil");
+                            if (dw4Var.e()) {
+                                dw4Var.k();
                             }
-                            if (bw4Var.e()) {
+                            if (dw4Var.e()) {
                                 i15 = -1;
                                 i16 = -1;
                             } else {
-                                bw4Var.l(3);
-                                i15 = bw4Var.e() ? 1 : 2;
-                                if (bw4Var.e()) {
-                                    int f9 = bw4Var.f(8);
-                                    int f10 = bw4Var.f(8);
-                                    bw4Var.l(8);
-                                    i33 = sn2.f(f9);
-                                    i16 = sn2.g(f10);
+                                dw4Var.l(3);
+                                i15 = dw4Var.e() ? 1 : 2;
+                                if (dw4Var.e()) {
+                                    int f9 = dw4Var.f(8);
+                                    int f10 = dw4Var.f(8);
+                                    dw4Var.l(8);
+                                    i33 = tn2.f(f9);
+                                    i16 = tn2.g(f10);
                                 } else {
                                     i16 = -1;
                                 }
                             }
-                            if (bw4Var.e()) {
-                                bw4Var.g();
-                                bw4Var.g();
+                            if (dw4Var.e()) {
+                                dw4Var.g();
+                                dw4Var.g();
                             }
-                            if (bw4Var.e()) {
-                                bw4Var.l(65);
+                            if (dw4Var.e()) {
+                                dw4Var.l(65);
                             }
-                            e2 = bw4Var.e();
+                            e2 = dw4Var.e();
                             if (e2) {
-                                l(bw4Var);
+                                l(dw4Var);
                             }
-                            e3 = bw4Var.e();
+                            e3 = dw4Var.e();
                             if (e3) {
-                                l(bw4Var);
+                                l(dw4Var);
                             }
                             if (!e2 || e3) {
-                                bw4Var.k();
+                                dw4Var.k();
                             }
-                            bw4Var.k();
-                            if (bw4Var.e()) {
-                                bw4Var.k();
-                                bw4Var.g();
-                                bw4Var.g();
-                                bw4Var.g();
-                                bw4Var.g();
-                                i32 = bw4Var.g();
-                                bw4Var.g();
+                            dw4Var.k();
+                            if (dw4Var.e()) {
+                                dw4Var.k();
+                                dw4Var.g();
+                                dw4Var.g();
+                                dw4Var.g();
+                                dw4Var.g();
+                                i32 = dw4Var.g();
+                                dw4Var.g();
                             }
                             int i34 = i33;
                             i13 = i7;
@@ -1548,25 +1548,25 @@ public abstract class kmd {
                         }
                     }
                     i8 = g5;
-                    if (bw4Var.e()) {
+                    if (dw4Var.e()) {
                     }
-                    if (bw4Var.e()) {
+                    if (dw4Var.e()) {
                     }
-                    if (bw4Var.e()) {
+                    if (dw4Var.e()) {
                     }
-                    if (bw4Var.e()) {
+                    if (dw4Var.e()) {
                     }
-                    e2 = bw4Var.e();
+                    e2 = dw4Var.e();
                     if (e2) {
                     }
-                    e3 = bw4Var.e();
+                    e3 = dw4Var.e();
                     if (e3) {
                     }
                     if (!e2) {
                     }
-                    bw4Var.k();
-                    bw4Var.k();
-                    if (bw4Var.e()) {
+                    dw4Var.k();
+                    dw4Var.k();
+                    if (dw4Var.e()) {
                     }
                     int i342 = i33;
                     i13 = i7;
@@ -1577,7 +1577,7 @@ public abstract class kmd {
                     i9 = i6;
                     i10 = i32;
                 }
-                return new ho7(i31, f3, f4, g3, i30, i29, f, i3, i9, z, e, i8, i5, i13, z2, i14, i11, i12, i10);
+                return new io7(i31, f3, f4, g3, i30, i29, f, i3, i9, z, e, i8, i5, i13, z2, i14, i11, i12, i10);
             }
             i4 = f2;
             i5 = g6;
@@ -1585,19 +1585,19 @@ public abstract class kmd {
             i7 = 0;
         }
         z2 = false;
-        bw4Var.g();
-        bw4Var.k();
-        int g82 = bw4Var.g() + 1;
-        int g92 = bw4Var.g() + 1;
-        e = bw4Var.e();
+        dw4Var.g();
+        dw4Var.k();
+        int g82 = dw4Var.g() + 1;
+        int g92 = dw4Var.g() + 1;
+        e = dw4Var.e();
         int i252 = 2 - (e ? 1 : 0);
         int i262 = g92 * i252;
         if (!e) {
         }
-        bw4Var.k();
+        dw4Var.k();
         int i272 = g82 << 4;
         int i282 = i262 << 4;
-        if (bw4Var.e()) {
+        if (dw4Var.e()) {
         }
         int i292 = i282;
         int i302 = i272;
@@ -1606,20 +1606,20 @@ public abstract class kmd {
         }
         int i332 = -1;
         float f52 = 1.0f;
-        if (bw4Var.e()) {
+        if (dw4Var.e()) {
         }
-        return new ho7(i312, f3, f4, g3, i302, i292, f, i3, i9, z, e, i8, i5, i13, z2, i14, i11, i12, i10);
+        return new io7(i312, f3, f4, g3, i302, i292, f, i3, i9, z, e, i8, i5, i13, z2, i14, i11, i12, i10);
     }
 
-    public static void l(bw4 bw4Var) {
-        int g = bw4Var.g() + 1;
-        bw4Var.l(8);
+    public static void l(dw4 dw4Var) {
+        int g = dw4Var.g() + 1;
+        dw4Var.l(8);
         for (int i = 0; i < g; i++) {
-            bw4Var.g();
-            bw4Var.g();
-            bw4Var.k();
+            dw4Var.g();
+            dw4Var.g();
+            dw4Var.k();
         }
-        bw4Var.l(20);
+        dw4Var.l(20);
     }
 
     public static int m(int i, byte[] bArr) {

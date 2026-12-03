@@ -2,7 +2,7 @@
 
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class ecd extends acd {
     public final /* synthetic */ TaskCompletionSource h;
@@ -23,7 +23,7 @@ public final class ecd extends acd {
             pad padVar = this.r;
             TaskCompletionSource taskCompletionSource = this.h;
             padVar.e.add(taskCompletionSource);
-            taskCompletionSource.getTask().addOnCompleteListener(new ipb(padVar, taskCompletionSource, false, (byte) 6));
+            taskCompletionSource.getTask().addOnCompleteListener(new jpb(padVar, taskCompletionSource, false, (byte) 6));
             if (this.r.l.getAndIncrement() > 0) {
                 this.r.b.b("Already connected to the service.", new Object[0]);
             }

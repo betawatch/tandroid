@@ -1,160 +1,154 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
+import android.R;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public abstract class mr4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
-    public final float a;
-    public final int b;
-    public final int c;
-    public final View d;
-    public lr4 e;
-    public lr4 f;
-    public boolean h;
-    public int n;
-    public final int[] r = new int[2];
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class mr4 {
+    public final md2 a;
+    public final u51 d;
+    public int f;
+    public fg0 g;
+    public we6 h;
+    public final Path b = new Path();
+    public final Rect c = new Rect();
+    public final RectF e = new RectF();
 
-    public mr4(View view) {
-        this.d = view;
-        view.setLongClickable(true);
-        view.addOnAttachStateChangeListener(this);
-        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        int tapTimeout = ViewConfiguration.getTapTimeout();
-        this.b = tapTimeout;
-        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
+    public mr4(md2 md2Var) {
+        this.a = md2Var;
+        this.d = new u51(md2Var, 0.8f, 1.4f);
     }
 
-    public final void a() {
-        lr4 lr4Var = this.f;
-        View view = this.d;
-        if (lr4Var != null) {
-            view.removeCallbacks(lr4Var);
+    public final void a(Canvas canvas, boolean z) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        fg0 fg0Var = this.g;
+        Rect rect = this.c;
+        if (fg0Var != null) {
+            fg0Var.setBounds(rect);
+            this.g.draw(canvas);
         }
-        lr4 lr4Var2 = this.e;
-        if (lr4Var2 != null) {
-            view.removeCallbacks(lr4Var2);
-        }
-    }
-
-    public abstract eqa b();
-
-    public abstract boolean c();
-
-    public boolean d() {
-        eqa b = b();
-        if (b == null || !b.a()) {
-            return true;
-        }
-        b.dismiss();
-        return true;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0057, code lost:
-    
-        if (r14 != false) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0076, code lost:
-    
-        if (r4 != 3) goto L53;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00f4  */
-    @Override // android.view.View.OnTouchListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        boolean z;
-        wt3 e;
-        boolean z2 = this.h;
-        View view2 = this.d;
-        if (z2) {
-            eqa b = b();
-            if (b != null && b.a() && (e = b.e()) != null && e.isShown()) {
-                MotionEvent obtainNoHistory = MotionEvent.obtainNoHistory(motionEvent);
-                int[] iArr = this.r;
-                view2.getLocationOnScreen(iArr);
-                obtainNoHistory.offsetLocation(iArr[0], iArr[1]);
-                e.getLocationOnScreen(iArr);
-                obtainNoHistory.offsetLocation(-iArr[0], -iArr[1]);
-                boolean b2 = e.b(this.n, obtainNoHistory);
-                obtainNoHistory.recycle();
-                int actionMasked = motionEvent.getActionMasked();
-                boolean z3 = (actionMasked == 1 || actionMasked == 3) ? false : true;
-                if (b2) {
-                }
+        we6 we6Var = this.h;
+        if (z) {
+            if (we6Var == null) {
+                we6 we6Var2 = new we6();
+                this.h = we6Var2;
+                we6Var2.D = true;
+            } else if (we6Var.c() || this.h.d()) {
+                we6 we6Var3 = this.h;
+                we6Var3.b = -1L;
+                we6Var3.c = -1L;
             }
-            if (d()) {
-                z = false;
+        } else if (we6Var != null && !we6Var.d() && !this.h.c()) {
+            this.h.a();
+        }
+        canvas.restore();
+        we6 we6Var4 = this.h;
+        if (we6Var4 == null || we6Var4.c()) {
+            return;
+        }
+        this.h.l(this.b);
+        this.h.g(wtb.p1(0.7f, this.f), wtb.p1(1.3f, this.f), wtb.p1(1.5f, this.f), wtb.p1(2.0f, this.f));
+        this.h.setBounds(rect);
+        canvas.save();
+        this.h.draw(canvas);
+        canvas.restore();
+        this.a.invalidate();
+    }
+
+    public final void b(StaticLayout[] staticLayoutArr, boolean z) {
+        float M;
+        int M2 = pl.M(4.0f) + (((int) wtb.X2.getTextSize()) << 1);
+        float max = Math.max(0, Math.min(6, mka.T0) - 1);
+        float min = Math.min(9, mka.T0);
+        float min2 = Math.min(3, mka.T0);
+        float f = -pl.M(a10.B(min, 9.0f, 2.66f, 4.0f));
+        float f2 = -pl.M(3.0f);
+        float M3 = pl.M(5.0f) + M2;
+        float lineWidth = staticLayoutArr[0].getLineWidth(0) + pl.M(r1);
+        float lineWidth2 = staticLayoutArr[1].getLineWidth(0) + pl.M(r1);
+        this.b.rewind();
+        if (!z) {
+            max = mka.T0 / 2.0f;
+        }
+        float M4 = pl.M(max) << 1;
+        RectF rectF = this.e;
+        rectF.set(f, f2, f + M4, M4 + f2);
+        this.b.arcTo(rectF, 180.0f, 90.0f);
+        float f3 = lineWidth - lineWidth2;
+        float max2 = Math.abs(f3) < ((float) pl.M(min2 + min)) ? Math.max(lineWidth, lineWidth2) : lineWidth;
+        if (Math.abs(f3) > pl.M(r14)) {
+            float M5 = pl.M(min2) << 1;
+            if (lineWidth < lineWidth2) {
+                float z2 = en4.z(M3, f2, 0.45f, f2);
+                M = pl.M(min) << 1;
+                rectF.set(max2 - M, f2, max2, f2 + M);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                rectF.set(lineWidth, z2 - M5, M5 + lineWidth, z2);
+                this.b.arcTo(rectF, 180.0f, -90.0f);
+                float f4 = lineWidth2 - (M3 - z2);
+                rectF.set(f4, z2, lineWidth2, M3);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                rectF.set(f4, z2, lineWidth2, M3);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
+            } else {
+                float z3 = en4.z(M3, f2, 0.55f, f2);
+                float f5 = z3 - f2;
+                rectF.set(max2 - f5, f2, max2, z3);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                M = pl.M(min) << 1;
+                rectF.set(lineWidth - f5, f2, lineWidth, z3);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
+                rectF.set(lineWidth2, z3, lineWidth2 + M5, M5 + z3);
+                this.b.arcTo(rectF, 270.0f, -90.0f);
+                rectF.set(lineWidth2 - M, M3 - M, lineWidth2, M3);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
             }
-            z = true;
         } else {
-            if (view2.isEnabled()) {
-                int actionMasked2 = motionEvent.getActionMasked();
-                if (actionMasked2 != 0) {
-                    if (actionMasked2 != 1) {
-                        if (actionMasked2 == 2) {
-                            int findPointerIndex = motionEvent.findPointerIndex(this.n);
-                            if (findPointerIndex >= 0) {
-                                float x = motionEvent.getX(findPointerIndex);
-                                float y = motionEvent.getY(findPointerIndex);
-                                float f = this.a;
-                                float f2 = -f;
-                                if (x < f2 || y < f2 || x >= (view2.getRight() - view2.getLeft()) + f || y >= (view2.getBottom() - view2.getTop()) + f) {
-                                    a();
-                                    view2.getParent().requestDisallowInterceptTouchEvent(true);
-                                    if (c()) {
-                                        z = true;
-                                        if (z) {
-                                            long uptimeMillis = SystemClock.uptimeMillis();
-                                            MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
-                                            view2.onTouchEvent(obtain);
-                                            obtain.recycle();
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    a();
-                } else {
-                    this.n = motionEvent.getPointerId(0);
-                    lr4 lr4Var = this.e;
-                    if (lr4Var == null) {
-                        lr4Var = new lr4(this, (byte) 0);
-                        this.e = lr4Var;
-                    }
-                    view2.postDelayed(lr4Var, this.b);
-                    lr4 lr4Var2 = this.f;
-                    if (lr4Var2 == null) {
-                        lr4Var2 = new lr4(this, (byte) 1);
-                        this.f = lr4Var2;
-                    }
-                    view2.postDelayed(lr4Var2, this.c);
-                }
-            }
-            z = false;
-            if (z) {
-            }
+            M = pl.M(min) << 1;
+            float f6 = max2 - M;
+            rectF.set(f6, f2, max2, f2 + M);
+            this.b.arcTo(rectF, 270.0f, 90.0f);
+            rectF.set(f6, M3 - M, max2, M3);
+            this.b.arcTo(rectF, 0.0f, 90.0f);
         }
-        this.h = z;
-        return z || z2;
+        rectF.set(f, M3 - M, M + f, M3);
+        this.b.arcTo(rectF, 90.0f, 90.0f);
+        this.b.close();
+        this.c.set((int) f, (int) f2, (int) Math.max(lineWidth, lineWidth2), (int) M3);
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        this.h = false;
-        this.n = -1;
-        lr4 lr4Var = this.e;
-        if (lr4Var != null) {
-            this.d.removeCallbacks(lr4Var);
+    public final void c(int i) {
+        if (this.f != i) {
+            fg0 fg0Var = this.g;
+            if (fg0Var == null) {
+                this.g = wtb.f0(i, 2, -1);
+            } else {
+                wtb.F1(fg0Var, i, true);
+            }
+            this.g.setCallback(this.a);
+            this.f = i;
         }
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
+    public final void d(boolean z) {
+        fg0 fg0Var;
+        Rect rect = this.c;
+        float centerX = rect.centerX();
+        float centerY = rect.centerY();
+        this.d.c(z);
+        if (z && (fg0Var = this.g) != null) {
+            fg0Var.setHotspot(centerX, centerY);
+        }
+        fg0 fg0Var2 = this.g;
+        if (fg0Var2 != null) {
+            fg0Var2.setState(z ? new int[]{R.attr.state_enabled, R.attr.state_pressed} : new int[0]);
+        }
+        this.a.invalidate();
     }
 }

@@ -1,34 +1,18 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.widget.ListAdapter;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface qq {
-    boolean a();
+public final class qq extends View.BaseSavedState {
+    public static final Parcelable.Creator<qq> CREATOR = new f41((byte) 3);
+    public boolean a;
 
-    int b();
-
-    void c(int i);
-
-    CharSequence d();
-
-    void dismiss();
-
-    Drawable f();
-
-    void i(CharSequence charSequence);
-
-    void j(Drawable drawable);
-
-    void k(int i);
-
-    void l(int i);
-
-    void m(int i, int i2);
-
-    int n();
-
-    void p(ListAdapter listAdapter);
+    @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeByte(this.a ? (byte) 1 : (byte) 0);
+    }
 }

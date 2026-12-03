@@ -1,37 +1,109 @@
 // default package
 
-import android.widget.SeekBar;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class vy6 implements SeekBar.OnSeekBarChangeListener {
-    public final fw3 a = new fw3(this, 29);
-    public final /* synthetic */ xy6 b;
+public final class vy6 implements IBinder.DeathRecipient {
+    public final us6 a = new us6(this);
+    public rc3 b;
+    public vs6 c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ qp e;
 
-    public vy6(xy6 xy6Var) {
-        this.b = xy6Var;
+    public vy6(qp qpVar, byte b) {
+        this.d = b;
+        this.e = qpVar;
     }
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        if (z) {
-            f07 f07Var = (f07) seekBar.getTag();
-            short s = xy6.G0;
-            f07Var.j(i);
+    public final void a(MediaMetadataCompat mediaMetadataCompat) {
+        byte b = this.d;
+        qp qpVar = this.e;
+        switch (b) {
+            case 0:
+                yy6 yy6Var = (yy6) qpVar;
+                yy6Var.m0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                yy6Var.r();
+                yy6Var.q(false);
+                break;
+            default:
+                tz6 tz6Var = (tz6) qpVar;
+                tz6Var.c0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                tz6Var.f();
+                tz6Var.k();
+                break;
         }
     }
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        xy6 xy6Var = this.b;
-        if (xy6Var.d0 != null) {
-            xy6Var.b0.removeCallbacks(this.a);
+    public final void b(PlaybackStateCompat playbackStateCompat) {
+        switch (this.d) {
+            case 0:
+                yy6 yy6Var = (yy6) this.e;
+                yy6Var.l0 = playbackStateCompat;
+                yy6Var.q(false);
+                break;
         }
-        xy6Var.d0 = (f07) seekBar.getTag();
     }
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.b.b0.postDelayed(this.a, 500L);
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        e(8, null, null);
+    }
+
+    public final void d() {
+        byte b = this.d;
+        qp qpVar = this.e;
+        switch (b) {
+            case 0:
+                yy6 yy6Var = (yy6) qpVar;
+                up4 up4Var = yy6Var.j0;
+                if (up4Var != null) {
+                    up4Var.g0(yy6Var.k0);
+                    yy6Var.j0 = null;
+                    break;
+                }
+                break;
+            default:
+                tz6 tz6Var = (tz6) qpVar;
+                up4 up4Var2 = tz6Var.a0;
+                if (up4Var2 != null) {
+                    up4Var2.g0(tz6Var.b0);
+                    tz6Var.a0 = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    public final void e(int i, Object obj, Bundle bundle) {
+        rc3 rc3Var = this.b;
+        if (rc3Var != null) {
+            Message obtainMessage = rc3Var.obtainMessage(i, obj);
+            obtainMessage.setData(bundle);
+            obtainMessage.sendToTarget();
+        }
+    }
+
+    public final void f(Handler handler) {
+        if (handler != null) {
+            rc3 rc3Var = new rc3(this, handler.getLooper());
+            this.b = rc3Var;
+            rc3Var.b = true;
+        } else {
+            rc3 rc3Var2 = this.b;
+            if (rc3Var2 != null) {
+                rc3Var2.b = false;
+                rc3Var2.removeCallbacksAndMessages(null);
+                this.b = null;
+            }
+        }
+    }
+
+    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

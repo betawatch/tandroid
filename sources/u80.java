@@ -1,42 +1,108 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class u80 {
-    public final int a;
-    public final long b;
+public final class u80 extends kk {
+    public final Integer a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public final String i;
+    public final String j;
+    public final String k;
+    public final String l;
 
-    public u80(int i, long j) {
-        if (i == 0) {
-            g7d.j("Null status");
-            throw null;
-        }
-        this.a = i;
-        this.b = j;
+    public u80(Integer num, String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8, String str9, String str10, String str11) {
+        this.a = num;
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = str4;
+        this.f = str5;
+        this.g = str6;
+        this.h = str7;
+        this.i = str8;
+        this.j = str9;
+        this.k = str10;
+        this.l = str11;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof u80)) {
+        if (!(obj instanceof kk)) {
             return false;
         }
-        u80 u80Var = (u80) obj;
-        return np8.c(this.a, u80Var.a) && this.b == u80Var.b;
+        kk kkVar = (kk) obj;
+        if (!this.a.equals(((u80) kkVar).a)) {
+            return false;
+        }
+        if (!this.b.equals(((u80) kkVar).b)) {
+            return false;
+        }
+        if (!this.c.equals(((u80) kkVar).c)) {
+            return false;
+        }
+        if (!this.d.equals(((u80) kkVar).d)) {
+            return false;
+        }
+        if (!this.e.equals(((u80) kkVar).e)) {
+            return false;
+        }
+        if (!this.f.equals(((u80) kkVar).f)) {
+            return false;
+        }
+        if (!this.g.equals(((u80) kkVar).g)) {
+            return false;
+        }
+        if (!this.h.equals(((u80) kkVar).h)) {
+            return false;
+        }
+        if (!this.i.equals(((u80) kkVar).i)) {
+            return false;
+        }
+        if (!this.j.equals(((u80) kkVar).j)) {
+            return false;
+        }
+        if (this.k.equals(((u80) kkVar).k)) {
+            return this.l.equals(((u80) kkVar).l);
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int F = (np8.F(this.a) ^ 1000003) * 1000003;
-        long j = this.b;
-        return F ^ ((int) ((j >>> 32) ^ j));
+        return ((((((((((((((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode()) * 1000003) ^ this.g.hashCode()) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode()) * 1000003) ^ this.j.hashCode()) * 1000003) ^ this.k.hashCode()) * 1000003) ^ this.l.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("BackendResponse{status=");
-        int i = this.a;
-        sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "INVALID_PAYLOAD" : "FATAL_ERROR" : "TRANSIENT_ERROR" : "OK");
-        sb.append(", nextRequestWaitMillis=");
-        return my6.p(sb, this.b, "}");
+        StringBuilder sb = new StringBuilder("AndroidClientInfo{sdkVersion=");
+        sb.append(this.a);
+        sb.append(", model=");
+        sb.append(this.b);
+        sb.append(", hardware=");
+        sb.append(this.c);
+        sb.append(", device=");
+        sb.append(this.d);
+        sb.append(", product=");
+        sb.append(this.e);
+        sb.append(", osBuild=");
+        sb.append(this.f);
+        sb.append(", manufacturer=");
+        sb.append(this.g);
+        sb.append(", fingerprint=");
+        sb.append(this.h);
+        sb.append(", locale=");
+        sb.append(this.i);
+        sb.append(", country=");
+        sb.append(this.j);
+        sb.append(", mccMnc=");
+        sb.append(this.k);
+        sb.append(", applicationBuild=");
+        return a10.k(sb, this.l, "}");
     }
 }

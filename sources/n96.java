@@ -1,34 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.EditText;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class n96 extends EditText {
+public final /* synthetic */ class n96 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ u96 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ n96(Context context, byte b) {
-        super(context);
+    public /* synthetic */ n96(u96 u96Var, byte b) {
         this.a = b;
+        this.b = u96Var;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        u96 u96Var = this.b;
+        switch (b) {
             case 0:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
+                l11.u(u96Var.getParentActivity(), qf6.M0(2131745868, null));
+                break;
+            case 1:
+                u96Var.r.d.requestFocus();
+                pl.G3(u96Var.r.d);
                 break;
             default:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
+                u96Var.r.d.clearFocus();
+                pl.v1(u96Var.r.d);
                 break;
         }
-        return super.onTouchEvent(motionEvent);
     }
 }

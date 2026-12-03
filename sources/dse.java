@@ -10,7 +10,7 @@ import javax.crypto.Cipher;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class dse {
     public static KeyStore a;
@@ -30,7 +30,7 @@ public abstract class dse {
             c = Boolean.TRUE;
             return true;
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
             c = Boolean.FALSE;
             return false;
         }
@@ -40,9 +40,9 @@ public abstract class dse {
         if (d()) {
             return;
         }
-        Typeface typeface = ol.a;
-        if (((KeyguardManager) a.b.getSystemService("keyguard")).isKeyguardSecure() && wk4.b(a.b) && wk4.a(a.b)) {
-            Utilities.e.c(new qk4((byte) 0, z));
+        Typeface typeface = pl.a;
+        if (((KeyguardManager) a.b.getSystemService("keyguard")).isKeyguardSecure() && xk4.b(a.b) && xk4.a(a.b)) {
+            Utilities.e.b(new rk4((byte) 0, z));
         }
     }
 
@@ -57,7 +57,7 @@ public abstract class dse {
             keyStore2.load(null);
             return a;
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
             return null;
         }
     }
@@ -66,7 +66,7 @@ public abstract class dse {
         try {
             return c().containsAlias("tmessages_passcode");
         } catch (KeyStoreException e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
             return false;
         }
     }

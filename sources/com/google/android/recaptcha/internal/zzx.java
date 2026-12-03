@@ -3,10 +3,10 @@ package com.google.android.recaptcha.internal;
 import android.content.ContentResolver;
 import android.os.Build;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class zzx implements zzar {
-    private final d66 zza;
+    private final f66 zza;
 
     public zzx() {
         int i = zzby.zza;
@@ -23,29 +23,29 @@ public final class zzx implements zzar {
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final /* synthetic */ Object zzc(String str, wy2 wy2Var) {
-        return zzam.zza(this, str, wy2Var);
+    public final /* synthetic */ Object zzc(String str, xy2 xy2Var) {
+        return zzam.zza(this, str, xy2Var);
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final /* synthetic */ Object zzd(zzxp zzxpVar, wy2 wy2Var) {
+    public final /* synthetic */ Object zzd(zzxp zzxpVar, xy2 xy2Var) {
         Object zzd;
-        zzd = zzhj.zzd(36, zza(), new zzap(this, zzxpVar, null), wy2Var);
+        zzd = zzhj.zzd(36, zza(), new zzap(this, zzxpVar, null), xy2Var);
         return zzd;
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final Object zze(String str, wy2 wy2Var) {
+    public final Object zze(String str, xy2 xy2Var) {
         return new zzhg(new zzv(this, null));
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final /* synthetic */ Object zzf(zzxp zzxpVar, wy2 wy2Var) {
-        return zzam.zzc(this, zzxpVar, wy2Var);
+    public final /* synthetic */ Object zzf(zzxp zzxpVar, xy2 xy2Var) {
+        return zzam.zzc(this, zzxpVar, xy2Var);
     }
 
     @Override // com.google.android.recaptcha.internal.zzar
-    public final Object zzg(Exception exc, wy2 wy2Var) {
+    public final Object zzg(Exception exc, xy2 xy2Var) {
         int i = Build.VERSION.SDK_INT;
         zzys zzf = zzyt.zzf();
         zzf.zzr(16);

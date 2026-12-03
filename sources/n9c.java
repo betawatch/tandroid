@@ -1,40 +1,42 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class n9c extends rc9 {
-    public Context c;
-    public View d;
-    public int e;
+public final class n9c extends View {
+    public final /* synthetic */ byte a;
 
-    public final void D(View view) {
-        if (this.d == view) {
-            return;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ n9c(Context context, byte b) {
+        super(context);
+        this.a = b;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                canvas.drawLine(qf6.a0 ? 0.0f : pl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qf6.a0 ? pl.M(20.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
-        this.e++;
-        this.d = view;
-        g(1);
     }
 
-    @Override // rc9
-    public final int b() {
-        return 2;
-    }
-
-    @Override // rc9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (pl.q.y * 0.4f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-        return this.e;
-    }
-
-    @Override // rc9
-    public final od9 x(ViewGroup viewGroup, int i) {
-        return i == 0 ? new vb9(new m9c(this.c, (byte) 0)) : new vb9(this.d);
     }
 }

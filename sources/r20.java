@@ -1,47 +1,18 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class r20 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f30 b;
-
-    public /* synthetic */ r20(f30 f30Var, byte b) {
-        this.a = b;
-        this.b = f30Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 2:
-                this.b.r2 = null;
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
+public final class r20 extends hk5 {
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i != 0) {
+            try {
+                ((ViewGroup) getParent()).removeView(this);
+            } catch (Exception unused) {
+            }
         }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        f30 f30Var = this.b;
-        switch (b) {
-            case 0:
-                f30Var.b2 = false;
-                break;
-            case 1:
-                f30Var.X1.setVisibility(4);
-                f30Var.Y1.setImageBitmap(null);
-                f30Var.b2 = false;
-                break;
-        }
-    }
-
-    private final void a(Animator animator) {
     }
 }

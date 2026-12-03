@@ -1,185 +1,140 @@
 // default package
 
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.scilab.forge.jlatexmath.ParseException;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.voip.CallAudioDevice;
-import org.telegram.tgnet.TLObject;
-import org.webrtc.CallSessionFileRotatingLogSink;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.audio.JavaAudioDeviceModule;
+import android.util.SparseIntArray;
+import java.util.Calendar;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class on0 implements av7, md, oic, ora, pra, j01, qsa, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, nf9, kqa, woc, yb9, km0, oj, hr5 {
-    public final /* synthetic */ byte a;
+public final /* synthetic */ class on0 implements dv7, w89, nd {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ on0(sd1 sd1Var, int i, f41 f41Var) {
-        this.a = (byte) 19;
+    public /* synthetic */ on0(int i, boolean[] zArr, TLRPC.Document document, int i2, boolean[] zArr2, qic qicVar) {
+        this.a = i;
+        this.c = zArr;
+        this.d = document;
+        this.b = i2;
+        this.e = zArr2;
+        this.f = qicVar;
     }
 
-    public static /* bridge */ /* synthetic */ RenderNode g(Object obj) {
-        return (RenderNode) obj;
-    }
-
-    public static /* synthetic */ void j(String str) {
-        throw new ParseException(str);
-    }
-
-    @Override // hr5
-    public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        Drawable t = imageReceiver.t();
-        if (t instanceof k79) {
-            k79 k79Var = (k79) t;
-            k79Var.L(0);
-            k79Var.stop();
-            k79Var.P(false, 0.0f);
+    @Override // dv7
+    public final void e(fv7 fv7Var, int i) {
+        si siVar = (si) this.c;
+        un0 un0Var = (un0) this.d;
+        vn0 vn0Var = (vn0) this.e;
+        fv7 fv7Var2 = (fv7) this.f;
+        try {
+            siVar.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
+        if (fv7Var.getTag() != null && fv7Var.getTag().equals("DAY")) {
+            if (fv7Var.getValue() == fv7Var.getMinValue()) {
+                Calendar calendar = Calendar.getInstance();
+                calendar.setTimeInMillis(System.currentTimeMillis());
+                int i2 = calendar.get(11);
+                int i3 = (calendar.get(12) / 5) + 1;
+                if (i3 > 11) {
+                    if (i2 == 23) {
+                        fv7Var.setMinValue(fv7Var.getMinValue() + 1);
+                        un0Var.setMinValue(0);
+                    } else {
+                        un0Var.setMinValue(i2 + 1);
+                    }
+                    vn0Var.setMinValue(0);
+                } else {
+                    un0Var.setMinValue(i2);
+                    vn0Var.setMinValue(i3);
+                }
+            } else if (fv7Var.getValue() == fv7Var.getMaxValue()) {
+                un0Var.setMaxValue(this.a);
+                vn0Var.setMaxValue(Math.min(this.b / 5, 11));
+            } else {
+                un0Var.setMinValue(0);
+                vn0Var.setMinValue(0);
+                un0Var.setMaxValue(23);
+                vn0Var.setMaxValue(11);
+            }
+        }
+        if (fv7Var.getTag() != null && fv7Var.getTag().equals("HOUR") && fv7Var2.getValue() == fv7Var2.getMinValue()) {
+            if (fv7Var.getValue() != fv7Var.getMinValue()) {
+                vn0Var.setMinValue(0);
+                vn0Var.setMaxValue(11);
+                return;
+            }
+            Calendar calendar2 = Calendar.getInstance();
+            calendar2.setTimeInMillis(System.currentTimeMillis());
+            int i4 = (calendar2.get(12) / 5) + 1;
+            if (i4 > 11) {
+                vn0Var.setMinValue(0);
+            } else {
+                vn0Var.setMinValue(i4);
+            }
         }
     }
 
-    @Override // woc
-    public final void a(View view, RectF rectF) {
-        view.invalidate();
+    @Override // w89
+    public final void f(y89 y89Var, int i) {
+        SparseIntArray sparseIntArray = (SparseIntArray) this.c;
+        goc gocVar = (goc) this.d;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.e;
+        int[] iArr = (int[]) this.f;
+        int i2 = this.b + i;
+        int i3 = this.a;
+        sparseIntArray.put(i3, i2);
+        if (gocVar.getCurrentItem() == i3) {
+            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().f(iArr[0], i2, true);
+        }
     }
 
-    @Override // kqa
-    public final float b(RecyclerView recyclerView) {
-        return mqa.j(recyclerView);
-    }
-
-    @Override // av7
-    public final String c(int i) {
-        return String.format("%02d", Integer.valueOf(i * 5));
-    }
-
-    @Override // nf9
-    public final void call() {
-        throw null;
-    }
-
-    @Override // pra
-    public final void d(Object obj, float f) {
-        ux0 ux0Var = (ux0) obj;
-        ux0Var.c = f;
-        ux0Var.f.invalidate();
-        ux0Var.Y.setAlpha(f);
-        ux0Var.J();
-        ux0Var.H();
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        CallSessionFileRotatingLogSink.lambda$dispose$0(j);
-    }
-
-    @Override // oic
-    public final Boolean e(bec becVar, View view, Integer num, Float f, Float f2) {
-        byte b = this.a;
-        return Boolean.FALSE;
-    }
-
-    @Override // ora
-    public final float get(Object obj) {
-        return ((ux0) obj).c;
-    }
-
-    @Override // kqa
-    public final RecyclerView i(View view) {
-        return ((dk1) view).a;
-    }
-
-    @Override // qsa
-    public final void k(int i) {
-        if (i == 0) {
-            lka.z(3);
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        boolean[] zArr = (boolean[]) this.c;
+        TLRPC.Document document = (TLRPC.Document) this.d;
+        boolean[] zArr2 = (boolean[]) this.e;
+        qic qicVar = (qic) this.f;
+        int i2 = this.a;
+        if (!ygc.h(i2).p()) {
+            new dq8((e) new xha(null), 12, false).show();
             return;
         }
-        if (i == 1) {
-            lka.z(0);
-        } else if (i == 2) {
-            lka.z(1);
-        } else if (i == 3) {
-            lka.z(2);
+        zArr[0] = true;
+        TL_account.updateEmojiStatus updateemojistatus = new TL_account.updateEmojiStatus();
+        TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+        tL_emojiStatus.document_id = document.id;
+        int i3 = this.b;
+        if (i3 > 0) {
+            tL_emojiStatus.flags |= 1;
+            tL_emojiStatus.until = ConnectionsManager.getInstance(i2).getCurrentTime() + i3;
         }
+        updateemojistatus.emoji_status = tL_emojiStatus;
+        ConnectionsManager.getInstance(i2).sendRequest(updateemojistatus, new th(zArr2, qicVar, i2, updateemojistatus, (byte) 8));
     }
 
-    @Override // km0
-    public final int l(rtb rtbVar, boolean z) {
-        return TLObject.FLAG_31;
+    public /* synthetic */ on0(si siVar, un0 un0Var, vn0 vn0Var, int i, int i2, fv7 fv7Var) {
+        this.c = siVar;
+        this.d = un0Var;
+        this.e = vn0Var;
+        this.a = i;
+        this.b = i2;
+        this.f = fv7Var;
     }
 
-    @Override // md
-    public final void n(pd pdVar, int i) {
-        switch (this.a) {
-            case 1:
-                pdVar.dismiss();
-                break;
-            case 2:
-                pdVar.dismiss();
-                break;
-            case 6:
-                pdVar.dismiss();
-                break;
-            case 7:
-                pdVar.dismiss();
-                break;
-            case 14:
-                pdVar.dismiss();
-                break;
-            default:
-                pdVar.dismiss();
-                break;
-        }
-    }
-
-    @Override // org.webrtc.audio.JavaAudioDeviceModule.SamplesReadyCallback
-    public final void onWebRtcAudioRecordSamplesReady(JavaAudioDeviceModule.AudioSamples audioSamples) {
-        CallAudioDevice.lambda$createJavaModule$0(audioSamples);
-    }
-
-    @Override // kqa
-    public final /* synthetic */ void q(RecyclerView recyclerView) {
-        cn9.d(recyclerView);
-    }
-
-    @Override // oj
-    public final void y(int i, int i2, boolean z) {
-        switch (this.a) {
-            case 27:
-                MediaController.y().E0(1, i, z, false);
-                break;
-            default:
-                MediaController.y().E0(1, i, z, false);
-                break;
-        }
-    }
-
-    public /* synthetic */ on0(byte b) {
-        this.a = b;
-    }
-
-    public /* synthetic */ on0(Object obj, byte b) {
-        this.a = b;
-    }
-
-    @Override // j01
-    public final void cancel() {
-    }
-
-    @Override // qsa
-    public final void p() {
-    }
-
-    @Override // hr5
-    public final void w(ImageReceiver imageReceiver) {
-    }
-
-    @Override // hr5
-    public final void H(int i, Drawable drawable) {
+    public /* synthetic */ on0(SparseIntArray sparseIntArray, int i, int i2, goc gocVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+        this.c = sparseIntArray;
+        this.a = i;
+        this.b = i2;
+        this.d = gocVar;
+        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.f = iArr;
     }
 }

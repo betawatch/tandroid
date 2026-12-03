@@ -1,184 +1,172 @@
 // default package
 
-import android.content.Context;
+import android.text.TextUtils;
+import java.util.ArrayList;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class ro3 {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public final Object d;
-    public final Object e;
-    public Object f;
-    public Object g;
-    public Object h;
+    public final to3 a;
+    public final mo3 b;
+    public final String c;
+    public final kf d;
+    public final StringBuilder e;
+    public final ArrayList f;
+    public volatile int[] g;
+    public qo3 h;
+    public int i;
+    public String j;
+    public int k;
+    public boolean l;
+    public volatile boolean m;
+    public volatile boolean n;
+    public volatile int o;
+    public volatile String p;
+    public wp3 q;
 
-    public ro3(Context context, vkc vkcVar) {
-        this.d = context.getApplicationContext();
-        this.e = vkcVar;
-        this.c = 15000L;
-        this.h = new wkc();
-        this.g = qmb.a;
-    }
-
-    public static ro3 c(no3 no3Var, rc6 rc6Var) {
-        long nativeSessionNew;
-        lo3 lo3Var = (lo3) no3Var.b;
-        long h = DictationAsr.h(lo3Var);
-        if (h == 0) {
-            return null;
-        }
-        ro3 ro3Var = new ro3(no3Var, rc6Var);
-        String a = lo3Var.a((String) no3Var.c);
-        nativeSessionNew = DictationAsr.nativeSessionNew(h, a, a.split(",")[0], DictationAsr.B() ? 4 : 2, !DictationAsr.B());
-        ro3Var.c = nativeSessionNew;
-        if (nativeSessionNew != 0) {
-            return ro3Var;
-        }
-        DictationAsr.Z(lo3Var);
-        return null;
-    }
-
-    public final void a() {
-        String nativeSessionFinish;
-        long j = this.c;
-        if (j == 0) {
+    public ro3(to3 to3Var, oo3 oo3Var, qo3 qo3Var, kf kfVar) {
+        StringBuilder sb = new StringBuilder();
+        this.e = sb;
+        this.f = new ArrayList();
+        this.j = "";
+        this.o = -1;
+        this.a = to3Var;
+        this.b = (mo3) oo3Var.b;
+        this.c = (String) oo3Var.c;
+        this.d = kfVar;
+        if (qo3Var == null || TextUtils.isEmpty(qo3Var.a)) {
             return;
         }
-        nativeSessionFinish = DictationAsr.nativeSessionFinish(j);
-        b(nativeSessionFinish);
-        DictationAsr.nativeSessionFree(this.c);
-        this.c = 0L;
-        DictationAsr.Z((lo3) this.e);
+        sb.append(qo3Var.a);
+        int[] iArr = qo3Var.b;
+        int length = iArr.length;
+        int i = 0;
+        while (i < length) {
+            i = en4.g(iArr[i], i, 1, this.f);
+        }
+        this.g = qo3Var.b;
+        this.h = qo3Var;
+        this.o = qo3Var.c;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00df  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0161  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0173  */
-    /* JADX WARN: Removed duplicated region for block: B:60:? A[ADDED_TO_REGION, RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00e7  */
+    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b(String str) {
+    public final void a(String str) {
         boolean z;
-        boolean z2;
-        boolean z3;
-        int i;
-        rc6 rc6Var = (rc6) this.f;
-        StringBuilder sb = (StringBuilder) this.g;
         if (str == null || str.length() <= 2) {
             return;
         }
-        boolean z4 = this.b;
+        boolean z2 = false;
         try {
             JSONArray jSONArray = new JSONArray(str);
-            z2 = false;
-            for (int i2 = 0; i2 < jSONArray.length(); i2++) {
+            z = false;
+            for (int i = 0; i < jSONArray.length(); i++) {
                 try {
-                    JSONObject jSONObject = jSONArray.getJSONObject(i2);
+                    JSONObject jSONObject = jSONArray.getJSONObject(i);
                     String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
                     int hashCode = optString.hashCode();
-                    z = true;
-                    if (hashCode != -1354815177) {
-                        if (hashCode != -792934015) {
-                            if (hashCode == 100619) {
-                                try {
-                                    if (optString.equals("eou") && jSONObject.optDouble("p") > 0.5d) {
-                                        z4 = true;
-                                    }
-                                } catch (Exception e) {
-                                    e = e;
-                                    ue4.d("Dictation: tinyasr: unreadable events (" + str.length() + " chars): " + e.getClass().getSimpleName());
-                                    z3 = z4;
-                                    if (z2) {
-                                    }
-                                    i = 0;
-                                    this.b = (z3 || ((String) this.h).isEmpty()) ? i : z;
-                                    if (z3) {
-                                    }
-                                }
-                            } else {
-                                continue;
+                    if (hashCode != -1613589672) {
+                        if (hashCode != -1354815177) {
+                            if (hashCode == -792934015 && optString.equals("partial")) {
+                                StringBuilder sb = new StringBuilder();
+                                this.l = DictationAsr.w(jSONObject.optJSONArray("open"), jSONObject.optJSONArray("tail"));
+                                DictationAsr.m(sb, jSONObject.optJSONArray("open"), null, 0);
+                                this.k = sb.length();
+                                DictationAsr.m(sb, jSONObject.optJSONArray("tail"), null, 0);
+                                this.j = sb.toString();
+                                z = true;
                             }
-                        } else if (optString.equals("partial")) {
-                            StringBuilder sb2 = new StringBuilder();
-                            this.a = DictationAsr.w(jSONObject.optJSONArray("open"), jSONObject.optJSONArray("tail"));
-                            DictationAsr.m(sb2, jSONObject.optJSONArray("open"), null, 0);
-                            DictationAsr.m(sb2, jSONObject.optJSONArray("tail"), null, 0);
-                            this.h = sb2.toString();
-                            z2 = true;
+                        } else if (optString.equals("commit")) {
+                            DictationAsr.m(this.e, jSONObject.optJSONArray("words"), this.f, this.i);
+                            z = true;
                         }
-                    } else if (optString.equals("commit")) {
-                        DictationAsr.m(sb, jSONObject.optJSONArray("words"), null, 0);
-                        z2 = true;
+                    } else if (optString.equals("language")) {
+                        String optString2 = jSONObject.optString("lang");
+                        ve4.b("Dictation: tinyasr: language → " + optString2);
+                        if (!TextUtils.isEmpty(optString2)) {
+                            this.p = DictationAsr.n(optString2);
+                        }
                     }
-                } catch (Exception e2) {
-                    e = e2;
-                    z = true;
+                } catch (Exception e) {
+                    e = e;
+                    z2 = z;
+                    ve4.d("Dictation: tinyasr: unreadable events (" + str.length() + " chars): " + e.getClass().getSimpleName());
+                    z = z2;
+                    if (z) {
+                    }
                 }
             }
-            z = true;
-        } catch (Exception e3) {
-            e = e3;
-            z = true;
-            z2 = false;
+        } catch (Exception e2) {
+            e = e2;
         }
-        z3 = z4;
-        if (z2) {
-            String sb3 = sb.toString();
-            String str2 = (String) this.h;
-            boolean z5 = this.a;
-            rc6Var.w++;
-            if (rc6Var.g > sb3.length()) {
-                rc6Var.g = 0;
-            }
-            rc6Var.h = sb3.length();
-            rc6Var.i = str2.isEmpty();
-            String trim = sb3.substring(rc6Var.g).trim();
-            if (trim.length() > 180 && str2.isEmpty()) {
-                ol.d3(new h71((Object) rc6Var, rc6Var.f, (Object) trim, z, (byte) 2));
-                sc6 sc6Var = rc6Var.x;
-                long j = sc6Var.f;
-                sc6Var.f = 1 + j;
-                rc6Var.f = j;
-                rc6Var.g = sb3.length();
-                rc6Var.q.reset();
-                trim = "";
-            }
-            String p = DictationAsr.p(trim, str2, z5);
-            if (!p.equals(rc6Var.j)) {
-                rc6Var.j = p;
-                boolean z6 = 0;
-                ol.d3(new h71((Object) rc6Var, rc6Var.f, (Object) p, z6, (byte) 2));
-                i = z6;
-                this.b = (z3 || ((String) this.h).isEmpty()) ? i : z;
-                if (z3 && ((String) this.h).isEmpty() && sb.length() > 0) {
-                    sb.setLength(i);
-                    rc6Var.b();
-                    rc6Var.h = i;
-                    rc6Var.g = i;
-                    return;
-                }
-                return;
-            }
+        if (z) {
+            return;
         }
-        i = 0;
-        this.b = (z3 || ((String) this.h).isEmpty()) ? i : z;
-        if (z3) {
-        }
+        b(null);
     }
 
-    public ro3(no3 no3Var, rc6 rc6Var) {
-        this.g = new StringBuilder();
-        this.h = "";
-        this.d = no3Var;
-        this.e = (lo3) no3Var.b;
-        this.f = rc6Var;
+    public final void b(final Runnable runnable) {
+        final String sb = this.e.toString();
+        final String str = this.j;
+        final boolean z = this.l;
+        final int i = this.k;
+        final int max = Math.max(0, this.o);
+        final String p = DictationAsr.p(sb, str, z);
+        int size = this.f.size();
+        final int[] iArr = new int[size];
+        for (int i2 = 0; i2 < size; i2++) {
+            iArr[i2] = ((Integer) this.f.get(i2)).intValue();
+        }
+        pl.e3(new Runnable() { // from class: po3
+            @Override // java.lang.Runnable
+            public final void run() {
+                ro3 ro3Var = ro3.this;
+                int[] iArr2 = iArr;
+                int i3 = max;
+                String str2 = p;
+                String str3 = sb;
+                String str4 = str;
+                boolean z2 = z;
+                int i4 = i;
+                Runnable runnable2 = runnable;
+                if (ro3Var.n) {
+                    return;
+                }
+                ro3Var.g = iArr2;
+                if (i3 > 0 && !str2.isEmpty()) {
+                    ro3Var.h = new qo3(i3, str2, iArr2);
+                }
+                kf kfVar = ro3Var.d;
+                eq3 eq3Var = (eq3) kfVar.c;
+                int i5 = kfVar.b;
+                oo3 oo3Var = (oo3) kfVar.d;
+                if (!eq3Var.i && i5 == eq3Var.s) {
+                    String p2 = DictationAsr.p(str3, str4, z2);
+                    eq3Var.r = p2;
+                    if (!p2.trim().isEmpty()) {
+                        ro3 ro3Var2 = eq3Var.o;
+                        String str5 = ro3Var2 != null ? ro3Var2.p : null;
+                        if (str5 == null) {
+                            str5 = oo3Var.t();
+                        }
+                        eq3Var.m(str5);
+                    }
+                    int length = i4 <= 0 ? str3.length() : DictationAsr.p(str3, str4.substring(0, i4), z2).length();
+                    if (!eq3Var.h) {
+                        eq3Var.d.h(length, eq3Var.r);
+                    }
+                }
+                if (runnable2 != null) {
+                    runnable2.run();
+                }
+            }
+        });
     }
 }

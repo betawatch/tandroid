@@ -2,7 +2,7 @@
 
 import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class q8d extends t8d {
     public final WindowInsets.Builder c;
@@ -10,7 +10,7 @@ public class q8d extends t8d {
     public q8d(d9d d9dVar) {
         super(d9dVar);
         WindowInsets g = d9dVar.g();
-        this.c = g != null ? wl1.i(g) : wl1.h();
+        this.c = g != null ? xl1.i(g) : xl1.h();
     }
 
     @Override // t8d
@@ -22,31 +22,31 @@ public class q8d extends t8d {
     }
 
     @Override // t8d
-    public void d(eu5 eu5Var) {
-        this.c.setMandatorySystemGestureInsets(eu5Var.d());
+    public void d(gu5 gu5Var) {
+        this.c.setMandatorySystemGestureInsets(gu5Var.d());
     }
 
     @Override // t8d
-    public void e(eu5 eu5Var) {
-        this.c.setStableInsets(eu5Var.d());
+    public void e(gu5 gu5Var) {
+        this.c.setStableInsets(gu5Var.d());
     }
 
     @Override // t8d
-    public void f(eu5 eu5Var) {
-        this.c.setSystemGestureInsets(eu5Var.d());
+    public void f(gu5 gu5Var) {
+        this.c.setSystemGestureInsets(gu5Var.d());
     }
 
     @Override // t8d
-    public void g(eu5 eu5Var) {
-        this.c.setSystemWindowInsets(eu5Var.d());
+    public void g(gu5 gu5Var) {
+        this.c.setSystemWindowInsets(gu5Var.d());
     }
 
     @Override // t8d
-    public void h(eu5 eu5Var) {
-        this.c.setTappableElementInsets(eu5Var.d());
+    public void h(gu5 gu5Var) {
+        this.c.setTappableElementInsets(gu5Var.d());
     }
 
     public q8d() {
-        this.c = wl1.h();
+        this.c = xl1.h();
     }
 }

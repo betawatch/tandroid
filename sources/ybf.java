@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class ybf {
     public static final jcf a;
@@ -72,7 +72,7 @@ public abstract class ybf {
             i3 = i6 << 8;
         } else {
             if (i5 != 2) {
-                u95.g();
+                w95.h();
                 return 0;
             }
             int i7 = bArr[i];

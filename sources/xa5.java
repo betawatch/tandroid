@@ -1,19 +1,20 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class xa5 extends yc9 {
-    @Override // yc9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ld9 ld9Var) {
-        RecyclerView.S(view);
-        if (dd5.q5) {
-            rect.set(0, ol.M(4.0f), 0, ol.M(4.0f));
-        } else {
-            rect.set(ol.M(4.0f), 0, ol.M(4.0f), 0);
-        }
+public final class xa5 extends zd3 {
+    public final /* synthetic */ fd5 F;
+
+    public xa5(fd5 fd5Var) {
+        this.F = fd5Var;
+    }
+
+    @Override // zd3
+    public final void P(pd9 pd9Var) {
+        fd5 fd5Var = this.F;
+        fd5Var.F1.invalidate();
+        fd5Var.P3.invalidate();
+        fd5Var.b.invalidate();
+        fd5Var.A1();
     }
 }

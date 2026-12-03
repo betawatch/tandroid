@@ -9,7 +9,7 @@ import java.util.ServiceConfigurationError;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class txe {
     public static final Logger a = Logger.getLogger(sue.class.getName());
@@ -22,7 +22,7 @@ public abstract class txe {
             str = b;
         } else {
             if (!yve.class.getPackage().equals(txe.class.getPackage())) {
-                nf6.i(yve.class.getName());
+                pf6.i(yve.class.getName());
                 return null;
             }
             str = yve.class.getPackage().getName() + ".BlazeGenerated" + yve.class.getSimpleName() + "Loader";
@@ -30,7 +30,7 @@ public abstract class txe {
         try {
             try {
                 try {
-                    wt2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
+                    zt2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
                     throw null;
                 } catch (IllegalAccessException e) {
                     throw new IllegalStateException(e);
@@ -67,13 +67,13 @@ public abstract class txe {
                 try {
                     return (yve) yve.class.getMethod("combine", Collection.class).invoke(null, arrayList);
                 } catch (IllegalAccessException e6) {
-                    bqa.k(e6);
+                    cqa.k(e6);
                     return null;
                 } catch (NoSuchMethodException e7) {
-                    bqa.k(e7);
+                    cqa.k(e7);
                     return null;
                 } catch (InvocationTargetException e8) {
-                    bqa.k(e8);
+                    cqa.k(e8);
                     return null;
                 }
             } catch (Throwable th) {

@@ -1,28 +1,7 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class uz2 {
-    public static final uz2 a;
-    public static final uz2 b;
-    public static final /* synthetic */ uz2[] c;
-
-    static {
-        uz2 uz2Var = new uz2("DEFAULT", 0);
-        a = uz2Var;
-        uz2 uz2Var2 = new uz2("LAZY", 1);
-        uz2 uz2Var3 = new uz2("ATOMIC", 2);
-        b = uz2Var3;
-        c = new uz2[]{uz2Var, uz2Var2, uz2Var3, new uz2("UNDISPATCHED", 3)};
-    }
-
-    public static uz2 valueOf(String str) {
-        return (uz2) Enum.valueOf(uz2.class, str);
-    }
-
-    public static uz2[] values() {
-        return (uz2[]) c.clone();
-    }
+public interface uz2 {
+    uz2 getCallerFrame();
 }

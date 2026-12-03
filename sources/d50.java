@@ -1,60 +1,55 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpSender;
-import org.webrtc.TimestampAligner;
+import android.media.AudioDeviceInfo;
+import android.media.AudioRouting;
+import android.media.AudioTrack;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class d50 implements yb6, kv2, NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
+public final class d50 {
+    public final AudioTrack a;
+    public final if9 b;
+    public final Handler c;
+    public b50 d;
 
-    public /* synthetic */ d50(byte b, long j) {
-        this.a = b;
-        this.b = j;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v0, types: [android.media.AudioRouting$OnRoutingChangedListener, b50] */
+    public d50(AudioTrack audioTrack, if9 if9Var) {
+        this.a = audioTrack;
+        this.b = if9Var;
+        Handler q = hic.q(null);
+        this.c = q;
+        ?? r0 = new AudioRouting.OnRoutingChangedListener() { // from class: b50
+            @Override // android.media.AudioRouting.OnRoutingChangedListener
+            public final void onRoutingChanged(final AudioRouting audioRouting) {
+                final d50 d50Var = d50.this;
+                if (d50Var.d == null) {
+                    return;
+                }
+                pe0.a().execute(new Runnable() { // from class: c50
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        d50.this.a(audioRouting);
+                    }
+                });
+            }
+        };
+        this.d = r0;
+        audioTrack.addOnRoutingChangedListener((AudioRouting.OnRoutingChangedListener) r0, q);
     }
 
-    @Override // kv2
-    public final void accept(Object obj) {
-        ((tl8) obj).d(this.b);
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$removeMediaStreamTrack$12;
-        Boolean lambda$removeTrack$8;
-        Boolean lambda$removeTrack$6;
-        Boolean lambda$setTrack$0;
-        Long lambda$translateTimestamp$0;
-        switch (this.a) {
-            case 2:
-                lambda$removeMediaStreamTrack$12 = MediaStream.lambda$removeMediaStreamTrack$12(this.b, j);
-                return lambda$removeMediaStreamTrack$12;
-            case 3:
-                lambda$removeTrack$8 = MediaStream.lambda$removeTrack$8(this.b, j);
-                return lambda$removeTrack$8;
-            case 4:
-                lambda$removeTrack$6 = MediaStream.lambda$removeTrack$6(this.b, j);
-                return lambda$removeTrack$6;
-            case 5:
-                lambda$setTrack$0 = RtpSender.lambda$setTrack$0(this.b, j);
-                return lambda$setTrack$0;
-            default:
-                lambda$translateTimestamp$0 = TimestampAligner.lambda$translateTimestamp$0(this.b, j);
-                return lambda$translateTimestamp$0;
+    public final /* synthetic */ void a(AudioRouting audioRouting) {
+        AudioDeviceInfo routedDevice = audioRouting.getRoutedDevice();
+        if (routedDevice != null) {
+            this.c.post(new x30(this, routedDevice, (byte) 3));
         }
     }
 
-    @Override // yb6
-    public final void invoke(Object obj) {
-        r40 r40Var;
-        gc3 gc3Var = (gc3) obj;
-        ic3 ic3Var = gc3Var.a;
-        if (gc3Var != ic3Var.j || (r40Var = ic3Var.n) == null) {
-            return;
-        }
-        r40Var.m(this.b);
+    public final void b() {
+        b50 b50Var = this.d;
+        b50Var.getClass();
+        this.a.removeOnRoutingChangedListener(b50Var);
+        this.d = null;
     }
 }

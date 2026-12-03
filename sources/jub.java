@@ -4,9 +4,9 @@ import android.content.Context;
 import java.util.HashSet;
 import org.telegram.ui.f0;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class jub extends a01 implements otb {
+public final class jub extends b01 implements ptb {
     public int e;
     public final /* synthetic */ f0 f;
 
@@ -16,24 +16,24 @@ public final class jub extends a01 implements otb {
         this.f = f0Var;
     }
 
-    @Override // otb
+    @Override // ptb
     public final void addColorKeys(HashSet hashSet) {
         hashSet.add(Integer.valueOf(wtb.Mj));
     }
 
-    @Override // otb
+    @Override // ptb
     public final void updateColors() {
-        zz0 zz0Var = this.d;
-        if (zz0Var != null) {
+        a01 a01Var = this.d;
+        if (a01Var != null) {
             try {
                 int w0 = wtb.w0(null, wtb.Mj, false);
                 if (w0 != this.e) {
                     this.e = w0;
-                    zz0Var.setOuterColor(w0);
-                    zz0Var.invalidate();
+                    a01Var.setOuterColor(w0);
+                    a01Var.invalidate();
                 }
             } catch (Exception e) {
-                ue4.g(e, true);
+                ve4.g(e, true);
             }
         }
     }

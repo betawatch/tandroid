@@ -5,9 +5,9 @@ import android.graphics.RectF;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class m extends n94 {
+public final class m extends o94 {
     public final int[] o;
     public final /* synthetic */ ChatActivityEnterView.RecordCircle p;
 
@@ -18,7 +18,7 @@ public final class m extends n94 {
         this.o = new int[2];
     }
 
-    @Override // n94
+    @Override // o94
     public final int g(float f, float f2) {
         Rect rect;
         ChatActivityEnterView chatActivityEnterView = ChatActivityEnterView.this;
@@ -35,7 +35,7 @@ public final class m extends n94 {
         if (slideTextView == null || (rect = slideTextView.I) == null) {
             return -1;
         }
-        RectF rectF = ol.P;
+        RectF rectF = pl.P;
         rectF.set(rect);
         ChatActivityEnterView.SlideTextView slideTextView2 = chatActivityEnterView.Z1;
         int[] iArr = this.o;
@@ -46,7 +46,7 @@ public final class m extends n94 {
         return rectF.contains(f, f2) ? 3 : -1;
     }
 
-    @Override // n94
+    @Override // o94
     public final void h(ArrayList arrayList) {
         if (ChatActivityEnterView.this.j5) {
             arrayList.add(1);
@@ -54,18 +54,18 @@ public final class m extends n94 {
         }
     }
 
-    @Override // n94
+    @Override // o94
     public final boolean k(int i, int i2) {
         return true;
     }
 
-    @Override // n94
+    @Override // o94
     public final void l(int i, v4 v4Var) {
         Rect rect;
         ChatActivityEnterView chatActivityEnterView = ChatActivityEnterView.this;
         if (i == 1) {
             v4Var.h(chatActivityEnterView.H4);
-            v4Var.o(of6.M0(2131745355, "Send"));
+            v4Var.o(qf6.M0(2131745353, "Send"));
             return;
         }
         if (i == 2) {
@@ -73,7 +73,7 @@ public final class m extends n94 {
             RectF rectF = chatActivityEnterView.G4;
             rect2.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
             v4Var.h(chatActivityEnterView.I4);
-            v4Var.o(of6.M0(2131744484, null));
+            v4Var.o(qf6.M0(2131744482, null));
             return;
         }
         if (i != 3 || chatActivityEnterView.C2 == null) {
@@ -81,7 +81,7 @@ public final class m extends n94 {
         }
         ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView.Z1;
         if (slideTextView != null && (rect = slideTextView.I) != null) {
-            Rect rect3 = ol.Q;
+            Rect rect3 = pl.Q;
             rect3.set(rect);
             ChatActivityEnterView.SlideTextView slideTextView2 = chatActivityEnterView.Z1;
             int[] iArr = this.o;
@@ -91,6 +91,6 @@ public final class m extends n94 {
             rect3.offset(-iArr[0], -iArr[1]);
             v4Var.h(rect3);
         }
-        v4Var.o(of6.M0(2131752562, "Cancel"));
+        v4Var.o(qf6.M0(2131752562, "Cancel"));
     }
 }

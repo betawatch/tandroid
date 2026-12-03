@@ -1,37 +1,39 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.View;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class rea extends ky0 {
-    public TLRPC.TL_authorization h1;
-    public SessionsActivity i1;
-    public n79 j1;
+public final class rea implements View.OnClickListener {
+    public final /* synthetic */ hga a;
+    public final /* synthetic */ TLRPC.TL_authorization b;
+    public final /* synthetic */ SessionsActivity c;
+    public final /* synthetic */ sea d;
 
-    @Override // ky0, android.app.Dialog
-    public final void show() {
-        super.show();
-        this.j1.d();
+    public rea(sea seaVar, hga hgaVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
+        this.d = seaVar;
+        this.a = hgaVar;
+        this.b = tL_authorization;
+        this.c = sessionsActivity;
     }
 
-    public final void y0(String str) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-        alertDialog$Builder.e(new CharSequence[]{of6.M0(2131751724, null)}, new vh((Object) this, (Object) str, (byte) 11));
-        alertDialog$Builder.o();
-    }
-
-    public final void z0() {
-        TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
-        TLRPC.TL_authorization tL_authorization = this.h1;
-        changeauthorizationsettings.encrypted_requests_disabled = tL_authorization.encrypted_requests_disabled;
-        changeauthorizationsettings.call_requests_disabled = tL_authorization.call_requests_disabled;
-        changeauthorizationsettings.flags = 3;
-        changeauthorizationsettings.hash = tL_authorization.hash;
-        ConnectionsManager.getInstance(this.a).sendRequest(changeauthorizationsettings, new ng2((byte) 0));
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.i1.getParentActivity());
+        String M0 = qf6.M0(2131743841, null);
+        qd qdVar = alertDialog$Builder.a;
+        qdVar.U = M0;
+        qdVar.S = qf6.M0(2131754058, null);
+        alertDialog$Builder.j(qf6.M0(2131743846, null), new o98((Object) this, (Object) this.a, (Object) this.b, (byte) 12));
+        alertDialog$Builder.g(qf6.M0(2131752562, null), null);
+        this.c.showDialog(qdVar);
+        TextView textView = (TextView) qdVar.c(-1);
+        if (textView != null) {
+            uub.X(textView, wtb.q7, null);
+        }
     }
 }

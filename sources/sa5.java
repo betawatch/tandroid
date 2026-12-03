@@ -1,30 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.TextView;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class sa5 extends TextView {
-    public final RectF a;
-    public final /* synthetic */ dd5 b;
+public final class sa5 implements Runnable {
+    public final /* synthetic */ fd5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sa5(dd5 dd5Var, Context context) {
-        super(context);
-        this.b = dd5Var;
-        this.a = new RectF();
+    public sa5(fd5 fd5Var) {
+        this.a = fd5Var;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, width, height);
-        canvas.drawRoundRect(rectF, ol.M(12.0f), ol.M(12.0f), this.b.V2);
-        super.onDraw(canvas);
+    @Override // java.lang.Runnable
+    public final void run() {
+        fd5 fd5Var = this.a;
+        ura uraVar = fd5Var.J1;
+        mc5 mc5Var = fd5Var.K1;
+        if (mc5Var == null || fd5Var.I) {
+            return;
+        }
+        me2 me2Var = fd5Var.P2;
+        int i = me2Var != null ? me2Var.b.schedule_date : fd5Var.Y3;
+        if (i != 0) {
+            int currentTime = i - ConnectionsManager.getInstance(fd5Var.j1.a).getCurrentTime();
+            if (currentTime >= 86400) {
+                mc5Var.l(qf6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]), false);
+            } else {
+                mc5Var.l(pl.k0(Math.abs(currentTime)), false);
+                if (currentTime < 0 && uraVar.getTag() == null) {
+                    uraVar.setTag(1);
+                    uraVar.l(qf6.M0(2131743077, null), false);
+                }
+            }
+            fd5Var.L1.l(qf6.W(3, i, true), false);
+            pl.f3(fd5Var.k4, 1000L);
+        }
     }
 }

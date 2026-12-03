@@ -1,22 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gz implements sa4, xz2 {
-    public final /* synthetic */ sz a;
+import android.content.AttributionSource;
 
-    @Override // sa4
-    public final void D(int i, float f, float f2, ta4 ta4Var) {
-        this.a.Z0();
-    }
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class gz {
+    public final AttributionSource a;
 
-    @Override // xz2
-    public final void k(long j) {
-        sz szVar = this.a;
-        szVar.a1(j, szVar.n2);
-    }
-
-    @Override // sa4
-    public final void G(float f, int i) {
+    public gz(AttributionSource attributionSource) {
+        this.a = attributionSource;
     }
 }

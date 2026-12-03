@@ -1,68 +1,44 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Collections;
-import java.util.Set;
-import java.util.concurrent.Executor;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class fbc {
-    public static volatile t73 e;
-    public final el2 a;
-    public final el2 b;
-    public final qe3 c;
-    public final ya0 d;
+    public final rb0 a;
+    public final String b;
+    public final r54 c;
+    public final w8c d;
+    public final gbc e;
 
-    public fbc(el2 el2Var, el2 el2Var2, qe3 qe3Var, ya0 ya0Var, gea geaVar) {
-        this.a = el2Var;
-        this.b = el2Var2;
-        this.c = qe3Var;
-        this.d = ya0Var;
-        ((Executor) geaVar.a).execute(new z6d(geaVar, (byte) 3));
+    public fbc(rb0 rb0Var, String str, r54 r54Var, w8c w8cVar, gbc gbcVar) {
+        this.a = rb0Var;
+        this.b = str;
+        this.c = r54Var;
+        this.d = w8cVar;
+        this.e = gbcVar;
     }
 
-    public static fbc a() {
-        t73 t73Var = e;
-        if (t73Var != null) {
-            return (fbc) t73Var.f.get();
+    public final void a(na0 na0Var, hbc hbcVar) {
+        w8c w8cVar = this.d;
+        if (w8cVar == null) {
+            h7d.j("Null transformer");
+            return;
         }
-        jnb.g("Not initialized!");
-        return null;
-    }
-
-    public static void b(Context context) {
-        if (e == null) {
-            synchronized (fbc.class) {
-                if (e == null) {
-                    tk0 tk0Var = new tk0();
-                    context.getClass();
-                    tk0Var.a = context;
-                    e = tk0Var.a();
-                }
-            }
+        gbc gbcVar = this.e;
+        re3 re3Var = gbcVar.c;
+        rb0 b = this.a.b(na0Var.c);
+        oa0 oa0Var = new oa0();
+        oa0Var.h = new HashMap();
+        oa0Var.f = Long.valueOf(gbcVar.a.e());
+        oa0Var.g = Long.valueOf(gbcVar.b.e());
+        oa0Var.a = this.b;
+        oa0Var.e = new n54(this.c, (byte[]) w8cVar.apply(na0Var.b));
+        oa0Var.c = na0Var.a;
+        hb0 hb0Var = na0Var.d;
+        if (hb0Var != null) {
+            oa0Var.d = hb0Var.a;
         }
-    }
-
-    public final dbc c(o61 o61Var) {
-        byte[] bytes;
-        Set unmodifiableSet = np8.A(o61Var) ? DesugarCollections.unmodifiableSet(o61.d) : Collections.singleton(new q54("proto"));
-        n17 a = qb0.a();
-        o61Var.getClass();
-        a.b = "cct";
-        String str = o61Var.a;
-        String str2 = o61Var.b;
-        if (str2 == null && str == null) {
-            bytes = null;
-        } else {
-            if (str2 == null) {
-                str2 = "";
-            }
-            bytes = ig4.q("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
-        }
-        a.c = bytes;
-        return new dbc(unmodifiableSet, a.v(), this);
+        re3Var.b.execute(new ep1(re3Var, b, hbcVar, oa0Var.b(), (byte) 12));
     }
 }

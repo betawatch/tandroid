@@ -1,39 +1,89 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ar3 extends sz9 {
-    public static final /* synthetic */ long f = qx.a.objectFieldOffset(ar3.class.getDeclaredField("_decision$volatile"));
-    private volatile /* synthetic */ int _decision$volatile;
+public final class ar3 extends cr3 implements uz2, xy2 {
+    public static final /* synthetic */ long n = rx.a.objectFieldOffset(ar3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
+    private volatile /* synthetic */ Object _reusableCancellableContinuation$volatile;
+    public final nz2 d;
+    public final yy2 e;
+    public Object f;
+    public final Object h;
 
-    @Override // sz9, oz5
-    public final void f(Object obj) {
-        g(obj);
+    public ar3(nz2 nz2Var, yy2 yy2Var) {
+        super(-1);
+        this.d = nz2Var;
+        this.e = yy2Var;
+        this.f = rdc.a;
+        this.h = wod.b(yy2Var.getContext());
     }
 
-    @Override // sz9, oz5
-    public final void g(Object obj) {
-        while (true) {
-            Unsafe unsafe = qx.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile == 1) {
-                    qdc.c(qwe.a(this.e), l5e.a(obj));
-                    return;
-                } else {
-                    jnb.g("Already resumed");
-                    return;
-                }
+    @Override // uz2
+    public final uz2 getCallerFrame() {
+        return this.e;
+    }
+
+    @Override // xy2
+    public final kz2 getContext() {
+        return this.e.getContext();
+    }
+
+    @Override // cr3
+    public final Object i() {
+        Object obj = this.f;
+        this.f = rdc.a;
+        return obj;
+    }
+
+    @Override // xy2
+    public final void resumeWith(Object obj) {
+        Throwable a = sj9.a(obj);
+        Object pr2Var = a == null ? obj : new pr2(a, false);
+        yy2 yy2Var = this.e;
+        kz2 context = yy2Var.getContext();
+        nz2 nz2Var = this.d;
+        if (nz2Var.d(context)) {
+            this.f = pr2Var;
+            this.c = 0;
+            nz2Var.c(yy2Var.getContext(), this);
+            return;
+        }
+        b74 a2 = zwb.a();
+        if (a2.c >= 4294967296L) {
+            this.f = pr2Var;
+            this.c = 0;
+            xs xsVar = a2.e;
+            if (xsVar == null) {
+                xsVar = new xs();
+                a2.e = xsVar;
             }
-            ar3 ar3Var = this;
-            if (unsafe.compareAndSwapInt(ar3Var, j, 0, 2)) {
-                return;
-            } else {
-                this = ar3Var;
+            xsVar.addLast(this);
+            return;
+        }
+        a2.g(true);
+        try {
+            kz2 context2 = yy2Var.getContext();
+            Object c = wod.c(context2, this.h);
+            try {
+                yy2Var.resumeWith(obj);
+                while (a2.i()) {
+                }
+            } finally {
+                wod.a(context2, c);
+            }
+        } finally {
+            try {
+            } finally {
             }
         }
+    }
+
+    public final String toString() {
+        return "DispatchedContinuation[" + this.d + ", " + lb3.d(this.e) + ']';
+    }
+
+    @Override // cr3
+    public final xy2 d() {
+        return this;
     }
 }

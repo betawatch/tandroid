@@ -1,229 +1,125 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.ViewConfiguration;
-import android.view.animation.AnimationUtils;
-import android.view.animation.DecelerateInterpolator;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class m0a {
-    public static final float v = 0.6f;
-    public static final float[] w = new float[101];
-    public static final float x;
+public abstract class m0a extends HorizontalScrollView {
     public boolean a;
-    public int b;
-    public int c;
-    public int d;
+    public LinearLayout b;
+    public ValueAnimator c;
+    public boolean d;
     public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public long l;
-    public int m;
-    public float n;
-    public float o;
-    public float p;
-    public final DecelerateInterpolator r;
-    public float t;
-    public final float u;
-    public boolean q = true;
-    public final boolean s = true;
+    public ValueAnimator f;
 
-    static {
-        float f;
-        float f2;
-        float f3 = 0.0f;
-        for (int i = 0; i <= 100; i++) {
-            float f4 = i / 100.0f;
-            float f5 = 1.0f;
-            while (true) {
-                float z = cq1.z(f5, f3, 2.0f, f3);
-                float f6 = 1.0f - z;
-                f = 3.0f * z * f6;
-                f2 = z * z * z;
-                float z2 = ttb.z(z, v, f6 * 0.4f, f) + f2;
-                if (Math.abs(z2 - f4) < 1.0E-5d) {
-                    break;
-                } else if (z2 > f4) {
-                    f5 = z;
+    public m0a(Context context) {
+        super(context);
+        this.e = -1;
+    }
+
+    public final void a(int i) {
+        if (this.e != i) {
+            this.e = i;
+            ValueAnimator valueAnimator = this.f;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            if (getScrollX() == i) {
+                return;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(getScrollX(), i);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new p89(this, (byte) 15));
+            this.f.setInterpolator(k63.h);
+            this.f.setDuration(250L);
+            this.f.addListener(new rb9((Object) this, (byte) 4));
+            this.f.start();
+        }
+    }
+
+    public final void b(int i, int i2) {
+        int measuredWidth;
+        if (getChildCount() > 0) {
+            int M = pl.M(50.0f);
+            if (i < getScrollX() + M) {
+                measuredWidth = i - M;
+            } else {
+                if (i2 <= (getMeasuredWidth() - M) + getScrollX()) {
+                    return;
                 } else {
-                    f3 = z;
+                    measuredWidth = (i2 - getMeasuredWidth()) + M;
                 }
             }
-            w[i] = f + f2;
+            a(yze.b(measuredWidth, 0, getChildAt(0).getMeasuredWidth() - getMeasuredWidth()));
         }
-        w[100] = 1.0f;
-        x = 1.0f;
-        x = 1.0f / e(1.0f);
     }
 
-    public m0a(Context context, DecelerateInterpolator decelerateInterpolator) {
-        this.r = decelerateInterpolator;
-        this.u = context.getResources().getDisplayMetrics().density * 160.0f * 386.0878f * ViewConfiguration.getScrollFriction();
-    }
-
-    public static float e(float f) {
-        float f2 = f * 8.0f;
-        return (f2 < 1.0f ? f2 - (1.0f - ((float) Math.exp(-f2))) : ig4.A(1.0f, (float) Math.exp(1.0f - f2), 0.63212055f, 0.36787945f)) * x;
-    }
-
-    public final void a() {
-        this.j = this.d;
-        this.k = this.e;
-        this.q = true;
-    }
-
-    public final boolean b() {
-        if (this.q) {
-            return false;
-        }
-        int currentAnimationTimeMillis = (int) (AnimationUtils.currentAnimationTimeMillis() - this.l);
-        int i = this.m;
-        if (currentAnimationTimeMillis >= i) {
-            this.j = this.d;
-            this.k = this.e;
-            this.q = true;
-            return true;
-        }
-        boolean z = this.a;
-        if (!z) {
-            float f = currentAnimationTimeMillis * this.n;
-            DecelerateInterpolator decelerateInterpolator = this.r;
-            float e = decelerateInterpolator == null ? e(f) : decelerateInterpolator.getInterpolation(f);
-            this.j = Math.round(this.o * e) + this.b;
-            this.k = Math.round(e * this.p) + this.c;
-            return true;
-        }
-        if (z) {
-            float f2 = currentAnimationTimeMillis / i;
-            int i2 = (int) (f2 * 100.0f);
-            float f3 = i2 / 100.0f;
-            int i3 = i2 + 1;
-            float[] fArr = w;
-            float f4 = fArr[i2];
-            float A = ig4.A(fArr[i3], f4, (f2 - f3) / ((i3 / 100.0f) - f3), f4);
-            int round = Math.round((this.d - r1) * A) + this.b;
-            this.j = round;
-            int min = Math.min(round, this.g);
-            this.j = min;
-            this.j = Math.max(min, this.f);
-            int round2 = Math.round(A * (this.e - r1)) + this.c;
-            this.k = round2;
-            int min2 = Math.min(round2, this.i);
-            this.k = min2;
-            int max = Math.max(min2, this.h);
-            this.k = max;
-            if (this.j == this.d && max == this.e) {
-                this.q = true;
-            }
-        }
-        return true;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0097  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x009b  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        int i9;
-        float sqrt;
-        float f;
-        float f2;
-        if (this.s && !this.q) {
-            float currentAnimationTimeMillis = this.t - ((this.u * ((int) (AnimationUtils.currentAnimationTimeMillis() - this.l))) / 2000.0f);
-            float f3 = this.d - this.b;
-            float f4 = this.e - this.c;
-            float sqrt2 = (float) Math.sqrt((f4 * f4) + (f3 * f3));
-            float f5 = (f3 / sqrt2) * currentAnimationTimeMillis;
-            float f6 = (f4 / sqrt2) * currentAnimationTimeMillis;
-            float f7 = i3;
-            if (Math.signum(f7) == Math.signum(f5)) {
-                float f8 = i4;
-                if (Math.signum(f8) == Math.signum(f6)) {
-                    i3 = (int) (f7 + f5);
-                    i9 = (int) (f8 + f6);
-                    this.a = true;
-                    this.q = false;
-                    sqrt = (float) Math.sqrt((i9 * i9) + (i3 * i3));
-                    this.t = sqrt;
-                    double log = Math.log((0.4f * sqrt) / 800.0f);
-                    this.m = (int) (Math.exp(log / 1.7304542064666748d) * 1000.0d);
-                    this.l = AnimationUtils.currentAnimationTimeMillis();
-                    this.b = i;
-                    this.c = i2;
-                    if (sqrt != 0.0f) {
-                        f2 = 1.0f;
-                        f = 1.0f;
+    public final void c() {
+        em emVar;
+        vl vlVar;
+        l79 l79Var;
+        ValueAnimator valueAnimator;
+        int childCount = this.b.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = this.b.getChildAt(i);
+            if (childAt instanceof y04) {
+                y04 y04Var = (y04) childAt;
+                boolean z = childAt.getRight() - getScrollX() > 0 && childAt.getLeft() - getScrollX() < getMeasuredWidth();
+                boolean z2 = this.d && ((valueAnimator = this.c) == null || !valueAnimator.isRunning());
+                if (!y04Var.E && z && (l79Var = y04Var.e) != null && !l79Var.l0 && !z2) {
+                    y04Var.e.P(true, 0.0f);
+                    y04Var.e.start();
+                }
+                if (y04Var.E != z) {
+                    y04Var.E = z;
+                    if (z) {
+                        y04Var.invalidate();
+                        iq8 iq8Var = y04Var.f;
+                        if (iq8Var != null) {
+                            iq8Var.invalidate();
+                        }
+                        iq8 iq8Var2 = y04Var.f;
+                        if (iq8Var2 != null && (emVar = y04Var.x) != null && (vlVar = emVar.k) != null) {
+                            iq8Var2.setImageReceiver(vlVar);
+                        }
+                        bf0 bf0Var = y04Var.d;
+                        if (bf0Var != null) {
+                            bf0Var.invalidate();
+                        }
                     } else {
-                        float f9 = i9 / sqrt;
-                        f = i3 / sqrt;
-                        f2 = f9;
+                        y04Var.b();
                     }
-                    int exp = (int) (Math.exp(1.5778829605909355d * log) * 800.0d);
-                    this.f = i5;
-                    this.g = i6;
-                    this.h = i7;
-                    this.i = i8;
-                    float f10 = exp;
-                    int round = Math.round(f * f10) + i;
-                    this.d = round;
-                    int min = Math.min(round, this.g);
-                    this.d = min;
-                    this.d = Math.max(min, this.f);
-                    int round2 = Math.round(f10 * f2) + i2;
-                    this.e = round2;
-                    int min2 = Math.min(round2, this.i);
-                    this.e = min2;
-                    this.e = Math.max(min2, this.h);
+                    y04Var.c();
                 }
             }
         }
-        i9 = i4;
-        this.a = true;
-        this.q = false;
-        sqrt = (float) Math.sqrt((i9 * i9) + (i3 * i3));
-        this.t = sqrt;
-        double log2 = Math.log((0.4f * sqrt) / 800.0f);
-        this.m = (int) (Math.exp(log2 / 1.7304542064666748d) * 1000.0d);
-        this.l = AnimationUtils.currentAnimationTimeMillis();
-        this.b = i;
-        this.c = i2;
-        if (sqrt != 0.0f) {
-        }
-        int exp2 = (int) (Math.exp(1.5778829605909355d * log2) * 800.0d);
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-        float f102 = exp2;
-        int round3 = Math.round(f * f102) + i;
-        this.d = round3;
-        int min3 = Math.min(round3, this.g);
-        this.d = min3;
-        this.d = Math.max(min3, this.f);
-        int round22 = Math.round(f102 * f2) + i2;
-        this.e = round22;
-        int min22 = Math.min(round22, this.i);
-        this.e = min22;
-        this.e = Math.max(min22, this.h);
     }
 
-    public final void d(int i, int i2) {
-        this.a = false;
-        this.q = false;
-        this.m = i2;
-        this.l = AnimationUtils.currentAnimationTimeMillis();
-        this.b = 0;
-        this.c = 0;
-        this.d = 0;
-        this.e = i;
-        this.o = 0.0f;
-        this.p = i;
-        this.n = 1.0f / this.m;
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        c();
+    }
+
+    @Override // android.view.View
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        if ((Math.abs(i2 - i4) < 2 || i2 >= getMeasuredHeight() || i2 == 0) && !this.a) {
+            requestDisallowInterceptTouchEvent(false);
+        }
+        c();
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.view.View
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 && motionEvent.getAction() != 1) {
+            motionEvent.getAction();
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

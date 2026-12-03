@@ -1,49 +1,48 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class kg6 extends vg6 {
-    public boolean e0;
-    public final /* synthetic */ ug6 f0;
+public final class kg6 extends d6 {
+    public final /* synthetic */ wg6 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kg6(ug6 ug6Var, Context context, int i, long j, rtb rtbVar, boolean z, boolean z2) {
-        super(context, i, j, false, rtbVar, false, z, z2);
-        this.f0 = ug6Var;
-        this.e0 = true;
+    public kg6(wg6 wg6Var) {
+        this.a = wg6Var;
     }
 
-    @Override // vg6
-    public final void J() {
-        this.f0.B0(null);
-    }
-
-    @Override // vg6
-    public final void N(ArrayList arrayList) {
-        int i;
-        ug6 ug6Var = this.f0;
-        s87 s87Var = ug6Var.J0;
-        if (s87Var != null && s87Var.C3()) {
-            if (arrayList != null) {
-                i = 0;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    pg6 pg6Var = (pg6) arrayList.get(i2);
-                    if (pg6Var != null && !lhc.D(pg6Var.c)) {
-                        i++;
-                    }
-                }
-            } else {
-                i = 0;
-            }
-            if (this.e0 && i == 1) {
-                ug6Var.q0 = ((pg6) arrayList.get(0)).a;
-            }
-            this.e0 = false;
-            ug6Var.W.setVisibility(i != 1 ? 8 : 0);
+    @Override // d6
+    public final void b(int i) {
+        wg6 wg6Var = this.a;
+        if (i == -1) {
+            wg6Var.finishFragment();
+            return;
         }
-        super.N(arrayList);
+        if (i != 1) {
+            if (i == 5) {
+                wg6Var.C0(false);
+                return;
+            }
+            if (i == 6) {
+                wg6Var.B0(null);
+                return;
+            }
+            if ((i == 2 || i == 3 || i == 4) && wg6Var.F != null) {
+                wg6Var.D0();
+                wg6Var.F.j(i != 3 ? i == 4 ? 2 : 0 : 1);
+                return;
+            }
+            return;
+        }
+        try {
+            TLRPC.GeoPoint geoPoint = wg6Var.J0.k.media.geo;
+            double d = geoPoint.lat;
+            double d2 = geoPoint._long;
+            wg6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
     }
 }

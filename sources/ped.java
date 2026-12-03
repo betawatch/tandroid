@@ -2,39 +2,39 @@
 
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ped implements t35, u35 {
-    public final mo a;
+public final class ped implements v35, w35 {
+    public final no a;
     public final boolean b;
     public zcd c;
 
-    public ped(mo moVar, boolean z) {
-        this.a = moVar;
+    public ped(no noVar, boolean z) {
+        this.a = noVar;
         this.b = z;
     }
 
-    @Override // t35
+    @Override // v35
     public final void onConnected(Bundle bundle) {
         u2f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
         this.c.onConnected(bundle);
     }
 
-    @Override // u35
-    public final void onConnectionFailed(ru2 ru2Var) {
-        mo moVar = this.a;
+    @Override // w35
+    public final void onConnectionFailed(su2 su2Var) {
+        no noVar = this.a;
         boolean z = this.b;
         u2f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
         zcd zcdVar = this.c;
         zcdVar.a.lock();
         try {
-            zcdVar.m.x1(ru2Var, moVar, z);
+            zcdVar.m.x1(su2Var, noVar, z);
         } finally {
             zcdVar.a.unlock();
         }
     }
 
-    @Override // t35
+    @Override // v35
     public final void onConnectionSuspended(int i) {
         u2f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
         this.c.onConnectionSuspended(i);

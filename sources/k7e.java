@@ -4,7 +4,7 @@ import java.util.Locale;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class k7e {
     public static final Logger e = Logger.getLogger(k7e.class.getName());
@@ -18,7 +18,7 @@ public final class k7e {
         int length = bArr.length;
         if (((length - i) | i) < 0) {
             Locale locale = Locale.US;
-            nf6.i(z00.h(length, i, "Array range is invalid. Buffer.length=", ", offset=0, length="));
+            pf6.i(a10.h(length, i, "Array range is invalid. Buffer.length=", ", offset=0, length="));
             throw null;
         }
         this.b = bArr;
@@ -53,7 +53,7 @@ public final class k7e {
             System.arraycopy(bArr, 0, this.b, this.d, i);
             this.d += i;
         } catch (IndexOutOfBoundsException e2) {
-            throw new nm2(this.d, this.c, i, e2);
+            throw new om2(this.d, this.c, i, e2);
         }
     }
 
@@ -78,7 +78,7 @@ public final class k7e {
             bArr[i2 + 3] = (byte) (i >> 24);
             this.d = i2 + 4;
         } catch (IndexOutOfBoundsException e2) {
-            throw new nm2(i2, this.c, 4, e2);
+            throw new om2(i2, this.c, 4, e2);
         }
     }
 
@@ -101,7 +101,7 @@ public final class k7e {
             bArr[i + 7] = (byte) (j >> 56);
             this.d = i + 8;
         } catch (IndexOutOfBoundsException e2) {
-            throw new nm2(i, this.c, 8, e2);
+            throw new om2(i, this.c, 8, e2);
         }
     }
 
@@ -147,10 +147,10 @@ public final class k7e {
                 o(length);
                 d(length, bytes);
             } catch (IndexOutOfBoundsException e3) {
-                throw new nm2(e3);
+                throw new om2(e3);
             }
         } catch (IndexOutOfBoundsException e4) {
-            throw new nm2(e4);
+            throw new om2(e4);
         }
     }
 
@@ -189,7 +189,7 @@ public final class k7e {
             } catch (IndexOutOfBoundsException e3) {
                 indexOutOfBoundsException = e3;
             }
-            throw new nm2(i2, this.c, 1, indexOutOfBoundsException);
+            throw new om2(i2, this.c, 1, indexOutOfBoundsException);
         }
     }
 
@@ -216,7 +216,7 @@ public final class k7e {
                 } catch (IndexOutOfBoundsException e2) {
                     e = e2;
                     i = i5;
-                    throw new nm2(i, i3, 1, e);
+                    throw new om2(i, i3, 1, e);
                 }
             }
             i = i4 + 1;
@@ -224,7 +224,7 @@ public final class k7e {
                 bArr[i4] = (byte) j2;
             } catch (IndexOutOfBoundsException e3) {
                 e = e3;
-                throw new nm2(i, i3, 1, e);
+                throw new om2(i, i3, 1, e);
             }
         } else {
             int i6 = i2;

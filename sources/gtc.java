@@ -1,209 +1,276 @@
 // default package
 
-import android.app.Activity;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.graphics.PorterDuffXfermode;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class gtc extends FrameLayout {
-    public final lpc a;
-    public ftc b;
-    public int c;
-    public final TextView d;
-    public final TextView e;
-    public int f;
+public final class gtc extends View {
+    public ValueAnimator E;
+    public final mpc F;
+    public ValueAnimator G;
+    public float H;
+    public float I;
+    public float J;
+    public l79 a;
+    public l79 b;
+    public l79 c;
+    public final Paint d;
+    public final Paint e;
+    public final Paint f;
+    private final Path h;
+    public final int n;
+    public int r;
+    public int s;
+    public boolean w;
+    public int x;
+    public ftc y;
 
-    public gtc(Activity activity, lpc lpcVar) {
-        super(activity);
-        this.a = lpcVar;
-        setWillNotDraw(true);
-        ftc ftcVar = new ftc(activity, lpcVar);
-        this.b = ftcVar;
-        addView(ftcVar, sye.a(53.5f, 53.5f, 1));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setGravity(1);
-        textView.setTextSize(1, 11.0f);
-        textView.setTextColor(-1);
-        textView.setImportantForAccessibility(2);
-        addView(textView, sye.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
-        TextView textView2 = new TextView(activity);
-        this.e = textView2;
-        textView2.setGravity(1);
-        textView2.setTextSize(1, 11.0f);
-        textView2.setTextColor(-1);
-        textView2.setImportantForAccessibility(2);
-        addView(textView2, sye.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
-        textView.setVisibility(8);
-        textView2.setVisibility(8);
+    public gtc(Context context, mpc mpcVar) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.h = new Path();
+        int M = pl.M(26.0f);
+        this.n = M;
+        this.r = M;
+        this.s = 0;
+        this.w = false;
+        this.x = 0;
+        this.H = 1.0f;
+        this.F = mpcVar;
+        mpcVar.a(this);
+        setLayerType(1, null);
+        paint2.setColor(-1);
+        paint.setColor(-16777216);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        paint3.setColor(-16777216);
+        paint3.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP));
+        paint3.setAlpha(35);
     }
 
-    public final void a(int i) {
-        this.b.a = new k79(R.raw.bt_to_speaker, i, i, true, null);
-        this.b.b = new k79(R.raw.bt_to_speaker, i, i, true, null);
-        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-    }
-
-    public final void b(int i, int i2, int i3, boolean z) {
-        ftc ftcVar = new ftc(getContext(), this.a);
-        if (i == R.raw.camera_flip2) {
-            k79 k79Var = new k79(i, i2, i2, true, null);
-            ftcVar.c = k79Var;
-            k79Var.N(ftcVar);
-        } else {
-            ftcVar.a = new k79(i, i2, i2, true, null);
-            k79 k79Var2 = new k79(i, i2, i2, true, null);
-            ftcVar.b = k79Var2;
-            k79Var2.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    private void setPressedBtn(boolean z) {
+        ValueAnimator valueAnimator = this.G;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        ftcVar.a(i3, z, false);
-        ftcVar.setAlpha(0.0f);
-        ftcVar.setOnBtnClickedListener(this.b.y);
-        addView(ftcVar, sye.a(53.5f, 53.5f, 1));
-        ftc ftcVar2 = this.b;
-        this.b = ftcVar;
-        ftcVar.animate().alpha(1.0f).setDuration(250L).start();
-        ftcVar2.animate().alpha(0.0f).setDuration(250L).setListener(new zi8((Object) this, (Object) ftcVar2, (byte) 24)).start();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.H, z ? 0.8f : 1.0f);
+        this.G = ofFloat;
+        ofFloat.addUpdateListener(new dtc(this, (byte) 0));
+        this.G.setDuration(150L);
+        this.G.start();
     }
 
-    public final void c(int i) {
-        this.b.a = new k79(R.raw.speaker_to_bt, i, i, true, null);
-        this.b.b = new k79(R.raw.speaker_to_bt, i, i, true, null);
-        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    public final void a(int i, boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null && valueAnimator.isRunning()) {
+            this.E.removeAllUpdateListeners();
+            this.E.cancel();
+            z2 = false;
+        }
+        int i2 = this.n;
+        if (z2) {
+            l79 l79Var = this.c;
+            ValueAnimator valueAnimator2 = this.E;
+            if (l79Var != null) {
+                if (valueAnimator2 != null) {
+                    valueAnimator2.removeAllUpdateListeners();
+                    this.E.cancel();
+                }
+                ValueAnimator ofInt = z ? ValueAnimator.ofInt(20, 100) : ValueAnimator.ofInt(100, 20);
+                this.E = ofInt;
+                ofInt.addUpdateListener(new dtc(this, (byte) 1));
+                this.E.setDuration(200L);
+                this.E.start();
+                if (i == 2) {
+                    this.c.J(0, false, false);
+                    this.c.start();
+                }
+            } else {
+                if (valueAnimator2 != null) {
+                    valueAnimator2.removeAllUpdateListeners();
+                    this.E.cancel();
+                }
+                ValueAnimator ofInt2 = ValueAnimator.ofInt(0, i2);
+                this.E = ofInt2;
+                if (z) {
+                    this.r = i2;
+                    ofInt2.addUpdateListener(new dtc(this, (byte) 2));
+                    this.E.addListener(new etc(this, (byte) 0));
+                    this.E.setDuration(200L);
+                    this.E.start();
+                    this.b.J(0, false, false);
+                    this.b.start();
+                } else {
+                    this.s = i2;
+                    ofInt2.addUpdateListener(new dtc(this, (byte) 3));
+                    this.E.setDuration(200L);
+                    this.E.addListener(new etc(this, (byte) 1));
+                    this.E.start();
+                }
+            }
+        } else if (z) {
+            this.s = i2;
+            this.r = 0;
+            this.x = 100;
+            if (i == 3 || i == 1) {
+                l79 l79Var2 = this.b;
+                l79Var2.J(l79Var2.e[0] - 1, false, false);
+            }
+        } else {
+            this.s = 0;
+            this.r = i2;
+            this.x = 20;
+        }
+        this.w = z;
+        invalidate();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0134  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0149  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x017e  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d(int i, boolean z, boolean z2) {
-        boolean z3;
-        String M0;
-        TextView textView;
-        int visibility;
-        TextView textView2;
-        if (this.c == i && z == this.b.w) {
-            if (getVisibility() != 0) {
-                setVisibility(0);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i;
+        canvas.save();
+        float f = this.H;
+        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float x = ((View) getParent()).getX() + getX();
+        float y = ((View) ((View) getParent()).getParent()).getY() + getY();
+        mpc mpcVar = this.F;
+        int i2 = mpcVar.g;
+        Paint paint = mpcVar.j;
+        rp rpVar = mpcVar.a;
+        float f2 = mpcVar.g;
+        float f3 = 1.12f * f2;
+        float f4 = (f3 - mpcVar.f) / 2.0f;
+        float f5 = (f3 - f2) / 2.0f;
+        float f6 = -x;
+        float f7 = f6 - f4;
+        float f8 = -y;
+        rpVar.l(f7, f8 - f5, (i2 * 1.12f) / ((Bitmap) rpVar.c).getHeight(), mpcVar.h);
+        mpcVar.c.j(f6, f8, mpcVar.f - x, mpcVar.g - y);
+        l79 l79Var = this.c;
+        Paint paint2 = this.e;
+        Paint paint3 = this.d;
+        int i3 = this.n;
+        if (l79Var != null) {
+            if (this.x > 20) {
+                Paint paint4 = this.f;
+                paint4.setAlpha((int) ((r1 * 35) / 100.0f));
+                paint2.setAlpha((int) ((this.x * es7.d4) / 100.0f));
+                canvas.drawCircle(width, height, i3, paint2);
+                this.c.m(canvas, paint3, false, 0L, 0);
+                this.c.m(canvas, paint4, false, 0L, 0);
                 return;
             }
+            float f9 = i3;
+            if (!mpcVar.i) {
+                paint = (Paint) rpVar.a;
+            }
+            canvas.drawCircle(width, height, f9, paint);
+            if (mpcVar.e) {
+                canvas.drawCircle(width, height, f9, (Paint) mpcVar.c.a);
+            }
+            this.c.draw(canvas);
             return;
         }
-        if (getVisibility() != 0) {
-            setVisibility(0);
+        if (this.b == null || this.a == null) {
+            return;
         }
-        int M = ol.M(53.5f);
-        int F = np8.F(i);
-        if (F != 0) {
-            if (F == 1) {
-                int i2 = this.c;
-                if (i2 == 5 || i2 == 4) {
-                    b(R.raw.camera_flip2, M, i, z);
-                    z3 = true;
-                } else if (i2 != 2) {
-                    this.b.c = new k79(R.raw.camera_flip2, M, M, true, null);
-                    ftc ftcVar = this.b;
-                    ftcVar.c.N(ftcVar);
-                }
-            } else if (F != 2) {
-                if (F == 3) {
-                    int i3 = this.c;
-                    if (i3 == 5) {
-                        ftc ftcVar2 = this.b;
-                        z3 = z == ftcVar2.w;
-                        k79 k79Var = z ? ftcVar2.b : ftcVar2.a;
-                        k79Var.N(ftcVar2);
-                        k79Var.u0 = new btc(this, M, (byte) 1);
-                        k79Var.start();
-                    } else if (i3 == 2) {
-                        b(R.raw.bt_to_speaker, M, i, z);
-                        z3 = true;
-                    } else if (i3 != 4) {
-                        a(M);
-                    }
-                } else if (F == 4) {
-                    int i4 = this.c;
-                    if (i4 == 4) {
-                        ftc ftcVar3 = this.b;
-                        z3 = z == ftcVar3.w;
-                        k79 k79Var2 = z ? ftcVar3.b : ftcVar3.a;
-                        k79Var2.N(ftcVar3);
-                        k79Var2.u0 = new btc(this, M, (byte) 0);
-                        k79Var2.start();
-                    } else if (i4 == 2) {
-                        b(R.raw.speaker_to_bt, M, i, z);
-                        z3 = true;
-                    } else if (i4 != 5) {
-                        c(M);
-                    }
-                }
-            } else if (this.c != 3) {
-                this.b.a = new k79(R.raw.video_stop, M, M, true, null);
-                this.b.b = new k79(R.raw.video_stop, M, M, true, null);
-                this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-                ftc ftcVar4 = this.b;
-                ftcVar4.b.N(ftcVar4);
+        int i4 = this.r;
+        boolean z = i4 == i3 && this.s == 0;
+        int i5 = this.s;
+        boolean z2 = i5 == i3 && i4 == 0;
+        if (i5 != i3 || i4 <= 0 || i4 == i3) {
+            i = i3;
+        } else {
+            canvas.drawCircle(width, height, i5, paint2);
+            canvas.drawCircle(width, height, this.r, paint3);
+            this.b.setAlpha(es7.d4);
+            i = i3;
+            this.b.m(canvas, paint3, false, 0L, 0);
+            this.b.setAlpha(35);
+            this.b.draw(canvas);
+            this.h.reset();
+            this.h.addCircle(width, height, this.r, Path.Direction.CW);
+            canvas.clipPath(this.h);
+            canvas.drawCircle(width, height, this.r, paint3);
+        }
+        if (z || this.r > 0) {
+            float f10 = this.r;
+            if (!mpcVar.i) {
+                paint = (Paint) rpVar.a;
             }
-            if (!z3) {
-                this.b.a(i, z, (this.c == 0 || z2) ? false : true);
+            canvas.drawCircle(width, height, f10, paint);
+            if (mpcVar.e) {
+                canvas.drawCircle(width, height, this.r, (Paint) mpcVar.c.a);
             }
-            int F2 = np8.F(i);
-            M0 = F2 == 0 ? F2 != 1 ? F2 != 2 ? F2 != 3 ? F2 != 4 ? "" : of6.M0(2131742877, null) : of6.M0(2131743141, null) : z ? of6.M0(2131742876, null) : of6.M0(2131742875, null) : of6.M0(2131743044, null) : z ? of6.M0(2131742868, null) : of6.M0(2131742931, null);
-            setContentDescription(M0);
-            textView = this.d;
-            visibility = textView.getVisibility();
-            textView2 = this.e;
-            if (visibility != 8 && textView2.getVisibility() == 8) {
-                textView.setVisibility(0);
-                textView.setText(M0);
-                textView2.setText(M0);
-            } else if (textView2.getText().equals(M0) || !textView.getText().equals(M0)) {
-                textView.animate().alpha(0.0f).translationY(-ol.M(4.0f)).setDuration(140L).setListener(new zi8(this, M0, (byte) 23)).start();
-                textView2.setText(M0);
-                textView2.setVisibility(0);
-                textView2.setAlpha(0.0f);
-                textView2.setTranslationY(ol.M(5.0f));
-                textView2.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setListener(new jfb(this, (byte) 25)).start();
-            }
-            this.c = i;
+            this.a.draw(canvas);
         }
-        if (this.c != 1) {
-            this.b.a = new k79(R.raw.call_mute, M, M, true, null);
-            this.b.b = new k79(R.raw.call_mute, M, M, true, null);
-            this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-            ftc ftcVar5 = this.b;
-            ftcVar5.b.N(ftcVar5);
+        if (z2 || (this.s > 0 && this.r == i)) {
+            this.h.reset();
+            this.h.addCircle(width, height, this.s, Path.Direction.CW);
+            canvas.clipPath(this.h);
+            canvas.drawCircle(width, height, this.s, paint2);
+            this.b.setAlpha(es7.d4);
+            this.b.m(canvas, paint3, false, 0L, 0);
+            this.b.setAlpha(35);
+            this.b.draw(canvas);
         }
-        z3 = false;
-        if (!z3) {
-        }
-        int F22 = np8.F(i);
-        if (F22 == 0) {
-        }
-        setContentDescription(M0);
-        textView = this.d;
-        visibility = textView.getVisibility();
-        textView2 = this.e;
-        if (visibility != 8) {
-        }
-        if (textView2.getText().equals(M0)) {
-        }
-        textView.animate().alpha(0.0f).translationY(-ol.M(4.0f)).setDuration(140L).setListener(new zi8(this, M0, (byte) 23)).start();
-        textView2.setText(M0);
-        textView2.setVisibility(0);
-        textView2.setAlpha(0.0f);
-        textView2.setTranslationY(ol.M(5.0f));
-        textView2.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setListener(new jfb(this, (byte) 25)).start();
-        this.c = i;
+        canvas.restore();
     }
 
-    public void setOnBtnClickedListener(etc etcVar) {
-        this.b.setOnBtnClickedListener(etcVar);
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ftc ftcVar;
+        int action = motionEvent.getAction();
+        if (action == 0) {
+            setPressedBtn(true);
+            this.I = motionEvent.getX();
+            this.J = motionEvent.getY();
+            return true;
+        }
+        boolean z = false;
+        if (action == 1) {
+            setPressedBtn(false);
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            float f = this.I;
+            float f2 = this.J;
+            float abs = Math.abs(f - x);
+            float abs2 = Math.abs(f2 - y);
+            if (abs <= pl.M(48.0f) && abs2 <= pl.M(48.0f)) {
+                int i = this.r;
+                int i2 = this.n;
+                boolean z2 = i == i2 && this.s == 0;
+                if (this.s == i2 && i == 0) {
+                    z = true;
+                }
+                if ((z2 || z) && (ftcVar = this.y) != null) {
+                    ftcVar.c(this);
+                }
+            }
+        } else if (action == 3) {
+            setPressedBtn(false);
+            return true;
+        }
+        return true;
+    }
+
+    public void setOnBtnClickedListener(ftc ftcVar) {
+        this.y = ftcVar;
     }
 }

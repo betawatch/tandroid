@@ -2,21 +2,21 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class s4e extends b43 {
-    public final ok7 b;
+public final class s4e extends c43 {
+    public final pk7 b;
 
-    public s4e(ok7 ok7Var) {
+    public s4e(pk7 pk7Var) {
         super((byte) 4);
-        this.b = ok7Var;
+        this.b = pk7Var;
     }
 
-    @Override // b43
+    @Override // c43
     public final Object a(Object obj) {
-        eq5 eq5Var = (eq5) obj;
+        gq5 gq5Var = (gq5) obj;
         Context b = this.b.b();
-        s35.b.getClass();
-        return new rne(eq5Var, l45.a(b) >= 204700000 ? new tuc(b, eq5Var) : new o41(b, eq5Var), tgf.c());
+        u35.b.getClass();
+        return new rne(gq5Var, n45.a(b) >= 204700000 ? new uuc(b, gq5Var) : new p41(b, gq5Var), tgf.c());
     }
 }

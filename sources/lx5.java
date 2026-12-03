@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class lx5 extends wh0 {
-    static {
-        hi6.a(lx5.class);
+public final class lx5 extends gz5 {
+    public final nu4 e;
+
+    public lx5(nu4 nu4Var) {
+        this.e = nu4Var;
     }
 
-    public static byte[] d(String str) {
-        byte[] bArr = new byte[4];
-        if (str != null) {
-            for (int i = 0; i < Math.min(4, str.length()); i++) {
-                bArr[i] = (byte) str.charAt(i);
-            }
-        }
-        return bArr;
+    @Override // gz5
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // gz5
+    public final void l(Throwable th) {
+        this.e.invoke(th);
     }
 }

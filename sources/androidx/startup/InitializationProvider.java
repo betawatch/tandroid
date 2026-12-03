@@ -9,7 +9,7 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.os.Trace;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class InitializationProvider extends ContentProvider {
     @Override // android.content.ContentProvider
@@ -31,12 +31,12 @@ public class InitializationProvider extends ContentProvider {
     public final boolean onCreate() {
         Context context = getContext();
         if (context == null) {
-            throw new pr2("Context cannot be null");
+            throw new qr2("Context cannot be null");
         }
         if (context.getApplicationContext() == null) {
             return true;
         }
-        n17 P = n17.P(context);
+        p17 P = p17.P(context);
         Context context2 = (Context) P.d;
         try {
             try {
@@ -44,7 +44,7 @@ public class InitializationProvider extends ContentProvider {
                 P.C(context2.getPackageManager().getProviderInfo(new ComponentName(context2.getPackageName(), InitializationProvider.class.getName()), 128).metaData);
                 return true;
             } catch (PackageManager.NameNotFoundException e) {
-                throw new pr2(e);
+                throw new qr2(e);
             }
         } finally {
             Trace.endSection();

@@ -1,43 +1,53 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.View;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class bpc extends epc {
-    public boolean a = false;
-    public int b = 0;
-    public final /* synthetic */ cpc c;
+public final class bpc {
+    public final WeakReference a;
 
-    public bpc(cpc cpcVar) {
-        this.c = cpcVar;
+    public bpc(View view) {
+        this.a = new WeakReference(view);
     }
 
-    @Override // epc, dpc
+    public final void a(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().alpha(f);
+        }
+    }
+
     public final void b() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        epc epcVar = (epc) this.c.e;
-        if (epcVar != null) {
-            epcVar.b();
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().cancel();
         }
     }
 
-    @Override // dpc
-    public final void c() {
-        int i = this.b + 1;
-        this.b = i;
-        cpc cpcVar = this.c;
-        if (i == ((ArrayList) cpcVar.c).size()) {
-            epc epcVar = (epc) cpcVar.e;
+    public final void c(long j) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().setDuration(j);
+        }
+    }
+
+    public final void d(epc epcVar) {
+        View view = (View) this.a.get();
+        if (view != null) {
             if (epcVar != null) {
-                epcVar.c();
+                view.animate().setListener(new aj8((Object) epcVar, view, (byte) 21));
+            } else {
+                view.animate().setListener(null);
             }
-            this.b = 0;
-            this.a = false;
-            cpcVar.b = false;
+        }
+    }
+
+    public final void e(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().translationY(f);
         }
     }
 }

@@ -6,7 +6,7 @@ import com.google.android.gms.tasks.Task;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class zpf {
     public static epd k;
@@ -14,7 +14,7 @@ public final class zpf {
     public final String a;
     public final String b;
     public final upf c;
-    public final zoa d;
+    public final apa d;
     public final Task e;
     public final Task f;
     public final String g;
@@ -29,20 +29,20 @@ public final class zpf {
         l = new wpd(objArr);
     }
 
-    public zpf(Context context, zoa zoaVar, upf upfVar) {
+    public zpf(Context context, apa apaVar, upf upfVar) {
         this.a = context.getPackageName();
-        this.b = xo2.a(context);
-        this.d = zoaVar;
+        this.b = yo2.a(context);
+        this.d = apaVar;
         this.c = upfVar;
         jqf.T();
         this.g = "subject-segmentation";
-        hf9.I0();
-        this.e = hf9.O0(new xk7(this, (byte) 9));
-        hf9.I0();
-        zoaVar.getClass();
-        this.f = hf9.O0(new q8f(zoaVar, (byte) 4));
+        if9.I0();
+        this.e = if9.O0(new yk7(this, (byte) 9));
+        if9.I0();
+        apaVar.getClass();
+        this.f = if9.O0(new q8f(apaVar, (byte) 4));
         wpd wpdVar = l;
-        this.h = wpdVar.containsKey("subject-segmentation") ? xu3.d(context, (String) wpdVar.get("subject-segmentation"), false) : -1;
+        this.h = wpdVar.containsKey("subject-segmentation") ? yu3.d(context, (String) wpdVar.get("subject-segmentation"), false) : -1;
     }
 
     public static long a(ArrayList arrayList, double d) {
@@ -53,7 +53,7 @@ public final class zpf {
         long elapsedRealtime = SystemClock.elapsedRealtime();
         if (d(xgfVar, elapsedRealtime)) {
             this.i.put(xgfVar, Long.valueOf(elapsedRealtime));
-            ttb.c(1, new de1(this, xpfVar.zza(), xgfVar, c(), (byte) 5));
+            zzb.c(1, new ee1(this, xpfVar.zza(), xgfVar, c(), (byte) 5));
         }
     }
 
@@ -62,7 +62,7 @@ public final class zpf {
         if (task.isSuccessful()) {
             return (String) task.getResult();
         }
-        return r66.c.a(this.g);
+        return t66.c.a(this.g);
     }
 
     public final boolean d(xgf xgfVar, long j) {

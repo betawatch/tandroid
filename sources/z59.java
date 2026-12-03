@@ -1,82 +1,121 @@
 // default package
 
-import android.util.Log;
+import java.io.Closeable;
 import java.io.File;
 import java.io.IOException;
-import java.nio.charset.Charset;
+import java.io.RandomAccessFile;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class z59 implements ve4 {
-    public static final Charset c = Charset.forName("UTF-8");
-    public final File a;
-    public y59 b;
+public final class z59 implements Closeable {
+    public static final Logger h = Logger.getLogger(z59.class.getName());
+    public final RandomAccessFile a;
+    public final int b;
+    public final int c;
+    public final w59 d;
+    public final w59 e;
+    public final byte[] f = new byte[16];
 
     public z59(File file) {
-        this.a = file;
-    }
-
-    @Override // ve4
-    public final void a() {
-        yo2.b(this.b, "There was a problem closing the Crashlytics log file.");
-        this.b = null;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0070  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x007d  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0085 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0072  */
-    @Override // ve4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String b() {
-        ag0 ag0Var;
-        byte[] bArr;
-        File file = this.a;
-        if (file.exists()) {
-            if (this.b == null) {
-                try {
-                    this.b = new y59(file);
-                } catch (IOException e) {
-                    Log.e("FirebaseCrashlytics", "Could not open log file: " + file, e);
+        if (!file.exists()) {
+            File file2 = new File(file.getPath() + ".tmp");
+            RandomAccessFile randomAccessFile = new RandomAccessFile(file2, "rwd");
+            try {
+                randomAccessFile.setLength(4096L);
+                randomAccessFile.seek(0L);
+                byte[] bArr = new byte[16];
+                int[] iArr = {TLObject.FLAG_12, 0, 0, 0};
+                int i = 0;
+                for (int i2 = 0; i2 < 4; i2++) {
+                    int i3 = iArr[i2];
+                    bArr[i] = (byte) (i3 >> 24);
+                    bArr[i + 1] = (byte) (i3 >> 16);
+                    bArr[i + 2] = (byte) (i3 >> 8);
+                    bArr[i + 3] = (byte) i3;
+                    i += 4;
                 }
-            }
-            y59 y59Var = this.b;
-            if (y59Var != null) {
-                int[] iArr = {0};
-                int i = 16;
-                if (y59Var.c != 0) {
-                    v59 v59Var = y59Var.e;
-                    int i2 = v59Var.b;
-                    int i3 = y59Var.d.b;
-                    int i4 = v59Var.c;
-                    i = i2 >= i3 ? 16 + (i2 - i3) + 4 + i4 : (((i2 + 4) + i4) + y59Var.b) - i3;
+                randomAccessFile.write(bArr);
+                randomAccessFile.close();
+                if (!file2.renameTo(file)) {
+                    yt3.e("Rename failed!");
+                    throw null;
                 }
-                byte[] bArr2 = new byte[i];
-                try {
-                    y59Var.a(new dm4(bArr2, iArr, (byte) 20));
-                } catch (IOException e2) {
-                    Log.e("FirebaseCrashlytics", "A problem occurred while reading the Crashlytics log file.", e2);
-                }
-                ag0Var = new ag0(iArr[0], bArr2);
-                if (ag0Var != null) {
-                    bArr = null;
-                } else {
-                    int i5 = ag0Var.b;
-                    bArr = new byte[i5];
-                    System.arraycopy(ag0Var.a, 0, bArr, 0, i5);
-                }
-                if (bArr == null) {
-                    return new String(bArr, c);
-                }
-                return null;
+            } catch (Throwable th) {
+                randomAccessFile.close();
+                throw th;
             }
         }
-        ag0Var = null;
-        if (ag0Var != null) {
+        RandomAccessFile randomAccessFile2 = new RandomAccessFile(file, "rwd");
+        this.a = randomAccessFile2;
+        randomAccessFile2.seek(0L);
+        byte[] bArr2 = this.f;
+        randomAccessFile2.readFully(bArr2);
+        int c = c(0, bArr2);
+        this.b = c;
+        if (c <= randomAccessFile2.length()) {
+            this.c = c(4, bArr2);
+            int c2 = c(8, bArr2);
+            int c3 = c(12, bArr2);
+            this.d = b(c2);
+            this.e = b(c3);
+            return;
         }
-        if (bArr == null) {
+        throw new IOException("File is truncated. Expected length: " + this.b + ", Actual length: " + randomAccessFile2.length());
+    }
+
+    public static int c(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) + ((bArr[i + 1] & 255) << 16) + ((bArr[i + 2] & 255) << 8) + (bArr[i + 3] & 255);
+    }
+
+    public final synchronized void a(y59 y59Var) {
+        int i = this.d.b;
+        for (int i2 = 0; i2 < this.c; i2++) {
+            w59 b = b(i);
+            y59Var.a(new x59(this, b), b.c);
+            i = d(b.b + 4 + b.c);
         }
+    }
+
+    public final w59 b(int i) {
+        if (i == 0) {
+            return w59.d;
+        }
+        RandomAccessFile randomAccessFile = this.a;
+        randomAccessFile.seek(i);
+        return new w59(i, randomAccessFile.readInt(), (byte) 0);
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final synchronized void close() {
+        this.a.close();
+    }
+
+    public final int d(int i) {
+        int i2 = this.b;
+        return i < i2 ? i : (i + 16) - i2;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(z59.class.getSimpleName());
+        sb.append("[fileLength=");
+        sb.append(this.b);
+        sb.append(", size=");
+        sb.append(this.c);
+        sb.append(", first=");
+        sb.append(this.d);
+        sb.append(", last=");
+        sb.append(this.e);
+        sb.append(", element lengths=[");
+        try {
+            a(new m41((Object) sb, (byte) 10));
+        } catch (IOException e) {
+            h.log(Level.WARNING, "read error", (Throwable) e);
+        }
+        sb.append("]]");
+        return sb.toString();
     }
 }

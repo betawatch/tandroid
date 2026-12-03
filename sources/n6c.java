@@ -1,128 +1,60 @@
 // default package
 
 import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.firebase.messaging.FirebaseMessaging;
-import java.io.IOException;
-import java.util.ArrayDeque;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Callable;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class n6c {
-    public final Context a;
-    public final yj7 b;
-    public final xs9 c;
-    public final ScheduledThreadPoolExecutor e;
-    public final l6c g;
-    public final bt d = new bt(0);
-    public boolean f = false;
+public final /* synthetic */ class n6c implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    public n6c(yj7 yj7Var, l6c l6cVar, xs9 xs9Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.b = yj7Var;
-        this.g = l6cVar;
-        this.c = xs9Var;
-        this.a = context;
-        this.e = scheduledThreadPoolExecutor;
+    public /* synthetic */ n6c(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+        this.g = obj6;
     }
 
-    public static boolean a() {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            return true;
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        m6c m6cVar;
+        Void lambda$emulateSendNFT$23;
+        switch (this.a) {
+            case 0:
+                Context context = (Context) this.b;
+                ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = (ScheduledThreadPoolExecutor) this.c;
+                zj7 zj7Var = (zj7) this.d;
+                cl4 cl4Var = (cl4) this.e;
+                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.f;
+                ll4 ll4Var = (ll4) this.g;
+                synchronized (m6c.class) {
+                    WeakReference weakReference = m6c.d;
+                    m6cVar = weakReference != null ? (m6c) weakReference.get() : null;
+                    if (m6cVar == null) {
+                        m6c m6cVar2 = new m6c(context.getSharedPreferences("com.google.android.gms.appid", 0), scheduledThreadPoolExecutor);
+                        m6cVar2.b();
+                        m6c.d = new WeakReference(m6cVar2);
+                        m6cVar = m6cVar2;
+                    }
+                }
+                return new o6c(zj7Var, m6cVar, new ys9(cl4Var, firebaseMessaging, ll4Var), context, scheduledThreadPoolExecutor);
+            default:
+                lambda$emulateSendNFT$23 = ((WalletEngine2) this.b).lambda$emulateSendNFT$23((AtomicBoolean) this.c, (String) this.d, (String) this.e, (String) this.f, (jic) this.g);
+                return lambda$emulateSendNFT$23;
         }
-        return Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3);
-    }
-
-    public final void b(x3c x3cVar) {
-        synchronized (this.d) {
-            String str = x3cVar.c;
-            if (this.d.containsKey(str)) {
-                ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
-                if (taskCompletionSource != null) {
-                    taskCompletionSource.setResult(null);
-                }
-                if (arrayDeque.isEmpty()) {
-                    this.d.remove(str);
-                }
-            }
-        }
-    }
-
-    public final synchronized void c(boolean z) {
-        this.f = z;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00ce A[Catch: IOException -> 0x00ec, TRY_LEAVE, TryCatch #1 {IOException -> 0x00ec, blocks: (B:8:0x0026, B:12:0x0036, B:14:0x003e, B:16:0x006c, B:20:0x00c8, B:22:0x00ce, B:25:0x007f, B:27:0x0087, B:29:0x00b5), top: B:7:0x0026 }] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00e2 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d() {
-        x3c a;
-        while (true) {
-            synchronized (this) {
-                a = this.g.a();
-                if (a == null) {
-                    break;
-                }
-            }
-            xs9 xs9Var = this.c;
-            try {
-                String str = a.b;
-                String str2 = a.a;
-                int hashCode = str.hashCode();
-                if (hashCode != 83) {
-                    if (hashCode == 85 && str.equals("U")) {
-                        jl4 jl4Var = (jl4) ((kl4) xs9Var.b);
-                        String str3 = ((wa0) xs9.i(jl4Var.f())).a;
-                        ((FirebaseMessaging) xs9Var.d).a();
-                        xs9Var.x(str2, str3, (String) xs9.i(jl4Var.e()), "unsubscribe");
-                        if (a()) {
-                            Log.d("FirebaseMessaging", "Unsubscribe from topic: " + str2 + " succeeded.");
-                        }
-                    }
-                    if (!a()) {
-                        Log.d("FirebaseMessaging", "Unknown topic operation" + a + ".");
-                    }
-                } else {
-                    if (str.equals("S")) {
-                        jl4 jl4Var2 = (jl4) ((kl4) xs9Var.b);
-                        String str4 = ((wa0) xs9.i(jl4Var2.f())).a;
-                        ((FirebaseMessaging) xs9Var.d).a();
-                        xs9Var.x(str2, str4, (String) xs9.i(jl4Var2.e()), "subscribe");
-                        if (a()) {
-                            Log.d("FirebaseMessaging", "Subscribe to topic: " + str2 + " succeeded.");
-                        }
-                    }
-                    if (!a()) {
-                    }
-                }
-                this.g.c(a);
-                b(a);
-            } catch (IOException e) {
-                if (!"SERVICE_NOT_AVAILABLE".equals(e.getMessage()) && !"INTERNAL_SERVER_ERROR".equals(e.getMessage())) {
-                    if (e.getMessage() != null) {
-                        throw e;
-                    }
-                    Log.e("FirebaseMessaging", "Topic operation failed without exception message. Will retry Topic operation.");
-                    return false;
-                }
-                Log.e("FirebaseMessaging", "Topic operation failed: " + e.getMessage() + ". Will retry Topic operation.");
-                return false;
-            }
-        }
-        if (a()) {
-            Log.d("FirebaseMessaging", "topic sync succeeded");
-        }
-        return true;
-    }
-
-    public final void e(long j) {
-        this.e.schedule(new p6c(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
-        c(true);
     }
 }

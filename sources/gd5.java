@@ -1,54 +1,54 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class gd5 extends rpe {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ jd5 c;
+public final class gd5 implements ta4 {
+    public final ua4 a;
+    public final ua4 b;
+    public final dn0 c;
+    public final dn0 d;
+    public final nsc e;
+    public final sc5 f;
+    public boolean h;
 
-    public gd5(jd5 jd5Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.c = jd5Var;
-        this.a = arrayList;
-        this.b = arrayList2;
+    public gd5(nsc nscVar, sc5 sc5Var) {
+        k63 k63Var = k63.h;
+        this.a = new ua4(1, this, k63Var, 350L);
+        this.b = new ua4(2, this, k63Var, 350L);
+        this.c = new dn0(0, this, k63Var, 350L, true);
+        this.d = new dn0(3, this, k63Var, 350L, true);
+        this.h = true;
+        this.e = nscVar;
+        this.f = sc5Var;
     }
 
-    @Override // rpe
-    public final boolean a(int i, int i2) {
-        return true;
-    }
-
-    @Override // rpe
-    public final boolean b(int i, int i2) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        jd5 jd5Var = this.c;
-        if (i < size && i2 < jd5Var.e.size()) {
-            return ((me2) arrayList.get(i)).equals(jd5Var.e.get(i2));
+    @Override // ta4
+    public final void D(int i, float f, float f2, ua4 ua4Var) {
+        nsc nscVar = this.e;
+        if (i == 1) {
+            nscVar.setTranslationX(this.a.f);
         }
-        int size2 = i - arrayList.size();
-        ArrayList arrayList2 = jd5Var.e;
-        ArrayList arrayList3 = jd5Var.e;
-        ArrayList arrayList4 = jd5Var.f;
-        int size3 = i2 - arrayList2.size();
-        ArrayList arrayList5 = this.b;
-        if (size3 < 0 || size3 >= arrayList4.size() || size2 < 0 || size2 >= arrayList5.size()) {
-            return s87.B1((i < arrayList.size() ? ((me2) arrayList.get(i)).a : (TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == s87.B1((i2 < arrayList3.size() ? ((me2) arrayList3.get(i2)).a : (TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
+        if (i == 2) {
+            nscVar.setTranslationY(this.b.f);
         }
-        return s87.B1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == s87.B1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
+        dn0 dn0Var = this.d;
+        dn0 dn0Var2 = this.c;
+        if (i == 0) {
+            nscVar.setAlpha(pl.T1(0.5f, 1.0f, dn0Var.e) * dn0Var2.e);
+            nscVar.setScaleX(pl.T1(0.3f, 1.0f, f));
+            nscVar.setScaleY(pl.T1(0.3f, 1.0f, f));
+            nscVar.setVisibility(f > 0.0f ? 0 : 8);
+        }
+        if (i == 3) {
+            nscVar.setAlpha(pl.T1(0.5f, 1.0f, dn0Var.e) * dn0Var2.e);
+        }
+        sc5 sc5Var = this.f;
+        if (sc5Var != null) {
+            sc5Var.run();
+        }
     }
 
-    @Override // rpe
-    public final int c() {
-        jd5 jd5Var = this.c;
-        return jd5Var.f.size() + jd5Var.e.size();
-    }
-
-    @Override // rpe
-    public final int d() {
-        return this.b.size() + this.a.size();
+    @Override // ta4
+    public final void G(float f, int i) {
     }
 }

@@ -3,7 +3,7 @@
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class vgd extends lad {
     public final /* synthetic */ byte b;
@@ -26,17 +26,17 @@ public final class vgd extends lad {
     }
 
     @Override // lad
-    public final void R(Status status, t68 t68Var) {
+    public final void R(Status status, u68 u68Var) {
         switch (this.b) {
             case 0:
-                int i = k80.b;
+                int i = l80.b;
                 boolean b = status.b();
                 TaskCompletionSource taskCompletionSource = this.c;
                 if (!b) {
                     taskCompletionSource.setException(qxd.a(status));
                     break;
                 } else {
-                    taskCompletionSource.setResult(t68Var);
+                    taskCompletionSource.setResult(u68Var);
                     break;
                 }
         }

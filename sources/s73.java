@@ -1,22 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class s73 implements cm4 {
-    public iu5 a;
-    public iu5 b;
-    public c29 c;
-    public c29 d;
-    public iu5 e;
-    public c29 f;
-    public iu5 g;
-    public c29 h;
-    public iu5 i;
-    public c29 j;
-    public c29 k;
-    public c29 l;
-    public c29 m;
-    public c29 n;
-    public c29 o;
-    public c29 p;
+public final class s73 {
+    public final t59 a;
+    public final boolean b;
+
+    public s73(t59 t59Var, boolean z) {
+        this.a = t59Var;
+        this.b = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof s73) {
+            s73 s73Var = (s73) obj;
+            if (s73Var.a.equals(this.a) && s73Var.b == this.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
+    }
 }

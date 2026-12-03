@@ -1,30 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.UUID;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lt3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nt3 b;
-    public final /* synthetic */ ot3 c;
+public interface lt3 {
+    UUID a();
 
-    public /* synthetic */ lt3(nt3 nt3Var, ot3 ot3Var, byte b) {
-        this.a = b;
-        this.b = nt3Var;
-        this.c = ot3Var;
-    }
+    boolean b();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ot3 ot3Var = this.c;
-        nt3 nt3Var = this.b;
-        switch (b) {
-            case 0:
-                ot3Var.I(nt3Var.a, nt3Var.b);
-                break;
-            default:
-                ot3Var.y(nt3Var.a, nt3Var.b);
-                break;
-        }
-    }
+    void c(ot3 ot3Var);
+
+    void d(ot3 ot3Var);
+
+    int e();
+
+    boolean f(String str);
+
+    kt3 g();
+
+    hu4 h();
 }

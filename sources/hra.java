@@ -1,186 +1,231 @@
 // default package
 
 import android.content.Context;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class hra extends r7 {
-    public final gra C0;
-    public boolean D0;
-    public n7 E0;
-    public boolean F0;
-    public boolean G0;
+public final class hra extends LinearLayout {
+    public final bra a;
+    public final boolean b;
+    public final HashMap c;
+    public final ArrayList d;
+    public final ab6 e;
+    public boolean f;
 
-    public hra(Context context, gra graVar, int i, int i2, boolean z, rtb rtbVar) {
-        super(context, null, i, i2, z, rtbVar);
-        this.F0 = true;
-        this.G0 = true;
-        this.C0 = graVar;
-        setDelegate(new era(graVar));
+    public hra(Context context, bra braVar, boolean z) {
+        super(context);
+        this.c = new HashMap();
+        this.d = new ArrayList();
+        this.e = new ab6(new fra(this), k63.h, 380L);
+        this.f = true;
+        this.a = braVar;
+        this.b = z;
+        setOrientation(0);
+        setGravity(21);
     }
 
-    @Override // r7
-    public final void F() {
-        n7 n7Var = this.E0;
-        if (n7Var != null) {
-            n7Var.k(getSearchField());
+    public static int e(View view) {
+        int measuredWidth;
+        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) view.getLayoutParams();
+        if (view.getMeasuredWidth() > 0 || (measuredWidth = layoutParams.width) <= 0) {
+            measuredWidth = view.getMeasuredWidth();
         }
+        return measuredWidth + layoutParams.leftMargin + layoutParams.rightMargin;
     }
 
-    @Override // r7
-    public final void G(boolean z) {
-        this.C0.a.V(z, true);
-    }
-
-    @Override // r7
-    public final r7 K(n7 n7Var) {
-        this.E0 = n7Var;
-        return this;
-    }
-
-    @Override // r7
-    public final r7 M() {
-        N();
-        return this;
-    }
-
-    @Override // r7
-    public final r7 N() {
-        this.D0 = true;
-        this.C0.a.setSearchItem(this);
-        return this;
-    }
-
-    @Override // r7
-    public final void P(CharSequence charSequence, boolean z) {
-        this.C0.a.setSearchFieldText(charSequence);
-    }
-
-    @Override // r7
-    public final boolean T(boolean z) {
-        ara araVar = this.C0.a;
-        if (!araVar.N) {
-            return araVar.V(z, true);
+    public static boolean g(View view) {
+        if (view.getVisibility() != 8) {
+            return !(view instanceof ira) || ((ira) view).F0;
         }
-        araVar.w(z);
         return false;
     }
 
-    public final void X() {
-        if (this.F0) {
-            return;
-        }
-        super.setVisibility(8);
+    public final ira a(int i, int i2) {
+        return b(i, i2, null, null, pl.M(48.0f), null);
     }
 
-    public final void Y(boolean z, boolean z2) {
-        boolean z3 = this.F0;
-        gra graVar = this.C0;
-        if (z3 == z) {
-            if (!z && !z2 && getVisibility() != 8) {
-                super.setVisibility(8);
-                graVar.f = true;
-                graVar.requestLayout();
-                return;
-            } else {
-                if (!z || getVisibility() == 0) {
-                    return;
-                }
-                super.setVisibility(0);
-                return;
+    public final ira b(int i, int i2, String str, Drawable drawable, int i3, String str2) {
+        LinearLayout.LayoutParams layoutParams;
+        Context context = getContext();
+        bra braVar = this.a;
+        boolean z = this.b;
+        ira iraVar = new ira(context, this, z ? braVar.u0 : braVar.t0, z ? braVar.s0 : braVar.r0, str != null, braVar.a);
+        iraVar.setTag(Integer.valueOf(i));
+        if (str != null) {
+            iraVar.F.setText(str);
+            if (i3 == 0) {
+                i3 = -2;
             }
-        }
-        this.F0 = z;
-        if (z) {
-            setEnabled(this.G0);
-            super.setVisibility(0);
+            layoutParams = new LinearLayout.LayoutParams(i3, -1);
+            int M = pl.M(6.0f);
+            layoutParams.rightMargin = M;
+            layoutParams.leftMargin = M;
         } else {
-            this.G0 = isEnabled();
-            setEnabled(false);
-            if (!z2 || !isLaidOut() || !graVar.isLaidOut()) {
-                super.setVisibility(8);
+            boolean z2 = drawable instanceof l79;
+            o79 o79Var = iraVar.y;
+            if (z2) {
+                o79Var.setAnimation((l79) drawable);
+            } else if (drawable != null) {
+                o79Var.setImageDrawable(drawable);
+            } else if (i2 != 0) {
+                o79Var.setImageResource(i2);
+            }
+            layoutParams = new LinearLayout.LayoutParams(i3, -1);
+            int i4 = -pl.M(5.0f);
+            layoutParams.rightMargin = i4;
+            layoutParams.leftMargin = i4;
+        }
+        addView(iraVar, -1, layoutParams);
+        iraVar.setOnClickListener(new ie((Object) this, (Object) iraVar, i, (byte) 17));
+        if (str2 != null) {
+            iraVar.setContentDescription(str2);
+        }
+        return iraVar;
+    }
+
+    public final void c(int i, int i2, int i3, String str) {
+        b(i, i2, null, null, i3, str);
+    }
+
+    public final void d() {
+        int i;
+        Iterator it = this.c.values().iterator();
+        while (true) {
+            i = 0;
+            if (!it.hasNext()) {
+                break;
+            } else {
+                ((gra) it.next()).b = false;
             }
         }
-        if (!z2 || !graVar.a.O()) {
-            graVar.f = true;
+        float width = getWidth() - getPaddingRight();
+        ab6 ab6Var = this.e;
+        float f = ab6Var.d.f.a;
+        float min = Math.min(1.0f, getPillWidth() / pl.M(46.0f));
+        ArrayList arrayList = ab6Var.b;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            xa6 xa6Var = (xa6) obj;
+            gra graVar = (gra) xa6Var.a;
+            View view = graVar.a;
+            LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) view.getLayoutParams();
+            RectF b = xa6Var.b();
+            graVar.b = true;
+            view.setTranslationX((((width - Math.max(f, b.right)) + b.left) + layoutParams.leftMargin) - view.getLeft());
+            graVar.c(xa6Var.c(), min);
         }
-        graVar.requestLayout();
     }
 
-    public gra getParentMenu() {
-        return this.C0;
-    }
-
-    @Override // r7
-    public EditTextBoldCursor getSearchField() {
-        return this.C0.a.getSearchField();
-    }
-
-    public n7 getSearchListener() {
-        return this.E0;
-    }
-
-    @Override // r7
-    public jra getSubMenuOverlay() {
-        return this.C0.a.getMenuOverlay();
-    }
-
-    @Override // r7
-    public l67 getSubMenuOverlayHost() {
-        return this.C0.a;
-    }
-
-    @Override // r7
-    public final boolean j() {
-        gra graVar = this.C0;
-        return !graVar.b || graVar.a.N();
-    }
-
-    @Override // r7
-    public final void o() {
-        this.C0.a.setSearchFieldText("");
-    }
-
-    @Override // r7
-    public void setSearchFieldCaption(CharSequence charSequence) {
-        this.C0.a.setSearchFieldCaption(charSequence);
-    }
-
-    @Override // r7
-    public void setSearchFieldHint(CharSequence charSequence) {
-        this.C0.a.setSearchFieldHint(charSequence);
-        setContentDescription(charSequence);
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        gra graVar = this.C0;
-        if (graVar == null || i == 4) {
-            super.setVisibility(i);
-            return;
+    public final void f() {
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof r7) {
+                ((r7) childAt).p();
+            }
         }
-        boolean z = false;
-        boolean z2 = i == 0;
-        ara araVar = graVar.a;
-        if (graVar.isLaidOut() && araVar.O() && (!graVar.b || (araVar.N() && araVar.getActionModeFactor() > 0.0f))) {
-            z = true;
+    }
+
+    public float getPillWidth() {
+        za6 za6Var = this.e.d;
+        return (pl.M(8.0f) * za6Var.c.a) + za6Var.f.a;
+    }
+
+    public float getTargetPillWidth() {
+        int childCount = getChildCount();
+        float f = 0.0f;
+        for (int i = 0; i < childCount; i++) {
+            if (g(getChildAt(i))) {
+                f += e(r4);
+            }
         }
-        Y(z2, z);
+        if (f > 0.0f) {
+            return f + pl.M(8.0f);
+        }
+        return 0.0f;
     }
 
-    @Override // r7
-    public final boolean v() {
-        return this.D0;
+    public final void h() {
+        int i;
+        bra braVar = this.a;
+        boolean z = this.b;
+        int i2 = z ? braVar.s0 : braVar.r0;
+        int i3 = z ? braVar.u0 : braVar.t0;
+        int childCount = getChildCount();
+        for (int i4 = 0; i4 < childCount; i4++) {
+            View childAt = getChildAt(i4);
+            if (childAt instanceof r7) {
+                r7 r7Var = (r7) childAt;
+                TextView textView = r7Var.F;
+                r7Var.setIconColor(i2);
+                if (textView != null) {
+                    textView.setTextColor(i2);
+                    i = 5;
+                } else {
+                    i = 1;
+                }
+                r7Var.setBackground(wtb.f0(i3, i, -1));
+            }
+        }
     }
 
-    @Override // r7
-    public final boolean w() {
-        return this.C0.a.N;
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        HashMap hashMap;
+        super.onLayout(z, i, i2, i3, i4);
+        ArrayList arrayList = this.d;
+        arrayList.clear();
+        int childCount = getChildCount();
+        int i5 = 0;
+        while (true) {
+            hashMap = this.c;
+            if (i5 >= childCount) {
+                break;
+            }
+            View childAt = getChildAt(i5);
+            gra graVar = (gra) hashMap.get(childAt);
+            if (graVar != null && g(childAt)) {
+                arrayList.add(graVar);
+            }
+            i5++;
+        }
+        this.e.m(arrayList, !this.f && isLaidOut());
+        this.f = false;
+        d();
+        int childCount2 = getChildCount();
+        for (int i6 = 0; i6 < childCount2; i6++) {
+            View childAt2 = getChildAt(i6);
+            gra graVar2 = (gra) hashMap.get(childAt2);
+            if (graVar2 != null && !graVar2.b && childAt2.getVisibility() != 8 && !g(childAt2)) {
+                if (childAt2 instanceof ira) {
+                    ((ira) childAt2).X();
+                } else {
+                    childAt2.setVisibility(8);
+                }
+            }
+        }
+        this.a.invalidate();
     }
 
-    @Override // r7
-    public final boolean x() {
-        return this.C0.a.N;
+    @Override // android.view.ViewGroup
+    public final void onViewAdded(View view) {
+        super.onViewAdded(view);
+        this.c.put(view, new gra(view));
+    }
+
+    @Override // android.view.ViewGroup
+    public final void onViewRemoved(View view) {
+        super.onViewRemoved(view);
+        this.c.remove(view);
     }
 }

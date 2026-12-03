@@ -3,9 +3,9 @@
 import android.app.Activity;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class zvb extends yja {
+public final class zvb extends zja {
     public final /* synthetic */ bwb Q2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -14,15 +14,15 @@ public final class zvb extends yja {
         this.Q2 = bwbVar;
     }
 
-    @Override // yja
-    public final void G0(zl6 zl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+    @Override // zja
+    public final void G0(bm6 bm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
         if (z) {
-            int m = zl6Var.m();
+            int m = bm6Var.m();
             mwb mwbVar = this.Q2.a;
             if (m == 1) {
-                mwbVar.n0.m(((TLRPC.Dialog) zl6Var.n(0)).id, Integer.valueOf(i), 61);
+                mwbVar.n0.m(((TLRPC.Dialog) bm6Var.n(0)).id, Integer.valueOf(i), 61);
             } else {
-                mwbVar.n0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(zl6Var.m()), null, null);
+                mwbVar.n0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(bm6Var.m()), null, null);
             }
         }
     }

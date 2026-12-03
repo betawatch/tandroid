@@ -1,171 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewParent;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class nr4 implements gl8 {
-    public final gl8 a;
+public final class nr4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ or4 b;
 
-    public nr4(tl8 tl8Var, gl8 gl8Var) {
-        this.a = gl8Var;
+    public /* synthetic */ nr4(or4 or4Var, byte b) {
+        this.a = b;
+        this.b = or4Var;
     }
 
-    @Override // gl8
-    public final void A(int i, hl8 hl8Var, hl8 hl8Var2) {
-        this.a.A(i, hl8Var, hl8Var2);
-    }
-
-    @Override // gl8
-    public final void B(jx6 jx6Var) {
-        this.a.B(jx6Var);
-    }
-
-    @Override // gl8
-    public final void C(jx6 jx6Var) {
-        this.a.C(jx6Var);
-    }
-
-    @Override // gl8
-    public final void D(wxb wxbVar, int i) {
-        this.a.D(wxbVar, i);
-    }
-
-    @Override // gl8
-    public final void E(f84 f84Var) {
-        this.a.E(f84Var);
-    }
-
-    @Override // gl8
-    public final void F(f84 f84Var) {
-        this.a.F(f84Var);
-    }
-
-    @Override // gl8
-    public final void G(se9 se9Var) {
-        this.a.G(se9Var);
-    }
-
-    @Override // gl8
-    public final void H(int i, boolean z) {
-        this.a.H(i, z);
-    }
-
-    @Override // gl8
-    public final void J(tk8 tk8Var) {
-        this.a.J(tk8Var);
-    }
-
-    @Override // gl8
-    public final void K(el8 el8Var) {
-        this.a.K(el8Var);
-    }
-
-    @Override // gl8
-    public final void L(zj7 zj7Var) {
-        this.a.L(zj7Var);
-    }
-
-    @Override // gl8
-    public final void M(int i, int i2) {
-        this.a.M(i, i2);
-    }
-
-    @Override // gl8
-    public final void P(boolean z) {
-        this.a.P(z);
-    }
-
-    @Override // gl8
-    public final void a(hmc hmcVar) {
-        this.a.a(hmcVar);
-    }
-
-    @Override // gl8
-    public final void b(int i) {
-        this.a.b(i);
-    }
-
-    @Override // gl8
-    public final void c(fl8 fl8Var) {
-        this.a.c(fl8Var);
-    }
-
-    @Override // gl8
-    public final void d(boolean z) {
-        this.a.o(z);
-    }
-
-    @Override // gl8
-    public final void e(int i) {
-        this.a.e(i);
-    }
-
-    @Override // gl8
-    public final void f(int i) {
-        this.a.f(i);
-    }
-
-    @Override // gl8
-    public final void g(int i) {
-        this.a.g(i);
-    }
-
-    @Override // gl8
-    public final void i(boolean z) {
-        this.a.i(z);
-    }
-
-    @Override // gl8
-    public final void l(n00 n00Var) {
-        this.a.l(n00Var);
-    }
-
-    @Override // gl8
-    public final void m(z7c z7cVar) {
-        this.a.m(z7cVar);
-    }
-
-    @Override // gl8
-    public final void o(boolean z) {
-        this.a.o(z);
-    }
-
-    @Override // gl8
-    public final void onRenderedFirstFrame() {
-        this.a.onRenderedFirstFrame();
-    }
-
-    @Override // gl8
-    public final void p(int i, boolean z) {
-        this.a.p(i, z);
-    }
-
-    @Override // gl8
-    public final void q(float f) {
-        this.a.q(f);
-    }
-
-    @Override // gl8
-    public final void r(int i, bx6 bx6Var) {
-        this.a.r(i, bx6Var);
-    }
-
-    @Override // gl8
-    public final void t(int i) {
-        this.a.t(i);
-    }
-
-    @Override // gl8
-    public final void v(boolean z) {
-        this.a.v(z);
-    }
-
-    @Override // gl8
-    public final void x(m63 m63Var) {
-        this.a.x(m63Var);
-    }
-
-    @Override // gl8
-    public final void z(c8c c8cVar) {
-        this.a.z(c8cVar);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        or4 or4Var = this.b;
+        switch (b) {
+            case 0:
+                ViewParent parent = or4Var.d.getParent();
+                if (parent != null) {
+                    parent.requestDisallowInterceptTouchEvent(true);
+                    break;
+                }
+                break;
+            default:
+                or4Var.a();
+                View view = or4Var.d;
+                if (view.isEnabled() && !view.isLongClickable() && or4Var.c()) {
+                    view.getParent().requestDisallowInterceptTouchEvent(true);
+                    long uptimeMillis = SystemClock.uptimeMillis();
+                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
+                    view.onTouchEvent(obtain);
+                    obtain.recycle();
+                    or4Var.h = true;
+                    break;
+                }
+                break;
+        }
     }
 }

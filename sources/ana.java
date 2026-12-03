@@ -1,24 +1,22 @@
 // default package
 
 import android.content.Context;
-import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ana extends jw1 {
-    public final /* synthetic */ toa f;
+public final class ana extends zja {
+    public final /* synthetic */ e Q2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ana(toa toaVar, Context context, qo5 qo5Var, Bundle bundle) {
-        super(context, qo5Var, bundle);
-        this.f = toaVar;
+    public ana(Context context, String str, String str2, stb stbVar, e eVar) {
+        super(context, null, str, false, str2, false, stbVar);
+        this.Q2 = eVar;
     }
 
-    @Override // jw1
-    public final void b(boolean z) {
-        r7 r7Var = this.f.q0;
-        if (r7Var != null) {
-            r7Var.setShowSearchProgress(z);
-        }
+    @Override // zja
+    public final void G0(bm6 bm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        pl.f3(new q49(this.Q2, bm6Var, i, (byte) 9), 100L);
     }
 }

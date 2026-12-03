@@ -1,38 +1,57 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final class fi3 extends po2 {
-    public int E;
-    public final /* synthetic */ Drawable F;
-    public final /* synthetic */ Drawable G;
-    public final /* synthetic */ gk3 H;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fi3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hk3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fi3(gk3 gk3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super(drawable, drawable2);
-        this.H = gk3Var;
-        this.F = drawable3;
-        this.G = drawable4;
+    public /* synthetic */ fi3(hk3 hk3Var, byte b) {
+        this.a = b;
+        this.b = hk3Var;
     }
 
-    @Override // po2, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        gk3 gk3Var = this.H;
-        int i = gk3Var.b;
-        int f = gk3Var.f(i == 0 ? wtb.s8 : wtb.M8);
-        if (this.E != f) {
-            this.E = f;
-            int f2 = lo2.f(0.1f, gk3Var.f(i == 0 ? wtb.A8 : wtb.P8), f);
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            this.F.setColorFilter(new PorterDuffColorFilter(f2, mode));
-            this.G.setColorFilter(new PorterDuffColorFilter(f, mode));
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        int i2;
+        byte b = this.a;
+        hk3 hk3Var = this.b;
+        switch (b) {
+            case 0:
+                sl3 sl3Var = hk3Var.P0;
+                if (!sl3Var.M || !sl3Var.v3().H()) {
+                    sl3Var.R4(true, true);
+                    break;
+                } else {
+                    sl3Var.F0.h();
+                    break;
+                }
+                break;
+            case 1:
+                hk3Var.P0.F0.j(0L);
+                break;
+            case 2:
+                Bundle bundle = new Bundle();
+                sl3 sl3Var2 = hk3Var.P0;
+                i = ((e) sl3Var2).currentAccount;
+                bundle.putLong("dialog_id", ygc.h(i).e());
+                bundle.putInt(TeXSymbolParser.TYPE_ATTR, 1);
+                bundle.putInt("start_from", 9);
+                sl3Var2.presentFragment(new eq6(bundle, null));
+                break;
+            default:
+                Bundle bundle2 = new Bundle();
+                sl3 sl3Var3 = hk3Var.P0;
+                i2 = ((e) sl3Var3).currentAccount;
+                bundle2.putLong("dialog_id", ygc.h(i2).e());
+                bundle2.putInt(TeXSymbolParser.TYPE_ATTR, 1);
+                sl3Var3.presentFragment(new eq6(bundle2, null));
+                break;
         }
-        super.draw(canvas);
     }
 }

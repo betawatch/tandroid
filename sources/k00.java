@@ -1,12 +1,12 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class k00 extends FrameLayout {
+public final class k00 extends View {
     public final /* synthetic */ float a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -15,11 +15,8 @@ public final class k00 extends FrameLayout {
         this.a = f;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.a), TLObject.FLAG_30), i2);
     }
 }

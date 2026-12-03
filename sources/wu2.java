@@ -1,43 +1,49 @@
 // default package
 
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class wu2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ConnectionsManager b;
+    public final /* synthetic */ int b;
     public final /* synthetic */ int c;
 
-    public /* synthetic */ wu2(ConnectionsManager connectionsManager, int i, byte b) {
+    public /* synthetic */ wu2(int i, int i2, byte b) {
         this.a = b;
-        this.b = connectionsManager;
-        this.c = i;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
         int i = this.c;
-        ConnectionsManager connectionsManager = this.b;
+        int i2 = this.b;
         switch (b) {
             case 0:
-                connectionsManager.lambda$failNotRunningRequest$1(i);
+                ConnectionsManager.lambda$onConnectionStateChanged$15(i2, i);
                 break;
             case 1:
-                connectionsManager.lambda$cancelRequestsForGuid$11(i);
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$18(i2, i);
                 break;
             case 2:
-                connectionsManager.cancelRequest(i, true);
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
                 break;
             case 3:
-                connectionsManager.cancelRequest(i, true);
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
                 break;
             case 4:
-                connectionsManager.cancelRequest(i, true);
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+            case 5:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                es7.f(i2).k(es7.m2, Integer.valueOf(i));
                 break;
             default:
-                connectionsManager.cancelRequest(i, true);
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
                 break;
         }
     }

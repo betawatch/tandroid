@@ -1,49 +1,42 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class d6c extends Drawable {
-    public final Paint a = new Paint(1);
-    public final RectF b = new RectF();
-    public final /* synthetic */ int c;
-    public final /* synthetic */ k6c d;
+public final class d6c extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l6c b;
 
-    public d6c(k6c k6cVar, int i) {
-        this.d = k6cVar;
-        this.c = i;
+    public /* synthetic */ d6c(l6c l6cVar, byte b) {
+        this.a = b;
+        this.b = l6cVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float f = this.c;
-        rectF.inset(f, f);
-        float height = rectF.height() / 2.0f;
-        int v0 = wtb.v0(wtb.O5, this.d.e);
-        Paint paint = this.a;
-        paint.setColor(v0);
-        canvas.drawRoundRect(rectF, height, height, paint);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        l6c l6cVar = this.b;
+        switch (b) {
+            case 0:
+                if (l6cVar.b0 == animator) {
+                    l6cVar.b0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                if (l6cVar.k0 == animator) {
+                    l6cVar.k0 = null;
+                }
+                l6cVar.b(1.0f);
+                break;
+            default:
+                if (l6cVar.K == animator) {
+                    l6cVar.K = null;
+                    break;
+                }
+                break;
+        }
     }
 }

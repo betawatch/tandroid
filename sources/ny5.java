@@ -1,29 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class ny5 {
-    public static final Integer a;
+public final class ny5 implements Iterator {
+    public static final ny5 a;
+    public static final /* synthetic */ ny5[] b;
 
     static {
-        Integer num;
-        Object obj;
-        Integer num2 = null;
-        try {
-            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
-        } catch (Throwable unused) {
-        }
-        if (obj instanceof Integer) {
-            num = (Integer) obj;
-            if (num != null && num.intValue() > 0) {
-                num2 = num;
-            }
-            a = num2;
-        }
-        num = null;
-        if (num != null) {
-            num2 = num;
-        }
-        a = num2;
+        ny5 ny5Var = new ny5("INSTANCE", 0);
+        a = ny5Var;
+        b = new ny5[]{ny5Var};
+    }
+
+    public static ny5 valueOf(String str) {
+        return (ny5) Enum.valueOf(ny5.class, str);
+    }
+
+    public static ny5[] values() {
+        return (ny5[]) b.clone();
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        v2f.o("no calls to next() since the last call to remove()", false);
     }
 }

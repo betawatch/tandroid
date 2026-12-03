@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.util.Log;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class lmf {
     public final int a;
@@ -44,10 +44,10 @@ public final class lmf {
         this.b.setResult(bundle);
     }
 
-    public final void c(s40 s40Var) {
+    public final void c(t40 t40Var) {
         if (Log.isLoggable("MessengerIpcClient", 3)) {
             String lmfVar = toString();
-            String obj = s40Var.toString();
+            String obj = t40Var.toString();
             StringBuilder sb = new StringBuilder(lmfVar.length() + 14 + obj.length());
             sb.append("Failing ");
             sb.append(lmfVar);
@@ -55,7 +55,7 @@ public final class lmf {
             sb.append(obj);
             Log.d("MessengerIpcClient", sb.toString());
         }
-        this.b.setException(s40Var);
+        this.b.setException(t40Var);
     }
 
     public final String toString() {

@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class epe extends zqe {
     public final xwd a;
@@ -30,7 +30,7 @@ public final class epe extends zqe {
         int i3 = i2 + 1;
         this.b = i3;
         if (i3 > 8) {
-            throw new nm2("Exceeded cutoff limit for max depth of cbor value");
+            throw new om2("Exceeded cutoff limit for max depth of cbor value");
         }
     }
 
@@ -100,7 +100,7 @@ public final class epe extends zqe {
             sb.append("\n]");
             return sb.toString();
         } catch (IOException e) {
-            a37.c(e);
+            c37.c(e);
             return null;
         }
     }

@@ -1,90 +1,115 @@
 // default package
 
-import android.app.Activity;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class qf1 extends FrameLayout implements otb {
-    public final EditTextBoldCursor a;
-    public final TextView b;
-    public final /* synthetic */ wf1 c;
+public final class qf1 extends lc9 {
+    public final /* synthetic */ xf1 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qf1(wf1 wf1Var, Activity activity) {
-        super(activity);
-        this.c = wf1Var;
-        LinearLayout linearLayout = new LinearLayout(getContext());
-        linearLayout.setOrientation(0);
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getContext());
-        this.a = editTextBoldCursor;
-        editTextBoldCursor.setTextSize(1, 17.0f);
-        uub.D(editTextBoldCursor, wtb.H6, null);
-        int i = wtb.G6;
-        uub.X(editTextBoldCursor, i, null);
-        editTextBoldCursor.setBackgroundDrawable(null);
-        editTextBoldCursor.setMaxLines(1);
-        editTextBoldCursor.setLines(1);
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setSingleLine(true);
-        byte b = 5;
-        editTextBoldCursor.setGravity((of6.a0 ? 5 : 3) | 48);
-        editTextBoldCursor.setInputType(180224);
-        editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setHint(of6.M0(2131743289, null));
-        uub.l(editTextBoldCursor, 30, i, null);
-        editTextBoldCursor.setCursorSize(ol.M(19.0f));
-        editTextBoldCursor.setCursorWidth(1.5f);
-        editTextBoldCursor.setOnEditorActionListener(new j(this, (byte) 4));
-        String str = wf1Var.r;
-        long j = wf1Var.y;
-        editTextBoldCursor.setText(str);
-        editTextBoldCursor.addTextChangedListener(new b7(this, b));
-        if (j != 0) {
-            editTextBoldCursor.setEnabled(false);
-        }
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        textView.setMaxLines(1);
-        textView.setLines(1);
-        textView.setPadding(0, 0, 0, 0);
-        textView.setSingleLine(true);
-        textView.setText(wf1Var.getMessagesController().N2 + "/");
-        textView.setTextSize(1, 17.0f);
-        uub.X(textView, i, null);
-        textView.setGravity((of6.a0 ? 5 : 3) | 48);
-        textView.setTranslationY(-ol.M(3.0f));
-        linearLayout.addView(textView, sye.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
-        linearLayout.addView(editTextBoldCursor, sye.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
-        addView(linearLayout, sye.e(-1, -1, 48));
-        if (j != 0) {
-            editTextBoldCursor.setAlpha(0.6f);
-            textView.setAlpha(0.6f);
-        }
+    public qf1(xf1 xf1Var) {
+        this.c = xf1Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f), TLObject.FLAG_30));
+    @Override // lc9
+    public final boolean D(pd9 pd9Var) {
+        return pd9Var.f == 4;
     }
 
-    @Override // otb
-    public final void updateColors() {
-        try {
-            this.a.setCursorColor(wtb.w0(null, wtb.G6, false));
-            invalidate();
-        } catch (Exception e) {
-            ue4.g(e, true);
+    @Override // sc9
+    public final int b() {
+        xf1 xf1Var = this.c;
+        mc9 mc9Var = xf1Var.b;
+        ArrayList arrayList = xf1Var.w;
+        if (mc9Var != null) {
+            ArrayList arrayList2 = mc9Var.L2;
+            if (arrayList2 != null) {
+                arrayList2.clear();
+            } else {
+                mc9Var.L2 = new ArrayList();
+            }
+            if (arrayList.size() > 0) {
+                xf1Var.b.L2.add(Long.valueOf(pl.w2(3, arrayList.size() + 3)));
+            }
         }
+        return (arrayList.size() > 0 ? arrayList.size() + 2 : 0) + 3;
     }
 
-    @Override // otb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // sc9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        if (i == 1) {
+            return 3;
+        }
+        if (i == 2) {
+            return 1;
+        }
+        if (i == 3) {
+            return 0;
+        }
+        return i != b() - 1 ? 4 : 2;
+    }
+
+    @Override // sc9
+    public final void t(pd9 pd9Var, int i) {
+        xf1 xf1Var = this.c;
+        long j = xf1Var.y;
+        int i2 = pd9Var.f;
+        View view = pd9Var.a;
+        if (i2 == 0) {
+            ((hj5) view).setText(qf6.M0(i == 0 ? j != 0 ? 2131752958 : 2131745211 : 2131743281, null));
+            return;
+        }
+        if (i2 == 2) {
+            ((grb) view).setText(qf6.M0(j != 0 ? 2131752910 : 2131743280, null));
+            return;
+        }
+        if (i2 == 3) {
+            xf1Var.n = true;
+            rf1 rf1Var = (rf1) view;
+            xf1Var.E = rf1Var;
+            rf1Var.a.setText(xf1Var.r);
+            xf1Var.n = false;
+            return;
+        }
+        if (i2 != 4) {
+            return;
+        }
+        TLRPC.TL_username tL_username = (TLRPC.TL_username) xf1Var.w.get(i - 4);
+        tf1 tf1Var = (tf1) view;
+        if (tL_username.editable) {
+            xf1Var.F = tf1Var;
+        } else if (xf1Var.F == tf1Var) {
+            xf1Var.F = null;
+        }
+        tf1Var.a(tL_username, i < b() - 2, false, xf1Var.y);
+    }
+
+    @Override // sc9
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        xf1 xf1Var = this.c;
+        if (i == 0) {
+            return new wb9(new hj5(xf1Var.getParentActivity()));
+        }
+        if (i == 1) {
+            wf1 wf1Var = new wf1(xf1Var, xf1Var.getParentActivity());
+            wf1Var.setTag(-33024);
+            return new wb9(wf1Var);
+        }
+        if (i == 2) {
+            return new wb9(new grb(xf1Var.getParentActivity()));
+        }
+        if (i == 3) {
+            return new wb9(new rf1(xf1Var, xf1Var.getParentActivity()));
+        }
+        if (i != 4) {
+            return null;
+        }
+        return new wb9(new pf1(this, xf1Var.getParentActivity(), xf1Var.getResourceProvider()));
     }
 }

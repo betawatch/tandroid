@@ -1,294 +1,94 @@
 // default package
 
-import android.os.AsyncTask;
-import java.net.URLEncoder;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.webrtc.MediaStreamTrack;
+import android.graphics.Bitmap;
+import android.view.TextureView;
+import android.view.ViewGroup;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class s4d extends AsyncTask {
+public final class s4d implements Runnable {
     public final /* synthetic */ byte a;
-    public String b;
-    public final String[] c;
-    public final /* synthetic */ y4d d;
+    public final /* synthetic */ z4d b;
 
-    public s4d(y4d y4dVar, String str, byte b) {
+    public /* synthetic */ s4d(z4d z4dVar, byte b) {
         this.a = b;
-        switch (b) {
-            case 1:
-                this.d = y4dVar;
-                this.c = new String[4];
-                this.b = str;
-                break;
-            case 2:
-                this.d = y4dVar;
-                this.c = new String[2];
-                this.b = str;
-                break;
-            case 3:
-                this.d = y4dVar;
-                this.c = new String[2];
-                this.b = str;
-                break;
-            case 4:
-                this.d = y4dVar;
-                this.c = new String[2];
-                this.b = str;
-                break;
-            default:
-                this.d = y4dVar;
-                this.c = new String[2];
-                this.b = str;
-                break;
-        }
+        this.b = z4dVar;
     }
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        y4d y4dVar = this.d;
-        String[] strArr = this.c;
+        z4d z4dVar = this.b;
         switch (b) {
             case 0:
-                Locale locale = Locale.US;
-                String str = "http://www.aparat.com/video/video/embed/vt/frame/showvideo/yes/videohash/" + this.b;
-                y4dVar.getClass();
-                String c = y4d.c(this, str, null, true);
-                if (!isCancelled()) {
-                    try {
-                        Matcher matcher = y4d.s0.matcher(c);
-                        if (matcher.find()) {
-                            JSONArray jSONArray = new JSONArray(matcher.group(1));
-                            for (int i = 0; i < jSONArray.length(); i++) {
-                                JSONArray jSONArray2 = jSONArray.getJSONArray(i);
-                                if (jSONArray2.length() != 0) {
-                                    JSONObject jSONObject = jSONArray2.getJSONObject(0);
-                                    if (jSONObject.has("file")) {
-                                        strArr[0] = jSONObject.getString("file");
-                                        strArr[1] = "other";
-                                    }
-                                }
-                            }
-                        }
-                    } catch (Exception e) {
-                        ue4.g(e, true);
-                    }
-                    if (!isCancelled()) {
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                Locale locale2 = Locale.US;
-                String str2 = "https://coub.com/api/v2/coubs/" + this.b + ".json";
-                y4dVar.getClass();
-                String c2 = y4d.c(this, str2, null, true);
-                if (!isCancelled()) {
-                    try {
-                        JSONObject jSONObject2 = new JSONObject(c2).getJSONObject("file_versions").getJSONObject("mobile");
-                        String string = jSONObject2.getString(MediaStreamTrack.VIDEO_TRACK_KIND);
-                        String string2 = jSONObject2.getJSONArray(MediaStreamTrack.AUDIO_TRACK_KIND).getString(0);
-                        if (string != null && string2 != null) {
-                            strArr[0] = string;
-                            strArr[1] = "other";
-                            strArr[2] = string2;
-                            strArr[3] = "other";
-                        }
-                    } catch (Exception e2) {
-                        ue4.g(e2, true);
-                    }
-                    if (!isCancelled()) {
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                String str3 = this.b;
-                y4dVar.getClass();
-                String c3 = y4d.c(this, str3, null, false);
-                if (!isCancelled()) {
-                    try {
-                        Matcher matcher2 = y4d.t0.matcher(c3);
-                        if (matcher2.find()) {
-                            strArr[0] = new JSONObject(matcher2.group(1)).getJSONArray("quality_options").getJSONObject(0).getString("source");
-                            strArr[1] = "other";
-                        }
-                    } catch (Exception e3) {
-                        ue4.g(e3, true);
-                    }
-                    if (!isCancelled()) {
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                HashMap hashMap = new HashMap();
-                hashMap.put("Client-ID", "jzkbprff40iqj646a697cyrvl0zt2m6");
-                int indexOf = this.b.indexOf(38);
-                if (indexOf > 0) {
-                    this.b = this.b.substring(0, indexOf);
-                }
-                Locale locale3 = Locale.US;
-                String str4 = "https://api.twitch.tv/kraken/streams/" + this.b + "?stream_type=all";
-                y4dVar.getClass();
-                String c4 = y4d.c(this, str4, hashMap, false);
-                if (!isCancelled()) {
-                    try {
-                        new JSONObject(c4).getJSONObject("stream");
-                        JSONObject jSONObject3 = new JSONObject(y4d.c(this, "https://api.twitch.tv/api/channels/" + this.b + "/access_token", hashMap, false));
-                        String encode = URLEncoder.encode(jSONObject3.getString("sig"), "UTF-8");
-                        String encode2 = URLEncoder.encode(jSONObject3.getString("token"), "UTF-8");
-                        URLEncoder.encode("https://youtube.googleapis.com/v/" + this.b, "UTF-8");
-                        String str5 = "allow_source=true&allow_audio_only=true&allow_spectre=true&player=twitchweb&segment_preference=4&p=" + ((int) (Math.random() * 1.0E7d)) + "&sig=" + encode + "&token=" + encode2;
-                        strArr[0] = "https://usher.ttvnw.net/api/channel/hls/" + this.b + ".m3u8?" + str5;
-                        strArr[1] = "hls";
-                    } catch (Exception e4) {
-                        ue4.g(e4, true);
-                    }
-                    if (!isCancelled()) {
-                        break;
-                    }
-                }
-                break;
-            default:
-                Locale locale4 = Locale.US;
-                String str6 = "https://player.vimeo.com/video/" + this.b + "/config";
-                y4dVar.getClass();
-                String c5 = y4d.c(this, str6, null, true);
-                if (!isCancelled()) {
-                    try {
-                        JSONObject jSONObject4 = new JSONObject(c5).getJSONObject("request").getJSONObject("files");
-                        if (jSONObject4.has("hls")) {
-                            JSONObject jSONObject5 = jSONObject4.getJSONObject("hls");
-                            try {
-                                strArr[0] = jSONObject5.getString("url");
-                            } catch (Exception unused) {
-                                strArr[0] = jSONObject5.getJSONObject("cdns").getJSONObject(jSONObject5.getString("default_cdn")).getString("url");
-                            }
-                            strArr[1] = "hls";
-                        } else if (jSONObject4.has("progressive")) {
-                            strArr[1] = "other";
-                            strArr[0] = jSONObject4.getJSONArray("progressive").getJSONObject(0).getString("url");
-                        }
-                    } catch (Exception e5) {
-                        ue4.g(e5, true);
-                    }
-                    if (!isCancelled()) {
-                        break;
-                    }
-                }
-                break;
-        }
-        return strArr[0];
-    }
-
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        byte b = this.a;
-        String[] strArr = this.c;
-        y4d y4dVar = this.d;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                if (str == null) {
-                    if (!isCancelled()) {
-                        y4dVar.h();
-                        break;
-                    }
-                } else {
-                    y4dVar.x = true;
-                    y4dVar.y = str;
-                    y4dVar.E = strArr[1];
-                    if (y4dVar.s) {
-                        y4dVar.i();
-                    }
-                    y4dVar.j(false, true);
-                    y4dVar.g0.d(true, true);
-                    break;
-                }
-                break;
-            case 1:
-                String str2 = (String) obj;
-                if (str2 == null) {
-                    if (!isCancelled()) {
-                        y4dVar.h();
-                        break;
-                    }
-                } else {
-                    y4dVar.x = true;
-                    y4dVar.y = str2;
-                    y4dVar.E = strArr[1];
-                    y4dVar.F = strArr[2];
-                    y4dVar.G = strArr[3];
-                    if (y4dVar.s) {
-                        y4dVar.i();
-                    }
-                    y4dVar.j(false, true);
-                    y4dVar.g0.d(true, true);
-                    break;
-                }
-                break;
-            case 2:
-                String str3 = (String) obj;
-                if (str3 == null) {
-                    if (!isCancelled()) {
-                        y4dVar.h();
-                        break;
-                    }
-                } else {
-                    y4dVar.x = true;
-                    y4dVar.y = str3;
-                    y4dVar.E = strArr[1];
-                    if (y4dVar.s) {
-                        y4dVar.i();
-                    }
-                    y4dVar.j(false, true);
-                    y4dVar.g0.d(true, true);
-                    break;
-                }
-                break;
-            case 3:
-                String str4 = (String) obj;
-                if (str4 == null) {
-                    if (!isCancelled()) {
-                        y4dVar.h();
-                        break;
-                    }
-                } else {
-                    y4dVar.x = true;
-                    y4dVar.y = str4;
-                    y4dVar.E = strArr[1];
-                    if (y4dVar.s) {
-                        y4dVar.i();
-                    }
-                    y4dVar.j(false, true);
-                    y4dVar.g0.d(true, true);
+                v4d v4dVar = z4dVar.g0;
+                mlc mlcVar = z4dVar.a;
+                if (mlcVar != null && mlcVar.c0()) {
+                    v4dVar.c((int) (mlcVar.S() / 1000));
+                    v4dVar.x = (int) (mlcVar.N() / 1000);
+                    v4dVar.invalidate();
+                    pl.f3(z4dVar.j0, 1000L);
                     break;
                 }
                 break;
             default:
-                String str5 = (String) obj;
-                if (str5 == null) {
-                    if (!isCancelled()) {
-                        y4dVar.h();
-                        break;
-                    }
-                } else {
-                    y4dVar.x = true;
-                    y4dVar.y = str5;
-                    y4dVar.E = strArr[1];
-                    if (y4dVar.s) {
-                        y4dVar.i();
-                    }
-                    y4dVar.j(false, true);
-                    y4dVar.g0.d(true, true);
-                    break;
+                v4d v4dVar2 = z4dVar.g0;
+                ImageView imageView = z4dVar.e;
+                TextureView textureView = z4dVar.d;
+                z4dVar.a0 = false;
+                Bitmap bitmap = z4dVar.h;
+                if (bitmap != null) {
+                    bitmap.recycle();
+                    z4dVar.h = null;
                 }
+                z4dVar.T = true;
+                if (imageView != null) {
+                    try {
+                        int width = textureView.getWidth();
+                        int height = textureView.getHeight();
+                        Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                        Bitmap a = md1.a(width, height);
+                        z4dVar.h = a;
+                        textureView.getBitmap(a);
+                    } catch (Throwable th) {
+                        Bitmap bitmap2 = z4dVar.h;
+                        if (bitmap2 != null) {
+                            bitmap2.recycle();
+                            z4dVar.h = null;
+                        }
+                        ve4.g(th, true);
+                    }
+                    if (z4dVar.h != null) {
+                        imageView.setVisibility(0);
+                        imageView.setImageBitmap(z4dVar.h);
+                    } else {
+                        imageView.setImageDrawable(null);
+                    }
+                }
+                z4dVar.V = true;
+                z4dVar.n();
+                z4dVar.o();
+                z4dVar.k();
+                z4dVar.m();
+                ViewGroup viewGroup = (ViewGroup) v4dVar2.getParent();
+                if (viewGroup != null) {
+                    viewGroup.removeView(v4dVar2);
+                }
+                w4d w4dVar = z4dVar.w;
+                v4d v4dVar3 = z4dVar.g0;
+                boolean z = z4dVar.V;
+                int i = z4dVar.h0;
+                int i2 = z4dVar.i0;
+                z4dVar.c.getVideoRotation();
+                TextureView f = w4dVar.f(v4dVar3, z, i, i2, z4dVar.J);
+                z4dVar.n = f;
+                f.setVisibility(4);
+                ViewGroup viewGroup2 = (ViewGroup) textureView.getParent();
+                if (viewGroup2 != null) {
+                    viewGroup2.removeView(textureView);
+                }
+                v4dVar2.d(false, false);
                 break;
         }
     }

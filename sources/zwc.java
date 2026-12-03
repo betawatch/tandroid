@@ -1,96 +1,135 @@
 // default package
 
-import android.content.ClipboardManager;
-import java.util.ArrayList;
-import org.telegram.utils.twidget.z;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.os.Build;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class zwc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+public final class zwc extends ReplacementSpan {
+    public static Typeface x;
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final stb e;
+    public final TextPaint f;
+    public final Paint h;
+    public final RectF n;
+    public LinearGradient r;
+    public float s;
+    public int w;
 
-    public /* synthetic */ zwc(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public zwc(String str, String str2, String str3, String str4, stb stbVar) {
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        this.h = new Paint(1);
+        this.n = new RectF();
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = stbVar;
+        Typeface typeface = x;
+        if (typeface == null) {
+            if (Build.VERSION.SDK_INT >= 26) {
+                ok.e();
+                typeface = new Typeface.Builder(a.b.getAssets(), "fonts/rmono_var.ttf").setFontVariationSettings("'wght' 500").setWeight(500).build();
+                x = typeface;
+            } else {
+                typeface = pl.p1("fonts/rmono.ttf");
+                x = typeface;
+            }
+        }
+        textPaint.setTypeface(typeface);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        CharSequence text;
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                axc axcVar = (axc) obj;
-                ol.d3(new ihc(axcVar, i, axc.k(axcVar.R, i), (byte) 3));
-                break;
-            case 1:
-                eyc eycVar = (eyc) obj;
-                if (eycVar.r && !eycVar.y && i == eycVar.l0) {
-                    eycVar.postDelayed(eycVar.m0, 500L);
-                    break;
-                }
-                break;
-            case 2:
-                gzc gzcVar = (gzc) obj;
-                ArrayList arrayList = gzcVar.w;
-                try {
-                    ClipboardManager clipboardManager = (ClipboardManager) gzcVar.getParentActivity().getSystemService("clipboard");
-                    if (clipboardManager != null && clipboardManager.getPrimaryClip() != null && clipboardManager.getPrimaryClip().getItemCount() != 0 && (text = clipboardManager.getPrimaryClip().getItemAt(0).getText()) != null) {
-                        String[] split = text.toString().trim().toLowerCase().split("\\s+");
-                        for (int i2 = 0; i < arrayList.size() && i2 < split.length; i2++) {
-                            ((k1d) arrayList.get(i)).setText(split[i2]);
-                            i++;
-                        }
-                        gzcVar.d0();
-                        break;
-                    }
-                } catch (Exception unused) {
-                    return;
-                }
-                break;
-            case 3:
-                r0d r0dVar = (r0d) obj;
-                if (!r0dVar.r && i == r0dVar.K) {
-                    r0dVar.M = false;
-                    r0dVar.a.g3.O(true);
-                    break;
-                }
-                break;
-            case 4:
-                y4d y4dVar = (y4d) obj;
-                llc llcVar = y4dVar.a;
-                if (i == -1) {
-                    if (llcVar.c0()) {
-                        llcVar.f0();
-                        y4dVar.n();
-                    }
-                    y4dVar.K = false;
-                    break;
-                } else if (i == 1) {
-                    if (y4dVar.L) {
-                        y4dVar.L = false;
-                        llcVar.g0();
-                        break;
-                    }
-                } else if (i != -3 && i == -2 && llcVar.c0()) {
-                    y4dVar.L = true;
-                    llcVar.f0();
-                    y4dVar.n();
-                    break;
-                }
-                break;
-            default:
-                try {
-                    ((z) obj).h(i);
-                    break;
-                } catch (Exception unused2) {
-                    return;
-                }
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2;
+        float f3;
+        float textSize = paint.getTextSize() * 0.95f;
+        Paint paint2 = this.f;
+        paint2.setTextSize(textSize);
+        int color = paint.getColor();
+        paint2.setColor(color);
+        int v0 = wtb.v0(wtb.a7, this.e);
+        Paint paint3 = this.h;
+        paint3.setColor(v0);
+        Paint.FontMetricsInt fontMetricsInt = paint2.getFontMetricsInt();
+        float f4 = i4;
+        float f5 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + f4;
+        float M = pl.M(6.0f);
+        float M2 = pl.M(21.0f);
+        float M3 = pl.M(5.0f);
+        String str = this.a;
+        float f6 = M2 / 2.0f;
+        float f7 = f5 - f6;
+        float f8 = 2.0f * M3;
+        float measureText = paint2.measureText(str) + f + f8;
+        float f9 = f5 + f6;
+        RectF rectF = this.n;
+        rectF.set(f, f7, measureText, f9);
+        canvas.drawRoundRect(rectF, M, M, paint3);
+        canvas.drawText(str, f + M3, f4, paint2);
+        float M4 = pl.M(3.0f) + rectF.right;
+        String str2 = this.b;
+        float measureText2 = (paint2.measureText(" ") * 0.3f) + paint2.measureText(str2);
+        String str3 = this.c;
+        float measureText3 = paint2.measureText(str3) + measureText2;
+        rectF.set(M4, f7, M4 + measureText3 + f8, f9);
+        canvas.drawRoundRect(rectF, M, M, paint3);
+        float f10 = M4 + M3;
+        LinearGradient linearGradient = this.r;
+        if (linearGradient != null && this.s == f10 && this.w == color) {
+            f2 = f8;
+            f3 = f10;
+        } else {
+            float max = Math.max(0.0f, Math.min(0.4f, paint2.measureText("0") / measureText3));
+            f2 = f8;
+            float min = Math.min(0.49f, ((0.5f - max) * 0.75f) + max);
+            int p1 = wtb.p1(0.0f, color);
+            linearGradient = new LinearGradient(f10, 0.0f, f10 + measureText3, 0.0f, new int[]{color, color, p1, p1, color, color}, new float[]{0.0f, max, min, 1.0f - min, 1.0f - max, 1.0f}, Shader.TileMode.CLAMP);
+            f3 = f10;
+            this.r = linearGradient;
+            this.s = f3;
+            this.w = color;
         }
+        paint2.setShader(linearGradient);
+        canvas.drawText(str2, f3, f4, paint2);
+        canvas.drawText(str3, (f3 + measureText3) - paint2.measureText(str3), f4, paint2);
+        paint2.setShader(null);
+        float M5 = pl.M(3.0f) + rectF.right;
+        String str4 = this.d;
+        rectF.set(M5, f7, paint2.measureText(str4) + M5 + f2, f9);
+        canvas.drawRoundRect(rectF, M, M, paint3);
+        canvas.drawText(str4, M5 + M3, f4, paint2);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        float textSize = paint.getTextSize() * 0.95f;
+        TextPaint textPaint = this.f;
+        textPaint.setTextSize(textSize);
+        if (fontMetricsInt != null) {
+            Paint.FontMetricsInt fontMetricsInt2 = textPaint.getFontMetricsInt();
+            float f = (fontMetricsInt2.ascent + fontMetricsInt2.descent) / 2.0f;
+            int floor = (int) Math.floor(f - (pl.M(21.0f) / 2.0f));
+            fontMetricsInt.top = floor;
+            fontMetricsInt.ascent = floor;
+            int ceil = (int) Math.ceil((pl.M(21.0f) / 2.0f) + f);
+            fontMetricsInt.bottom = ceil;
+            fontMetricsInt.descent = ceil;
+            fontMetricsInt.leading = 0;
+        }
+        float M = pl.M(5.0f) * 2.0f;
+        return (int) Math.ceil((pl.M(3.0f) * 2.0f) + textPaint.measureText(this.d) + textPaint.measureText(this.c) + (textPaint.measureText(" ") * 0.3f) + textPaint.measureText(this.b) + textPaint.measureText(this.a) + M + M + M);
     }
 }

@@ -1,39 +1,69 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class n0d implements pic {
+public final /* synthetic */ class n0d implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ r0d b;
+    public final /* synthetic */ s0d b;
 
-    public /* synthetic */ n0d(r0d r0dVar, byte b) {
+    public /* synthetic */ n0d(s0d s0dVar, byte b) {
         this.a = b;
-        this.b = r0dVar;
+        this.b = s0dVar;
     }
 
-    @Override // pic
-    public final void a(Object obj) {
-        l7 l7Var;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        r0d r0dVar = this.b;
+        s0d s0dVar = this.b;
         switch (b) {
             case 0:
-                r0dVar.f0((String) obj);
+                if (s0dVar.y != null) {
+                    pl.v1(s0dVar.O);
+                    s0dVar.m0(s0dVar.y, null);
+                    break;
+                }
                 break;
-            default:
-                TLRPC.User user = (TLRPC.User) obj;
-                if (!r0dVar.isFinished && (l7Var = r0dVar.O) != null) {
-                    if (user != null) {
-                        ol.u1(l7Var);
-                        r0dVar.m0(null, user);
-                        break;
+            case 1:
+                if (s0dVar.y != null) {
+                    pl.v1(s0dVar.O);
+                    s0dVar.m0(s0dVar.y, null);
+                    break;
+                }
+                break;
+            case 2:
+                ClipboardManager clipboardManager = (ClipboardManager) s0dVar.getParentActivity().getSystemService("clipboard");
+                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
+                    ClipData primaryClip = clipboardManager.getPrimaryClip();
+                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
+                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(s0dVar.getParentActivity());
+                        if (!TextUtils.isEmpty(coerceToText)) {
+                            s0dVar.O.setText(coerceToText.toString().trim());
+                            l7 l7Var = s0dVar.O;
+                            l7Var.setSelection(l7Var.length());
+                            break;
+                        } else {
+                            s0dVar.T = false;
+                            s0dVar.p0(true);
+                            break;
+                        }
                     } else {
-                        ol.d3(new o0d(r0dVar, (byte) 1));
+                        s0dVar.T = false;
+                        s0dVar.p0(true);
                         break;
                     }
+                } else {
+                    s0dVar.T = false;
+                    s0dVar.p0(true);
+                    break;
                 }
+                break;
+            default:
+                s0dVar.i0();
                 break;
         }
     }

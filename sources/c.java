@@ -28,9 +28,9 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c implements iic {
+public final /* synthetic */ class c implements jic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -40,61 +40,61 @@ public final /* synthetic */ class c implements iic {
     }
 
     private final void b(Object obj, Object obj2) {
-        kfc kfcVar;
-        e51 e51Var = (e51) this.b;
-        e51Var.M.dismiss();
-        e51Var.E = (String) obj;
-        e51Var.F = (TLRPC.InputDocument) obj2;
-        e51Var.x = false;
-        ol.r(e51Var.e);
-        e51Var.n.setSticker(e51Var.E);
-        e51Var.g0(true);
-        wa waVar = e51Var.a;
-        if (waVar == null || (kfcVar = waVar.g3) == null) {
+        lfc lfcVar;
+        f51 f51Var = (f51) this.b;
+        f51Var.M.dismiss();
+        f51Var.E = (String) obj;
+        f51Var.F = (TLRPC.InputDocument) obj2;
+        f51Var.x = false;
+        pl.r(f51Var.e);
+        f51Var.n.setSticker(f51Var.E);
+        f51Var.g0(true);
+        wa waVar = f51Var.a;
+        if (waVar == null || (lfcVar = waVar.g3) == null) {
             return;
         }
-        kfcVar.O(true);
+        lfcVar.O(true);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     private final void c(Object obj, Object obj2) {
         TLRPC.Chat M0;
-        ia1 ia1Var = (ia1) this.b;
+        ja1 ja1Var = (ja1) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        boolean isEmpty = ia1Var.G.isEmpty();
-        ArrayList arrayList2 = ia1Var.x;
+        boolean isEmpty = ja1Var.G.isEmpty();
+        ArrayList arrayList2 = ja1Var.x;
         boolean isEmpty2 = arrayList2.isEmpty();
         if (!isEmpty || !isEmpty2) {
-            bec c = bec.c(1, R.drawable.menu_call_create, of6.M0(2131749236, null));
+            cec c = cec.c(1, R.drawable.menu_call_create, qf6.M0(2131749236, null));
             c.r = true;
             arrayList.add(c);
-            if (!ia1Var.getUserConfig().X && !ia1Var.getMessagesController().D3()) {
-                bec c2 = bec.c(2, R.drawable.menu_add_tab_24, of6.M0(2131749207, null));
+            if (!ja1Var.getUserConfig().X && !ja1Var.getMessagesController().F3()) {
+                cec c2 = cec.c(2, R.drawable.menu_add_tab_24, qf6.M0(2131749207, null));
                 c2.r = true;
                 arrayList.add(c2);
             }
-            arrayList.add(bec.D(null));
+            arrayList.add(cec.D(null));
         }
         int i = 0;
         Object[] objArr = 0;
         if (!isEmpty) {
-            ArrayList arrayList3 = ia1Var.G;
+            ArrayList arrayList3 = ja1Var.G;
             int size = arrayList3.size();
             int i2 = 0;
             while (i2 < size) {
                 Object obj3 = arrayList3.get(i2);
                 i2++;
                 Long l = (Long) obj3;
-                if (l != null && (M0 = ia1Var.getMessagesController().M0(l)) != null) {
-                    k91 k91Var = new k91(ia1Var, objArr == true ? 1 : 0);
-                    int i3 = ga1.b;
-                    bec L = bec.L(ga1.class);
+                if (l != null && (M0 = ja1Var.getMessagesController().M0(l)) != null) {
+                    l91 l91Var = new l91(ja1Var, objArr == true ? 1 : 0);
+                    int i3 = ha1.b;
+                    cec L = cec.L(ha1.class);
                     L.H = M0;
-                    L.E = k91Var;
+                    L.E = l91Var;
                     arrayList.add(L);
                 }
             }
-            arrayList.add(bec.D(null));
+            arrayList.add(cec.D(null));
         }
         if (isEmpty2) {
             return;
@@ -103,168 +103,168 @@ public final /* synthetic */ class c implements iic {
         while (i < size2) {
             Object obj4 = arrayList2.get(i);
             i++;
-            fa1 fa1Var = (fa1) obj4;
-            t tVar = new t(ia1Var, fa1Var, (byte) 29);
-            int i4 = da1.b;
-            bec L2 = bec.L(da1.class);
-            L2.H = fa1Var;
+            ga1 ga1Var = (ga1) obj4;
+            t tVar = new t(ja1Var, ga1Var, (byte) 29);
+            int i4 = ea1.b;
+            cec L2 = cec.L(ea1.class);
+            L2.H = ga1Var;
             L2.E = tVar;
-            L2.M(ia1Var.f0(fa1Var.c));
+            L2.M(ja1Var.f0(ga1Var.c));
             arrayList.add(L2);
         }
-        if (ia1Var.F) {
+        if (ja1Var.F) {
             return;
         }
-        arrayList.add(bec.q(-1, 8));
-        arrayList.add(bec.q(-2, 8));
-        arrayList.add(bec.q(-3, 8));
+        arrayList.add(cec.q(-1, 8));
+        arrayList.add(cec.q(-2, 8));
+        arrayList.add(cec.q(-3, 8));
     }
 
     private final void d(Object obj, Object obj2) {
-        pc1 pc1Var = (pc1) this.b;
+        qc1 qc1Var = (qc1) this.b;
         Canvas canvas = (Canvas) obj;
         Runnable runnable = (Runnable) obj2;
-        Paint paint = pc1Var.J;
-        RectF rectF = pc1Var.z0;
-        jc1 jc1Var = pc1Var.f;
-        if (!pc1Var.g()) {
-            Paint c = pc1Var.Q.c(1.0f);
-            jc1Var.getEditText().setHintColor(c != null ? -1 : -2130706433);
+        Paint paint = qc1Var.J;
+        RectF rectF = qc1Var.z0;
+        kc1 kc1Var = qc1Var.f;
+        if (!qc1Var.g()) {
+            Paint c = qc1Var.Q.c(1.0f);
+            kc1Var.getEditText().setHintColor(c != null ? -1 : -2130706433);
             if (c == null) {
                 runnable.run();
                 return;
             }
-            zv3 editText = jc1Var.getEditText();
-            canvas.saveLayerAlpha(0.0f, 0.0f, editText.getWidth(), editText.getHeight(), ds7.d4, 31);
+            aw3 editText = kc1Var.getEditText();
+            canvas.saveLayerAlpha(0.0f, 0.0f, editText.getWidth(), editText.getHeight(), es7.d4, 31);
             runnable.run();
             canvas.drawRect(0.0f, 0.0f, editText.getWidth(), editText.getHeight(), c);
             canvas.restore();
             return;
         }
-        if (pc1Var.H == null) {
+        if (qc1Var.H == null) {
             runnable.run();
             return;
         }
-        canvas.translate(-jc1Var.getEditText().q0, 0.0f);
-        canvas.saveLayerAlpha(0.0f, 0.0f, pc1Var.H.getWidth(), pc1Var.H.getHeight(), ds7.d4, 31);
-        rectF.set(0.0f, 1.0f, pc1Var.H.getWidth(), pc1Var.H.getHeight() - 1);
-        pc1Var.h(pc1Var.Q, canvas, rectF, 0.0f, true, (-jc1Var.getX()) - r13.getPaddingLeft(), ((-jc1Var.getY()) - r13.getPaddingTop()) - r13.getExtendedPaddingTop(), true);
+        canvas.translate(-kc1Var.getEditText().q0, 0.0f);
+        canvas.saveLayerAlpha(0.0f, 0.0f, qc1Var.H.getWidth(), qc1Var.H.getHeight(), es7.d4, 31);
+        rectF.set(0.0f, 1.0f, qc1Var.H.getWidth(), qc1Var.H.getHeight() - 1);
+        qc1Var.h(qc1Var.Q, canvas, rectF, 0.0f, true, (-kc1Var.getX()) - r13.getPaddingLeft(), ((-kc1Var.getY()) - r13.getPaddingTop()) - r13.getExtendedPaddingTop(), true);
         canvas.save();
-        paint.setAlpha(ds7.u2);
-        canvas.drawBitmap(pc1Var.H, 0.0f, 0.0f, paint);
+        paint.setAlpha(es7.u2);
+        canvas.drawBitmap(qc1Var.H, 0.0f, 0.0f, paint);
         canvas.restore();
         canvas.restore();
     }
 
     private final void e(Object obj, Object obj2) {
-        ((oh1) this.b).D0((ArrayList) obj, (kfc) obj2);
+        ((ph1) this.b).D0((ArrayList) obj, (lfc) obj2);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     private final void f(Object obj, Object obj2) {
-        a7b a7bVar;
-        jk1 jk1Var = (jk1) this.b;
+        b7b b7bVar;
+        kk1 kk1Var = (kk1) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        jk1Var.R0 = -1;
-        TLRPC.Chat M0 = yg7.s1(jk1Var.o0).M0(Long.valueOf(-jk1Var.p0));
-        TLRPC.ChatFull N0 = yg7.s1(jk1Var.o0).N0(-jk1Var.p0);
+        kk1Var.R0 = -1;
+        TLRPC.Chat M0 = ah7.s1(kk1Var.o0).M0(Long.valueOf(-kk1Var.p0));
+        TLRPC.ChatFull N0 = ah7.s1(kk1Var.o0).N0(-kk1Var.p0);
         int i = N0 != null ? N0.stats_dc : -1;
-        if (jk1Var.b1) {
-            arrayList.add(bec.g(jk1Var.s0));
-            a7b a7bVar2 = jk1Var.l1;
-            if (a7bVar2 != null && !a7bVar2.l) {
-                arrayList.add(bec.h(5, i, a7bVar2));
-                arrayList.add(bec.C(-1, null));
+        if (kk1Var.b1) {
+            arrayList.add(cec.g(kk1Var.s0));
+            b7b b7bVar2 = kk1Var.l1;
+            if (b7bVar2 != null && !b7bVar2.l) {
+                arrayList.add(cec.h(5, i, b7bVar2));
+                arrayList.add(cec.C(-1, null));
             }
-            a7b a7bVar3 = jk1Var.m1;
-            if (a7bVar3 != null && !a7bVar3.l) {
-                arrayList.add(bec.h(2, i, a7bVar3));
-                arrayList.add(bec.C(-2, null));
+            b7b b7bVar3 = kk1Var.m1;
+            if (b7bVar3 != null && !b7bVar3.l) {
+                arrayList.add(cec.h(2, i, b7bVar3));
+                arrayList.add(cec.C(-2, null));
             }
         }
-        if (jk1Var.c1 && (a7bVar = jk1Var.n1) != null && !a7bVar.l) {
-            arrayList.add(bec.h(2, i, a7bVar));
-            arrayList.add(bec.C(-3, null));
+        if (kk1Var.c1 && (b7bVar = kk1Var.n1) != null && !b7bVar.l) {
+            arrayList.add(cec.h(2, i, b7bVar));
+            arrayList.add(cec.C(-3, null));
         }
-        if (jk1Var.o1) {
-            arrayList.add(bec.b(of6.M0(2131748128, null)));
-            arrayList.add(bec.w(jk1Var.p1));
-            arrayList.add(bec.w(jk1Var.q1));
-            arrayList.add(bec.w(jk1Var.r1));
-            arrayList.add(bec.C(-4, jk1Var.u0));
+        if (kk1Var.o1) {
+            arrayList.add(cec.b(qf6.M0(2131748128, null)));
+            arrayList.add(cec.w(kk1Var.p1));
+            arrayList.add(cec.w(kk1Var.q1));
+            arrayList.add(cec.w(kk1Var.r1));
+            arrayList.add(cec.C(-4, kk1Var.u0));
         }
         if (M0 != null && M0.creator) {
-            if (jk1Var.b1) {
-                arrayList.add(bec.b(of6.M0(2131748149, null)));
-                arrayList.add(bec.k(jk1Var.w0));
-                arrayList.add(bec.C(-5, jk1Var.t0));
-                int f = yg7.s1(jk1Var.o0).l4.d2.f();
-                String M02 = of6.M0(2131748108, null);
+            if (kk1Var.b1) {
+                arrayList.add(cec.b(qf6.M0(2131748149, null)));
+                arrayList.add(cec.k(kk1Var.w0));
+                arrayList.add(cec.C(-5, kk1Var.t0));
+                int f = ah7.s1(kk1Var.o0).n4.d2.f();
+                String M02 = qf6.M0(2131748108, null);
                 boolean z = false;
-                int i2 = jk1Var.r0 < f ? f : 0;
+                int i2 = kk1Var.r0 < f ? f : 0;
                 if (i2 > 0) {
                     Context context = a.b;
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M02);
                     spannableStringBuilder.append((CharSequence) "  L");
-                    mo2 mo2Var = new mo2(0, new oc(i2, null, context, false));
-                    mo2Var.s = ol.M(1.0f);
-                    spannableStringBuilder.setSpan(mo2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+                    no2 no2Var = new no2(0, new pc(i2, null, context, false));
+                    no2Var.s = pl.M(1.0f);
+                    spannableStringBuilder.setSpan(no2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
                     M02 = spannableStringBuilder;
                 }
-                bec i3 = bec.i(1, M02);
-                if (jk1Var.r0 >= f && jk1Var.j1) {
+                cec i3 = cec.i(1, M02);
+                if (kk1Var.r0 >= f && kk1Var.j1) {
                     z = true;
                 }
                 i3.M(z);
                 arrayList.add(i3);
-                arrayList.add(bec.C(-8, of6.M0(2131748107, null)));
+                arrayList.add(cec.C(-8, qf6.M0(2131748107, null)));
             }
-            if (jk1Var.c1) {
-                arrayList.add(bec.b(of6.M0(2131748116, null)));
-                arrayList.add(bec.j(3, jk1Var.C0));
-                arrayList.add(bec.C(-6, jk1Var.v0));
+            if (kk1Var.c1) {
+                arrayList.add(cec.b(qf6.M0(2131748116, null)));
+                arrayList.add(cec.j(3, kk1Var.C0));
+                arrayList.add(cec.C(-6, kk1Var.v0));
             }
         }
-        if (ne2.V(yg7.s1(jk1Var.o0).M0(Long.valueOf(-jk1Var.p0))) && yg7.s1(jk1Var.o0).l4.M2.f) {
-            arrayList.add(yb.i(4, wtb.v0(wtb.lk, jk1Var.n0), ua2.b0(of6.M0(2131752441, null)), of6.M0(2131752442, null)));
-            arrayList.add(bec.C(-7, null));
+        if (oe2.V(ah7.s1(kk1Var.o0).M0(Long.valueOf(-kk1Var.p0))) && ah7.s1(kk1Var.o0).n4.M2.f) {
+            arrayList.add(yb.i(4, wtb.v0(wtb.lk, kk1Var.n0), va2.b0(qf6.M0(2131752441, null)), qf6.M0(2131752442, null)));
+            arrayList.add(cec.C(-7, null));
         }
-        if (!jk1Var.a1.a()) {
-            arrayList.add(bec.C(-10, null));
+        if (!kk1Var.a1.a()) {
+            arrayList.add(cec.C(-10, null));
         } else {
-            jk1Var.R0 = arrayList.size();
-            arrayList.add(bec.n(jk1Var.T0, -2));
+            kk1Var.R0 = arrayList.size();
+            arrayList.add(cec.n(kk1Var.T0, -2));
         }
     }
 
     private final void g(Object obj, Object obj2) {
-        dk1 dk1Var = (dk1) this.b;
+        ek1 ek1Var = (ek1) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        fk1 fk1Var = dk1Var.f;
-        int i = dk1Var.d;
-        int i2 = fk1.y;
-        ArrayList arrayList2 = i == 0 ? fk1Var.r : fk1Var.n;
+        gk1 gk1Var = ek1Var.f;
+        int i = ek1Var.d;
+        int i2 = gk1.y;
+        ArrayList arrayList2 = i == 0 ? gk1Var.r : gk1Var.n;
         int size = arrayList2.size();
         int i3 = 0;
         while (i3 < size) {
             Object obj3 = arrayList2.get(i3);
             i3++;
-            int i4 = y4b.b;
-            bec L = bec.L(y4b.class);
+            int i4 = z4b.b;
+            cec L = cec.L(z4b.class);
             L.H = (TL_stars.StarsTransaction) obj3;
             L.r = true;
             arrayList.add(L);
         }
-        if (TextUtils.isEmpty(i == 0 ? fk1Var.s : fk1Var.h)) {
+        if (TextUtils.isEmpty(i == 0 ? gk1Var.s : gk1Var.h)) {
             return;
         }
-        arrayList.add(bec.q(arrayList.size(), 7));
-        arrayList.add(bec.q(arrayList.size(), 7));
-        arrayList.add(bec.q(arrayList.size(), 7));
+        arrayList.add(cec.q(arrayList.size(), 7));
+        arrayList.add(cec.q(arrayList.size(), 7));
+        arrayList.add(cec.q(arrayList.size(), 7));
     }
 
     private final void h(Object obj, Object obj2) {
-        ((ChatActivityEnterView) this.b).y0((Canvas) obj, (hic) obj2);
+        ((ChatActivityEnterView) this.b).x0((Canvas) obj, (iic) obj2);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:116:0x026f  */
@@ -277,41 +277,41 @@ public final /* synthetic */ class c implements iic {
     private final void i(Object obj, Object obj2) {
         boolean z;
         String str;
-        kfc kfcVar;
+        lfc lfcVar;
         String str2;
         CharSequence charSequence;
-        bs6 bs6Var;
-        g32 g32Var = (g32) this.b;
+        ds6 ds6Var;
+        h32 h32Var = (h32) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        kfc kfcVar2 = (kfc) obj2;
-        boolean z2 = g32Var.e0;
-        ArrayList arrayList2 = g32Var.b0;
-        tg7 tg7Var = g32Var.V;
-        ArrayList arrayList3 = g32Var.W;
-        HashSet hashSet = g32Var.U;
-        ArrayList arrayList4 = g32Var.a0;
-        arrayList.add(bec.F(-100, ol.M(1.0f)));
+        lfc lfcVar2 = (lfc) obj2;
+        boolean z2 = h32Var.e0;
+        ArrayList arrayList2 = h32Var.b0;
+        vg7 vg7Var = h32Var.V;
+        ArrayList arrayList3 = h32Var.W;
+        HashSet hashSet = h32Var.U;
+        ArrayList arrayList4 = h32Var.a0;
+        arrayList.add(cec.F(-100, pl.M(1.0f)));
         int size = arrayList.size();
         byte b = 0;
         boolean z3 = true;
-        if (TextUtils.isEmpty(g32Var.P)) {
-            kfcVar2.V();
-            for (int i = 0; i < g32Var.T.size(); i++) {
-                bs6 bs6Var2 = (bs6) g32Var.T.get(i);
-                bs6Var2.e.K5(null, true);
-                bec i2 = ika.i(bs6Var2, new y22(g32Var, b));
-                i2.M(hashSet.contains(bs6Var2));
+        if (TextUtils.isEmpty(h32Var.P)) {
+            lfcVar2.V();
+            for (int i = 0; i < h32Var.T.size(); i++) {
+                ds6 ds6Var2 = (ds6) h32Var.T.get(i);
+                ds6Var2.e.L5(null, true);
+                cec i2 = jka.i(ds6Var2, new z22(h32Var, b));
+                i2.M(hashSet.contains(ds6Var2));
                 i2.d = -1;
                 arrayList.add(i2);
             }
-            if (g32Var.S) {
-                arrayList.add(bec.q(11, 4));
-                arrayList.add(bec.q(12, 4));
-                arrayList.add(bec.q(13, 4));
+            if (h32Var.S) {
+                arrayList.add(cec.q(11, 4));
+                arrayList.add(cec.q(12, 4));
+                arrayList.add(cec.q(13, 4));
             }
-            kfcVar2.U();
-            if (tg7Var != null) {
-                ArrayList arrayList5 = tg7Var.c;
+            lfcVar2.U();
+            if (vg7Var != null) {
+                ArrayList arrayList5 = vg7Var.c;
                 int size2 = arrayList5.size();
                 if (size2 < arrayList3.size()) {
                     arrayList3.subList(size2, arrayList3.size()).clear();
@@ -320,186 +320,186 @@ public final /* synthetic */ class c implements iic {
                 while (i3 < size2) {
                     boolean z4 = z3;
                     if (i3 >= arrayList3.size()) {
-                        bs6Var = new bs6();
-                        arrayList3.add(bs6Var);
+                        ds6Var = new ds6();
+                        arrayList3.add(ds6Var);
                     } else {
-                        bs6Var = (bs6) arrayList3.get(i3);
+                        ds6Var = (ds6) arrayList3.get(i3);
                     }
-                    if (bs6Var.e != arrayList5.get(i3)) {
-                        g32Var.x0--;
-                        bs6Var.e = (s87) arrayList5.get(i3);
+                    if (ds6Var.e != arrayList5.get(i3)) {
+                        h32Var.x0--;
+                        ds6Var.e = (u87) arrayList5.get(i3);
                     }
                     i3++;
                     z3 = z4;
                 }
             }
             boolean z5 = z3;
-            if (tg7Var != null && arrayList3 != null && !arrayList3.isEmpty()) {
+            if (vg7Var != null && arrayList3 != null && !arrayList3.isEmpty()) {
                 if (arrayList.size() > size) {
-                    arrayList.add(bec.C(-98, null));
+                    arrayList.add(cec.C(-98, null));
                 }
-                kfcVar2.V();
-                arrayList.add(bec.u(45, of6.M0(2131753889, null)));
+                lfcVar2.V();
+                arrayList.add(cec.u(45, qf6.M0(2131753889, null)));
                 for (int i4 = 0; i4 < arrayList3.size(); i4++) {
-                    bs6 bs6Var3 = (bs6) arrayList3.get(i4);
-                    bec i5 = ika.i(bs6Var3, new y22(g32Var, (byte) 0));
-                    i5.M(hashSet.contains(bs6Var3));
+                    ds6 ds6Var3 = (ds6) arrayList3.get(i4);
+                    cec i5 = jka.i(ds6Var3, new z22(h32Var, (byte) 0));
+                    i5.M(hashSet.contains(ds6Var3));
                     arrayList.add(i5);
                 }
-                if (tg7Var.f) {
-                    arrayList.add(bec.q(41, 4));
-                    arrayList.add(bec.q(42, 4));
-                    arrayList.add(bec.q(43, 4));
+                if (vg7Var.f) {
+                    arrayList.add(cec.q(41, 4));
+                    arrayList.add(cec.q(42, 4));
+                    arrayList.add(cec.q(43, 4));
                 }
-                if (!tg7Var.f && !tg7Var.e) {
-                    bec c = bec.c(g32Var.g0, R.drawable.arrow_more, of6.M0(2131745054, null));
+                if (!vg7Var.f && !vg7Var.e) {
+                    cec c = cec.c(h32Var.g0, R.drawable.arrow_more, qf6.M0(2131745052, null));
                     c.r = z5;
                     arrayList.add(c);
                 }
-                kfcVar2.U();
+                lfcVar2.U();
             }
-            if (arrayList4 != null && (!arrayList4.isEmpty() || g32Var.j0 >= 0 || g32Var.l0)) {
+            if (arrayList4 != null && (!arrayList4.isEmpty() || h32Var.j0 >= 0 || h32Var.l0)) {
                 if (arrayList.size() > size) {
-                    arrayList.add(bec.C(-98, null));
+                    arrayList.add(cec.C(-98, null));
                 }
-                kfcVar2.V();
-                arrayList.add(bec.u(((g32Var.j0 >= 0 || g32Var.l0) && arrayList4.isEmpty()) ? 25 : 20, of6.M0(2131753892, null)));
+                lfcVar2.V();
+                arrayList.add(cec.u(((h32Var.j0 >= 0 || h32Var.l0) && arrayList4.isEmpty()) ? 25 : 20, qf6.M0(2131753892, null)));
                 for (int i6 = 0; i6 < arrayList4.size(); i6++) {
-                    bs6 bs6Var4 = (bs6) arrayList4.get(i6);
-                    bs6Var4.e.K5(g32Var.P, true);
-                    bec i7 = ika.i(bs6Var4, new y22(g32Var, (byte) 0));
-                    i7.M(hashSet.contains(bs6Var4));
+                    ds6 ds6Var4 = (ds6) arrayList4.get(i6);
+                    ds6Var4.e.L5(h32Var.P, true);
+                    cec i7 = jka.i(ds6Var4, new z22(h32Var, (byte) 0));
+                    i7.M(hashSet.contains(ds6Var4));
                     arrayList.add(i7);
                 }
-                if (g32Var.j0 >= 0 || g32Var.l0) {
-                    arrayList.add(bec.q(21, 4));
-                    arrayList.add(bec.q(22, 4));
-                    arrayList.add(bec.q(23, 4));
+                if (h32Var.j0 >= 0 || h32Var.l0) {
+                    arrayList.add(cec.q(21, 4));
+                    arrayList.add(cec.q(22, 4));
+                    arrayList.add(cec.q(23, 4));
                 }
-                if (g32Var.o0) {
-                    bec c2 = bec.c(z2 ? 1 : 0, R.drawable.arrow_more, of6.M0(2131745054, null));
+                if (h32Var.o0) {
+                    cec c2 = cec.c(z2 ? 1 : 0, R.drawable.arrow_more, qf6.M0(2131745052, null));
                     c2.r = true;
                     arrayList.add(c2);
                 }
-                kfcVar2.U();
+                lfcVar2.U();
             }
         } else {
-            String lowerCase = g32Var.P.toLowerCase();
-            String J3 = ol.J3(lowerCase);
+            String lowerCase = h32Var.P.toLowerCase();
+            String K3 = pl.K3(lowerCase);
             boolean z6 = false;
             int i8 = 0;
-            while (i8 < g32Var.T.size()) {
-                bs6 bs6Var5 = (bs6) g32Var.T.get(i8);
-                String str3 = bs6Var5.a;
+            while (i8 < h32Var.T.size()) {
+                ds6 ds6Var5 = (ds6) h32Var.T.get(i8);
+                String str3 = ds6Var5.a;
                 if (str3 != null) {
                     String lowerCase2 = str3.toLowerCase();
-                    String J32 = ol.J3(lowerCase2);
-                    if (lowerCase2.startsWith(lowerCase) || cn9.t(" ", lowerCase, lowerCase2) || J32.startsWith(J3) || J32.contains(" ".concat(J3))) {
+                    String K32 = pl.K3(lowerCase2);
+                    if (lowerCase2.startsWith(lowerCase) || ep9.s(" ", lowerCase, lowerCase2) || K32.startsWith(K3) || K32.contains(" ".concat(K3))) {
                         z = true;
-                        str = bs6Var5.b;
+                        str = ds6Var5.b;
                         if (str == null) {
                             String lowerCase3 = str.toLowerCase();
-                            kfcVar = kfcVar2;
-                            String J33 = ol.J3(lowerCase3);
-                            z = z || lowerCase3.startsWith(lowerCase) || cn9.t(" ", lowerCase, lowerCase3) || J33.startsWith(J3) || J33.contains(" ".concat(J3));
+                            lfcVar = lfcVar2;
+                            String K33 = pl.K3(lowerCase3);
+                            z = z || lowerCase3.startsWith(lowerCase) || ep9.s(" ", lowerCase, lowerCase3) || K33.startsWith(K3) || K33.contains(" ".concat(K3));
                         } else {
-                            kfcVar = kfcVar2;
+                            lfcVar = lfcVar2;
                         }
                         if (z) {
                             if (!z6) {
                                 if (arrayList.size() > size) {
                                     str2 = null;
-                                    arrayList.add(bec.C(-97, null));
+                                    arrayList.add(cec.C(-97, null));
                                 } else {
                                     str2 = null;
                                 }
-                                kfcVar.V();
-                                arrayList.add(bec.u(10, of6.M0(2131753890, str2)));
+                                lfcVar.V();
+                                arrayList.add(cec.u(10, qf6.M0(2131753890, str2)));
                                 z6 = true;
                             }
-                            bs6Var5.e.K5(g32Var.P, true);
-                            bec i9 = ika.i(bs6Var5, new y22(g32Var, (byte) 0));
-                            i9.M(hashSet.contains(bs6Var5));
+                            ds6Var5.e.L5(h32Var.P, true);
+                            cec i9 = jka.i(ds6Var5, new z22(h32Var, (byte) 0));
+                            i9.M(hashSet.contains(ds6Var5));
                             i9.d = 10;
                             arrayList.add(i9);
                         }
                         i8++;
-                        kfcVar2 = kfcVar;
+                        lfcVar2 = lfcVar;
                     }
                 }
                 z = false;
-                str = bs6Var5.b;
+                str = ds6Var5.b;
                 if (str == null) {
                 }
                 if (z) {
                 }
                 i8++;
-                kfcVar2 = kfcVar;
+                lfcVar2 = lfcVar;
             }
-            kfc kfcVar3 = kfcVar2;
-            kfcVar3.U();
-            if (arrayList4 != null && (!arrayList4.isEmpty() || g32Var.j0 >= 0 || g32Var.l0)) {
+            lfc lfcVar3 = lfcVar2;
+            lfcVar3.U();
+            if (arrayList4 != null && (!arrayList4.isEmpty() || h32Var.j0 >= 0 || h32Var.l0)) {
                 if (arrayList.size() > size) {
-                    arrayList.add(bec.C(-98, null));
+                    arrayList.add(cec.C(-98, null));
                 }
-                kfcVar3.V();
-                arrayList.add(bec.u(((g32Var.j0 >= 0 || g32Var.l0) && arrayList4.isEmpty()) ? 25 : 20, of6.M0(2131753892, null)));
+                lfcVar3.V();
+                arrayList.add(cec.u(((h32Var.j0 >= 0 || h32Var.l0) && arrayList4.isEmpty()) ? 25 : 20, qf6.M0(2131753892, null)));
                 for (int i10 = 0; i10 < arrayList4.size(); i10++) {
-                    bs6 bs6Var6 = (bs6) arrayList4.get(i10);
-                    bs6Var6.e.K5(g32Var.P, true);
-                    bec i11 = ika.i(bs6Var6, new y22(g32Var, (byte) 0));
-                    i11.M(hashSet.contains(bs6Var6));
+                    ds6 ds6Var6 = (ds6) arrayList4.get(i10);
+                    ds6Var6.e.L5(h32Var.P, true);
+                    cec i11 = jka.i(ds6Var6, new z22(h32Var, (byte) 0));
+                    i11.M(hashSet.contains(ds6Var6));
                     arrayList.add(i11);
                 }
-                if (g32Var.j0 >= 0 || g32Var.l0) {
-                    arrayList.add(bec.q(21, 4));
-                    arrayList.add(bec.q(22, 4));
-                    arrayList.add(bec.q(23, 4));
+                if (h32Var.j0 >= 0 || h32Var.l0) {
+                    arrayList.add(cec.q(21, 4));
+                    arrayList.add(cec.q(22, 4));
+                    arrayList.add(cec.q(23, 4));
                 }
-                if (g32Var.o0) {
-                    bec c3 = bec.c(z2 ? 1 : 0, R.drawable.arrow_more, of6.M0(2131745054, null));
+                if (h32Var.o0) {
+                    cec c3 = cec.c(z2 ? 1 : 0, R.drawable.arrow_more, qf6.M0(2131745052, null));
                     c3.r = true;
                     arrayList.add(c3);
                 }
-                kfcVar3.U();
+                lfcVar3.U();
             }
-            if (arrayList2 != null && (!arrayList2.isEmpty() || g32Var.p0 >= 0 || g32Var.y0)) {
+            if (arrayList2 != null && (!arrayList2.isEmpty() || h32Var.p0 >= 0 || h32Var.y0)) {
                 if (arrayList.size() > size) {
-                    arrayList.add(bec.C(-96, null));
+                    arrayList.add(cec.C(-96, null));
                 }
-                kfcVar3.V();
-                arrayList.add(bec.u(((g32Var.p0 >= 0 || g32Var.y0) && arrayList2.isEmpty()) ? 35 : 30, of6.M0(2131753891, null)));
+                lfcVar3.V();
+                arrayList.add(cec.u(((h32Var.p0 >= 0 || h32Var.y0) && arrayList2.isEmpty()) ? 35 : 30, qf6.M0(2131753891, null)));
                 int size3 = arrayList2.size();
                 for (int i12 = 0; i12 < size3; i12++) {
-                    bs6 bs6Var7 = (bs6) arrayList2.get(i12);
-                    bs6Var7.e.K5(g32Var.P, true);
-                    bec i13 = ika.i(bs6Var7, new y22(g32Var, (byte) 0));
-                    i13.M(hashSet.contains(bs6Var7));
+                    ds6 ds6Var7 = (ds6) arrayList2.get(i12);
+                    ds6Var7.e.L5(h32Var.P, true);
+                    cec i13 = jka.i(ds6Var7, new z22(h32Var, (byte) 0));
+                    i13.M(hashSet.contains(ds6Var7));
                     arrayList.add(i13);
                 }
-                if (g32Var.p0 >= 0 || g32Var.y0) {
-                    arrayList.add(bec.q(31, 4));
-                    arrayList.add(bec.q(32, 4));
-                    arrayList.add(bec.q(33, 4));
+                if (h32Var.p0 >= 0 || h32Var.y0) {
+                    arrayList.add(cec.q(31, 4));
+                    arrayList.add(cec.q(32, 4));
+                    arrayList.add(cec.q(33, 4));
                 }
-                if (g32Var.s0) {
-                    bec c4 = bec.c(g32Var.f0, R.drawable.arrow_more, of6.M0(2131745054, null));
+                if (h32Var.s0) {
+                    cec c4 = cec.c(h32Var.f0, R.drawable.arrow_more, qf6.M0(2131745052, null));
                     c4.r = true;
                     arrayList.add(c4);
                 }
-                kfcVar3.U();
+                lfcVar3.U();
             }
         }
-        if (arrayList.size() > size || g32Var.S) {
+        if (arrayList.size() > size || h32Var.S) {
             charSequence = null;
-        } else if (TextUtils.isEmpty(g32Var.P)) {
+        } else if (TextUtils.isEmpty(h32Var.P)) {
             charSequence = null;
-            arrayList.add(e32.i(of6.M0(2131747962, null), of6.M0(2131747963, null)));
+            arrayList.add(f32.i(qf6.M0(2131747962, null), qf6.M0(2131747963, null)));
         } else {
             charSequence = null;
-            arrayList.add(e32.i(ol.T2(of6.a0(null, null, g32Var.P.length() >= 3 ? 2131747959 : 2131747960, g32Var.P)), of6.M0(2131747961, null)));
+            arrayList.add(f32.i(pl.U2(qf6.a0(null, null, h32Var.P.length() >= 3 ? 2131747959 : 2131747960, h32Var.P)), qf6.M0(2131747961, null)));
         }
-        arrayList.add(bec.C(-99, charSequence));
+        arrayList.add(cec.C(-99, charSequence));
     }
 
     private final void j(Object obj, Object obj2) {
@@ -510,60 +510,68 @@ public final /* synthetic */ class c implements iic {
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:214:0x02ab, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:214:0x02a9, code lost:
     
         if (r1.equals("application/vnd.openxmlformats-officedocument.presentationml.presentation") == false) goto L172;
      */
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // iic
+    /* JADX WARN: Removed duplicated region for block: B:412:0x085e  */
+    /* JADX WARN: Removed duplicated region for block: B:416:0x0870  */
+    /* JADX WARN: Removed duplicated region for block: B:430:0x08b3  */
+    /* JADX WARN: Removed duplicated region for block: B:446:0x090f  */
+    @Override // jic
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void a(Object obj, Object obj2) {
         String str;
-        bec i;
+        cec i;
         TL_iv.RichMessage richMessage;
-        bec i2;
+        cec i2;
         TL_iv.RichMessage richMessage2;
         String substring;
         String str2;
-        bec i3;
+        cec i3;
         TL_iv.RichMessage richMessage3;
         String substring2;
         String substring3;
+        ArrayList arrayList;
+        int i4;
+        int size;
+        int i5;
+        int i6;
         TLRPC.TL_textWithEntities tL_textWithEntities;
         String upperCase;
-        w5d w5dVar;
-        int i4 = 2;
+        x5d x5dVar;
+        int i7 = 2;
         str = "";
-        byte b = 15;
-        byte b2 = 4;
-        byte b3 = 3;
-        byte b4 = 7;
-        final byte b5 = 1;
-        final byte b6 = 0;
+        byte b = 4;
+        byte b2 = 3;
+        byte b3 = 7;
+        int i8 = 1;
+        final byte b4 = 0;
         switch (this.a) {
             case 0:
                 b1 b1Var = (b1) this.b;
-                ArrayList arrayList = (ArrayList) obj;
-                kfc kfcVar = (kfc) obj2;
+                ArrayList arrayList2 = (ArrayList) obj;
+                lfc lfcVar = (lfc) obj2;
                 boolean[] zArr = b1Var.g2;
                 boolean[] zArr2 = b1Var.h2;
                 a1 a1Var = b1Var.q2;
-                arrayList.add(bec.D(null));
-                arrayList.add(bec.m(b1Var.o2));
-                arrayList.add(bec.D(null));
-                kfcVar.G = true;
-                kfcVar.V();
+                arrayList2.add(cec.D(null));
+                arrayList2.add(cec.m(b1Var.o2));
+                arrayList2.add(cec.D(null));
+                lfcVar.G = true;
+                lfcVar.V();
                 a1 a1Var2 = b1Var.p2;
                 int selectedTab = a1Var2 != null ? a1Var2.getSelectedTab() : 0;
                 if (selectedTab == 0) {
                     String str3 = b1Var.i2;
                     if (str3 == null || str3.equalsIgnoreCase("und")) {
-                        arrayList.add(s9c.i(3, of6.M0(2131754983, null), null, null, null));
+                        arrayList2.add(t9c.i(3, qf6.M0(2131754983, null), null, null, null));
                     } else {
-                        String E0 = o9c.E0(b1Var.i2, null, zArr2);
-                        String M0 = of6.M0((zArr2 == null || !zArr2[0]) ? 2131754990 : 2131754991, null);
+                        String E0 = p9c.E0(b1Var.i2, null, zArr2);
+                        String M0 = qf6.M0((zArr2 == null || !zArr2[0]) ? 2131754990 : 2131754991, null);
                         int indexOf = M0.indexOf("%s");
                         if (indexOf < 0) {
                             substring3 = "";
@@ -573,13 +581,13 @@ public final /* synthetic */ class c implements iic {
                             substring3 = M0.substring(indexOf + 2);
                         }
                         if (TextUtils.isEmpty(substring2)) {
-                            E0 = o9c.z0(E0);
+                            E0 = p9c.z0(E0);
                         }
-                        arrayList.add(s9c.i(3, substring2, E0, substring3, null));
+                        arrayList2.add(t9c.i(3, substring2, E0, substring3, null));
                     }
-                    arrayList.add(b1Var.d1() ? b1Var.f1(4, b1Var.P1, false) : w9c.i(4, b1Var.O1, b1Var.N2, new b(b1Var, b2), null, null));
-                    String E02 = o9c.E0(b1Var.j2, zArr, null);
-                    String M02 = of6.M0((zArr == null || !zArr[0]) ? 2131754957 : 2131754958, null);
+                    arrayList2.add(b1Var.d1() ? b1Var.f1(4, b1Var.P1, false) : x9c.i(4, b1Var.O1, b1Var.N2, new b(b1Var, b), null, null));
+                    String E02 = p9c.E0(b1Var.j2, zArr, null);
+                    String M02 = qf6.M0((zArr == null || !zArr[0]) ? 2131754957 : 2131754958, null);
                     int indexOf2 = M02.indexOf("%s");
                     if (indexOf2 < 0) {
                         str2 = "";
@@ -590,11 +598,11 @@ public final /* synthetic */ class c implements iic {
                         str2 = substring4;
                     }
                     if (TextUtils.isEmpty(str2)) {
-                        E02 = o9c.z0(E02);
+                        E02 = p9c.z0(E02);
                     }
-                    StringBuilder r = ig4.r(E02);
-                    r.append(b1Var.k2 != null ? z00.k(new StringBuilder(" ("), b1Var.k2, ")") : "");
-                    arrayList.add(s9c.j(5, str2, r.toString(), substring, new b(b1Var, (byte) 5), b1Var.m2, new b(b1Var, (byte) 6), null));
+                    StringBuilder r = en4.r(E02);
+                    r.append(b1Var.k2 != null ? a10.k(new StringBuilder(" ("), b1Var.k2, ")") : "");
+                    arrayList2.add(t9c.j(5, str2, r.toString(), substring, new b(b1Var, (byte) 5), b1Var.m2, new b(b1Var, (byte) 6), null));
                     boolean d1 = b1Var.d1();
                     boolean z = b1Var.Q1;
                     if (d1) {
@@ -603,19 +611,19 @@ public final /* synthetic */ class c implements iic {
                         }
                         i3 = b1Var.f1(6, richMessage3, z);
                     } else {
-                        i3 = w9c.i(z ? 7 : 6, b1Var.R1, false, null, null, !z ? new b(b1Var, b4) : null);
+                        i3 = x9c.i(z ? 7 : 6, b1Var.R1, false, null, null, !z ? new b(b1Var, b3) : null);
                     }
-                    arrayList.add(i3);
+                    arrayList2.add(i3);
                 } else if (selectedTab == 1) {
-                    arrayList.add(bec.k(a1Var));
+                    arrayList2.add(cec.k(a1Var));
                     if (a1Var.getSelectedTone() instanceof u0) {
-                        arrayList.add(bec.j(10, b1Var.s2));
-                        kfcVar.U();
-                        arrayList.add(bec.C(11, null));
-                        kfcVar.V();
+                        arrayList2.add(cec.j(10, b1Var.s2));
+                        lfcVar.U();
+                        arrayList2.add(cec.C(11, null));
+                        lfcVar.V();
                     }
                     if ((a1Var.getSelectedTab() >= 0 || b1Var.m2) && (!(a1Var.getSelectedTone() instanceof u0) || TextUtils.equals(b1Var.t2.getText().toString(), b1Var.B2))) {
-                        arrayList.add(s9c.j(7, of6.M0(2131754981, null), null, null, null, b1Var.m2, new b(b1Var, (byte) 6), null));
+                        arrayList2.add(t9c.j(7, qf6.M0(2131754981, null), null, null, null, b1Var.m2, new b(b1Var, (byte) 6), null));
                         boolean d12 = b1Var.d1();
                         boolean z2 = b1Var.T1;
                         if (d12) {
@@ -624,17 +632,17 @@ public final /* synthetic */ class c implements iic {
                             }
                             i2 = b1Var.f1(8, richMessage2, z2);
                         } else {
-                            i2 = w9c.i(z2 ? 7 : 6, b1Var.U1, false, null, null, !z2 ? new b(b1Var, b4) : null);
+                            i2 = x9c.i(z2 ? 7 : 6, b1Var.U1, false, null, null, !z2 ? new b(b1Var, b3) : null);
                         }
-                        arrayList.add(i2);
+                        arrayList2.add(i2);
                     } else {
-                        arrayList.add(s9c.j(5, of6.M0(2131754984, null), null, null, null, b1Var.m2, new b(b1Var, (byte) 6), null));
-                        arrayList.add(b1Var.d1() ? b1Var.f1(6, b1Var.P1, false) : w9c.i(b1Var.T1 ? 7 : 6, b1Var.O1, false, null, null, null));
+                        arrayList2.add(t9c.j(5, qf6.M0(2131754984, null), null, null, null, b1Var.m2, new b(b1Var, (byte) 6), null));
+                        arrayList2.add(b1Var.d1() ? b1Var.f1(6, b1Var.P1, false) : x9c.i(b1Var.T1 ? 7 : 6, b1Var.O1, false, null, null, null));
                     }
                 } else if (selectedTab == 2) {
-                    arrayList.add(s9c.i(3, of6.M0(2131754984, null), null, null, null));
-                    arrayList.add(b1Var.d1() ? b1Var.f1(4, b1Var.P1, false) : w9c.i(4, b1Var.O1, b1Var.N2, new b(b1Var, b2), null, null));
-                    arrayList.add(s9c.i(5, of6.M0(2131754981, null), null, null, null));
+                    arrayList2.add(t9c.i(3, qf6.M0(2131754984, null), null, null, null));
+                    arrayList2.add(b1Var.d1() ? b1Var.f1(4, b1Var.P1, false) : x9c.i(4, b1Var.O1, b1Var.N2, new b(b1Var, b), null, null));
+                    arrayList2.add(t9c.i(5, qf6.M0(2131754981, null), null, null, null));
                     boolean d13 = b1Var.d1();
                     boolean z3 = b1Var.W1;
                     if (d13) {
@@ -643,95 +651,95 @@ public final /* synthetic */ class c implements iic {
                         }
                         i = b1Var.f1(6, richMessage, z3);
                     } else {
-                        i = w9c.i(z3 ? 7 : 6, b1Var.X1, false, null, null, !z3 ? new b(b1Var, b4) : null);
+                        i = x9c.i(z3 ? 7 : 6, b1Var.X1, false, null, null, !z3 ? new b(b1Var, b3) : null);
                     }
-                    arrayList.add(i);
+                    arrayList2.add(i);
                 }
-                kfcVar.U();
+                lfcVar.U();
                 if (b1Var.c1()) {
-                    arrayList.add(bec.C(21, null));
-                    kfcVar.V();
-                    arrayList.add(bec.j(20, b1Var.O2));
-                    kfcVar.U();
-                    arrayList.add(bec.C(22, "Every message you send in this chat will be rewritten with these settings."));
+                    arrayList2.add(cec.C(21, null));
+                    lfcVar.V();
+                    arrayList2.add(cec.j(20, b1Var.O2));
+                    lfcVar.U();
+                    arrayList2.add(cec.C(22, "Every message you send in this chat will be rewritten with these settings."));
                     break;
                 } else {
-                    arrayList.add(bec.D(null));
+                    arrayList2.add(cec.D(null));
                     break;
                 }
                 break;
             case 1:
                 f0 f0Var = (f0) this.b;
-                ArrayList arrayList2 = (ArrayList) obj;
-                kfc kfcVar2 = (kfc) obj2;
-                kfcVar2.G = true;
-                arrayList2.add(bec.D(null));
+                ArrayList arrayList3 = (ArrayList) obj;
+                lfc lfcVar2 = (lfc) obj2;
+                lfcVar2.G = true;
+                arrayList3.add(cec.D(null));
                 FrameLayout frameLayout = f0Var.R1;
-                bec becVar = new bec(-4);
-                becVar.c = frameLayout;
-                becVar.A = -1;
-                becVar.e = true;
-                arrayList2.add(becVar);
-                arrayList2.add(bec.D(null));
-                arrayList2.add(bec.m(f0Var.S1));
-                arrayList2.add(bec.E(ol.M(1.0f)));
-                arrayList2.add(bec.m(f0Var.T1));
-                arrayList2.add(bec.E(ol.M(24.0f)));
+                cec cecVar = new cec(-4);
+                cecVar.c = frameLayout;
+                cecVar.A = -1;
+                cecVar.e = true;
+                arrayList3.add(cecVar);
+                arrayList3.add(cec.D(null));
+                arrayList3.add(cec.m(f0Var.S1));
+                arrayList3.add(cec.E(pl.M(1.0f)));
+                arrayList3.add(cec.m(f0Var.T1));
+                arrayList3.add(cec.E(pl.M(24.0f)));
                 TL_aicompose.AiComposeTone aiComposeTone = f0Var.O1;
                 if (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) {
                     TL_aicompose.TL_aiComposeTone tL_aiComposeTone = (TL_aicompose.TL_aiComposeTone) aiComposeTone;
                     TL_aicompose.aiComposeToneExample aicomposetoneexample = f0Var.Z1[f0Var.Y1];
-                    kfcVar2.V();
-                    arrayList2.add(s9c.j(3, of6.M0(2131754998, null), null, null, null, false, null, new b0(f0Var, b5)));
-                    arrayList2.add(w9c.i(4, aicomposetoneexample == null ? f0.U0() : s87.h0(aicomposetoneexample.from, false), false, null, null, null));
-                    arrayList2.add(s9c.i(5, of6.M0(2131755001, null), null, null, null));
-                    arrayList2.add(w9c.i(6, aicomposetoneexample == null ? f0.U0() : s87.h0(aicomposetoneexample.to, false), false, null, null, null));
-                    kfcVar2.U();
-                    TLRPC.User X1 = tL_aiComposeTone.author_id != 0 ? yg7.s1(f0Var.a).X1(Long.valueOf(tL_aiComposeTone.author_id)) : null;
-                    String p = lhc.p(X1);
-                    int i5 = tL_aiComposeTone.installs_count;
+                    lfcVar2.V();
+                    arrayList3.add(t9c.j(3, qf6.M0(2131754998, null), null, null, null, false, null, new b0(f0Var, (byte) 1)));
+                    arrayList3.add(x9c.i(4, aicomposetoneexample == null ? f0.U0() : u87.h0(aicomposetoneexample.from, false), false, null, null, null));
+                    arrayList3.add(t9c.i(5, qf6.M0(2131755001, null), null, null, null));
+                    arrayList3.add(x9c.i(6, aicomposetoneexample == null ? f0.U0() : u87.h0(aicomposetoneexample.to, false), false, null, null, null));
+                    lfcVar2.U();
+                    TLRPC.User X1 = tL_aiComposeTone.author_id != 0 ? ah7.s1(f0Var.a).X1(Long.valueOf(tL_aiComposeTone.author_id)) : null;
+                    String p = mhc.p(X1);
+                    int i9 = tL_aiComposeTone.installs_count;
                     if (X1 != null) {
-                        arrayList2.add(bec.D(ol.N2((i5 > 0 ? of6.G(i5, "AIEditorUsedBy", new Object[0]).concat(" ") : "").concat(TextUtils.isEmpty(p) ? of6.a0(null, null, 2131754996, lhc.r(X1)) : of6.a0(null, null, 2131754996, z00.i("@", p))), wtb.Xc, f0Var.H0, new lg2(f0Var, tL_aiComposeTone, (byte) 16), false)));
-                    } else if (i5 > 0) {
-                        arrayList2.add(bec.D(of6.G(i5, "AIEditorUsedBy", new Object[0])));
+                        arrayList3.add(cec.D(pl.O2((i9 > 0 ? qf6.G(i9, "AIEditorUsedBy", new Object[0]).concat(" ") : "").concat(TextUtils.isEmpty(p) ? qf6.a0(null, null, 2131754996, mhc.r(X1)) : qf6.a0(null, null, 2131754996, a10.i("@", p))), wtb.Xc, f0Var.H0, new mg2(f0Var, tL_aiComposeTone, (byte) 16), false)));
+                    } else if (i9 > 0) {
+                        arrayList3.add(cec.D(qf6.G(i9, "AIEditorUsedBy", new Object[0])));
                     }
                 }
-                arrayList2.add(bec.E(ol.M(32.0f)));
+                arrayList3.add(cec.E(pl.M(32.0f)));
                 break;
             case 2:
                 s0 s0Var = (s0) this.b;
-                ArrayList arrayList3 = (ArrayList) obj;
-                arrayList3.add(bec.D(null));
-                arrayList3.add(bec.m(s0Var.O1));
-                arrayList3.add(bec.D(null));
-                arrayList3.add(bec.k(s0Var.R1));
-                arrayList3.add(bec.D(null));
-                arrayList3.add(bec.k(s0Var.S1));
-                arrayList3.add(bec.D(null));
+                ArrayList arrayList4 = (ArrayList) obj;
+                arrayList4.add(cec.D(null));
+                arrayList4.add(cec.m(s0Var.O1));
+                arrayList4.add(cec.D(null));
+                arrayList4.add(cec.k(s0Var.R1));
+                arrayList4.add(cec.D(null));
+                arrayList4.add(cec.k(s0Var.S1));
+                arrayList4.add(cec.D(null));
                 if (s0Var.a2 != null) {
-                    bec e = bec.e(1, of6.M0(2131754995, null));
+                    cec e = cec.e(1, qf6.M0(2131754995, null));
                     e.s = true;
-                    arrayList3.add(e);
-                    arrayList3.add(bec.D(null));
+                    arrayList4.add(e);
+                    arrayList4.add(cec.D(null));
                 }
-                arrayList3.add(bec.m(s0Var.T1));
+                arrayList4.add(cec.m(s0Var.T1));
                 break;
             case 3:
                 p5 p5Var = (p5) this.b;
-                ArrayList arrayList4 = (ArrayList) obj;
+                ArrayList arrayList5 = (ArrayList) obj;
                 List<TL_stars.TL_StarGiftAuctionAcquiredGift> list = p5Var.O1;
                 if (list != null) {
                     for (TL_stars.TL_StarGiftAuctionAcquiredGift tL_StarGiftAuctionAcquiredGift : list) {
-                        sy4 sy4Var = p5Var.P1;
-                        t tVar = new t(p5Var, tL_StarGiftAuctionAcquiredGift, b3);
-                        int i6 = n5.b;
-                        bec L = bec.L(n5.class);
+                        uy4 uy4Var = p5Var.P1;
+                        t tVar = new t(p5Var, tL_StarGiftAuctionAcquiredGift, b2);
+                        int i10 = n5.b;
+                        cec L = cec.L(n5.class);
                         L.H = tL_StarGiftAuctionAcquiredGift;
-                        L.I = sy4Var;
+                        L.I = uy4Var;
                         L.E = tVar;
-                        arrayList4.add(L);
+                        arrayList5.add(L);
                     }
-                    arrayList4.add(bec.E(ol.M(16.0f)));
+                    arrayList5.add(cec.E(pl.M(16.0f)));
                     break;
                 }
                 break;
@@ -740,152 +748,186 @@ public final /* synthetic */ class c implements iic {
                 break;
             case 5:
                 final fb fbVar = (fb) this.b;
-                ArrayList arrayList5 = (ArrayList) obj;
+                ArrayList arrayList6 = (ArrayList) obj;
                 db dbVar = fbVar.E;
-                ArrayList arrayList6 = fbVar.y;
-                if (!fbVar.b && arrayList6.isEmpty()) {
-                    arrayList5.add(bec.k(fbVar.d));
+                ArrayList arrayList7 = fbVar.y;
+                if (!fbVar.b && arrayList7.isEmpty()) {
+                    arrayList6.add(cec.k(fbVar.d));
                 }
                 SharedPreferences sharedPreferences = fbVar.getContext().getSharedPreferences("webhistory", 0);
-                ArrayList arrayList7 = new ArrayList();
+                ArrayList arrayList8 = new ArrayList();
                 String string = sharedPreferences.getString("queries_json", null);
                 if (string != null) {
                     try {
-                        ArrayList arrayList8 = new ArrayList();
+                        arrayList = new ArrayList();
                         JSONArray jSONArray = new JSONArray(string);
-                        for (int i7 = 0; i7 < jSONArray.length(); i7++) {
-                            JSONObject jSONObject = jSONArray.getJSONObject(i7);
-                            eb ebVar = new eb(jSONObject.optString("name"), jSONObject.optLong("usage", System.currentTimeMillis()));
-                            ebVar.c = jSONObject.optDouble("rank", 0.0d);
-                            arrayList8.add(ebVar);
-                        }
-                        Collections.sort(arrayList8, new ta((byte) 0));
-                        int size = arrayList8.size();
-                        int i8 = 0;
-                        while (i8 < size) {
-                            Object obj3 = arrayList8.get(i8);
-                            i8++;
-                            eb ebVar2 = (eb) obj3;
-                            if (arrayList7.size() < 20) {
-                                arrayList7.add(ebVar2.a);
+                        int i11 = 0;
+                        while (i11 < jSONArray.length()) {
+                            JSONObject jSONObject = jSONArray.getJSONObject(i11);
+                            i4 = i8;
+                            try {
+                                eb ebVar = new eb(jSONObject.optString("name"), jSONObject.optLong("usage", System.currentTimeMillis()));
+                                ebVar.c = jSONObject.optDouble("rank", 0.0d);
+                                arrayList.add(ebVar);
+                                i11++;
+                                i8 = i4;
+                            } catch (Exception unused) {
                             }
                         }
-                    } catch (Exception unused) {
+                        i4 = i8;
+                        Collections.sort(arrayList, new ta((byte) 0));
+                        size = arrayList.size();
+                        i5 = 0;
+                    } catch (Exception unused2) {
                     }
-                }
-                arrayList6.size();
-                arrayList7.size();
-                if (!arrayList6.isEmpty()) {
-                    arrayList5.add(bec.k(fbVar.w));
-                }
-                int i9 = 0;
-                while (i9 < arrayList6.size()) {
-                    final String str4 = (String) arrayList6.get(i9);
-                    boolean z4 = i9 == 0;
-                    boolean z5 = i9 == arrayList6.size() - 1;
-                    View.OnClickListener onClickListener = new View.OnClickListener() { // from class: va
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view) {
-                            byte b7 = b6;
-                            String str5 = str4;
-                            fb fbVar2 = fbVar;
-                            switch (b7) {
-                                case 0:
-                                    gt gtVar = fbVar2.N;
-                                    if (gtVar != null) {
-                                        gtVar.a(str5);
-                                        break;
-                                    }
-                                    break;
-                                default:
-                                    gt gtVar2 = fbVar2.N;
-                                    if (gtVar2 != null) {
-                                        gtVar2.a(str5);
-                                        break;
-                                    }
-                                    break;
+                    while (i5 < size) {
+                        Object obj3 = arrayList.get(i5);
+                        i5++;
+                        eb ebVar2 = (eb) obj3;
+                        if (arrayList8.size() >= 20) {
+                            arrayList7.size();
+                            arrayList8.size();
+                            if (!arrayList7.isEmpty()) {
+                                arrayList6.add(cec.k(fbVar.w));
                             }
-                        }
-                    };
-                    int i10 = xa.b;
-                    bec L2 = bec.L(xa.class);
-                    L2.A = 1;
-                    L2.m = str4;
-                    L2.E = onClickListener;
-                    L2.r = z4;
-                    L2.s = z5;
-                    L2.H = Boolean.TRUE;
-                    L2.I = fbVar;
-                    arrayList5.add(L2);
-                    i9++;
-                }
-                if (!arrayList7.isEmpty()) {
-                    arrayList5.add(bec.t(of6.M0(2131742456, null), of6.M0(2131742460, null), new k1(fbVar, (byte) 5)));
-                    int i11 = 0;
-                    while (i11 < arrayList7.size()) {
-                        final String str5 = (String) arrayList7.get(i11);
-                        boolean z6 = i11 == 0;
-                        boolean z7 = i11 == arrayList7.size() - 1;
-                        View.OnClickListener onClickListener2 = new View.OnClickListener() { // from class: va
-                            @Override // android.view.View.OnClickListener
-                            public final void onClick(View view) {
-                                byte b7 = b5;
-                                String str52 = str5;
-                                fb fbVar2 = fbVar;
-                                switch (b7) {
-                                    case 0:
-                                        gt gtVar = fbVar2.N;
-                                        if (gtVar != null) {
-                                            gtVar.a(str52);
-                                            break;
+                            i6 = 0;
+                            while (i6 < arrayList7.size()) {
+                                final String str4 = (String) arrayList7.get(i6);
+                                boolean z4 = i6 == 0 ? i4 : 0;
+                                boolean z5 = i6 == arrayList7.size() + (-1) ? i4 : 0;
+                                View.OnClickListener onClickListener = new View.OnClickListener() { // from class: va
+                                    @Override // android.view.View.OnClickListener
+                                    public final void onClick(View view) {
+                                        byte b5 = b4;
+                                        String str5 = str4;
+                                        fb fbVar2 = fbVar;
+                                        switch (b5) {
+                                            case 0:
+                                                ht htVar = fbVar2.N;
+                                                if (htVar != null) {
+                                                    htVar.a(str5);
+                                                    break;
+                                                }
+                                                break;
+                                            default:
+                                                ht htVar2 = fbVar2.N;
+                                                if (htVar2 != null) {
+                                                    htVar2.a(str5);
+                                                    break;
+                                                }
+                                                break;
                                         }
-                                        break;
-                                    default:
-                                        gt gtVar2 = fbVar2.N;
-                                        if (gtVar2 != null) {
-                                            gtVar2.a(str52);
-                                            break;
+                                    }
+                                };
+                                int i12 = xa.b;
+                                cec L2 = cec.L(xa.class);
+                                L2.A = i4;
+                                L2.m = str4;
+                                L2.E = onClickListener;
+                                L2.r = z4;
+                                L2.s = z5;
+                                L2.H = Boolean.TRUE;
+                                L2.I = fbVar;
+                                arrayList6.add(L2);
+                                i6++;
+                                i4 = 1;
+                            }
+                            if (!arrayList8.isEmpty()) {
+                                arrayList6.add(cec.t(qf6.M0(2131742454, null), qf6.M0(2131742458, null), new k1(fbVar, (byte) 5)));
+                                int i13 = 0;
+                                while (i13 < arrayList8.size()) {
+                                    final String str5 = (String) arrayList8.get(i13);
+                                    boolean z6 = i13 == 0;
+                                    final byte b5 = 1;
+                                    boolean z7 = i13 == arrayList8.size() - 1;
+                                    View.OnClickListener onClickListener2 = new View.OnClickListener() { // from class: va
+                                        @Override // android.view.View.OnClickListener
+                                        public final void onClick(View view) {
+                                            byte b52 = b5;
+                                            String str52 = str5;
+                                            fb fbVar2 = fbVar;
+                                            switch (b52) {
+                                                case 0:
+                                                    ht htVar = fbVar2.N;
+                                                    if (htVar != null) {
+                                                        htVar.a(str52);
+                                                        break;
+                                                    }
+                                                    break;
+                                                default:
+                                                    ht htVar2 = fbVar2.N;
+                                                    if (htVar2 != null) {
+                                                        htVar2.a(str52);
+                                                        break;
+                                                    }
+                                                    break;
+                                            }
                                         }
-                                        break;
+                                    };
+                                    int i14 = xa.b;
+                                    cec L3 = cec.L(xa.class);
+                                    L3.A = 0;
+                                    L3.m = str5;
+                                    L3.E = onClickListener2;
+                                    L3.r = z6;
+                                    L3.s = z7;
+                                    L3.H = Boolean.TRUE;
+                                    L3.I = fbVar;
+                                    arrayList6.add(L3);
+                                    i13++;
                                 }
                             }
-                        };
-                        int i12 = xa.b;
-                        bec L3 = bec.L(xa.class);
-                        L3.A = 0;
-                        L3.m = str5;
-                        L3.E = onClickListener2;
-                        L3.r = z6;
-                        L3.s = z7;
-                        L3.H = Boolean.TRUE;
-                        L3.I = fbVar;
-                        arrayList5.add(L3);
-                        i11++;
+                            if (dbVar != null) {
+                                ArrayList arrayList9 = dbVar.a;
+                                if (!arrayList9.isEmpty()) {
+                                    arrayList6.add(cec.s(qf6.M0(2131742455, null)));
+                                    while (b4 < arrayList9.size()) {
+                                        u87 u87Var = (u87) arrayList9.get(b4);
+                                        if (!TextUtils.isEmpty(fb.a(u87Var))) {
+                                            int i15 = bb.b;
+                                            cec L4 = cec.L(bb.class);
+                                            L4.A = 3;
+                                            L4.r = true;
+                                            L4.I = u87Var;
+                                            arrayList6.add(L4);
+                                        }
+                                        b4++;
+                                    }
+                                    if (!dbVar.f) {
+                                        arrayList6.add(cec.q(arrayList6.size(), 32));
+                                        arrayList6.add(cec.q(arrayList6.size(), 32));
+                                        arrayList6.add(cec.q(arrayList6.size(), 32));
+                                        break;
+                                    }
+                                }
+                            }
+                        } else {
+                            arrayList8.add(ebVar2.a);
+                        }
+                    }
+                    arrayList7.size();
+                    arrayList8.size();
+                    if (!arrayList7.isEmpty()) {
+                    }
+                    i6 = 0;
+                    while (i6 < arrayList7.size()) {
+                    }
+                    if (!arrayList8.isEmpty()) {
+                    }
+                    if (dbVar != null) {
                     }
                 }
+                i4 = i8;
+                arrayList7.size();
+                arrayList8.size();
+                if (!arrayList7.isEmpty()) {
+                }
+                i6 = 0;
+                while (i6 < arrayList7.size()) {
+                }
+                if (!arrayList8.isEmpty()) {
+                }
                 if (dbVar != null) {
-                    ArrayList arrayList9 = dbVar.a;
-                    if (!arrayList9.isEmpty()) {
-                        arrayList5.add(bec.s(of6.M0(2131742457, null)));
-                        while (b6 < arrayList9.size()) {
-                            s87 s87Var = (s87) arrayList9.get(b6);
-                            if (!TextUtils.isEmpty(fb.a(s87Var))) {
-                                int i13 = bb.b;
-                                bec L4 = bec.L(bb.class);
-                                L4.A = 3;
-                                L4.r = true;
-                                L4.I = s87Var;
-                                arrayList5.add(L4);
-                            }
-                            b6++;
-                        }
-                        if (!dbVar.f) {
-                            arrayList5.add(bec.q(arrayList5.size(), 32));
-                            arrayList5.add(bec.q(arrayList5.size(), 32));
-                            arrayList5.add(bec.q(arrayList5.size(), 32));
-                            break;
-                        }
-                    }
                 }
                 break;
             case 6:
@@ -893,180 +935,180 @@ public final /* synthetic */ class c implements iic {
                 ArrayList arrayList10 = (ArrayList) obj;
                 boolean z8 = jbVar.S1;
                 if (jbVar.P1 != null) {
-                    arrayList10.add(bec.D(null));
-                    arrayList10.add(bec.v(of6.M0(2131750959, null)));
-                    bec B = bec.B(jbVar.T0(0), of6.M0(z8 ? 2131750938 : 2131750936, null), 2);
+                    arrayList10.add(cec.D(null));
+                    arrayList10.add(cec.v(qf6.M0(2131750959, null)));
+                    cec B = cec.B(jbVar.T0(0), qf6.M0(z8 ? 2131750938 : 2131750936, null), 2);
                     TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter = jbVar.P1;
                     B.M(tL_channelAdminLogEventsFilter.promote || tL_channelAdminLogEventsFilter.demote || (z8 && (tL_channelAdminLogEventsFilter.kick || tL_channelAdminLogEventsFilter.ban || tL_channelAdminLogEventsFilter.unkick || tL_channelAdminLogEventsFilter.unban)) || tL_channelAdminLogEventsFilter.invite || tL_channelAdminLogEventsFilter.join || tL_channelAdminLogEventsFilter.leave || tL_channelAdminLogEventsFilter.edit_rank);
                     B.f = !jbVar.U1;
-                    B.E = new ib(jbVar, b6, b6);
+                    B.E = new ib(jbVar, b4, b4);
                     arrayList10.add(B);
                     if (jbVar.U1) {
-                        bec A = bec.A(3, of6.M0(2131750941, null));
+                        cec A = cec.A(3, qf6.M0(2131750941, null));
                         A.i = 1;
                         TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter2 = jbVar.P1;
                         A.M(tL_channelAdminLogEventsFilter2.promote || tL_channelAdminLogEventsFilter2.demote);
                         arrayList10.add(A);
                         if (z8) {
-                            bec A2 = bec.A(4, of6.M0(2131750944, null));
+                            cec A2 = cec.A(4, qf6.M0(2131750944, null));
                             A2.i = 1;
                             TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter3 = jbVar.P1;
                             A2.M(tL_channelAdminLogEventsFilter3.kick || tL_channelAdminLogEventsFilter3.ban || tL_channelAdminLogEventsFilter3.unkick || tL_channelAdminLogEventsFilter3.unban);
                             arrayList10.add(A2);
                         }
-                        bec A3 = bec.A(5, of6.M0(z8 ? 2131750945 : 2131750943, null));
+                        cec A3 = cec.A(5, qf6.M0(z8 ? 2131750945 : 2131750943, null));
                         A3.i = 1;
                         TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter4 = jbVar.P1;
                         A3.M(tL_channelAdminLogEventsFilter4.invite || tL_channelAdminLogEventsFilter4.join);
                         arrayList10.add(A3);
-                        bec A4 = bec.A(6, of6.M0(z8 ? 2131750949 : 2131750948, null));
+                        cec A4 = cec.A(6, qf6.M0(z8 ? 2131750949 : 2131750948, null));
                         A4.i = 1;
                         A4.M(jbVar.P1.leave);
                         arrayList10.add(A4);
                         if (z8) {
-                            bec A5 = bec.A(7, of6.M0(2131750947, null));
+                            cec A5 = cec.A(7, qf6.M0(2131750947, null));
                             A5.i = 1;
                             A5.M(jbVar.P1.edit_rank);
                             arrayList10.add(A5);
                         }
                     }
-                    bec B2 = bec.B(jbVar.T0(1), of6.M0(z8 ? 2131750939 : 2131750940, null), 8);
+                    cec B2 = cec.B(jbVar.T0(1), qf6.M0(z8 ? 2131750939 : 2131750940, null), 8);
                     TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter5 = jbVar.P1;
                     B2.M(tL_channelAdminLogEventsFilter5.info || tL_channelAdminLogEventsFilter5.settings || tL_channelAdminLogEventsFilter5.invites || tL_channelAdminLogEventsFilter5.group_call);
                     B2.f = !jbVar.V1;
-                    B2.E = new ib(jbVar, b5, b6);
+                    B2.E = new ib(jbVar, i8, b4);
                     arrayList10.add(B2);
                     if (jbVar.V1) {
-                        bec A6 = bec.A(9, of6.M0(z8 ? 2131750952 : 2131750955, null));
+                        cec A6 = cec.A(9, qf6.M0(z8 ? 2131750952 : 2131750955, null));
                         A6.i = 1;
                         TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter6 = jbVar.P1;
                         A6.M(tL_channelAdminLogEventsFilter6.info || tL_channelAdminLogEventsFilter6.settings);
                         arrayList10.add(A6);
-                        bec A7 = bec.A(10, of6.M0(2131750951, null));
+                        cec A7 = cec.A(10, qf6.M0(2131750951, null));
                         A7.i = 1;
                         A7.M(jbVar.P1.invites);
                         arrayList10.add(A7);
-                        bec A8 = bec.A(11, of6.M0(2131750956, null));
+                        cec A8 = cec.A(11, qf6.M0(2131750956, null));
                         A8.i = 1;
                         A8.M(jbVar.P1.group_call);
                         arrayList10.add(A8);
                     }
-                    bec B3 = bec.B(jbVar.T0(2), of6.M0(2131750937, null), 12);
+                    cec B3 = cec.B(jbVar.T0(2), qf6.M0(2131750937, null), 12);
                     TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter7 = jbVar.P1;
                     B3.M(tL_channelAdminLogEventsFilter7.delete || tL_channelAdminLogEventsFilter7.edit || tL_channelAdminLogEventsFilter7.pinned);
                     B3.f = !jbVar.W1;
-                    B3.E = new ib(jbVar, i4, b6);
+                    B3.E = new ib(jbVar, i7, b4);
                     arrayList10.add(B3);
                     if (jbVar.W1) {
-                        bec A9 = bec.A(13, of6.M0(2131750954, null));
+                        cec A9 = cec.A(13, qf6.M0(2131750954, null));
                         A9.i = 1;
                         A9.M(jbVar.P1.delete);
                         arrayList10.add(A9);
-                        bec A10 = bec.A(14, of6.M0(2131750953, null));
+                        cec A10 = cec.A(14, qf6.M0(2131750953, null));
                         A10.i = 1;
                         A10.M(jbVar.P1.edit);
                         arrayList10.add(A10);
-                        bec A11 = bec.A(15, of6.M0(2131750942, null));
+                        cec A11 = cec.A(15, qf6.M0(2131750942, null));
                         A11.i = 1;
                         A11.M(jbVar.P1.pinned);
                         arrayList10.add(A11);
                     }
-                    arrayList10.add(bec.D(null));
-                    arrayList10.add(bec.v(of6.M0(2131750958, null)));
-                    bec A12 = bec.A(16, of6.M0(2131750957, null));
-                    zl6 zl6Var = jbVar.R1;
-                    int m = zl6Var == null ? 0 : zl6Var.m();
+                    arrayList10.add(cec.D(null));
+                    arrayList10.add(cec.v(qf6.M0(2131750958, null)));
+                    cec A12 = cec.A(16, qf6.M0(2131750957, null));
+                    bm6 bm6Var = jbVar.R1;
+                    int m = bm6Var == null ? 0 : bm6Var.m();
                     ArrayList arrayList11 = jbVar.Q1;
                     A12.M(m >= (arrayList11 == null ? 0 : arrayList11.size()));
                     arrayList10.add(A12);
                     if (jbVar.Q1 != null) {
-                        for (int i14 = 0; i14 < jbVar.Q1.size(); i14++) {
-                            long n = uh3.n(((TLRPC.ChannelParticipant) jbVar.Q1.get(i14)).peer);
-                            TLRPC.User X12 = yg7.s1(jbVar.a).X1(Long.valueOf(n));
-                            bec becVar2 = new bec(37);
-                            becVar2.d = (-1) - i14;
-                            becVar2.H = X12;
-                            becVar2.i = 1;
-                            zl6 zl6Var2 = jbVar.R1;
-                            becVar2.M(zl6Var2 != null && zl6Var2.d(n));
-                            arrayList10.add(becVar2);
+                        for (int i16 = 0; i16 < jbVar.Q1.size(); i16++) {
+                            long n = vh3.n(((TLRPC.ChannelParticipant) jbVar.Q1.get(i16)).peer);
+                            TLRPC.User X12 = ah7.s1(jbVar.a).X1(Long.valueOf(n));
+                            cec cecVar2 = new cec(37);
+                            cecVar2.d = (-1) - i16;
+                            cecVar2.H = X12;
+                            cecVar2.i = 1;
+                            bm6 bm6Var2 = jbVar.R1;
+                            cecVar2.M(bm6Var2 != null && bm6Var2.d(n));
+                            arrayList10.add(cecVar2);
                         }
                         break;
                     }
                 }
                 break;
             case 7:
-                ((cc) this.b).D0((ArrayList) obj, (kfc) obj2);
+                ((cc) this.b).D0((ArrayList) obj, (lfc) obj2);
                 break;
             case 8:
-                gg2 gg2Var = (gg2) this.b;
+                hg2 hg2Var = (hg2) this.b;
                 TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI = (TLRPC.TL_composedMessageWithAI) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 if (tL_error == null && tL_composedMessageWithAI != null && (tL_textWithEntities = tL_composedMessageWithAI.result_text) != null) {
-                    gg2Var.a(s87.h0(tL_textWithEntities, false), null);
+                    hg2Var.a(u87.h0(tL_textWithEntities, false), null);
                     break;
                 } else {
                     if (tL_error == null) {
                         tL_error = new TLRPC.TL_error();
                     }
-                    gg2Var.a(null, tL_error);
+                    hg2Var.a(null, tL_error);
                     break;
                 }
             case 9:
-                qc qcVar = (qc) this.b;
+                rc rcVar = (rc) this.b;
                 TL_aicompose.Tones tones = (TL_aicompose.Tones) obj;
-                ArrayList arrayList12 = qcVar.b;
-                qcVar.f = -1;
-                qcVar.g = System.currentTimeMillis();
+                ArrayList arrayList12 = rcVar.b;
+                rcVar.f = -1;
+                rcVar.g = System.currentTimeMillis();
                 if (tones instanceof TL_aicompose.TL_tones) {
-                    yg7.s1(qcVar.a).i4(tones.users, false);
+                    ah7.s1(rcVar.a).k4(tones.users, false);
                     arrayList12.clear();
                     TL_aicompose.TL_tones tL_tones = (TL_aicompose.TL_tones) tones;
                     arrayList12.addAll(tL_tones.tones);
-                    qcVar.c = tL_tones.hash;
-                    qcVar.d();
-                    qcVar.c();
+                    rcVar.c = tL_tones.hash;
+                    rcVar.d();
+                    rcVar.c();
                     break;
                 }
                 break;
             case 10:
                 ArrayList arrayList13 = (ArrayList) obj;
-                arrayList13.add(((sz) this.b).P1);
-                arrayList13.add(bec.E(ol.M(16.0f)));
+                arrayList13.add(((tz) this.b).P1);
+                arrayList13.add(cec.E(pl.M(16.0f)));
                 break;
             case 11:
-                ((ArrayList) obj).add(bec.j(-1, ((d00) this.b).Q1));
+                ((ArrayList) obj).add(cec.j(-1, ((e00) this.b).Q1));
                 break;
             case 12:
-                ((ArrayList) obj).add(bec.j(-1, ((l00) this.b).Q1));
+                ((ArrayList) obj).add(cec.j(-1, ((m00) this.b).Q1));
                 break;
             case 13:
-                ad0 ad0Var = (ad0) this.b;
-                ad0Var.w.setBackground(new BitmapDrawable((Bitmap) obj));
-                ad0Var.x = false;
-                w25 w25Var = ad0Var.h;
-                w25Var.a((Bitmap) obj2);
-                rl0.d(w25Var, ad0Var);
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = ad0Var.d;
+                bd0 bd0Var = (bd0) this.b;
+                bd0Var.w.setBackground(new BitmapDrawable((Bitmap) obj));
+                bd0Var.x = false;
+                y25 y25Var = bd0Var.h;
+                y25Var.a((Bitmap) obj2);
+                sl0.d(y25Var, bd0Var);
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = bd0Var.d;
                 if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
                     actionBarPopupWindow$ActionBarPopupWindowLayout.invalidate();
                     break;
                 }
                 break;
             case 14:
-                ((ae0) this.b).a0((ArrayList) obj, (kfc) obj2);
+                ((be0) this.b).a0((ArrayList) obj, (lfc) obj2);
                 break;
             case 15:
-                ((sp0) this.b).Z((ArrayList) obj);
+                ((tp0) this.b).Z((ArrayList) obj);
                 break;
             case 16:
-                un unVar = (un) this.b;
+                vn vnVar = (vn) this.b;
                 String str6 = (String) obj;
                 Long l = (Long) obj2;
                 StringBuilder sb = new StringBuilder();
                 if (l.longValue() > 0) {
                     sb.append("~");
-                    sb.append(ol.j0(l.longValue(), false, false));
+                    sb.append(pl.j0(l.longValue(), false, false));
                 }
                 if (str6 == null) {
                     upperCase = null;
@@ -1075,284 +1117,284 @@ public final /* synthetic */ class c implements iic {
                         switch (str6.hashCode()) {
                             case -2008589971:
                                 if (str6.equals("application/epub+zip")) {
-                                    b4 = 0;
+                                    b3 = 0;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case -1719571662:
                                 if (str6.equals("application/vnd.oasis.opendocument.text")) {
-                                    b4 = 1;
+                                    b3 = 1;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case -1664118616:
                                 if (str6.equals("video/3gpp")) {
-                                    b4 = 2;
+                                    b3 = 2;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case -1578389996:
                                 if (str6.equals("application/vnd.ms-fontobject")) {
-                                    b4 = 3;
+                                    b3 = 3;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case -1348237359:
                                 if (str6.equals("application/x-cdf")) {
-                                    b4 = 4;
+                                    b3 = 4;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case -1348236892:
                                 if (str6.equals("application/x-csh")) {
-                                    b4 = 5;
+                                    b3 = 5;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case -1079884372:
                                 if (str6.equals("video/x-msvideo")) {
-                                    b4 = 6;
+                                    b3 = 6;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case -1073633483:
                                 break;
                             case -1071817359:
                                 if (str6.equals("application/vnd.ms-powerpoint")) {
-                                    b4 = 8;
+                                    b3 = 8;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case -1050893613:
                                 if (str6.equals("application/vnd.openxmlformats-officedocument.wordprocessingml.document")) {
-                                    b4 = 9;
+                                    b3 = 9;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case -1007601745:
                                 if (str6.equals("audio/x-midi")) {
-                                    b4 = 10;
+                                    b3 = 10;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case -958424608:
                                 if (str6.equals("text/calendar")) {
-                                    b4 = 11;
+                                    b3 = 11;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case -816908365:
                                 if (str6.equals("application/x-httpd-php")) {
-                                    b4 = 12;
+                                    b3 = 12;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case -648684635:
                                 if (str6.equals("audio/3gpp2")) {
-                                    b4 = 13;
+                                    b3 = 13;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case -433129473:
                                 if (str6.equals("application/vnd.apple.installer+xml")) {
-                                    b4 = 14;
+                                    b3 = 14;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case -366307023:
                                 if (str6.equals("application/vnd.ms-excel")) {
-                                    b4 = 15;
+                                    b3 = 15;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case -48069494:
                                 if (str6.equals("video/3gpp2")) {
-                                    b4 = 16;
+                                    b3 = 16;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case -43923783:
                                 if (str6.equals("application/gzip")) {
-                                    b4 = 17;
+                                    b3 = 17;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case -43491031:
                                 if (str6.equals("application/x-sh")) {
-                                    b4 = 18;
+                                    b3 = 18;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 187091926:
                                 if (str6.equals("audio/ogg")) {
-                                    b4 = 19;
+                                    b3 = 19;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 817335912:
                                 if (str6.equals("text/plain")) {
-                                    b4 = 20;
+                                    b3 = 20;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 859118878:
                                 if (str6.equals("application/x-abiword")) {
-                                    b4 = 21;
+                                    b3 = 21;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 886992732:
                                 if (str6.equals("application/ld+json")) {
-                                    b4 = 22;
+                                    b3 = 22;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 904647503:
                                 if (str6.equals("application/msword")) {
-                                    b4 = 23;
+                                    b3 = 23;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 1154306387:
                                 if (str6.equals("application/x-bzip")) {
-                                    b4 = 24;
+                                    b3 = 24;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 1154455342:
                                 if (str6.equals("application/x-gzip")) {
-                                    b4 = 25;
+                                    b3 = 25;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 1178484637:
                                 if (str6.equals("application/octet-stream")) {
-                                    b4 = 26;
+                                    b3 = 26;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 1423759679:
                                 if (str6.equals("application/x-bzip2")) {
-                                    b4 = 27;
+                                    b3 = 27;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 1436962847:
                                 if (str6.equals("application/vnd.oasis.opendocument.presentation")) {
-                                    b4 = 28;
+                                    b3 = 28;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 1454024983:
                                 if (str6.equals("application/x-7z-compressed")) {
-                                    b4 = 29;
+                                    b3 = 29;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 1455492626:
                                 if (str6.equals("application/x-freearc")) {
-                                    b4 = 30;
+                                    b3 = 30;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 1503095341:
                                 if (str6.equals("audio/3gpp")) {
-                                    b4 = 31;
+                                    b3 = 31;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 1504831518:
                                 if (str6.equals("audio/mpeg")) {
-                                    b4 = 32;
+                                    b3 = 32;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 1509238306:
                                 if (str6.equals("application/vnd.rar")) {
-                                    b4 = 33;
+                                    b3 = 33;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 1578362927:
                                 if (str6.equals("image/vnd.microsoft.icon")) {
-                                    b4 = 34;
+                                    b3 = 34;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 1643664935:
                                 if (str6.equals("application/vnd.oasis.opendocument.spreadsheet")) {
-                                    b4 = 35;
+                                    b3 = 35;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 1672200517:
                                 if (str6.equals("application/vnd.amazon.ebook")) {
-                                    b4 = 36;
+                                    b3 = 36;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 1993842850:
                                 if (str6.equals("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")) {
-                                    b4 = 37;
+                                    b3 = 37;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 2049276534:
                                 if (str6.equals("application/java-archive")) {
-                                    b4 = 38;
+                                    b3 = 38;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             case 2132236175:
                                 if (str6.equals("text/javascript")) {
-                                    b4 = 39;
+                                    b3 = 39;
                                     break;
                                 }
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                             default:
-                                b4 = -1;
+                                b3 = -1;
                                 break;
                         }
-                        switch (b4) {
+                        switch (b3) {
                             case 0:
                                 str = "epub";
                                 break;
@@ -1440,7 +1482,7 @@ public final /* synthetic */ class c implements iic {
                             case 29:
                                 str = "7z";
                                 break;
-                            case ds7.S /* 30 */:
+                            case es7.S /* 30 */:
                                 str = "arc";
                                 break;
                             case 32:
@@ -1490,47 +1532,47 @@ public final /* synthetic */ class c implements iic {
                     sb.append(upperCase.toUpperCase());
                 }
                 if (sb.length() <= 0) {
-                    sb.append(of6.M0(2131753960, null));
+                    sb.append(qf6.M0(2131753960, null));
                 }
-                unVar.setText(sb);
+                vnVar.setText(sb);
                 break;
             case 17:
-                jt0 jt0Var = (jt0) this.b;
+                kt0 kt0Var = (kt0) this.b;
                 ArrayList arrayList14 = (ArrayList) obj;
-                arrayList14.add(bec.j(-1, jt0Var.R1));
-                arrayList14.add(bec.D(ol.T2(of6.a0(null, null, 2131752953, jt0Var.P1))));
+                arrayList14.add(cec.j(-1, kt0Var.R1));
+                arrayList14.add(cec.D(pl.U2(qf6.a0(null, null, 2131752953, kt0Var.P1))));
                 break;
             case 18:
-                xt0 xt0Var = (xt0) this.b;
+                yt0 yt0Var = (yt0) this.b;
                 ArrayList arrayList15 = (ArrayList) obj;
-                ArrayList arrayList16 = xt0Var.b;
+                ArrayList arrayList16 = yt0Var.b;
                 int size2 = arrayList16.size();
-                int i15 = 0;
-                while (i15 < size2) {
-                    Object obj4 = arrayList16.get(i15);
-                    i15++;
-                    int i16 = y4b.b;
-                    bec L5 = bec.L(y4b.class);
+                int i17 = 0;
+                while (i17 < size2) {
+                    Object obj4 = arrayList16.get(i17);
+                    i17++;
+                    int i18 = z4b.b;
+                    cec L5 = cec.L(z4b.class);
                     L5.H = (TL_stars.StarsTransaction) obj4;
                     L5.r = true;
                     arrayList15.add(L5);
                 }
-                if (xt0Var.h) {
-                    arrayList15.add(bec.e(-1, of6.M0(2131745766, null)));
+                if (yt0Var.h) {
+                    arrayList15.add(cec.e(-1, qf6.M0(2131745764, null)));
                     break;
-                } else if (!xt0Var.f) {
-                    for (int i17 = 0; i17 < 3; i17++) {
-                        arrayList15.add(bec.q(i17, 7));
+                } else if (!yt0Var.f) {
+                    for (int i19 = 0; i19 < 3; i19++) {
+                        arrayList15.add(cec.q(i19, 7));
                     }
                     break;
                 }
                 break;
             case 19:
-                ux0 ux0Var = (ux0) this.b;
+                vx0 vx0Var = (vx0) this.b;
                 TLRPC.TL_webViewResultUrl tL_webViewResultUrl = (TLRPC.TL_webViewResultUrl) obj;
-                if (((TLRPC.TL_error) obj2) == null && (w5dVar = ux0Var.x0) != null) {
-                    w5dVar.a(tL_webViewResultUrl);
-                    ux0Var.s();
+                if (((TLRPC.TL_error) obj2) == null && (x5dVar = vx0Var.x0) != null) {
+                    x5dVar.a(tL_webViewResultUrl);
+                    vx0Var.s();
                     break;
                 }
                 break;
@@ -1562,7 +1604,7 @@ public final /* synthetic */ class c implements iic {
                 j(obj, obj2);
                 break;
             default:
-                Utilities.i.c(new po1((String) obj, (String[]) this.b, (iic) obj2, b));
+                Utilities.i.b(new ko1((String) obj, (String[]) this.b, (jic) obj2));
                 break;
         }
     }

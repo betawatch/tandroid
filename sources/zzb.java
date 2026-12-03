@@ -1,315 +1,755 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Map;
+import android.content.ContentProviderClient;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.drm.DrmManagerClient;
+import android.media.MediaDrm;
+import android.media.MediaMetadataRetriever;
+import android.os.Parcel;
+import j$.util.DesugarCollections;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class zzb {
-    public static final char[] r;
-    public static final int[] s = {8364, ds7.M1, 8218, 402, 8222, 8230, 8224, 8225, 710, 8240, ds7.W5, 8249, ds7.I5, ds7.W1, 381, ds7.Y1, ds7.Z1, 8216, 8217, 8220, 8221, 8226, 8211, 8212, 732, 8482, ds7.X5, 8250, ds7.J5, ds7.m2, 382, 376};
-    public final jl1 a;
-    public final d38 b;
-    public ey5 d;
-    public uzb i;
-    public final tzb j;
-    public final szb k;
-    public final ozb l;
-    public final qzb m;
-    public final pzb n;
-    public String o;
-    public final int[] p;
-    public final int[] q;
-    public p2c c = p2c.a;
-    public boolean e = false;
-    public String f = null;
-    public final StringBuilder g = new StringBuilder(1024);
-    public final StringBuilder h = new StringBuilder(1024);
-
-    static {
-        char[] cArr = {'\t', '\n', '\r', '\f', ' ', '<', '&'};
-        r = cArr;
-        Arrays.sort(cArr);
+public abstract /* synthetic */ class zzb {
+    public static int A(int i, int i2, int i3) {
+        return sue.t(i) + i2 + i3;
     }
 
-    public zzb(jl1 jl1Var, d38 d38Var) {
-        tzb tzbVar = new tzb(2);
-        tzbVar.m = new ez();
-        this.j = tzbVar;
-        this.k = new szb(3);
-        this.l = new ozb(5, (byte) 2);
-        this.m = new qzb();
-        this.n = new pzb();
-        this.p = new int[1];
-        this.q = new int[2];
-        this.a = jl1Var;
-        this.b = d38Var;
+    public static float B(float f, float f2, float f3, float f4) {
+        return f * f2 * f3 * f4;
     }
 
-    public final void a(p2c p2cVar) {
-        this.a.a();
-        this.c = p2cVar;
+    public static int C(int i, int i2, int i3) {
+        return (sue.m(i) * i2) + i3;
     }
 
-    public final void b(String str) {
-        d38 d38Var = this.b;
-        if (d38Var.size() < 0) {
-            jl1 jl1Var = this.a;
-            d38Var.add(new jm5(jl1Var.f + jl1Var.e, "Invalid character reference: %s", new Object[]{str}));
+    public static pnc a(snc sncVar, ak2 ak2Var, c43 c43Var) {
+        c43Var.getClass();
+        Class a = ak2Var.a();
+        a.getClass();
+        return sncVar.c(a, c43Var);
+    }
+
+    public static void b(v7c v7cVar, d38 d38Var, int i) {
+        v7cVar.b(d38Var, i, 0);
+    }
+
+    public static final void c(int i, Runnable runnable) {
+        ((le9) if9.I0().b).post(runnable);
+    }
+
+    public static int d(int i) {
+        if (i == 90) {
+            return 81;
+        }
+        if (i == 91) {
+            return 82;
+        }
+        if (i == 93) {
+            return 84;
+        }
+        if (i == 94) {
+            return 85;
+        }
+        switch (i) {
+            case 0:
+                return 1;
+            case 1:
+                return 2;
+            case 2:
+                return 3;
+            case 3:
+                return 4;
+            case 4:
+                return 5;
+            case 5:
+                return 6;
+            case 6:
+                return 7;
+            case 7:
+                return 8;
+            case 8:
+                return 9;
+            case 9:
+                return 10;
+            case 10:
+                return 11;
+            case 11:
+                return 12;
+            case 12:
+                return 13;
+            case 13:
+                return 14;
+            case 14:
+                return 15;
+            case 15:
+                return 16;
+            case 16:
+                return 17;
+            case 17:
+                return 18;
+            case 18:
+                return 19;
+            case 19:
+                return 20;
+            case 20:
+                return 21;
+            case 21:
+                return 22;
+            case 22:
+                return 23;
+            case 23:
+                return 24;
+            case 24:
+                return 25;
+            case 25:
+                return 26;
+            case 26:
+                return 27;
+            case 27:
+                return 28;
+            case 28:
+                return 29;
+            case 29:
+                return 30;
+            case es7.S /* 30 */:
+                return 31;
+            case 31:
+                return 32;
+            case 32:
+                return 33;
+            case 33:
+                return 34;
+            case 34:
+                return 35;
+            case 35:
+                return 36;
+            case 36:
+                return 37;
+            case 37:
+                return 38;
+            case 38:
+                return 39;
+            case 39:
+                return 40;
+            case 40:
+                return 41;
+            case 41:
+                return 42;
+            case 42:
+                return 43;
+            case 43:
+                return 44;
+            case 44:
+                return 45;
+            case 45:
+                return 46;
+            case 46:
+                return 47;
+            case 47:
+                return 48;
+            case 48:
+                return 49;
+            case 49:
+                return 50;
+            case 50:
+                return 51;
+            case es7.n0 /* 51 */:
+                return 52;
+            case es7.o0 /* 52 */:
+                return 53;
+            case es7.p0 /* 53 */:
+                return 54;
+            case es7.q0 /* 54 */:
+                return 55;
+            case es7.r0 /* 55 */:
+                return 56;
+            case 56:
+                return 57;
+            case es7.t0 /* 57 */:
+                return 58;
+            case es7.u0 /* 58 */:
+                return 59;
+            case es7.v0 /* 59 */:
+                return 60;
+            case es7.w0 /* 60 */:
+                return 61;
+            case es7.x0 /* 61 */:
+                return 62;
+            case es7.y0 /* 62 */:
+                return 63;
+            case es7.z0 /* 63 */:
+                return 64;
+            case 64:
+                return 65;
+            case 65:
+                return 66;
+            case es7.C0 /* 66 */:
+                return 67;
+            case es7.D0 /* 67 */:
+                return 68;
+            case es7.E0 /* 68 */:
+                return 69;
+            case es7.F0 /* 69 */:
+                return 70;
+            case es7.G0 /* 70 */:
+                return 71;
+            case es7.H0 /* 71 */:
+                return 72;
+            case es7.I0 /* 72 */:
+                return 73;
+            case es7.J0 /* 73 */:
+                return 74;
+            case es7.K0 /* 74 */:
+                return 75;
+            case es7.L0 /* 75 */:
+                return 76;
+            case es7.M0 /* 76 */:
+                return 77;
+            case es7.N0 /* 77 */:
+                return 78;
+            case es7.O0 /* 78 */:
+                return 79;
+            case es7.P0 /* 79 */:
+                return 80;
+            default:
+                switch (i) {
+                    case 96:
+                        return 87;
+                    case es7.h1 /* 97 */:
+                        return 88;
+                    case es7.i1 /* 98 */:
+                        return 89;
+                    case es7.j1 /* 99 */:
+                        return 90;
+                    case es7.k1 /* 100 */:
+                        return 91;
+                    case 101:
+                        return 92;
+                    case es7.m1 /* 102 */:
+                        return 83;
+                    case es7.n1 /* 103 */:
+                        return 86;
+                    case es7.o1 /* 104 */:
+                        return 93;
+                    case es7.p1 /* 105 */:
+                        return 94;
+                    case es7.q1 /* 106 */:
+                        return 95;
+                    case es7.r1 /* 107 */:
+                        return 96;
+                    case es7.s1 /* 108 */:
+                        return 97;
+                    case es7.t1 /* 109 */:
+                        return 98;
+                    case es7.u1 /* 110 */:
+                        return 99;
+                    case es7.v1 /* 111 */:
+                        return 100;
+                    case es7.w1 /* 112 */:
+                        return 101;
+                    case es7.x1 /* 113 */:
+                        return es7.m1;
+                    case es7.y1 /* 114 */:
+                        return es7.n1;
+                    case es7.z1 /* 115 */:
+                        return es7.o1;
+                    case es7.A1 /* 116 */:
+                        return es7.p1;
+                    case es7.B1 /* 117 */:
+                        return es7.q1;
+                    case es7.C1 /* 118 */:
+                        return es7.r1;
+                    case es7.D1 /* 119 */:
+                        return es7.s1;
+                    case es7.E1 /* 120 */:
+                        return es7.t1;
+                    case 121:
+                        return es7.u1;
+                    case es7.F1 /* 122 */:
+                        return es7.v1;
+                    case es7.G1 /* 123 */:
+                        return es7.w1;
+                    case es7.H1 /* 124 */:
+                        return es7.x1;
+                    case es7.I1 /* 125 */:
+                        return es7.y1;
+                    case es7.J1 /* 126 */:
+                        return es7.B1;
+                    case es7.K1 /* 127 */:
+                        return es7.D1;
+                    case 128:
+                        return es7.E1;
+                    case es7.M1 /* 129 */:
+                        return 121;
+                    case es7.N1 /* 130 */:
+                        return es7.F1;
+                    case es7.O1 /* 131 */:
+                        return es7.G1;
+                    case es7.P1 /* 132 */:
+                        return es7.H1;
+                    case es7.Q1 /* 133 */:
+                        return es7.I1;
+                    case 134:
+                        return es7.J1;
+                    case 135:
+                        return es7.K1;
+                    case es7.R1 /* 136 */:
+                        return 128;
+                    case es7.S1 /* 137 */:
+                        return es7.M1;
+                    case es7.T1 /* 138 */:
+                        return es7.N1;
+                    case es7.U1 /* 139 */:
+                        return es7.O1;
+                    case es7.V1 /* 140 */:
+                        return es7.P1;
+                    case es7.W1 /* 141 */:
+                        return es7.Q1;
+                    case es7.X1 /* 142 */:
+                        return 134;
+                    case es7.Y1 /* 143 */:
+                        return 135;
+                    case es7.Z1 /* 144 */:
+                        return es7.R1;
+                    case es7.a2 /* 145 */:
+                        return es7.z1;
+                    case es7.b2 /* 146 */:
+                        return es7.A1;
+                    case es7.c2 /* 147 */:
+                        return es7.C1;
+                    case es7.d2 /* 148 */:
+                        return es7.S1;
+                    case es7.e2 /* 149 */:
+                        return es7.T1;
+                    default:
+                        return 0;
+                }
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x002d, code lost:
-    
-        if (java.util.Arrays.binarySearch(zzb.r, r3[r1.e]) >= 0) goto L11;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int[] c(Character ch, boolean z) {
-        int i;
-        char c;
-        int i2;
-        char c2;
-        char c3;
-        char c4;
-        char c5;
-        int[] iArr;
-        int i3;
-        String c6;
-        char c7;
-        int i4;
-        int i5;
-        jl1 jl1Var = this.a;
-        String[] strArr = jl1Var.h;
-        char[] cArr = jl1Var.a;
-        if (!jl1Var.j() && (ch == null || ch.charValue() != jl1Var.i())) {
-            jl1Var.b();
-            if (!jl1Var.j()) {
-            }
-            jl1Var.g = jl1Var.e;
-            boolean k = jl1Var.k("#");
-            int[] iArr2 = this.p;
-            if (k) {
-                boolean l = jl1Var.l("X");
-                if (l) {
-                    jl1Var.b();
-                    int i6 = jl1Var.e;
-                    while (true) {
-                        i5 = jl1Var.e;
-                        iArr = null;
-                        if (i5 >= jl1Var.c) {
-                            c5 = 0;
-                            break;
-                        }
-                        char c8 = cArr[i5];
-                        if (c8 < '0' || c8 > '9') {
-                            c5 = 0;
-                            if (c8 >= 'A') {
-                                if (c8 <= 'F') {
-                                    continue;
-                                }
-                            }
-                            if (c8 < 'a' || c8 > 'f') {
-                                break;
-                            }
-                        }
-                        jl1Var.e = i5 + 1;
-                    }
-                    c6 = jl1.c(cArr, strArr, i6, i5 - i6);
-                } else {
-                    c5 = 0;
-                    iArr = null;
-                    jl1Var.b();
-                    int i7 = jl1Var.e;
-                    while (true) {
-                        i3 = jl1Var.e;
-                        if (i3 >= jl1Var.c || (c7 = cArr[i3]) < '0' || c7 > '9') {
-                            break;
-                        }
-                        jl1Var.e = i3 + 1;
-                    }
-                    c6 = jl1.c(cArr, strArr, i7, i3 - i7);
-                }
-                if (c6.length() == 0) {
-                    b("numeric reference with no numerals");
-                    jl1Var.e = jl1Var.g;
-                    return iArr;
-                }
-                if (!jl1Var.k(";")) {
-                    b("missing semicolon");
-                }
-                try {
-                    i4 = Integer.valueOf(c6, l ? 16 : 10).intValue();
-                } catch (NumberFormatException unused) {
-                    i4 = -1;
-                }
-                if (i4 == -1 || ((i4 >= 55296 && i4 <= 57343) || i4 > 1114111)) {
-                    b("character outside of valid range");
-                    iArr2[c5] = 65533;
-                    return iArr2;
-                }
-                if (i4 >= 128 && i4 < 160) {
-                    b("character is not a valid unicode code point");
-                    i4 = s[i4 - 128];
-                }
-                iArr2[c5] = i4;
-                return iArr2;
-            }
-            jl1Var.b();
-            int i8 = jl1Var.e;
-            while (true) {
-                int i9 = jl1Var.e;
-                if (i9 >= jl1Var.c || (((c4 = cArr[i9]) < 'A' || c4 > 'Z') && ((c4 < 'a' || c4 > 'z') && !Character.isLetter(c4)))) {
-                    break;
-                }
-                jl1Var.e++;
-            }
-            while (true) {
-                i = jl1Var.e;
-                if (i >= jl1Var.c || (c3 = cArr[i]) < '0' || c3 > '9') {
-                    break;
-                }
-                jl1Var.e = i + 1;
-            }
-            String c9 = jl1.c(cArr, strArr, i8, i - i8);
-            boolean m = jl1Var.m(';');
-            Map map = uo2.a;
-            if (!map.containsKey(c9) || !m) {
-                jl1Var.e = jl1Var.g;
-                if (!m) {
-                    return null;
-                }
-                b("invalid named referenece '" + c9 + "'");
-                return null;
-            }
-            if (z && (jl1Var.o() || ((!jl1Var.j() && (c2 = cArr[jl1Var.e]) >= '0' && c2 <= '9') || jl1Var.n('=', '-', '_')))) {
-                jl1Var.e = jl1Var.g;
-                return null;
-            }
-            if (!jl1Var.k(";")) {
-                b("missing semicolon");
-            }
-            String str = (String) map.get(c9);
-            int[] iArr3 = this.q;
-            if (str != null) {
-                i2 = str.length();
-                c = 0;
-                if (i2 == 1) {
-                    iArr3[0] = str.charAt(0);
-                } else {
-                    iArr3[0] = str.charAt(0);
-                    iArr3[1] = str.charAt(1);
-                }
-            } else {
-                c = 0;
-                i2 = 0;
-            }
-            if (i2 == 1) {
-                iArr2[c] = iArr3[c];
-                return iArr2;
-            }
-            if (i2 == 2) {
-                return iArr3;
-            }
-            nf6.i("Unexpected characters returned for ".concat(c9));
-            return null;
+    public static /* synthetic */ short e(int i) {
+        switch (i) {
+            case 1:
+                return (short) 0;
+            case 2:
+                return (short) 1;
+            case 3:
+                return (short) 2;
+            case 4:
+                return (short) 3;
+            case 5:
+                return (short) 4;
+            case 6:
+                return (short) 5;
+            case 7:
+                return (short) 6;
+            case 8:
+                return (short) 7;
+            case 9:
+                return (short) 8;
+            case 10:
+                return (short) 9;
+            case 11:
+                return (short) 10;
+            case 12:
+                return (short) 11;
+            case 13:
+                return (short) 12;
+            case 14:
+                return (short) 13;
+            case 15:
+                return (short) 14;
+            case 16:
+                return (short) 15;
+            case 17:
+                return (short) 16;
+            case 18:
+                return (short) 17;
+            case 19:
+                return (short) 18;
+            case 20:
+                return (short) 19;
+            case 21:
+                return (short) 20;
+            case 22:
+                return (short) 21;
+            case 23:
+                return (short) 22;
+            case 24:
+                return (short) 23;
+            case 25:
+                return (short) 24;
+            case 26:
+                return (short) 25;
+            case 27:
+                return (short) 26;
+            case 28:
+                return (short) 27;
+            case 29:
+                return (short) 28;
+            case es7.S /* 30 */:
+                return (short) 29;
+            case 31:
+                return (short) 30;
+            case 32:
+                return (short) 31;
+            case 33:
+                return (short) 32;
+            case 34:
+                return (short) 33;
+            case 35:
+                return (short) 34;
+            case 36:
+                return (short) 35;
+            case 37:
+                return (short) 36;
+            case 38:
+                return (short) 37;
+            case 39:
+                return (short) 38;
+            case 40:
+                return (short) 39;
+            case 41:
+                return (short) 40;
+            case 42:
+                return (short) 41;
+            case 43:
+                return (short) 42;
+            case 44:
+                return (short) 43;
+            case 45:
+                return (short) 44;
+            case 46:
+                return (short) 45;
+            case 47:
+                return (short) 46;
+            case 48:
+                return (short) 47;
+            case 49:
+                return (short) 48;
+            case 50:
+                return (short) 49;
+            case es7.n0 /* 51 */:
+                return (short) 50;
+            case es7.o0 /* 52 */:
+                return (short) 51;
+            case es7.p0 /* 53 */:
+                return (short) 52;
+            case es7.q0 /* 54 */:
+                return (short) 53;
+            case es7.r0 /* 55 */:
+                return (short) 54;
+            case 56:
+                return (short) 55;
+            case es7.t0 /* 57 */:
+                return (short) 56;
+            case es7.u0 /* 58 */:
+                return (short) 57;
+            case es7.v0 /* 59 */:
+                return (short) 58;
+            case es7.w0 /* 60 */:
+                return (short) 59;
+            case es7.x0 /* 61 */:
+                return (short) 60;
+            case es7.y0 /* 62 */:
+                return (short) 61;
+            case es7.z0 /* 63 */:
+                return (short) 62;
+            case 64:
+                return (short) 63;
+            case 65:
+                return (short) 64;
+            case es7.C0 /* 66 */:
+                return (short) 65;
+            case es7.D0 /* 67 */:
+                return (short) 66;
+            case es7.E0 /* 68 */:
+                return (short) 67;
+            case es7.F0 /* 69 */:
+                return (short) 68;
+            case es7.G0 /* 70 */:
+                return (short) 69;
+            case es7.H0 /* 71 */:
+                return (short) 70;
+            case es7.I0 /* 72 */:
+                return (short) 71;
+            case es7.J0 /* 73 */:
+                return (short) 72;
+            case es7.K0 /* 74 */:
+                return (short) 73;
+            case es7.L0 /* 75 */:
+                return (short) 74;
+            case es7.M0 /* 76 */:
+                return (short) 75;
+            case es7.N0 /* 77 */:
+                return (short) 76;
+            case es7.O0 /* 78 */:
+                return (short) 77;
+            case es7.P0 /* 79 */:
+                return (short) 78;
+            case 80:
+                return (short) 79;
+            case es7.R0 /* 81 */:
+                return (short) 90;
+            case es7.S0 /* 82 */:
+                return (short) 91;
+            case es7.T0 /* 83 */:
+                return (short) 102;
+            case es7.U0 /* 84 */:
+                return (short) 93;
+            case es7.V0 /* 85 */:
+                return (short) 94;
+            case es7.W0 /* 86 */:
+                return (short) 103;
+            case es7.X0 /* 87 */:
+                return (short) 96;
+            case es7.Y0 /* 88 */:
+                return (short) 97;
+            case es7.Z0 /* 89 */:
+                return (short) 98;
+            case es7.a1 /* 90 */:
+                return (short) 99;
+            case es7.b1 /* 91 */:
+                return (short) 100;
+            case es7.c1 /* 92 */:
+                return (short) 101;
+            case es7.d1 /* 93 */:
+                return (short) 104;
+            case es7.e1 /* 94 */:
+                return (short) 105;
+            case es7.f1 /* 95 */:
+                return (short) 106;
+            case 96:
+                return (short) 107;
+            case es7.h1 /* 97 */:
+                return (short) 108;
+            case es7.i1 /* 98 */:
+                return (short) 109;
+            case es7.j1 /* 99 */:
+                return (short) 110;
+            case es7.k1 /* 100 */:
+                return (short) 111;
+            case 101:
+                return (short) 112;
+            case es7.m1 /* 102 */:
+                return (short) 113;
+            case es7.n1 /* 103 */:
+                return (short) 114;
+            case es7.o1 /* 104 */:
+                return (short) 115;
+            case es7.p1 /* 105 */:
+                return (short) 116;
+            case es7.q1 /* 106 */:
+                return (short) 117;
+            case es7.r1 /* 107 */:
+                return (short) 118;
+            case es7.s1 /* 108 */:
+                return (short) 119;
+            case es7.t1 /* 109 */:
+                return (short) 120;
+            case es7.u1 /* 110 */:
+                return (short) 121;
+            case es7.v1 /* 111 */:
+                return (short) 122;
+            case es7.w1 /* 112 */:
+                return (short) 123;
+            case es7.x1 /* 113 */:
+                return (short) 124;
+            case es7.y1 /* 114 */:
+                return (short) 125;
+            case es7.z1 /* 115 */:
+                return (short) 145;
+            case es7.A1 /* 116 */:
+                return (short) 146;
+            case es7.B1 /* 117 */:
+                return (short) 126;
+            case es7.C1 /* 118 */:
+                return (short) 147;
+            case es7.D1 /* 119 */:
+                return (short) 127;
+            case es7.E1 /* 120 */:
+                return (short) 128;
+            case 121:
+                return (short) 129;
+            case es7.F1 /* 122 */:
+                return (short) 130;
+            case es7.G1 /* 123 */:
+                return (short) 131;
+            case es7.H1 /* 124 */:
+                return (short) 132;
+            case es7.I1 /* 125 */:
+                return (short) 133;
+            case es7.J1 /* 126 */:
+                return (short) 134;
+            case es7.K1 /* 127 */:
+                return (short) 135;
+            case 128:
+                return (short) 136;
+            case es7.M1 /* 129 */:
+                return (short) 137;
+            case es7.N1 /* 130 */:
+                return (short) 138;
+            case es7.O1 /* 131 */:
+                return (short) 139;
+            case es7.P1 /* 132 */:
+                return (short) 140;
+            case es7.Q1 /* 133 */:
+                return (short) 141;
+            case 134:
+                return (short) 142;
+            case 135:
+                return (short) 143;
+            case es7.R1 /* 136 */:
+                return (short) 144;
+            case es7.S1 /* 137 */:
+                return (short) 148;
+            case es7.T1 /* 138 */:
+                return (short) 149;
+            default:
+                throw null;
         }
-        return null;
     }
 
-    public final uzb d(boolean z) {
-        uzb uzbVar;
-        if (z) {
-            uzbVar = this.j;
-            uzbVar.s();
-        } else {
-            uzbVar = this.k;
-            uzbVar.s();
-        }
-        this.i = uzbVar;
-        return uzbVar;
+    public static float f(float f, float f2, float f3, float f4) {
+        return ((f * f2) + f3) * f4;
     }
 
-    public final void e() {
-        ey5.t(this.h);
+    public static int g(int i, int i2, int i3) {
+        return k7e.b(i) + i2 + i3;
     }
 
-    public final void f(char c) {
-        h(String.valueOf(c));
+    public static int h(int i, int i2, int i3, int i4) {
+        return k7e.b(i) + i2 + i3 + i4;
     }
 
-    public final void g(ey5 ey5Var) {
-        if (this.e) {
-            nf6.i("There is an unread token pending!");
-            return;
-        }
-        this.d = ey5Var;
-        this.e = true;
-        int i = ey5Var.b;
-        if (i == 2) {
-            this.o = ((tzb) ey5Var).e;
-            return;
-        }
-        if (i != 3 || ((szb) ey5Var).m == null) {
-            return;
-        }
-        d38 d38Var = this.b;
-        if (d38Var.size() < 0) {
-            jl1 jl1Var = this.a;
-            int i2 = jl1Var.f + jl1Var.e;
-            jm5 jm5Var = new jm5();
-            jm5Var.b = i2;
-            jm5Var.c = "Attributes incorrectly present on end tag";
-            d38Var.add(jm5Var);
-        }
+    public static b61 i(int i, stb stbVar, Context context, boolean z) {
+        b61 b61Var = new b61(stbVar, context, z);
+        b61Var.setRoundRadius(i);
+        return b61Var;
     }
 
-    public final void h(String str) {
-        if (this.f == null) {
-            this.f = str;
-            return;
+    public static ld4 j(int i, o17 o17Var) {
+        krd krdVar = new krd(i);
+        HashMap hashMap = (HashMap) o17Var.c;
+        if (hashMap == null) {
+            hashMap = new HashMap();
+            o17Var.c = hashMap;
         }
-        StringBuilder sb = this.g;
-        if (sb.length() == 0) {
-            sb.append(this.f);
-        }
+        hashMap.put(ptd.class, krdVar);
+        return new ld4((String) o17Var.b, ((HashMap) o17Var.c) == null ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(new HashMap((HashMap) o17Var.c)));
+    }
+
+    public static String k(StringBuilder sb, String str, fc8 fc8Var) {
         sb.append(str);
+        return fc8Var.f(sb.toString());
     }
 
-    public final void i() {
-        g(this.n);
+    public static StringBuilder l(String str, String str2, String str3, String str4, String str5) {
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(str2);
+        sb.append(str3);
+        sb.append(str4);
+        sb.append(str5);
+        return sb;
     }
 
-    public final void j() {
-        g(this.m);
+    public static UnsupportedOperationException m(Parcel parcel) {
+        ksd.b(parcel);
+        return new UnsupportedOperationException();
     }
 
-    public final void k() {
-        uzb uzbVar = this.i;
-        if (uzbVar.g != null) {
-            uzbVar.A();
+    public static HashMap n(Class cls, nhd nhdVar) {
+        HashMap hashMap = new HashMap();
+        hashMap.put(cls, nhdVar);
+        return hashMap;
+    }
+
+    public static HashMap o(Class cls, lid lidVar) {
+        HashMap hashMap = new HashMap();
+        hashMap.put(cls, lidVar);
+        return hashMap;
+    }
+
+    public static HashMap p(Class cls, krd krdVar) {
+        HashMap hashMap = new HashMap();
+        hashMap.put(cls, krdVar);
+        return hashMap;
+    }
+
+    public static HashMap q(Class cls, lud ludVar) {
+        HashMap hashMap = new HashMap();
+        hashMap.put(cls, ludVar);
+        return hashMap;
+    }
+
+    public static nhd r(HashMap hashMap, int i) {
+        DesugarCollections.unmodifiableMap(new HashMap(hashMap));
+        return new nhd(i);
+    }
+
+    public static lid s(HashMap hashMap, int i) {
+        DesugarCollections.unmodifiableMap(new HashMap(hashMap));
+        return new lid(i);
+    }
+
+    public static krd t(HashMap hashMap, int i) {
+        DesugarCollections.unmodifiableMap(new HashMap(hashMap));
+        return new krd(i);
+    }
+
+    public static lud u(HashMap hashMap, int i) {
+        DesugarCollections.unmodifiableMap(new HashMap(hashMap));
+        return new lud(i);
+    }
+
+    public static void v(dr4 dr4Var, v7c v7cVar) {
+        v7cVar.g(new er4(dr4Var));
+    }
+
+    public static /* synthetic */ void w(AutoCloseable autoCloseable) {
+        if (autoCloseable instanceof AutoCloseable) {
+            autoCloseable.close();
+            return;
         }
-        g(this.i);
-    }
-
-    public final void l(p2c p2cVar) {
-        d38 d38Var = this.b;
-        if (d38Var.size() < 0) {
-            jl1 jl1Var = this.a;
-            d38Var.add(new jm5(jl1Var.f + jl1Var.e, "Unexpectedly reached end of file (EOF) in input state [%s]", new Object[]{p2cVar}));
+        if (autoCloseable instanceof ExecutorService) {
+            a3.k((ExecutorService) autoCloseable);
+            return;
+        }
+        if (autoCloseable instanceof TypedArray) {
+            ((TypedArray) autoCloseable).recycle();
+            return;
+        }
+        if (autoCloseable instanceof MediaMetadataRetriever) {
+            ((MediaMetadataRetriever) autoCloseable).release();
+            return;
+        }
+        if (autoCloseable instanceof MediaDrm) {
+            ((MediaDrm) autoCloseable).release();
+            return;
+        }
+        if (autoCloseable instanceof DrmManagerClient) {
+            ((DrmManagerClient) autoCloseable).release();
+        } else if (autoCloseable instanceof ContentProviderClient) {
+            ((ContentProviderClient) autoCloseable).release();
+        } else {
+            zf8.d();
         }
     }
 
-    public final void m(p2c p2cVar) {
-        d38 d38Var = this.b;
-        if (d38Var.size() < 0) {
-            jl1 jl1Var = this.a;
-            d38Var.add(new jm5(jl1Var.f + jl1Var.e, "Unexpected character '%s' in input state [%s]", new Object[]{Character.valueOf(jl1Var.i()), p2cVar}));
-        }
+    public static void x(String str, int i, c41 c41Var, stb stbVar) {
+        c41Var.t(qf6.M0(i, str), stbVar).j();
     }
 
-    public final boolean n() {
-        return this.o != null && this.i.z().equalsIgnoreCase(this.o);
+    public static void y(HashMap hashMap) {
+        DesugarCollections.unmodifiableMap(new HashMap(hashMap));
+    }
+
+    public static float z(float f, float f2, float f3, float f4) {
+        return (f3 - (f * f2)) * f4;
     }
 }

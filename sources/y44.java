@@ -1,20 +1,40 @@
 // default package
 
-import java.util.Map;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class y44 extends js5 {
-    public static final y44 h = new y44(xe9.h, 0);
+public final class y44 implements kz2, Serializable {
+    public static final y44 a = new y44();
 
-    @Override // js5, r3
-    public final Map a() {
-        return this.e;
+    @Override // kz2
+    public final iz2 get(jz2 jz2Var) {
+        jz2Var.getClass();
+        return null;
     }
 
-    @Override // js5
-    /* renamed from: m */
-    public final ms5 a() {
-        return this.e;
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override // kz2
+    public final kz2 minusKey(jz2 jz2Var) {
+        jz2Var.getClass();
+        return this;
+    }
+
+    @Override // kz2
+    public final kz2 plus(kz2 kz2Var) {
+        kz2Var.getClass();
+        return kz2Var;
+    }
+
+    public final String toString() {
+        return "EmptyCoroutineContext";
+    }
+
+    @Override // kz2
+    public final Object fold(Object obj, bv4 bv4Var) {
+        return obj;
     }
 }

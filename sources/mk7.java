@@ -1,54 +1,61 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.io.UnsupportedEncodingException;
-import java.security.SecureRandom;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class mk7 {
-    public static final SecureRandom a = new SecureRandom();
+public final class mk7 {
+    public final vk7 a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final /* synthetic */ oo3 e;
 
-    public static byte[] a(String str) {
-        if (str == null) {
-            return null;
-        }
-        try {
-            return str.getBytes("UTF-8");
-        } catch (UnsupportedEncodingException unused) {
-            return null;
-        }
+    public mk7(oo3 oo3Var, vk7 vk7Var, int i, int i2, int i3) {
+        this.e = oo3Var;
+        this.a = vk7Var;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    public static String b(InputStream inputStream) {
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        while (true) {
-            int read = inputStream.read();
-            if (read == -1) {
-                if (byteArrayOutputStream.size() == 0) {
-                    return null;
-                }
-            } else {
-                if (read == 10) {
-                    break;
-                }
-                if (read != 13) {
-                    byteArrayOutputStream.write(read);
+    public final int a() {
+        vk7 vk7Var = this.a;
+        vk7 vk7Var2 = vk7.h;
+        int i = this.d;
+        if (vk7Var != vk7Var2) {
+            return i;
+        }
+        qk4 qk4Var = (qk4) this.e.c;
+        av3 av3Var = (av3) qk4Var.c;
+        String str = (String) qk4Var.b;
+        int i2 = this.b;
+        return str.substring(i2, i + i2).getBytes(av3Var.a[this.c].charset()).length;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        vk7 vk7Var = this.a;
+        sb.append(vk7Var);
+        sb.append('(');
+        qk4 qk4Var = (qk4) this.e.c;
+        if (vk7Var == vk7.n) {
+            av3 av3Var = (av3) qk4Var.c;
+            sb.append(av3Var.a[this.c].charset().displayName());
+        } else {
+            String str = (String) qk4Var.b;
+            int i = this.d;
+            int i2 = this.b;
+            String substring = str.substring(i2, i + i2);
+            StringBuilder sb2 = new StringBuilder();
+            for (int i3 = 0; i3 < substring.length(); i3++) {
+                if (substring.charAt(i3) < ' ' || substring.charAt(i3) > '~') {
+                    sb2.append('.');
                 } else {
-                    int read2 = inputStream.read();
-                    if (read2 == -1) {
-                        byteArrayOutputStream.write(read);
-                        break;
-                    }
-                    if (read2 == 10) {
-                        break;
-                    }
-                    byteArrayOutputStream.write(read);
-                    byteArrayOutputStream.write(read2);
+                    sb2.append(substring.charAt(i3));
                 }
             }
+            sb.append(sb2.toString());
         }
-        return byteArrayOutputStream.toString("UTF-8");
+        sb.append(')');
+        return sb.toString();
     }
 }

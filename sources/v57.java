@@ -1,18 +1,46 @@
 // default package
 
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public interface v57 {
-    void F0(String str);
+public final class v57 {
+    public final /* synthetic */ e a;
+    public final /* synthetic */ a67 b;
 
-    Paint.FontMetricsInt Z();
+    public v57(a67 a67Var, e eVar) {
+        this.b = a67Var;
+        this.a = eVar;
+    }
 
-    void m0(TLRPC.TL_document tL_document, String str, Object obj);
+    public final void a(boolean z) {
+        a67 a67Var = this.b;
+        q57 q57Var = a67Var.f;
+        if (a67Var.getNeededLayoutManager() != a67Var.getCurrentLayoutManager() && a67Var.a()) {
+            if (q57Var.N0 > 0) {
+                a67Var.P = true;
+                a67Var.o(false);
+                return;
+            }
+            a67Var.b.setLayoutManager(a67Var.getNeededLayoutManager());
+        }
+        if (z && !a67Var.a()) {
+            z = false;
+        }
+        a67Var.o((!z || q57Var.K() > 0) ? z : false);
+    }
 
-    void y(TLRPC.BotInlineResult botInlineResult, boolean z, int i);
+    public final void b(boolean z) {
+        this.b.l(z);
+    }
 
-    void z0(int i, int i2, CharSequence charSequence, boolean z);
+    public final void c() {
+        a67 a67Var = this.b;
+        rc6 rc6Var = a67Var.L;
+        if (a67Var.b.getLayoutManager() == a67Var.d || !a67Var.K) {
+            return;
+        }
+        pl.r(rc6Var);
+        pl.f3(rc6Var, this.a.getFragmentBeginToShow() ? 0L : 100L);
+    }
 }

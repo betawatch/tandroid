@@ -1,21 +1,57 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public abstract class s19 {
-    public static final a29 a;
+public abstract class s19 extends ta1 implements d16 {
+    public final boolean a;
 
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap.put(s19.class, g80.a);
-        hashMap2.remove(s19.class);
-        hashMap.put(tj7.class, f80.a);
-        hashMap2.remove(tj7.class);
-        hashMap.put(sj7.class, e80.a);
-        hashMap2.remove(sj7.class);
-        a = new a29(new HashMap(hashMap), new HashMap(hashMap2));
+    public s19(Object obj, Class cls, String str, String str2, int i) {
+        super(obj, cls, str, str2, (i & 1) == 1);
+        this.a = false;
+    }
+
+    @Override // ta1
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final d16 getReflected() {
+        if (this.a) {
+            rkc.e("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
+            return null;
+        }
+        a16 compute = compute();
+        if (compute != this) {
+            return (d16) compute;
+        }
+        throw new wz2("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
+    }
+
+    @Override // ta1
+    public final a16 compute() {
+        return this.a ? this : super.compute();
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof s19) {
+            s19 s19Var = (s19) obj;
+            return getOwner().equals(s19Var.getOwner()) && getName().equals(s19Var.getName()) && getSignature().equals(s19Var.getSignature()) && qv5.a(getBoundReceiver(), s19Var.getBoundReceiver());
+        }
+        if (obj instanceof d16) {
+            return obj.equals(compute());
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return getSignature().hashCode() + ((getName().hashCode() + (getOwner().hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        a16 compute = compute();
+        if (compute != this) {
+            return compute.toString();
+        }
+        return "property " + getName() + " (Kotlin reflection is not available)";
     }
 }

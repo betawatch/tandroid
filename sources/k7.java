@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
 public final class k7 extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -43,7 +43,7 @@ public final class k7 extends FrameLayout {
             linearLayout.addView(textView, sye.o(-2, -2));
             TextView textView2 = new TextView(context);
             SpannableStringBuilder append = new SpannableStringBuilder(str).append((CharSequence) " >");
-            append.setSpan(new ap3(), append.length() - 1, append.length(), 33);
+            append.setSpan(new bp3(), append.length() - 1, append.length(), 33);
             textView2.setText(append);
             textView2.setTextSize(1, 13.0f);
             textView2.setTextColor(wtb.p1(0.55f, i));
@@ -54,7 +54,7 @@ public final class k7 extends FrameLayout {
             addView(textView, sye.d(-2, -1.0f, 3, 18.0f, 0.0f, 44.0f, 0.0f));
         }
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(ol.O(1.75f));
+        paint.setStrokeWidth(pl.O(1.75f));
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
         paint.setColor(i);
@@ -68,9 +68,9 @@ public final class k7 extends FrameLayout {
                 super.dispatchDraw(canvas);
                 float height = getHeight() / 2.0f;
                 if (this.b) {
-                    float width = getWidth() - ol.M(26.0f);
-                    canvas.drawLine(width - ol.M(5.0f), height, width - ol.M(1.5f), height + ol.M(3.5f), paint);
-                    canvas.drawLine(width - ol.M(1.5f), ol.M(3.5f) + height, width + ol.M(5.5f), height - ol.M(4.0f), paint);
+                    float width = getWidth() - pl.M(26.0f);
+                    canvas.drawLine(width - pl.M(5.0f), height, width - pl.M(1.5f), height + pl.M(3.5f), paint);
+                    canvas.drawLine(width - pl.M(1.5f), pl.M(3.5f) + height, width + pl.M(5.5f), height - pl.M(4.0f), paint);
                     break;
                 }
                 break;
@@ -82,23 +82,23 @@ public final class k7 extends FrameLayout {
 
     @Override // android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        qo5 qo5Var;
-        qo5 qo5Var2;
+        so5 so5Var;
+        so5 so5Var2;
         int i;
         switch (this.a) {
             case 3:
                 boolean drawChild = super.drawChild(canvas, view, j);
                 mwb mwbVar = (mwb) this.c;
                 if (view == mwbVar.u0) {
-                    qo5Var = ((e) mwbVar).parentLayout;
-                    if (qo5Var != null) {
-                        qo5Var2 = ((e) mwbVar).parentLayout;
+                    so5Var = ((e) mwbVar).parentLayout;
+                    if (so5Var != null) {
+                        so5Var2 = ((e) mwbVar).parentLayout;
                         if (mwbVar.u0.getVisibility() == 0) {
                             i = (int) (mwbVar.u0.getTranslationY() + mwbVar.u0.getMeasuredHeight());
                         } else {
                             i = 0;
                         }
-                        ((ActionBarLayout) qo5Var2).o(canvas, i);
+                        ((ActionBarLayout) so5Var2).o(canvas, i);
                     }
                 }
                 return drawChild;
@@ -128,8 +128,8 @@ public final class k7 extends FrameLayout {
                 r7 r7Var = (r7) this.c;
                 super.onLayout(z, i, i2, i3, i4);
                 int i5 = 0;
-                if (!of6.a0 && r7Var.h.getVisibility() == 0) {
-                    i5 = ol.M(4.0f) + r7Var.h.getMeasuredWidth();
+                if (!qf6.a0 && r7Var.h.getVisibility() == 0) {
+                    i5 = pl.M(4.0f) + r7Var.h.getMeasuredWidth();
                 }
                 if (r7Var.f.getVisibility() == 0) {
                     i5 += r7Var.f.getMeasuredWidth();
@@ -166,13 +166,13 @@ public final class k7 extends FrameLayout {
                 if (view != null) {
                     measureChildWithMargins(view, i, 0, i2, 0);
                 }
-                boolean z = of6.a0;
+                boolean z = qf6.a0;
                 TextView textView2 = r7Var.h;
                 if (!z) {
                     if (textView2.getVisibility() == 0) {
                         k7Var = this;
                         k7Var.measureChildWithMargins(r7Var.h, i, View.MeasureSpec.getSize(i) / 2, i2, 0);
-                        i4 = ol.M(4.0f) + r7Var.h.getMeasuredWidth();
+                        i4 = pl.M(4.0f) + r7Var.h.getMeasuredWidth();
                     } else {
                         k7Var = this;
                         i4 = 0;
@@ -191,7 +191,7 @@ public final class k7 extends FrameLayout {
                 } else {
                     if (textView2.getVisibility() == 0) {
                         measureChildWithMargins(r7Var.h, i, View.MeasureSpec.getSize(i) / 2, i2, 0);
-                        i3 = ol.M(4.0f) + r7Var.h.getMeasuredWidth();
+                        i3 = pl.M(4.0f) + r7Var.h.getMeasuredWidth();
                     } else {
                         i3 = 0;
                     }
@@ -199,48 +199,48 @@ public final class k7 extends FrameLayout {
                     this.b = true;
                     measureChildWithMargins(r7Var.f, i, i3, i2, 0);
                     int measuredWidth2 = r7Var.f.getVisibility() == 0 ? r7Var.f.getMeasuredWidth() : 0;
-                    measureChildWithMargins(r7Var.e, np8.f(12.0f, size2, 0), i3 + measuredWidth2, i2, 0);
+                    measureChildWithMargins(r7Var.e, op8.f(12.0f, size2, 0), i3 + measuredWidth2, i2, 0);
                     this.b = false;
                     setMeasuredDimension(Math.max(r7Var.e.getMeasuredWidth() + measuredWidth2, size2), View.MeasureSpec.getSize(i2));
                     break;
                 }
             case 1:
                 int size3 = View.MeasureSpec.getSize(i);
-                bw1 bw1Var = (bw1) this.c;
-                if (bw1Var.e8()) {
-                    size3 -= ol.M(71.0f);
-                    i5 = ol.M(32.0f);
+                cw1 cw1Var = (cw1) this.c;
+                if (cw1Var.e8()) {
+                    size3 -= pl.M(71.0f);
+                    i5 = pl.M(32.0f);
                 } else {
                     i5 = 0;
                 }
-                TextView textView3 = bw1Var.a2;
-                if (textView3 != null && textView3.getVisibility() == 0 && (textView = bw1Var.c2) != null && textView.getVisibility() == 0) {
-                    size3 = np8.D(31.0f, size3, 2);
+                TextView textView3 = cw1Var.a2;
+                if (textView3 != null && textView3.getVisibility() == 0 && (textView = cw1Var.c2) != null && textView.getVisibility() == 0) {
+                    size3 = op8.D(31.0f, size3, 2);
                 }
                 this.b = true;
-                TextView textView4 = bw1Var.c2;
+                TextView textView4 = cw1Var.c2;
                 if (textView4 != null && textView4.getVisibility() == 0) {
-                    FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) bw1Var.c2.getLayoutParams();
+                    FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) cw1Var.c2.getLayoutParams();
                     layoutParams.width = size3;
-                    TextView textView5 = bw1Var.a2;
+                    TextView textView5 = cw1Var.a2;
                     if (textView5 == null || textView5.getVisibility() != 0) {
-                        bw1Var.c2.setPadding(ol.M(48.0f), 0, ol.M(48.0f), 0);
+                        cw1Var.c2.setPadding(pl.M(48.0f), 0, pl.M(48.0f), 0);
                         layoutParams.leftMargin = i5;
                     } else {
-                        bw1Var.c2.setPadding(ol.M(4.0f), 0, ol.M(4.0f), 0);
+                        cw1Var.c2.setPadding(pl.M(4.0f), 0, pl.M(4.0f), 0);
                         layoutParams.leftMargin = i5 + size3;
-                        layoutParams.width -= ol.M(15.0f);
+                        layoutParams.width -= pl.M(15.0f);
                     }
                 }
-                TextView textView6 = bw1Var.a2;
+                TextView textView6 = cw1Var.a2;
                 if (textView6 != null && textView6.getVisibility() == 0) {
-                    FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) bw1Var.a2.getLayoutParams();
+                    FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) cw1Var.a2.getLayoutParams();
                     layoutParams2.width = size3;
-                    TextView textView7 = bw1Var.c2;
+                    TextView textView7 = cw1Var.c2;
                     if (textView7 == null || textView7.getVisibility() != 0) {
-                        bw1Var.a2.setPadding(ol.M(48.0f), 0, ol.M(48.0f), 0);
+                        cw1Var.a2.setPadding(pl.M(48.0f), 0, pl.M(48.0f), 0);
                     } else {
-                        bw1Var.a2.setPadding(ol.M(11.0f), 0, ol.M(4.0f), 0);
+                        cw1Var.a2.setPadding(pl.M(11.0f), 0, pl.M(4.0f), 0);
                     }
                     layoutParams2.leftMargin = i5;
                 }
@@ -257,12 +257,12 @@ public final class k7 extends FrameLayout {
                 setMeasuredDimension(size4, size5);
                 if (((mwb) this.c).e != null) {
                     this.b = true;
-                    if (!ol.P1()) {
+                    if (!pl.Q1()) {
                         FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) ((mwb) this.c).e.getLayoutParams();
-                        layoutParams3.topMargin = ol.m;
+                        layoutParams3.topMargin = pl.m;
                         ((mwb) this.c).e.setLayoutParams(layoutParams3);
                     }
-                    if (ol.P1() || a.b.getResources().getConfiguration().orientation != 2) {
+                    if (pl.Q1() || a.b.getResources().getConfiguration().orientation != 2) {
                         ((mwb) this.c).h.setTextSize(1, 20.0f);
                     } else {
                         ((mwb) this.c).h.setTextSize(1, 18.0f);
@@ -279,7 +279,7 @@ public final class k7 extends FrameLayout {
                 mwb mwbVar = (mwb) this.c;
                 if (mwbVar.b == 2) {
                     ivb ivbVar = mwbVar.w0;
-                    int M = ol.M(4.0f);
+                    int M = pl.M(4.0f);
                     mwb mwbVar2 = (mwb) this.c;
                     if (mwbVar2.M1) {
                         j = 0;
@@ -287,33 +287,33 @@ public final class k7 extends FrameLayout {
                         j = 0;
                         if (mwbVar2.L1 > 0) {
                             i6 = 58;
-                            ivbVar.setPadding(0, M, 0, (ol.M(i6 + 72) - 12) + (!((mwb) this.c).W0() ? ol.n : 0));
+                            ivbVar.setPadding(0, M, 0, (pl.M(i6 + 72) - 12) + (!((mwb) this.c).W0() ? pl.n : 0));
                         }
                     }
                     i6 = 0;
-                    ivbVar.setPadding(0, M, 0, (ol.M(i6 + 72) - 12) + (!((mwb) this.c).W0() ? ol.n : 0));
+                    ivbVar.setPadding(0, M, 0, (pl.M(i6 + 72) - 12) + (!((mwb) this.c).W0() ? pl.n : 0));
                 } else {
                     j = 0;
                 }
                 ((mwb) this.c).w0.measure(View.MeasureSpec.makeMeasureSpec(size4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size5 - layoutParams4.bottomMargin, TLObject.FLAG_30));
                 ((FrameLayout.LayoutParams) ((mwb) this.c).z0.getLayoutParams()).topMargin = measuredHeight;
                 ((mwb) this.c).z0.measure(View.MeasureSpec.makeMeasureSpec(size4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size5, TLObject.FLAG_30));
-                gp0 gp0Var = ((mwb) this.c).S1;
-                if (gp0Var != null) {
-                    ((FrameLayout.LayoutParams) gp0Var.getLayoutParams()).topMargin = measuredHeight;
-                    ((mwb) this.c).S1.measure(View.MeasureSpec.makeMeasureSpec(ol.M(222.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(76.0f), TLObject.FLAG_30));
+                hp0 hp0Var = ((mwb) this.c).S1;
+                if (hp0Var != null) {
+                    ((FrameLayout.LayoutParams) hp0Var.getLayoutParams()).topMargin = measuredHeight;
+                    ((mwb) this.c).S1.measure(View.MeasureSpec.makeMeasureSpec(pl.M(222.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(76.0f), TLObject.FLAG_30));
                 }
-                sc0 sc0Var = ((mwb) this.c).E0;
-                if (sc0Var != null) {
-                    sc0Var.setPadding(ol.M(12.0f), ol.M(12.0f), ol.M(12.0f), ol.M(12.0f) + (((mwb) this.c).W0() ? ol.n : 0));
+                tc0 tc0Var = ((mwb) this.c).E0;
+                if (tc0Var != null) {
+                    tc0Var.setPadding(pl.M(12.0f), pl.M(12.0f), pl.M(12.0f), pl.M(12.0f) + (((mwb) this.c).W0() ? pl.n : 0));
                     FrameLayout.LayoutParams layoutParams5 = (FrameLayout.LayoutParams) ((mwb) this.c).E0.getLayoutParams();
                     mwb mwbVar3 = (mwb) this.c;
-                    layoutParams5.height = ol.M(72 + ((mwbVar3.M1 || mwbVar3.L1 <= j) ? 0 : 58)) + (((mwb) this.c).W0() ? ol.n : 0);
+                    layoutParams5.height = pl.M(72 + ((mwbVar3.M1 || mwbVar3.L1 <= j) ? 0 : 58)) + (((mwb) this.c).W0() ? pl.n : 0);
                     measureChildWithMargins(((mwb) this.c).E0, i, 0, i2, 0);
                 }
                 Drawable drawable = ((mwb) this.c).r;
                 if (drawable != null) {
-                    drawable.getPadding(ol.Q);
+                    drawable.getPadding(pl.Q);
                 }
                 int i8 = 0;
                 while (true) {
@@ -325,18 +325,18 @@ public final class k7 extends FrameLayout {
                         if (frameLayout != null) {
                             FrameLayout.LayoutParams layoutParams6 = (FrameLayout.LayoutParams) frameLayout.getLayoutParams();
                             if (i8 == 0) {
-                                f = ((mwb) this.c).b == 2 ? ds7.r5 : ds7.v4;
+                                f = ((mwb) this.c).b == 2 ? es7.r5 : es7.v4;
                             } else {
                                 f = 316.0f;
                             }
-                            layoutParams6.height = ol.M(f);
+                            layoutParams6.height = pl.M(f);
                             if (((mwb) this.c).W0()) {
-                                layoutParams6.height += ol.n;
+                                layoutParams6.height += pl.n;
                             }
                             if (i8 == 0) {
-                                layoutParams6.height = ol.M(12.0f) + ol.Q.top + layoutParams6.height;
+                                layoutParams6.height = pl.M(12.0f) + pl.Q.top + layoutParams6.height;
                             }
-                            ((mwb) this.c).N0[i8].setPadding(0, i8 == 0 ? ol.M(12.0f) + ol.Q.top : 0, 0, ((mwb) this.c).W0() ? ol.n : 0);
+                            ((mwb) this.c).N0[i8].setPadding(0, i8 == 0 ? pl.M(12.0f) + pl.Q.top : 0, 0, ((mwb) this.c).W0() ? pl.n : 0);
                             measureChildWithMargins(((mwb) this.c).N0[i8], i, 0, i2, 0);
                         }
                         i8++;

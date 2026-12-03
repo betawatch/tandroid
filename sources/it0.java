@@ -1,43 +1,33 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class it0 extends s87 {
-    public TL_iv.RichMessage u3;
-    public final /* synthetic */ boolean v3;
-    public final /* synthetic */ TLRPC.BotInlineResult w3;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class it0 extends sl3 {
+    public final /* synthetic */ p I4;
+    public final /* synthetic */ kt0 J4;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public it0(int i, TLRPC.TL_message tL_message, boolean z, TLRPC.BotInlineResult botInlineResult) {
-        super(i, tL_message, true, true);
-        this.v3 = z;
-        this.w3 = botInlineResult;
+    public it0(kt0 kt0Var, Bundle bundle, p pVar) {
+        super(bundle);
+        this.J4 = kt0Var;
+        this.I4 = pVar;
     }
 
-    @Override // s87
-    public final TL_iv.RichMessage E0() {
-        if (!this.v3) {
-            return super.E0();
+    @Override // sl3
+    public final boolean e3() {
+        return true;
+    }
+
+    @Override // sl3, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        kt0 kt0Var = this.J4;
+        if (kt0Var.T1) {
+            return;
         }
-        TL_iv.RichMessage richMessage = this.u3;
-        if (richMessage != null) {
-            return richMessage;
-        }
-        TL_iv.RichMessage n = b7d.n(b7d.w(this.K1, this.w3));
-        this.u3 = n;
-        return n;
-    }
-
-    @Override // s87
-    public final boolean N3() {
-        return false;
-    }
-
-    @Override // s87
-    public final boolean O3() {
-        return false;
+        kt0Var.T1 = true;
+        this.I4.a("USER_DECLINED", null);
     }
 }

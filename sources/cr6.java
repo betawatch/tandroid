@@ -1,128 +1,158 @@
 // default package
 
+import android.hardware.Sensor;
+import android.hardware.SensorManager;
+import android.media.AudioRecord;
+import android.os.PowerManager;
+import android.telephony.TelephonyManager;
 import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.util.Set;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class cr6 implements Runnable {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a;
     public final /* synthetic */ MediaController b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ long f;
-    public final /* synthetic */ db7 h;
-    public final /* synthetic */ s87 n;
-    public final /* synthetic */ s87 r;
-    public final /* synthetic */ TL_stories.StoryItem s;
-    public final /* synthetic */ Object w;
 
-    public /* synthetic */ cr6(MediaController mediaController, int i, int i2, long j, long j2, db7 db7Var, s87 s87Var, s87 s87Var2, TL_stories.StoryItem storyItem, maa maaVar) {
+    public /* synthetic */ cr6(MediaController mediaController, byte b) {
+        this.a = b;
         this.b = mediaController;
-        this.c = i;
-        this.d = i2;
-        this.e = j;
-        this.f = j2;
-        this.h = db7Var;
-        this.n = s87Var;
-        this.r = s87Var2;
-        this.s = storyItem;
-        this.w = maaVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        String absolutePath;
         byte b = this.a;
-        Object obj = this.w;
+        int i = 0;
+        MediaController mediaController = this.b;
         switch (b) {
             case 0:
                 ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                this.b.M(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, (maa) obj);
-                break;
-            default:
-                bw6 bw6Var = (bw6) obj;
-                long j = this.e;
-                long j2 = this.f;
-                db7 db7Var = this.h;
-                s87 s87Var = this.r;
-                TL_stories.StoryItem storyItem = this.s;
-                MediaController.k0(true);
-                MediaController mediaController = this.b;
-                mediaController.C1 = (byte) 0;
-                TLRPC.TL_document tL_document = new TLRPC.TL_document();
-                mediaController.g1 = tL_document;
-                mediaController.h1 = this.c;
-                tL_document.dc_id = TLObject.FLAG_31;
-                tL_document.id = bw6Var.e;
-                int i = this.d;
-                tL_document.user_id = xgc.h(i).e();
-                TLRPC.TL_document tL_document2 = mediaController.g1;
-                tL_document2.mime_type = "audio/ogg";
-                tL_document2.file_reference = new byte[0];
-                lka.x();
-                mediaController.k1 = new rr6(bw6Var.a);
-                pe4.A(4).mkdirs();
-                File file = mediaController.k1;
-                Set set = q70.a;
-                if (file != null && (absolutePath = file.getAbsolutePath()) != null) {
-                    q70.a.add(absolutePath);
-                }
                 try {
-                    mediaController.e1 = true;
-                    mediaController.l1 = bw6Var.d;
-                    mediaController.m1 = bw6Var.c;
-                    mediaController.w1 = bw6Var.b;
-                    mediaController.v1 = bw6Var.f;
-                    mediaController.n1 = j;
-                    mediaController.p1 = j2;
-                    mediaController.q1 = db7Var;
-                    s87 s87Var2 = this.n;
-                    mediaController.o1 = s87Var2 == null ? 0L : s87.b2(mediaController.i1, s87Var2.k, false, false);
-                    mediaController.i1 = i;
-                    mediaController.r1 = s87Var;
-                    mediaController.s1 = s87Var2;
-                    mediaController.t1 = storyItem;
-                    mediaController.u1 = mediaController.u1;
-                    TLRPC.TL_document tL_document3 = mediaController.g1;
-                    File file2 = mediaController.k1;
-                    ol.d3(new b05((Object) mediaController, (Object) file2, (Object) tL_document3, (Object) (file2.exists() ? MediaController.getWaveform(file2.getAbsolutePath()) : null), (Object) bw6Var, (byte) 20));
+                    mediaController.B1 = (char) 48000;
+                    int minBufferSize = AudioRecord.getMinBufferSize(48000, 16, 2);
+                    if (minBufferSize <= 0) {
+                        minBufferSize = 1280;
+                    }
+                    mediaController.A1 = minBufferSize;
+                    while (i < 5) {
+                        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(mediaController.A1);
+                        allocateDirect.order(ByteOrder.nativeOrder());
+                        mediaController.y1.add(allocateDirect);
+                        i++;
+                    }
                     break;
                 } catch (Exception e) {
-                    ue4.g(e, true);
-                    mediaController.g1 = null;
-                    q70.b(mediaController.k1);
-                    mediaController.k1.delete();
-                    mediaController.k1 = null;
-                    try {
-                        mediaController.f1.release();
-                        mediaController.f1 = null;
-                    } catch (Exception e2) {
-                        ue4.g(e2, true);
+                    ve4.g(e, true);
+                    return;
+                }
+            case 1:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
+                try {
+                    mediaController.q0 = ah7.e1().getFloat("playbackSpeed", 1.0f);
+                    mediaController.r0 = ah7.e1().getFloat("musicPlaybackSpeed", 1.0f);
+                    mediaController.s0 = ah7.e1().getFloat("fastPlaybackSpeed", 1.8f);
+                    mediaController.t0 = ah7.e1().getFloat("fastMusicPlaybackSpeed", 1.8f);
+                    SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
+                    mediaController.c = sensorManager;
+                    mediaController.h = sensorManager.getDefaultSensor(10);
+                    Sensor defaultSensor = mediaController.c.getDefaultSensor(9);
+                    mediaController.n = defaultSensor;
+                    if (mediaController.h == null || defaultSensor == null) {
+                        if (e21.a) {
+                            ve4.b("gravity or linear sensor not found");
+                        }
+                        mediaController.f = mediaController.c.getDefaultSensor(1);
+                        mediaController.h = null;
+                        mediaController.n = null;
                     }
-                    MediaController.k0(false);
-                    ol.d3(new yc2((Object) mediaController, i, j, (byte) 2));
+                    mediaController.e = mediaController.c.getDefaultSensor(8);
+                    mediaController.d = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock");
+                } catch (Exception e2) {
+                    ve4.g(e2, true);
+                }
+                try {
+                    zr6 zr6Var = new zr6(mediaController);
+                    TelephonyManager telephonyManager = (TelephonyManager) a.b.getSystemService("phone");
+                    if (telephonyManager != null) {
+                        telephonyManager.listen(zr6Var, 32);
+                        break;
+                    }
+                } catch (Exception e3) {
+                    ve4.g(e3, true);
+                    return;
                 }
                 break;
+            case 2:
+                ConcurrentHashMap concurrentHashMap3 = MediaController.W1;
+                while (i < 4) {
+                    es7.f(i).a(mediaController, es7.Y1);
+                    es7.f(i).a(mediaController, es7.R1);
+                    es7.f(i).a(mediaController, 1);
+                    es7.f(i).a(mediaController, 7);
+                    es7.f(i).a(mediaController, 42);
+                    es7.f(i).a(mediaController, 74);
+                    es7.f(i).a(mediaController, 33);
+                    es7.f(i).a(mediaController, es7.V3);
+                    es7.e().a(mediaController, es7.K4);
+                    i++;
+                }
+                break;
+            case 3:
+                ConcurrentHashMap concurrentHashMap4 = MediaController.W1;
+                Sensor sensor = mediaController.h;
+                if (sensor != null) {
+                    mediaController.c.unregisterListener(mediaController, sensor);
+                }
+                Sensor sensor2 = mediaController.n;
+                if (sensor2 != null) {
+                    mediaController.c.unregisterListener(mediaController, sensor2);
+                }
+                Sensor sensor3 = mediaController.f;
+                if (sensor3 != null) {
+                    mediaController.c.unregisterListener(mediaController, sensor3);
+                }
+                mediaController.c.unregisterListener(mediaController, mediaController.e);
+                break;
+            case 4:
+                ConcurrentHashMap concurrentHashMap5 = MediaController.W1;
+                Sensor sensor4 = mediaController.n;
+                if (sensor4 != null) {
+                    mediaController.c.registerListener(mediaController, sensor4, 30000);
+                }
+                Sensor sensor5 = mediaController.h;
+                if (sensor5 != null) {
+                    mediaController.c.registerListener(mediaController, sensor5, 30000);
+                }
+                Sensor sensor6 = mediaController.f;
+                if (sensor6 != null) {
+                    mediaController.c.registerListener(mediaController, sensor6, 30000);
+                }
+                mediaController.c.registerListener(mediaController, mediaController.e, 3);
+                break;
+            case 5:
+                ConcurrentHashMap concurrentHashMap6 = MediaController.W1;
+                mediaController.Q();
+                break;
+            case 6:
+                ConcurrentHashMap concurrentHashMap7 = MediaController.W1;
+                mediaController.M1 = null;
+                es7.f(mediaController.i1).k(es7.m2, Integer.valueOf(mediaController.h1));
+                break;
+            default:
+                ConcurrentHashMap concurrentHashMap8 = MediaController.W1;
+                mediaController.b0(true);
+                mediaController.f1 = new AudioRecord(0, mediaController.B1, 16, 2, mediaController.A1);
+                System.currentTimeMillis();
+                mediaController.m1 = 0;
+                mediaController.w1 = 0L;
+                mediaController.z1.rewind();
+                mediaController.f1.startRecording();
+                mediaController.N1.b(mediaController.P1);
+                es7.f(mediaController.i1).k(es7.p2, new Object[0]);
+                break;
         }
-    }
-
-    public /* synthetic */ cr6(MediaController mediaController, int i, bw6 bw6Var, int i2, long j, long j2, db7 db7Var, s87 s87Var, s87 s87Var2, TL_stories.StoryItem storyItem) {
-        this.b = mediaController;
-        this.c = i;
-        this.w = bw6Var;
-        this.d = i2;
-        this.e = j;
-        this.f = j2;
-        this.h = db7Var;
-        this.n = s87Var;
-        this.r = s87Var2;
-        this.s = storyItem;
     }
 }

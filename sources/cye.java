@@ -15,52 +15,52 @@ import java.util.Arrays;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class cye extends qm6 {
-    public static final ab4[] w = {wy7.c};
+public final class cye extends sm6 {
+    public static final bb4[] w = {xy7.c};
     public static final jqf x = jqf.c;
     public final Context d;
-    public final zjb e;
+    public final akb e;
     public final zpf f;
-    public final pib h;
+    public final qib h;
     public boolean n;
     public boolean r;
     public sqf s;
 
-    public cye(ok7 ok7Var, zjb zjbVar, zpf zpfVar, pib pibVar) {
+    public cye(pk7 pk7Var, akb akbVar, zpf zpfVar, qib qibVar) {
         super((byte) 1);
         this.n = true;
-        u2f.i(ok7Var, "MlKitContext can not be null");
-        u2f.i(zjbVar, "SubjectSegmenterOptions can not be null");
-        this.d = ok7Var.b();
-        this.e = zjbVar;
+        u2f.i(pk7Var, "MlKitContext can not be null");
+        u2f.i(akbVar, "SubjectSegmenterOptions can not be null");
+        this.d = pk7Var.b();
+        this.e = akbVar;
         this.f = zpfVar;
-        this.h = pibVar;
+        this.h = qibVar;
     }
 
-    @Override // ps2
+    @Override // qs2
     public final synchronized void d() {
         wqf uqfVar;
         long elapsedRealtime = SystemClock.elapsedRealtime();
         boolean z = false;
         try {
-            z = ((zk7) Tasks.await(new id4(this.d, id4.p, jo.g, p35.c).f(new lgf(w, (byte) 1)).addOnFailureListener(new ohd()))).a;
+            z = ((al7) Tasks.await(new jd4(this.d, jd4.p, ko.g, r35.c).f(new lgf(w, (byte) 1)).addOnFailureListener(new ohd()))).a;
         } catch (InterruptedException | ExecutionException e) {
             Log.e("OptionalModuleUtils", "Failed to complete the task of features availability check", e);
         }
         if (!z) {
             if (!this.r) {
-                wy7.b(this.d, w);
+                xy7.b(this.d, w);
                 this.r = true;
             }
             i(ugf.c, elapsedRealtime);
-            throw new pk7("Waiting for the subject segmentation optional module to be downloaded. Please wait.", 14);
+            throw new qk7("Waiting for the subject segmentation optional module to be downloaded. Please wait.", 14);
         }
         try {
             sqf sqfVar = this.s;
             if (sqfVar == null) {
-                IBinder b = xu3.c(this.d, xu3.b, "com.google.android.gms.mlkit_subject_segmentation").b("com.google.android.gms.mlkit.segmentation.subject.SubjectSegmenterCreator");
+                IBinder b = yu3.c(this.d, yu3.b, "com.google.android.gms.mlkit_subject_segmentation").b("com.google.android.gms.mlkit.segmentation.subject.SubjectSegmenterCreator");
                 int i = vqf.a;
                 if (b == null) {
                     uqfVar = null;
@@ -68,10 +68,10 @@ public final class cye extends qm6 {
                     IInterface queryLocalInterface = b.queryLocalInterface("com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenterCreator");
                     uqfVar = queryLocalInterface instanceof wqf ? (wqf) queryLocalInterface : new uqf(b, "com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenterCreator", (byte) 8);
                 }
-                yv7 yv7Var = new yv7(this.d);
+                zv7 zv7Var = new zv7(this.d);
                 this.e.getClass();
-                zjb zjbVar = this.e;
-                sqfVar = ((uqf) uqfVar).Z(yv7Var, new crf(false, zjbVar.a, zjbVar.b, false, zjbVar.c));
+                akb akbVar = this.e;
+                sqfVar = ((uqf) uqfVar).Z(zv7Var, new crf(false, akbVar.a, akbVar.b, false, akbVar.c));
                 this.s = sqfVar;
             }
             try {
@@ -82,15 +82,15 @@ public final class cye extends qm6 {
                 i(ugf.b, elapsedRealtime);
             } catch (RemoteException e2) {
                 i(ugf.d, elapsedRealtime);
-                throw new pk7("Failed to init module subject segmenter", e2);
+                throw new qk7("Failed to init module subject segmenter", e2);
             }
         } catch (Exception e3) {
             i(ugf.f, elapsedRealtime);
-            throw new pk7("Failed to load subject segmentation module", e3);
+            throw new qk7("Failed to load subject segmentation module", e3);
         }
     }
 
-    @Override // ps2
+    @Override // qs2
     public final synchronized void e() {
         try {
             try {
@@ -111,27 +111,27 @@ public final class cye extends qm6 {
             long elapsedRealtime = SystemClock.elapsedRealtime();
             if (zpfVar.d(xgfVar, elapsedRealtime)) {
                 zpfVar.i.put(xgfVar, Long.valueOf(elapsedRealtime));
-                yf4 yf4Var = new yf4();
-                yf4Var.c = dgf.b;
-                ttb.c(1, new de1(zpfVar, new dy(yf4Var, 0), xgfVar, zpfVar.c(), (byte) 5));
+                ag4 ag4Var = new ag4();
+                ag4Var.c = dgf.b;
+                zzb.c(1, new ee1(zpfVar, new ey(ag4Var, 0), xgfVar, zpfVar.c(), (byte) 5));
             }
         } finally {
             this.s = null;
         }
     }
 
-    @Override // qm6
-    public final Object h(cu5 cu5Var) {
-        xjb xjbVar;
+    @Override // sm6
+    public final Object h(eu5 eu5Var) {
+        yjb yjbVar;
         synchronized (this) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
             sqf sqfVar = this.s;
             u2f.h(sqfVar);
-            mqf mqfVar = new mqf(-1, cu5Var.b, cu5Var.c, SystemClock.elapsedRealtime(), p3e.a(cu5Var.d));
-            Bitmap bitmap = cu5Var.a;
+            mqf mqfVar = new mqf(-1, eu5Var.b, eu5Var.c, SystemClock.elapsedRealtime(), p3e.a(eu5Var.d));
+            Bitmap bitmap = eu5Var.a;
             u2f.h(bitmap);
             try {
-                arf Z = sqfVar.Z(new yv7(bitmap), mqfVar);
+                arf Z = sqfVar.Z(new zv7(bitmap), mqfVar);
                 ArrayList arrayList = new ArrayList();
                 if (this.e.b) {
                     ArrayList arrayList2 = Z.a;
@@ -147,10 +147,10 @@ public final class cye extends qm6 {
                             allocate.put(fArr);
                             allocate.rewind();
                         }
-                        arrayList.add(new wjb(yqfVar.b, yqfVar.c, yqfVar.d, yqfVar.e, yqfVar.f));
+                        arrayList.add(new xjb(yqfVar.b, yqfVar.c, yqfVar.d, yqfVar.e, yqfVar.f));
                     }
                 }
-                j(ugf.b, elapsedRealtime, this.n, cu5Var, Z);
+                j(ugf.b, elapsedRealtime, this.n, eu5Var, Z);
                 this.n = false;
                 float[] fArr2 = Z.b;
                 if (fArr2 != null) {
@@ -158,38 +158,38 @@ public final class cye extends qm6 {
                     allocate2.put(fArr2);
                     allocate2.rewind();
                 }
-                xjbVar = new xjb(arrayList);
+                yjbVar = new yjb(arrayList);
             } catch (RemoteException e) {
-                j(ugf.e, elapsedRealtime, this.n, cu5Var, null);
-                throw new pk7("Failed to run thin subject segmenter.", e);
+                j(ugf.e, elapsedRealtime, this.n, eu5Var, null);
+                throw new qk7("Failed to run thin subject segmenter.", e);
             }
         }
-        return xjbVar;
+        return yjbVar;
     }
 
     public final void i(ugf ugfVar, long j) {
-        this.f.b(new j30(j, this, ugfVar), xgf.P4);
+        this.f.b(new k30(j, this, ugfVar), xgf.P4);
     }
 
-    public final void j(ugf ugfVar, long j, boolean z, cu5 cu5Var, arf arfVar) {
+    public final void j(ugf ugfVar, long j, boolean z, eu5 eu5Var, arf arfVar) {
         long elapsedRealtime = SystemClock.elapsedRealtime() - j;
-        this.f.b(new cpc(this, elapsedRealtime, ugfVar, z, cu5Var, arfVar), xgf.Q4);
+        this.f.b(new dpc(this, elapsedRealtime, ugfVar, z, eu5Var, arfVar), xgf.Q4);
         myd mydVar = new myd((byte) 4);
         mydVar.d = this.e.a();
         mydVar.b = ugfVar;
         mydVar.c = Boolean.valueOf(z);
         q3e q3eVar = new q3e(mydVar);
         xgf xgfVar = xgf.b;
-        ttb.c(1, new bff(this.f, q3eVar, elapsedRealtime));
+        zzb.c(1, new bff(this.f, q3eVar, elapsedRealtime));
         long currentTimeMillis = System.currentTimeMillis();
         long j2 = currentTimeMillis - elapsedRealtime;
-        pib pibVar = this.h;
+        qib qibVar = this.h;
         short s = ugfVar.a;
-        synchronized (pibVar) {
-            AtomicLong atomicLong = (AtomicLong) pibVar.c;
+        synchronized (qibVar) {
+            AtomicLong atomicLong = (AtomicLong) qibVar.c;
             long elapsedRealtime2 = SystemClock.elapsedRealtime();
-            if (atomicLong.get() == -1 || elapsedRealtime2 - ((AtomicLong) pibVar.c).get() > 1800000) {
-                ((id4) pibVar.b).i(new fqb(0, Arrays.asList(new gk7(24336, s, 0, j2, currentTimeMillis, null, null, 0, -1)))).addOnFailureListener(new oi2((Object) pibVar, elapsedRealtime2, (byte) 12));
+            if (atomicLong.get() == -1 || elapsedRealtime2 - ((AtomicLong) qibVar.c).get() > 1800000) {
+                ((jd4) qibVar.b).i(new gqb(0, Arrays.asList(new hk7(24336, s, 0, j2, currentTimeMillis, null, null, 0, -1)))).addOnFailureListener(new pi2((Object) qibVar, elapsedRealtime2, (byte) 12));
             }
         }
     }

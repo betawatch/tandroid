@@ -3,7 +3,7 @@
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class dqd extends vhd {
     public final /* synthetic */ kqd c;
@@ -15,11 +15,11 @@ public final class dqd extends vhd {
     }
 
     @Override // vhd
-    public final void T(is isVar, String str, String str2, boolean z) {
+    public final void T(js jsVar, String str, String str2, boolean z) {
         kqd kqdVar = this.c;
-        kqdVar.u = isVar;
+        kqdVar.u = jsVar;
         kqdVar.v = str;
-        qkf qkfVar = new qkf(new Status(0, null, null, null), isVar, str, str2, z);
+        qkf qkfVar = new qkf(new Status(0, null, null, null), jsVar, str, str2, z);
         synchronized (kqdVar.s) {
             TaskCompletionSource taskCompletionSource = kqdVar.p;
             if (taskCompletionSource != null) {
@@ -50,7 +50,7 @@ public final class dqd extends vhd {
 
     @Override // vhd
     public final void Y(kgd kgdVar) {
-        kqd.k(this.c).post(new ov4((Object) this, (Object) kgdVar, (byte) 20));
+        kqd.k(this.c).post(new qv4((Object) this, (Object) kgdVar, (byte) 20));
     }
 
     @Override // vhd
@@ -91,6 +91,6 @@ public final class dqd extends vhd {
     @Override // vhd
     public final void i0(String str, String str2) {
         kqd.H.b("Receive (type=text, ns=%s) %s", str, str2);
-        kqd.k(this.c).post(new wz1(this, str, str2, false, (byte) 5));
+        kqd.k(this.c).post(new xz1(this, str, str2, false, (byte) 5));
     }
 }

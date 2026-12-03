@@ -15,7 +15,7 @@ import java.nio.Buffer;
 import java.nio.ByteBuffer;
 import java.nio.FloatBuffer;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
 public abstract class t4f {
     public static int a(MediaExtractor mediaExtractor) {
@@ -28,7 +28,7 @@ public abstract class t4f {
         return -1;
     }
 
-    public static int b(MediaExtractor mediaExtractor, MediaCodec mediaCodec, MediaCodec mediaCodec2, wu9 wu9Var, long j, long j2, xu9 xu9Var) {
+    public static int b(MediaExtractor mediaExtractor, MediaCodec mediaCodec, MediaCodec mediaCodec2, xu9 xu9Var, long j, long j2, yu9 yu9Var) {
         long j3;
         boolean z;
         long j4;
@@ -96,45 +96,45 @@ public abstract class t4f {
                 boolean z7 = bufferInfo.size > 0 && j6 >= j && j6 < j2;
                 mediaCodec3.releaseOutputBuffer(dequeueOutputBuffer, z7);
                 if (z7) {
-                    synchronized (wu9Var.b) {
+                    synchronized (xu9Var.b) {
                         long elapsedRealtime2 = SystemClock.elapsedRealtime() + 2500;
-                        while (!wu9Var.m) {
+                        while (!xu9Var.m) {
                             long elapsedRealtime3 = elapsedRealtime2 - SystemClock.elapsedRealtime();
                             if (elapsedRealtime3 <= j5) {
                                 throw new IOException("Decoded frame did not arrive");
                             }
                             try {
-                                wu9Var.b.wait(elapsedRealtime3);
+                                xu9Var.b.wait(elapsedRealtime3);
                                 j5 = 0;
                             } catch (InterruptedException e) {
                                 Thread.currentThread().interrupt();
                                 throw new IOException("Video re-encoding was interrupted", e);
                             }
                         }
-                        wu9Var.m = false;
+                        xu9Var.m = false;
                     }
-                    wu9Var.k.updateTexImage();
-                    wu9Var.k.getTransformMatrix(wu9Var.c);
-                    short s = wu9Var.a;
+                    xu9Var.k.updateTexImage();
+                    xu9Var.k.getTransformMatrix(xu9Var.c);
+                    short s = xu9Var.a;
                     GLES20.glViewport(0, 0, s, s);
-                    GLES20.glUseProgram(wu9Var.i);
+                    GLES20.glUseProgram(xu9Var.i);
                     GLES20.glActiveTexture(33984);
-                    GLES20.glBindTexture(36197, wu9Var.j);
-                    int glGetAttribLocation = GLES20.glGetAttribLocation(wu9Var.i, "aPosition");
-                    int glGetAttribLocation2 = GLES20.glGetAttribLocation(wu9Var.i, "aTextureCoord");
-                    FloatBuffer floatBuffer = wu9Var.d;
+                    GLES20.glBindTexture(36197, xu9Var.j);
+                    int glGetAttribLocation = GLES20.glGetAttribLocation(xu9Var.i, "aPosition");
+                    int glGetAttribLocation2 = GLES20.glGetAttribLocation(xu9Var.i, "aTextureCoord");
+                    FloatBuffer floatBuffer = xu9Var.d;
                     floatBuffer.position(0);
-                    GLES20.glVertexAttribPointer(glGetAttribLocation, 2, 5126, false, 16, (Buffer) wu9Var.d);
+                    GLES20.glVertexAttribPointer(glGetAttribLocation, 2, 5126, false, 16, (Buffer) xu9Var.d);
                     GLES20.glEnableVertexAttribArray(glGetAttribLocation);
                     floatBuffer.position(2);
-                    GLES20.glVertexAttribPointer(glGetAttribLocation2, 2, 5126, false, 16, (Buffer) wu9Var.d);
+                    GLES20.glVertexAttribPointer(glGetAttribLocation2, 2, 5126, false, 16, (Buffer) xu9Var.d);
                     GLES20.glEnableVertexAttribArray(glGetAttribLocation2);
                     z3 = true;
-                    GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(wu9Var.i, "uTextureMatrix"), 1, false, wu9Var.c, 0);
+                    GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(xu9Var.i, "uTextureMatrix"), 1, false, xu9Var.c, 0);
                     GLES20.glDrawArrays(5, 0, 4);
-                    EGLExt.eglPresentationTimeANDROID(wu9Var.f, wu9Var.h, j6 * 1000);
-                    if (!EGL14.eglSwapBuffers(wu9Var.f, wu9Var.h)) {
-                        u95.o(Integer.toHexString(EGL14.eglGetError()), "eglSwapBuffers failed: 0x");
+                    EGLExt.eglPresentationTimeANDROID(xu9Var.f, xu9Var.h, j6 * 1000);
+                    if (!EGL14.eglSwapBuffers(xu9Var.f, xu9Var.h)) {
+                        w95.p(Integer.toHexString(EGL14.eglGetError()), "eglSwapBuffers failed: 0x");
                         return 0;
                     }
                 } else {
@@ -160,7 +160,7 @@ public abstract class t4f {
                                 bufferInfo2.offset += i6;
                                 bufferInfo2.size = i - i6;
                             }
-                            xu9Var.m(outputBuffer, bufferInfo2);
+                            yu9Var.m(outputBuffer, bufferInfo2);
                             i3++;
                         }
                         boolean z9 = (bufferInfo2.flags & 4) != 0 ? z3 : false;
@@ -172,8 +172,8 @@ public abstract class t4f {
                     }
                 } else {
                     MediaFormat outputFormat = mediaCodec2.getOutputFormat();
-                    i6 = ct9.f(outputFormat);
-                    xu9Var.r(outputFormat);
+                    i6 = dt9.f(outputFormat);
+                    yu9Var.r(outputFormat);
                 }
                 dequeueOutputBuffer2 = mediaCodec2.dequeueOutputBuffer(bufferInfo2, 0L);
                 z2 = z3;
@@ -183,7 +183,7 @@ public abstract class t4f {
                 elapsedRealtime = elapsedRealtime4;
             } else {
                 if (elapsedRealtime4 - j3 > 5000) {
-                    xt3.e("Video re-encoding stalled");
+                    yt3.e("Video re-encoding stalled");
                     return 0;
                 }
                 elapsedRealtime = j3;
@@ -207,12 +207,12 @@ public abstract class t4f {
     /* JADX WARN: Type inference failed for: r6v11 */
     /* JADX WARN: Type inference failed for: r6v12 */
     /* JADX WARN: Type inference failed for: r6v13 */
-    /* JADX WARN: Type inference failed for: r6v5, types: [wu9] */
+    /* JADX WARN: Type inference failed for: r6v5, types: [xu9] */
     /* JADX WARN: Type inference failed for: r6v8 */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void c(File file, long j, long j2, long j3, int i, int i2, int i3, xu9 xu9Var) {
+    public static void c(File file, long j, long j2, long j3, int i, int i2, int i3, yu9 yu9Var) {
         Throwable th;
         MediaCodec mediaCodec;
         Object obj;
@@ -237,7 +237,7 @@ public abstract class t4f {
                 MediaFormat trackFormat = mediaExtractor.getTrackFormat(a);
                 mediaCodec = MediaCodec.createEncoderByType("video/avc");
                 try {
-                    mediaCodec.configure(ct9.c(i, i2, i3), (Surface) null, (MediaCrypto) null, 1);
+                    mediaCodec.configure(dt9.c(i, i2, i3), (Surface) null, (MediaCrypto) null, 1);
                     createInputSurface = mediaCodec.createInputSurface();
                 } catch (IllegalArgumentException e) {
                     e = e;
@@ -267,24 +267,24 @@ public abstract class t4f {
                 }
                 try {
                     mediaCodec.start();
-                    wu9 wu9Var = new wu9(createInputSurface, i);
+                    xu9 xu9Var = new xu9(createInputSurface, i);
                     try {
                         createDecoderByType = MediaCodec.createDecoderByType(trackFormat.getString("mime"));
                     } catch (IllegalArgumentException | IllegalStateException e3) {
                         th2 = e3;
                     }
                     try {
-                        createDecoderByType.configure(trackFormat, wu9Var.l, (MediaCrypto) null, 0);
+                        createDecoderByType.configure(trackFormat, xu9Var.l, (MediaCrypto) null, 0);
                         createDecoderByType.start();
                         mediaCodec2 = createDecoderByType;
                         try {
-                            b(mediaExtractor, mediaCodec2, mediaCodec, wu9Var, j2, j3, xu9Var);
+                            b(mediaExtractor, mediaCodec2, mediaCodec, xu9Var, j2, j3, yu9Var);
                             try {
                                 mediaCodec2.stop();
                             } catch (IllegalStateException unused) {
                             }
                             mediaCodec2.release();
-                            wu9Var.d();
+                            xu9Var.d();
                             try {
                                 mediaCodec.stop();
                             } catch (IllegalStateException unused2) {
@@ -306,7 +306,7 @@ public abstract class t4f {
                             th = th4;
                             th = th;
                             mediaCodec3 = mediaCodec2;
-                            r6 = wu9Var;
+                            r6 = xu9Var;
                             r12 = createInputSurface;
                             if (mediaCodec3 != null) {
                                 try {

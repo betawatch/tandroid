@@ -7,7 +7,7 @@ import android.os.Message;
 import android.util.Log;
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ngf implements Handler.Callback {
     public final /* synthetic */ byte a;
@@ -41,7 +41,7 @@ public final /* synthetic */ class ngf implements Handler.Callback {
             tifVar.d();
             Bundle data = message.getData();
             if (data.getBoolean("unsupported", false)) {
-                lmfVar.c(new s40("Not supported by GmsCore", null));
+                lmfVar.c(new t40("Not supported by GmsCore", null));
                 return true;
             }
             switch (lmfVar.e) {
@@ -50,7 +50,7 @@ public final /* synthetic */ class ngf implements Handler.Callback {
                         lmfVar.b(null);
                         return true;
                     }
-                    lmfVar.c(new s40("Invalid response to one way request", null));
+                    lmfVar.c(new t40("Invalid response to one way request", null));
                     return true;
                 default:
                     Bundle bundle = data.getBundle("data");

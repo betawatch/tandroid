@@ -1,22 +1,40 @@
 // default package
 
-import java.util.Comparator;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class eg5 implements Comparator {
-    public static String a(TLObject tLObject) {
-        if (!(tLObject instanceof TLRPC.User)) {
-            return tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : "";
-        }
-        TLRPC.User user = (TLRPC.User) tLObject;
-        return ix2.m(0, user.first_name, user.last_name);
+public final class eg5 extends ot4 {
+    public final /* synthetic */ ng5 r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eg5(ng5 ng5Var, Context context, int i) {
+        super(context, i);
+        this.r = ng5Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return a((TLObject) obj).compareTo(a((TLObject) obj2));
+    @Override // ot4
+    public final void a(vg5 vg5Var) {
+        super.a(vg5Var);
+        this.r.v0();
+    }
+
+    @Override // ot4
+    public final void b() {
+        super.b();
+        this.r.v0();
+    }
+
+    @Override // ot4
+    public final void c(vg5 vg5Var) {
+        ng5 ng5Var = this.r;
+        if (vg5Var == ng5Var.Y) {
+            ng5Var.Y = null;
+        }
+        if (vg5Var == ng5Var.Z) {
+            ng5Var.Z = null;
+        }
+        super.c(vg5Var);
+        ng5Var.v0();
     }
 }

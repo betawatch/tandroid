@@ -1,121 +1,147 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.common.api.Scope;
-import j$.util.Objects;
-import java.net.Inet6Address;
-import java.net.InetAddress;
-import java.util.Comparator;
-import java.util.Map;
+import android.widget.SeekBar;
+import j$.util.DesugarCollections;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class jy6 implements Comparator {
-    public static final jy6 b = new jy6(0);
-    public static final jy6 c = new jy6(1);
-    public static final jy6 d = new jy6(2);
-    public static final /* synthetic */ jy6 e = new jy6(3);
-    public static final /* synthetic */ jy6 f = new jy6(12);
-    public static final /* synthetic */ jy6 h = new jy6(13);
+public final class jy6 extends b07 {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ qp b;
 
-    public /* synthetic */ jy6(byte b2) {
-        this.a = b2;
+    public /* synthetic */ jy6(qp qpVar, byte b) {
+        this.a = b;
+        this.b = qpVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x00c6, code lost:
-    
-        if (r5 == null) goto L47;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:?, code lost:
-    
-        return -1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:?, code lost:
-    
-        return 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x00cf, code lost:
-    
-        if (r5 != false) goto L46;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
+    @Override // b07
+    public final void d(g07 g07Var) {
+        byte b = this.a;
+        qp qpVar = this.b;
+        switch (b) {
             case 0:
-                return ((f07) obj).d.compareToIgnoreCase(((f07) obj2).d);
-            case 1:
-                return ((f07) obj).d.compareToIgnoreCase(((f07) obj2).d);
+                ((my6) qpVar).f();
+                break;
             case 2:
-                return ((f07) obj).d.compareToIgnoreCase(((f07) obj2).d);
+                ((iz6) qpVar).e();
+                break;
             case 3:
-                ((dfd) obj2).getClass();
-                ((dfd) obj).getClass();
-                return 0;
-            case 4:
-                return ((qn2) obj2).b() - ((qn2) obj).b();
-            case 5:
-                mq3 mq3Var = (mq3) obj;
-                mq3 mq3Var2 = (mq3) obj2;
-                int i = mq3Var.a - mq3Var2.a;
-                return i == 0 ? mq3Var.b - mq3Var2.b : i;
-            case 6:
-                Runnable runnable = (Runnable) obj;
-                Runnable runnable2 = (Runnable) obj2;
-                return (runnable2 instanceof yq3 ? ((yq3) runnable2).a : 1) - (runnable instanceof yq3 ? ((yq3) runnable).a : 1);
-            case 7:
-                jx4 jx4Var = (jx4) obj;
-                jx4 jx4Var2 = (jx4) obj2;
-                RecyclerView recyclerView = jx4Var.d;
-                if ((recyclerView == null) == (jx4Var2.d == null)) {
-                    boolean z = jx4Var.a;
-                    if (z == jx4Var2.a) {
-                        int i2 = jx4Var2.b - jx4Var.b;
-                        if (i2 == 0 && (i2 = jx4Var.c - jx4Var2.c) == 0) {
-                            return 0;
+                ((tz6) qpVar).n();
+                break;
+        }
+    }
+
+    @Override // b07
+    public final void e(g07 g07Var) {
+        oz3 b;
+        vz6 vz6Var;
+        byte b2 = this.a;
+        qp qpVar = this.b;
+        switch (b2) {
+            case 0:
+                ((my6) qpVar).f();
+                break;
+            case 1:
+                ((yy6) qpVar).q(true);
+                break;
+            case 2:
+                ((iz6) qpVar).e();
+                break;
+            default:
+                tz6 tz6Var = (tz6) qpVar;
+                if (g07Var == tz6Var.r && g07.a() != null) {
+                    f07 f07Var = g07Var.a;
+                    i07.b();
+                    for (g07 g07Var2 : DesugarCollections.unmodifiableList(f07Var.b)) {
+                        if (!DesugarCollections.unmodifiableList(tz6Var.r.v).contains(g07Var2) && (b = tz6Var.r.b(g07Var2)) != null && (vz6Var = (vz6) b.b) != null && vz6Var.d && !tz6Var.w.contains(g07Var2)) {
+                            tz6Var.o();
+                            tz6Var.l();
+                            break;
                         }
-                        return i2;
                     }
                 }
+                tz6Var.n();
                 break;
-            case 8:
-                return ((y5b) obj).d - ((y5b) obj2).d;
-            case 9:
-                InetAddress inetAddress = (InetAddress) obj;
-                if (inetAddress.getClass() != ((InetAddress) obj2).getClass()) {
-                    return inetAddress instanceof Inet6Address ? -1 : 1;
+        }
+    }
+
+    @Override // b07
+    public final void f(g07 g07Var) {
+        byte b = this.a;
+        qp qpVar = this.b;
+        switch (b) {
+            case 0:
+                ((my6) qpVar).f();
+                break;
+            case 2:
+                ((iz6) qpVar).e();
+                break;
+            case 3:
+                ((tz6) qpVar).n();
+                break;
+        }
+    }
+
+    @Override // b07
+    public final void g(g07 g07Var) {
+        byte b = this.a;
+        qp qpVar = this.b;
+        switch (b) {
+            case 0:
+                ((my6) qpVar).dismiss();
+                break;
+            case 2:
+                ((iz6) qpVar).dismiss();
+                break;
+            case 3:
+                tz6 tz6Var = (tz6) qpVar;
+                tz6Var.r = g07Var;
+                tz6Var.o();
+                tz6Var.l();
+                break;
+        }
+    }
+
+    @Override // b07
+    public final void i() {
+        byte b = this.a;
+        qp qpVar = this.b;
+        switch (b) {
+            case 1:
+                ((yy6) qpVar).q(false);
+                break;
+            case 3:
+                ((tz6) qpVar).n();
+                break;
+        }
+    }
+
+    @Override // b07
+    public final void k(g07 g07Var) {
+        lz6 lz6Var;
+        byte b = this.a;
+        qp qpVar = this.b;
+        switch (b) {
+            case 1:
+                yy6 yy6Var = (yy6) qpVar;
+                SeekBar seekBar = (SeekBar) yy6Var.i0.get(g07Var);
+                int i = g07Var.p;
+                short s = yy6.G0;
+                if (seekBar != null && yy6Var.d0 != g07Var) {
+                    seekBar.setProgress(i);
+                    break;
                 }
-                return 0;
-            case 10:
-                return ((boc) obj).b - ((boc) obj2).b;
-            case 11:
-                coc cocVar = (coc) ((View) obj).getLayoutParams();
-                coc cocVar2 = (coc) ((View) obj2).getLayoutParams();
-                boolean z2 = cocVar.a;
-                return z2 != cocVar2.a ? z2 ? 1 : -1 : cocVar.e - cocVar2.e;
-            case 12:
-                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
-            case 13:
-                ab4 ab4Var = (ab4) obj2;
-                ab4 ab4Var2 = (ab4) obj;
-                return !ab4Var2.a.equals(ab4Var.a) ? ab4Var2.a.compareTo(ab4Var.a) : Long.compare(ab4Var2.b(), ab4Var.b());
-            case 14:
-                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
-            default:
-                Map.Entry entry = (Map.Entry) obj;
-                Map.Entry entry2 = (Map.Entry) obj2;
-                Objects.requireNonNull(entry);
-                Objects.requireNonNull(entry2);
-                Comparable comparable = (Comparable) entry.getKey();
-                Comparable comparable2 = (Comparable) entry2.getKey();
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
+                break;
+            case 3:
+                int i2 = tz6.k0;
+                tz6 tz6Var = (tz6) qpVar;
+                if (tz6Var.N != g07Var && (lz6Var = (lz6) tz6Var.M.get(g07Var.c)) != null) {
+                    int i3 = lz6Var.v.p;
+                    lz6Var.u(i3 == 0);
+                    lz6Var.x.setProgress(i3);
+                    break;
+                }
+                break;
         }
     }
 }

@@ -1,164 +1,160 @@
 // default package
 
-import android.content.Context;
-import android.os.SystemClock;
-import android.view.MotionEvent;
+import android.content.SharedPreferences;
 import android.view.ScaleGestureDetector;
-import android.view.VelocityTracker;
-import android.view.ViewConfiguration;
+import android.view.WindowManager;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import org.telegram.ui.Components.Crop.CropAreaView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class m53 {
-    public final ScaleGestureDetector a;
-    public a63 b;
-    public float c;
-    public float d;
-    public final float f;
-    public VelocityTracker g;
-    public boolean h;
-    public long k;
-    public boolean l;
-    public final float e = ol.M(1.0f);
-    public int i = -1;
-    public int j = 0;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class m53 implements ScaleGestureDetector.OnScaleGestureListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public m53(Context context) {
-        this.f = ViewConfiguration.get(context).getScaledMinimumFlingVelocity();
-        this.a = new ScaleGestureDetector(context, new l53(this, (byte) 0));
+    public /* synthetic */ m53(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(MotionEvent motionEvent) {
-        float x;
-        float y;
-        float x2;
-        float y2;
-        float x3;
-        float y3;
-        z53 z53Var;
-        this.a.onTouchEvent(motionEvent);
-        int action = motionEvent.getAction() & ds7.d4;
-        if (action == 0) {
-            this.i = motionEvent.getPointerId(0);
-            this.k = SystemClock.elapsedRealtime();
-        } else if (action == 1 || action == 3) {
-            if (!this.h && SystemClock.elapsedRealtime() - this.k < 800 && (z53Var = this.b.N) != null) {
-                z53Var.y0();
-            }
-            this.i = -1;
-        } else if (action == 6) {
-            int action2 = (motionEvent.getAction() & 65280) >> 8;
-            if (motionEvent.getPointerId(action2) == this.i) {
-                int i = action2 == 0 ? 1 : 0;
-                this.i = motionEvent.getPointerId(i);
-                this.c = motionEvent.getX(i);
-                this.d = motionEvent.getY(i);
-            }
+    public final void b() {
+        ro4 ro4Var = (ro4) this.b;
+        WindowManager.LayoutParams layoutParams = ro4Var.f;
+        int i = (int) (ro4Var.i() * ro4Var.C);
+        layoutParams.width = i;
+        ro4Var.A = i;
+        oj8 oj8Var = ro4Var.b;
+        int S = oj8Var.S();
+        int o0 = oj8Var.o0();
+        float f = (S <= 0 || o0 <= 0) ? 0.5625f : o0 / S;
+        int j = (int) (((int) (ro4.j(f) * f)) * ro4Var.C);
+        layoutParams.height = j;
+        ro4Var.B = j;
+        ro4Var.v();
+        ro4Var.a.b.d();
+    }
+
+    @Override // android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                float scaleFactor = scaleGestureDetector.getScaleFactor();
+                if (Float.isNaN(scaleFactor) || Float.isInfinite(scaleFactor)) {
+                    return false;
+                }
+                b63 b63Var = ((n53) obj).b;
+                float focusX = scaleGestureDetector.getFocusX();
+                float focusY = scaleGestureDetector.getFocusY();
+                CropAreaView cropAreaView = b63Var.a;
+                ImageView imageView = b63Var.b;
+                if (b63Var.G) {
+                    return true;
+                }
+                float f = b63Var.M.e;
+                if (f * scaleFactor > 30.0f) {
+                    scaleFactor = 30.0f / f;
+                }
+                b63Var.M.f(scaleFactor, b63Var.M.b() * ((focusX - (imageView.getWidth() / 2)) / cropAreaView.getCropWidth()), b63Var.M.a() * (en4.w((imageView.getHeight() - b63Var.E) - (!b63Var.r ? pl.m : 0), b63Var.F, 2.0f, focusY) / cropAreaView.getCropHeight()));
+                b63Var.r(false);
+                return true;
+            default:
+                ro4 ro4Var = (ro4) obj;
+                ro4Var.C = yze.a(scaleGestureDetector.getScaleFactor() * ro4Var.C, 0.75f, ro4Var.D);
+                ro4Var.A = (int) (ro4Var.i() * ro4Var.C);
+                oj8 oj8Var = ro4Var.b;
+                int S = oj8Var.S();
+                int o0 = oj8Var.o0();
+                float f2 = (S <= 0 || o0 <= 0) ? 0.5625f : o0 / S;
+                ro4Var.B = (int) (((int) (ro4.j(f2) * f2)) * ro4Var.C);
+                pl.e3(new vl4(this, (byte) 3));
+                float n = scaleGestureDetector.getFocusX() >= ((float) pl.q.x) / 2.0f ? (r0 - ro4Var.A) - ro4.n() : ro4.n();
+                nva nvaVar = ro4Var.G;
+                if (nvaVar.f) {
+                    nvaVar.m.i = n;
+                } else {
+                    nvaVar.b = ro4Var.E;
+                    nvaVar.c = true;
+                    nvaVar.m.i = n;
+                }
+                nvaVar.h();
+                float focusY2 = scaleGestureDetector.getFocusY();
+                float f3 = ro4Var.B;
+                float e = ro4.e(focusY2 - (f3 / 2.0f), f3);
+                nva nvaVar2 = ro4Var.H;
+                if (nvaVar2.f) {
+                    nvaVar2.m.i = e;
+                } else {
+                    nvaVar2.b = ro4Var.F;
+                    nvaVar2.c = true;
+                    nvaVar2.m.i = e;
+                }
+                nvaVar2.h();
+                return true;
         }
-        int i2 = this.i;
-        if (i2 == -1) {
-            i2 = 0;
+    }
+
+    @Override // android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
+        switch (this.a) {
+            default:
+                ro4 ro4Var = (ro4) this.b;
+                WindowManager.LayoutParams layoutParams = ro4Var.f;
+                oj8 oj8Var = ro4Var.b;
+                if (ro4Var.u) {
+                    ro4Var.u = false;
+                    ro4Var.R = false;
+                    oj8Var.R();
+                    pl.r(ro4Var.T);
+                }
+                ro4Var.v = true;
+                layoutParams.width = (int) (ro4Var.i() * ro4Var.D);
+                int S = oj8Var.S();
+                int o0 = oj8Var.o0();
+                float f = (S <= 0 || o0 <= 0) ? 0.5625f : o0 / S;
+                layoutParams.height = (int) (((int) (ro4.j(f) * f)) * ro4Var.D);
+                ro4Var.v();
+            case 0:
+                return true;
         }
-        this.j = motionEvent.findPointerIndex(i2);
-        int action3 = motionEvent.getAction();
-        if (action3 != 0) {
-            if (action3 == 1) {
-                if (this.h) {
-                    if (this.g != null) {
-                        try {
-                            x3 = motionEvent.getX(this.j);
-                        } catch (Exception unused) {
-                            x3 = motionEvent.getX();
-                        }
-                        this.c = x3;
-                        try {
-                            y3 = motionEvent.getY(this.j);
-                        } catch (Exception unused2) {
-                            y3 = motionEvent.getY();
-                        }
-                        this.d = y3;
-                        this.g.addMovement(motionEvent);
-                        this.g.computeCurrentVelocity(1000);
-                        if (Math.max(Math.abs(this.g.getXVelocity()), Math.abs(this.g.getYVelocity())) >= this.f) {
-                            this.b.getClass();
-                        }
+    }
+
+    @Override // android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                ro4 ro4Var = (ro4) this.b;
+                ap3 F = ap3.F(ro4Var.d);
+                ((SharedPreferences) F.b).edit().putFloat("scale_factor", ro4Var.C).apply();
+                if (!ro4Var.G.f && !ro4Var.H.f) {
+                    b();
+                    break;
+                } else {
+                    ArrayList arrayList = new ArrayList();
+                    mo4 mo4Var = new mo4(this, arrayList);
+                    nva nvaVar = ro4Var.G;
+                    if (nvaVar.f) {
+                        nvaVar.a(mo4Var);
+                    } else {
+                        arrayList.add(nvaVar);
                     }
-                    this.h = false;
-                }
-                VelocityTracker velocityTracker = this.g;
-                if (velocityTracker != null) {
-                    velocityTracker.recycle();
-                    this.g = null;
-                }
-                this.l = false;
-                return;
-            }
-            if (action3 != 2) {
-                if (action3 == 3) {
-                    VelocityTracker velocityTracker2 = this.g;
-                    if (velocityTracker2 != null) {
-                        velocityTracker2.recycle();
-                        this.g = null;
+                    nva nvaVar2 = ro4Var.H;
+                    if (!nvaVar2.f) {
+                        arrayList.add(nvaVar2);
+                        break;
+                    } else {
+                        nvaVar2.a(mo4Var);
+                        break;
                     }
-                    this.l = false;
-                    this.h = false;
-                    return;
                 }
-                return;
-            }
+                break;
         }
-        if (!this.l) {
-            VelocityTracker obtain = VelocityTracker.obtain();
-            this.g = obtain;
-            if (obtain != null) {
-                obtain.addMovement(motionEvent);
-            }
-            try {
-                x2 = motionEvent.getX(this.j);
-            } catch (Exception unused3) {
-                x2 = motionEvent.getX();
-            }
-            this.c = x2;
-            try {
-                y2 = motionEvent.getY(this.j);
-            } catch (Exception unused4) {
-                y2 = motionEvent.getY();
-            }
-            this.d = y2;
-            this.h = false;
-            this.l = true;
-            return;
-        }
-        try {
-            x = motionEvent.getX(this.j);
-        } catch (Exception unused5) {
-            x = motionEvent.getX();
-        }
-        try {
-            y = motionEvent.getY(this.j);
-        } catch (Exception unused6) {
-            y = motionEvent.getY();
-        }
-        float f = x - this.c;
-        float f2 = y - this.d;
-        boolean z = this.h;
-        if (!z) {
-            boolean z2 = ((float) Math.sqrt((double) ((f2 * f2) + (f * f)))) >= this.e;
-            this.h = z2;
-            z = z2;
-        }
-        if (z) {
-            a63 a63Var = this.b;
-            if (!a63Var.G) {
-                a63Var.M.g(f, f2);
-                a63Var.r(false);
-            }
-            this.c = x;
-            this.d = y;
-            VelocityTracker velocityTracker3 = this.g;
-            if (velocityTracker3 != null) {
-                velocityTracker3.addMovement(motionEvent);
-            }
-        }
+    }
+
+    private final void a(ScaleGestureDetector scaleGestureDetector) {
     }
 }

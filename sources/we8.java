@@ -1,106 +1,233 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.PointF;
+import android.graphics.Rect;
+import android.os.Build;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class we8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
+public final class we8 extends k64 {
+    public final um A0;
+    public final b66 B0;
+    public final Bitmap C0;
+    public boolean D0;
+    public boolean E0;
+    public final Rect F0;
+    public final Rect G0;
+    public final Paint H0;
+    private Path I0;
+    public es6 J0;
+    public final TLObject s0;
+    public final String t0;
+    public final int u0;
+    public boolean v0;
+    public final um w0;
+    public final gsa x0;
+    public final int y0;
+    public boolean z0;
 
-    public /* synthetic */ we8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    public we8(Context context, PointF pointF, gsa gsaVar, String str, int i) {
+        super(context, pointF);
+        this.u0 = -1;
+        this.v0 = false;
+        this.z0 = false;
+        new Paint(3);
+        this.F0 = new Rect();
+        this.G0 = new Rect();
+        this.H0 = new Paint(3);
+        setRotation(0.0f);
+        setScale(1.0f);
+        this.t0 = str;
+        this.x0 = gsaVar;
+        b66 b66Var = new b66(this, context);
+        this.B0 = b66Var;
+        addView(b66Var, sye.c(-1.0f, -1));
+        k63 k63Var = k63.h;
+        this.w0 = new um(b66Var, 0L, 500L, k63Var);
+        this.A0 = new um(b66Var, 0L, 350L, k63Var);
+        this.y0 = i;
+        Bitmap q = wdb.q(new qc4(str, (byte) 4), 1920, 1920, 0, false);
+        this.C0 = q;
+        if (q != null) {
+            s(q);
+        }
+        k();
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                photoViewer.i3.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.e9;
-                CropAreaView cropAreaView = photoViewer.D1.b.a;
-                float S1 = ol.S1(photoViewer.Z5, photoViewer.d6, photoViewer.k6);
-                float S12 = ol.S1(photoViewer.W5, photoViewer.b6, photoViewer.k6);
-                float S13 = ol.S1(photoViewer.X5, photoViewer.c6, photoViewer.k6);
-                cropAreaView.o0 = 0.0f;
-                cropAreaView.p0 = S1;
-                cropAreaView.q0 = S12;
-                cropAreaView.r0 = S13;
-                cropAreaView.invalidate();
-                break;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.e9;
-                photoViewer.M1.x0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.e9;
-                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.e9;
-                photoViewer.D2();
-                break;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.e9;
-                photoViewer.l6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 6:
-                Drawable[] drawableArr7 = PhotoViewer.e9;
-                jh8 jh8Var = photoViewer.M1;
-                if (jh8Var != null) {
-                    jh8Var.X0.invalidate();
-                    break;
-                }
-                break;
-            case 7:
-                Drawable[] drawableArr8 = PhotoViewer.e9;
-                photoViewer.M1.x0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 8:
-                Drawable[] drawableArr9 = PhotoViewer.e9;
-                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 9:
-                Drawable[] drawableArr10 = PhotoViewer.e9;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.Y5 = floatValue;
-                jh8 jh8Var2 = photoViewer.M1;
-                if (jh8Var2 != null && Math.abs(floatValue - jh8Var2.R1) > 0.1f) {
-                    jh8Var2.R1 = floatValue;
-                    jh8Var2.z0(jh8Var2.C0, jh8Var2.D0, jh8Var2.E0, jh8Var2.H0, jh8Var2.I0);
-                }
-                photoViewer.f0.invalidate();
-                break;
-            case 10:
-                Drawable[] drawableArr11 = PhotoViewer.e9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.H0();
-                break;
-            case 11:
-                Drawable[] drawableArr12 = PhotoViewer.e9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 12:
-                Drawable[] drawableArr13 = PhotoViewer.e9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 13:
-                Drawable[] drawableArr14 = PhotoViewer.e9;
-                photoViewer.X0[0].e(1, ((Float) valueAnimator.getAnimatedValue()).floatValue(), false);
-                break;
-            default:
-                Drawable[] drawableArr15 = PhotoViewer.e9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
+    private String getImageFilter() {
+        Point point = pl.q;
+        int round = Math.round((Math.min(point.x, point.y) * 0.8f) / pl.p);
+        return en4.m(round, round, "_");
+    }
+
+    @Override // k64
+    public final j64 a() {
+        return new ve8(this, getContext());
+    }
+
+    public int getAnchor() {
+        return this.u0;
+    }
+
+    public gsa getBaseSize() {
+        return this.x0;
+    }
+
+    public int getContentHeight() {
+        Bitmap bitmap = this.C0;
+        if (bitmap == null) {
+            return 1;
         }
+        return bitmap.getHeight();
+    }
+
+    public int getContentWidth() {
+        Bitmap bitmap = this.C0;
+        if (bitmap == null) {
+            return 1;
+        }
+        return bitmap.getWidth();
+    }
+
+    public int getOrientation() {
+        return this.y0;
+    }
+
+    public Bitmap getSegmentedOutBitmap() {
+        return null;
+    }
+
+    @Override // k64
+    public jb9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new jb9();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float M = (pl.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        float M2 = (pl.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float M3 = (pl.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        getMeasuredHeight();
+        getScale();
+        pl.M(64.0f);
+        float e = ep9.e(M, 2.0f, getPositionX(), scaleX);
+        return new jb9(e, ep9.e(M2, 2.0f, getPositionY(), scaleX), ((M3 * scaleX) + e) - e, M2 * scaleX);
+    }
+
+    @Override // k64
+    public final void k() {
+        gsa gsaVar = this.x0;
+        float f = gsaVar.a / 2.0f;
+        float f2 = gsaVar.b / 2.0f;
+        es6 es6Var = this.J0;
+        if (es6Var != null) {
+            f *= es6Var.e;
+            f2 *= es6Var.f;
+        }
+        setX(getPositionX() - f);
+        setY(getPositionY() - f2);
+        m();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        gsa gsaVar = this.x0;
+        float f = gsaVar.a;
+        float f2 = gsaVar.b;
+        es6 es6Var = this.J0;
+        if (es6Var != null) {
+            f *= es6Var.e;
+            f2 *= es6Var.f;
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) f, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) f2, TLObject.FLAG_30));
+    }
+
+    public final String q(int i) {
+        TLObject tLObject = this.s0;
+        if (tLObject instanceof TLRPC.Photo) {
+            TLRPC.PhotoSize x = qe4.x(((TLRPC.Photo) tLObject).sizes, 1000, false, null, false);
+            try {
+                qe4.H(i);
+                return qe4.L(x, null, true, true).getAbsolutePath();
+            } catch (Exception unused) {
+            }
+        }
+        return this.t0;
+    }
+
+    public final void r(boolean z) {
+        boolean z2 = !this.v0;
+        this.v0 = z2;
+        if (!z) {
+            this.w0.f(z2, true);
+        }
+        b66 b66Var = this.B0;
+        if (b66Var != null) {
+            b66Var.invalidate();
+        }
+    }
+
+    public final void s(Bitmap bitmap) {
+        if (this.E0 || this.D0 || bitmap == null || Build.VERSION.SDK_INT < 24) {
+            return;
+        }
+        i10 i10Var = new i10();
+        i10Var.a = true;
+        uyd a = h6f.a(new akb(i10Var));
+        this.D0 = true;
+        a.c(eu5.a(this.y0, bitmap)).addOnSuccessListener(new i48((Object) this, (byte) 5)).addOnFailureListener(new md8((Object) this, (Object) bitmap, (byte) 1));
+    }
+
+    public final void t(boolean z) {
+        boolean z2 = !this.z0;
+        this.z0 = z2;
+        if (!z) {
+            this.A0.f(z2, true);
+        }
+        b66 b66Var = this.B0;
+        if (b66Var != null) {
+            b66Var.invalidate();
+        }
+    }
+
+    public we8(Context context, PointF pointF, gsa gsaVar, TLObject tLObject) {
+        super(context, pointF);
+        this.u0 = -1;
+        this.v0 = false;
+        this.z0 = false;
+        new Paint(3);
+        this.F0 = new Rect();
+        this.G0 = new Rect();
+        this.H0 = new Paint(3);
+        setRotation(0.0f);
+        setScale(1.0f);
+        this.s0 = tLObject;
+        this.x0 = gsaVar;
+        b66 b66Var = new b66(this, context);
+        this.B0 = b66Var;
+        addView(b66Var, sye.c(-1.0f, -1));
+        k63 k63Var = k63.h;
+        this.w0 = new um(b66Var, 0L, 500L, k63Var);
+        this.A0 = new um(b66Var, 0L, 350L, k63Var);
+        k();
     }
 }

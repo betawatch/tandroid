@@ -1,108 +1,142 @@
 // default package
 
+import java.lang.reflect.Array;
+import java.util.Collection;
 import java.util.Iterator;
-import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class at implements Iterator, Map.Entry {
-    public int a;
-    public int b = -1;
-    public boolean c;
-    public final /* synthetic */ bt d;
+public final class at implements Set {
+    public final /* synthetic */ ct a;
 
-    public at(bt btVar) {
-        this.d = btVar;
-        this.a = btVar.c - 1;
+    public at(ct ctVar) {
+        this.a = ctVar;
     }
 
-    @Override // java.util.Map.Entry
+    @Override // java.util.Set, java.util.Collection
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean contains(Object obj) {
+        return this.a.containsKey(obj);
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean containsAll(Collection collection) {
+        return this.a.j(collection);
+    }
+
+    @Override // java.util.Set, java.util.Collection
     public final boolean equals(Object obj) {
-        if (!this.c) {
-            jnb.g("This container does not support retaining Map.Entry objects");
+        ct ctVar = this.a;
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Set)) {
             return false;
         }
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            int i = this.b;
-            bt btVar = this.d;
-            if (ov5.a(key, btVar.f(i)) && ov5.a(entry.getValue(), btVar.i(this.b))) {
-                return true;
+        Set set = (Set) obj;
+        try {
+            if (ctVar.c == set.size()) {
+                return ctVar.j(set);
+            }
+            return false;
+        } catch (ClassCastException | NullPointerException unused) {
+            return false;
+        }
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final int hashCode() {
+        ct ctVar = this.a;
+        int i = 0;
+        for (int i2 = ctVar.c - 1; i2 >= 0; i2--) {
+            Object f = ctVar.f(i2);
+            i += f == null ? 0 : f.hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean isEmpty() {
+        return this.a.isEmpty();
+    }
+
+    @Override // java.util.Set, java.util.Collection, java.lang.Iterable
+    public final Iterator iterator() {
+        return new zs(this.a, (byte) 0);
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean remove(Object obj) {
+        ct ctVar = this.a;
+        int d = ctVar.d(obj);
+        if (d < 0) {
+            return false;
+        }
+        ctVar.g(d);
+        return true;
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean removeAll(Collection collection) {
+        return this.a.k(collection);
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean retainAll(Collection collection) {
+        ct ctVar = this.a;
+        int i = ctVar.c;
+        for (int i2 = i - 1; i2 >= 0; i2--) {
+            if (!collection.contains(ctVar.f(i2))) {
+                ctVar.g(i2);
             }
         }
-        return false;
+        return i != ctVar.c;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        if (this.c) {
-            return this.d.f(this.b);
+    @Override // java.util.Set, java.util.Collection
+    public final int size() {
+        return this.a.c;
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        ct ctVar = this.a;
+        int i = ctVar.c;
+        if (objArr.length < i) {
+            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
         }
-        jnb.g("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        if (this.c) {
-            return this.d.i(this.b);
+        for (int i2 = 0; i2 < i; i2++) {
+            objArr[i2] = ctVar.f(i2);
         }
-        jnb.g("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b < this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        if (!this.c) {
-            jnb.g("This container does not support retaining Map.Entry objects");
-            return 0;
+        if (objArr.length > i) {
+            objArr[i] = null;
         }
-        int i = this.b;
-        bt btVar = this.d;
-        Object f = btVar.f(i);
-        Object i2 = btVar.i(this.b);
-        return (f == null ? 0 : f.hashCode()) ^ (i2 != null ? i2.hashCode() : 0);
+        return objArr;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!hasNext()) {
-            u95.m();
-            return null;
+    @Override // java.util.Set, java.util.Collection
+    public final Object[] toArray() {
+        ct ctVar = this.a;
+        int i = ctVar.c;
+        Object[] objArr = new Object[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            objArr[i2] = ctVar.f(i2);
         }
-        this.b++;
-        this.c = true;
-        return this;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        if (!this.c) {
-            jnb.c();
-            return;
-        }
-        this.d.g(this.b);
-        this.b--;
-        this.a--;
-        this.c = false;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        if (this.c) {
-            return this.d.h(this.b, obj);
-        }
-        jnb.g("This container does not support retaining Map.Entry objects");
-        return null;
-    }
-
-    public final String toString() {
-        return getKey() + "=" + getValue();
+        return objArr;
     }
 }

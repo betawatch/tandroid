@@ -1,7 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface u19 {
-    int a();
+public abstract class u19 {
+    public static final b29 a;
+
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(u19.class, i80.a);
+        hashMap2.remove(u19.class);
+        hashMap.put(yk2.class, b80.a);
+        hashMap2.remove(yk2.class);
+        hashMap.put(rxb.class, k80.a);
+        hashMap2.remove(rxb.class);
+        hashMap.put(hi6.class, e80.a);
+        hashMap2.remove(hi6.class);
+        hashMap.put(fi6.class, d80.a);
+        hashMap2.remove(fi6.class);
+        hashMap.put(m35.class, c80.a);
+        hashMap2.remove(m35.class);
+        hashMap.put(xab.class, j80.a);
+        hashMap2.remove(xab.class);
+        a = new b29(new HashMap(hashMap), new HashMap(hashMap2));
+    }
 }

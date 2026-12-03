@@ -1,44 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.text.Editable;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class ahc extends bw3 {
-    public final /* synthetic */ byte F;
-    public final /* synthetic */ UserInfoActivity G;
+public final /* synthetic */ class ahc implements qic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ UserInfoActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ahc(UserInfoActivity userInfoActivity, Context context, String str, int i, rtb rtbVar) {
-        super(context, str, true, false, i, rtbVar);
-        this.F = (byte) 2;
-        this.G = userInfoActivity;
+    public /* synthetic */ ahc(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
     }
 
-    @Override // bw3
-    public final void b(Editable editable) {
-        byte b = this.F;
-        UserInfoActivity userInfoActivity = this.G;
+    @Override // qic
+    public final void a(Object obj) {
+        byte b = this.a;
+        UserInfoActivity userInfoActivity = this.b;
         switch (b) {
             case 0:
-                userInfoActivity.f0(true);
-                break;
-            case 1:
+                userInfoActivity.K = (TL_account.TL_birthday) obj;
+                wa waVar = userInfoActivity.y;
+                if (waVar != null) {
+                    waVar.g3.O(true);
+                }
                 userInfoActivity.f0(true);
                 break;
             default:
-                userInfoActivity.f0(true);
-                userInfoActivity.j0();
+                TLRPC.Chat chat = (TLRPC.Chat) obj;
+                if (userInfoActivity.L != chat) {
+                    userInfoActivity.L = chat;
+                    if (chat != null) {
+                        zt2.v(null, 2131751190, c41.b0(userInfoActivity), R.raw.contact_check, 36);
+                    }
+                    userInfoActivity.f0(true);
+                    wa waVar2 = userInfoActivity.y;
+                    if (waVar2 != null) {
+                        waVar2.g3.O(true);
+                        break;
+                    }
+                }
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ahc(UserInfoActivity userInfoActivity, Context context, String str, rtb rtbVar, byte b) {
-        super(context, str, false, false, -1, rtbVar);
-        this.F = b;
-        this.G = userInfoActivity;
     }
 }

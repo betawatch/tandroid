@@ -1,46 +1,51 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class h26 extends bw1 {
-    public final /* synthetic */ s26 Nd;
+public final class h26 implements e28 {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final float c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h26(s26 s26Var) {
-        super(null);
-        this.Nd = s26Var;
+    public /* synthetic */ h26(Object obj, float f, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = f;
     }
 
-    @Override // bw1
-    public final boolean X7() {
-        return false;
+    @Override // e28
+    public final void M(float f) {
+        byte b = this.a;
+        float f2 = this.c;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                qrb qrbVar = (qrb) obj;
+                qrbVar.B0 = true;
+                qrbVar.setBaseFontSize((int) (f2 * f));
+                break;
+            default:
+                qrb qrbVar2 = (qrb) obj;
+                qrbVar2.B0 = true;
+                qrbVar2.setBaseFontSize((int) (f2 * f));
+                break;
+        }
     }
 
-    @Override // bw1, l02
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e, su5
-    public final Activity getParentActivity() {
-        return ol.X(this.Nd.getContext());
-    }
-
-    @Override // bw1, org.telegram.ui.ActionBar.e
-    public final rtb getResourceProvider() {
-        return this.Nd.K1;
-    }
-
-    @Override // bw1, l02
-    public final TLRPC.User i() {
-        return xgc.h(this.currentAccount).f();
-    }
-
-    @Override // bw1, org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return false;
+    @Override // e28
+    public final float get() {
+        float baseFontSize;
+        float f;
+        switch (this.a) {
+            case 0:
+                baseFontSize = ((qrb) this.b).getBaseFontSize();
+                f = this.c;
+                break;
+            default:
+                baseFontSize = ((qrb) this.b).getBaseFontSize();
+                f = this.c;
+                break;
+        }
+        return baseFontSize / f;
     }
 }

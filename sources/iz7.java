@@ -1,166 +1,226 @@
 // default package
 
-import android.app.Dialog;
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.os.Build;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Region;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.widget.EditText;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class iz7 extends Dialog implements mo5 {
-    public final ActionBarLayout a;
-    public final FrameLayout b;
-    public final d48 c;
+public class iz7 extends FrameLayout implements ptb {
+    public static final rra J;
+    public static final rra K;
+    public static final rra L;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public final stb H;
+    public float I;
+    public final RectF a;
+    public String b;
+    public final Paint c;
+    public final TextPaint d;
+    public final nva e;
+    public float f;
+    public final nva h;
+    public float n;
+    public final nva r;
+    public float s;
+    public final float w;
+    public final float x;
+    public EditTextBoldCursor y;
 
-    public iz7(Context context) {
-        super(context, R.style.TransparentDialog);
-        ActionBarLayout actionBarLayout = new ActionBarLayout(context, false);
-        this.a = actionBarLayout;
-        actionBarLayout.setFragmentStack(new ArrayList());
-        no5 no5Var = new no5(new ov0(this, (byte) 7));
-        no5Var.c = true;
-        actionBarLayout.R(no5Var);
-        actionBarLayout.setDelegate(this);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        frameLayout.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
-        frameLayout.addView(actionBarLayout.getView(), new FrameLayout.LayoutParams(-1, -1, 17));
-        if (ol.P1() && !ol.E && !ol.O1()) {
-            frameLayout.setBackgroundColor(-1728053248);
-            frameLayout.setOnClickListener(new nv7(this, (byte) 1));
-            actionBarLayout.setRemoveActionBarExtraHeight(true);
-            xs9.b(actionBarLayout.getView());
+    static {
+        rra rraVar = new rra(new rt7((byte) 4), new rt7((byte) 5));
+        rraVar.c = 100.0f;
+        J = rraVar;
+        rra rraVar2 = new rra(new rt7((byte) 6), new rt7((byte) 7));
+        rraVar2.c = 100.0f;
+        K = rraVar2;
+        rra rraVar3 = new rra(new rt7((byte) 8), new rt7((byte) 9));
+        rraVar3.c = 100.0f;
+        L = rraVar3;
+    }
+
+    public iz7(Context context, stb stbVar) {
+        super(context);
+        this.a = new RectF();
+        this.b = "";
+        Paint paint = new Paint(1);
+        this.c = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        this.e = new nva(this, J);
+        this.h = new nva(this, K);
+        this.r = new nva(this, L);
+        float max = Math.max(2, pl.M(0.5f));
+        this.w = max;
+        this.x = pl.M(1.6667f);
+        this.H = stbVar;
+        setWillNotDraw(false);
+        textPaint.setTextSize(pl.M(16.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(max);
+        f();
+        setPadding(0, pl.M(6.0f), 0, 0);
+    }
+
+    public static void d(nva nvaVar, float f) {
+        float f2 = f * 100.0f;
+        ova ovaVar = nvaVar.m;
+        if (ovaVar == null || f2 != ((float) ovaVar.i)) {
+            nvaVar.d();
+            ova ovaVar2 = new ova(f2);
+            ovaVar2.b(500.0f);
+            ovaVar2.a(1.0f);
+            ovaVar2.i = f2;
+            nvaVar.m = ovaVar2;
+            nvaVar.h();
         }
-        d48 d48Var = new d48(context);
-        this.c = d48Var;
-        frameLayout.addView(d48Var, sye.c(-1.0f, -1));
-        setContentView(frameLayout);
     }
 
-    public final void c(e eVar) {
-        this.a.T(eVar, (!ol.P1() || ol.E || ol.O1()) ? false : true);
+    private void setColor(int i) {
+        this.c.setColor(i);
+        invalidate();
     }
 
-    @Override // mo5
-    public final void e(int[] iArr) {
-        if (!ol.P1() || ol.E || ol.O1()) {
+    public final void a(float f) {
+        d(this.r, f);
+    }
+
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.H6));
+        hashSet.add(Integer.valueOf(wtb.I6));
+        hashSet.add(Integer.valueOf(wtb.q7));
+        hashSet.add(Integer.valueOf(wtb.k6));
+        hashSet.add(Integer.valueOf(wtb.l6));
+    }
+
+    public final void b(float f, float f2, boolean z) {
+        if (z) {
+            d(this.e, f);
+            d(this.h, f2);
             return;
         }
-        iArr[0] = View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(530.0f), View.MeasureSpec.getSize(iArr[0])), TLObject.FLAG_30);
-        iArr[1] = View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(528.0f), View.MeasureSpec.getSize(iArr[1])), TLObject.FLAG_30);
-    }
-
-    @Override // mo5
-    public final boolean h(e eVar, ActionBarLayout actionBarLayout) {
-        return true;
-    }
-
-    @Override // mo5
-    public final boolean j() {
-        return false;
-    }
-
-    @Override // mo5
-    public final boolean k(ActionBarLayout actionBarLayout) {
-        if (actionBarLayout.getFragmentStack().size() <= 1) {
-            dismiss();
+        this.f = f;
+        this.n = f2;
+        if (!this.E) {
+            float f3 = this.x;
+            float f4 = this.w;
+            this.c.setStrokeWidth(((f3 - f4) * f) + f4);
         }
-        return true;
+        f();
     }
 
-    @Override // mo5
-    public final boolean l(ActionBarLayout actionBarLayout, no5 no5Var) {
-        e eVar = no5Var.a;
-        return true;
+    public final void c(boolean z, boolean z2) {
+        b(z ? 1.0f : 0.0f, z2 ? 1.0f : 0.0f, true);
     }
 
-    @Override // android.app.Dialog
-    public final void onBackPressed() {
-        if (this.c.getVisibility() == 0) {
-            if (getOwnerActivity() != null) {
-                getOwnerActivity().finish();
-            }
+    public final void e(EditTextBoldCursor editTextBoldCursor) {
+        this.y = editTextBoldCursor;
+        invalidate();
+    }
+
+    public final void f() {
+        int i = wtb.H6;
+        stb stbVar = this.H;
+        int f = mo2.f((!this.E || this.G) ? this.n : 0.0f, wtb.v0(i, stbVar), wtb.v0(wtb.I6, stbVar));
+        int i2 = wtb.q7;
+        this.d.setColor(mo2.f(this.s, f, wtb.v0(i2, stbVar)));
+        setColor(mo2.f(this.s, mo2.f((!this.E || this.G) ? this.f : 0.0f, wtb.v0(wtb.k6, stbVar), wtb.v0(wtb.l6, stbVar)), wtb.v0(i2, stbVar)));
+    }
+
+    public EditText getAttachedEditText() {
+        return this.y;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        super.onDraw(canvas);
+        int i = wtb.H6;
+        stb stbVar = this.H;
+        int f2 = mo2.f((!this.E || this.G) ? this.n : 0.0f, wtb.v0(i, stbVar), wtb.v0(wtb.I6, stbVar));
+        int i2 = wtb.q7;
+        int f3 = mo2.f(this.s, f2, wtb.v0(i2, stbVar));
+        TextPaint textPaint = this.d;
+        textPaint.setColor(f3);
+        int f4 = mo2.f(this.s, mo2.f((!this.E || this.G) ? this.f : 0.0f, wtb.v0(wtb.k6, stbVar), wtb.v0(wtb.l6, stbVar)), wtb.v0(i2, stbVar));
+        Paint paint = this.c;
+        paint.setColor(f4);
+        float paddingTop = getPaddingTop() + ((textPaint.getTextSize() / 2.0f) - pl.M(1.75f));
+        float textSize = (textPaint.getTextSize() / 2.0f) + (getHeight() / 2.0f);
+        EditTextBoldCursor editTextBoldCursor = this.y;
+        boolean z = (editTextBoldCursor != null && editTextBoldCursor.length() == 0 && TextUtils.isEmpty(this.y.getHint())) || this.E || this.F;
+        if (z) {
+            float f5 = 1.0f - this.n;
+            paddingTop += (textSize - paddingTop) * f5;
+            f = f5 * this.I;
         } else {
-            ActionBarLayout actionBarLayout = this.a;
-            actionBarLayout.G();
-            if (actionBarLayout.getFragmentStack().size() <= 1) {
-                dismiss();
-            }
+            f = 0.0f;
         }
+        float f6 = paddingTop;
+        float strokeWidth = paint.getStrokeWidth();
+        float z2 = z ? en4.z(1.0f, this.n, 0.25f, 0.75f) : 0.75f;
+        float measureText = textPaint.measureText(this.b) * z2;
+        canvas.save();
+        RectF rectF = this.a;
+        rectF.set(pl.M(10.0f) + getPaddingLeft(), getPaddingTop(), (getWidth() - pl.M(18.0f)) - getPaddingRight(), (strokeWidth * 2.0f) + getPaddingTop());
+        canvas.clipRect(rectF, Region.Op.DIFFERENCE);
+        rectF.set(getPaddingLeft() + strokeWidth, getPaddingTop() + strokeWidth, (getWidth() - strokeWidth) - getPaddingRight(), (getHeight() - strokeWidth) - getPaddingBottom());
+        canvas.drawRoundRect(rectF, pl.M(8.0f), pl.M(8.0f), paint);
+        canvas.restore();
+        float M = pl.M(10.0f) + getPaddingLeft();
+        float paddingTop2 = getPaddingTop() + strokeWidth;
+        float f7 = (measureText / 2.0f) + M;
+        canvas.drawLine(((((M + measureText) + pl.M(10.0f)) - f7) * (z ? this.n : 1.0f)) + f7, paddingTop2, ((getWidth() - strokeWidth) - getPaddingRight()) - pl.M(6.0f), paddingTop2, paint);
+        float M2 = f7 + pl.M(4.0f);
+        canvas.drawLine(M, paddingTop2, ((M - M2) * (z ? this.n : 1.0f)) + M2, paddingTop2, paint);
+        canvas.save();
+        canvas.scale(z2, z2, pl.M(18.0f) + getPaddingLeft(), f6);
+        canvas.drawText(this.b, pl.M(14.0f) + getPaddingLeft() + f, f6, textPaint);
+        canvas.restore();
     }
 
-    @Override // android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30) {
-            window.addFlags(-2147483392);
-        } else {
-            window.addFlags(-2147417856);
-        }
-        window.setWindowAnimations(R.style.DialogNoAnimation);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.gravity = 51;
-        attributes.dimAmount = 0.0f;
-        attributes.flags &= -3;
-        attributes.softInputMode = 16;
-        attributes.height = -1;
-        if (i >= 28) {
-            attributes.layoutInDisplayCutoutMode = 1;
-        }
-        window.setAttributes(attributes);
-        window.setStatusBarColor(0);
-        FrameLayout frameLayout = this.b;
-        frameLayout.setSystemUiVisibility(1280);
-        frameLayout.setOnApplyWindowInsetsListener(new ft((byte) 2));
-        if (i >= 26) {
-            ol.j3(this, lo2.h(wtb.w0(null, wtb.d6, true)) >= 0.9d);
-        }
+    public void setForceForceUseCenter(boolean z) {
+        this.E = z;
+        this.G = z;
+        invalidate();
     }
 
-    @Override // android.app.Dialog
-    public final void onStart() {
-        super.onStart();
-        Context context = getContext();
-        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
-            context = ((ContextWrapper) context).getBaseContext();
-        }
-        if (context instanceof LaunchActivity) {
-            ((LaunchActivity) context).A0.add(this.c);
-        }
+    public void setForceUseCenter(boolean z) {
+        this.E = z;
+        invalidate();
     }
 
-    @Override // android.app.Dialog
-    public final void onStop() {
-        super.onStop();
-        Context context = getContext();
-        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
-            context = ((ContextWrapper) context).getBaseContext();
-        }
-        if (context instanceof LaunchActivity) {
-            ((LaunchActivity) context).A0.remove(this.c);
-        }
+    public void setForceUseCenter2(boolean z) {
+        this.F = z;
     }
 
-    @Override // mo5
-    public final void a(float f) {
+    public void setLeftPadding(float f) {
+        this.I = f;
+        invalidate();
     }
 
-    @Override // mo5
-    public final void b(ActionBarLayout actionBarLayout, boolean z) {
+    public void setText(String str) {
+        this.b = str;
+        invalidate();
+    }
+
+    public void updateColors() {
+        try {
+            f();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
     }
 }

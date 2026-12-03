@@ -21,7 +21,7 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public class FastDateParser implements DateParser, Serializable {
     private static final long serialVersionUID = 2;
@@ -77,7 +77,7 @@ public class FastDateParser implements DateParser, Serializable {
     private static final Strategy SECOND_STRATEGY = new NumberStrategy(13);
     private static final Strategy MILLISECOND_STRATEGY = new NumberStrategy(14);
 
-    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
     private static class CopyQuotedStrategy extends Strategy {
         private final String formatField;
 
@@ -102,7 +102,7 @@ public class FastDateParser implements DateParser, Serializable {
         }
     }
 
-    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
     private static class TextStrategy extends Strategy {
         private final int field;
         private final Map<String, Integer> keyValues;
@@ -131,7 +131,7 @@ public class FastDateParser implements DateParser, Serializable {
                 calendar.set(this.field, num.intValue());
                 return;
             }
-            StringBuilder l = z00.l(str, " not in (");
+            StringBuilder l = a10.l(str, " not in (");
             Iterator<String> it = this.keyValues.keySet().iterator();
             while (it.hasNext()) {
                 l.append(it.next());
@@ -142,7 +142,7 @@ public class FastDateParser implements DateParser, Serializable {
         }
     }
 
-    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
     private static class TimeZoneStrategy extends Strategy {
         private static final int ID = 0;
         private static final int LONG_DST = 3;
@@ -174,7 +174,7 @@ public class FastDateParser implements DateParser, Serializable {
                     }
                 }
             }
-            StringBuilder r = ig4.r("(GMT[+\\-]\\d{0,1}\\d{2}|[+\\-]\\d{2}:?\\d{2}|");
+            StringBuilder r = en4.r("(GMT[+\\-]\\d{0,1}\\d{2}|[+\\-]\\d{2}:?\\d{2}|");
             Iterator<String> it = this.tzNames.keySet().iterator();
             while (it.hasNext()) {
                 FastDateParser.escapeRegex(r, it.next(), false).append('|');
@@ -199,7 +199,7 @@ public class FastDateParser implements DateParser, Serializable {
             } else {
                 timeZone = this.tzNames.get(str);
                 if (timeZone == null) {
-                    nf6.i(str.concat(" is not a supported timezone name"));
+                    pf6.i(str.concat(" is not a supported timezone name"));
                     return;
                 }
             }
@@ -325,47 +325,47 @@ public class FastDateParser implements DateParser, Serializable {
             switch (charAt) {
                 case '\'':
                     if (str.length() > 2) {
-                        return new CopyQuotedStrategy(wt2.n(1, 1, str));
+                        return new CopyQuotedStrategy(zt2.m(1, 1, str));
                     }
                     break;
-                case ds7.T0 /* 83 */:
+                case es7.T0 /* 83 */:
                     return MILLISECOND_STRATEGY;
-                case ds7.X0 /* 87 */:
+                case es7.X0 /* 87 */:
                     return WEEK_OF_MONTH_STRATEGY;
-                case ds7.a1 /* 90 */:
+                case es7.a1 /* 90 */:
                     break;
-                case ds7.h1 /* 97 */:
+                case es7.h1 /* 97 */:
                     return getLocaleSpecificStrategy(9, calendar);
-                case ds7.k1 /* 100 */:
+                case es7.k1 /* 100 */:
                     return DAY_OF_MONTH_STRATEGY;
-                case ds7.o1 /* 104 */:
+                case es7.o1 /* 104 */:
                     return MODULO_HOUR_STRATEGY;
-                case ds7.r1 /* 107 */:
+                case es7.r1 /* 107 */:
                     return HOUR_OF_DAY_STRATEGY;
-                case ds7.t1 /* 109 */:
+                case es7.t1 /* 109 */:
                     return MINUTE_STRATEGY;
-                case ds7.z1 /* 115 */:
+                case es7.z1 /* 115 */:
                     return SECOND_STRATEGY;
-                case ds7.D1 /* 119 */:
+                case es7.D1 /* 119 */:
                     return WEEK_OF_YEAR_STRATEGY;
                 default:
                     switch (charAt) {
-                        case ds7.E0 /* 68 */:
+                        case es7.E0 /* 68 */:
                             return DAY_OF_YEAR_STRATEGY;
-                        case ds7.F0 /* 69 */:
+                        case es7.F0 /* 69 */:
                             return getLocaleSpecificStrategy(7, calendar);
-                        case ds7.G0 /* 70 */:
+                        case es7.G0 /* 70 */:
                             return DAY_OF_WEEK_IN_MONTH_STRATEGY;
-                        case ds7.H0 /* 71 */:
+                        case es7.H0 /* 71 */:
                             return getLocaleSpecificStrategy(0, calendar);
-                        case ds7.I0 /* 72 */:
+                        case es7.I0 /* 72 */:
                             return MODULO_HOUR_OF_DAY_STRATEGY;
                         default:
                             switch (charAt) {
-                                case ds7.L0 /* 75 */:
+                                case es7.L0 /* 75 */:
                                     return HOUR_STRATEGY;
-                                case ds7.M0 /* 76 */:
-                                case ds7.N0 /* 77 */:
+                                case es7.M0 /* 76 */:
+                                case es7.N0 /* 77 */:
                                     return str.length() >= 3 ? getLocaleSpecificStrategy(2, calendar) : NUMBER_MONTH_STRATEGY;
                             }
                     }
@@ -474,7 +474,7 @@ public class FastDateParser implements DateParser, Serializable {
             return parse;
         }
         if (!this.locale.equals(JAPANESE_IMPERIAL)) {
-            StringBuilder p = np8.p("Unparseable date: \"", str, "\" does not match ");
+            StringBuilder p = op8.p("Unparseable date: \"", str, "\" does not match ");
             p.append(this.parsePattern.pattern());
             throw new ParseException(p.toString(), 0);
         }
@@ -497,7 +497,7 @@ public class FastDateParser implements DateParser, Serializable {
         return "FastDateParser[" + this.pattern + "," + this.locale + "," + this.timeZone.getID() + "]";
     }
 
-    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
     private static abstract class Strategy {
         public /* synthetic */ Strategy(int i) {
             this();
@@ -521,7 +521,7 @@ public class FastDateParser implements DateParser, Serializable {
         return parse(str, parsePosition);
     }
 
-    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
     private static class NumberStrategy extends Strategy {
         private final int field;
 

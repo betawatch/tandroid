@@ -1,19 +1,90 @@
 // default package
 
-import android.graphics.Paint;
-import android.view.View;
+import android.animation.ObjectAnimator;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import java.util.ArrayList;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class en extends Paint {
-    public final rtb a;
-    public final sl b;
+public final class en {
+    public static final dn h = new dn("progress", (byte) 0);
+    public final TextPaint c;
+    public ObjectAnimator d;
+    public final md2 g;
+    public final ArrayList a = new ArrayList();
+    public final ArrayList b = new ArrayList();
+    public float e = 0.0f;
+    public int f = 1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public en(View view, rtb rtbVar) {
-        super(3);
-        j63 j63Var = j63.h;
-        this.a = rtbVar;
-        this.b = new sl(view, 320L, j63Var);
+    public en(md2 md2Var, TextPaint textPaint) {
+        this.c = textPaint;
+        this.g = md2Var;
+    }
+
+    public final int a() {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        float f = 0.0f;
+        for (int i = 0; i < size; i++) {
+            f += ((StaticLayout) arrayList.get(i)).getLineWidth(0);
+        }
+        return (int) Math.ceil(f);
+    }
+
+    public final void b(int i, boolean z) {
+        float f;
+        ArrayList arrayList;
+        int i2 = this.f;
+        ArrayList arrayList2 = this.a;
+        if (i2 != i || arrayList2.isEmpty()) {
+            ObjectAnimator objectAnimator = this.d;
+            if (objectAnimator != null) {
+                objectAnimator.cancel();
+                this.d = null;
+            }
+            ArrayList arrayList3 = this.b;
+            arrayList3.clear();
+            arrayList3.addAll(arrayList2);
+            arrayList2.clear();
+            Locale locale = Locale.US;
+            String valueOf = String.valueOf(this.f);
+            String valueOf2 = String.valueOf(i);
+            boolean z2 = i > this.f;
+            this.f = i;
+            float f2 = 0.0f;
+            this.e = 0.0f;
+            int i3 = 0;
+            while (i3 < valueOf2.length()) {
+                int i4 = i3 + 1;
+                String substring = valueOf2.substring(i3, i4);
+                String substring2 = (arrayList3.isEmpty() || i3 >= valueOf.length()) ? null : valueOf.substring(i3, i4);
+                if (substring2 == null || !substring2.equals(substring)) {
+                    f = f2;
+                    arrayList = arrayList3;
+                    arrayList2.add(new StaticLayout(substring, this.c, (int) Math.ceil(r14.measureText(substring)), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false));
+                } else {
+                    arrayList2.add((StaticLayout) arrayList3.get(i3));
+                    arrayList3.set(i3, null);
+                    f = f2;
+                    arrayList = arrayList3;
+                }
+                f2 = f;
+                i3 = i4;
+                arrayList3 = arrayList;
+            }
+            float f3 = f2;
+            ArrayList arrayList4 = arrayList3;
+            if (z && !arrayList4.isEmpty()) {
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, h, z2 ? -1.0f : 1.0f, f3);
+                this.d = ofFloat;
+                ofFloat.setDuration(150L);
+                this.d.addListener(new h0(this, (byte) 7));
+                this.d.start();
+            }
+            this.g.invalidate();
+        }
     }
 }

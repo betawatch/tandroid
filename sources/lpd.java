@@ -1,14 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class lpd {
-    public static final ab4 a;
-    public static final ab4[] b;
+    public static final bb4 a;
+    public static final bb4[] b;
 
     static {
-        ab4 ab4Var = new ab4("moduleinstall", 7L);
-        a = ab4Var;
-        b = new ab4[]{ab4Var};
+        bb4 bb4Var = new bb4("moduleinstall", 7L);
+        a = bb4Var;
+        b = new bb4[]{bb4Var};
     }
 }

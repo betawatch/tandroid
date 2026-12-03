@@ -1,59 +1,27 @@
 // default package
 
-import android.os.Handler;
+import android.os.Message;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class smb {
-    public static final ArrayList b = new ArrayList(50);
-    public final Handler a;
+    public Message a;
 
-    public smb(Handler handler) {
-        this.a = handler;
-    }
-
-    public static rmb d() {
-        rmb rmbVar;
-        ArrayList arrayList = b;
+    public final void a() {
+        this.a = null;
+        ArrayList arrayList = tmb.b;
         synchronized (arrayList) {
-            rmbVar = arrayList.isEmpty() ? new rmb() : (rmb) arrayList.remove(arrayList.size() - 1);
+            if (arrayList.size() < 50) {
+                arrayList.add(this);
+            }
         }
-        return rmbVar;
     }
 
-    public final rmb a(int i) {
-        rmb d = d();
-        d.a = this.a.obtainMessage(i);
-        return d;
-    }
-
-    public final rmb b(int i, int i2, int i3) {
-        rmb d = d();
-        d.a = this.a.obtainMessage(i, i2, i3);
-        return d;
-    }
-
-    public final rmb c(int i, Object obj) {
-        rmb d = d();
-        d.a = this.a.obtainMessage(i, obj);
-        return d;
-    }
-
-    public final void e(Runnable runnable) {
-        this.a.post(runnable);
-    }
-
-    public final void f() {
-        this.a.removeCallbacksAndMessages(null);
-    }
-
-    public final void g(int i) {
-        v2f.f(i != 0);
-        this.a.removeMessages(i);
-    }
-
-    public final void h(int i) {
-        this.a.sendEmptyMessage(i);
+    public final void b() {
+        Message message = this.a;
+        message.getClass();
+        message.sendToTarget();
+        a();
     }
 }

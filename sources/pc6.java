@@ -1,410 +1,248 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.os.SystemClock;
+import android.content.Context;
+import android.os.Build;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.TimeZone;
+import java.util.HashSet;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pc6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class pc6 extends e {
+    public FrameLayout a;
+    public mc9 b;
+    public w86 c;
+    public va3 d;
+    public u31 e;
+    public int f;
+    public final xl3 h;
+    public final boolean[] n;
+    public final ArrayList r;
+    public final ArrayList s;
 
-    public /* synthetic */ pc6(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public pc6() {
+        super(null);
+        this.h = new xl3(this, (byte) 23);
+        this.n = new boolean[3];
+        this.r = new ArrayList();
+        this.s = new ArrayList();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        float f;
-        int i;
-        mva mvaVar;
-        byte b = this.a;
-        Integer num = null;
-        byte b2 = 2;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                DictationAsr.s0((lo3) ((no3) obj).b, false, new qc6());
-                break;
-            case 1:
-                vc6 vc6Var = (vc6) obj;
-                long uptimeMillis = SystemClock.uptimeMillis();
-                ArrayList arrayList = vc6Var.a;
-                ArrayList arrayList2 = new ArrayList(arrayList);
-                int size = arrayList2.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj2 = arrayList2.get(i2);
-                    i2++;
-                    uc6 uc6Var = (uc6) obj2;
-                    if (uc6Var.b && uptimeMillis - uc6Var.c > 5000) {
-                        arrayList.remove(uc6Var);
-                        vc6Var.removeView(uc6Var);
-                    }
-                }
-                pc6 pc6Var = vc6Var.h;
-                vc6Var.removeCallbacks(pc6Var);
-                if (!arrayList.isEmpty()) {
-                    vc6Var.postDelayed(pc6Var, 500L);
-                    break;
-                }
-                break;
-            case 2:
-                od6 od6Var = (od6) obj;
-                ArrayList arrayList3 = od6Var.s;
-                pc6 pc6Var2 = od6Var.F;
-                if (pc6Var2 != null) {
-                    ol.r(pc6Var2);
-                    od6Var.F = null;
-                }
-                int currentTime = ConnectionsManager.getInstance(od6Var.O).getCurrentTime();
-                for (int size2 = arrayList3.size() - 1; size2 >= 0; size2--) {
-                    nd6 nd6Var = (nd6) arrayList3.get(size2);
-                    ArrayList arrayList4 = nd6Var.f;
-                    int size3 = arrayList4.size();
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 < size3) {
-                            Object obj3 = arrayList4.get(i3);
-                            i3++;
-                            md6 md6Var = (md6) obj3;
-                            long j = md6Var.g;
-                            if (j <= 0 || currentTime - md6Var.d > xj5.b(nd6Var.a, (int) j, 0)) {
-                            }
-                        } else {
-                            arrayList3.remove(size2);
-                        }
-                    }
-                }
-                Collections.sort(arrayList3, new b23(od6Var, (byte) 29));
-                od6Var.n.O(true);
-                od6Var.t(true);
-                od6Var.l();
-                break;
-            case 3:
-                rj8 rj8Var = ((zd6) obj).e.a;
-                if (rj8Var != null) {
-                    rj8Var.e();
-                    break;
-                }
-                break;
-            case 4:
-                ((SurfaceTexture) obj).release();
-                break;
-            case 5:
-                if (!((of6) ((hk) obj).b).p0().getTimeZone().equals(TimeZone.getDefault())) {
-                    of6.D0().Y0();
-                    break;
-                }
-                break;
-            case 6:
-                try {
-                    lc9 currentListView = ((ug6) ((sg6) obj).t0).R0.getCurrentListView();
-                    if (currentListView != null && currentListView.getAdapter() != null) {
-                        currentListView.getAdapter().f();
-                        break;
-                    }
-                } catch (Throwable unused) {
-                    return;
-                }
-                break;
-            case 7:
-                EditTextBoldCursor[] editTextBoldCursorArr = ((jj6) obj).b;
-                if (editTextBoldCursorArr != null) {
-                    editTextBoldCursorArr[0].requestFocus();
-                    EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[0];
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                    ol.F3(editTextBoldCursorArr[0]);
-                    break;
-                }
-                break;
-            case 8:
-                mj6 mj6Var = (mj6) obj;
-                n79 n79Var = mj6Var.e;
-                EditTextBoldCursor editTextBoldCursor2 = mj6Var.a;
-                if (editTextBoldCursor2 != null) {
-                    editTextBoldCursor2.requestFocus();
-                    editTextBoldCursor2.setSelection(editTextBoldCursor2.length());
-                    mj6Var.E.M1(editTextBoldCursor2);
-                    n79Var.getAnimatedDrawable().J(0, false, false);
-                    n79Var.d();
-                    break;
-                }
-                break;
-            case 9:
-                ((n79) obj).d();
-                break;
-            case 10:
-                double currentTimeMillis = System.currentTimeMillis();
-                tj6 tj6Var = (tj6) ((yy3) obj).b;
-                double d = tj6Var.R;
-                sk6 sk6Var = tj6Var.w;
-                tj6Var.R = currentTimeMillis;
-                int i4 = (int) (tj6Var.Q - (currentTimeMillis - d));
-                tj6Var.Q = i4;
-                if (i4 >= 1000) {
-                    int i5 = i4 / 1000;
-                    int i6 = i5 / 60;
-                    int i7 = i5 - (i6 * 60);
-                    sk6Var.setTextSize(1, 13.0f);
-                    int i8 = tj6Var.F;
-                    if (i8 != 4 && i8 != 3 && i8 != 11) {
-                        if (i8 == 2) {
-                            sk6Var.setText(of6.a0(null, null, 2131745011, Integer.valueOf(i6), Integer.valueOf(i7)));
-                            break;
-                        }
-                    } else {
-                        sk6Var.setText(of6.a0(null, null, 2131752602, Integer.valueOf(i6), Integer.valueOf(i7)));
-                        break;
-                    }
-                } else {
-                    tj6Var.q();
-                    int i9 = tj6Var.F;
-                    if (i9 == 3 || i9 == 4 || i9 == 2 || i9 == 11) {
-                        sk6Var.setTextSize(1, 15.0f);
-                        int i10 = tj6Var.F;
-                        if (i10 == 4) {
-                            sk6Var.setText(of6.M0(2131745891, null));
-                        } else if (i10 == 15) {
-                            sk6Var.setText(of6.M0(2131751404, null));
-                        } else if (i10 == 11 || i10 == 3) {
-                            sk6Var.setText(of6.M0(2131745890, null));
-                        } else {
-                            sk6Var.setText(ol.F2(of6.M0(2131745892, null), true, 0.0f, 0.0f));
-                        }
-                        int i11 = wtb.P9;
-                        uub.X(sk6Var, i11, null);
-                        sk6Var.setTag(R.id.color_key_tag, Integer.valueOf(i11));
-                        break;
-                    }
-                }
-                break;
-            case 11:
-                double currentTimeMillis2 = System.currentTimeMillis();
-                uk6 uk6Var = ((tk6) obj).b;
-                double d2 = currentTimeMillis2 - uk6Var.e0;
-                uk6Var.e0 = currentTimeMillis2;
-                int i12 = (int) (uk6Var.c0 - d2);
-                uk6Var.c0 = i12;
-                if (i12 <= 1000) {
-                    uk6Var.setProblemTextVisible(true);
-                    uk6Var.w.setVisibility(8);
-                    sk6 sk6Var2 = uk6Var.y;
-                    if (sk6Var2 != null) {
-                        sk6Var2.setVisibility(0);
-                    }
-                    uk6Var.s();
-                    break;
-                }
-                break;
-            case 12:
-                double currentTimeMillis3 = System.currentTimeMillis();
-                uk6 uk6Var2 = ((tk6) obj).b;
-                double d3 = uk6Var2.d0;
-                sk6 sk6Var3 = uk6Var2.w;
-                uk6Var2.d0 = currentTimeMillis3;
-                int i13 = (int) (uk6Var2.b0 - (currentTimeMillis3 - d3));
-                uk6Var2.b0 = i13;
-                if (i13 >= 1000) {
-                    int i14 = i13 / 1000;
-                    int i15 = i14 / 60;
-                    int i16 = i14 - (i15 * 60);
-                    int i17 = uk6Var2.j0;
-                    if (i17 != 4 && i17 != 3 && i17 != 11) {
-                        if (uk6Var2.i0 != 2 || (i17 != 2 && i17 != 17 && i17 != 16)) {
-                            if (i17 == 2 || i17 == 17 || i17 == 16) {
-                                sk6Var3.setText(of6.a0("SmsAvailableIn", null, 2131745012, Integer.valueOf(i15), Integer.valueOf(i16)));
-                                break;
-                            }
-                        } else {
-                            sk6Var3.setText(of6.a0("ResendSmsAvailableIn", null, 2131745833, Integer.valueOf(i15), Integer.valueOf(i16)));
-                            break;
-                        }
-                    } else {
-                        sk6Var3.setText(of6.a0("CallAvailableIn", null, 2131752603, Integer.valueOf(i15), Integer.valueOf(i16)));
-                        break;
-                    }
-                } else {
-                    uk6Var2.t();
-                    int i18 = uk6Var2.j0;
-                    if (i18 == 3 || i18 == 4 || i18 == 2 || i18 == 17 || i18 == 16 || i18 == 11) {
-                        if (i18 == 4) {
-                            sk6Var3.setText(of6.M0(2131745891, "RequestCallButton"));
-                        } else if (i18 == 11 || i18 == 3) {
-                            sk6Var3.setText(of6.M0(2131745890, null));
-                        } else {
-                            sk6Var3.setText(of6.M0(2131745889, "RequestSmsButton"));
-                        }
-                        int i19 = wtb.P9;
-                        uub.X(sk6Var3, i19, null);
-                        sk6Var3.setTag(R.id.color_key_tag, Integer.valueOf(i19));
-                        break;
-                    }
-                }
-            case 13:
-                ((y95) obj).run();
-                break;
-            case 14:
-                ((gn6) obj).q();
-                break;
-            case 15:
-                io6 io6Var = (io6) obj;
-                io6Var.k = false;
-                io6Var.e();
-                break;
-            case 16:
-                fp6 fp6Var = (fp6) obj;
-                if (fp6Var.d) {
-                    fp6Var.e = true;
-                    fp6Var.r = false;
-                    fp6Var.f = 0.0f;
-                    fp6Var.h = SystemClock.uptimeMillis();
-                    fp6Var.invalidate();
-                    break;
-                }
-                break;
-            case 17:
-                ((is6) obj).d();
-                break;
-            case 18:
-                ps6 ps6Var = (ps6) obj;
-                try {
-                    fw3 fw3Var = new fw3();
-                    fw3Var.b = ps6Var;
-                    Thread thread = new Thread(fw3Var, "VideoConvertRunnable");
-                    thread.start();
-                    thread.join();
-                    break;
-                } catch (Exception e) {
-                    ue4.g(e, true);
-                    return;
-                }
-            case 19:
-                ((r31) obj).f();
-                break;
-            case 20:
-                ed7 ed7Var = (ed7) obj;
-                if (ed7Var != null) {
-                    ed7Var.a(null);
-                    break;
-                }
-                break;
-            case 21:
-                ds7.e().k(ds7.S4, 0, (TLRPC.Document) obj, 7);
-                break;
-            case 22:
-                ((cy6) obj).n = -1;
-                break;
-            case 23:
-                a57 a57Var = (a57) obj;
-                a57Var.f();
-                a57Var.e(true);
-                break;
-            case 24:
-                final y57 y57Var = (y57) obj;
-                boolean z = y57Var.K;
-                boolean z2 = !z;
-                rz7 rz7Var = y57Var.e;
-                x57 x57Var = y57Var.b;
-                if (x57Var == null || rz7Var == null) {
-                    y57Var.Q = 0;
-                    break;
-                } else if (y57Var.N && (mvaVar = y57Var.M) != null && mvaVar.f && !z) {
-                    y57Var.Q = 0;
-                    break;
-                } else {
-                    boolean g = y57Var.g();
-                    if (z) {
-                        int computeVerticalScrollRange = x57Var.computeVerticalScrollRange();
-                        f = (computeVerticalScrollRange - rz7Var.h) + y57Var.s;
-                        if (computeVerticalScrollRange <= 0 && y57Var.f.K() > 0 && (i = y57Var.Q) < 3) {
-                            y57Var.Q = i + 1;
-                            y57Var.o(true);
-                            break;
-                        }
-                    } else {
-                        f = (-y57Var.s) - ol.M(6.0f);
-                    }
-                    y57Var.Q = 0;
-                    float f2 = y57Var.w;
-                    float max = g ? -Math.max(0.0f, f2 - f) : Math.max(0.0f, f2 - f) + (-f2);
-                    if (!z && !g) {
-                        max += x57Var.computeVerticalScrollOffset();
-                    }
-                    final float f3 = max;
-                    mva mvaVar2 = y57Var.M;
-                    if (mvaVar2 != null) {
-                        mvaVar2.d();
-                    }
-                    y57Var.N = z2;
-                    final float translationY = x57Var.getTranslationY();
-                    final float f4 = y57Var.O;
-                    float f5 = z ? 0.0f : 1.0f;
-                    if (translationY == f3) {
-                        y57Var.M = null;
-                        num = Integer.valueOf(z ? 0 : 8);
-                        if (y57Var.P && !z) {
-                            y57Var.P = false;
-                            x57Var.setLayoutManager(y57Var.getNeededLayoutManager());
-                            y57Var.K = true;
-                            y57Var.o(true);
-                        }
-                    } else {
-                        mva mvaVar3 = new mva(new on4(translationY));
-                        nva nvaVar = new nva(f3);
-                        nvaVar.a(1.0f);
-                        nvaVar.b(550.0f);
-                        mvaVar3.m = nvaVar;
-                        y57Var.M = mvaVar3;
-                        final float f6 = f5;
-                        mvaVar3.b(new su3() { // from class: p57
-                            @Override // su3
-                            public final void a(mva mvaVar4, float f7, float f8) {
-                                y57 y57Var2 = y57.this;
-                                y57Var2.b.setTranslationY(f7);
-                                y57Var2.i();
-                                float f9 = translationY;
-                                y57Var2.O = ol.S1(f4, f6, (f7 - f9) / (f3 - f9));
-                            }
-                        });
-                        if (!z) {
-                            y57Var.M.a(new a26(y57Var, z2, b2));
-                        }
-                        y57Var.M.a(new q57());
-                        y57Var.M.h();
-                    }
-                    if (num != null && y57Var.getVisibility() != num.intValue()) {
-                        y57Var.setVisibility(num.intValue());
-                        break;
-                    }
-                }
-                break;
-            case 25:
-                ((t77) obj).setVisibility(8);
-                break;
-            case 26:
-                s18 s18Var = (s18) obj;
-                s18Var.z0 = true;
-                s18Var.s();
-                break;
-            case 27:
-                ((o97) ((z77) obj).T).n.f();
-                break;
-            case 28:
-                ((w97) obj).a();
-                break;
-            default:
-                ol.F3(((cb7) obj).l1);
-                break;
+    public final int Z(int i) {
+        if (i == 3) {
+            return 0;
         }
+        if (i == 28700) {
+            return 1;
+        }
+        return i == this.f ? 2 : -1;
+    }
+
+    public final void a0(int i) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.s;
+            if (i2 >= arrayList.size()) {
+                return;
+            }
+            if (((jc6) arrayList.get(i2)).e == i) {
+                this.b.j1(new eh((Object) this, i2, (byte) 11));
+                return;
+            }
+            i2++;
+        }
+    }
+
+    public final void b0(int i) {
+        int Z = Z(i);
+        if (Z == -1) {
+            return;
+        }
+        this.n[Z] = true;
+        d0();
+        c0();
+    }
+
+    public final void c0() {
+        ArrayList arrayList = this.r;
+        arrayList.clear();
+        ArrayList arrayList2 = this.s;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        arrayList2.add(new jc6(1, 0, 0, 0, null));
+        arrayList2.add(new jc6(2, 0, 0, 0, hc6.c() <= 0 ? qf6.M0(2131748614, null) : hc6.c() >= 100 ? qf6.M0(2131748613, null) : qf6.a0(null, null, 2131748615, String.format("%d%%", Integer.valueOf(hc6.c())))));
+        arrayList2.add(new jc6(0, 0, 0, 0, qf6.M0(2131748591, null)));
+        arrayList2.add(jc6.c(R.drawable.msg2_sticker, 3, qf6.M0(2131748593, null)));
+        boolean[] zArr = this.n;
+        if (zArr[0]) {
+            arrayList2.add(jc6.b(1, qf6.M0(2131748605, null)));
+            arrayList2.add(jc6.b(2, qf6.M0(2131748607, null)));
+        }
+        arrayList2.add(jc6.c(R.drawable.msg2_smile_status, 28700, qf6.M0(2131748598, null)));
+        if (zArr[1]) {
+            arrayList2.add(jc6.b(16388, qf6.M0(2131748605, null)));
+            arrayList2.add(jc6.b(8200, qf6.M0(2131748604, null)));
+            arrayList2.add(jc6.b(4112, qf6.M0(2131748607, null)));
+        }
+        arrayList2.add(jc6.c(R.drawable.msg2_ask_question, this.f, qf6.M0(2131748599, null)));
+        if (zArr[2]) {
+            arrayList2.add(jc6.b(32, qf6.N0("LiteOptionsBackground")));
+            if (!pl.Q1()) {
+                arrayList2.add(jc6.b(64, qf6.N0("LiteOptionsTopics")));
+            }
+            arrayList2.add(jc6.b(128, qf6.N0("LiteOptionsSpoiler")));
+            if (mka.o() < 1) {
+                boolean z = e21.a;
+            } else {
+                arrayList2.add(jc6.b(256, qf6.N0("LiteOptionsBlur2")));
+            }
+            if (Build.VERSION.SDK_INT >= 33) {
+                if (mka.o() < 1) {
+                    boolean z2 = e21.a;
+                } else {
+                    arrayList2.add(jc6.b(262144, qf6.N0("LiteOptionsLiquidGlass")));
+                }
+            }
+            arrayList2.add(jc6.b(32768, qf6.N0("LiteOptionsScale")));
+            if (ftb.c()) {
+                arrayList2.add(jc6.b(65536, qf6.N0("LiteOptionsThanos")));
+            }
+        }
+        arrayList2.add(jc6.c(R.drawable.msg2_call_earpiece, 512, qf6.M0(2131748600, null)));
+        arrayList2.add(jc6.c(R.drawable.msg2_videocall, 1024, qf6.M0(2131748603, null)));
+        arrayList2.add(jc6.c(R.drawable.msg2_gif, 2048, qf6.M0(2131748606, null)));
+        arrayList2.add(jc6.c(R.drawable.photo_star, 131072, qf6.M0(2131748596, null)));
+        arrayList2.add(new jc6(2, 0, 0, 0, ""));
+        arrayList2.add(new jc6(5, 0, 0, 1, qf6.M0(2131748589, null)));
+        arrayList2.add(new jc6(2, 0, 0, 0, qf6.N0("LiteSmoothTransitionsInfo")));
+        this.d.E(arrayList, arrayList2);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        byte b = 1;
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(qf6.M0(2131746782, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new zv5(this, (byte) 3));
+        so5 so5Var = this.parentLayout;
+        if (so5Var != null && ((ActionBarLayout) so5Var).U0) {
+            this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_close);
+        }
+        this.a = new FrameLayout(context);
+        mc9 mc9Var = new mc9(context, null);
+        this.b = mc9Var;
+        mc9Var.y1();
+        mc9 mc9Var2 = this.b;
+        w86 w86Var = new w86();
+        this.c = w86Var;
+        mc9Var2.setLayoutManager(w86Var);
+        mc9 mc9Var3 = this.b;
+        va3 va3Var = new va3(this, b);
+        this.d = va3Var;
+        mc9Var3.setAdapter(va3Var);
+        this.b.setSectionsDrawBackground(true);
+        zd3 zd3Var = new zd3();
+        zd3Var.n(350L);
+        zd3Var.o(k63.h);
+        zd3Var.C = false;
+        zd3Var.m = false;
+        this.b.setItemAnimator(zd3Var);
+        this.a.addView(this.b, sye.c(-1.0f, -1));
+        this.b.setOnItemClickListener(new p35((Object) this, (byte) 25));
+        this.fragmentView = this.a;
+        this.f = pl.Q1() ? 360864 : 360928;
+        c0();
+        return this.fragmentView;
+    }
+
+    public final void d0() {
+        if (this.b != null) {
+            for (int i = 0; i < this.b.getChildCount(); i++) {
+                View childAt = this.b.getChildAt(i);
+                if (childAt != null) {
+                    this.b.getClass();
+                    int S = RecyclerView.S(childAt);
+                    if (S >= 0) {
+                        ArrayList arrayList = this.s;
+                        if (S < arrayList.size()) {
+                            jc6 jc6Var = (jc6) arrayList.get(S);
+                            int i2 = jc6Var.a;
+                            if (i2 == 3 || i2 == 4) {
+                                oc6 oc6Var = (oc6) childAt;
+                                ImageView imageView = oc6Var.e;
+                                pc6 pc6Var = oc6Var.E;
+                                int i3 = jc6Var.e;
+                                if (i2 == 3) {
+                                    boolean z = Integer.bitCount(i3) > 1;
+                                    oc6Var.w = z;
+                                    if (z) {
+                                        oc6Var.c(jc6Var, true);
+                                        int Z = pc6Var.Z(i3);
+                                        imageView.clearAnimation();
+                                        op8.t(imageView.animate().rotation((Z < 0 || !pc6Var.n[Z]) ? 0.0f : 180.0f), k63.h, 240L);
+                                    }
+                                    oc6Var.f.c(hc6.e(i3), true);
+                                } else {
+                                    oc6Var.h.a(hc6.e(i3), true);
+                                }
+                                oc6Var.b(hc6.f(), true);
+                            } else if (i2 == 1) {
+                                ((nc6) childAt).a();
+                            }
+                        }
+                    }
+                }
+            }
+            if (this.e == null || hc6.f()) {
+                return;
+            }
+            this.e.b();
+            this.e = null;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final mc9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyHidden() {
+        super.onBecomeFullyHidden();
+        HashSet hashSet = hc6.n;
+        if (hashSet != null) {
+            hashSet.remove(this.h);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        hc6.a(this.h);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        hc6.k();
+        em.t();
+        wtb.s1(true);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

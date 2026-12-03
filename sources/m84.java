@@ -1,38 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.os.Bundle;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class m84 implements yb6, k37 {
+public final /* synthetic */ class m84 implements ac6, xx4, lv2, NativeLifecycleLock.NativePointerCallable, kv4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ boolean b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ m84(int i, hl8 hl8Var, hl8 hl8Var2) {
-        this.a = i;
-        this.b = hl8Var;
-        this.c = hl8Var2;
+    public /* synthetic */ m84(byte b, boolean z) {
+        this.a = b;
+        this.b = z;
     }
 
-    @Override // k37
-    public final void a(t07 t07Var, int i) {
-        ((o37) this.b).S(t07Var, i, this.a, (l37) this.c);
+    @Override // kv4
+    public final u31 a(c41 c41Var) {
+        return c41Var.k(this.b);
     }
 
-    @Override // yb6
-    public final void invoke(Object obj) {
-        hl8 hl8Var = (hl8) this.b;
-        hl8 hl8Var2 = (hl8) this.c;
-        gl8 gl8Var = (gl8) obj;
+    @Override // lv2
+    public final void accept(Object obj) {
         byte b = this.a;
-        gl8Var.e(b);
-        gl8Var.A(b, hl8Var, hl8Var2);
+        boolean z = this.b;
+        ul8 ul8Var = (ul8) obj;
+        switch (b) {
+            case 3:
+                ul8Var.V(z);
+                break;
+            case 4:
+                ul8Var.o0(z);
+                break;
+            default:
+                ul8Var.v(z);
+                break;
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ m84(o37 o37Var, int i, l37 l37Var) {
-        this.b = o37Var;
-        this.a = i;
-        this.c = l37Var;
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$setEnabled$3;
+        lambda$setEnabled$3 = MediaStreamTrack.lambda$setEnabled$3(this.b, j);
+        return lambda$setEnabled$3;
+    }
+
+    @Override // ac6
+    public final void invoke(Object obj) {
+        byte b = this.a;
+        boolean z = this.b;
+        hl8 hl8Var = (hl8) obj;
+        switch (b) {
+            case 0:
+                hl8Var.v(z);
+                break;
+            default:
+                hl8Var.i(z);
+                break;
+        }
+    }
+
+    @Override // xx4
+    public final Object j(Object obj) {
+        Bundle k = zt2.k("afterSignup", this.b);
+        gn6 gn6Var = new gn6();
+        gn6Var.t0(k);
+        return gn6Var;
     }
 }

@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public class ozb extends ey5 {
+public class ozb extends gy5 {
     public String e;
 
-    @Override // ey5
-    public final ey5 s() {
+    @Override // gy5
+    public final gy5 s() {
         this.e = null;
         return this;
     }
 
-    @Override // ey5
+    @Override // gy5
     public String toString() {
         return this.e;
     }

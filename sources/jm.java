@@ -1,40 +1,43 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.view.View;
-import java.lang.ref.WeakReference;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class jm implements lm {
-    public final WeakReference a;
-    public final boolean b;
-    public Layout c;
-    public om d;
-    public Rect e;
-    public dm f;
-    public ox3 h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w;
+public final class jm extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pm b;
 
-    public jm(View view, boolean z) {
-        this.a = new WeakReference(view);
-        this.b = z;
+    public /* synthetic */ jm(pm pmVar, byte b) {
+        this.a = b;
+        this.b = pmVar;
     }
 
-    @Override // lm
-    public final void invalidate() {
-        View view = (View) this.a.get();
-        if (view == null) {
-            return;
-        }
-        if (!this.b || view.getParent() == null) {
-            view.invalidate();
-        } else {
-            ((View) view.getParent()).invalidate();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        Runnable runnable;
+        Runnable runnable2;
+        byte b = this.a;
+        pm pmVar = this.b;
+        switch (b) {
+            case 0:
+                pmVar.scaleAnimator = null;
+                pm.lockPositionChanging = false;
+                break;
+            case 1:
+                pmVar.scaleAnimator = null;
+                runnable = pmVar.removedAction;
+                if (runnable != null) {
+                    runnable2 = pmVar.removedAction;
+                    runnable2.run();
+                    pmVar.removedAction = null;
+                    break;
+                }
+                break;
+            default:
+                pmVar.moveAnimator = null;
+                break;
         }
     }
 }

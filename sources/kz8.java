@@ -1,41 +1,26 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class kz8 extends aec {
-    public static final /* synthetic */ int b = 0;
+public final class kz8 extends q0b {
+    public final /* synthetic */ byte u3;
+    public final /* synthetic */ lz8 v3;
 
-    static {
-        aec.h(new kz8());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ kz8(lz8 lz8Var, Context context, int i, long j, stb stbVar, byte b) {
+        super(context, i, j, stbVar, null);
+        this.u3 = b;
+        this.v3 = lz8Var;
     }
 
-    @Override // aec
-    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
-        ma6 ma6Var = (ma6) view;
-        ma6Var.setGravity(becVar.A);
-        Object obj = becVar.I;
-        if (obj instanceof Integer) {
-            int intValue = ((Integer) obj).intValue();
-            Object obj2 = becVar.H;
-            uub.X(ma6Var, intValue, obj2 instanceof rtb ? (rtb) obj2 : null);
-        } else {
-            tub tubVar = uub.a;
-            ma6Var.setTag(R.id.theme_bind, null);
-            ma6Var.setTextColor((int) becVar.C);
+    @Override // q0b, ly0, yg0
+    public final c41 j() {
+        byte b = this.u3;
+        lz8 lz8Var = this.v3;
+        switch (b) {
         }
-        ma6Var.setTextSize(1, becVar.B);
-        ma6Var.setTypeface(becVar.r ? ol.o() : null);
-        int i = becVar.i;
-        ma6Var.setPadding(i, 0, i, becVar.k);
-        ma6Var.setText(becVar.m);
-    }
-
-    @Override // aec
-    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
-        return new z21(context, null, (byte) 7);
+        return c41.b0(lz8Var.a.a);
     }
 }

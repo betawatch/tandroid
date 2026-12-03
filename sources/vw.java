@@ -1,153 +1,26 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.View;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class vw implements sv0 {
-    public final /* synthetic */ m a;
+public final class vw extends r32 {
+    public boolean d0;
 
-    public vw(m mVar) {
-        this.a = mVar;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        this.d0 = true;
+        setOffsetY(View.MeasureSpec.getSize(i2) * 0.4f);
+        this.d0 = false;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i2) - pl.M(56.0f)) - pl.m, TLObject.FLAG_30));
     }
 
-    @Override // sv0
-    public final us0 A() {
-        return null;
-    }
-
-    @Override // sv0
-    public final void b() {
-        ex exVar = this.a.M.L;
-        if (exVar != null) {
-            exVar.a(true);
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.d0) {
+            return;
         }
-    }
-
-    @Override // sv0
-    public final String g(boolean z, boolean z2) {
-        return "UNSUPPORTED";
-    }
-
-    @Override // sv0
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // sv0
-    public final void j() {
-        m mVar = this.a;
-        o oVar = mVar.M;
-        ex exVar = oVar.L;
-        if (exVar == null) {
-            if (oVar.v0[0] == mVar) {
-                oVar.D();
-            }
-        } else {
-            if (exVar.h) {
-                return;
-            }
-            exVar.h = true;
-            exVar.release();
-            exVar.L.p();
-        }
-    }
-
-    @Override // sv0
-    public final void o(int i, boolean z) {
-        this.a.g(i, z);
-    }
-
-    @Override // sv0
-    public final void z() {
-        m mVar = this.a;
-        o oVar = mVar.M;
-        if (oVar.v0[0] == mVar) {
-            oVar.D();
-        }
-    }
-
-    @Override // sv0
-    public final void a() {
-    }
-
-    @Override // sv0
-    public final void c() {
-    }
-
-    @Override // sv0
-    public final void d(TLRPC.Document document) {
-    }
-
-    @Override // sv0
-    public final void e(String str) {
-    }
-
-    @Override // sv0
-    public final void f(ArrayList arrayList) {
-    }
-
-    @Override // sv0
-    public final void i(boolean z) {
-    }
-
-    @Override // sv0
-    public final void k(boolean z) {
-    }
-
-    @Override // sv0
-    public final void m(int i) {
-    }
-
-    @Override // sv0
-    public final void p(boolean z) {
-    }
-
-    @Override // sv0
-    public final void r(int i) {
-    }
-
-    @Override // sv0
-    public final void s() {
-    }
-
-    @Override // sv0
-    public final void t(boolean z) {
-    }
-
-    @Override // sv0
-    public final void w(boolean z) {
-    }
-
-    @Override // sv0
-    public final void x(int i) {
-    }
-
-    @Override // sv0
-    public final void y(boolean z) {
-    }
-
-    @Override // sv0
-    public final void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject) {
-    }
-
-    @Override // sv0
-    public final void u(int i, int i2, boolean z) {
-    }
-
-    @Override // sv0
-    public final void v(TLRPC.User user, String str, ArrayList arrayList) {
-    }
-
-    @Override // sv0
-    public final void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2) {
-    }
-
-    @Override // sv0
-    public final void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4) {
+        super.requestLayout();
     }
 }

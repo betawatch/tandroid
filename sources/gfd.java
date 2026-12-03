@@ -2,22 +2,22 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class gfd implements jo {
+public final class gfd implements ko {
     public static final gfd c;
     public final boolean a;
     public final String b;
 
     static {
-        pib pibVar = new pib((byte) 12, false);
-        pibVar.b = Boolean.FALSE;
-        c = new gfd(pibVar);
+        qib qibVar = new qib((byte) 12, false);
+        qibVar.b = Boolean.FALSE;
+        c = new gfd(qibVar);
     }
 
-    public gfd(pib pibVar) {
-        this.a = ((Boolean) pibVar.b).booleanValue();
-        this.b = (String) pibVar.c;
+    public gfd(qib qibVar) {
+        this.a = ((Boolean) qibVar.b).booleanValue();
+        this.b = (String) qibVar.c;
     }
 
     public final boolean equals(Object obj) {

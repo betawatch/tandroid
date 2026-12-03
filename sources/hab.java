@@ -1,23 +1,34 @@
 // default package
 
-import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class hab extends q8b {
-    public final /* synthetic */ iab P;
+public final class hab extends FrameLayout implements ptb {
+    public stb a;
+    public ShapeDrawable b;
+    public View c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hab(iab iabVar, Context context, rtb rtbVar) {
-        super(rtbVar, context, false);
-        this.P = iabVar;
+    @Override // ptb
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.b;
+            if (shapeDrawable != null) {
+                wtb.A1(wtb.p1(0.12f, wtb.v0(wtb.Ef, this.a)), shapeDrawable);
+                View view = this.c;
+                if (view != null) {
+                    view.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        mab mabVar = this.P.r;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(mabVar.E1, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(mabVar.E1, TLObject.FLAG_30));
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

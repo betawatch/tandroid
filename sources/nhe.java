@@ -2,27 +2,27 @@
 
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public final class nhe extends wfd {
-    public final /* synthetic */ fh0 g;
+    public final /* synthetic */ gh0 g;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nhe(fh0 fh0Var, int i, Bundle bundle) {
-        super(fh0Var, i, bundle);
-        this.g = fh0Var;
+    public nhe(gh0 gh0Var, int i, Bundle bundle) {
+        super(gh0Var, i, bundle);
+        this.g = gh0Var;
     }
 
     @Override // wfd
     public final boolean a() {
-        this.g.o.a(ru2.f);
+        this.g.o.a(su2.f);
         return true;
     }
 
     @Override // wfd
-    public final void b(ru2 ru2Var) {
-        fh0 fh0Var = this.g;
-        fh0Var.o.a(ru2Var);
-        fh0Var.s(ru2Var);
+    public final void b(su2 su2Var) {
+        gh0 gh0Var = this.g;
+        gh0Var.o.a(su2Var);
+        gh0Var.s(su2Var);
     }
 }

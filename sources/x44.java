@@ -1,40 +1,33 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes.dex */
-public final class x44 implements jz2, Serializable {
-    public static final x44 a = new x44();
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class x44 extends FrameLayout {
+    public int a;
 
-    @Override // jz2
-    public final hz2 get(iz2 iz2Var) {
-        iz2Var.getClass();
-        return null;
+    public x44(Context context) {
+        this(context, 8);
     }
 
-    public final int hashCode() {
-        return 0;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
     }
 
-    @Override // jz2
-    public final jz2 minusKey(iz2 iz2Var) {
-        iz2Var.getClass();
-        return this;
+    public void setHeight(int i) {
+        if (this.a != i) {
+            this.a = i;
+            requestLayout();
+        }
     }
 
-    @Override // jz2
-    public final jz2 plus(jz2 jz2Var) {
-        jz2Var.getClass();
-        return jz2Var;
-    }
-
-    public final String toString() {
-        return "EmptyCoroutineContext";
-    }
-
-    @Override // jz2
-    public final Object fold(Object obj, zu4 zu4Var) {
-        return obj;
+    public x44(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 }

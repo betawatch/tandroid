@@ -1,107 +1,75 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class kk9 implements isb {
-    public final /* synthetic */ byte a = 0;
-    public final Object b;
-    public final /* synthetic */ Object c;
+public abstract class kk9 extends FrameLayout {
+    public kl0 a;
+    public final te1 b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
 
-    public kk9(StaticLayout staticLayout, Rect rect) {
-        this.b = staticLayout;
-        this.c = rect;
+    public kk9(Context context) {
+        super(context);
+        te1 te1Var = new te1();
+        te1Var.b = Long.MIN_VALUE;
+        te1Var.a = -1;
+        this.b = te1Var;
     }
 
-    @Override // isb
-    public final Layout a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return (StaticLayout) obj;
-            default:
-                x7d x7dVar = (x7d) obj;
-                y7d y7dVar = x7dVar.h;
-                if (y7dVar != null) {
-                    return y7dVar;
-                }
-                y7d y7dVar2 = new y7d(x7dVar);
-                x7dVar.h = y7dVar2;
-                return y7dVar2;
+    public final void c(kl0 kl0Var) {
+        this.b.a(kl0Var, new jk9(this, (byte) 0));
+    }
+
+    public int d() {
+        return 0;
+    }
+
+    public void e(int i) {
+        int i2;
+        int d = k4f.d(this.a);
+        int i3 = 0;
+        int d2 = (i > 0 || d > 0) ? d() : 0;
+        kl0 kl0Var = this.a;
+        if (kl0Var == null || !kl0Var.n) {
+            i2 = this.e;
+        } else {
+            i2 = kl0Var.l <= 0 ? 0 : pl.M(((r3 - 1) << 4) + 10);
+        }
+        kl0 kl0Var2 = this.a;
+        if (kl0Var2 == null || !kl0Var2.o) {
+            i3 = this.h;
+        } else {
+            if (kl0Var2.m > 0) {
+                i3 = pl.M(((r4 - 1) << 4) + 10);
+            }
+        }
+        int i4 = i + d2;
+        int i5 = d + d2;
+        int i6 = this.d;
+        int i7 = this.f;
+        if (qf6.a0) {
+            setPadding(i6 + i5, i2, i7 + i4, i3);
+        } else {
+            setPadding(i6 + i4, i2, i7 + i5, i3);
         }
     }
 
-    @Override // isb
-    public final Rect c() {
-        switch (this.a) {
-            case 0:
-                return (Rect) this.c;
-            default:
-                return null;
+    public final void f(int i, int i2, int i3, int i4) {
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = i4;
+        int i5 = this.c;
+        if (qf6.a0) {
+            setPadding(i, i2, i3 + i5, i4);
+        } else {
+            setPadding(i + i5, i2, i3, i4);
         }
-    }
-
-    @Override // isb
-    public final CharSequence getPrefix() {
-        byte b = this.a;
-        return null;
-    }
-
-    @Override // isb
-    public final int getRow() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                return ((wr9) this.c).X;
-        }
-    }
-
-    @Override // isb
-    public final CharSequence getText() {
-        switch (this.a) {
-            case 0:
-                StaticLayout staticLayout = (StaticLayout) this.b;
-                if (staticLayout != null) {
-                    return staticLayout.getText();
-                }
-                return null;
-            default:
-                Layout a = a();
-                if (a != null) {
-                    return a.getText();
-                }
-                return null;
-        }
-    }
-
-    @Override // isb
-    public final int getX() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                wr9 wr9Var = (wr9) this.c;
-                return (wr9Var.V - wr9Var.m0) + ((x7d) this.b).b;
-        }
-    }
-
-    @Override // isb
-    public final int getY() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                return ((wr9) this.c).W + ((x7d) this.b).c;
-        }
-    }
-
-    public kk9(wr9 wr9Var, x7d x7dVar) {
-        this.c = wr9Var;
-        this.b = x7dVar;
     }
 }

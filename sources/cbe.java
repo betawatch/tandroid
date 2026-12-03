@@ -13,7 +13,7 @@ public abstract class cbe {
     public static final Logger a = Logger.getLogger(cbe.class.getName());
     public static final Unsafe b;
     public static final Class c;
-    public static final bgc d;
+    public static final cgc d;
     public static final boolean e;
     public static final boolean f;
     public static final long g;
@@ -37,7 +37,7 @@ public abstract class cbe {
     /* JADX WARN: Removed duplicated region for block: B:57:0x006d A[EXC_TOP_SPLITTER, SYNTHETIC] */
     static {
         Unsafe unsafe;
-        bgc bgcVar;
+        cgc cgcVar;
         Class<?> cls;
         Class<?> cls2;
         boolean z;
@@ -45,8 +45,8 @@ public abstract class cbe {
         boolean z2;
         Field f2;
         Field field;
-        bgc bgcVar2;
-        bgc bgcVar3;
+        cgc cgcVar2;
+        cgc cgcVar3;
         try {
             unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 3));
         } catch (Throwable unused) {
@@ -60,13 +60,13 @@ public abstract class cbe {
         boolean i2 = i(cls4);
         if (unsafe != null) {
             if (!uld.a()) {
-                bgcVar = new bbe(unsafe);
+                cgcVar = new bbe(unsafe);
             } else if (i) {
-                bgcVar = new abe(unsafe, (byte) 1);
+                cgcVar = new abe(unsafe, (byte) 1);
             } else if (i2) {
-                bgcVar = new abe(unsafe, (byte) 0);
+                cgcVar = new abe(unsafe, (byte) 0);
             }
-            d = bgcVar;
+            d = cgcVar;
             Class<?> cls5 = Byte.TYPE;
             if (unsafe != null) {
                 try {
@@ -148,15 +148,15 @@ public abstract class cbe {
                         g(Object[].class);
                         h(Object[].class);
                         f2 = f();
-                        if (f2 != null && (bgcVar3 = d) != null) {
-                            bgcVar3.a.objectFieldOffset(f2);
+                        if (f2 != null && (cgcVar3 = d) != null) {
+                            cgcVar3.a.objectFieldOffset(f2);
                         }
                         Field field2 = String.class.getDeclaredField("value");
                         boolean z3 = true;
                         field2.setAccessible(true);
                         field = (field2 == null && field2.getType() == char[].class) ? field2 : null;
-                        if (field != null && (bgcVar2 = d) != null) {
-                            bgcVar2.a.objectFieldOffset(field);
+                        if (field != null && (cgcVar2 = d) != null) {
+                            cgcVar2.a.objectFieldOffset(field);
                         }
                         h = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z3 : false;
                     }
@@ -177,7 +177,7 @@ public abstract class cbe {
                     h(Object[].class);
                     f2 = f();
                     if (f2 != null) {
-                        bgcVar3.a.objectFieldOffset(f2);
+                        cgcVar3.a.objectFieldOffset(f2);
                     }
                     Field field22 = String.class.getDeclaredField("value");
                     boolean z32 = true;
@@ -185,7 +185,7 @@ public abstract class cbe {
                     if (field22 == null) {
                     }
                     if (field != null) {
-                        bgcVar2.a.objectFieldOffset(field);
+                        cgcVar2.a.objectFieldOffset(field);
                     }
                     h = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z32 : false;
                 }
@@ -223,8 +223,8 @@ public abstract class cbe {
             }
             h = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z322 : false;
         }
-        bgcVar = null;
-        d = bgcVar;
+        cgcVar = null;
+        d = cgcVar;
         Class<?> cls52 = Byte.TYPE;
         if (unsafe != null) {
         }
@@ -270,7 +270,7 @@ public abstract class cbe {
         long j2 = (-4) & j;
         int j3 = j(j2, obj);
         int i = ((~((int) j)) & 3) << 3;
-        c(j2, obj, (j3 & (~(ds7.d4 << i))) | ((b2 & 255) << i));
+        c(j2, obj, (j3 & (~(es7.d4 << i))) | ((b2 & 255) << i));
     }
 
     public static void c(long j, Object obj, int i) {
@@ -284,7 +284,7 @@ public abstract class cbe {
     public static void e(long j, Object obj, byte b2) {
         long j2 = (-4) & j;
         int i = (((int) j) & 3) << 3;
-        c(j2, obj, (j(j2, obj) & (~(ds7.d4 << i))) | ((b2 & 255) << i));
+        c(j2, obj, (j(j2, obj) & (~(es7.d4 << i))) | ((b2 & 255) << i));
     }
 
     public static Field f() {

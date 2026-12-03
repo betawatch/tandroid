@@ -2,140 +2,204 @@
 
 import android.app.Activity;
 import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.text.Layout;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.k;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class cw extends View implements xrb, pw {
-    public final rm5 a;
-    public final px b;
-    public nw c;
-    public int d;
-    public int e;
-    public TL_iv.pageBlockSubheader f;
+public final class cw extends FrameLayout implements yrb, ptb {
+    public final /* synthetic */ o E;
+    public int a;
+    public final k b;
+    public final aw c;
+    public final bw d;
+    public TL_iv.pageBlockSlideshow e;
+    public ow f;
+    public ow h;
+    public final int n;
+    public int r;
+    public int s;
+    public float w;
+    public int x;
+    public final qx y;
 
-    public cw(Activity activity, rm5 rm5Var, px pxVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cw(o oVar, Activity activity, qx qxVar) {
         super(activity);
-        this.a = rm5Var;
-        this.b = pxVar;
-    }
-
-    @Override // pw
-    public int getBoundLeft() {
-        nw nwVar = this.c;
-        if (nwVar == null) {
-            return -1;
+        this.E = oVar;
+        this.n = pl.M(18.0f);
+        this.y = qxVar;
+        if (o.D1 == null) {
+            Paint paint = new Paint(1);
+            o.D1 = paint;
+            paint.setColor(-1);
         }
-        return np8.h(this.a, 18.0f, nwVar.m() + nwVar.s);
+        k kVar = new k(this, activity);
+        this.b = kVar;
+        kVar.b(new yv(this, (byte) 0));
+        aw awVar = new aw(this);
+        this.c = awVar;
+        kVar.setAdapter(awVar);
+        int w0 = wtb.w0(null, wtb.d6, false);
+        this.a = w0;
+        pl.y3(kVar, w0);
+        addView(kVar);
+        bw bwVar = new bw(this, activity);
+        this.d = bwVar;
+        addView(bwVar);
+        setWillNotDraw(false);
     }
 
-    @Override // pw
-    public int getBoundRight() {
-        nw nwVar = this.c;
-        if (nwVar == null) {
-            return -1;
-        }
-        return np8.C(this.a, 18.0f, nwVar.n() + nwVar.s);
+    @Override // ptb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.d6));
     }
 
-    @Override // pw
-    public int getLastLineBoundRight() {
-        nw nwVar = this.c;
-        if (nwVar == null) {
-            return -1;
-        }
-        return np8.C(this.a, 18.0f, nwVar.o() + nwVar.s);
-    }
-
-    public /* bridge */ /* synthetic */ int getMinWidth() {
-        return np8.a(this);
-    }
-
-    @Override // xrb
+    @Override // yrb
     public final void k(ArrayList arrayList) {
-        nw nwVar = this.c;
-        if (nwVar != null) {
-            arrayList.add(nwVar);
+        ow owVar = this.f;
+        if (owVar != null) {
+            arrayList.add(owVar);
+        }
+        ow owVar2 = this.h;
+        if (owVar2 != null) {
+            arrayList.add(owVar2);
         }
     }
 
-    @Override // android.view.View
+    @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        nw nwVar = this.c;
-        if (nwVar != null) {
-            nwVar.k(this);
+        ow owVar = this.f;
+        if (owVar != null) {
+            owVar.k(this);
+        }
+        ow owVar2 = this.h;
+        if (owVar2 != null) {
+            owVar2.k(this);
         }
     }
 
-    @Override // android.view.View
+    @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        nw nwVar = this.c;
-        if (nwVar != null) {
-            nwVar.h(this);
+        ow owVar = this.f;
+        if (owVar != null) {
+            owVar.h(this);
+        }
+        ow owVar2 = this.h;
+        if (owVar2 != null) {
+            owVar2.h(this);
         }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        if (this.f == null || this.c == null) {
-            return;
+        if (this.e != null) {
+            ow owVar = this.f;
+            o oVar = this.E;
+            int i = this.n;
+            int i2 = 0;
+            if (owVar != null) {
+                canvas.save();
+                canvas.translate(i, this.r);
+                o.s(oVar, canvas, this, 0);
+                this.f.d(canvas, this);
+                canvas.restore();
+                i2 = 1;
+            }
+            if (this.h != null) {
+                canvas.save();
+                canvas.translate(i, this.r + this.s);
+                o.s(oVar, canvas, this, i2);
+                this.h.d(canvas, this);
+                canvas.restore();
+            }
         }
-        canvas.save();
-        canvas.translate(this.d, this.e);
-        o.s(this.a, canvas, this, 0);
-        this.c.d(canvas, this);
-        canvas.restore();
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        nw nwVar = this.c;
-        if (nwVar == null) {
-            return;
+        StringBuilder sb = new StringBuilder(qf6.M0(2131754851, null));
+        if (this.f != null) {
+            sb.append(", ");
+            sb.append(this.f.d.getText());
         }
-        accessibilityNodeInfo.setText(o.f(2131754858, o.g(this.a, this.b, nwVar)));
+        if (this.h != null) {
+            sb.append(", ");
+            sb.append(this.h.d.getText());
+        }
+        accessibilityNodeInfo.setText(sb);
     }
 
-    @Override // android.view.View
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M = pl.M(8.0f);
+        k kVar = this.b;
+        kVar.layout(0, M, kVar.getMeasuredWidth(), kVar.getMeasuredHeight() + pl.M(8.0f));
+        int bottom = kVar.getBottom() - pl.M(23.0f);
+        bw bwVar = this.d;
+        bwVar.layout(0, bottom, bwVar.getMeasuredWidth(), bwVar.getMeasuredHeight() + bottom);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         cw cwVar;
         int i3;
         int size = View.MeasureSpec.getSize(i);
-        rm5 rm5Var = this.a;
-        rm5Var.getClass();
-        this.d = ol.M(18.0f);
-        rm5Var.getClass();
-        this.e = ol.M(8.0f);
-        TL_iv.pageBlockSubheader pageblocksubheader = this.f;
-        if (pageblocksubheader != null) {
-            TL_iv.RichText richText = pageblocksubheader.text;
-            rm5 rm5Var2 = this.a;
-            int h = np8.h(rm5Var2, 36.0f, size);
-            TL_iv.pageBlockSubheader pageblocksubheader2 = this.f;
-            px pxVar = this.b;
+        if (this.e != null) {
+            int M = pl.M(310.0f);
+            this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30));
+            this.e.items.size();
+            this.d.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(10.0f), TLObject.FLAG_30));
+            int M2 = size - pl.M(36.0f);
+            int M3 = pl.M(16.0f) + M;
+            this.r = M3;
+            TL_iv.pageBlockSlideshow pageblockslideshow = this.e;
+            TL_iv.RichText richText = pageblockslideshow.caption.text;
+            HashSet hashSet = o.d1;
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+            o oVar = this.E;
             cwVar = this;
-            nw n = o.n(rm5Var2, cwVar, null, richText, h, 0, pageblocksubheader2, (pxVar == null || !pxVar.H) ? Layout.Alignment.ALIGN_NORMAL : f6b.a(), 0, this.b);
-            cwVar.c = n;
+            ow n = o.n(oVar, cwVar, null, richText, M2, M3, pageblockslideshow, alignment, 0, this.y);
+            cwVar.f = n;
+            int i4 = cwVar.n;
             if (n != null) {
-                int height = n.d.getHeight() + cwVar.e;
-                int i4 = cwVar.e;
-                i3 = height + i4;
-                nw nwVar = cwVar.c;
-                nwVar.s = cwVar.d;
-                nwVar.w = i4;
+                int height = cwVar.f.d.getHeight() + pl.M(4.0f);
+                cwVar.s = height;
+                M = ep9.v(4.0f, height, M);
+                ow owVar = cwVar.f;
+                owVar.s = i4;
+                owVar.w = cwVar.r;
             } else {
-                i3 = 0;
+                cwVar.s = 0;
             }
+            TL_iv.pageBlockSlideshow pageblockslideshow2 = cwVar.e;
+            TL_iv.RichText richText2 = pageblockslideshow2.caption.credit;
+            if (cwVar.y.H) {
+                alignment = g6b.a();
+            }
+            ow n2 = o.n(oVar, cwVar, null, richText2, M2, 0, pageblockslideshow2, alignment, 0, cwVar.y);
+            cwVar.h = n2;
+            if (n2 != null) {
+                M += cwVar.h.d.getHeight() + pl.M(4.0f);
+                ow owVar2 = cwVar.h;
+                owVar2.s = i4;
+                owVar2.w = cwVar.r + cwVar.s;
+            }
+            i3 = pl.M(16.0f) + M;
         } else {
             cwVar = this;
             i3 = 1;
@@ -145,11 +209,29 @@ public final class cw extends View implements xrb, pw {
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
+        ow owVar = this.f;
+        int i = this.n;
+        int i2 = this.r;
+        o oVar = this.E;
+        if (o.i(oVar, this.y, motionEvent, this, owVar, i, i2)) {
+            return true;
+        }
+        return o.i(oVar, this.y, motionEvent, this, this.h, this.n, this.r + this.s) || super.onTouchEvent(motionEvent);
     }
 
-    public void setBlock(TL_iv.pageBlockSubheader pageblocksubheader) {
-        this.f = pageblocksubheader;
-        requestLayout();
+    @Override // ptb
+    public final void updateColors() {
+        k kVar = this.b;
+        if (kVar != null) {
+            try {
+                int w0 = wtb.w0(null, wtb.d6, false);
+                if (w0 != this.a) {
+                    this.a = w0;
+                    pl.y3(kVar, w0);
+                }
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
     }
 }

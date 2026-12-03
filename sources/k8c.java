@@ -1,36 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class k8c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s87 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ String d;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ k8c(s87 s87Var, long j, String str, byte b) {
-        this.a = b;
-        this.b = s87Var;
-        this.c = j;
-        this.d = str;
-    }
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class k8c extends c4 {
+    public static final Parcelable.Creator<k8c> CREATOR = new dgd((byte) 25);
+    public int a;
+    public String b;
+    public String c;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        long j = this.c;
-        s87 s87Var = this.b;
-        switch (b) {
-            case 0:
-                ds7 f = ds7.f(s87Var.K1);
-                Long valueOf = Long.valueOf(j);
-                Boolean bool = Boolean.TRUE;
-                f.k(ds7.A1, s87Var, valueOf, str, bool, bool);
-                break;
-            default:
-                r8c.h(s87Var, j, str);
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        int i2 = this.a;
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        v4f.l(parcel, 2, this.b);
+        v4f.l(parcel, 3, this.c);
+        v4f.s(parcel, r);
     }
 }

@@ -1,27 +1,9 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes3.dex */
-public final class b40 {
-    public static final b40 a;
-    public static final b40 b;
-    public static final /* synthetic */ b40[] c;
+public interface b40 {
+    void c(String str);
 
-    static {
-        b40 b40Var = new b40("DISABLED", 0);
-        a = b40Var;
-        b40 b40Var2 = new b40("RNNOISE", 1);
-        b = b40Var2;
-        c = new b40[]{b40Var, b40Var2};
-    }
-
-    public static b40 valueOf(String str) {
-        return (b40) Enum.valueOf(b40.class, str);
-    }
-
-    public static b40[] values() {
-        return (b40[]) c.clone();
-    }
+    void s(String str, Throwable th);
 }

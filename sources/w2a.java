@@ -1,29 +1,16 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class w2a extends ed9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yn0 b;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes3.dex */
+public final class w2a extends NumberTextView {
+    public static final /* synthetic */ int x = 0;
+    public int w;
 
-    public /* synthetic */ w2a(yn0 yn0Var, byte b) {
-        this.a = b;
-        this.b = yn0Var;
-    }
-
-    @Override // ed9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        yn0 yn0Var = this.b;
-        switch (b) {
-            case 0:
-                ((yk3) yn0Var.c).S();
-                break;
-            default:
-                ((yk3) yn0Var.c).S();
-                break;
-        }
+    @Override // org.telegram.ui.Components.NumberTextView
+    public final void setTextColor(int i) {
+        super.setTextColor(i);
+        this.w = i;
     }
 }

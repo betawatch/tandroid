@@ -1,21 +1,20 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final class kn3 extends mh3 {
-    public final /* synthetic */ byte b5;
+public final class kn3 extends c1a {
+    public final /* synthetic */ s2a t;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kn3(byte b, Context context, boolean z) {
-        super(context, z);
-        this.b5 = b;
+    public kn3(s2a s2aVar) {
+        super(false);
+        this.t = s2aVar;
     }
 
-    @Override // mh3
-    public final boolean Z() {
-        byte b = this.b5;
-        return false;
+    @Override // c1a
+    public final boolean d(TLObject tLObject) {
+        return this.t.F(tLObject);
     }
 }

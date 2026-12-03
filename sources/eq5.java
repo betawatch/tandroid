@@ -1,34 +1,11 @@
 // default package
 
-import java.util.Arrays;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class eq5 {
-    public static final eq5 b;
-    public final float a;
-
-    static {
-        on4 on4Var = new on4();
-        on4Var.a = 0.5f;
-        b = new eq5(on4Var);
-    }
-
-    public eq5(on4 on4Var) {
-        this.a = on4Var.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof eq5) {
-            return eq5.class.equals(eq5.class) && Float.compare(this.a, ((eq5) obj).a) == 0 && p1f.a(null, null);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{eq5.class, Float.valueOf(this.a), null});
-    }
+public interface eq5 extends Closeable, f76, wy7 {
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @cx7(w66.ON_DESTROY)
+    void close();
 }

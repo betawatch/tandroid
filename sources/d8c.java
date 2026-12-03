@@ -1,21 +1,59 @@
 // default package
 
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class d8c {
+    public static final d8c b;
+    public static final String c;
+    public final ks5 a;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final class d8c extends ShapeDrawable.ShaderFactory {
-    public final /* synthetic */ ip5 a;
-
-    public d8c(ip5 ip5Var) {
-        this.a = ip5Var;
+    static {
+        is5 is5Var = ks5.b;
+        b = new d8c(te9.e);
+        String str = hic.a;
+        c = "0";
     }
 
-    @Override // android.graphics.drawable.ShapeDrawable.ShaderFactory
-    public final Shader resize(int i, int i2) {
-        ip5 ip5Var = this.a;
-        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, ip5Var.a, ip5Var.b, Shader.TileMode.CLAMP);
+    public d8c(te9 te9Var) {
+        this.a = ks5.q(te9Var);
+    }
+
+    public final boolean a(int i) {
+        int i2 = 0;
+        while (true) {
+            ks5 ks5Var = this.a;
+            if (i2 >= ks5Var.size()) {
+                return false;
+            }
+            c8c c8cVar = (c8c) ks5Var.get(i2);
+            boolean[] zArr = c8cVar.e;
+            int length = zArr.length;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= length) {
+                    break;
+                }
+                if (!zArr[i3]) {
+                    i3++;
+                } else if (c8cVar.b.c == i) {
+                    return true;
+                }
+            }
+            i2++;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || d8c.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((d8c) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

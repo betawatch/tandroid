@@ -6,17 +6,17 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Looper;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class qed extends m35 {
-    public final gqb F;
+public final class qed extends o35 {
+    public final hqb F;
 
-    public qed(Context context, Looper looper, yf4 yf4Var, gqb gqbVar, t35 t35Var, u35 u35Var) {
-        super(ds7.s4, yf4Var, t35Var, u35Var, context, looper);
-        this.F = gqbVar;
+    public qed(Context context, Looper looper, ag4 ag4Var, hqb hqbVar, v35 v35Var, w35 w35Var) {
+        super(es7.s4, ag4Var, v35Var, w35Var, context, looper);
+        this.F = hqbVar;
     }
 
-    @Override // fh0
+    @Override // gh0
     public final IInterface b(IBinder iBinder) {
         if (iBinder == null) {
             return null;
@@ -25,39 +25,39 @@ public final class qed extends m35 {
         return queryLocalInterface instanceof ied ? (ied) queryLocalInterface : new ied(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
     }
 
-    @Override // fh0
-    public final ab4[] f() {
+    @Override // gh0
+    public final bb4[] f() {
         return kpd.c;
     }
 
-    @Override // fh0
+    @Override // gh0
     public final Bundle h() {
-        gqb gqbVar = this.F;
-        gqbVar.getClass();
+        hqb hqbVar = this.F;
+        hqbVar.getClass();
         Bundle bundle = new Bundle();
-        String str = gqbVar.a;
+        String str = hqbVar.a;
         if (str != null) {
             bundle.putString("api", str);
         }
         return bundle;
     }
 
-    @Override // fh0
+    @Override // gh0
     public final int i() {
         return 203400000;
     }
 
-    @Override // fh0
+    @Override // gh0
     public final String l() {
         return "com.google.android.gms.common.internal.service.IClientTelemetryService";
     }
 
-    @Override // fh0
+    @Override // gh0
     public final String n() {
         return "com.google.android.gms.common.telemetry.service.START";
     }
 
-    @Override // fh0
+    @Override // gh0
     public final boolean p() {
         return true;
     }

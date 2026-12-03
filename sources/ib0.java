@@ -1,41 +1,61 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class ib0 {
-    public final el2 a;
-    public final HashMap b;
+public final class ib0 extends ks9 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final long f;
 
-    public ib0(el2 el2Var, HashMap hashMap) {
-        this.a = el2Var;
-        this.b = hashMap;
-    }
-
-    public final long a(vr8 vr8Var, long j, int i) {
-        long e = j - this.a.e();
-        jb0 jb0Var = (jb0) this.b.get(vr8Var);
-        long j2 = jb0Var.a;
-        return Math.min(Math.max((long) (Math.pow(3.0d, i - 1) * j2 * Math.max(1.0d, 9.210340371976184d / Math.log((j2 > 1 ? j2 : 2L) * r12))), e), jb0Var.b);
+    public ib0(String str, String str2, String str3, String str4, long j) {
+        if (str == null) {
+            h7d.j("Null rolloutId");
+            throw null;
+        }
+        this.b = str;
+        if (str2 == null) {
+            h7d.j("Null parameterKey");
+            throw null;
+        }
+        this.c = str2;
+        this.d = str3;
+        if (str4 == null) {
+            h7d.j("Null variantId");
+            throw null;
+        }
+        this.e = str4;
+        this.f = j;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof ib0)) {
+        if (!(obj instanceof ks9)) {
             return false;
         }
-        ib0 ib0Var = (ib0) obj;
-        return this.a.equals(ib0Var.a) && this.b.equals(ib0Var.b);
+        ib0 ib0Var = (ib0) ((ks9) obj);
+        return this.b.equals(ib0Var.b) && this.c.equals(ib0Var.c) && this.d.equals(ib0Var.d) && this.e.equals(ib0Var.e) && this.f == ib0Var.f;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        int hashCode = (((((((this.b.hashCode() ^ 1000003) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003;
+        long j = this.f;
+        return hashCode ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        return "SchedulerConfig{clock=" + this.a + ", values=" + this.b + "}";
+        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutId=");
+        sb.append(this.b);
+        sb.append(", parameterKey=");
+        sb.append(this.c);
+        sb.append(", parameterValue=");
+        sb.append(this.d);
+        sb.append(", variantId=");
+        sb.append(this.e);
+        sb.append(", templateVersion=");
+        return x07.p(sb, this.f, "}");
     }
 }

@@ -4,7 +4,7 @@ import java.nio.BufferUnderflowException;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
 public abstract class s1f {
     public static int a(ByteBuffer byteBuffer) {
@@ -37,7 +37,7 @@ public abstract class s1f {
                 duplicate.limit(asReadOnlyBuffer.position());
                 ByteBuffer duplicate2 = asReadOnlyBuffer.duplicate();
                 duplicate2.limit(asReadOnlyBuffer.position() + a);
-                arrayList.add(new bw7(i, duplicate2));
+                arrayList.add(new cw7(i, duplicate2));
                 asReadOnlyBuffer.position(asReadOnlyBuffer.position() + a);
             } catch (BufferUnderflowException unused) {
             }

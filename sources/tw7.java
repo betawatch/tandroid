@@ -1,6 +1,213 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.os.Build;
+import android.util.Log;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.ListIterator;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public interface tw7 {
+public final class tw7 {
+    public final Runnable a;
+    public final xs b = new xs();
+    public vs4 c;
+    public final OnBackInvokedCallback d;
+    public OnBackInvokedDispatcher e;
+    public boolean f;
+    public boolean g;
+
+    public tw7(Runnable runnable) {
+        OnBackInvokedCallback a;
+        this.a = runnable;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 33) {
+            if (i >= 34) {
+                a = qw7.a.a(new mw7(this, (byte) 0), new mw7(this, (byte) 1), new nw7(this, (byte) 0), new nw7(this, (byte) 1));
+            } else {
+                a = ow7.a.a(new nw7(this, (byte) 2));
+            }
+            this.d = a;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v6 */
+    /* JADX WARN: Type inference failed for: r2v7 */
+    /* JADX WARN: Type inference failed for: r2v8, types: [java.lang.Object] */
+    public final void a() {
+        vs4 vs4Var;
+        vs4 vs4Var2 = this.c;
+        if (vs4Var2 == null) {
+            xs xsVar = this.b;
+            ListIterator listIterator = xsVar.listIterator(xsVar.c);
+            while (true) {
+                if (listIterator.hasPrevious()) {
+                    vs4Var = listIterator.previous();
+                    if (((vs4) vs4Var).a) {
+                        break;
+                    }
+                } else {
+                    vs4Var = 0;
+                    break;
+                }
+            }
+            vs4Var2 = vs4Var;
+        }
+        this.c = null;
+        if (vs4Var2 == null) {
+            this.a.run();
+            return;
+        }
+        dt4 dt4Var = vs4Var2.d;
+        if (dt4.K(3)) {
+            Log.d("FragmentManager", "handleOnBackPressed. PREDICTIVE_BACK = true fragment manager " + dt4Var);
+        }
+        vs4 vs4Var3 = dt4Var.j;
+        ArrayList arrayList = dt4Var.n;
+        dt4Var.i = true;
+        dt4Var.A(true);
+        int i = 0;
+        dt4Var.i = false;
+        if (dt4Var.h == null) {
+            if (vs4Var3.a) {
+                if (dt4.K(3)) {
+                    Log.d("FragmentManager", "Calling popBackStackImmediate via onBackPressed callback");
+                }
+                dt4Var.S();
+                return;
+            } else {
+                if (dt4.K(3)) {
+                    Log.d("FragmentManager", "Calling onBackPressed via onBackPressed callback");
+                }
+                dt4Var.g.a();
+                return;
+            }
+        }
+        if (!arrayList.isEmpty()) {
+            LinkedHashSet linkedHashSet = new LinkedHashSet(dt4.F(dt4Var.h));
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                if (obj != null) {
+                    rkc.c();
+                    return;
+                }
+                Iterator it = linkedHashSet.iterator();
+                if (it.hasNext()) {
+                    throw null;
+                }
+            }
+        }
+        ArrayList arrayList2 = dt4Var.h.a;
+        int size2 = arrayList2.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList2.get(i3);
+            i3++;
+            as4 as4Var = ((tt4) obj2).b;
+            if (as4Var != null) {
+                as4Var.y = false;
+            }
+        }
+        Iterator it2 = dt4Var.f(0, 1, new ArrayList(Collections.singletonList(dt4Var.h))).iterator();
+        while (it2.hasNext()) {
+            te3 te3Var = (te3) it2.next();
+            ArrayList arrayList3 = te3Var.c;
+            if (dt4.K(3)) {
+                Log.d("FragmentManager", "SpecialEffectsController: Completing Back ");
+            }
+            te3Var.d(arrayList3);
+            ArrayList arrayList4 = new ArrayList();
+            int size3 = arrayList3.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList3.get(i4);
+                i4++;
+                ((iua) obj3).getClass();
+                qn2.d(null, arrayList4);
+            }
+            List k = kn2.k(kn2.m(arrayList4));
+            int size4 = k.size();
+            for (int i5 = 0; i5 < size4; i5++) {
+                ((hua) k.get(i5)).a(te3Var.a);
+            }
+            int size5 = arrayList3.size();
+            for (int i6 = 0; i6 < size5; i6++) {
+                ((iua) arrayList3.get(i6)).getClass();
+            }
+            List k2 = kn2.k(arrayList3);
+            if (k2.size() > 0) {
+                ((iua) k2.get(0)).getClass();
+                throw null;
+            }
+        }
+        ArrayList arrayList5 = dt4Var.h.a;
+        int size6 = arrayList5.size();
+        while (i < size6) {
+            Object obj4 = arrayList5.get(i);
+            i++;
+            as4 as4Var2 = ((tt4) obj4).b;
+            if (as4Var2 != null && as4Var2.W == null) {
+                dt4Var.g(as4Var2).j();
+            }
+        }
+        dt4Var.h = null;
+        dt4Var.h0();
+        if (dt4.K(3)) {
+            Log.d("FragmentManager", "Op is being set to null");
+            Log.d("FragmentManager", "OnBackPressedCallback enabled=" + vs4Var3.a + " for  FragmentManager " + dt4Var);
+        }
+    }
+
+    public final void b(boolean z) {
+        OnBackInvokedCallback onBackInvokedCallback;
+        OnBackInvokedDispatcher onBackInvokedDispatcher = this.e;
+        if (onBackInvokedDispatcher == null || (onBackInvokedCallback = this.d) == null) {
+            return;
+        }
+        boolean z2 = this.f;
+        ow7 ow7Var = ow7.a;
+        if (z) {
+            if (z2) {
+                return;
+            }
+            ow7Var.b(onBackInvokedDispatcher, 0, onBackInvokedCallback);
+            this.f = true;
+            return;
+        }
+        if (z2) {
+            ow7Var.c(onBackInvokedDispatcher, onBackInvokedCallback);
+            this.f = false;
+        }
+    }
+
+    public final void c() {
+        boolean z = this.g;
+        boolean z2 = false;
+        xs xsVar = this.b;
+        if (xsVar == null || !xsVar.isEmpty()) {
+            Iterator it = xsVar.iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    break;
+                } else if (((vs4) it.next()).a) {
+                    z2 = true;
+                    break;
+                }
+            }
+        }
+        this.g = z2;
+        if (z2 == z || Build.VERSION.SDK_INT < 33) {
+            return;
+        }
+        b(z2);
+    }
 }

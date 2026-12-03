@@ -25,7 +25,7 @@ public abstract class eud extends rkd {
         } catch (IllegalAccessException e2) {
             e = e2;
             str = "Couldn't use Java reflection to implement protocol message reflection.";
-            qkc.f(str, e);
+            rkc.f(str, e);
             return null;
         } catch (InvocationTargetException e3) {
             e = e3.getCause();
@@ -36,7 +36,7 @@ public abstract class eud extends rkd {
                 throw ((Error) e);
             }
             str = "Unexpected exception thrown by generated accessor method.";
-            qkc.f(str, e);
+            rkc.f(str, e);
             return null;
         }
     }
@@ -52,7 +52,7 @@ public abstract class eud extends rkd {
                 Class.forName(cls.getName(), true, cls.getClassLoader());
                 eudVar = zzjr.get(cls);
             } catch (ClassNotFoundException e) {
-                xt3.f("Class initialization cannot fail.", e);
+                yt3.f("Class initialization cannot fail.", e);
                 return null;
             }
         }

@@ -1,37 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes2.dex */
-public final class fv5 {
-    public final int a;
-    public final int b;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes.dex */
+public final class fv5 implements e16 {
+    public static final fv5 a = new fv5();
+    public static final vr8 b = new vr8("kotlin.Int", ur8.d);
 
-    public fv5(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override // e16
+    public final void b(a40 a40Var, Object obj) {
+        a40Var.d(((Number) obj).intValue());
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && fv5.class == obj.getClass()) {
-            fv5 fv5Var = (fv5) obj;
-            if (this.a == fv5Var.a && this.b == fv5Var.b) {
-                return true;
-            }
-        }
-        return false;
+    @Override // e16
+    public final Object c(prf prfVar) {
+        return Integer.valueOf(prfVar.c());
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return cn9.l(sb, this.b, ")");
+    @Override // e16
+    public final bea d() {
+        return b;
     }
 }

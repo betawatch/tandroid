@@ -1,51 +1,82 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.ActionBar.a;
+import android.content.res.Resources;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.appcompat.widget.SearchView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
-/* loaded from: classes3.dex */
-public final class hx0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ ux0 f;
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* loaded from: classes2.dex */
+public final class hx0 implements View.OnLayoutChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public hx0(ux0 ux0Var, boolean z, float f, float f2, float f3, float f4) {
-        this.f = ux0Var;
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    public /* synthetic */ hx0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        ux0 ux0Var = this.f;
-        mx0 mx0Var = ux0Var.E;
-        rx0 rx0Var = ux0Var.Y;
-        lx0 lx0Var = ux0Var.x;
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        ux0Var.i0 = floatValue;
-        if (!this.a) {
-            floatValue = 1.0f - floatValue;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        byte b = this.a;
+        Object[] objArr = 0;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                view.removeOnLayoutChangeListener(this);
+                vx0 vx0Var = (vx0) obj;
+                wq0 wq0Var = vx0Var.o0;
+                mx0 mx0Var = vx0Var.x;
+                mx0Var.setSwipeOffsetY(mx0Var.getHeight());
+                vx0Var.f.setAlpha(1.0f);
+                if (vx0Var.I0 != Float.MAX_VALUE) {
+                    mx0Var.setSwipeOffsetAnimationDisallowed(true);
+                    mx0Var.setOffsetY(vx0Var.I0);
+                    mx0Var.setSwipeOffsetAnimationDisallowed(false);
+                }
+                vx0Var.E.l(true, true);
+                co coVar = new co((int[]) null);
+                coVar.d();
+                if (vx0Var.H0 || vx0Var.p()) {
+                    mx0Var.e(mx0Var.getTopActionBarOffsetY() + (-mx0Var.getOffsetY()), false, new ts0(coVar, (byte) 5));
+                } else {
+                    nva nvaVar = new nva((Object) mx0Var, (on4) r32.c0, 0.0f);
+                    ova ovaVar = new ova(0.0f);
+                    ovaVar.a(0.75f);
+                    ovaVar.b(500.0f);
+                    nvaVar.m = ovaVar;
+                    nvaVar.a(new gx0(coVar, objArr == true ? 1 : 0));
+                    nvaVar.h();
+                }
+                mx0Var.L = true;
+                if (vx0Var.f0 && wq0Var != null) {
+                    wq0Var.setAlpha(0.0f);
+                    wq0Var.animate().alpha(1.0f).setDuration(220L).start();
+                    break;
+                }
+                break;
+            case 1:
+                ((f51) obj).m0();
+                break;
+            default:
+                SearchView searchView = (SearchView) obj;
+                SearchView.SearchAutoComplete searchAutoComplete = searchView.G;
+                View view2 = searchView.O;
+                if (view2.getWidth() > 1) {
+                    Resources resources = searchView.getContext().getResources();
+                    int paddingLeft = searchView.I.getPaddingLeft();
+                    Rect rect = new Rect();
+                    boolean a = hpc.a(searchView);
+                    int dimensionPixelSize = searchView.g0 ? resources.getDimensionPixelSize(R.dimen.abc_dropdownitem_icon_width) + resources.getDimensionPixelSize(R.dimen.abc_dropdownitem_text_padding_left) : 0;
+                    searchAutoComplete.getDropDownBackground().getPadding(rect);
+                    int i9 = rect.left;
+                    searchAutoComplete.setDropDownHorizontalOffset(a ? -i9 : paddingLeft - (i9 + dimensionPixelSize));
+                    searchAutoComplete.setDropDownWidth((((view2.getWidth() + rect.left) + rect.right) + dimensionPixelSize) - paddingLeft);
+                    break;
+                }
+                break;
         }
-        ux0Var.h0 = floatValue;
-        rx0Var.setAlpha(1.0f - floatValue);
-        rx0Var.setTranslationY((-a.getCurrentActionBarHeight()) * ux0Var.h0);
-        float f = this.b;
-        float f2 = ux0Var.i0;
-        float f3 = this.c;
-        lx0Var.setTranslationY(ol.S1(f, f3, f2));
-        lx0Var.setTranslationX(ol.S1(this.d, 0.0f, ux0Var.i0));
-        ux0Var.n0.setTranslationX(ol.S1(this.e, 0.0f, ux0Var.i0));
-        ux0Var.o0.setAlpha(ux0Var.h0);
-        ux0Var.f.invalidate();
-        mx0Var.setViewPortHeightOffset(lx0Var.getTranslationY() - f3);
-        mx0Var.l(false, false);
-        ux0Var.H();
     }
 }

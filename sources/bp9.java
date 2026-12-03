@@ -7,9 +7,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class bp9 implements zr7 {
+public final class bp9 implements as7 {
     public int E;
     public volatile String F;
     public String G;
@@ -47,11 +47,11 @@ public final class bp9 implements zr7 {
             return;
         }
         this.F = str;
-        ds7 f = ds7.f(this.a);
-        f.a(this, ds7.U1);
-        f.a(this, ds7.V1);
-        f.a(this, ds7.W1);
-        pe4.H(this.a).j0(false, this.c ? 33554432 : this.d ? ConnectionsManager.FileTypeAudio : this.e ? 67108864 : 16777216, this.F, (this.c || this.d || this.e) ? false : true);
+        es7 f = es7.f(this.a);
+        f.a(this, es7.U1);
+        f.a(this, es7.V1);
+        f.a(this, es7.W1);
+        qe4.H(this.a).j0(false, this.c ? 33554432 : this.d ? ConnectionsManager.FileTypeAudio : this.e ? 67108864 : 16777216, this.F, (this.c || this.d || this.e) ? false : true);
     }
 
     public final void b() {
@@ -61,7 +61,7 @@ public final class bp9 implements zr7 {
         this.x = true;
         try {
             if (this.F != null) {
-                pe4.H(this.a).b(this.F, false);
+                qe4.H(this.a).b(this.F, false);
             }
         } catch (Throwable unused) {
         }
@@ -131,7 +131,7 @@ public final class bp9 implements zr7 {
                 tL_messages_uploadMedia.media = tL_inputMediaUploadedPhoto;
             }
         }
-        this.E = ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_uploadMedia, new f55(this, (byte) 27));
+        this.E = ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_uploadMedia, new h55(this, (byte) 27));
     }
 
     public final void d() {
@@ -152,7 +152,7 @@ public final class bp9 implements zr7 {
             return;
         }
         if (this.e) {
-            Utilities.e.c(new yo9(this, (byte) 0));
+            Utilities.e.b(new yo9(this, (byte) 0));
             return;
         }
         if (this.d) {
@@ -169,10 +169,10 @@ public final class bp9 implements zr7 {
             }
         } catch (Exception unused) {
         }
-        Utilities.e.c(new yo9(this, b));
+        Utilities.e.b(new yo9(this, b));
     }
 
-    @Override // zr7
+    @Override // as7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         TLRPC.InputFile inputFile;
         if (i2 != this.a || this.x || this.y) {
@@ -182,13 +182,13 @@ public final class bp9 implements zr7 {
         if (this.F == null || !this.F.equals(str)) {
             return;
         }
-        if (i == ds7.U1) {
+        if (i == es7.U1) {
             TLRPC.InputFile inputFile2 = (TLRPC.InputFile) objArr[1];
             if (this.e && !this.I && !TextUtils.isEmpty(this.G)) {
                 this.H = inputFile2;
                 this.I = true;
                 this.F = this.G;
-                pe4.H(this.a).j0(false, 16777216, this.F, true);
+                qe4.H(this.a).j0(false, 16777216, this.F, true);
                 return;
             }
             if (this.e && this.I) {
@@ -199,7 +199,7 @@ public final class bp9 implements zr7 {
                 return;
             }
         }
-        if (i == ds7.V1) {
+        if (i == es7.V1) {
             if (this.e && this.I && (inputFile = this.H) != null) {
                 c(inputFile, null);
                 return;
@@ -209,7 +209,7 @@ public final class bp9 implements zr7 {
             this.s.a();
             return;
         }
-        if (i == ds7.W1) {
+        if (i == es7.W1) {
             long longValue = ((Long) objArr[1]).longValue();
             long longValue2 = ((Long) objArr[2]).longValue();
             ap9 ap9Var = this.s;
@@ -221,10 +221,10 @@ public final class bp9 implements zr7 {
     }
 
     public final void e() {
-        ds7 f = ds7.f(this.a);
-        f.n(this, ds7.U1);
-        f.n(this, ds7.V1);
-        f.n(this, ds7.W1);
+        es7 f = es7.f(this.a);
+        f.n(this, es7.U1);
+        f.n(this, es7.V1);
+        f.n(this, es7.W1);
     }
 
     public bp9(int i, String str, TLRPC.Document document, jn9 jn9Var) {

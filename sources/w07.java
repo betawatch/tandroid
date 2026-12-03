@@ -1,6 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+import android.content.Context;
+import android.os.Bundle;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes.dex */
-public final class w07 extends z07 {
+public final class w07 {
+    public static final Object c = new Object();
+    public static final HashMap d = new HashMap();
+    public final w17 a;
+    public s07 b;
+
+    public w07(Context context, String str, jl8 jl8Var, te9 te9Var, te9 te9Var2, te9 te9Var3, jqf jqfVar, Bundle bundle, Bundle bundle2, wk0 wk0Var) {
+        synchronized (c) {
+            HashMap hashMap = d;
+            if (hashMap.containsKey(str)) {
+                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
+            }
+            hashMap.put(str, this);
+        }
+        this.a = new w17(this, context, str, jl8Var, te9Var, te9Var2, te9Var3, jqfVar, bundle, bundle2, wk0Var);
+    }
 }

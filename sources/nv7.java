@@ -1,410 +1,147 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageInfo;
-import android.net.Uri;
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Locale;
-import java.util.regex.Pattern;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import android.text.SpannableStringBuilder;
+import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.RadioButton;
-import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.PasskeysActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nv7 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final /* synthetic */ class nv7 implements qic {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ stb d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ TLObject f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ nv7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ nv7(Context context, int i, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer, TL_stars.TL_payments_starGiftOnchainOfferTx tL_payments_starGiftOnchainOfferTx, l65 l65Var, stb stbVar, c41 c41Var) {
+        this.b = context;
+        this.c = i;
+        this.e = tL_messageActionStarGiftOnchainOffer;
+        this.f = tL_payments_starGiftOnchainOfferTx;
+        this.g = l65Var;
+        this.d = stbVar;
+        this.h = c41Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x01b6  */
-    @Override // android.view.View.OnClickListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onClick(View view) {
-        int b;
-        vkb vkbVar;
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption;
-        pic picVar;
+    @Override // qic
+    public final void a(Object obj) {
+        byte b;
+        String a0;
+        String M0;
         byte b2 = this.a;
-        cj0 cj0Var = null;
-        int i = 0;
-        final byte b3 = 1;
-        Object obj = this.b;
+        Object obj2 = this.h;
+        Object obj3 = this.g;
+        TLObject tLObject = this.f;
+        Object obj4 = this.e;
         switch (b2) {
             case 0:
-                ((tqb) obj).setChecked(!r10.e.h);
-                break;
-            case 1:
-                ((iz7) obj).onBackPressed();
-                break;
-            case 2:
-                ((da5) obj).run();
-                break;
-            case 3:
-                Pattern pattern = qj.a;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder((Context) obj);
-                alertDialog$Builder.a.S = of6.M0(2131750545, null);
-                alertDialog$Builder.a.U = of6.M0(2131750544, null);
-                alertDialog$Builder.j(of6.M0(2131751998, null), null);
-                alertDialog$Builder.a.show();
-                break;
-            case 4:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                byte b4 = passcodeActivity.y;
-                if (b4 != 1) {
-                    if (b4 == 2) {
-                        passcodeActivity.u0();
-                        break;
-                    }
-                } else if (!passcodeActivity.F) {
-                    passcodeActivity.v0();
-                    break;
-                } else {
-                    passcodeActivity.u0();
-                    break;
-                }
-                break;
-            case 5:
-                q38 q38Var = (q38) obj;
-                if (!q38Var.a.getAnimatedDrawable().l0) {
-                    q38Var.a.getAnimatedDrawable().J(0, false, false);
-                    q38Var.a.d();
-                    break;
-                }
-                break;
-            case 6:
-                ((PasskeysActivity) obj).e0(view);
-                break;
-            case 7:
-                w58 w58Var = (w58) obj;
-                if (!w58Var.K) {
-                    int i2 = w58Var.N;
-                    if ((i2 != 4 || w58Var.M != 2) && i2 != 0) {
-                        w58Var.s();
-                        break;
-                    } else {
-                        try {
-                            PackageInfo packageInfo = a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0);
-                            Locale locale = Locale.US;
-                            String str = packageInfo.versionName + " (" + packageInfo.versionCode + ")";
-                            Intent intent = new Intent("android.intent.action.SENDTO");
-                            intent.setData(Uri.parse("mailto:"));
-                            intent.putExtra("android.intent.extra.EMAIL", new String[]{"sms@telegram.org"});
-                            intent.putExtra("android.intent.extra.SUBJECT", "Android registration/login issue " + str + " " + w58Var.a);
-                            intent.putExtra("android.intent.extra.TEXT", "Phone: " + w58Var.a + "\nApp version: " + str + "\nOS version: SDK " + Build.VERSION.SDK_INT + "\nDevice Name: " + Build.MANUFACTURER + Build.MODEL + "\nLocale: " + Locale.getDefault() + "\nError: " + w58Var.L);
-                            w58Var.getContext().startActivity(Intent.createChooser(intent, "Send email..."));
-                            break;
-                        } catch (Exception unused) {
-                            qj.r0(w58Var.R, null, of6.M0(2131747917, null), null);
-                            return;
-                        }
-                    }
-                }
-                break;
-            case 8:
-                ((gib) obj).S();
-                break;
-            case 9:
-                ((vb8) obj).dismiss();
-                break;
-            case 10:
-                vc8 vc8Var = (vc8) obj;
-                bw1 bw1Var = vc8Var.I;
-                if (bw1Var != null && bw1Var.W7()) {
-                    qj.J(vc8Var.getParentActivity(), bw1Var.a(), new rc8(vc8Var, (byte) 3));
-                    break;
-                } else {
-                    vc8Var.a0(vc8Var.b, vc8Var.c, true, 0);
-                    vc8Var.finishFragment();
-                    break;
-                }
-            case 11:
-                kd8 kd8Var = (kd8) obj;
-                kd8Var.d = kd8Var.e[((Integer) ((RadioButton) view).getTag()).intValue()];
-                kd8Var.b(true);
-                kd8Var.c.onClick(kd8Var);
-                break;
-            case 12:
-                kd8 kd8Var2 = (kd8) view;
-                int intValue = ((Integer) kd8Var2.getTag()).intValue();
-                be8 be8Var = (be8) ((p30) obj).e;
-                if (intValue == be8Var.E) {
-                    be8Var.O = kd8Var2.getCurrentColor();
-                } else {
-                    be8Var.P = kd8Var2.getCurrentColor();
-                }
-                li4 li4Var = be8Var.m0;
-                if (li4Var != null) {
-                    li4Var.b(false, false, false);
-                }
-                be8Var.d();
-                break;
-            case 13:
-                je8 je8Var = (je8) obj;
-                bw1 bw1Var2 = je8Var.V;
-                if (bw1Var2 != null && bw1Var2.W7()) {
-                    qj.J(je8Var.getParentActivity(), bw1Var2.a(), new ce8(je8Var, b3));
-                    break;
-                } else {
-                    je8Var.j0(0, true);
-                    break;
-                }
-                break;
-            case 14:
-                me8 me8Var = (me8) obj;
-                le8 le8Var = me8Var.d;
-                if (le8Var != null) {
-                    ((vc8) ((p30) ((h48) le8Var).b).e).Z(me8Var.b[((Integer) view.getTag()).intValue()]);
-                    break;
-                }
-                break;
-            case 15:
-                vh8 vh8Var = (vh8) obj;
-                if (vh8Var != null) {
-                    vh8Var.z(0, ol.M(64.0f), false);
-                    break;
-                }
-                break;
-            case 16:
-                Object tag = ((View) view.getParent()).getTag();
-                PhotoViewer photoViewer = (PhotoViewer) ((p30) obj).e;
-                int indexOf = photoViewer.g7.indexOf(tag);
-                gi8 gi8Var = photoViewer.d;
-                if (indexOf < 0) {
-                    int R = gi8Var.R(tag);
-                    if (R >= 0) {
-                        photoViewer.q1.s(R);
-                        if (R == 0) {
-                            photoViewer.q1.g(0);
-                        }
-                        photoViewer.O2();
-                        break;
-                    }
-                } else {
-                    int D = gi8Var.D(indexOf, photoViewer.l0());
-                    boolean w = photoViewer.d.w(indexOf);
-                    if (indexOf == photoViewer.O4) {
-                        photoViewer.O0.b(w, true);
-                    }
-                    if (D >= 0) {
-                        photoViewer.q1.s(D);
-                        if (D == 0) {
-                            photoViewer.q1.g(0);
-                        }
-                    }
-                    photoViewer.O2();
-                    break;
-                }
-                break;
-            case 17:
-                view.getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse(((ri8) obj).a.E.url)));
-                break;
-            case 18:
-                ((dj8) obj).s.getSwipeBack().b(true);
-                break;
-            case 19:
-                ((ho1) obj).run();
-                break;
-            case 20:
-                bn8 bn8Var = (bn8) obj;
-                boolean[] zArr = bn8Var.x;
-                CharSequence[] charSequenceArr = bn8Var.w;
-                if (view.getTag() == null) {
-                    view.setTag(1);
-                    en8 en8Var = (en8) view.getParent();
-                    od9 H = bn8Var.c.H(en8Var);
-                    if (H != null && (b = H.b()) != -1) {
-                        int i3 = b - bn8Var.o0;
-                        if (bn8Var.J && i3 < bn8Var.y) {
-                            int i4 = -bn8Var.P;
-                            bn8Var.P = i4;
-                            ol.B3(i4, en8Var, null);
-                            vx0.E.a();
-                            break;
-                        } else {
-                            bn8Var.b.s(b);
-                            int i5 = i3 + 1;
-                            System.arraycopy(charSequenceArr, i5, charSequenceArr, i3, (charSequenceArr.length - 1) - i3);
-                            System.arraycopy(zArr, i5, zArr, i3, (zArr.length - 1) - i3);
-                            charSequenceArr[charSequenceArr.length - 1] = null;
-                            zArr[zArr.length - 1] = false;
-                            int i6 = bn8Var.E - 1;
-                            bn8Var.E = i6;
-                            if (bn8Var.r != null) {
-                                int[] iArr = new int[i6];
-                                while (i < i6) {
-                                    iArr[i] = bn8Var.r[i >= i3 ? i + 1 : i];
-                                    i++;
-                                }
-                                bn8Var.r = iArr;
-                            }
-                            if (bn8Var.E == charSequenceArr.length - 1) {
-                                bn8Var.b.i((bn8Var.o0 + charSequenceArr.length) - 1);
-                            }
-                            od9 L = bn8Var.c.L(b - 1);
-                            EditTextBoldCursor textView = en8Var.getTextView();
-                            if (L != null) {
-                                View view2 = L.a;
-                                if (view2 instanceof en8) {
-                                    ((en8) view2).getTextView().requestFocus();
-                                    textView.clearFocus();
-                                    bn8Var.k0();
-                                    bn8Var.v0();
-                                    vkbVar = bn8Var.R;
-                                    if (vkbVar != null) {
-                                        vkbVar.f();
-                                        bn8Var.R.setDelegate(null);
-                                    }
-                                    bn8Var.b.g(bn8Var.q0);
-                                    break;
-                                }
-                            }
-                            if (textView.isFocused()) {
-                                ol.u1(textView);
-                                bn8Var.m0(true);
-                            } else if (bn8Var.C0) {
-                                bn8Var.m0(true);
-                            }
-                            textView.clearFocus();
-                            bn8Var.k0();
-                            bn8Var.v0();
-                            vkbVar = bn8Var.R;
-                            if (vkbVar != null) {
-                            }
-                            bn8Var.b.g(bn8Var.q0);
-                        }
-                    }
-                }
-                break;
-            case 21:
-                ((on8) obj).b(true);
-                break;
-            case 22:
-                ((on8) ((yn0) obj).c).b(true);
-                break;
-            case 23:
-                vn8 vn8Var = (vn8) ((yn8) obj);
-                ao8 ao8Var = vn8Var.e.s;
-                zn8 zn8Var = (zn8) vn8Var.getTag(R.id.object_tag);
-                if (zn8Var.b.size() > 15) {
-                    boolean z = zn8Var.e;
-                    zn8Var.e = !z;
-                    if (!z) {
-                        zn8Var.f = 10;
-                    }
-                    ao8Var.y0(vn8Var);
-                    ao8Var.i1.X(true);
-                    break;
-                }
-                break;
-            case 24:
-                PremiumPreviewFragment.u0();
-                PremiumPreviewFragment.o0(((pq8) obj).k2, null, "profile", null);
-                break;
-            case 25:
-                PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) obj;
-                zq8 zq8Var = (zq8) premiumPreviewFragment.d.get(premiumPreviewFragment.e);
-                zq8 zq8Var2 = premiumPreviewFragment.f;
-                if (zq8Var2 != null && (tL_premiumSubscriptionOption = zq8Var2.a) != null && tL_premiumSubscriptionOption.transaction != null) {
-                    String str2 = aj0.h().f;
-                    if (TextUtils.isEmpty(str2)) {
-                        nf6.i("Old SKU purchase information(token/id) or original external transaction id must be provided.");
-                        break;
-                    } else {
-                        cj0Var = new cj0();
-                        cj0Var.b = str2;
-                        cj0Var.a = (byte) 5;
-                    }
-                }
-                PremiumPreviewFragment.o0(premiumPreviewFragment, zq8Var, "settings", cj0Var);
-                break;
-            case 26:
-                final cr8 cr8Var = (cr8) obj;
-                n8 n8Var = cr8Var.H2;
-                if (!n8Var.a.R) {
-                    n8Var.b(true);
-                    String str3 = cr8Var.I2;
-                    final Object[] objArr = null == true ? 1 : 0;
-                    pic picVar2 = new pic() { // from class: br8
-                        @Override // pic
-                        public final void a(Object obj2) {
-                            byte b5 = objArr;
-                            cr8 cr8Var2 = cr8Var;
-                            byte b6 = 0;
-                            switch (b5) {
-                                case 0:
-                                    cr8Var2.H2.b(false);
-                                    cr8Var2.dismiss();
-                                    ol.e3(new ar8(cr8Var2, (byte) 1), 200L);
-                                    break;
-                                default:
-                                    cr8Var2.H2.b(false);
-                                    vn0.c((TLRPC.TL_error) obj2, (FrameLayout) cr8Var2.b, cr8Var2.H0, new ar8(cr8Var2, b6));
-                                    break;
-                            }
-                        }
-                    };
-                    pic picVar3 = new pic() { // from class: br8
-                        @Override // pic
-                        public final void a(Object obj2) {
-                            byte b5 = b3;
-                            cr8 cr8Var2 = cr8Var;
-                            byte b6 = 0;
-                            switch (b5) {
-                                case 0:
-                                    cr8Var2.H2.b(false);
-                                    cr8Var2.dismiss();
-                                    ol.e3(new ar8(cr8Var2, (byte) 1), 200L);
-                                    break;
-                                default:
-                                    cr8Var2.H2.b(false);
-                                    vn0.c((TLRPC.TL_error) obj2, (FrameLayout) cr8Var2.b, cr8Var2.H0, new ar8(cr8Var2, b6));
-                                    break;
-                            }
-                        }
-                    };
-                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(xgc.t0);
-                    TLRPC.TL_payments_applyGiftCode tL_payments_applyGiftCode = new TLRPC.TL_payments_applyGiftCode();
-                    tL_payments_applyGiftCode.slug = str3;
-                    connectionsManager.sendRequest(tL_payments_applyGiftCode, new eo0(picVar3, picVar2, null == true ? 1 : 0), 2);
-                    break;
-                }
-                break;
-            case 27:
-                ((fr8) obj).dismiss();
-                break;
-            case 28:
-                or8 or8Var = ((nr8) obj).y;
-                if (or8Var.r && (picVar = or8Var.f) != null) {
-                    picVar.a(5);
-                    break;
-                }
+                String str = (String) obj;
+                qd qdVar = new qd(3, null, this.b);
+                qdVar.q(200L);
+                TLRPC.TL_messages_checkUrlAuthMatchCode tL_messages_checkUrlAuthMatchCode = new TLRPC.TL_messages_checkUrlAuthMatchCode();
+                ((String[]) obj4)[0] = str;
+                tL_messages_checkUrlAuthMatchCode.match_code = str;
+                tL_messages_checkUrlAuthMatchCode.url = ((TLRPC.TL_messages_requestUrlAuth) tLObject).url;
+                ConnectionsManager.getInstance(this.c).sendRequestTyped(tL_messages_checkUrlAuthMatchCode, new qc((byte) 0), new mv0(qdVar, (q75) obj3, (String) obj2, this.d, (byte) 14));
                 break;
             default:
-                PrivacyControlActivity privacyControlActivity = ((ts8) obj).d;
-                privacyControlActivity.showDialog(new cq8((e) privacyControlActivity, 27, false));
+                final TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj4;
+                TL_stars.TL_payments_starGiftOnchainOfferTx tL_payments_starGiftOnchainOfferTx = (TL_stars.TL_payments_starGiftOnchainOfferTx) tLObject;
+                final l65 l65Var = (l65) obj3;
+                final c41 c41Var = (c41) obj2;
+                final long longValue = ((Long) obj).longValue();
+                long j = tL_payments_starGiftOnchainOfferTx.fine;
+                if (j <= 0) {
+                    j = 0;
+                }
+                long max = Math.max(0L, tL_messageActionStarGiftOnchainOffer.amount - j);
+                if (j > 0) {
+                    b = 0;
+                    a0 = qf6.a0(null, null, 2131749503, gy7.l(j), gy7.l(max));
+                } else {
+                    b = 0;
+                    a0 = qf6.a0(null, null, 2131749501, gy7.l(max));
+                }
+                SpannableStringBuilder U2 = pl.U2(a0);
+                if (j > 0) {
+                    String l = gy7.l(j);
+                    Object[] objArr = new Object[1];
+                    objArr[b] = l;
+                    M0 = qf6.a0(null, null, 2131749502, objArr);
+                } else {
+                    M0 = qf6.M0(2131749505, null);
+                }
+                TL_wallet.walletOnchainGiftActionOfferCancel walletonchaingiftactionoffercancel = new TL_wallet.walletOnchainGiftActionOfferCancel();
+                walletonchaingiftactionoffercancel.offer_address = tL_messageActionStarGiftOnchainOffer.offer_address;
+                int i = walletonchaingiftactionoffercancel.flags;
+                walletonchaingiftactionoffercancel.flags = i | 2;
+                walletonchaingiftactionoffercancel.price = tL_messageActionStarGiftOnchainOffer.amount;
+                walletonchaingiftactionoffercancel.refund_amount = max;
+                long j2 = tL_payments_starGiftOnchainOfferTx.fine;
+                if (j2 > 0) {
+                    walletonchaingiftactionoffercancel.flags = i | 6;
+                    walletonchaingiftactionoffercancel.fine = j2;
+                }
+                TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
+                l65Var.h = walletonchaingiftactionoffercancel;
+                l65Var.i = starGift;
+                final long j3 = tL_messageActionStarGiftOnchainOffer.offer_id;
+                final boolean[] zArr = new boolean[1];
+                tx7.j(j3, Long.MAX_VALUE);
+                final stb stbVar = this.d;
+                final Context context = this.b;
+                byte b3 = b;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(b3, stbVar, context);
+                nx7 nx7Var = new nx7(zArr, j3, b3);
+                qd qdVar2 = alertDialog$Builder.a;
+                qdVar2.setOnDismissListener(nx7Var);
+                qdVar2.S = qf6.M0(2131749499, null);
+                qdVar2.U = U2;
+                alertDialog$Builder.g(qf6.M0(2131752562, null), null);
+                final int i2 = this.c;
+                alertDialog$Builder.j(M0, new nd() { // from class: ox7
+                    @Override // nd
+                    public final void n(qd qdVar3, int i3) {
+                        l65 l65Var2 = l65Var;
+                        long j4 = l65Var2.b + longValue;
+                        Context context2 = context;
+                        int i4 = i2;
+                        stb stbVar2 = stbVar;
+                        if (kx7.T0(context2, i4, stbVar2, j4, 2131749568)) {
+                            k11 g = qdVar3.g(i3, true, true);
+                            g.d();
+                            vh7 vh7Var = new vh7(new boolean[1], g, qdVar3, (byte) 20);
+                            zArr[0] = true;
+                            HashSet hashSet = tx7.b;
+                            long j5 = j3;
+                            hashSet.add(Long.valueOf(j5));
+                            tx7.j(j5, 300000L);
+                            c.D(i4).s0(l65Var2, new fh1(j5, vh7Var, context2, i4, stbVar2, c41Var), new oac((Object) vh7Var, j5, (TLObject) tL_messageActionStarGiftOnchainOffer, (byte) 5), new wt(j5, vh7Var, (byte) 22));
+                        }
+                    }
+                });
+                alertDialog$Builder.o();
                 break;
         }
+    }
+
+    public /* synthetic */ nv7(Context context, String[] strArr, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, int i, q75 q75Var, String str, stb stbVar) {
+        this.b = context;
+        this.e = strArr;
+        this.f = tL_messages_requestUrlAuth;
+        this.c = i;
+        this.g = q75Var;
+        this.h = str;
+        this.d = stbVar;
     }
 }
