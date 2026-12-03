@@ -20,7 +20,7 @@ import org.telegram.ui.Components.Premium.LimitPreviewView;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class jp0 extends x45 implements as7 {
     public final long S;
@@ -184,7 +184,7 @@ public final class jp0 extends x45 implements as7 {
         this.d0.clear();
         this.d0.add(new ip0(14, false));
         if (this.U != null) {
-            this.d0.add(new ip0(16, qf6.M0(2131744536, null)));
+            this.d0.add(new ip0(16, qf6.M0(2131744535, null)));
             this.d0.add(new ip0(0, false));
             this.d0.add(new ip0(2, false));
             if (this.U.prepaid_giveaways.size() > 0) {

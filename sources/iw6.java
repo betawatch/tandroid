@@ -73,7 +73,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final class iw6 extends pg0 {
     public static final Pattern U1 = Pattern.compile("\\*\\*(.+?)\\*\\*");
@@ -1533,7 +1533,7 @@ public final class iw6 extends pg0 {
         linearLayout.addView(mc9Var, sye.k(0.0f, 10.0f, 0.0f, 0.0f, -1, -2));
         pabVar.g(qf6.M0(2131751998, null), new cqa((byte) 12));
         if (eVar2 != null) {
-            pabVar.j(qf6.M0(2131745208, null), new xoa(pabVar, (byte) 15));
+            pabVar.j(qf6.M0(2131745207, null), new xoa(pabVar, (byte) 15));
         }
         eVar.showDialog(qdVar);
     }
@@ -9117,7 +9117,7 @@ public final class iw6 extends pg0 {
                 if (mhc.B(user)) {
                     M02 = qf6.M0(2131745978, null);
                 } else if (mhc.D(user)) {
-                    M02 = qf6.M0(2131745614, null);
+                    M02 = qf6.M0(2131745613, null);
                 } else {
                     m = jx2.m(0, user.first_name, user.last_name);
                     TLRPC.UserProfilePhoto userProfilePhoto2 = user.photo;

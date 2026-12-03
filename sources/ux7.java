@@ -6,7 +6,7 @@ import java.io.Serializable;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ux7 implements jic {
     public final /* synthetic */ byte a = 1;
@@ -54,15 +54,15 @@ public final /* synthetic */ class ux7 implements jic {
                 stb stbVar = this.f;
                 kx7 kx7Var = new kx7(context, i, tL_starGiftUnique, stbVar);
                 String M0 = qf6.M0(2131750215, null);
-                String l = gy7.l(j2);
+                String m = gy7.m(j2);
                 String str = this.g;
-                kx7Var.b1(pl.U2(qf6.a0(null, null, 2131749606, str, l)), M0);
+                kx7Var.b1(pl.U2(qf6.a0(null, null, 2131749606, str, m)), M0);
                 String M02 = qf6.M0(2131749488, null);
-                SpannableStringBuilder m = gy7.m(j2);
+                SpannableStringBuilder n = gy7.n(j2);
                 epb epbVar = kx7Var.U1;
-                epbVar.g(M02, m, null, null);
-                gy7.c(kx7Var, j2, gy7.g(tL_starGiftUnique), stbVar);
-                epbVar.g(qf6.M0(2131749493, null), gy7.j(l65Var.b), null, null);
+                epbVar.g(M02, n, null, null);
+                gy7.c(kx7Var, j2, gy7.h(tL_starGiftUnique), stbVar);
+                epbVar.g(qf6.M0(2131749493, null), gy7.k(l65Var.b), null, null);
                 kx7Var.Y0(qf6.M0(2131750215, null));
                 kx7Var.l2 = 2131749568;
                 kx7Var.Z0(l65Var);
@@ -86,15 +86,15 @@ public final /* synthetic */ class ux7 implements jic {
                 kx7 kx7Var2 = new kx7(context2, i2, tL_starGiftUnique2, stbVar2);
                 String M03 = qf6.M0(bool2.booleanValue() ? 2131749482 : 2131749469, null);
                 int i3 = bool2.booleanValue() ? 2131749481 : 2131749483;
-                String l2 = gy7.l(j3);
+                String m2 = gy7.m(j3);
                 String str2 = this.g;
-                kx7Var2.b1(pl.U2(qf6.a0(null, null, i3, str2, l2)), M03);
+                kx7Var2.b1(pl.U2(qf6.a0(null, null, i3, str2, m2)), M03);
                 String M04 = qf6.M0(2131749488, null);
-                SpannableStringBuilder m2 = gy7.m(j3);
+                SpannableStringBuilder n2 = gy7.n(j3);
                 epb epbVar2 = kx7Var2.U1;
-                epbVar2.g(M04, m2, null, null);
-                gy7.c(kx7Var2, j3, gy7.g(tL_starGiftUnique2), stbVar2);
-                epbVar2.g(qf6.M0(2131749493, null), gy7.j(l65Var2.b), null, null);
+                epbVar2.g(M04, n2, null, null);
+                gy7.c(kx7Var2, j3, gy7.h(tL_starGiftUnique2), stbVar2);
+                epbVar2.g(qf6.M0(2131749493, null), gy7.k(l65Var2.b), null, null);
                 gy7.b(kx7Var2, tL_starGiftUnique2);
                 kx7Var2.a1(qf6.M0(bool2.booleanValue() ? 2131749477 : 2131749480, null));
                 kx7Var2.Y0(qf6.M0(2131749484, null));

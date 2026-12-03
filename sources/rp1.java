@@ -19,7 +19,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rp1 implements nd, bc9, qz4 {
     public final /* synthetic */ byte a;
@@ -281,10 +281,10 @@ public final /* synthetic */ class rp1 implements nd, bc9, qz4 {
                         z = ((TLRPC.TL_messageMediaPoll) o1).poll.closed;
                         if (!z) {
                             if (messageObject3.C()) {
-                                I.b(R.drawable.msg_unvote, qf6.M0(2131743463, null), new kla(uoaVar, stbVar, currentAccount2, messageObject3), false);
+                                I.b(R.drawable.msg_unvote, qf6.M0(2131743462, null), new kla(uoaVar, stbVar, currentAccount2, messageObject3), false);
                             }
                             if (!u87.m3(messageObject3.k) && ((messageObject3.O3() && (!oe2.T(M0) || M0.megagroup)) || (oe2.T(M0) && !M0.megagroup && (M0.creator || ((tL_chatAdminRights = M0.admin_rights) != null && tL_chatAdminRights.edit_messages))))) {
-                                I.b(R.drawable.msg_pollstop, qf6.M0(messageObject3.c4() ? 2131744467 : 2131744472, null), new kla(uoaVar, stbVar, messageObject3, currentAccount2), false);
+                                I.b(R.drawable.msg_pollstop, qf6.M0(messageObject3.c4() ? 2131744466 : 2131744471, null), new kla(uoaVar, stbVar, messageObject3, currentAccount2), false);
                             }
                         }
                         I.c0();

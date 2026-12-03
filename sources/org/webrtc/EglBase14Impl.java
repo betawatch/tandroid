@@ -12,7 +12,7 @@ import android.view.Surface;
 import org.webrtc.EglBase14;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public class EglBase14Impl implements EglBase14 {
     private static final EglConnection EGL_NO_CONNECTION = new EglConnection(0);
@@ -21,7 +21,7 @@ public class EglBase14Impl implements EglBase14 {
     private EGLSurface eglSurface = EGL14.EGL_NO_SURFACE;
     private boolean detachSurfaceOnRelease = false;
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     public static class Context implements EglBase14.Context {
         private final EGLContext egl14Context;
 
@@ -249,7 +249,7 @@ public class EglBase14Impl implements EglBase14 {
         el4.i("No EGLSurface - can't swap buffers");
     }
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     public static class EglConnection implements EglBase14.EglConnection {
         private EGLSurface currentSurface;
         private final EGLConfig eglConfig;

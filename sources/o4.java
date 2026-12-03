@@ -20,7 +20,7 @@ import android.view.accessibility.AccessibilityNodeProvider;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.voip.FabBackgroundDrawable;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class o4 extends View {
     public boolean E;
@@ -95,7 +95,7 @@ public final class o4 extends View {
         textPaint.setColor(-1);
         String M0 = qf6.M0(2131754711, null);
         String M02 = qf6.M0(2131751560, null);
-        String M03 = qf6.M0(2131745763, null);
+        String M03 = qf6.M0(2131745762, null);
         int measureText = (int) textPaint.measureText(M0);
         Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
         this.e = new StaticLayout(M0, textPaint, measureText, alignment, 1.0f, 0.0f, false);

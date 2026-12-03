@@ -23,7 +23,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public abstract class h95 {
     public static final ArrayList a = new ArrayList();
@@ -63,7 +63,7 @@ public abstract class h95 {
         vo7Var.z0(wtb.v0(wtb.a7, stbVar));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        a(context, linearLayout, user, qf6.V(null, null, 2131742831, mhc.r(user)), stbVar);
+        a(context, linearLayout, user, qf6.V(null, null, 2131742830, mhc.r(user)), stbVar);
         LinearLayout i3 = ep9.i(context, 1);
         i3.setPadding(pl.M(20.0f), pl.M(16.0f), pl.M(20.0f), pl.M(16.0f));
         int M = pl.M(16.0f);
@@ -72,7 +72,7 @@ public abstract class h95 {
         qub M2 = uub.M(i4);
         i3.setBackground(b0);
         uub.j(i3, b0, M2, null, stbVar);
-        TextView v = t85.v(context, qf6.M0(equals ? 2131742625 : 2131742819, null), 14, stbVar);
+        TextView v = t85.v(context, qf6.M0(equals ? 2131742624 : 2131742818, null), 14, stbVar);
         v.setGravity(3);
         v.setTypeface(pl.o());
         uub.X(v, equals ? wtb.L6 : wtb.q7, stbVar);
@@ -81,7 +81,7 @@ public abstract class h95 {
             M0 = jSONObject.optString("text");
             i2 = 14;
         } else {
-            M0 = qf6.M0(2131742818, null);
+            M0 = qf6.M0(2131742817, null);
             i2 = 16;
         }
         TextView v2 = t85.v(context, M0, i2, stbVar);
@@ -98,7 +98,7 @@ public abstract class h95 {
         vo7Var.y0(uo7Var);
         LinearLayout i5 = ep9.i(context, 1);
         if (equals) {
-            TextView v3 = t85.v(context, qf6.M0(2131742644, null), 14, stbVar);
+            TextView v3 = t85.v(context, qf6.M0(2131742643, null), 14, stbVar);
             v3.setGravity(3);
             uub.X(v3, wtb.z6, stbVar);
             i5.addView(v3, sye.k(36.0f, 12.0f, 36.0f, 0.0f, -1, -2));
@@ -110,7 +110,7 @@ public abstract class h95 {
         b61Var.e();
         b61Var.setText(qf6.M0(2131752562, null));
         final b61 i6 = zzb.i(24, stbVar, context, true);
-        i6.setText(qf6.M0(2131742627, null));
+        i6.setText(qf6.M0(2131742626, null));
         linearLayout2.addView(b61Var, sye.m(1.0f, 0, 44, 0, 6, 0));
         linearLayout2.addView(i6, sye.m(1.0f, 0, 44, 6, 0, 0));
         i5.addView(linearLayout2);
@@ -171,7 +171,7 @@ public abstract class h95 {
                             Utilities.e.b(new yk0(n65Var.b(), str3, bArr3, jSONObject3, "bot" + user3.id, ConnectionsManager.getInstance(i8).getCurrentTime(), g95Var3, cVar2, (byte) 2));
                             return;
                         }
-                        c41.c0(qf6.M0(2131742501, null));
+                        c41.c0(qf6.M0(2131742500, null));
                         g95Var3.d = false;
                         if (!g95Var3.f) {
                             g95Var3.f = true;
@@ -196,7 +196,7 @@ public abstract class h95 {
         vo7Var.z0(wtb.v0(wtb.a7, stbVar));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        a(context, linearLayout, user, qf6.V(null, null, 2131742830, mhc.r(user)), stbVar);
+        a(context, linearLayout, user, qf6.V(null, null, 2131742829, mhc.r(user)), stbVar);
         lxc lxcVar = new lxc(context, R.drawable.wallet_card_info, 24);
         lxcVar.getCardHolderView().setMaxLines(2);
         lxcVar.getCardHolderView().setSingleLine(false);
@@ -207,13 +207,13 @@ public abstract class h95 {
         balanceView.setText(t85.j(j));
         lxcVar.getUsdBalanceView().setText(D.q(j, false));
         linearLayout.addView(lxcVar, sye.o(-1, -2));
-        LinearLayout F = t85.F(context, qf6.M0(2131742842, null), stbVar);
+        LinearLayout F = t85.F(context, qf6.M0(2131742841, null), stbVar);
         for (r85 r85Var : list) {
-            String M0 = qf6.M0((r85Var.b == null || r85Var.d != null) ? 2131742537 : 2131742788, null);
+            String M0 = qf6.M0((r85Var.b == null || r85Var.d != null) ? 2131742536 : 2131742787, null);
             Object[] objArr = new Object[1];
             objArr[c] = t85.C(r85Var.a);
             LinearLayout linearLayout2 = F;
-            linearLayout2.addView(t85.b(context, M0, qf6.V(null, null, 2131742532, objArr), t85.a(-r85Var.e), r85Var.d, stbVar), sye.o(-1, -2));
+            linearLayout2.addView(t85.b(context, M0, qf6.V(null, null, 2131742531, objArr), t85.a(-r85Var.e), r85Var.d, stbVar), sye.o(-1, -2));
             F = linearLayout2;
             c = 0;
         }
@@ -233,10 +233,10 @@ public abstract class h95 {
         b61 b61Var = new b61(stbVar, context, true);
         b61Var.setRoundRadius(24);
         b61Var.e();
-        b61Var.setText(qf6.M0(2131742778, null));
+        b61Var.setText(qf6.M0(2131742777, null));
         linearLayout4.addView(b61Var, sye.m(1.0f, 0, 44, 0, 6, 0));
         final b61 i3 = zzb.i(24, stbVar, context, true);
-        i3.setText(qf6.M0(2131742803, null));
+        i3.setText(qf6.M0(2131742802, null));
         linearLayout4.addView(i3, sye.m(1.0f, 0, 44, 6, 0, 0));
         i2.addView(linearLayout4);
         vo7Var.A0(i2);
@@ -276,7 +276,7 @@ public abstract class h95 {
                     final s85 s85Var2 = s85Var;
                     long j2 = s85Var2.a;
                     if (j2 != 0 && j2 <= connectionsManager.getCurrentTime()) {
-                        c41.c0(qf6.M0(2131742500, null));
+                        c41.c0(qf6.M0(2131742499, null));
                         g95Var2.d = false;
                         if (!g95Var2.f) {
                             g95Var2.f = true;
@@ -324,7 +324,7 @@ public abstract class h95 {
                             if (str3.equals(cVar2.y()) && Arrays.equals(bArr3, cVar2.E())) {
                                 final WalletEngine2 walletEngine2 = cVar2.b;
                                 if (walletEngine2 == null) {
-                                    gv0Var2.a(qf6.M0(2131742501, null));
+                                    gv0Var2.a(qf6.M0(2131742500, null));
                                     return;
                                 } else {
                                     final n65 b = n65Var.b();
@@ -372,7 +372,7 @@ public abstract class h95 {
                                     return;
                                 }
                             }
-                            c41.c0(qf6.M0(2131742501, null));
+                            c41.c0(qf6.M0(2131742500, null));
                             g95Var3.d = false;
                             if (!g95Var3.f) {
                                 g95Var3.f = true;

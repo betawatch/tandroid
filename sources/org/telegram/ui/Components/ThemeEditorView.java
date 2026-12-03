@@ -24,7 +24,7 @@ import org.telegram.ui.Components.ThemeEditorView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class ThemeEditorView {
     public static volatile ThemeEditorView p;
@@ -44,7 +44,7 @@ public class ThemeEditorView {
     public final int g = pl.M(54.0f);
     public final int h = pl.M(54.0f);
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     public class EditorAlert extends ly0 {
         public static final /* synthetic */ int C1 = 0;
         public boolean A1;
@@ -236,7 +236,7 @@ public class ThemeEditorView {
             textView2.setGravity(17);
             textView2.setBackgroundDrawable(wtb.f0(788529152, 0, -1));
             textView2.setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
-            textView2.setText(qf6.M0(2131745645, null).toUpperCase());
+            textView2.setText(qf6.M0(2131745644, null).toUpperCase());
             textView2.setTypeface(pl.o());
             frameLayout2.addView(textView2, sye.e(-2, -1, 53));
             textView2.setOnClickListener(new View.OnClickListener(this) { // from class: yub
@@ -438,7 +438,7 @@ public class ThemeEditorView {
             textView5.setGravity(17);
             textView5.setBackgroundDrawable(wtb.f0(788529152, 0, -1));
             textView5.setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
-            textView5.setText(qf6.M0(2131745659, null).toUpperCase());
+            textView5.setText(qf6.M0(2131745658, null).toUpperCase());
             textView5.setTypeface(pl.o());
             linearLayout.addView(textView5, sye.e(-2, -1, 51));
             final byte b5 = 4;

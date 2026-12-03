@@ -8,7 +8,7 @@ import android.view.ActionMode;
 import android.view.Menu;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ov3 extends ow3 {
     public final /* synthetic */ stb d0;
@@ -44,14 +44,14 @@ public final class ov3 extends ow3 {
             return;
         }
         menu.removeItem(android.R.id.shareText);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_spoiler, 6, qf6.M0(2131744903, null));
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_spoiler, 6, qf6.M0(2131744902, null));
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131753656, null));
         spannableStringBuilder.setSpan(new zdc(pl.o()), 0, spannableStringBuilder.length(), 33);
         menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 7, spannableStringBuilder);
         SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(qf6.M0(2131748833, null));
         spannableStringBuilder2.setSpan(new zdc(pl.p1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
         menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 8, spannableStringBuilder2);
-        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(qf6.M0(2131744074, null));
+        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(qf6.M0(2131744073, null));
         psb psbVar = new psb();
         psbVar.a |= 8;
         spannableStringBuilder3.setSpan(new qsb(psbVar, 0), 0, spannableStringBuilder3.length(), 33);

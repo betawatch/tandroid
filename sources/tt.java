@@ -37,7 +37,7 @@ import org.telegram.ui.Wallet.c;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class tt implements qic {
     public final /* synthetic */ byte a;
@@ -364,9 +364,9 @@ public final /* synthetic */ class tt implements qic {
                                 b31Var.a.setImageDrawable(tx3.f("🎲"));
                             }
                         }
-                        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(qf6.M0(2131744877, null));
+                        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(qf6.M0(2131744876, null));
                         spannableStringBuilder2.append((CharSequence) f5b.K0(j));
-                        spannableStringBuilder2.append((CharSequence) "  ").append((CharSequence) y51.b(qf6.M0(2131744875, null), new kca((Object) cw1Var3, (Object) y0Var, (byte) 16), cw1Var3.getResourceProvider(), null));
+                        spannableStringBuilder2.append((CharSequence) "  ").append((CharSequence) y51.b(qf6.M0(2131744874, null), new kca((Object) cw1Var3, (Object) y0Var, (byte) 16), cw1Var3.getResourceProvider(), null));
                         pl.D2(b31Var.b);
                         x51 x51Var = new x51(cw1Var3.getContext());
                         b31Var.b = x51Var;
@@ -382,7 +382,7 @@ public final /* synthetic */ class tt implements qic {
                         b31Var.b.setSingleLine(false);
                         b31Var.b.setMaxLines(2);
                         s31 s31Var = new s31(cw1Var3.getResourceProvider(), cw1Var3.getContext(), true);
-                        s31Var.e(qf6.M0(2131744876, null));
+                        s31Var.e(qf6.M0(2131744875, null));
                         s31Var.b = new hwa(y0Var, j, b2);
                         b31Var.setButton(s31Var);
                         c41.b0(cw1Var3).b(b31Var, 2750).j();

@@ -20,7 +20,7 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kca implements Runnable {
     public final /* synthetic */ byte a;
@@ -141,7 +141,7 @@ public final /* synthetic */ class kca implements Runnable {
                 }
                 break;
             case 11:
-                c41.b0(((gna) this.b).f.y1).Q(R.raw.contact_check, 36, qf6.a0(null, null, 2131742378, ((TLRPC.Chat) this.c).title)).k(true);
+                c41.b0(((gna) this.b).f.y1).Q(R.raw.contact_check, 36, qf6.a0(null, null, 2131742377, ((TLRPC.Chat) this.c).title)).k(true);
                 break;
             case 12:
                 qna qnaVar = (qna) this.b;
@@ -252,7 +252,7 @@ public final /* synthetic */ class kca implements Runnable {
                     q0bVar2.g1();
                     break;
                 } else {
-                    u31 Q2 = q0bVar2.j().Q(R.raw.error, 36, qf6.a0(null, null, 2131743517, "NO_BALANCE"));
+                    u31 Q2 = q0bVar2.j().Q(R.raw.error, 36, qf6.a0(null, null, 2131743516, "NO_BALANCE"));
                     Q2.u = true;
                     Q2.j();
                     break;
@@ -265,7 +265,7 @@ public final /* synthetic */ class kca implements Runnable {
                 break;
             case 22:
                 q0b q0bVar3 = (q0b) this.b;
-                c41.b0((cw1) this.c).L(R.raw.gift, qf6.M0(2131744737, null), pl.U2(qf6.a0(null, null, 2131744735, vh3.s(q0bVar3.O1))), qf6.M0(2131744736, null), new bxa(q0bVar3, (byte) 10)).k(true);
+                c41.b0((cw1) this.c).L(R.raw.gift, qf6.M0(2131744736, null), pl.U2(qf6.a0(null, null, 2131744734, vh3.s(q0bVar3.O1))), qf6.M0(2131744735, null), new bxa(q0bVar3, (byte) 10)).k(true);
                 break;
             case 23:
                 q0b q0bVar4 = (q0b) this.b;
@@ -291,10 +291,10 @@ public final /* synthetic */ class kca implements Runnable {
                 e S = LaunchActivity.S();
                 if (S != null) {
                     if (tL_error == null || !"STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
-                        zt2.v(null, 2131743520, c41.b0(S), R.raw.error, 36);
+                        zt2.v(null, 2131743519, c41.b0(S), R.raw.error, 36);
                         break;
                     } else {
-                        zt2.v(null, 2131743519, c41.b0(S), R.raw.fire_on, 36);
+                        zt2.v(null, 2131743518, c41.b0(S), R.raw.fire_on, 36);
                         break;
                     }
                 }

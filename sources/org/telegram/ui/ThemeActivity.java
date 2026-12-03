@@ -41,7 +41,7 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class ThemeActivity extends org.telegram.ui.ActionBar.e implements as7 {
     public int A0;
@@ -144,7 +144,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements as7 {
     public int z0;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     static class InnerAccentView extends View {
         public final Paint a;
         public ObjectAnimator b;
@@ -1103,10 +1103,10 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements as7 {
             ira a = this.simpleActionBar.C().a(0, R.drawable.ic_ab_other);
             this.s = a;
             a.setContentDescription(qf6.M0(2131754834, "AccDescrMoreOptions"));
-            this.s.e(2, R.drawable.msg_share, qf6.M0(2131745139, "ShareTheme"));
+            this.s.e(2, R.drawable.msg_share, qf6.M0(2131745138, "ShareTheme"));
             this.s.e(3, R.drawable.msg_edit, qf6.M0(2131751176, "EditThemeColors"));
             this.s.e(1, R.drawable.msg_palette, qf6.M0(2131751666, "CreateNewThemeMenu"));
-            this.s.e(4, R.drawable.msg_reset, qf6.M0(2131743785, "ThemeResetToDefaults"));
+            this.s.e(4, R.drawable.msg_reset, qf6.M0(2131743784, "ThemeResetToDefaults"));
             if (getMessagesController().e5 == null) {
                 getMessagesController().R0(new bn9(this, (byte) 20));
             }
@@ -1649,7 +1649,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements as7 {
                     i9++;
                 }
                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                alertDialog$Builder2.a.S = qf6.M0(2131745512, null);
+                alertDialog$Builder2.a.S = qf6.M0(2131745511, null);
                 alertDialog$Builder2.n(i8);
                 alertDialog$Builder2.g(qf6.M0(2131752562, "Cancel"), null);
                 qd qdVar2 = alertDialog$Builder2.a;
@@ -1818,8 +1818,8 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements as7 {
             if (i == this.R) {
                 if (getParentActivity() != null) {
                     AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(getParentActivity());
-                    alertDialog$Builder5.a.S = qf6.M0(2131745004, "SortBy");
-                    alertDialog$Builder5.e(new CharSequence[]{qf6.M0(2131751557, "Default"), qf6.M0(2131745000, "SortFirstName"), qf6.M0(2131744999, "SortLastName")}, new rw3(this, i, b3));
+                    alertDialog$Builder5.a.S = qf6.M0(2131745003, "SortBy");
+                    alertDialog$Builder5.e(new CharSequence[]{qf6.M0(2131751557, "Default"), qf6.M0(2131744999, "SortFirstName"), qf6.M0(2131744998, "SortLastName")}, new rw3(this, i, b3));
                     alertDialog$Builder5.g(qf6.M0(2131752562, "Cancel"), null);
                     showDialog(alertDialog$Builder5.a);
                     return;

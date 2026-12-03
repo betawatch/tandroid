@@ -40,7 +40,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class j8c extends FrameLayout implements ptb {
     public final Drawable E;
@@ -490,8 +490,8 @@ public final class j8c extends FrameLayout implements ptb {
             bf0Var.setVisibility(8);
             setIconColor(kp5.x);
             imageView.setImageResource(R.drawable.wallet_transaction_key);
-            textView3.setText(qf6.M0(2131742715, null));
-            textView2.setText(TextUtils.isEmpty(wallettransaction.peer.address) ? qf6.M0(2131742529, null) : i8cVar.a(wallettransaction.peer.address));
+            textView3.setText(qf6.M0(2131742714, null));
+            textView2.setText(TextUtils.isEmpty(wallettransaction.peer.address) ? qf6.M0(2131742528, null) : i8cVar.a(wallettransaction.peer.address));
             hy7Var2 = c;
             textView = textView2;
         } else {
@@ -548,7 +548,7 @@ public final class j8c extends FrameLayout implements ptb {
                         }
                         setIconColor(kp5Var2);
                         imageView.setImageResource(this.h0 ? R.drawable.wallet_transaction_in : R.drawable.wallet_transaction_out);
-                        textView3.setText(qf6.M0(2131742541, null));
+                        textView3.setText(qf6.M0(2131742540, null));
                     } else if (hy7Var != null) {
                         bf0Var.setVisibility(8);
                         hy7Var2 = hy7Var;
@@ -557,14 +557,14 @@ public final class j8c extends FrameLayout implements ptb {
                         }
                         setIconColor(kp5Var2);
                         imageView.setImageResource(hy7Var2.b);
-                        textView3.setText(TextUtils.isEmpty(wallettransaction.peer.address) ? qf6.M0(2131742677, null) : a(i8cVar, wallettransaction.peer.address));
+                        textView3.setText(TextUtils.isEmpty(wallettransaction.peer.address) ? qf6.M0(2131742676, null) : a(i8cVar, wallettransaction.peer.address));
                     } else {
                         hy7Var2 = hy7Var;
                         if (walletTransactionPeer instanceof f8c) {
                             bf0Var.setVisibility(8);
                             setIconColor(kp5Var2);
                             imageView.setImageResource(R.drawable.wallet_transaction_out);
-                            textView3.setText(TextUtils.isEmpty(wallettransaction.peer.address) ? qf6.M0(2131742529, null) : a(i8cVar, wallettransaction.peer.address));
+                            textView3.setText(TextUtils.isEmpty(wallettransaction.peer.address) ? qf6.M0(2131742528, null) : a(i8cVar, wallettransaction.peer.address));
                         } else {
                             int i4 = R.drawable.wallet_transaction_out;
                             if (walletTransactionPeer instanceof TL_wallet.walletTransactionPeerOnramp) {
@@ -573,10 +573,10 @@ public final class j8c extends FrameLayout implements ptb {
                                 setIconColor(kp5Var2);
                                 if ("walt".equalsIgnoreCase(wallettransactionpeeronramp.provider_name) || "wallet".equalsIgnoreCase(wallettransactionpeeronramp.provider_name)) {
                                     imageView.setImageResource(R.drawable.wallet_transaction_walt);
-                                    textView3.setText(qf6.M0(2131742539, null));
+                                    textView3.setText(qf6.M0(2131742538, null));
                                 } else {
                                     imageView.setImageResource(R.drawable.wallet_transaction_topup);
-                                    textView3.setText(qf6.M0(2131742540, null));
+                                    textView3.setText(qf6.M0(2131742539, null));
                                 }
                                 textView.setText(s63.d(wallettransactionpeeronramp.provider_name, Locale.getDefault()));
                             } else if (walletTransactionPeer instanceof TL_wallet.walletTransactionPeerStaking) {
@@ -591,7 +591,7 @@ public final class j8c extends FrameLayout implements ptb {
                                     i4 = R.drawable.wallet_transaction_in;
                                 }
                                 imageView.setImageResource(i4);
-                                textView3.setText(qf6.M0(2131742580, null));
+                                textView3.setText(qf6.M0(2131742579, null));
                             } else {
                                 bf0Var.setVisibility(8);
                                 if (!this.h0) {
@@ -605,7 +605,7 @@ public final class j8c extends FrameLayout implements ptb {
                                 boolean isEmpty2 = TextUtils.isEmpty(wallettransaction.peer.domain);
                                 TL_wallet.WalletTransactionPeer walletTransactionPeer3 = wallettransaction.peer;
                                 if (isEmpty2) {
-                                    textView3.setText(TextUtils.isEmpty(walletTransactionPeer3.address) ? qf6.M0(2131742529, null) : a(i8cVar, wallettransaction.peer.address));
+                                    textView3.setText(TextUtils.isEmpty(walletTransactionPeer3.address) ? qf6.M0(2131742528, null) : a(i8cVar, wallettransaction.peer.address));
                                 } else {
                                     textView3.setText(walletTransactionPeer3.domain);
                                 }
@@ -630,31 +630,31 @@ public final class j8c extends FrameLayout implements ptb {
         textView3.getLayoutParams().height = (this.i0 || z10) ? -2 : pl.M(18.0f);
         textView3.requestLayout();
         if (wallettransaction.failed) {
-            textView.setText(qf6.M0(2131742756, null));
+            textView.setText(qf6.M0(2131742755, null));
         } else if (hy7Var2 == null) {
             TL_wallet.WalletTransactionPeer walletTransactionPeer5 = wallettransaction.peer;
             if (walletTransactionPeer5 instanceof f8c) {
                 textView.setText(qf6.M0(2131749268, null));
             } else if (z9) {
                 TL_wallet.WalletStakingAction walletStakingAction = ((TL_wallet.walletTransactionPeerStaking) walletTransactionPeer5).action;
-                textView.setText(walletStakingAction instanceof TL_wallet.walletStakingActionDeposit ? qf6.M0(2131742610, null) : walletStakingAction instanceof TL_wallet.walletStakingActionWithdrawPending ? qf6.M0(2131742583, null) : qf6.M0(2131742567, null));
+                textView.setText(walletStakingAction instanceof TL_wallet.walletStakingActionDeposit ? qf6.M0(2131742609, null) : walletStakingAction instanceof TL_wallet.walletStakingActionWithdrawPending ? qf6.M0(2131742582, null) : qf6.M0(2131742566, null));
             } else if (!wallettransaction.key_change && !(walletTransactionPeer5 instanceof TL_wallet.walletTransactionPeerOnramp)) {
                 if ((walletTransactionPeer5 instanceof TL_wallet.walletTransactionPeerTelegramGift) && ((TL_wallet.walletTransactionPeerTelegramGift) walletTransactionPeer5).own_profile) {
                     if (this.h0) {
-                        i = 2131742709;
+                        i = 2131742708;
                         str = null;
                     } else {
                         str = null;
-                        i = 2131742708;
+                        i = 2131742707;
                     }
                     textView.setText(qf6.M0(i, str));
                 } else {
                     TL_wallet.nftItem nftitem = wallettransaction.nft;
                     boolean z12 = this.h0;
                     if (nftitem != null) {
-                        textView.setText(qf6.M0(z12 ? 2131742719 : 2131742671, null));
+                        textView.setText(qf6.M0(z12 ? 2131742718 : 2131742670, null));
                     } else {
-                        textView.setText(qf6.M0(z12 ? 2131742720 : 2131742672, null));
+                        textView.setText(qf6.M0(z12 ? 2131742719 : 2131742671, null));
                     }
                 }
             }
@@ -669,7 +669,7 @@ public final class j8c extends FrameLayout implements ptb {
         boolean z14 = wallettransaction.pending;
         TextView textView4 = this.x;
         if (z14) {
-            textView4.setText(qgc.a(textView4, qf6.M0(2131742629, null)));
+            textView4.setText(qgc.a(textView4, qf6.M0(2131742628, null)));
         } else if (this.n) {
             i();
         } else {
@@ -724,9 +724,9 @@ public final class j8c extends FrameLayout implements ptb {
                 bf0Var2.setImageDrawable(qo2Var);
             }
             TL_wallet.nftItem nftitem4 = wallettransaction.nft;
-            String i8 = z15 ? gy7.i(nftitem4.gift) : nftitem4.name;
+            String j = z15 ? gy7.j(nftitem4.gift) : nftitem4.name;
             TextView textView5 = this.d0;
-            textView5.setText(i8);
+            textView5.setText(j);
             textView5.setTypeface(this.k0 ? Typeface.DEFAULT : pl.o());
             Typeface o = this.k0 ? pl.o() : Typeface.DEFAULT;
             TextView textView6 = this.e0;
@@ -734,7 +734,7 @@ public final class j8c extends FrameLayout implements ptb {
             if (this.k0) {
                 textView6.setText(hy7Var2.b());
             } else {
-                textView6.setText(qf6.M0(wallettransaction.nft.isPhoneNumber() ? 2131742808 : wallettransaction.nft.isUsername() ? 2131742806 : (z15 || wallettransaction.nft.isGift()) ? 2131742810 : 2131742811, null));
+                textView6.setText(qf6.M0(wallettransaction.nft.isPhoneNumber() ? 2131742807 : wallettransaction.nft.isUsername() ? 2131742805 : (z15 || wallettransaction.nft.isGift()) ? 2131742809 : 2131742810, null));
             }
         } else {
             linearLayout.setVisibility(8);
@@ -744,11 +744,11 @@ public final class j8c extends FrameLayout implements ptb {
         this.l0 = z16;
         setDateBelowNft(z16);
         boolean z17 = hy7Var2 == null ? wallettransaction.nft != null : hy7Var2.d != 0;
-        long j = wallettransaction.amount;
+        long j2 = wallettransaction.amount;
         Drawable drawable2 = this.E;
         Drawable drawable3 = this.F;
         TextView textView7 = this.y;
-        if (j == 0 && (wallettransaction.key_change || z9)) {
+        if (j2 == 0 && (wallettransaction.key_change || z9)) {
             textView7.setVisibility(8);
         } else if (hy7Var2 != null && hy7Var2.a == 9) {
             textView7.setVisibility(8);
@@ -756,9 +756,9 @@ public final class j8c extends FrameLayout implements ptb {
             textView7.setVisibility(0);
             textView7.setCompoundDrawablesRelative(null, null, drawable3, null);
             if (this.h0) {
-                textView7.setText(qf6.M0(2131742721, null));
+                textView7.setText(qf6.M0(2131742720, null));
             } else {
-                textView7.setText(qf6.M0(2131742673, null));
+                textView7.setText(qf6.M0(2131742672, null));
             }
         } else {
             textView7.setVisibility(0);
@@ -799,7 +799,7 @@ public final class j8c extends FrameLayout implements ptb {
         removeCallbacks(bybVar);
         if (this.n) {
             int k = a75.c(this.a).k();
-            this.x.setText(k > 0 ? qf6.a0(null, null, 2131742587, a75.a(k)) : qf6.M0(2131742586, null));
+            this.x.setText(k > 0 ? qf6.a0(null, null, 2131742586, a75.a(k)) : qf6.M0(2131742585, null));
             if (k <= 0 || !isAttachedToWindow()) {
                 return;
             }

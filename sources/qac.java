@@ -16,7 +16,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qac implements qic {
     public final /* synthetic */ byte a;
@@ -142,7 +142,7 @@ public final /* synthetic */ class qac implements qic {
                     ah7Var.N4.add(Long.valueOf(j));
                     ah7Var.T4(true);
                     if (S != null) {
-                        c41.b0(S).P(R.raw.chats_infotip, pl.F2(pl.P2(qf6.M0(2131745287, null), -1, 2, new bx1(S, (byte) 4), null), true)).k(true);
+                        c41.b0(S).P(R.raw.chats_infotip, pl.F2(pl.P2(qf6.M0(2131745286, null), -1, 2, new bx1(S, (byte) 4), null), true)).k(true);
                     }
                     zArr[0] = true;
                     mzVar.run();

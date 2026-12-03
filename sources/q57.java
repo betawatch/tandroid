@@ -27,7 +27,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class q57 extends lc9 implements as7 {
     public Location A0;
@@ -483,10 +483,10 @@ public final class q57 extends lc9 implements as7 {
                 } else {
                     TLRPC.User user2 = this.x0;
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.H0.getParentActivity());
-                    String M0 = qf6.M0(2131745136, null);
+                    String M0 = qf6.M0(2131745135, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.S = M0;
-                    qdVar.U = qf6.M0(2131745137, null);
+                    qdVar.U = qf6.M0(2131745136, null);
                     boolean[] zArr = new boolean[1];
                     q57Var = this;
                     alertDialog$Builder.j(qf6.M0(2131747545, null), new cw2(q57Var, zArr, user2, false, (byte) 19));

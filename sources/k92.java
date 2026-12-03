@@ -27,7 +27,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class k92 extends l22 implements as7 {
     public static final int[] n0 = {1, 2, 16, 8, 256, 4, TLObject.FLAG_14, 32768};
@@ -455,7 +455,7 @@ public final class k92 extends l22 implements as7 {
         xn9 xn9Var = this.K;
         if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
             if ((this.d.k1 instanceof cw1) && xn9Var.t2() && l0()) {
-                zt2.v(null, 2131745715, new c41(this.L, this.c), R.raw.contact_check, 36);
+                zt2.v(null, 2131745714, new c41(this.L, this.c), R.raw.contact_check, 36);
                 return true;
             }
         } else if (!xn9Var.k3(keyEvent)) {
@@ -530,7 +530,7 @@ public final class k92 extends l22 implements as7 {
                 }
             }
         });
-        alertDialog$Builder.j(qf6.M0(2131745659, null), new nd(this) { // from class: w82
+        alertDialog$Builder.j(qf6.M0(2131745658, null), new nd(this) { // from class: w82
             public final /* synthetic */ k92 b;
 
             {

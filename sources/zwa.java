@@ -12,7 +12,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zwa implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -219,9 +219,9 @@ public final /* synthetic */ class zwa implements View.OnClickListener {
                 TL_stars.SavedStarGift savedStarGift = q0bVar8.w2;
                 I.l((savedStarGift == null || !savedStarGift.pinned_to_top) ? R.drawable.msg_pin : R.drawable.msg_unpin, qf6.M0((savedStarGift == null || !savedStarGift.pinned_to_top) ? 2131750028 : 2131749822, null), new bxa(q0bVar8, (byte) 17), z8);
                 I.l(R.drawable.outline_craft, qf6.M0(2131749739, null), new bxa(q0bVar8, (byte) 24), q0bVar8.a1());
-                I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 25), (q0bVar8.v1() == null || !q0b.B1(q0bVar8.a, vh3.n(q0bVar8.v1().owner_id)) || q0bVar8.v1().resell_amount == null || gy7.y(q0bVar8.v1())) ? false : true);
+                I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 25), (q0bVar8.v1() == null || !q0b.B1(q0bVar8.a, vh3.n(q0bVar8.v1().owner_id)) || q0bVar8.v1().resell_amount == null || gy7.z(q0bVar8.v1())) ? false : true);
                 I.l(R.drawable.msg_link, qf6.M0(2131751719, null), new lxa(q0bVar8, q1, (byte) 5), q1 != null);
-                I.l(R.drawable.msg_share, qf6.M0(2131745172, null), new bxa(q0bVar8, b), q1 != null);
+                I.l(R.drawable.msg_share, qf6.M0(2131745171, null), new bxa(q0bVar8, b), q1 != null);
                 if (q0bVar8.Z2 == null) {
                     int i4 = q0bVar8.a;
                     TL_stars.TL_starGiftUnique v15 = q0bVar8.v1();
@@ -262,7 +262,7 @@ public final /* synthetic */ class zwa implements View.OnClickListener {
                                                                     if (starGift instanceof TL_stars.TL_starGiftUnique) {
                                                                         tL_starGiftUnique3 = (TL_stars.TL_starGiftUnique) starGift;
                                                                         z6 = q0b.B1(q0bVar8.a, vh3.n(tL_starGiftUnique3.owner_id));
-                                                                        if (z6 && !gy7.n(tL_starGiftUnique)) {
+                                                                        if (z6 && !gy7.o(tL_starGiftUnique)) {
                                                                             z4 = true;
                                                                             I.l(R.drawable.menu_transfer, qf6.M0(2131749856, null), new mya(q0bVar8, objArr2 == true ? 1 : 0), z4);
                                                                             if (q0bVar8.W2 == null) {
@@ -276,9 +276,9 @@ public final /* synthetic */ class zwa implements View.OnClickListener {
                                                                                 }
                                                                                 z5 = false;
                                                                                 I.l(R.drawable.menu_transfer, qf6.M0(2131749856, null), new bxa(q0bVar8, (byte) 18), z5);
-                                                                                I.l(R.drawable.menu_feature_paid, qf6.M0(2131749478, null), new bxa(q0bVar8, (byte) 19), (q0bVar8.c1() || gy7.n(tL_starGiftUnique2)) ? false : true);
-                                                                                I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 20), !q0bVar8.c1() && gy7.n(tL_starGiftUnique2));
-                                                                                I.l(R.drawable.msg_delete, qf6.M0(2131750385, null), new bxa(q0bVar8, (byte) 21), !q0bVar8.c1() && gy7.n(tL_starGiftUnique2));
+                                                                                I.l(R.drawable.menu_feature_paid, qf6.M0(2131749478, null), new bxa(q0bVar8, (byte) 19), (q0bVar8.c1() || gy7.o(tL_starGiftUnique2)) ? false : true);
+                                                                                I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 20), !q0bVar8.c1() && gy7.o(tL_starGiftUnique2));
+                                                                                I.l(R.drawable.msg_delete, qf6.M0(2131750385, null), new bxa(q0bVar8, (byte) 21), !q0bVar8.c1() && gy7.o(tL_starGiftUnique2));
                                                                                 I.l(R.drawable.msg_view_file, qf6.M0(2131749784, null), new bxa(q0bVar8, (byte) 22), (q0bVar8.w2 == null || q0bVar8.l1() == j) ? false : true);
                                                                                 I.m(R.drawable.msg_delete, new bxa(q0bVar8, (byte) 23), qf6.M0(2131750169, null), q0bVar8.b1(), true);
                                                                                 I.t = false;
@@ -292,9 +292,9 @@ public final /* synthetic */ class zwa implements View.OnClickListener {
                                                                             }
                                                                             z5 = true;
                                                                             I.l(R.drawable.menu_transfer, qf6.M0(2131749856, null), new bxa(q0bVar8, (byte) 18), z5);
-                                                                            I.l(R.drawable.menu_feature_paid, qf6.M0(2131749478, null), new bxa(q0bVar8, (byte) 19), (q0bVar8.c1() || gy7.n(tL_starGiftUnique2)) ? false : true);
-                                                                            I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 20), !q0bVar8.c1() && gy7.n(tL_starGiftUnique2));
-                                                                            I.l(R.drawable.msg_delete, qf6.M0(2131750385, null), new bxa(q0bVar8, (byte) 21), !q0bVar8.c1() && gy7.n(tL_starGiftUnique2));
+                                                                            I.l(R.drawable.menu_feature_paid, qf6.M0(2131749478, null), new bxa(q0bVar8, (byte) 19), (q0bVar8.c1() || gy7.o(tL_starGiftUnique2)) ? false : true);
+                                                                            I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 20), !q0bVar8.c1() && gy7.o(tL_starGiftUnique2));
+                                                                            I.l(R.drawable.msg_delete, qf6.M0(2131750385, null), new bxa(q0bVar8, (byte) 21), !q0bVar8.c1() && gy7.o(tL_starGiftUnique2));
                                                                             I.l(R.drawable.msg_view_file, qf6.M0(2131749784, null), new bxa(q0bVar8, (byte) 22), (q0bVar8.w2 == null || q0bVar8.l1() == j) ? false : true);
                                                                             I.m(R.drawable.msg_delete, new bxa(q0bVar8, (byte) 23), qf6.M0(2131750169, null), q0bVar8.b1(), true);
                                                                             I.t = false;
@@ -320,9 +320,9 @@ public final /* synthetic */ class zwa implements View.OnClickListener {
                                                                     }
                                                                     z5 = true;
                                                                     I.l(R.drawable.menu_transfer, qf6.M0(2131749856, null), new bxa(q0bVar8, (byte) 18), z5);
-                                                                    I.l(R.drawable.menu_feature_paid, qf6.M0(2131749478, null), new bxa(q0bVar8, (byte) 19), (q0bVar8.c1() || gy7.n(tL_starGiftUnique2)) ? false : true);
-                                                                    I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 20), !q0bVar8.c1() && gy7.n(tL_starGiftUnique2));
-                                                                    I.l(R.drawable.msg_delete, qf6.M0(2131750385, null), new bxa(q0bVar8, (byte) 21), !q0bVar8.c1() && gy7.n(tL_starGiftUnique2));
+                                                                    I.l(R.drawable.menu_feature_paid, qf6.M0(2131749478, null), new bxa(q0bVar8, (byte) 19), (q0bVar8.c1() || gy7.o(tL_starGiftUnique2)) ? false : true);
+                                                                    I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 20), !q0bVar8.c1() && gy7.o(tL_starGiftUnique2));
+                                                                    I.l(R.drawable.msg_delete, qf6.M0(2131750385, null), new bxa(q0bVar8, (byte) 21), !q0bVar8.c1() && gy7.o(tL_starGiftUnique2));
                                                                     I.l(R.drawable.msg_view_file, qf6.M0(2131749784, null), new bxa(q0bVar8, (byte) 22), (q0bVar8.w2 == null || q0bVar8.l1() == j) ? false : true);
                                                                     I.m(R.drawable.msg_delete, new bxa(q0bVar8, (byte) 23), qf6.M0(2131750169, null), q0bVar8.b1(), true);
                                                                     I.t = false;
@@ -346,9 +346,9 @@ public final /* synthetic */ class zwa implements View.OnClickListener {
                                                 }
                                                 z5 = true;
                                                 I.l(R.drawable.menu_transfer, qf6.M0(2131749856, null), new bxa(q0bVar8, (byte) 18), z5);
-                                                I.l(R.drawable.menu_feature_paid, qf6.M0(2131749478, null), new bxa(q0bVar8, (byte) 19), (q0bVar8.c1() || gy7.n(tL_starGiftUnique2)) ? false : true);
-                                                I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 20), !q0bVar8.c1() && gy7.n(tL_starGiftUnique2));
-                                                I.l(R.drawable.msg_delete, qf6.M0(2131750385, null), new bxa(q0bVar8, (byte) 21), !q0bVar8.c1() && gy7.n(tL_starGiftUnique2));
+                                                I.l(R.drawable.menu_feature_paid, qf6.M0(2131749478, null), new bxa(q0bVar8, (byte) 19), (q0bVar8.c1() || gy7.o(tL_starGiftUnique2)) ? false : true);
+                                                I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 20), !q0bVar8.c1() && gy7.o(tL_starGiftUnique2));
+                                                I.l(R.drawable.msg_delete, qf6.M0(2131750385, null), new bxa(q0bVar8, (byte) 21), !q0bVar8.c1() && gy7.o(tL_starGiftUnique2));
                                                 I.l(R.drawable.msg_view_file, qf6.M0(2131749784, null), new bxa(q0bVar8, (byte) 22), (q0bVar8.w2 == null || q0bVar8.l1() == j) ? false : true);
                                                 I.m(R.drawable.msg_delete, new bxa(q0bVar8, (byte) 23), qf6.M0(2131750169, null), q0bVar8.b1(), true);
                                                 I.t = false;
@@ -374,9 +374,9 @@ public final /* synthetic */ class zwa implements View.OnClickListener {
                                         }
                                         z5 = true;
                                         I.l(R.drawable.menu_transfer, qf6.M0(2131749856, null), new bxa(q0bVar8, (byte) 18), z5);
-                                        I.l(R.drawable.menu_feature_paid, qf6.M0(2131749478, null), new bxa(q0bVar8, (byte) 19), (q0bVar8.c1() || gy7.n(tL_starGiftUnique2)) ? false : true);
-                                        I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 20), !q0bVar8.c1() && gy7.n(tL_starGiftUnique2));
-                                        I.l(R.drawable.msg_delete, qf6.M0(2131750385, null), new bxa(q0bVar8, (byte) 21), !q0bVar8.c1() && gy7.n(tL_starGiftUnique2));
+                                        I.l(R.drawable.menu_feature_paid, qf6.M0(2131749478, null), new bxa(q0bVar8, (byte) 19), (q0bVar8.c1() || gy7.o(tL_starGiftUnique2)) ? false : true);
+                                        I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 20), !q0bVar8.c1() && gy7.o(tL_starGiftUnique2));
+                                        I.l(R.drawable.msg_delete, qf6.M0(2131750385, null), new bxa(q0bVar8, (byte) 21), !q0bVar8.c1() && gy7.o(tL_starGiftUnique2));
                                         I.l(R.drawable.msg_view_file, qf6.M0(2131749784, null), new bxa(q0bVar8, (byte) 22), (q0bVar8.w2 == null || q0bVar8.l1() == j) ? false : true);
                                         I.m(R.drawable.msg_delete, new bxa(q0bVar8, (byte) 23), qf6.M0(2131750169, null), q0bVar8.b1(), true);
                                         I.t = false;
@@ -406,9 +406,9 @@ public final /* synthetic */ class zwa implements View.OnClickListener {
                                 }
                                 z5 = true;
                                 I.l(R.drawable.menu_transfer, qf6.M0(2131749856, null), new bxa(q0bVar8, (byte) 18), z5);
-                                I.l(R.drawable.menu_feature_paid, qf6.M0(2131749478, null), new bxa(q0bVar8, (byte) 19), (q0bVar8.c1() || gy7.n(tL_starGiftUnique2)) ? false : true);
-                                I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 20), !q0bVar8.c1() && gy7.n(tL_starGiftUnique2));
-                                I.l(R.drawable.msg_delete, qf6.M0(2131750385, null), new bxa(q0bVar8, (byte) 21), !q0bVar8.c1() && gy7.n(tL_starGiftUnique2));
+                                I.l(R.drawable.menu_feature_paid, qf6.M0(2131749478, null), new bxa(q0bVar8, (byte) 19), (q0bVar8.c1() || gy7.o(tL_starGiftUnique2)) ? false : true);
+                                I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 20), !q0bVar8.c1() && gy7.o(tL_starGiftUnique2));
+                                I.l(R.drawable.msg_delete, qf6.M0(2131750385, null), new bxa(q0bVar8, (byte) 21), !q0bVar8.c1() && gy7.o(tL_starGiftUnique2));
                                 I.l(R.drawable.msg_view_file, qf6.M0(2131749784, null), new bxa(q0bVar8, (byte) 22), (q0bVar8.w2 == null || q0bVar8.l1() == j) ? false : true);
                                 I.m(R.drawable.msg_delete, new bxa(q0bVar8, (byte) 23), qf6.M0(2131750169, null), q0bVar8.b1(), true);
                                 I.t = false;
@@ -442,9 +442,9 @@ public final /* synthetic */ class zwa implements View.OnClickListener {
                         }
                         z5 = true;
                         I.l(R.drawable.menu_transfer, qf6.M0(2131749856, null), new bxa(q0bVar8, (byte) 18), z5);
-                        I.l(R.drawable.menu_feature_paid, qf6.M0(2131749478, null), new bxa(q0bVar8, (byte) 19), (q0bVar8.c1() || gy7.n(tL_starGiftUnique2)) ? false : true);
-                        I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 20), !q0bVar8.c1() && gy7.n(tL_starGiftUnique2));
-                        I.l(R.drawable.msg_delete, qf6.M0(2131750385, null), new bxa(q0bVar8, (byte) 21), !q0bVar8.c1() && gy7.n(tL_starGiftUnique2));
+                        I.l(R.drawable.menu_feature_paid, qf6.M0(2131749478, null), new bxa(q0bVar8, (byte) 19), (q0bVar8.c1() || gy7.o(tL_starGiftUnique2)) ? false : true);
+                        I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 20), !q0bVar8.c1() && gy7.o(tL_starGiftUnique2));
+                        I.l(R.drawable.msg_delete, qf6.M0(2131750385, null), new bxa(q0bVar8, (byte) 21), !q0bVar8.c1() && gy7.o(tL_starGiftUnique2));
                         I.l(R.drawable.msg_view_file, qf6.M0(2131749784, null), new bxa(q0bVar8, (byte) 22), (q0bVar8.w2 == null || q0bVar8.l1() == j) ? false : true);
                         I.m(R.drawable.msg_delete, new bxa(q0bVar8, (byte) 23), qf6.M0(2131750169, null), q0bVar8.b1(), true);
                         I.t = false;
@@ -479,9 +479,9 @@ public final /* synthetic */ class zwa implements View.OnClickListener {
                 }
                 z5 = true;
                 I.l(R.drawable.menu_transfer, qf6.M0(2131749856, null), new bxa(q0bVar8, (byte) 18), z5);
-                I.l(R.drawable.menu_feature_paid, qf6.M0(2131749478, null), new bxa(q0bVar8, (byte) 19), (q0bVar8.c1() || gy7.n(tL_starGiftUnique2)) ? false : true);
-                I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 20), !q0bVar8.c1() && gy7.n(tL_starGiftUnique2));
-                I.l(R.drawable.msg_delete, qf6.M0(2131750385, null), new bxa(q0bVar8, (byte) 21), !q0bVar8.c1() && gy7.n(tL_starGiftUnique2));
+                I.l(R.drawable.menu_feature_paid, qf6.M0(2131749478, null), new bxa(q0bVar8, (byte) 19), (q0bVar8.c1() || gy7.o(tL_starGiftUnique2)) ? false : true);
+                I.l(R.drawable.menu_edit_price, qf6.M0(2131750215, null), new bxa(q0bVar8, (byte) 20), !q0bVar8.c1() && gy7.o(tL_starGiftUnique2));
+                I.l(R.drawable.msg_delete, qf6.M0(2131750385, null), new bxa(q0bVar8, (byte) 21), !q0bVar8.c1() && gy7.o(tL_starGiftUnique2));
                 I.l(R.drawable.msg_view_file, qf6.M0(2131749784, null), new bxa(q0bVar8, (byte) 22), (q0bVar8.w2 == null || q0bVar8.l1() == j) ? false : true);
                 I.m(R.drawable.msg_delete, new bxa(q0bVar8, (byte) 23), qf6.M0(2131750169, null), q0bVar8.b1(), true);
                 I.t = false;
@@ -519,11 +519,11 @@ public final /* synthetic */ class zwa implements View.OnClickListener {
             case 27:
                 q0b q0bVar10 = this.b;
                 TL_stars.TL_starGiftUnique v16 = q0bVar10.v1();
-                if (gy7.y(v16)) {
+                if (gy7.z(v16)) {
                     if (!q0bVar10.c1()) {
-                        gy7.t(q0bVar10.getContext(), q0bVar10.a, q0bVar10.H0, q0bVar10.j(), "STARGIFT_ONCHAIN_SALE_DISABLED", Boolean.valueOf(v16.fixed_sale));
+                        gy7.u(q0bVar10.getContext(), q0bVar10.a, q0bVar10.H0, q0bVar10.j(), "STARGIFT_ONCHAIN_SALE_DISABLED", Boolean.valueOf(v16.fixed_sale));
                         break;
-                    } else if (!gy7.n(v16)) {
+                    } else if (!gy7.o(v16)) {
                         q0bVar10.R1();
                         break;
                     } else {

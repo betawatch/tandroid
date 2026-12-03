@@ -9,7 +9,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class rkb {
     public final int a;
@@ -103,7 +103,7 @@ public final class rkb {
         this.g[1] = new nqb(qf6.M0(2131751630, null), 11.0f, null);
         nqb[] nqbVarArr2 = this.h;
         int i2 = tL_messageActionSuggestBirthday.birthday.month - 1;
-        nqbVarArr2[1] = new nqb((i2 < 0 || i2 >= 12) ? String.valueOf(i2) : qf6.M0(new int[]{2131748832, 2131750786, 2131748426, 2131754158, 2131748405, 2131748810, 2131748812, 2131753880, 2131745278, 2131747544, 2131747549, 2131751562}[i2], null), 11.0f, pl.o());
+        nqbVarArr2[1] = new nqb((i2 < 0 || i2 >= 12) ? String.valueOf(i2) : qf6.M0(new int[]{2131748832, 2131750786, 2131748426, 2131754158, 2131748405, 2131748810, 2131748812, 2131753880, 2131745277, 2131747544, 2131747549, 2131751562}[i2], null), 11.0f, pl.o());
         if ((tL_messageActionSuggestBirthday.birthday.flags & 1) != 0) {
             this.g[2] = new nqb(qf6.M0(2131751626, null), 11.0f, null);
             this.h[2] = new nqb(String.valueOf(tL_messageActionSuggestBirthday.birthday.year), 11.0f, pl.o());
@@ -111,6 +111,6 @@ public final class rkb {
         this.i = !u87Var.P3();
         stb stbVar = this.c;
         this.l.setColor(wtb.p1(0.12f, stbVar != null ? stbVar.b() : wtb.I.o() ? -1 : -16777216));
-        this.j = new nqb(qf6.M0(2131744032, null), 14.0f, pl.o());
+        this.j = new nqb(qf6.M0(2131744031, null), 14.0f, pl.o());
     }
 }

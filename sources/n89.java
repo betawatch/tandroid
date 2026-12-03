@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class n89 extends FrameLayout implements ptb {
     public static final aa7 I;
@@ -351,7 +351,7 @@ public class n89 extends FrameLayout implements ptb {
                             spannableStringBuilder.setSpan(pr3Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
                             spannableStringBuilder.append((CharSequence) "\u2004");
                             int length = spannableStringBuilder.length();
-                            spannableStringBuilder.append((CharSequence) qf6.M0(2131744128, str));
+                            spannableStringBuilder.append((CharSequence) qf6.M0(2131744127, str));
                             spannableStringBuilder.setSpan(new RelativeSizeSpan(0.95f), length, spannableStringBuilder.length(), 33);
                             r62.l(spannableStringBuilder, false);
                             r62.setTranslationY(z3 ? pl.M(-1.0f) : 0.0f);

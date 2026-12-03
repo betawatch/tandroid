@@ -13,7 +13,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class k54 extends LinearLayout implements ptb {
     public final stb a;
@@ -29,7 +29,7 @@ public final class k54 extends LinearLayout implements ptb {
     public ValueAnimator w;
     public int x;
     public static final int[] y = {R.raw.topics_tabs, R.raw.topics_list, R.raw.topics_sidebar};
-    public static final int[] E = {2131743624, 2131743625, 2131743621};
+    public static final int[] E = {2131743623, 2131743624, 2131743620};
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r5v0 */

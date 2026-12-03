@@ -30,7 +30,7 @@ import org.telegram.ui.p;
 import org.telegram.ui.s;
 import org.telegram.ui.v;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class d78 implements Runnable {
     public final /* synthetic */ byte a;
@@ -140,7 +140,7 @@ public final /* synthetic */ class d78 implements Runnable {
                     }
                     long e0 = pVar2.e0();
                     int i2 = z2 ? (z3 || z4) ? R.raw.stars_send : R.raw.stars_topup : R.raw.payment_success;
-                    String M02 = z2 ? qf6.M0(z4 ? 2131744733 : z3 ? 2131744741 : 2131744800, null) : null;
+                    String M02 = z2 ? qf6.M0(z4 ? 2131744732 : z3 ? 2131744740 : 2131744799, null) : null;
                     if (!z2) {
                         a0 = qf6.a0(null, null, 2131747115, pVar2.S0[0], pVar2.r0);
                     } else if (z4) {
@@ -156,7 +156,7 @@ public final /* synthetic */ class d78 implements Runnable {
                             String str2 = M02;
                             I = str2 != null ? b0.I(i2, str2, U2) : b0.Q(i2, 36, U2);
                         } else {
-                            I = b0.L(i2, M02, U2, qf6.M0(2131743188, null), new r37(b2, f0));
+                            I = b0.L(i2, M02, U2, qf6.M0(2131743187, null), new r37(b2, f0));
                         }
                         I.s = false;
                         I.j = 5000;

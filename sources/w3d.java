@@ -5,7 +5,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class w3d {
     public ji2 a;
@@ -15,7 +15,7 @@ public final class w3d {
     public static void a(Context context, qic qicVar, Runnable runnable) {
         w3d w3dVar = new w3d();
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-        String M0 = qf6.M0(2131743832, null);
+        String M0 = qf6.M0(2131743831, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
         LinearLayout i = ep9.i(context, 1);

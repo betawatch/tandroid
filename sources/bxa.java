@@ -24,7 +24,7 @@ import org.telegram.ui.Components.Premium.LimitPreviewView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bxa implements Runnable {
     public final /* synthetic */ byte a;
@@ -232,7 +232,7 @@ public final /* synthetic */ class bxa implements Runnable {
                     o0bVar2.b.addView(o0bVar2.P1, sye.e(-1, -2, 87));
                     mc9 mc9Var = o0bVar2.j1;
                     mc9Var.setPadding(mc9Var.getPaddingLeft(), mc9Var.getPaddingTop(), mc9Var.getPaddingRight(), pl.M(80.0f) + mc9Var.getPaddingBottom());
-                    o0bVar2.Q1.i(q0b.f2(qf6.M0(2131743527, null)), false, true);
+                    o0bVar2.Q1.i(q0b.f2(qf6.M0(2131743526, null)), false, true);
                     o0bVar2.Q1.setOnClickListener(new gya(o0bVar2, (byte) 3));
                     q0bVar.h2 = o0bVar2;
                     o0bVar2.show();
@@ -367,7 +367,7 @@ public final /* synthetic */ class bxa implements Runnable {
                     String M0 = qf6.M0(2131750177, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.S = M0;
-                    qdVar.U = pl.U2(qf6.G(max, "Gift2ConvertText2", (mhc.C(j6) || j6 == j) ? qf6.M0(2131744590, null) : vh3.s(j6), qf6.H(',', "Gift2ConvertStars", (int) j2)));
+                    qdVar.U = pl.U2(qf6.G(max, "Gift2ConvertText2", (mhc.C(j6) || j6 == j) ? qf6.M0(2131744589, null) : vh3.s(j6), qf6.H(',', "Gift2ConvertStars", (int) j2)));
                     final long j8 = j2;
                     alertDialog$Builder.j(qf6.M0(2131750184, null), new nd() { // from class: pya
                         @Override // nd

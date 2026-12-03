@@ -23,7 +23,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class c57 extends Dialog {
     public final b57 E;
@@ -134,7 +134,7 @@ public final class c57 extends Dialog {
         a8 a8Var2 = new a8(0, stbVar, activity, false, false);
         a8Var2.c(i2, i3);
         a8Var2.h(1.0f, i4);
-        a8Var2.j(qf6.M0(2131745314, null), R.drawable.msg_msgbubble3, null);
+        a8Var2.j(qf6.M0(2131745313, null), R.drawable.msg_msgbubble3, null);
         a8Var2.setOnClickListener(new View.OnClickListener(this) { // from class: y47
             public final /* synthetic */ c57 b;
 

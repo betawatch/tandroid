@@ -86,7 +86,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final class ah7 extends pg0 implements as7 {
     public static volatile long s5 = 0;
@@ -2931,26 +2931,26 @@ public final class ah7 extends pg0 implements as7 {
                             if (sendMessageAction instanceof TLRPC.TL_sendMessageRecordRoundAction) {
                                 str = z ? qf6.a0("IsRecordingRound", null, 2131748844, Z1(X1)) : qf6.M0(2131746064, null);
                             } else if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadRoundAction) {
-                                str = z ? qf6.a0("IsSendingVideo", null, 2131748836, Z1(X1)) : qf6.M0(2131745288, null);
+                                str = z ? qf6.a0("IsSendingVideo", null, 2131748836, Z1(X1)) : qf6.M0(2131745287, null);
                             } else {
                                 if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadAudioAction) {
-                                    a03 = z ? qf6.a0("IsSendingAudio", null, 2131748840, Z1(X1)) : qf6.M0(2131745295, null);
+                                    a03 = z ? qf6.a0("IsSendingAudio", null, 2131748840, Z1(X1)) : qf6.M0(2131745294, null);
                                 } else if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadVideoAction) {
-                                    a03 = z ? qf6.a0("IsSendingVideo", null, 2131748836, Z1(X1)) : qf6.M0(2131745288, null);
+                                    a03 = z ? qf6.a0("IsSendingVideo", null, 2131748836, Z1(X1)) : qf6.M0(2131745287, null);
                                 } else if (sendMessageAction instanceof TLRPC.TL_sendMessageRecordVideoAction) {
                                     a03 = z ? qf6.a0("IsRecordingVideo", null, 2131748843, Z1(X1)) : qf6.M0(2131746061, null);
                                 } else if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadDocumentAction) {
-                                    a03 = z ? qf6.a0("IsSendingFile", null, 2131748839, Z1(X1)) : qf6.M0(2131745294, null);
+                                    a03 = z ? qf6.a0("IsSendingFile", null, 2131748839, Z1(X1)) : qf6.M0(2131745293, null);
                                 } else if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadPhotoAction) {
-                                    a03 = z ? qf6.a0("IsSendingPhoto", null, 2131748837, Z1(X1)) : qf6.M0(2131745291, null);
+                                    a03 = z ? qf6.a0("IsSendingPhoto", null, 2131748837, Z1(X1)) : qf6.M0(2131745290, null);
                                 } else if (sendMessageAction instanceof TLRPC.TL_sendMessageGamePlayAction) {
                                     i = 3;
-                                    str = z ? qf6.a0("IsSendingGame", null, 2131748838, Z1(X1)) : qf6.M0(2131745293, null);
+                                    str = z ? qf6.a0("IsSendingGame", null, 2131748838, Z1(X1)) : qf6.M0(2131745292, null);
                                 } else {
                                     if (sendMessageAction instanceof TLRPC.TL_sendMessageGeoLocationAction) {
-                                        a0 = z ? qf6.a0("IsSelectingLocation", null, 2131748841, Z1(X1)) : qf6.M0(2131745359, null);
+                                        a0 = z ? qf6.a0("IsSelectingLocation", null, 2131748841, Z1(X1)) : qf6.M0(2131745358, null);
                                     } else if (sendMessageAction instanceof TLRPC.TL_sendMessageChooseContactAction) {
-                                        a0 = z ? qf6.a0("IsSelectingContact", null, 2131748842, Z1(X1)) : qf6.M0(2131745360, null);
+                                        a0 = z ? qf6.a0("IsSelectingContact", null, 2131748842, Z1(X1)) : qf6.M0(2131745359, null);
                                     } else {
                                         if (sendMessageAction instanceof TLRPC.TL_sendMessageEmojiInteractionSeen) {
                                             String str2 = ((TLRPC.TL_sendMessageEmojiInteractionSeen) sendMessageAction).emoticon;
@@ -2958,7 +2958,7 @@ public final class ah7 extends pg0 implements as7 {
                                         } else if (sendMessageAction instanceof TLRPC.TL_sendMessageChooseStickerAction) {
                                             a02 = z ? qf6.a0("IsChoosingSticker", null, 2131748847, Z1(X1)) : qf6.M0(2131752063, null);
                                         } else {
-                                            a0 = z ? qf6.a0("IsTypingGroup", null, 2131748834, Z1(X1)) : qf6.M0(2131743557, null);
+                                            a0 = z ? qf6.a0("IsTypingGroup", null, 2131748834, Z1(X1)) : qf6.M0(2131743556, null);
                                         }
                                         str = a02;
                                         i = 5;
@@ -6474,7 +6474,7 @@ public final class ah7 extends pg0 implements as7 {
             vecVar.a();
         }
         this.p3 = false;
-        sl3.F4[this.currentAccount] = false;
+        sl3.G4[this.currentAccount] = false;
         this.Z3.edit().clear().commit();
         this.b4.edit().putLong("lastGifLoadTime", 0L).putLong("lastStickersLoadTime", 0L).putLong("lastStickersLoadTimeMask", 0L).putLong("lastStickersLoadTimeFavs", 0L).commit();
         x07.i(this.a4.edit().remove("archivehint").remove("proximityhint").remove("archivehint_l").remove("gifhint"), "reminderhint", "soundHint", "dcDomainName2", "webFileDatacenterId").remove("themehint").remove("showFiltersTooltip").remove("transcribeButtonPressed").commit();

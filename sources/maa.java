@@ -15,7 +15,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class maa extends FrameLayout implements ptb {
     public final a97 E;
@@ -153,14 +153,14 @@ public final class maa extends FrameLayout implements ptb {
     public final void a() {
         jh6 h = kh6.f(this.d).h(this.n);
         if (h == null) {
-            b(qf6.M0(2131745331, null), qf6.M0(2131745326, null));
+            b(qf6.M0(2131745330, null), qf6.M0(2131745325, null));
             return;
         }
         if (!this.w) {
-            b(qf6.M0(2131745107, null), qf6.M0(2131745106, null));
+            b(qf6.M0(2131745106, null), qf6.M0(2131745105, null));
             return;
         }
-        String M0 = qf6.M0(2131744479, null);
+        String M0 = qf6.M0(2131744478, null);
         int i = h.h.k.edit_date;
         b(M0, qf6.D(i != 0 ? i : r0.date));
     }

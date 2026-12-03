@@ -55,7 +55,7 @@ import org.telegram.ui.PrivacySettingsActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class m27 implements Runnable {
     public final /* synthetic */ byte a;
@@ -2461,14 +2461,14 @@ public final /* synthetic */ class m27 implements Runnable {
                 int i26 = z5 ? (z6 || z7) ? R.raw.stars_send : R.raw.stars_topup : R.raw.payment_success;
                 if (z5) {
                     if (z7) {
-                        i4 = 2131744733;
+                        i4 = 2131744732;
                         str = null;
                     } else {
                         str = null;
                         if (z6) {
-                            i4 = 2131744741;
+                            i4 = 2131744740;
                         } else {
-                            M02 = qf6.M0(2131744800, null);
+                            M02 = qf6.M0(2131744799, null);
                         }
                     }
                     M02 = qf6.M0(i4, str);
@@ -2490,7 +2490,7 @@ public final /* synthetic */ class m27 implements Runnable {
                         String str10 = M02;
                         I = str10 != null ? b0.I(i26, str10, U2) : b0.Q(i26, 36, U2);
                     } else {
-                        I = b0.L(i26, M02, U2, qf6.M0(2131743188, str2), new r37((byte) 1, f0));
+                        I = b0.L(i26, M02, U2, qf6.M0(2131743187, str2), new r37((byte) 1, f0));
                     }
                     I.s = false;
                     I.j = 5000;

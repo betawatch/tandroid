@@ -18,7 +18,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mu6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -132,7 +132,7 @@ public final /* synthetic */ class mu6 implements Runnable {
                     TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession3.manifest;
                     if (tonconnectmanifest != null) {
                         str = null;
-                        textView.setText(qf6.V(null, null, 2131742795, tonconnectmanifest.name));
+                        textView.setText(qf6.V(null, null, 2131742794, tonconnectmanifest.name));
                         TLRPC.WebDocument webDocument = tonconnectsession3.manifest.icon;
                         if (webDocument != null) {
                             bf0Var.q(er5.p(b4d.c(webDocument)), "76_76", null, tonconnectsession3.manifest);
@@ -142,14 +142,14 @@ public final /* synthetic */ class mu6 implements Runnable {
                     }
                     Integer num = tonconnectsession3.manifest_error;
                     if (num != null) {
-                        textView2.setText(qf6.a0(str, str, 2131742558, num));
+                        textView2.setText(qf6.a0(str, str, 2131742557, num));
                         break;
                     } else if (z5) {
                         t85Var.getClass();
-                        textView2.setText(qf6.M0(t85.w(o85Var) ? 2131742796 : 2131742798, str));
+                        textView2.setText(qf6.M0(t85.w(o85Var) ? 2131742795 : 2131742797, str));
                         break;
                     } else {
-                        textView2.setText(qf6.M0((tonconnectsession3.closed || tonconnectsession3.closing) ? 2131742548 : 2131748522, str));
+                        textView2.setText(qf6.M0((tonconnectsession3.closed || tonconnectsession3.closing) ? 2131742547 : 2131748522, str));
                         break;
                     }
                 }

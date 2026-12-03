@@ -42,7 +42,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class pdc extends e {
     public z81 E;
@@ -556,11 +556,11 @@ public class pdc extends e {
 
     public final void N0() {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = qf6.M0(2131742490, null);
+        String M0 = qf6.M0(2131742489, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
         qdVar.U = qf6.G(this.H, "ForceSetPasswordAlertMessageShort", new Object[0]);
-        alertDialog$Builder.j(qf6.M0(2131743572, null), null);
+        alertDialog$Builder.j(qf6.M0(2131743571, null), null);
         alertDialog$Builder.g(qf6.M0(2131750546, null), new gdc(this, (byte) 0));
         uub.X((TextView) alertDialog$Builder.o().c(-2), wtb.q7, null);
     }
@@ -664,11 +664,11 @@ public class pdc extends e {
                     case 2:
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pdcVar.getParentActivity());
                         alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                        alertDialog$Builder.j(qf6.M0(2131745830, null), new gdc(pdcVar, (byte) 1));
-                        String M0 = qf6.M0(2131745805, null);
+                        alertDialog$Builder.j(qf6.M0(2131745829, null), new gdc(pdcVar, (byte) 1));
+                        String M0 = qf6.M0(2131745804, null);
                         qd qdVar = alertDialog$Builder.a;
                         qdVar.S = M0;
-                        qdVar.U = qf6.M0(2131745786, null);
+                        qdVar.U = qf6.M0(2131745785, null);
                         pdcVar.showDialog(qdVar);
                         break;
                     case 3:
@@ -685,11 +685,11 @@ public class pdc extends e {
                                     }
                                 } else {
                                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(pdcVar.getParentActivity());
-                                    String M02 = qf6.M0(2131742357, null);
+                                    String M02 = qf6.M0(2131742356, null);
                                     qd qdVar2 = alertDialog$Builder2.a;
                                     qdVar2.U = M02;
-                                    qdVar2.S = qf6.M0(2131742358, null);
-                                    alertDialog$Builder2.j(qf6.M0(2131742359, null), new gdc(pdcVar, (byte) 2));
+                                    qdVar2.S = qf6.M0(2131742357, null);
+                                    alertDialog$Builder2.j(qf6.M0(2131742358, null), new gdc(pdcVar, (byte) 2));
                                     alertDialog$Builder2.g(qf6.M0(2131752562, null), null);
                                     pdcVar.showDialog(qdVar2);
                                     TextView textView = (TextView) qdVar2.c(-1);
@@ -802,11 +802,11 @@ public class pdc extends e {
                     case 2:
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pdcVar.getParentActivity());
                         alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                        alertDialog$Builder.j(qf6.M0(2131745830, null), new gdc(pdcVar, (byte) 1));
-                        String M0 = qf6.M0(2131745805, null);
+                        alertDialog$Builder.j(qf6.M0(2131745829, null), new gdc(pdcVar, (byte) 1));
+                        String M0 = qf6.M0(2131745804, null);
                         qd qdVar = alertDialog$Builder.a;
                         qdVar.S = M0;
-                        qdVar.U = qf6.M0(2131745786, null);
+                        qdVar.U = qf6.M0(2131745785, null);
                         pdcVar.showDialog(qdVar);
                         break;
                     case 3:
@@ -823,11 +823,11 @@ public class pdc extends e {
                                     }
                                 } else {
                                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(pdcVar.getParentActivity());
-                                    String M02 = qf6.M0(2131742357, null);
+                                    String M02 = qf6.M0(2131742356, null);
                                     qd qdVar2 = alertDialog$Builder2.a;
                                     qdVar2.U = M02;
-                                    qdVar2.S = qf6.M0(2131742358, null);
-                                    alertDialog$Builder2.j(qf6.M0(2131742359, null), new gdc(pdcVar, (byte) 2));
+                                    qdVar2.S = qf6.M0(2131742357, null);
+                                    alertDialog$Builder2.j(qf6.M0(2131742358, null), new gdc(pdcVar, (byte) 2));
                                     alertDialog$Builder2.g(qf6.M0(2131752562, null), null);
                                     pdcVar.showDialog(qdVar2);
                                     TextView textView2 = (TextView) qdVar2.c(-1);
@@ -956,11 +956,11 @@ public class pdc extends e {
                     case 2:
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pdcVar.getParentActivity());
                         alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                        alertDialog$Builder.j(qf6.M0(2131745830, null), new gdc(pdcVar, (byte) 1));
-                        String M0 = qf6.M0(2131745805, null);
+                        alertDialog$Builder.j(qf6.M0(2131745829, null), new gdc(pdcVar, (byte) 1));
+                        String M0 = qf6.M0(2131745804, null);
                         qd qdVar = alertDialog$Builder.a;
                         qdVar.S = M0;
-                        qdVar.U = qf6.M0(2131745786, null);
+                        qdVar.U = qf6.M0(2131745785, null);
                         pdcVar.showDialog(qdVar);
                         break;
                     case 3:
@@ -977,11 +977,11 @@ public class pdc extends e {
                                     }
                                 } else {
                                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(pdcVar.getParentActivity());
-                                    String M02 = qf6.M0(2131742357, null);
+                                    String M02 = qf6.M0(2131742356, null);
                                     qd qdVar2 = alertDialog$Builder2.a;
                                     qdVar2.U = M02;
-                                    qdVar2.S = qf6.M0(2131742358, null);
-                                    alertDialog$Builder2.j(qf6.M0(2131742359, null), new gdc(pdcVar, (byte) 2));
+                                    qdVar2.S = qf6.M0(2131742357, null);
+                                    alertDialog$Builder2.j(qf6.M0(2131742358, null), new gdc(pdcVar, (byte) 2));
                                     alertDialog$Builder2.g(qf6.M0(2131752562, null), null);
                                     pdcVar.showDialog(qdVar2);
                                     TextView textView22 = (TextView) qdVar2.c(-1);
@@ -1086,11 +1086,11 @@ public class pdc extends e {
                     case 2:
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pdcVar.getParentActivity());
                         alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                        alertDialog$Builder.j(qf6.M0(2131745830, null), new gdc(pdcVar, (byte) 1));
-                        String M0 = qf6.M0(2131745805, null);
+                        alertDialog$Builder.j(qf6.M0(2131745829, null), new gdc(pdcVar, (byte) 1));
+                        String M0 = qf6.M0(2131745804, null);
                         qd qdVar = alertDialog$Builder.a;
                         qdVar.S = M0;
-                        qdVar.U = qf6.M0(2131745786, null);
+                        qdVar.U = qf6.M0(2131745785, null);
                         pdcVar.showDialog(qdVar);
                         break;
                     case 3:
@@ -1107,11 +1107,11 @@ public class pdc extends e {
                                     }
                                 } else {
                                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(pdcVar.getParentActivity());
-                                    String M02 = qf6.M0(2131742357, null);
+                                    String M02 = qf6.M0(2131742356, null);
                                     qd qdVar2 = alertDialog$Builder2.a;
                                     qdVar2.U = M02;
-                                    qdVar2.S = qf6.M0(2131742358, null);
-                                    alertDialog$Builder2.j(qf6.M0(2131742359, null), new gdc(pdcVar, (byte) 2));
+                                    qdVar2.S = qf6.M0(2131742357, null);
+                                    alertDialog$Builder2.j(qf6.M0(2131742358, null), new gdc(pdcVar, (byte) 2));
                                     alertDialog$Builder2.g(qf6.M0(2131752562, null), null);
                                     pdcVar.showDialog(qdVar2);
                                     TextView textView22 = (TextView) qdVar2.c(-1);
@@ -1276,7 +1276,7 @@ public class pdc extends e {
                 this.F = c7Var;
                 c7Var.setImageResource(R.drawable.msg_message);
                 this.F.setScaleType(scaleType);
-                this.F.setContentDescription(qf6.M0(2131743571, null));
+                this.F.setContentDescription(qf6.M0(2131743570, null));
                 c7 c7Var2 = this.F;
                 int i4 = wtb.i6;
                 final byte b9 = 1;
@@ -1338,11 +1338,11 @@ public class pdc extends e {
                             case 2:
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pdcVar.getParentActivity());
                                 alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                                alertDialog$Builder.j(qf6.M0(2131745830, null), new gdc(pdcVar, (byte) 1));
-                                String M0 = qf6.M0(2131745805, null);
+                                alertDialog$Builder.j(qf6.M0(2131745829, null), new gdc(pdcVar, (byte) 1));
+                                String M0 = qf6.M0(2131745804, null);
                                 qd qdVar = alertDialog$Builder.a;
                                 qdVar.S = M0;
-                                qdVar.U = qf6.M0(2131745786, null);
+                                qdVar.U = qf6.M0(2131745785, null);
                                 pdcVar.showDialog(qdVar);
                                 break;
                             case 3:
@@ -1359,11 +1359,11 @@ public class pdc extends e {
                                             }
                                         } else {
                                             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(pdcVar.getParentActivity());
-                                            String M02 = qf6.M0(2131742357, null);
+                                            String M02 = qf6.M0(2131742356, null);
                                             qd qdVar2 = alertDialog$Builder2.a;
                                             qdVar2.U = M02;
-                                            qdVar2.S = qf6.M0(2131742358, null);
-                                            alertDialog$Builder2.j(qf6.M0(2131742359, null), new gdc(pdcVar, (byte) 2));
+                                            qdVar2.S = qf6.M0(2131742357, null);
+                                            alertDialog$Builder2.j(qf6.M0(2131742358, null), new gdc(pdcVar, (byte) 2));
                                             alertDialog$Builder2.g(qf6.M0(2131752562, null), null);
                                             pdcVar.showDialog(qdVar2);
                                             TextView textView22 = (TextView) qdVar2.c(-1);
@@ -1555,7 +1555,7 @@ public class pdc extends e {
                     this.f.setTextSize(1, 14.0f);
                     this.f.setLineSpacing(pl.M(2.0f), 1.0f);
                     this.f.setPadding(pl.M(32.0f), 0, pl.M(32.0f), 0);
-                    this.f.setText(qf6.M0(2131745788, null));
+                    this.f.setText(qf6.M0(2131745787, null));
                     kubVar.addView(this.f, sye.t(-2, -2, 49, 0, 0, 0, 25));
                     final byte b12 = 2;
                     this.f.setOnClickListener(new View.OnClickListener(this) { // from class: cdc
@@ -1613,11 +1613,11 @@ public class pdc extends e {
                                 case 2:
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pdcVar.getParentActivity());
                                     alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                                    alertDialog$Builder.j(qf6.M0(2131745830, null), new gdc(pdcVar, (byte) 1));
-                                    String M0 = qf6.M0(2131745805, null);
+                                    alertDialog$Builder.j(qf6.M0(2131745829, null), new gdc(pdcVar, (byte) 1));
+                                    String M0 = qf6.M0(2131745804, null);
                                     qd qdVar = alertDialog$Builder.a;
                                     qdVar.S = M0;
-                                    qdVar.U = qf6.M0(2131745786, null);
+                                    qdVar.U = qf6.M0(2131745785, null);
                                     pdcVar.showDialog(qdVar);
                                     break;
                                 case 3:
@@ -1634,11 +1634,11 @@ public class pdc extends e {
                                                 }
                                             } else {
                                                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(pdcVar.getParentActivity());
-                                                String M02 = qf6.M0(2131742357, null);
+                                                String M02 = qf6.M0(2131742356, null);
                                                 qd qdVar2 = alertDialog$Builder2.a;
                                                 qdVar2.U = M02;
-                                                qdVar2.S = qf6.M0(2131742358, null);
-                                                alertDialog$Builder2.j(qf6.M0(2131742359, null), new gdc(pdcVar, (byte) 2));
+                                                qdVar2.S = qf6.M0(2131742357, null);
+                                                alertDialog$Builder2.j(qf6.M0(2131742358, null), new gdc(pdcVar, (byte) 2));
                                                 alertDialog$Builder2.g(qf6.M0(2131752562, null), null);
                                                 pdcVar.showDialog(qdVar2);
                                                 TextView textView22 = (TextView) qdVar2.c(-1);
@@ -1723,7 +1723,7 @@ public class pdc extends e {
                 }
                 if (!TextUtils.isEmpty(this.b0)) {
                     this.h.setVisibility(0);
-                    this.h.setText(qf6.M0(2131742359, null));
+                    this.h.setText(qf6.M0(2131742358, null));
                 }
                 this.actionBar.getTitleTextView().setAlpha(0.0f);
                 this.s.setText(qf6.M0(b5 == 0 ? 2131751073 : 2131746127, null));
@@ -1778,7 +1778,7 @@ public class pdc extends e {
                 this.actionBar.setTitle(qf6.M0(2131747158, null));
                 this.actionBar.getTitleTextView().setAlpha(0.0f);
                 this.h.setVisibility(0);
-                this.h.setText(qf6.M0(2131742359, null));
+                this.h.setText(qf6.M0(2131742358, null));
                 this.c.setText(qf6.M0(2131747158, null));
                 this.d.setText(qf6.M0(2131747157, null));
                 this.d.setVisibility(0);
@@ -1799,7 +1799,7 @@ public class pdc extends e {
                     this.h.setVisibility(0);
                     this.h.setAlpha(0.0f);
                     r12 = 0;
-                    this.h.setText(qf6.M0(2131742359, null));
+                    this.h.setText(qf6.M0(2131742358, null));
                 }
                 this.c.setText(qf6.M0(2131746058, r12));
                 this.d.setText(qf6.M0(2131746059, r12));
@@ -1836,7 +1836,7 @@ public class pdc extends e {
                     valueOf.setSpan(new qsb(psbVar, 0), indexOf, i7, 0);
                 }
                 lva lvaVar2 = this.d;
-                String M02 = qf6.M0(2131745792, null);
+                String M02 = qf6.M0(2131745791, null);
                 CharSequence[] charSequenceArr = new CharSequence[1];
                 charSequenceArr[r10] = valueOf;
                 lvaVar2.setText(pl.n0(M02, charSequenceArr));
@@ -1848,9 +1848,9 @@ public class pdc extends e {
                 b = 0;
                 break;
             case 5:
-                this.actionBar.setTitle(qf6.M0(2131743258, null));
+                this.actionBar.setTitle(qf6.M0(2131743257, null));
                 this.actionBar.getTitleTextView().setAlpha(0.0f);
-                this.c.setText(qf6.M0(2131743258, null));
+                this.c.setText(qf6.M0(2131743257, null));
                 this.s.setVisibility(8);
                 this.f0.setVisibility(0);
                 lva lvaVar3 = this.d;
@@ -1861,7 +1861,7 @@ public class pdc extends e {
                 this.h.setVisibility(0);
                 this.h.setGravity(17);
                 ((ViewGroup.MarginLayoutParams) this.h.getLayoutParams()).bottomMargin = 0;
-                this.h.setText(qf6.M0(2131745833, null));
+                this.h.setText(qf6.M0(2131745832, null));
                 final byte b13 = 3;
                 this.h.setOnClickListener(new View.OnClickListener(this) { // from class: cdc
                     public final /* synthetic */ pdc b;
@@ -1918,11 +1918,11 @@ public class pdc extends e {
                             case 2:
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pdcVar.getParentActivity());
                                 alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                                alertDialog$Builder.j(qf6.M0(2131745830, null), new gdc(pdcVar, (byte) 1));
-                                String M03 = qf6.M0(2131745805, null);
+                                alertDialog$Builder.j(qf6.M0(2131745829, null), new gdc(pdcVar, (byte) 1));
+                                String M03 = qf6.M0(2131745804, null);
                                 qd qdVar = alertDialog$Builder.a;
                                 qdVar.S = M03;
-                                qdVar.U = qf6.M0(2131745786, null);
+                                qdVar.U = qf6.M0(2131745785, null);
                                 pdcVar.showDialog(qdVar);
                                 break;
                             case 3:
@@ -1939,11 +1939,11 @@ public class pdc extends e {
                                             }
                                         } else {
                                             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(pdcVar.getParentActivity());
-                                            String M022 = qf6.M0(2131742357, null);
+                                            String M022 = qf6.M0(2131742356, null);
                                             qd qdVar2 = alertDialog$Builder2.a;
                                             qdVar2.U = M022;
-                                            qdVar2.S = qf6.M0(2131742358, null);
-                                            alertDialog$Builder2.j(qf6.M0(2131742359, null), new gdc(pdcVar, (byte) 2));
+                                            qdVar2.S = qf6.M0(2131742357, null);
+                                            alertDialog$Builder2.j(qf6.M0(2131742358, null), new gdc(pdcVar, (byte) 2));
                                             alertDialog$Builder2.g(qf6.M0(2131752562, null), null);
                                             pdcVar.showDialog(qdVar2);
                                             TextView textView22 = (TextView) qdVar2.c(-1);
@@ -1989,26 +1989,26 @@ public class pdc extends e {
                 b = 0;
                 break;
             case 6:
-                this.c.setText(qf6.M0(2131743570, null));
-                this.d.setText(qf6.M0(2131745261, null));
-                this.b.setText(qf6.M0(2131743572, null));
+                this.c.setText(qf6.M0(2131743569, null));
+                this.d.setText(qf6.M0(2131745260, null));
+                this.b.setText(qf6.M0(2131743571, null));
                 this.d.setVisibility(0);
                 this.a.f(R.raw.tsv_setup_intro, es7.V1, es7.V1, null);
                 this.a.d();
                 b = 0;
                 break;
             case 7:
-                this.c.setText(qf6.M0(2131743574, null));
-                this.d.setText(qf6.M0(2131743573, null));
+                this.c.setText(qf6.M0(2131743573, null));
+                this.d.setText(qf6.M0(2131743572, null));
                 if (this.Z) {
-                    this.b.setText(qf6.M0(2131743576, null));
+                    this.b.setText(qf6.M0(2131743575, null));
                 } else {
                     boolean z = this.I;
                     TextView textView6 = this.b;
                     if (z) {
                         textView6.setText(qf6.M0(2131751728, null));
                     } else {
-                        textView6.setText(qf6.M0(2131743575, null));
+                        textView6.setText(qf6.M0(2131743574, null));
                     }
                 }
                 this.d.setVisibility(0);
@@ -2127,10 +2127,10 @@ public class pdc extends e {
     public final void n0() {
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.resendPasswordEmail(), new og2((byte) 0));
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = qf6.M0(2131745832, null);
+        String M0 = qf6.M0(2131745831, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.U = M0;
-        qdVar.S = qf6.M0(2131743570, null);
+        qdVar.S = qf6.M0(2131743569, null);
         alertDialog$Builder.j(qf6.M0(2131747545, null), null);
         showDialog(qdVar);
     }
@@ -2264,7 +2264,7 @@ public class pdc extends e {
             TL_account.Password password = (TL_account.Password) tLObject;
             this.V = password;
             if (!TwoStepVerificationActivity.b0(password, false)) {
-                rj.u0(getParentActivity(), qf6.M0(2131743459, null), true);
+                rj.u0(getParentActivity(), qf6.M0(2131743458, null), true);
                 return;
             }
             this.U = !TextUtils.isEmpty(this.V.email_unconfirmed_pattern);
@@ -2393,11 +2393,11 @@ public class pdc extends e {
             boolean z = this.V.has_recovery;
             qd qdVar = alertDialog$Builder.a;
             if (z) {
-                qdVar.U = qf6.M0(2131742356, null);
-            } else {
                 qdVar.U = qf6.M0(2131742355, null);
+            } else {
+                qdVar.U = qf6.M0(2131742354, null);
             }
-            qdVar.S = qf6.M0(2131742340, null);
+            qdVar.S = qf6.M0(2131742339, null);
             Dialog showDialog = showDialog(qdVar);
             if (showDialog != null) {
                 showDialog.setCanceledOnTouchOutside(false);
@@ -2553,11 +2553,11 @@ public class pdc extends e {
                     alertDialog$Builder.j(qf6.M0(2131747545, null), new k2a(this, bArr, (byte) 17));
                     qd qdVar = alertDialog$Builder.a;
                     if (str == null && (password = this.V) != null && password.has_password) {
-                        qdVar.U = qf6.M0(2131742355, null);
+                        qdVar.U = qf6.M0(2131742354, null);
                     } else {
-                        qdVar.U = qf6.M0(2131742346, null);
+                        qdVar.U = qf6.M0(2131742345, null);
                     }
-                    qdVar.S = qf6.M0(2131742340, null);
+                    qdVar.S = qf6.M0(2131742339, null);
                     Dialog showDialog = showDialog(qdVar);
                     if (showDialog != null) {
                         showDialog.setCanceledOnTouchOutside(false);

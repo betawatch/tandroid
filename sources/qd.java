@@ -34,7 +34,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class qd extends Dialog implements Drawable.Callback, as7 {
     public static final /* synthetic */ int k1 = 0;
@@ -989,12 +989,12 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
     public final void p() {
         if (this.j0 && this.L == null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.S0, getContext());
-            String M0 = qf6.M0(2131744473, null);
+            String M0 = qf6.M0(2131744472, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.M0(2131744474, null);
-            alertDialog$Builder.j(qf6.M0(2131742849, null), null);
-            alertDialog$Builder.g(qf6.M0(2131744482, null), new m0(this, (byte) 8));
+            qdVar.U = qf6.M0(2131744473, null);
+            alertDialog$Builder.j(qf6.M0(2131742848, null), null);
+            alertDialog$Builder.g(qf6.M0(2131744481, null), new m0(this, (byte) 8));
             alertDialog$Builder.i(new o1(this, (byte) 1));
             try {
                 this.L = alertDialog$Builder.o();

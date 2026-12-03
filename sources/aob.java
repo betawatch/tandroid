@@ -21,7 +21,7 @@ import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class aob implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -177,7 +177,7 @@ public final /* synthetic */ class aob implements View.OnClickListener {
                 final thc thcVar2 = (thc) this.b;
                 final TLRPC.User user = (TLRPC.User) this.c;
                 dy5 I = dy5.I(thcVar2.c, thcVar2.H0, (View) view.getParent());
-                I.b(R.drawable.profile_discuss, qf6.M0(2131745314, null), new Runnable() { // from class: qhc
+                I.b(R.drawable.profile_discuss, qf6.M0(2131745313, null), new Runnable() { // from class: qhc
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b3 = b2;

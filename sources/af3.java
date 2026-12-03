@@ -17,7 +17,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class af3 extends LinearLayout implements ptb {
     public int E;
@@ -91,17 +91,17 @@ public final class af3 extends LinearLayout implements ptb {
             addView(qqbVar, sye.c(-2.0f, -1));
             qqb qqbVar2 = new qqb(context);
             this.f = qqbVar2;
-            qqbVar2.o(R.drawable.msg_colors, qf6.M0(2131745204, null), false);
+            qqbVar2.o(R.drawable.msg_colors, qf6.M0(2131745203, null), false);
             addView(qqbVar2, sye.c(-2.0f, -1));
             qqbVar.setOnClickListener(new ye3(this, eVar, r9));
             l79Var.h = true;
             qqbVar2.setOnClickListener(new s91(eVar, (byte) 27));
             if (wtb.i1()) {
-                qqbVar.p(qf6.M0(2131745179, null), l79Var, true);
+                qqbVar.p(qf6.M0(2131745178, null), l79Var, true);
                 qqbVar.x += 2;
             } else {
                 l79Var.I(l79Var.e[0] - 1);
-                qqbVar.p(qf6.M0(2131745180, null), l79Var, true);
+                qqbVar.p(qf6.M0(2131745179, null), l79Var, true);
                 qqbVar.x += 2;
             }
         }
@@ -334,7 +334,7 @@ public final class af3 extends LinearLayout implements ptb {
                 if (!l79Var.l0) {
                     this.d.I(wtb.i1() ? 0 : this.d.e[0] - 1);
                 }
-                this.e.p(qf6.M0(wtb.i1() ? 2131745179 : 2131745180, null), this.d, true);
+                this.e.p(qf6.M0(wtb.i1() ? 2131745178 : 2131745179, null), this.d, true);
                 this.e.x += 2;
             }
         }

@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.utils.twidget.p;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class o7d {
     public boolean A;
@@ -444,7 +444,7 @@ public final class o7d {
             j7dVar2.c();
         }
         j7d j7dVar3 = this.p;
-        canvas.drawText(qf6.M0(((j7dVar3 == null || (zVar = j7dVar3.e) == null) ? null : zVar.U) == null ? 2131742417 : 2131742418, null), 12.0f * f, f * 28.0f, this.d);
+        canvas.drawText(qf6.M0(((j7dVar3 == null || (zVar = j7dVar3.e) == null) ? null : zVar.U) == null ? 2131742416 : 2131742417, null), 12.0f * f, f * 28.0f, this.d);
         return false;
     }
 

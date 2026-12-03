@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class bb7 extends lc9 {
     public final Context c;
@@ -94,7 +94,7 @@ public final class bb7 extends lc9 {
                 if (i == db7Var.P) {
                     hj5Var.setTopMargin(9);
                     hj5Var.setPadding(0, 0, 0, pl.M(8.0f));
-                    hj5Var.setText(qf6.a0("StatisticOverview", null, 2131744536, new Object[0]));
+                    hj5Var.setText(qf6.a0("StatisticOverview", null, 2131744535, new Object[0]));
                     return;
                 } else {
                     hj5Var.setTopMargin(11);
@@ -150,7 +150,7 @@ public final class bb7 extends lc9 {
                 i6 = i9;
             }
             textViewArr[0].setText(pl.p0(i3, 0));
-            textViewArr2[0].setText(qf6.M0(2131744534, null));
+            textViewArr2[0].setText(qf6.M0(2131744533, null));
             textViewArr[1].setText(pl.p0(db7Var2.V, 0));
             textViewArr2[1].setText(qf6.a0("PublicShares", null, 2131746297, new Object[0]));
             textViewArr[2].setText(pl.p0(i4, 0));

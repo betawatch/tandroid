@@ -17,7 +17,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.c;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class wtc implements dq3 {
     public static boolean p0;
@@ -1067,7 +1067,7 @@ public final class wtc implements dq3 {
                             eyVar = new ey(ztcVar3, textPaint.getTextSize());
                             ztcVar3.O = eyVar;
                         }
-                        eyVar.j(ztcVar3.L, false);
+                        eyVar.i(ztcVar3.L, false);
                         ztcVar3.s0 = true;
                         ztcVar3.u0 = SystemClock.uptimeMillis();
                         ztcVar3.w0 = 0L;
@@ -1099,7 +1099,7 @@ public final class wtc implements dq3 {
     }
 
     public final void u() {
-        String a0 = DictationAsr.Q(new long[2]) ? qf6.a0(null, null, 2131744965, Long.valueOf(Math.round(r1[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(r1[1] / 1048576.0d)))) : null;
+        String a0 = DictationAsr.Q(new long[2]) ? qf6.a0(null, null, 2131744964, Long.valueOf(Math.round(r1[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(r1[1] / 1048576.0d)))) : null;
         ztc ztcVar = this.h;
         if (ztcVar != null) {
             ztcVar.setPlaceholder(a0);

@@ -33,7 +33,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class h98 extends e implements as7 {
     public final z25 E;
@@ -416,7 +416,7 @@ public final class h98 extends e implements as7 {
                 }
                 a98 a98Var = this.h;
                 if (a98Var.h >= 0) {
-                    c41.b0(this.I).M(b98.a(this.currentAccount, this.h.h), qf6.M0(z2 ? 2131752402 : 2131743395, null)).j();
+                    c41.b0(this.I).M(b98.a(this.currentAccount, this.h.h), qf6.M0(z2 ? 2131752402 : 2131743394, null)).j();
                 } else {
                     if (a98Var.s == null) {
                         return;
@@ -433,7 +433,7 @@ public final class h98 extends e implements as7 {
                         int intValue = arrayList.get(0).intValue() | (-16777216);
                         b98Var = new b98(intValue, arrayList.size() >= 2 ? arrayList.get(1).intValue() | (-16777216) : intValue, arrayList.size() >= 3 ? arrayList.get(2).intValue() | (-16777216) : intValue, tL_peerColorCollectible.gift_emoji_id);
                     }
-                    b0.M(b98Var, qf6.M0(z2 ? 2131752402 : 2131743395, null)).j();
+                    b0.M(b98Var, qf6.M0(z2 ? 2131752402 : 2131743394, null)).j();
                 }
                 this.I = null;
             }
@@ -447,7 +447,7 @@ public final class h98 extends e implements as7 {
                     if (j != 0) {
                         c41 b02 = c41.b0(eVar);
                         TLRPC.Document e = em.e(this.currentAccount, this.n.n);
-                        String M0 = qf6.M0(z2 ? 2131752287 : 2131743377, null);
+                        String M0 = qf6.M0(z2 ? 2131752287 : 2131743376, null);
                         b02.getClass();
                         b31 b31Var = new b31(b02.X(), b02.c);
                         boolean C4 = u87.C4(e);
@@ -463,10 +463,10 @@ public final class h98 extends e implements as7 {
                         b31Var.b.setMaxLines(3);
                         b02.b(b31Var, 2750).j();
                     } else {
-                        zt2.v(null, z2 ? 2131752285 : 2131743375, c41.b0(eVar), R.raw.contact_check, 36);
+                        zt2.v(null, z2 ? 2131752285 : 2131743374, c41.b0(eVar), R.raw.contact_check, 36);
                     }
                 } else {
-                    c41.b0(this.I).M(b98.c(this.currentAccount, this.n.h), qf6.M0(z2 ? 2131752288 : 2131743378, null)).j();
+                    c41.b0(this.I).M(b98.c(this.currentAccount, this.n.h), qf6.M0(z2 ? 2131752288 : 2131743377, null)).j();
                 }
             }
             this.I = null;
@@ -643,7 +643,7 @@ public final class h98 extends e implements as7 {
         } else {
             ng4 ng4Var = new ng4(context);
             this.N = ng4Var;
-            ng4Var.setTabs(qf6.M0(z ? 2131752394 : 2131743385, null), qf6.M0(z ? 2131752395 : 2131743386, null));
+            ng4Var.setTabs(qf6.M0(z ? 2131752394 : 2131743384, null), qf6.M0(z ? 2131752395 : 2131743385, null));
             this.N.r = new e88(this, b2);
             K0();
             this.M.addView(this.N, sye.e(-1, 40, 17));
@@ -882,10 +882,10 @@ public final class h98 extends e implements as7 {
         }
         if (z && getVisibleDialog() == null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M0 = qf6.M0(z2 ? 2131752392 : 2131743384, null);
+            String M0 = qf6.M0(z2 ? 2131752392 : 2131743383, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.M0(z2 ? 2131752391 : 2131743383, null);
+            qdVar.U = qf6.M0(z2 ? 2131752391 : 2131743382, null);
             alertDialog$Builder.g(qf6.M0(2131751326, null), new i88(this, (byte) 1));
             alertDialog$Builder.j(qf6.M0(2131754201, null), new i88(this, (byte) 2));
             showDialog(qdVar);

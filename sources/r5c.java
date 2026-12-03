@@ -45,7 +45,7 @@ import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class r5c extends e implements as7, m02, fn6 {
     public static final HashSet s1 = new HashSet();
@@ -584,7 +584,7 @@ public class r5c extends e implements as7, m02, fn6 {
         }
         a8 a8Var2 = new a8(getParentActivity(), z, z);
         if (getMessagesController().p2(j2, tL_forumTopic.id, null)) {
-            a8Var2.j(qf6.M0(2131743488, null), R.drawable.msg_mute, null);
+            a8Var2.j(qf6.M0(2131743487, null), R.drawable.msg_mute, null);
         } else {
             a8Var2.j(qf6.M0(2131748057, null), R.drawable.msg_unmute, null);
         }
@@ -595,7 +595,7 @@ public class r5c extends e implements as7, m02, fn6 {
         if (oe2.i(this.currentAccount, f(), tL_forumTopic)) {
             a8 a8Var3 = new a8(getParentActivity(), false, false);
             if (tL_forumTopic.closed) {
-                a8Var3.j(qf6.M0(2131745796, null), R.drawable.msg_topic_restart, null);
+                a8Var3.j(qf6.M0(2131745795, null), R.drawable.msg_topic_restart, null);
             } else {
                 a8Var3.j(qf6.M0(2131751996, null), R.drawable.msg_topic_close, null);
             }
@@ -752,14 +752,14 @@ public class r5c extends e implements as7, m02, fn6 {
             r7 h = t.h(12, R.drawable.msg_archive_hide, pl.M(54.0f), qf6.M0(2131749071, null));
             this.i0 = h;
             h.setVisibility(8);
-            r7 h2 = t.h(13, R.drawable.msg_archive_show, pl.M(54.0f), qf6.M0(2131745066, null));
+            r7 h2 = t.h(13, R.drawable.msg_archive_show, pl.M(54.0f), qf6.M0(2131745065, null));
             this.j0 = h2;
             h2.setVisibility(8);
             r7 h3 = t.h(0, R.drawable.ic_ab_other, pl.M(54.0f), qf6.M0(2131754834, null));
             this.n0 = h3;
             this.k0 = h3.e(8, R.drawable.msg_markread, qf6.M0(2131748424, null));
             this.l0 = this.n0.e(9, R.drawable.msg_topic_close, qf6.M0(2131751996, null));
-            this.m0 = this.n0.e(10, R.drawable.msg_topic_restart, qf6.M0(2131745796, null));
+            this.m0 = this.n0.e(10, R.drawable.msg_topic_restart, qf6.M0(2131745795, null));
         }
         if (this.inPreviewMode) {
             ((View) this.fragmentView.getParent()).invalidate();
@@ -867,7 +867,7 @@ public class r5c extends e implements as7, m02, fn6 {
         this.l0.setVisibility((i6 != 0 || i7 <= 0) ? 8 : 0);
         this.l0.setText(qf6.M0(i7 > 1 ? 2131751995 : 2131751996, null));
         this.m0.setVisibility((i7 != 0 || i6 <= 0) ? 8 : 0);
-        this.m0.setText(i6 > 1 ? qf6.M0(2131745795, null) : qf6.M0(2131745796, null));
+        this.m0.setText(i6 > 1 ? qf6.M0(2131745794, null) : qf6.M0(2131745795, null));
         this.h0.setVisibility(i8 == hashSet3.size() ? 0 : 8);
         this.i0.setVisibility((i9 == 1 && hashSet3.size() == 1) ? 0 : 8);
         this.j0.setVisibility((i10 == 1 && hashSet3.size() == 1) ? 0 : 8);
@@ -939,7 +939,7 @@ public class r5c extends e implements as7, m02, fn6 {
                 if (this.v0) {
                     u92Var.setTitle(qf6.M0(2131750527, null));
                 } else {
-                    u92Var.setTitle(qf6.M0(2131745362, null));
+                    u92Var.setTitle(qf6.M0(2131745361, null));
                 }
             }
             this.q0.setVisibility(8);
@@ -1352,7 +1352,7 @@ public class r5c extends e implements as7, m02, fn6 {
             a2.N();
             a2.K(new p20(this, b3));
             this.q0.setSearchPaddingStart(56);
-            this.q0.setSearchFieldHint(qf6.M0(2131745549, null));
+            this.q0.setSearchFieldHint(qf6.M0(2131745548, null));
             EditTextBoldCursor searchField = this.q0.getSearchField();
             uub.X(searchField, wtb.G6, getResourceProvider());
             uub.D(searchField, wtb.Jj, getResourceProvider());
@@ -1361,7 +1361,7 @@ public class r5c extends e implements as7, m02, fn6 {
         r7 b5 = w.b(0, R.drawable.ic_ab_other, null);
         this.r0 = b5;
         b5.setContentDescription(qf6.M0(2131754834, null));
-        this.r0.e(1, R.drawable.msg_discussion, qf6.M0(2131743643, null));
+        this.r0.e(1, R.drawable.msg_discussion, qf6.M0(2131743642, null));
         final byte b6 = 2;
         this.S = this.r0.e(2, R.drawable.msg_addcontact, qf6.M0(2131754394, null));
         r7 r7Var = this.r0;
@@ -1495,9 +1495,9 @@ public class r5c extends e implements as7, m02, fn6 {
         if (qf6.a0) {
             spannableStringBuilder = new SpannableStringBuilder("  ");
             spannableStringBuilder.setSpan(new no2(R.drawable.attach_arrow_left, 0), 0, 1, 0);
-            spannableStringBuilder.append((CharSequence) qf6.M0(2131743896, null));
+            spannableStringBuilder.append((CharSequence) qf6.M0(2131743895, null));
         } else {
-            spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131743896, null));
+            spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131743895, null));
             spannableStringBuilder.append((CharSequence) "  ");
             spannableStringBuilder.setSpan(new no2(R.drawable.arrow_newchat, 0), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
         }

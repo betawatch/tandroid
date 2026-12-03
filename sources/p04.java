@@ -21,7 +21,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class p04 extends ly0 implements as7 {
     public static Pattern L1;
@@ -148,7 +148,7 @@ public class p04 extends ly0 implements as7 {
         frameLayout.addView(l, sye.d(-1, -1.0f, 80, 0.0f, 0.0f, 0.0f, 19.0f));
         up8 up8Var = new up8(this.H0, context, false);
         this.s1 = up8Var;
-        up8Var.b(qf6.M0(2131743504, null), new lj3(this, (byte) 5), false);
+        up8Var.b(qf6.M0(2131743503, null), new lj3(this, (byte) 5), false);
         up8Var.setIcon(R.raw.unlock_icon);
         up8Var.w.setClickable(true);
         frameLayout.addView(up8Var, sye.d(-1, 48.0f, 80, 12.0f, 10.0f, 12.0f, 10.0f));
@@ -308,7 +308,7 @@ public class p04 extends ly0 implements as7 {
                 int i3 = K0 < E ? 0 : 1;
                 e07 e07Var = this.u1;
                 e07Var.b = i3;
-                e07Var.o(E, (pl.q.y / 2) - pl.M(170.0f), false, false);
+                e07Var.n(E, (pl.q.y / 2) - pl.M(170.0f), false, false);
             } else {
                 uwVar.C0(E);
             }

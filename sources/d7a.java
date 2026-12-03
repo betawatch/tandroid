@@ -24,7 +24,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.webrtc.VideoSource;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class d7a implements Runnable {
     public final /* synthetic */ byte a;
@@ -496,7 +496,7 @@ public final /* synthetic */ class d7a implements Runnable {
                     ah7.s1(q0bVar2.a).d4(tL_users_userFull.chats, false);
                     TLRPC.UserFull userFull = tL_users_userFull.full_user;
                     if (userFull != null && (disallowedGiftsSettings = userFull.disallowed_stargifts) != null && disallowedGiftsSettings.disallow_unique_stargifts) {
-                        a10.v(qf6.a0(null, null, 2131743381, vh3.s(l.longValue())), new c41(l05VarArr[0].c, q0bVar2.H0), R.raw.error, 36);
+                        a10.v(qf6.a0(null, null, 2131743380, vh3.s(l.longValue())), new c41(l05VarArr[0].c, q0bVar2.H0), R.raw.error, 36);
                         break;
                     } else {
                         is9Var.run();

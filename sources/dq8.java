@@ -14,7 +14,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class dq8 extends ly0 implements as7 {
     public static final /* synthetic */ int E1 = 0;
@@ -178,7 +178,7 @@ public final class dq8 extends ly0 implements as7 {
         uub.h(wtb.h5, stbVar, frameLayout2);
         linearLayout.addView(frameLayout2, sye.r(-1, 68, 80));
         if (i2 == 40) {
-            up8Var.c(q0b.f2(qf6.M0(2131743527, null)), true, false);
+            up8Var.c(q0b.f2(qf6.M0(2131743526, null)), true, false);
         } else if (ygc.h(i).p()) {
             up8Var.c(qf6.M0(2131747545, null), false, false);
         }
@@ -275,12 +275,12 @@ public final class dq8 extends ly0 implements as7 {
         int i2 = this.w1;
         ArrayList arrayList = this.j1;
         if (((zq8) arrayList.get(i2)).a == 14) {
-            this.D1.setTitle(qf6.M0(2131743444, null));
+            this.D1.setTitle(qf6.M0(2131743443, null));
             this.D1.requestLayout();
             return;
         }
         if (((zq8) arrayList.get(this.w1)).a == 28) {
-            this.D1.setTitle(qf6.M0(2131743889, null));
+            this.D1.setTitle(qf6.M0(2131743888, null));
             this.D1.requestLayout();
             return;
         }
@@ -389,12 +389,12 @@ public final class dq8 extends ly0 implements as7 {
         }
         byte b = this.t1;
         if (b == 4) {
-            up8Var.f.setText(qf6.M0(2131743498, null));
+            up8Var.f.setText(qf6.M0(2131743497, null));
             up8Var.setIcon(R.raw.unlock_icon);
         } else if (b != 10) {
             up8Var.f.setText(qf6.M0(2131754938, null));
         } else {
-            up8Var.f.setText(qf6.M0(2131743499, null));
+            up8Var.f.setText(qf6.M0(2131743498, null));
             up8Var.setIcon(R.raw.unlock_icon);
         }
     }

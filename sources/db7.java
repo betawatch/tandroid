@@ -21,7 +21,7 @@ import org.telegram.tgnet.tl.TL_stats;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class db7 extends e implements as7 {
     public boolean E;
@@ -310,7 +310,7 @@ public class db7 extends e implements as7 {
         if (!u87Var.x4() || !(u87Var.l instanceof TL_stories.TL_storyItemDeleted)) {
             return false;
         }
-        zt2.v(null, 2131744244, c41.b0(this), R.raw.story_bomb1, 36);
+        zt2.v(null, 2131744243, c41.b0(this), R.raw.story_bomb1, 36);
         return true;
     }
 
@@ -441,7 +441,7 @@ public class db7 extends e implements as7 {
             statsGraph = tL_messageStats.views_graph;
             statsGraph2 = tL_messageStats.reactions_by_emotion_graph;
         }
-        this.r = p7b.g0(statsGraph, qf6.M0(2131743166, null), 1, false);
+        this.r = p7b.g0(statsGraph, qf6.M0(2131743165, null), 1, false);
         this.s = p7b.g0(statsGraph2, qf6.M0(2131746099, null), 2, false);
         b7b b7bVar = this.r;
         if (b7bVar == null || b7bVar.d.a.length > 5) {
@@ -589,7 +589,7 @@ public class db7 extends e implements as7 {
             this.c0.setChatAvatar(M0);
             return;
         }
-        za7Var.setTitle(qf6.M0(2131744096, null));
+        za7Var.setTitle(qf6.M0(2131744095, null));
         za7 za7Var2 = this.c0;
         if (za7Var2.getSubtitleTextView() != null) {
             za7Var2.getSubtitleTextView().setVisibility(8);
@@ -615,7 +615,7 @@ public class db7 extends e implements as7 {
                 arrayList.clear();
             }
             w.removeAllViews();
-            w.a(0, R.drawable.ic_ab_other).e(1, R.drawable.msg_stats, qf6.M0(2131743195, null));
+            w.a(0, R.drawable.ic_ab_other).e(1, R.drawable.msg_stats, qf6.M0(2131743194, null));
         }
     }
 

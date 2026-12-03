@@ -8,7 +8,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yxa implements qic {
     public final /* synthetic */ q0b a;
@@ -44,12 +44,12 @@ public final /* synthetic */ class yxa implements qic {
         if (A < max) {
             k11Var.b();
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, q0bVar.H0, q0bVar.getContext());
-            String M0 = qf6.M0(2131742700, null);
+            String M0 = qf6.M0(2131742699, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.V(null, null, 2131742699, c.r(max, false));
-            alertDialog$Builder.g(qf6.M0(2131742698, null), null);
-            alertDialog$Builder.j(qf6.M0(2131742546, null), new qxa(q0bVar, b));
+            qdVar.U = qf6.V(null, null, 2131742698, c.r(max, false));
+            alertDialog$Builder.g(qf6.M0(2131742697, null), null);
+            alertDialog$Builder.j(qf6.M0(2131742545, null), new qxa(q0bVar, b));
             alertDialog$Builder.o();
             return;
         }

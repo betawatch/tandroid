@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class gc5 extends d6 {
     public final /* synthetic */ LaunchActivity a;
@@ -67,14 +67,14 @@ public final class gc5 extends d6 {
             boolean W = oe2.W(fd5Var.O2);
             qd qdVar = alertDialog$Builder.a;
             if (W) {
-                qdVar.S = qf6.M0(2131743118, null);
-                qdVar.U = qf6.M0(2131743119, null);
+                qdVar.S = qf6.M0(2131743117, null);
+                qdVar.U = qf6.M0(2131743118, null);
             } else {
-                qdVar.S = qf6.M0(2131743017, null);
-                qdVar.U = qf6.M0(2131743018, null);
+                qdVar.S = qf6.M0(2131743016, null);
+                qdVar.U = qf6.M0(2131743017, null);
             }
             qdVar.J = wtb.gh;
-            alertDialog$Builder.j(qf6.M0(2131743019, null), new zb5(this));
+            alertDialog$Builder.j(qf6.M0(2131743018, null), new zb5(this));
             alertDialog$Builder.g(qf6.M0(2131752562, null), null);
             qdVar.j(wtb.w0(null, wtb.lh, false));
             qdVar.show();
@@ -107,13 +107,13 @@ public final class gc5 extends d6 {
             int i2 = wtb.gh;
             qd qdVar2 = alertDialog$Builder2.a;
             qdVar2.J = i2;
-            qdVar2.S = qf6.M0(2131742957, null);
+            qdVar2.S = qf6.M0(2131742956, null);
             if (oe2.W(fd5Var.O2)) {
-                qdVar2.U = qf6.M0(2131743090, null);
+                qdVar2.U = qf6.M0(2131743089, null);
             } else {
-                qdVar2.U = qf6.M0(2131742958, null);
+                qdVar2.U = qf6.M0(2131742957, null);
             }
-            alertDialog$Builder2.j(qf6.M0(2131744482, null), new s51(b3, this, z));
+            alertDialog$Builder2.j(qf6.M0(2131744481, null), new s51(b3, this, z));
             alertDialog$Builder2.g(qf6.M0(2131752562, null), null);
             qdVar2.j(wtb.w0(null, wtb.lh, false));
             qdVar2.show();
@@ -157,9 +157,9 @@ public final class gc5 extends d6 {
             qd qdVar3 = alertDialog$Builder3.a;
             qdVar3.J = i3;
             if (oe2.W(fd5Var.O2)) {
-                qdVar3.S = qf6.M0(2131743089, null);
+                qdVar3.S = qf6.M0(2131743088, null);
             } else {
-                qdVar3.S = qf6.M0(2131742956, null);
+                qdVar3.S = qf6.M0(2131742955, null);
             }
             qdVar3.z0 = false;
             alertDialog$Builder3.g(qf6.M0(2131752562, null), new wg4(editTextBoldCursor, b));
@@ -189,7 +189,7 @@ public final class gc5 extends d6 {
                 editTextBoldCursor.setText(fd5Var.P2.b.title);
                 editTextBoldCursor.setSelection(editTextBoldCursor.length());
             }
-            alertDialog$Builder3.j(qf6.M0(2131745659, null), new cw2(this, editTextBoldCursor, alertDialog$Builder3, false, (byte) 14));
+            alertDialog$Builder3.j(qf6.M0(2131745658, null), new cw2(this, editTextBoldCursor, alertDialog$Builder3, false, (byte) 14));
             qdVar3.j(wtb.w0(null, wtb.Wg, false));
             qdVar3.setOnShowListener(new ac5(this, qdVar3, editTextBoldCursor, b2));
             qdVar3.setOnDismissListener(new zg4(editTextBoldCursor, b));
@@ -206,7 +206,7 @@ public final class gc5 extends d6 {
             ah7.e1().edit().putBoolean("asr_live_captions", !uc6.a()).apply();
             boolean a = uc6.a();
             fd5Var.f3.a(a, true);
-            a8Var.setSubtext(qf6.M0(a ? 2131744949 : 2131744950, null));
+            a8Var.setSubtext(qf6.M0(a ? 2131744948 : 2131744949, null));
             fd5Var.B1();
             return;
         }
@@ -228,17 +228,17 @@ public final class gc5 extends d6 {
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         ArrayList arrayList3 = new ArrayList();
-        a10.s(null, 2131743135, arrayList, R.drawable.msg_voice_speaker, arrayList2);
+        a10.s(null, 2131743134, arrayList, R.drawable.msg_voice_speaker, arrayList2);
         arrayList3.add(0);
         if (sharedInstance.hasEarpiece()) {
-            arrayList.add(qf6.M0(sharedInstance.isHeadsetPlugged() ? 2131743137 : 2131743136, null));
+            arrayList.add(qf6.M0(sharedInstance.isHeadsetPlugged() ? 2131743136 : 2131743135, null));
             arrayList2.add(Integer.valueOf(sharedInstance.isHeadsetPlugged() ? R.drawable.msg_voice_headphones : R.drawable.msg_voice_phone));
             arrayList3.add(1);
         }
         if (sharedInstance.isBluetoothHeadsetConnected()) {
             String str = sharedInstance.currentBluetoothDeviceName;
             if (str == null) {
-                str = qf6.M0(2131743139, null);
+                str = qf6.M0(2131743138, null);
             }
             arrayList.add(str);
             arrayList2.add(Integer.valueOf(R.drawable.msg_voice_bluetooth));
@@ -253,7 +253,7 @@ public final class gc5 extends d6 {
         }
         ly0 ly0Var = new ly0(1, (stb) null, (Context) this.a, false);
         ly0Var.F();
-        ly0Var.O = qf6.M0(2131742879, null);
+        ly0Var.O = qf6.M0(2131742878, null);
         ly0Var.P = true;
         wh whVar = new wh((Object) this, arrayList3, b4);
         ly0Var.L = charSequenceArr;

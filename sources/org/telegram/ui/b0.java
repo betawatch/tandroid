@@ -7,7 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class b0 extends lc9 {
     public final /* synthetic */ PremiumPreviewFragment c;
@@ -84,13 +84,13 @@ public final class b0 extends lc9 {
                 return;
             }
             if (i == premiumPreviewFragment.H) {
-                ((hj5) view).setText(qf6.M0(2131745063, null));
+                ((hj5) view).setText(qf6.M0(2131745062, null));
                 return;
             }
             if (i == premiumPreviewFragment.showAdsRow) {
                 TLRPC.UserFull Y1 = premiumPreviewFragment.getMessagesController().Y1(premiumPreviewFragment.getUserConfig().e());
                 qqb qqbVar = (qqb) view;
-                String M0 = qf6.M0(2131745065, null);
+                String M0 = qf6.M0(2131745064, null);
                 if (Y1 != null && !Y1.sponsored_enabled) {
                     r3 = false;
                 }
@@ -107,7 +107,7 @@ public final class b0 extends lc9 {
         }
         grbVar2.setFixedSize(0);
         if (i == premiumPreviewFragment.I) {
-            grbVar2.setText(pl.F2(pl.P2(qf6.M0(2131745064, null), -1, 0, new rj8(this, (byte) 6), null), true));
+            grbVar2.setText(pl.F2(pl.P2(qf6.M0(2131745063, null), -1, 0, new rj8(this, (byte) 6), null), true));
             return;
         }
         if (i == premiumPreviewFragment.E) {

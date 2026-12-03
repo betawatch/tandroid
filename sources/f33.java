@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class f33 extends mz0 {
     public final xz5 O1;
@@ -48,7 +48,7 @@ public final class f33 extends mz0 {
         textView.setSingleLine(true);
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(pl.o());
-        textView.setText(W ? qf6.a0(null, null, 2131743091, new Object[0]) : qf6.a0(null, null, 2131742960, new Object[0]));
+        textView.setText(W ? qf6.a0(null, null, 2131743090, new Object[0]) : qf6.a0(null, null, 2131742959, new Object[0]));
         uub.X(textView, wtb.Ji, null);
         int M = pl.M(8.0f);
         int i = wtb.Fi;
@@ -69,10 +69,10 @@ public final class f33 extends mz0 {
         textView2.setTypeface(pl.o());
         if (W) {
             z = false;
-            a0 = qf6.a0(null, null, 2131743098, new Object[0]);
+            a0 = qf6.a0(null, null, 2131743097, new Object[0]);
         } else {
             z = false;
-            a0 = qf6.a0(null, null, 2131742977, new Object[0]);
+            a0 = qf6.a0(null, null, 2131742976, new Object[0]);
         }
         textView2.setText(a0);
         textView2.setLetterSpacing(0.025f);
@@ -157,6 +157,6 @@ public final class f33 extends mz0 {
 
     @Override // mz0
     public final CharSequence E0() {
-        return this.S1 ? qf6.M0(2131744544, null) : qf6.M0(2131744541, null);
+        return this.S1 ? qf6.M0(2131744543, null) : qf6.M0(2131744540, null);
     }
 }

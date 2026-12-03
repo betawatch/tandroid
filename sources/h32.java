@@ -25,7 +25,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class h32 extends l22 implements as7, ta4 {
     public final dn0 J;
@@ -664,7 +664,7 @@ public final class h32 extends l22 implements as7, ta4 {
         this.N = v22Var;
         p22Var.setPadding(pl.M(4.0f), pl.M(4.0f), pl.M(4.0f), pl.M(4.0f));
         p22Var.r.addTextChangedListener(new b7(this, (byte) 7));
-        p22Var.r.setHint(qf6.M0(2131745453, null));
+        p22Var.r.setHint(qf6.M0(2131745452, null));
         frameLayout.addView(v22Var, sye.g());
         FrameLayout.LayoutParams d = sye.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
         ((ViewGroup.MarginLayoutParams) d).topMargin += this.d.T.c;
@@ -1277,9 +1277,10 @@ public final class h32 extends l22 implements as7, ta4 {
 
     @Override // l22
     public final boolean w() {
-        if (this.d0 != null && MediaController.z().H(this.d0)) {
-            MediaController.z().m(true, true, false, false);
+        if (this.d0 == null || !MediaController.z().H(this.d0)) {
+            return false;
         }
+        MediaController.z().l(true, true);
         return false;
     }
 

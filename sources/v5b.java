@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class v5b extends View implements ptb {
     public PorterDuffColorFilter a;
@@ -298,7 +298,7 @@ public final class v5b extends View implements ptb {
                     r9.p = z3;
                     if (z3) {
                         r2 = null;
-                        s = qf6.M0(2131744689, null);
+                        s = qf6.M0(2131744688, null);
                     } else {
                         r2 = null;
                         s = vh3.s(r9.j);

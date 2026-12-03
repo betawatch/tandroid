@@ -10,7 +10,7 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class iy3 extends mc9 {
     public static final /* synthetic */ int q3 = 0;
@@ -46,7 +46,7 @@ public final class iy3 extends mc9 {
         int K0 = n95Var.K0();
         if ((m == null && Math.abs(i - K0) > n95Var.J * 9.0f) || !mka.c()) {
             this.f3.b = n95Var.K0() < i ? 0 : 1;
-            this.f3.o(i, i2, false, false);
+            this.f3.n(i, i2, false, false);
         } else {
             fy3 fy3Var = new fy3((byte) 0, getContext(), this);
             fy3Var.a = i;

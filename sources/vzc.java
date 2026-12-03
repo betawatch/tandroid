@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class vzc extends e {
     public final ArrayList a;
@@ -122,12 +122,12 @@ public final class vzc extends e {
         textView.setTypeface(pl.o());
         textView.setGravity(1);
         uub.X(textView, i, this.resourceProvider);
-        textView.setText(qf6.M0(this.h ? 2131742781 : 2131742704, null));
+        textView.setText(qf6.M0(this.h ? 2131742780 : 2131742703, null));
         TextView m = op8.m(linearLayout, textView, sye.t(-1, -2, 1, 32, 0, 32, 10), context);
         m.setTextSize(1, 14.0f);
         m.setGravity(1);
         uub.X(m, wtb.z6, this.resourceProvider);
-        m.setText(qf6.M0(this.h ? 2131742780 : 2131742703, null));
+        m.setText(qf6.M0(this.h ? 2131742779 : 2131742702, null));
         linearLayout.addView(m, sye.t(-1, -2, 1, 32, 0, 32, 8));
         LinearLayout linearLayout2 = new LinearLayout(context);
         this.d = linearLayout2;
@@ -138,7 +138,7 @@ public final class vzc extends e {
         b61 b61Var = new b61(this.resourceProvider, context, true);
         this.e = b61Var;
         b61Var.f();
-        this.e.setText(qf6.M0(2131742789, null));
+        this.e.setText(qf6.M0(2131742788, null));
         this.e.setOnClickListener(new View.OnClickListener(this) { // from class: uzc
             public final /* synthetic */ vzc b;
 

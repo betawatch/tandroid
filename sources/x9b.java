@@ -16,7 +16,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class x9b implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -46,7 +46,7 @@ public final /* synthetic */ class x9b implements View.OnClickListener {
                 boolean z = tL_messages_stickerSet == null || !d0.D0(tL_messages_stickerSet.set.id, true);
                 TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = nabVar.I1;
                 if (tL_messages_stickerSet2 != null && (stickerSet = tL_messages_stickerSet2.set) != null && stickerSet.creator && nabVar.o1 == null) {
-                    nabVar.n1.e(3, R.drawable.tabs_reorder, qf6.M0(2131744492, null));
+                    nabVar.n1.e(3, R.drawable.tabs_reorder, qf6.M0(2131744491, null));
                     nabVar.n1.e(4, R.drawable.msg_edit, qf6.M0(2131751221, null));
                     if (z) {
                         nabVar.o1 = nabVar.n1.e(5, R.drawable.msg_delete, qf6.M0(2131751555, null));
@@ -54,12 +54,12 @@ public final /* synthetic */ class x9b implements View.OnClickListener {
                         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, nabVar.H0, nabVar.getContext());
                         actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
                         r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_arrow_back, qf6.M0(2131753741, null), false, nabVar.H0).setOnClickListener(new x9b(nabVar, b4));
-                        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qf6.M0(2131744502, null), false, nabVar.H0);
+                        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qf6.M0(2131744501, null), false, nabVar.H0);
                         int i = wtb.q7;
                         nabVar.Q(i);
                         c.c(i, i);
                         c.h(0.1f, i);
-                        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qf6.M0(2131744495, null), false, nabVar.H0).setOnClickListener(new x9b(nabVar, (byte) 5));
+                        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qf6.M0(2131744494, null), false, nabVar.H0).setOnClickListener(new x9b(nabVar, (byte) 5));
                         c.setOnClickListener(new x9b(nabVar, b3));
                         nabVar.o1 = nabVar.n1.i(R.drawable.msg_delete, null, qf6.M0(2131751555, null), actionBarPopupWindow$ActionBarPopupWindowLayout);
                     }

@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hj6 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -62,11 +62,11 @@ public final /* synthetic */ class hj6 implements Runnable {
                         if (tL_error != null) {
                             lj6Var.x = false;
                             if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                                tl6Var.z1(qf6.M0(2131745783, null), tL_error.text);
+                                tl6Var.z1(qf6.M0(2131745782, null), tL_error.text);
                                 break;
                             } else {
                                 int intValue = Utilities.z(tL_error.text).intValue();
-                                tl6Var.z1(qf6.M0(2131745783, null), qf6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? qf6.G(intValue, "Seconds", new Object[0]) : qf6.G(intValue / 60, "Minutes", new Object[0])));
+                                tl6Var.z1(qf6.M0(2131745782, null), qf6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? qf6.G(intValue, "Seconds", new Object[0]) : qf6.G(intValue / 60, "Minutes", new Object[0])));
                                 break;
                             }
                         }
@@ -76,11 +76,11 @@ public final /* synthetic */ class hj6 implements Runnable {
                         boolean isEmpty = TextUtils.isEmpty(str2);
                         qd qdVar = alertDialog$Builder.a;
                         if (isEmpty) {
-                            qdVar.U = qf6.M0(2131742341, null);
+                            qdVar.U = qf6.M0(2131742340, null);
                         } else {
-                            qdVar.U = qf6.M0(2131742346, null);
+                            qdVar.U = qf6.M0(2131742345, null);
                         }
-                        qdVar.S = qf6.M0(2131743570, null);
+                        qdVar.S = qf6.M0(2131743569, null);
                         Dialog showDialog = tl6Var.showDialog(qdVar);
                         if (showDialog != null) {
                             showDialog.setCanceledOnTouchOutside(false);

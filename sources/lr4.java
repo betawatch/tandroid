@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class lr4 {
     public static final /* synthetic */ int a = 0;
@@ -78,7 +78,7 @@ public abstract class lr4 {
         if (tL_forumTopic != null) {
             TLRPC.MessageAction messageAction = u87Var.k.action;
             if (messageAction instanceof TLRPC.TL_messageActionTopicCreate) {
-                return pl.I2(qf6.M0(2131743640, null), k(tL_forumTopic, null, null), "%s");
+                return pl.I2(qf6.M0(2131743639, null), k(tL_forumTopic, null, null), "%s");
             }
             if (messageAction instanceof TLRPC.TL_messageActionTopicEdit) {
                 TLRPC.TL_messageActionTopicEdit tL_messageActionTopicEdit = (TLRPC.TL_messageActionTopicEdit) messageAction;
@@ -95,27 +95,27 @@ public abstract class lr4 {
                 String m = user != null ? jx2.m(0, user.first_name, user.last_name) : M0 != null ? M0.title : null;
                 int i2 = tL_messageActionTopicEdit.flags;
                 if ((i2 & 8) != 0) {
-                    return pl.I2(qf6.M0(tL_messageActionTopicEdit.hidden ? 2131743658 : 2131743644, null), m, "%s");
+                    return pl.I2(qf6.M0(tL_messageActionTopicEdit.hidden ? 2131743657 : 2131743643, null), m, "%s");
                 }
                 if ((i2 & 4) != 0) {
-                    return pl.I2(pl.I2(qf6.M0(tL_messageActionTopicEdit.closed ? 2131743641 : 2131743636, null), k(tL_forumTopic, null, null), "%2$s"), m, "%1$s");
+                    return pl.I2(pl.I2(qf6.M0(tL_messageActionTopicEdit.closed ? 2131743640 : 2131743635, null), k(tL_forumTopic, null, null), "%2$s"), m, "%1$s");
                 }
                 int i3 = i2 & 1;
                 int i4 = i2 & 2;
                 if (i3 != 0) {
                     if (i4 == 0) {
-                        return pl.I2(pl.I2(qf6.M0(2131743638, null), tL_messageActionTopicEdit.title, "%2$s"), m, "%1$s");
+                        return pl.I2(pl.I2(qf6.M0(2131743637, null), tL_messageActionTopicEdit.title, "%2$s"), m, "%1$s");
                     }
                     TLRPC.TL_forumTopic tL_forumTopic2 = new TLRPC.TL_forumTopic();
                     tL_forumTopic2.icon_emoji_id = tL_messageActionTopicEdit.icon_emoji_id;
                     tL_forumTopic2.title = tL_messageActionTopicEdit.title;
-                    return pl.I2(pl.I2(qf6.M0(2131743637, null), k(tL_forumTopic2, null, null), "%2$s"), m, "%1$s");
+                    return pl.I2(pl.I2(qf6.M0(2131743636, null), k(tL_forumTopic2, null, null), "%2$s"), m, "%1$s");
                 }
                 if (i4 != 0) {
                     TLRPC.TL_forumTopic tL_forumTopic3 = new TLRPC.TL_forumTopic();
                     tL_forumTopic3.icon_emoji_id = tL_messageActionTopicEdit.icon_emoji_id;
                     tL_forumTopic3.title = "";
-                    return pl.I2(pl.I2(qf6.M0(2131743639, null), k(tL_forumTopic3, null, null), "%2$s"), m, "%1$s");
+                    return pl.I2(pl.I2(qf6.M0(2131743638, null), k(tL_forumTopic3, null, null), "%2$s"), m, "%1$s");
                 }
             }
         }

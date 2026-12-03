@@ -11,7 +11,7 @@ import android.graphics.drawable.Drawable;
 import java.util.Locale;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class n4a extends Drawable {
     public final boolean a;
@@ -44,7 +44,7 @@ public final class n4a extends Drawable {
         this.d = paint;
         Path path = new Path();
         this.f = path;
-        this.g = new nqb(qf6.M0(2131745394, null), 14.0f, null);
+        this.g = new nqb(qf6.M0(2131745393, null), 14.0f, null);
         Path path2 = new Path();
         this.h = path2;
         Path path3 = new Path();

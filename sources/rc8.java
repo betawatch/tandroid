@@ -24,7 +24,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class rc8 extends ly0 {
     public static final /* synthetic */ int E1 = 0;
@@ -250,7 +250,7 @@ public final class rc8 extends ly0 {
                                         oa6Var.setText(qf6.M0(2131751160, null));
                                         m31Var.a.setImageResource(R.drawable.msg_mention);
                                     } else {
-                                        oa6Var.setText(qf6.M0(2131743831, null));
+                                        oa6Var.setText(qf6.M0(2131743830, null));
                                         m31Var.a.setImageResource(R.drawable.msg_info);
                                     }
                                     if (pl.E3()) {
@@ -273,7 +273,7 @@ public final class rc8 extends ly0 {
                 lc8Var.setOccupyStatusBar(false);
                 lc8Var.setAlpha(0.0f);
                 if (this.z1) {
-                    lc8Var.setTitle(qf6.M0(2131745173, null));
+                    lc8Var.setTitle(qf6.M0(2131745172, null));
                 } else {
                     lc8Var.setTitle(qf6.M0(2131754442, null));
                 }
@@ -297,7 +297,7 @@ public final class rc8 extends ly0 {
                 textView.setTextColor(wtb.v0(wtb.Ji, this.H0));
                 textView.setTextSize(1, 14.0f);
                 if (this.z1) {
-                    textView.setText(qf6.M0(2131745173, null));
+                    textView.setText(qf6.M0(2131745172, null));
                 } else {
                     textView.setText(qf6.M0(2131754442, null));
                 }

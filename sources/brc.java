@@ -32,7 +32,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class brc {
     public static long a;
@@ -96,11 +96,11 @@ public abstract class brc {
                 }
                 if (z6 && !z && (inputPeer instanceof TLRPC.TL_inputPeerUser) && chat != null && (tL_chatAdminRights = chat.admin_rights) != null && tL_chatAdminRights.anonymous && (!oe2.T(chat) || chat.megagroup)) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M0 = qf6.M0(oe2.W(chat) ? 2131743083 : 2131742942, null);
+                    String M0 = qf6.M0(oe2.W(chat) ? 2131743082 : 2131742941, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.S = M0;
-                    qdVar.U = qf6.M0(oe2.W(chat) ? 2131743113 : 2131743005, null);
-                    alertDialog$Builder.j(qf6.M0(2131743078, null), new nd() { // from class: vqc
+                    qdVar.U = qf6.M0(oe2.W(chat) ? 2131743112 : 2131743004, null);
+                    alertDialog$Builder.j(qf6.M0(2131743077, null), new nd() { // from class: vqc
                         @Override // nd
                         public final void n(qd qdVar2, int i) {
                             brc.b(TLRPC.User.this, chat, str, inputPeer, false, z2, z3, z4, activity, eVar, k5Var, false, false, false);
@@ -266,7 +266,7 @@ public abstract class brc {
                 } else {
                     j = 0;
                 }
-                i = j2 > j ? 2131742903 : 2131742902;
+                i = j2 > j ? 2131742902 : 2131742901;
                 str2 = sb.toString();
             } else {
                 c = 1;
@@ -274,15 +274,15 @@ public abstract class brc {
                 if (callerId > 0) {
                     TLRPC.User user2 = sharedInstance.getUser();
                     str2 = jx2.m(0, user2.first_name, user2.last_name);
-                    i = j2 > 0 ? 2131742909 : 2131742908;
+                    i = j2 > 0 ? 2131742908 : 2131742907;
                 } else {
                     str2 = sharedInstance.getChat().title;
-                    i = j2 > 0 ? 2131742905 : 2131742906;
+                    i = j2 > 0 ? 2131742904 : 2131742905;
                 }
             }
             String m = user != null ? jx2.m(0, user.first_name, user.last_name) : chat.title;
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-            String M0 = qf6.M0(callerId < j ? 2131742904 : 2131742907, null);
+            String M0 = qf6.M0(callerId < j ? 2131742903 : 2131742906, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
             Object[] objArr = new Object[2];
@@ -344,10 +344,10 @@ public abstract class brc {
         boolean z = i == 102;
         if (!activity.shouldShowRequestPermissionRationale("android.permission.RECORD_AUDIO") || (z && !activity.shouldShowRequestPermissionRationale("android.permission.CAMERA"))) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-            SpannableStringBuilder U2 = pl.U2(qf6.M0(z ? 2131742920 : 2131742919, null));
+            SpannableStringBuilder U2 = pl.U2(qf6.M0(z ? 2131742919 : 2131742918, null));
             qd qdVar = alertDialog$Builder.a;
             qdVar.U = U2;
-            alertDialog$Builder.j(qf6.M0(2131745208, null), new we(activity, (byte) 4));
+            alertDialog$Builder.j(qf6.M0(2131745207, null), new we(activity, (byte) 4));
             alertDialog$Builder.g(qf6.M0(2131751729, null), null);
             qdVar.setOnDismissListener(new ce(runnable, (byte) 3));
             int i2 = z ? R.raw.permission_request_camera : R.raw.permission_request_microphone;
@@ -521,7 +521,7 @@ public abstract class brc {
         final TextView textView = new TextView(activity);
         textView.setTextSize(2, 16.0f);
         uub.X(textView, wtb.j5, null);
-        ep9.p(textView, 17, null, 2131742892);
+        ep9.p(textView, 17, null, 2131742891);
         l.addView(textView);
         final pi0 pi0Var = new pi0(activity);
         pi0Var.c = new Paint();
@@ -599,7 +599,7 @@ public abstract class brc {
         l.addView(linearLayout, sye.k(-8.0f, 0.0f, -8.0f, 0.0f, -1, -2));
         linearLayout.setVisibility(8);
         final EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(activity);
-        editTextBoldCursor.setHint(qf6.M0(2131743043, null));
+        editTextBoldCursor.setHint(qf6.M0(2131743042, null));
         editTextBoldCursor.setInputType(147457);
         uub.X(editTextBoldCursor, wtb.j5, null);
         uub.D(editTextBoldCursor, wtb.t5, null);
@@ -630,7 +630,7 @@ public abstract class brc {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
         alertDialog$Builder.a.S = qf6.M0(2131752587, null);
         alertDialog$Builder.n(l);
-        alertDialog$Builder.j(qf6.M0(2131745353, null), new dx9((byte) 26));
+        alertDialog$Builder.j(qf6.M0(2131745352, null), new dx9((byte) 26));
         alertDialog$Builder.g(qf6.M0(2131752562, null), null);
         alertDialog$Builder.a.setOnDismissListener(new jf8(bybVar, (byte) 16));
         final qd qdVar = alertDialog$Builder.a;
@@ -666,7 +666,7 @@ public abstract class brc {
                             textView2.setVisibility(0);
                         }
                         linearLayout2.setVisibility(0);
-                        ((TextView) c).setText(qf6.M0(2131745353, null).toUpperCase());
+                        ((TextView) c).setText(qf6.M0(2131745352, null).toUpperCase());
                         return;
                     }
                 }
@@ -729,15 +729,15 @@ public abstract class brc {
         byte b = 1;
         boolean z2 = Settings.System.getInt(activity.getContentResolver(), "airplane_mode_on", 0) != 0;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-        String M0 = qf6.M0(z2 ? 2131742912 : 2131742910, null);
+        String M0 = qf6.M0(z2 ? 2131742911 : 2131742909, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
-        qdVar.U = qf6.M0(z2 ? 2131742991 : 2131742992, null);
+        qdVar.U = qf6.M0(z2 ? 2131742990 : 2131742991, null);
         alertDialog$Builder.j(qf6.M0(2131747545, null), null);
         if (z2) {
             Intent intent = new Intent("android.settings.AIRPLANE_MODE_SETTINGS");
             if (intent.resolveActivity(activity.getPackageManager()) != null) {
-                alertDialog$Builder.h(qf6.M0(2131742911, null), new yqc(activity, intent, b));
+                alertDialog$Builder.h(qf6.M0(2131742910, null), new yqc(activity, intent, b));
             }
         }
         try {
@@ -783,15 +783,15 @@ public abstract class brc {
             }
             boolean z3 = Settings.System.getInt(activity.getContentResolver(), "airplane_mode_on", 0) != 0;
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-            String M0 = qf6.M0(z3 ? 2131742912 : 2131742910, null);
+            String M0 = qf6.M0(z3 ? 2131742911 : 2131742909, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.M0(z3 ? 2131742913 : 2131742914, null);
+            qdVar.U = qf6.M0(z3 ? 2131742912 : 2131742913, null);
             alertDialog$Builder.j(qf6.M0(2131747545, null), null);
             if (z3) {
                 Intent intent = new Intent("android.settings.AIRPLANE_MODE_SETTINGS");
                 if (intent.resolveActivity(activity.getPackageManager()) != null) {
-                    alertDialog$Builder.h(qf6.M0(2131742911, null), new yqc(activity, intent, b));
+                    alertDialog$Builder.h(qf6.M0(2131742910, null), new yqc(activity, intent, b));
                 }
             }
             try {

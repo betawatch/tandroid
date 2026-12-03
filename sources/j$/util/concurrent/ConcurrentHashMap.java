@@ -26,7 +26,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes4.dex */
 public class ConcurrentHashMap<K, V> extends AbstractMap<K, V> implements ConcurrentMap<K, V>, Serializable, t {
     public static final int g = Runtime.getRuntime().availableProcessors();
@@ -1848,7 +1848,7 @@ public class ConcurrentHashMap<K, V> extends AbstractMap<K, V> implements Concur
         return rVar2;
     }
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     public static class KeySetView<K, V> extends b implements Set<K>, Serializable, j$.util.Set<K> {
         private static final long serialVersionUID = 7249069246763182397L;
         public final Object b;

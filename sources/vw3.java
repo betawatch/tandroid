@@ -26,7 +26,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class vw3 extends FrameLayout {
     public ve0 a;
@@ -52,7 +52,7 @@ public final class vw3 extends FrameLayout {
         LinearLayout i2 = ep9.i(context, 1);
         addView(i2, sye.e(-2, -2, 17));
         fm1 fm1Var = new fm1(context);
-        fm1Var.setCustomText(qf6.M0(2131742411, null));
+        fm1Var.setCustomText(qf6.M0(2131742410, null));
         i2.addView(fm1Var, sye.t(-2, -2, 17, 0, 0, 0, 4));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
@@ -160,7 +160,7 @@ public final class vw3 extends FrameLayout {
         ArrayList arrayList = ww3Var.e;
         int i3 = ww3Var.x;
         int i4 = 2131745978;
-        int i5 = 2131745614;
+        int i5 = 2131745613;
         int i6 = 8;
         int i7 = 2;
         ?? r15 = 1;
@@ -477,7 +477,7 @@ public final class vw3 extends FrameLayout {
                 i9++;
                 viewGroupArr3 = viewGroupArr2;
                 i4 = 2131745978;
-                i5 = 2131745614;
+                i5 = 2131745613;
                 i8 = 0;
                 r12 = 0;
                 i6 = 8;
@@ -541,7 +541,7 @@ public final class vw3 extends FrameLayout {
                             }
                             if (vh3.D(dialog.id)) {
                                 TLRPC.User X1 = ww3Var.getMessagesController().X1(Long.valueOf(dialog.id));
-                                str = mhc.D(X1) ? qf6.M0(2131745614, null) : mhc.B(X1) ? qf6.M0(2131745978, null) : mhc.z(X1) ? qf6.M0(2131749074, null) : mhc.k(X1, true);
+                                str = mhc.D(X1) ? qf6.M0(2131745613, null) : mhc.B(X1) ? qf6.M0(2131745978, null) : mhc.z(X1) ? qf6.M0(2131749074, null) : mhc.k(X1, true);
                                 if (mhc.B(X1) || mhc.D(X1) || X1 == null || (userProfilePhoto = X1.photo) == null || (fileLocation2 = userProfilePhoto.photo_small) == null) {
                                     i = i10;
                                 } else {

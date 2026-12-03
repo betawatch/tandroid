@@ -12,7 +12,7 @@ import org.telegram.ui.FiltersSetupActivity;
 import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qi3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -132,8 +132,8 @@ public final /* synthetic */ class qi3 implements Runnable {
                 break;
             case 15:
                 sl3 sl3Var9 = this.b;
-                if (!sl3.E4) {
-                    sl3.E4 = true;
+                if (!sl3.F4) {
+                    sl3.F4 = true;
                     SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
                     String str = "Blue";
                     String string = sharedPreferences.getString("lastDayTheme", "Blue");
@@ -166,7 +166,7 @@ public final /* synthetic */ class qi3 implements Runnable {
                         if (i == 0) {
                             if (b0 != null) {
                                 try {
-                                    b0.J(R.raw.auto_night_off, i == 3 ? qf6.M0(2131753770, "AutoNightSystemModeOff") : qf6.M0(2131753775, "AutoNightModeOff"), qf6.M0(2131745208, "Settings"), 5000, false, bj3Var).j();
+                                    b0.J(R.raw.auto_night_off, i == 3 ? qf6.M0(2131753770, "AutoNightSystemModeOff") : qf6.M0(2131753775, "AutoNightModeOff"), qf6.M0(2131745207, "Settings"), 5000, false, bj3Var).j();
                                 } catch (Exception e) {
                                     ve4.g(e, true);
                                 }

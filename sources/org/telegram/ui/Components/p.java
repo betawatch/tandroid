@@ -27,7 +27,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.p;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class p extends FrameLayout implements ptb {
     public AnimatorSet E;
@@ -552,7 +552,7 @@ public class p extends FrameLayout implements ptb {
             r7Var.setIcon(R.drawable.ic_ab_other);
             r7Var.setContentDescription(qf6.M0(2131754834, null));
             r7Var.e(1, R.drawable.msg_edit, qf6.M0(2131747511, null));
-            r7Var.e(2, R.drawable.msg_share, qf6.M0(2131745139, null));
+            r7Var.e(2, R.drawable.msg_share, qf6.M0(2131745138, null));
             r7Var.e(3, R.drawable.msg_delete, qf6.M0(2131751443, null));
             r7Var.setMenuYOffset(-pl.M(80.0f));
             r7Var.setSubMenuOpenSide(2);

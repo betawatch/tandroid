@@ -11,7 +11,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class dt8 extends e implements as7 {
     public final boolean E;
@@ -42,7 +42,7 @@ public final class dt8 extends e implements as7 {
         dy5 K = dy5.K(this, view);
         K.Z(new ColorDrawable(wtb.w0(null, wtb.d6, false)));
         boolean z = this.E;
-        K.l(0, qf6.M0(2131743550, null), new ns8(this, l, (byte) 3), z);
+        K.l(0, qf6.M0(2131743549, null), new ns8(this, l, (byte) 3), z);
         boolean z2 = !z;
         K.m(z ? 0 : R.drawable.msg_user_remove, new sk6(this, l), qf6.M0(2131746035, null), z2, true);
         K.d0 = es7.T2;

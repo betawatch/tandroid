@@ -20,7 +20,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class x5a extends lc9 {
     public final /* synthetic */ y6a c;
@@ -144,7 +144,7 @@ public final class x5a extends lc9 {
                     int i8 = calendar.get(6);
                     int i9 = calendar.get(1);
                     calendar.setTimeInMillis(intValue);
-                    str = (calendar.get(6) == i8 && i9 == calendar.get(1)) ? qf6.a0(null, null, 2131743748, qf6.D0().o0().format(new Date(intValue))) : Math.abs(System.currentTimeMillis() - intValue) < 31536000000L ? qf6.D0().v0().format(new Date(intValue)) : qf6.D0().h0().format(new Date(intValue));
+                    str = (calendar.get(6) == i8 && i9 == calendar.get(1)) ? qf6.a0(null, null, 2131743747, qf6.D0().o0().format(new Date(intValue))) : Math.abs(System.currentTimeMillis() - intValue) < 31536000000L ? qf6.D0().v0().format(new Date(intValue)) : qf6.D0().h0().format(new Date(intValue));
                     i4 = 1;
                 } catch (Exception e) {
                     i4 = 1;
@@ -161,7 +161,7 @@ public final class x5a extends lc9 {
         if (i7 == 0) {
             d6a d6aVar = (d6a) view;
             if (i == y6aVar.y) {
-                d6aVar.a(qf6.M0(2131745361, null), false);
+                d6aVar.a(qf6.M0(2131745360, null), false);
                 d6aVar.c.setVisibility(8);
                 return;
             }
@@ -171,7 +171,7 @@ public final class x5a extends lc9 {
                 return;
             }
             if (i == y6aVar.E) {
-                d6aVar.a(qf6.M0(2131744517, null), false);
+                d6aVar.a(qf6.M0(2131744516, null), false);
                 d6aVar.c.setVisibility(8);
                 return;
             }
@@ -331,7 +331,7 @@ public final class x5a extends lc9 {
                 r3 = 0;
                 up8Var.setVisibility(0);
                 r11 = 0;
-                up8Var.b(qf6.a0("UnlockPremiumEmojiPack", null, 2131743501, str2), ieVar, false);
+                up8Var.b(qf6.a0("UnlockPremiumEmojiPack", null, 2131743500, str2), ieVar, false);
             } else {
                 r3 = 0;
                 i3 = 8;
@@ -600,7 +600,7 @@ public final class x5a extends lc9 {
             m69 m69Var = new m69(y6aVar.getContext(), (byte) 1);
             m69Var.setTextSize(1, 13.0f);
             if (i2 == 3) {
-                m69Var.setText(qf6.M0(2131745361, null));
+                m69Var.setText(qf6.M0(2131745360, null));
             } else if (i2 == 0 || i2 == 12 || i2 == 9 || i2 == 10) {
                 m69Var.setText(qf6.M0(2131751133, null));
             } else {

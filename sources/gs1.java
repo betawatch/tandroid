@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class gs1 extends a67 {
     public boolean W;
@@ -74,7 +74,7 @@ public final class gs1 extends a67 {
                 M0 = user.bot_inline_placeholder;
             } else {
                 String str = adapter.r0;
-                M0 = (str == null || !str.equals("gif")) ? null : qf6.M0(2131745477, null);
+                M0 = (str == null || !str.equals("gif")) ? null : qf6.M0(2131745476, null);
             }
             os1Var.setCaption(M0);
             dy1 dy1Var = cw1Var.a0.E2;
@@ -100,7 +100,7 @@ public final class gs1 extends a67 {
                 String M0 = qf6.M0(R.string.AppName, null);
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
-                qdVar.U = qf6.M0(2131745407, null);
+                qdVar.U = qf6.M0(2131745406, null);
                 alertDialog$Builder.j(qf6.M0(2131747545, null), null);
                 cw1Var.showDialog(qdVar);
                 e1.edit().putBoolean("secretbot", true).commit();

@@ -15,7 +15,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class tx7 {
     public static final HashMap a = new HashMap();
@@ -46,13 +46,13 @@ public abstract class tx7 {
 
     public static SpannableStringBuilder d(TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
         TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
-        String replace = (starGift != null ? gy7.i(starGift) : "").replace(' ', (char) 160);
-        String replace2 = gy7.l(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
+        String replace = (starGift != null ? gy7.j(starGift) : "").replace(' ', (char) 160);
+        String replace2 = gy7.m(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
         if (tL_messageActionStarGiftOnchainOffer.buyer) {
             return pl.U2(qf6.a0(null, null, 2131749533, replace2, replace));
         }
-        String x = gy7.x(tL_messageActionStarGiftOnchainOffer.amount);
-        String replace3 = x == null ? null : x.replace(' ', (char) 160);
+        String y = gy7.y(tL_messageActionStarGiftOnchainOffer.amount);
+        String replace3 = y == null ? null : y.replace(' ', (char) 160);
         return pl.U2(replace3 != null ? qf6.a0(null, null, 2131749544, replace2, replace3, replace) : qf6.a0(null, null, 2131749543, replace2, replace));
     }
 
@@ -65,34 +65,34 @@ public abstract class tx7 {
             return;
         }
         TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
-        String i3 = starGift != null ? gy7.i(starGift) : "";
+        String j = starGift != null ? gy7.j(starGift) : "";
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
         String M0 = qf6.M0(2131749556, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
-        qdVar.U = pl.U2(qf6.a0(null, null, 2131749557, gy7.l(tL_messageActionStarGiftOnchainOffer.amount), i3));
+        qdVar.U = pl.U2(qf6.a0(null, null, 2131749557, gy7.m(tL_messageActionStarGiftOnchainOffer.amount), j));
         alertDialog$Builder.g(qf6.M0(2131752562, null), null);
         alertDialog$Builder.j(qf6.M0(2131749558, null), new nd() { // from class: sx7
             @Override // nd
-            public final void n(qd qdVar2, int i4) {
+            public final void n(qd qdVar2, int i3) {
                 TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer2 = tL_messageActionStarGiftOnchainOffer;
-                long j = tL_messageActionStarGiftOnchainOffer2.offer_id;
-                int i5 = i;
-                boolean k = tx7.k(i5, j);
+                long j2 = tL_messageActionStarGiftOnchainOffer2.offer_id;
+                int i4 = i;
+                boolean k = tx7.k(i4, j2);
                 c41 c41Var2 = c41Var;
                 if (k) {
                     tx7.r(c41Var2);
                     return;
                 }
-                if (tx7.m(i5, tL_messageActionStarGiftOnchainOffer2.offer_id)) {
+                if (tx7.m(i4, tL_messageActionStarGiftOnchainOffer2.offer_id)) {
                     return;
                 }
-                String a2 = tx7.a(i5, tL_messageActionStarGiftOnchainOffer2.offer_id);
+                String a2 = tx7.a(i4, tL_messageActionStarGiftOnchainOffer2.offer_id);
                 tx7.c.put(a2, Long.valueOf(SystemClock.elapsedRealtime() + 30000));
                 tx7.c();
                 TL_stars.declineStarGiftOnchainOffer declinestargiftonchainoffer = new TL_stars.declineStarGiftOnchainOffer();
                 declinestargiftonchainoffer.offer_msg_id = i2;
-                ConnectionsManager.getInstance(i5).sendRequestTyped(declinestargiftonchainoffer, new qc((byte) 0), new u85(a2, i5, gx7Var, context, stbVar, c41Var2));
+                ConnectionsManager.getInstance(i4).sendRequestTyped(declinestargiftonchainoffer, new qc((byte) 0), new u85(a2, i4, gx7Var, context, stbVar, c41Var2));
             }
         });
         alertDialog$Builder.c(-1);
@@ -171,7 +171,7 @@ public abstract class tx7 {
             return l65.b(tL_payments_starGiftOnchainOfferTx.message);
         } catch (Exception e) {
             ve4.g(e, true);
-            gy7.t(context, i, stbVar, c41Var, "WALLET_UNSUPPORTED_SEND_MODE", null);
+            gy7.u(context, i, stbVar, c41Var, "WALLET_UNSUPPORTED_SEND_MODE", null);
             return null;
         }
     }
@@ -179,8 +179,8 @@ public abstract class tx7 {
     public static SpannableStringBuilder q(TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
         ArrayList arrayList = new ArrayList();
         TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
-        String replace = (starGift != null ? gy7.i(starGift) : "").replace(' ', (char) 160);
-        String replace2 = gy7.l(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
+        String replace = (starGift != null ? gy7.j(starGift) : "").replace(' ', (char) 160);
+        String replace2 = gy7.m(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
         boolean z = tL_messageActionStarGiftOnchainOffer.accepted || tL_messageActionStarGiftOnchainOffer.settled;
         if (tL_messageActionStarGiftOnchainOffer.buyer) {
             if (z) {
@@ -191,12 +191,12 @@ public abstract class tx7 {
                 arrayList.add(pl.U2(qf6.a0(null, null, 2131749537, replace2, replace)));
             }
             if (!z && (tL_messageActionStarGiftOnchainOffer.flags & 16) != 0) {
-                arrayList.add(pl.U2(qf6.a0(null, null, 2131749538, gy7.l(tL_messageActionStarGiftOnchainOffer.buyer_refund).replace(' ', (char) 160))));
+                arrayList.add(pl.U2(qf6.a0(null, null, 2131749538, gy7.m(tL_messageActionStarGiftOnchainOffer.buyer_refund).replace(' ', (char) 160))));
             }
             if (tL_messageActionStarGiftOnchainOffer.cancelled && (tL_messageActionStarGiftOnchainOffer.flags & 32) != 0) {
                 long j = tL_messageActionStarGiftOnchainOffer.fine;
                 if (j > 0) {
-                    arrayList.add(pl.U2(qf6.a0(null, null, 2131749539, gy7.l(j).replace(' ', (char) 160))));
+                    arrayList.add(pl.U2(qf6.a0(null, null, 2131749539, gy7.m(j).replace(' ', (char) 160))));
                 }
             }
         } else if (z) {
@@ -226,13 +226,13 @@ public abstract class tx7 {
     }
 
     public static void s(int i, TL_stars.StarGift starGift) {
-        pl.e3(new mx7(i, starGift != null ? gy7.i(starGift) : ""));
+        pl.e3(new mx7(i, starGift != null ? gy7.j(starGift) : ""));
     }
 
     public static SpannableStringBuilder t(TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
         TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
-        String replace = (starGift != null ? gy7.i(starGift) : "").replace(' ', (char) 160);
-        String replace2 = gy7.l(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
+        String replace = (starGift != null ? gy7.j(starGift) : "").replace(' ', (char) 160);
+        String replace2 = gy7.m(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
         boolean z = tL_messageActionStarGiftOnchainOffer.accepted || tL_messageActionStarGiftOnchainOffer.settled;
         boolean z2 = tL_messageActionStarGiftOnchainOffer.buyer;
         if (z2) {

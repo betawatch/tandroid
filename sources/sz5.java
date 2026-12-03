@@ -38,7 +38,7 @@ import org.telegram.ui.PrivacySettingsActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sz5 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -296,7 +296,7 @@ public final /* synthetic */ class sz5 implements View.OnClickListener {
                 }
                 break;
             case 4:
-                rj.x((Context) this.c, qf6.M0(2131750834, null), qf6.M0(2131745223, null), -1L, new k96((u96) this.b, (byte) 0));
+                rj.x((Context) this.c, qf6.M0(2131750834, null), qf6.M0(2131745222, null), -1L, new k96((u96) this.b, (byte) 0));
                 break;
             case 5:
                 u96 u96Var = (u96) this.b;
@@ -406,10 +406,10 @@ public final /* synthetic */ class sz5 implements View.OnClickListener {
                     } else {
                         pl.v1(oj6Var.a);
                         AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(context3);
-                        alertDialog$Builder4.a.S = qf6.M0(2131745783, null);
-                        alertDialog$Builder4.a.U = qf6.M0(2131745785, null);
+                        alertDialog$Builder4.a.S = qf6.M0(2131745782, null);
+                        alertDialog$Builder4.a.U = qf6.M0(2131745784, null);
                         alertDialog$Builder4.j(qf6.M0(2131751998, null), null);
-                        alertDialog$Builder4.g(qf6.M0(2131745829, null), new p35((Object) oj6Var, (byte) 27));
+                        alertDialog$Builder4.g(qf6.M0(2131745828, null), new p35((Object) oj6Var, (byte) 27));
                         alertDialog$Builder4.o();
                         break;
                     }
@@ -443,7 +443,7 @@ public final /* synthetic */ class sz5 implements View.OnClickListener {
                             }
                             wk6Var.v0.getConnectionsManager().sendRequest(tL_auth_reportMissingCode, null, 8);
                             AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(context4);
-                            alertDialog$Builder5.a.S = qf6.M0(2131745783, null);
+                            alertDialog$Builder5.a.S = qf6.M0(2131745782, null);
                             Object[] objArr = new Object[i2];
                             objArr[0] = wk6Var.b;
                             alertDialog$Builder5.a.U = pl.U2(qf6.a0(null, null, 2131751402, objArr));
@@ -484,7 +484,7 @@ public final /* synthetic */ class sz5 implements View.OnClickListener {
                     sl6Var.P = i3;
                     sl6Var.Q = 0L;
                     AlertDialog$Builder alertDialog$Builder6 = new AlertDialog$Builder(sl6Var.getContext());
-                    alertDialog$Builder6.a.S = qf6.M0(2131745199, null);
+                    alertDialog$Builder6.a.S = qf6.M0(2131745198, null);
                     alertDialog$Builder6.e(new String[]{qf6.M0(e21.a ? 2131751596 : 2131751588, null), qf6.M0(2131751570, null)}, new p30(sl6Var, b3));
                     alertDialog$Builder6.o();
                     break;
@@ -569,7 +569,7 @@ public final /* synthetic */ class sz5 implements View.OnClickListener {
                         break;
                     }
                 } else {
-                    u31 Q = new c41(ob8Var2.W0, ob8Var2.v0).Q(R.raw.error, 36, qf6.M0(2131744302, null));
+                    u31 Q = new c41(ob8Var2.W0, ob8Var2.v0).Q(R.raw.error, 36, qf6.M0(2131744301, null));
                     Q.a = 3;
                     Q.k(true);
                     break;
@@ -722,7 +722,7 @@ public final /* synthetic */ class sz5 implements View.OnClickListener {
                                 k3cVar.setVisibility(8);
                                 photoViewer2.n1 = k3cVar;
                             }
-                            k3cVar.setText(qf6.M0(2131743222, "VideoQualityIsTooLow"));
+                            k3cVar.setText(qf6.M0(2131743221, "VideoQualityIsTooLow"));
                             k3c k3cVar2 = photoViewer2.n1;
                             jkc jkcVar = photoViewer2.k1;
                             byb bybVar = k3cVar2.d;
@@ -782,9 +782,9 @@ public final /* synthetic */ class sz5 implements View.OnClickListener {
                     TLRPC.User user = (TLRPC.User) y54Var.c;
                     if (wg6Var2.getLocationController().h(wg6Var2.m0) == null) {
                         AlertDialog$Builder alertDialog$Builder8 = new AlertDialog$Builder(wg6Var2.getParentActivity());
-                        alertDialog$Builder8.a.S = qf6.M0(2131745166, null);
-                        alertDialog$Builder8.a.U = qf6.M0(2131745167, null);
-                        alertDialog$Builder8.j(qf6.M0(2131745168, null), new kf(wg6Var2, user, max, r5));
+                        alertDialog$Builder8.a.S = qf6.M0(2131745165, null);
+                        alertDialog$Builder8.a.U = qf6.M0(2131745166, null);
+                        alertDialog$Builder8.j(qf6.M0(2131745167, null), new kf(wg6Var2, user, max, r5));
                         alertDialog$Builder8.g(qf6.M0(2131752562, null), null);
                         wg6Var2.showDialog(alertDialog$Builder8.a);
                     } else {

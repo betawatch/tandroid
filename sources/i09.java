@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class i09 extends lc9 {
     public final Context c;
@@ -88,7 +88,7 @@ public final class i09 extends lc9 {
                     if (i != k09Var.M) {
                         if (i != k09Var.V) {
                             if (i == k09Var.R) {
-                                hj5Var.setText(qf6.M0(2131742915, null));
+                                hj5Var.setText(qf6.M0(2131742914, null));
                                 break;
                             }
                         } else {
@@ -122,19 +122,19 @@ public final class i09 extends lc9 {
                                                 if (g != 1) {
                                                     if (g != 2) {
                                                         if (g == 3) {
-                                                            osbVar.c(qf6.M0(2131743253, null), qf6.M0(2131748466, null), false, true);
+                                                            osbVar.c(qf6.M0(2131743252, null), qf6.M0(2131748466, null), false, true);
                                                             break;
                                                         }
                                                     } else {
-                                                        osbVar.c(qf6.M0(2131743253, null), qf6.M0(2131743251, null), false, true);
+                                                        osbVar.c(qf6.M0(2131743252, null), qf6.M0(2131743250, null), false, true);
                                                         break;
                                                     }
                                                 } else {
-                                                    osbVar.c(qf6.M0(2131743253, null), qf6.M0(2131745079, null), false, true);
+                                                    osbVar.c(qf6.M0(2131743252, null), qf6.M0(2131745078, null), false, true);
                                                     break;
                                                 }
                                             } else {
-                                                osbVar.c(qf6.M0(2131743253, null), qf6.M0(2131743252, null), false, true);
+                                                osbVar.c(qf6.M0(2131743252, null), qf6.M0(2131743251, null), false, true);
                                                 break;
                                             }
                                         }
@@ -142,10 +142,10 @@ public final class i09 extends lc9 {
                                         int g2 = x07.g("smart_max_count_", p, sharedPreferences, 2);
                                         int g3 = x07.g("smart_delay_", p, sharedPreferences, es7.J2);
                                         if (g2 != 0) {
-                                            osbVar.c(qf6.M0(2131745013, null), qf6.a0("SmartNotificationsInfo", null, 2131745011, Integer.valueOf(g2), qf6.G(g3 / 60, "Minutes", new Object[0])), false, k09Var.K != -1);
+                                            osbVar.c(qf6.M0(2131745012, null), qf6.a0("SmartNotificationsInfo", null, 2131745010, Integer.valueOf(g2), qf6.G(g3 / 60, "Minutes", new Object[0])), false, k09Var.K != -1);
                                             break;
                                         } else {
-                                            osbVar.c(qf6.M0(2131745013, null), qf6.M0(2131745012, null), false, k09Var.K != -1);
+                                            osbVar.c(qf6.M0(2131745012, null), qf6.M0(2131745011, null), false, k09Var.K != -1);
                                             break;
                                         }
                                     }
@@ -182,7 +182,7 @@ public final class i09 extends lc9 {
                                     if (g5 != 1) {
                                         if (g5 != 2) {
                                             if (g5 == 3) {
-                                                String M02 = qf6.M0(2131743253, null);
+                                                String M02 = qf6.M0(2131743252, null);
                                                 String M03 = qf6.M0(2131748466, null);
                                                 if (k09Var.J == -1 && k09Var.K == -1) {
                                                     r11 = false;
@@ -191,8 +191,8 @@ public final class i09 extends lc9 {
                                                 break;
                                             }
                                         } else {
-                                            String M04 = qf6.M0(2131743253, null);
-                                            String M05 = qf6.M0(2131743251, null);
+                                            String M04 = qf6.M0(2131743252, null);
+                                            String M05 = qf6.M0(2131743250, null);
                                             if (k09Var.J == -1 && k09Var.K == -1) {
                                                 r11 = false;
                                             }
@@ -200,8 +200,8 @@ public final class i09 extends lc9 {
                                             break;
                                         }
                                     } else {
-                                        String M06 = qf6.M0(2131743253, null);
-                                        String M07 = qf6.M0(2131745079, null);
+                                        String M06 = qf6.M0(2131743252, null);
+                                        String M07 = qf6.M0(2131745078, null);
                                         if (k09Var.J == -1 && k09Var.K == -1) {
                                             r11 = false;
                                         }
@@ -209,8 +209,8 @@ public final class i09 extends lc9 {
                                         break;
                                     }
                                 } else {
-                                    String M08 = qf6.M0(2131743253, null);
-                                    String M09 = qf6.M0(2131743252, null);
+                                    String M08 = qf6.M0(2131743252, null);
+                                    String M09 = qf6.M0(2131743251, null);
                                     if (k09Var.J == -1 && k09Var.K == -1) {
                                         r11 = false;
                                     }
@@ -223,11 +223,11 @@ public final class i09 extends lc9 {
                             if (string.equals("NoSound")) {
                                 string = qf6.M0(2131747869, null);
                             }
-                            osbVar.c(qf6.M0(2131742877, null), string, false, false);
+                            osbVar.c(qf6.M0(2131742876, null), string, false, false);
                             break;
                         }
                     } else {
-                        String string2 = sharedPreferences.getString(a10.i("sound_", p), qf6.M0(2131744993, null));
+                        String string2 = sharedPreferences.getString(a10.i("sound_", p), qf6.M0(2131744992, null));
                         long j3 = sharedPreferences.getLong("sound_document_id_" + p, 0L);
                         if (j3 != 0) {
                             TLRPC.Document c = k09Var.getMediaDataController().A0.c(j3);
@@ -235,13 +235,13 @@ public final class i09 extends lc9 {
                         } else if (string2.equals("NoSound")) {
                             string2 = qf6.M0(2131747869, null);
                         } else if (string2.equals("Default")) {
-                            string2 = qf6.M0(2131744993, null);
+                            string2 = qf6.M0(2131744992, null);
                         }
-                        osbVar.c(qf6.M0(2131744996, null), string2, false, true);
+                        osbVar.c(qf6.M0(2131744995, null), string2, false, true);
                         break;
                     }
                 } else {
-                    osbVar.b(qf6.M0(2131745816, null), false);
+                    osbVar.b(qf6.M0(2131745815, null), false);
                     uub.X(osbVar.getTextView(), wtb.q7, stbVar);
                     break;
                 }
@@ -253,7 +253,7 @@ public final class i09 extends lc9 {
                     if (i != k09Var.X) {
                         if (i != k09Var.L) {
                             if (i == k09Var.U) {
-                                grbVar.setText(qf6.M0(2131742880, null));
+                                grbVar.setText(qf6.M0(2131742879, null));
                                 break;
                             }
                         } else if (k09Var.K != -1) {
@@ -351,7 +351,7 @@ public final class i09 extends lc9 {
                             if (k09Var.b0 || (sharedPreferences4.contains("EnableAllStories") && sharedPreferences4.getBoolean("EnableAllStories", true))) {
                                 r12 = true;
                             }
-                            uqbVar.f(qf6.M0(2131744385, null), sharedPreferences4.getBoolean(i11, r12), true);
+                            uqbVar.f(qf6.M0(2131744384, null), sharedPreferences4.getBoolean(i11, r12), true);
                             break;
                         }
                     } else {

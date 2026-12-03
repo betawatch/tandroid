@@ -48,7 +48,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.FragmentContextView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class FragmentContextView extends FrameLayout implements as7, VoIPService.StateListener, GroupCallMessagesController.CallMessageListener, ptb {
     public static final float[] W0 = {0.5f, 1.0f, 1.2f, 1.5f, 1.7f, 2.0f};
@@ -288,7 +288,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                             this.e0 = new Matrix();
                         }
                         this.h0 = true;
-                        qf6.M0(2131743076, null);
+                        qf6.M0(2131743075, null);
                         TLRPC.GroupCall groupCall3 = groupCall2.b;
                         this.i0 = groupCall3 != null && groupCall3.schedule_start_subscribed;
                         this.M.setVisibility(8);
@@ -296,9 +296,9 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                             boolean W = oe2.W(f);
                             ms4 ms4Var = this.d;
                             if (W) {
-                                ms4Var.b(qf6.M0(2131743097, null), false);
+                                ms4Var.b(qf6.M0(2131743096, null), false);
                             } else {
-                                ms4Var.b(qf6.M0(2131742976, null), false);
+                                ms4Var.b(qf6.M0(2131742975, null), false);
                             }
                         } else {
                             this.d.b(groupCall2.b.title, false);
@@ -311,18 +311,18 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                     } else {
                         this.h0 = false;
                         this.M.setVisibility(0);
-                        this.M.setText(qf6.M0(2131743078, null));
+                        this.M.setText(qf6.M0(2131743077, null));
                         if (!TextUtils.isEmpty(groupCall2.b.title)) {
                             this.d.b(groupCall2.b.title, false);
                         } else if (groupCall2.b.rtmp_stream) {
-                            this.d.b(qf6.M0(2131743083, null), false);
+                            this.d.b(qf6.M0(2131743082, null), false);
                         } else {
                             boolean W2 = oe2.W(f);
                             ms4 ms4Var2 = this.d;
                             if (W2) {
-                                ms4Var2.b(qf6.M0(2131743083, null), false);
+                                ms4Var2.b(qf6.M0(2131743082, null), false);
                             } else {
-                                ms4Var2.b(qf6.M0(2131742942, null), false);
+                                ms4Var2.b(qf6.M0(2131742941, null), false);
                             }
                         }
                         TLRPC.GroupCall groupCall4 = groupCall2.b;
@@ -330,7 +330,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         ms4 ms4Var3 = this.e;
                         boolean z7 = groupCall4.rtmp_stream;
                         if (i5 == 0) {
-                            ms4Var3.b(qf6.M0(z7 ? 2131743171 : 2131748357, null), false);
+                            ms4Var3.b(qf6.M0(z7 ? 2131743170 : 2131748357, null), false);
                         } else {
                             ms4Var3.b(qf6.G(i5, z7 ? "ViewersWatching" : "Participants", new Object[0]), false);
                         }
@@ -438,23 +438,23 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         e eVar = fragmentContextView.h;
                         if (fragmentContextView.U == 2) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar2, eVar.getParentActivity());
-                            String M0 = qf6.M0(2131744476, null);
+                            String M0 = qf6.M0(2131744475, null);
                             qd qdVar = alertDialog$Builder.a;
                             qdVar.S = M0;
                             if (eVar instanceof sl3) {
-                                qdVar.U = qf6.M0(2131744478, null);
+                                qdVar.U = qf6.M0(2131744477, null);
                             } else {
                                 TLRPC.Chat f = m02Var.f();
                                 TLRPC.User i4 = m02Var.i();
                                 if (f != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToGroupText", null, 2131744477, f.title));
+                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToGroupText", null, 2131744476, f.title));
                                 } else if (i4 != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToUserText", null, 2131744475, mhc.k(i4, true)));
+                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToUserText", null, 2131744474, mhc.k(i4, true)));
                                 } else {
                                     qdVar.U = qf6.M0(2131754105, null);
                                 }
                             }
-                            alertDialog$Builder.j(qf6.M0(2131744482, null), new fs4(fragmentContextView));
+                            alertDialog$Builder.j(qf6.M0(2131744481, null), new fs4(fragmentContextView));
                             alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                             alertDialog$Builder.o();
                             TextView textView = (TextView) qdVar.c(-1);
@@ -650,7 +650,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         final byte b4 = 3;
         dy0 dy0Var = new dy0((byte) 3, context, this);
         this.M = dy0Var;
-        dy0Var.setText(qf6.M0(2131743078, null));
+        dy0Var.setText(qf6.M0(2131743077, null));
         uub.X(this.M, wtb.Ji, stbVar);
         dy0 dy0Var2 = this.M;
         int M = pl.M(16.0f);
@@ -688,23 +688,23 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         e eVar = fragmentContextView.h;
                         if (fragmentContextView.U == 2) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar2, eVar.getParentActivity());
-                            String M0 = qf6.M0(2131744476, null);
+                            String M0 = qf6.M0(2131744475, null);
                             qd qdVar = alertDialog$Builder.a;
                             qdVar.S = M0;
                             if (eVar instanceof sl3) {
-                                qdVar.U = qf6.M0(2131744478, null);
+                                qdVar.U = qf6.M0(2131744477, null);
                             } else {
                                 TLRPC.Chat f = m02Var.f();
                                 TLRPC.User i42 = m02Var.i();
                                 if (f != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToGroupText", null, 2131744477, f.title));
+                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToGroupText", null, 2131744476, f.title));
                                 } else if (i42 != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToUserText", null, 2131744475, mhc.k(i42, true)));
+                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToUserText", null, 2131744474, mhc.k(i42, true)));
                                 } else {
                                     qdVar.U = qf6.M0(2131754105, null);
                                 }
                             }
-                            alertDialog$Builder.j(qf6.M0(2131744482, null), new fs4(fragmentContextView));
+                            alertDialog$Builder.j(qf6.M0(2131744481, null), new fs4(fragmentContextView));
                             alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                             alertDialog$Builder.o();
                             TextView textView = (TextView) qdVar.c(-1);
@@ -891,7 +891,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         uub.s(imageView5, i5, stbVar, mode);
         this.K.addView(this.L, sye.e(20, 20, 17));
         this.K.setBackground(wtb.f0(wtb.v0(i5, stbVar) & 436207615, 1, pl.M(14.0f)));
-        this.K.setContentDescription(qf6.M0(2131743488, null));
+        this.K.setContentDescription(qf6.M0(2131743487, null));
         this.K.setOnClickListener(new w10((byte) 7));
         this.K.setVisibility(8);
         addView(this.K, sye.d(36, 36.0f, 53, 0.0f, 0.0f, 36.0f, 0.0f));
@@ -938,23 +938,23 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         e eVar = fragmentContextView.h;
                         if (fragmentContextView.U == 2) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar2, eVar.getParentActivity());
-                            String M0 = qf6.M0(2131744476, null);
+                            String M0 = qf6.M0(2131744475, null);
                             qd qdVar = alertDialog$Builder.a;
                             qdVar.S = M0;
                             if (eVar instanceof sl3) {
-                                qdVar.U = qf6.M0(2131744478, null);
+                                qdVar.U = qf6.M0(2131744477, null);
                             } else {
                                 TLRPC.Chat f = m02Var.f();
                                 TLRPC.User i42 = m02Var.i();
                                 if (f != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToGroupText", null, 2131744477, f.title));
+                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToGroupText", null, 2131744476, f.title));
                                 } else if (i42 != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToUserText", null, 2131744475, mhc.k(i42, true)));
+                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToUserText", null, 2131744474, mhc.k(i42, true)));
                                 } else {
                                     qdVar.U = qf6.M0(2131754105, null);
                                 }
                             }
-                            alertDialog$Builder.j(qf6.M0(2131744482, null), new fs4(fragmentContextView));
+                            alertDialog$Builder.j(qf6.M0(2131744481, null), new fs4(fragmentContextView));
                             alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                             alertDialog$Builder.o();
                             TextView textView = (TextView) qdVar.c(-1);
@@ -1160,23 +1160,23 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         e eVar = fragmentContextView.h;
                         if (fragmentContextView.U == 2) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar2, eVar.getParentActivity());
-                            String M0 = qf6.M0(2131744476, null);
+                            String M0 = qf6.M0(2131744475, null);
                             qd qdVar = alertDialog$Builder.a;
                             qdVar.S = M0;
                             if (eVar instanceof sl3) {
-                                qdVar.U = qf6.M0(2131744478, null);
+                                qdVar.U = qf6.M0(2131744477, null);
                             } else {
                                 TLRPC.Chat f = m02Var.f();
                                 TLRPC.User i42 = m02Var.i();
                                 if (f != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToGroupText", null, 2131744477, f.title));
+                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToGroupText", null, 2131744476, f.title));
                                 } else if (i42 != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToUserText", null, 2131744475, mhc.k(i42, true)));
+                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToUserText", null, 2131744474, mhc.k(i42, true)));
                                 } else {
                                     qdVar.U = qf6.M0(2131754105, null);
                                 }
                             }
-                            alertDialog$Builder.j(qf6.M0(2131744482, null), new fs4(fragmentContextView));
+                            alertDialog$Builder.j(qf6.M0(2131744481, null), new fs4(fragmentContextView));
                             alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                             alertDialog$Builder.o();
                             TextView textView = (TextView) qdVar.c(-1);
@@ -1378,23 +1378,23 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         e eVar = fragmentContextView.h;
                         if (fragmentContextView.U == 2) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar2, eVar.getParentActivity());
-                            String M0 = qf6.M0(2131744476, null);
+                            String M0 = qf6.M0(2131744475, null);
                             qd qdVar = alertDialog$Builder.a;
                             qdVar.S = M0;
                             if (eVar instanceof sl3) {
-                                qdVar.U = qf6.M0(2131744478, null);
+                                qdVar.U = qf6.M0(2131744477, null);
                             } else {
                                 TLRPC.Chat f = m02Var.f();
                                 TLRPC.User i42 = m02Var.i();
                                 if (f != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToGroupText", null, 2131744477, f.title));
+                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToGroupText", null, 2131744476, f.title));
                                 } else if (i42 != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToUserText", null, 2131744475, mhc.k(i42, true)));
+                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToUserText", null, 2131744474, mhc.k(i42, true)));
                                 } else {
                                     qdVar.U = qf6.M0(2131754105, null);
                                 }
                             }
-                            alertDialog$Builder.j(qf6.M0(2131744482, null), new fs4(fragmentContextView));
+                            alertDialog$Builder.j(qf6.M0(2131744481, null), new fs4(fragmentContextView));
                             alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                             alertDialog$Builder.o();
                             TextView textView = (TextView) qdVar.c(-1);
@@ -1836,7 +1836,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         ms4 ms4Var = this.e;
                         boolean z = groupCall2.rtmp_stream;
                         if (i6 == 0) {
-                            ms4Var.b(qf6.M0(z ? 2131743171 : 2131748357, null), false);
+                            ms4Var.b(qf6.M0(z ? 2131743170 : 2131748357, null), false);
                         } else {
                             ms4Var.b(qf6.G(i6, z ? "ViewersWatching" : "Participants", new Object[0]), false);
                         }
@@ -2408,7 +2408,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 } else {
                     Object[] objArr5 = new Object[1];
                     objArr5[i] = mhc.k(user, true);
-                    String a0 = qf6.a0("SharingYouAndOtherName", null, 2131745081, objArr5);
+                    String a0 = qf6.a0("SharingYouAndOtherName", null, 2131745080, objArr5);
                     Object[] objArr6 = new Object[2];
                     objArr6[i] = M0;
                     objArr6[1] = a0;
@@ -2655,15 +2655,15 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         v7Var.setRoundRadiusDp(6.0f);
         this.I.setDrawShadow(true);
         this.I.setOnValueChange(new ca2(this, (byte) 29));
-        p7 A = this.G.A(0, R.drawable.msg_speed_slow, qf6.M0(2131744907, null));
+        p7 A = this.G.A(0, R.drawable.msg_speed_slow, qf6.M0(2131744906, null));
         p7[] p7VarArr = this.J;
         p7VarArr[0] = A;
-        p7VarArr[1] = this.G.A(1, R.drawable.msg_speed_normal, qf6.M0(2131744908, null));
-        p7VarArr[2] = this.G.A(2, R.drawable.msg_speed_medium, qf6.M0(2131744909, null));
-        p7VarArr[3] = this.G.A(3, R.drawable.msg_speed_fast, qf6.M0(2131744911, null));
+        p7VarArr[1] = this.G.A(1, R.drawable.msg_speed_normal, qf6.M0(2131744907, null));
+        p7VarArr[2] = this.G.A(2, R.drawable.msg_speed_medium, qf6.M0(2131744908, null));
+        p7VarArr[3] = this.G.A(3, R.drawable.msg_speed_fast, qf6.M0(2131744910, null));
         byte b = 4;
-        p7VarArr[4] = this.G.A(4, R.drawable.msg_speed_veryfast, qf6.M0(2131744905, null));
-        p7VarArr[5] = this.G.A(5, R.drawable.msg_speed_superfast, qf6.M0(2131744906, null));
+        p7VarArr[4] = this.G.A(4, R.drawable.msg_speed_veryfast, qf6.M0(2131744904, null));
+        p7VarArr[5] = this.G.A(5, R.drawable.msg_speed_superfast, qf6.M0(2131744905, null));
         if (pl.p >= 3.0f) {
             this.G.setPadding(0, 1, 0, 0);
         }
@@ -3043,7 +3043,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             if (i == 1 || i == 3) {
                 int callState = sharedInstance.getCallState();
                 if (!sharedInstance.isSwitchingStream() && (callState == 1 || callState == 2 || callState == 6 || callState == 5)) {
-                    this.d.b(qf6.M0(2131743028, null), false);
+                    this.d.b(qf6.M0(2131743027, null), false);
                     return;
                 }
                 if (sharedInstance.isConference() && (me2Var = sharedInstance.groupCall) != null) {
@@ -3074,7 +3074,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                             this.d.setText(jx2.m(0, user.first_name, user.last_name));
                             return;
                         } else {
-                            this.d.setText(qf6.M0(2131745758, null));
+                            this.d.setText(qf6.M0(2131745757, null));
                             return;
                         }
                     }
@@ -3090,15 +3090,15 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 }
                 TLRPC.Chat f = m02Var.f();
                 if (VoIPService.hasRtmpStream()) {
-                    this.d.b(qf6.M0(2131743084, null), false);
+                    this.d.b(qf6.M0(2131743083, null), false);
                     return;
                 }
                 boolean W = oe2.W(f);
                 ms4 ms4Var = this.d;
                 if (W) {
-                    ms4Var.b(qf6.M0(2131743084, null), false);
+                    ms4Var.b(qf6.M0(2131743083, null), false);
                 } else {
-                    ms4Var.b(qf6.M0(2131742943, null), false);
+                    ms4Var.b(qf6.M0(2131742942, null), false);
                 }
             }
         }

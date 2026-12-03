@@ -116,7 +116,7 @@ import org.webrtc.MediaStreamTrack;
 import org.webrtc.VideoFrame;
 import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public class VoIPService extends Service implements SensorEventListener, AudioManager.OnAudioFocusChangeListener, as7, VoIPServiceState {
     public static final String ACTION_HEADSET_PLUG = "android.intent.action.HEADSET_PLUG";
@@ -451,7 +451,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
     private final HashMap<String, Integer> broadcastVideoCeilings = new HashMap<>();
     private final Runnable destroyConvertingRunnable = new fsc(this, 0);
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     class 1 implements Runnable {
         public 1() {
         }
@@ -509,7 +509,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
     }
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     class 10 implements Runnable {
         public 10() {
         }
@@ -536,7 +536,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
     }
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     class 5 implements VideoSink {
         final /* synthetic */ String val$endpointId;
         final /* synthetic */ boolean val$screencast;
@@ -586,7 +586,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
     }
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     class 6 implements vw9 {
         final /* synthetic */ me2 val$call;
 
@@ -635,7 +635,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
     }
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     public class CallConnection extends Connection {
         public CallConnection() {
             setConnectionProperties(128);
@@ -713,7 +713,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
     }
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     public static class ProxyVideoSink implements VideoSink {
         private VideoSink background;
         private final ArrayList<VideoSink> extras = new ArrayList<>(1);
@@ -808,7 +808,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
     }
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     public static class RequestedParticipant {
         public int audioSsrc;
         public TLRPC.GroupCallParticipant participant;
@@ -821,7 +821,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         }
     }
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     /* loaded from: classes2.dex */
     public static class SharedUIParams {
         public boolean cameraAlertWasShowed;
@@ -829,7 +829,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         public boolean wasVideoCall;
     }
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     public interface StateListener {
         void onAudioSettingsChanged();
 
@@ -4130,7 +4130,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         boolean z2;
         Intent intent = new Intent(this, (Class<?>) LaunchActivity.class);
         intent.setAction("voip");
-        Notification.Builder contentIntent = new Notification.Builder(this).setContentTitle(z ? qf6.M0(2131742933, null) : qf6.M0(2131742936, null)).setSmallIcon(R.drawable.call).setContentIntent(PendingIntent.getActivity(this, 0, intent, 33554432));
+        Notification.Builder contentIntent = new Notification.Builder(this).setContentTitle(z ? qf6.M0(2131742932, null) : qf6.M0(2131742935, null)).setSmallIcon(R.drawable.call).setContentIntent(PendingIntent.getActivity(this, 0, intent, 33554432));
         if (Build.VERSION.SDK_INT >= 26) {
             SharedPreferences f1 = ah7.f1();
             int i4 = f1.getInt("calls_notification_channel", 0);
@@ -4188,7 +4188,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         Intent intent2 = new Intent(this, (Class<?>) VoIPActionsReceiver.class);
         intent2.setAction(getPackageName() + ".DECLINE_CALL");
         intent2.putExtra("call_id", getCallID());
-        String M0 = qf6.M0(2131743054, null);
+        String M0 = qf6.M0(2131743053, null);
         int i5 = Build.VERSION.SDK_INT;
         if (i5 < 24 || i5 >= 31) {
             i2 = 0;
@@ -4203,7 +4203,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         intent3.setAction(getPackageName() + ".ANSWER_CALL");
         String str2 = M0;
         intent3.putExtra("call_id", getCallID());
-        String M02 = qf6.M0(2131743140, null);
+        String M02 = qf6.M0(2131743139, null);
         if (i5 < 24 || i5 >= 31) {
             i3 = 0;
         } else {
@@ -4242,13 +4242,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             remoteViews.setViewVisibility(R.id.subtitle, 8);
             if (ygc.c() > 1) {
                 TLRPC.User f = ygc.h(this.currentAccount).f();
-                remoteViews.setTextViewText(R.id.title, z ? qf6.a0("VoipInVideoCallBrandingWithName", null, 2131742932, jx2.m(0, f.first_name, f.last_name)) : qf6.a0("VoipInCallBrandingWithName", null, 2131742935, jx2.m(0, f.first_name, f.last_name)));
+                remoteViews.setTextViewText(R.id.title, z ? qf6.a0("VoipInVideoCallBrandingWithName", null, 2131742931, jx2.m(0, f.first_name, f.last_name)) : qf6.a0("VoipInCallBrandingWithName", null, 2131742934, jx2.m(0, f.first_name, f.last_name)));
             } else {
-                remoteViews.setTextViewText(R.id.title, qf6.M0(z ? 2131742933 : 2131742936, null));
+                remoteViews.setTextViewText(R.id.title, qf6.M0(z ? 2131742932 : 2131742935, null));
             }
             Bitmap roundAvatarBitmap2 = getRoundAvatarBitmap(this, this.currentAccount, tLObject);
-            remoteViews.setTextViewText(R.id.answer_text, qf6.M0(2131743140, null));
-            remoteViews.setTextViewText(R.id.decline_text, qf6.M0(2131743054, null));
+            remoteViews.setTextViewText(R.id.answer_text, qf6.M0(2131743139, null));
+            remoteViews.setTextViewText(R.id.decline_text, qf6.M0(2131743053, null));
             remoteViews.setImageViewBitmap(R.id.photo, roundAvatarBitmap2);
             remoteViews.setOnClickPendingIntent(R.id.answer_btn, broadcast2);
             remoteViews.setOnClickPendingIntent(R.id.decline_btn, broadcast);
@@ -4281,30 +4281,30 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         boolean isConference = isConference();
         int i = R.drawable.voicechat_active;
         if (isConference) {
-            contentIntent.setContentTitle(qf6.M0(2131743062, null));
+            contentIntent.setContentTitle(qf6.M0(2131743061, null));
             if (isMicMute()) {
                 i = R.drawable.voicechat_muted;
             }
             contentIntent.setSmallIcon(i);
         } else if (this.groupCall != null) {
-            contentIntent.setContentTitle(qf6.M0(oe2.W(this.chat) ? 2131742931 : 2131742855, null));
+            contentIntent.setContentTitle(qf6.M0(oe2.W(this.chat) ? 2131742930 : 2131742854, null));
             if (isMicMute()) {
                 i = R.drawable.voicechat_muted;
             }
             contentIntent.setSmallIcon(i);
         } else {
-            contentIntent.setContentTitle(qf6.M0(2131742901, null));
+            contentIntent.setContentTitle(qf6.M0(2131742900, null));
             contentIntent.setSmallIcon(R.drawable.call);
             contentIntent.setOngoing(true);
         }
         Intent intent = new Intent(this, (Class<?>) VoIPActionsReceiver.class);
         intent.setAction(getPackageName() + ".END_CALL");
         if (isConference()) {
-            contentIntent.addAction(R.drawable.ic_call_end_white_24dp, qf6.M0(2131743059, null), PendingIntent.getBroadcast(this, 0, intent, 167772160));
+            contentIntent.addAction(R.drawable.ic_call_end_white_24dp, qf6.M0(2131743058, null), PendingIntent.getBroadcast(this, 0, intent, 167772160));
         } else if (this.groupCall != null) {
-            contentIntent.addAction(R.drawable.ic_call_end_white_24dp, qf6.M0(oe2.W(this.chat) ? 2131743107 : 2131742997, null), PendingIntent.getBroadcast(this, 0, intent, 167772160));
+            contentIntent.addAction(R.drawable.ic_call_end_white_24dp, qf6.M0(oe2.W(this.chat) ? 2131743106 : 2131742996, null), PendingIntent.getBroadcast(this, 0, intent, 167772160));
         } else {
-            contentIntent.addAction(R.drawable.ic_call_end_white_24dp, qf6.M0(2131743048, null), PendingIntent.getBroadcast(this, 0, intent, 167772160));
+            contentIntent.addAction(R.drawable.ic_call_end_white_24dp, qf6.M0(2131743047, null), PendingIntent.getBroadcast(this, 0, intent, 167772160));
         }
         contentIntent.setPriority(2);
         contentIntent.setShowWhen(false);
@@ -5941,7 +5941,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             if (callIShouldHavePutIntoIntent == null) {
                 fu7.c();
                 zt2.p();
-                Notification.Builder showWhen = new Notification.Builder(this, fu7.k0).setContentTitle(qf6.M0(2131743126, null)).setShowWhen(false);
+                Notification.Builder showWhen = new Notification.Builder(this, fu7.k0).setContentTitle(qf6.M0(2131743125, null)).setShowWhen(false);
                 showWhen.setSmallIcon(R.drawable.call);
                 this.foregroundStarted = true;
                 if (i < 33) {
@@ -5961,7 +5961,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             }
             fu7.c();
             zt2.p();
-            Notification.Builder showWhen2 = new Notification.Builder(this, fu7.k0).setContentTitle(qf6.M0(2131742901, null)).setShowWhen(false);
+            Notification.Builder showWhen2 = new Notification.Builder(this, fu7.k0).setContentTitle(qf6.M0(2131742900, null)).setShowWhen(false);
             if (this.groupCall != null) {
                 showWhen2.setSmallIcon(isMicMute() ? R.drawable.voicechat_muted : R.drawable.voicechat_active);
             } else {
@@ -7111,16 +7111,16 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         byte b = 1;
         if (isBluetoothHeadsetConnected() && hasEarpiece()) {
             ly0 g = ep9.g(1, null, context, false);
-            g.O = qf6.M0(2131742900, null);
+            g.O = qf6.M0(2131742899, null);
             g.P = true;
             g.X = num;
             byte b2 = 4;
             g.W = num != null ? (byte) 4 : (byte) 0;
-            String M0 = qf6.M0(2131743135, null);
-            String M02 = qf6.M0(this.isHeadsetPlugged ? 2131743137 : 2131743138, null);
+            String M0 = qf6.M0(2131743134, null);
+            String M02 = qf6.M0(this.isHeadsetPlugged ? 2131743136 : 2131743137, null);
             String str = this.currentBluetoothDeviceName;
             if (str == null) {
-                str = qf6.M0(2131743139, null);
+                str = qf6.M0(2131743138, null);
             }
             CharSequence[] charSequenceArr = {M0, M02, str};
             int[] iArr = {R.drawable.msg_call_speaker, this.isHeadsetPlugged ? R.drawable.calls_menu_headset : R.drawable.msg_call_earpiece, R.drawable.msg_call_bluetooth};

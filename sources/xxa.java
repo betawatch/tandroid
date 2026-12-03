@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xxa implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -48,7 +48,7 @@ public final /* synthetic */ class xxa implements Runnable {
                 if (S != null) {
                     if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
                         if (tL_error == null) {
-                            q0bVar.j().t(qf6.M0(2131743518, null), null).k(false);
+                            q0bVar.j().t(qf6.M0(2131743517, null), null).k(false);
                             break;
                         } else {
                             q0bVar.j().t(c41.W(tL_error.text), null).k(false);

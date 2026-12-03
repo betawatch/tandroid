@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stats;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class u6b extends lc9 {
     public int d;
@@ -581,19 +581,19 @@ public final class u6b extends lc9 {
                 sl1Var.b(p7bVar.g0, p7bVar.f0);
                 sl1Var.setPadding(0, pl.M(16.0f), 0, pl.M(16.0f));
                 if (i == this.c) {
-                    sl1Var.setTitle(qf6.M0(2131744536, "StatisticOverview"));
+                    sl1Var.setTitle(qf6.M0(2131744535, "StatisticOverview"));
                     return;
                 }
                 if (i == this.U) {
-                    sl1Var.setTitle(qf6.M0(2131743673, "TopAdmins"));
+                    sl1Var.setTitle(qf6.M0(2131743672, "TopAdmins"));
                     return;
                 }
                 if (i == this.X) {
-                    sl1Var.setTitle(qf6.M0(2131743670, "TopInviters"));
+                    sl1Var.setTitle(qf6.M0(2131743669, "TopInviters"));
                     return;
                 } else {
                     if (i == this.R) {
-                        sl1Var.setTitle(qf6.M0(2131743669, "TopMembers"));
+                        sl1Var.setTitle(qf6.M0(2131743668, "TopMembers"));
                         return;
                     }
                     sl1Var.c(false);
@@ -761,7 +761,7 @@ public final class u6b extends lc9 {
                 if (!u87Var2.J3()) {
                     charSequence = en4.p(u87Var2.z1(true).trim(), ", ", u87Var2.x1(true).trim());
                 } else if (u87Var2.x4()) {
-                    charSequence = qf6.M0(2131744376, null);
+                    charSequence = qf6.M0(2131744375, null);
                 } else {
                     charSequence = u87Var2.z;
                     if (charSequence == null) {
@@ -776,7 +776,7 @@ public final class u6b extends lc9 {
                 s7bVar.c.setText(String.format(qf6.J0(m7bVar.d(), "Views"), pl.p0(m7bVar.d(), 0)));
                 m7bVar2 = m7bVar;
                 Date date = new Date((m7bVar2.b != null ? 0L : r6.k.date) * 1000);
-                s7bVar.e.setText(qf6.a0(null, null, 2131742325, qf6.D0().B0().format(date), qf6.D0().o0().format(date)));
+                s7bVar.e.setText(qf6.a0(null, null, 2131742324, qf6.D0().B0().format(date), qf6.D0().o0().format(date)));
                 textView2.setText(pl.p0(m7bVar2.a(), 0));
                 textView.setText(pl.p0(m7bVar2.c(), 0));
                 textView2.setVisibility(m7bVar2.a() == 0 ? 0 : 8);
@@ -808,7 +808,7 @@ public final class u6b extends lc9 {
         s7bVar.c.setText(String.format(qf6.J0(m7bVar.d(), "Views"), pl.p0(m7bVar.d(), 0)));
         m7bVar2 = m7bVar;
         Date date2 = new Date((m7bVar2.b != null ? 0L : r6.k.date) * 1000);
-        s7bVar.e.setText(qf6.a0(null, null, 2131742325, qf6.D0().B0().format(date2), qf6.D0().o0().format(date2)));
+        s7bVar.e.setText(qf6.a0(null, null, 2131742324, qf6.D0().B0().format(date2), qf6.D0().o0().format(date2)));
         textView2.setText(pl.p0(m7bVar2.a(), 0));
         textView.setText(pl.p0(m7bVar2.c(), 0));
         textView2.setVisibility(m7bVar2.a() == 0 ? 0 : 8);

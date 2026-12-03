@@ -28,7 +28,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ap3 implements fp3, woa, d29, r9, pn5, fd1, ln5, yf9, lw7, ie8, l0a, klc, fj8, xz8, t49 {
     public static ap3 c;
@@ -282,9 +282,9 @@ public final class ap3 implements fp3, woa, d29, r9, pn5, fd1, ln5, yf9, lw7, ie
         se8Var.w = z;
         r7 r7Var = se8Var.c;
         if (i == 0) {
-            r7Var.setSearchFieldHint(qf6.M0(2131745474, null));
+            r7Var.setSearchFieldHint(qf6.M0(2131745473, null));
         } else {
-            r7Var.setSearchFieldHint(qf6.M0(2131745477, null));
+            r7Var.setSearchFieldHint(qf6.M0(2131745476, null));
         }
     }
 

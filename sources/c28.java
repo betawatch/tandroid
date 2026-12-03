@@ -53,7 +53,7 @@ import org.telegram.ui.BubbleActivity;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class c28 extends qsa implements n08, i64, j08, osa, khb {
     public boolean A0;
@@ -1847,7 +1847,7 @@ public abstract class c28 extends qsa implements n08, i64, j08, osa, khb {
                 mebVar.e2 = true;
                 mebVar.f2 = false;
             }
-            String M0 = qf6.M0(2131744279, null);
+            String M0 = qf6.M0(2131744278, null);
             b61 b61Var = mebVar.S1;
             b61Var.i(M0, false, true);
             k94 k94Var = mebVar.O1;

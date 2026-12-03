@@ -7,7 +7,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class tcc implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -39,7 +39,7 @@ public final /* synthetic */ class tcc implements RequestDelegate {
                                     if (!(tLObject2 instanceof TL_account.resetPasswordRequestedWait)) {
                                         if (tLObject2 instanceof TL_account.resetPasswordFailedWait) {
                                             int currentTime = ((TL_account.resetPasswordFailedWait) tLObject2).retry_date - twoStepVerificationActivity2.getConnectionsManager().getCurrentTime();
-                                            twoStepVerificationActivity2.B0(qf6.M0(2131745805, null), qf6.a0("ResetPasswordWait", null, 2131745804, currentTime > 86400 ? qf6.G(currentTime / 86400, "Days", new Object[0]) : currentTime > 3600 ? qf6.G(currentTime / 86400, "Hours", new Object[0]) : currentTime > 60 ? qf6.G(currentTime / 60, "Minutes", new Object[0]) : qf6.G(Math.max(1, currentTime), "Seconds", new Object[0])));
+                                            twoStepVerificationActivity2.B0(qf6.M0(2131745804, null), qf6.a0("ResetPasswordWait", null, 2131745803, currentTime > 86400 ? qf6.G(currentTime / 86400, "Days", new Object[0]) : currentTime > 3600 ? qf6.G(currentTime / 86400, "Hours", new Object[0]) : currentTime > 60 ? qf6.G(currentTime / 60, "Minutes", new Object[0]) : qf6.G(Math.max(1, currentTime), "Seconds", new Object[0])));
                                             break;
                                         }
                                     } else {
@@ -50,10 +50,10 @@ public final /* synthetic */ class tcc implements RequestDelegate {
                                 } else {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
                                     alertDialog$Builder.g(qf6.M0(2131747545, null), null);
-                                    String M0 = qf6.M0(2131745805, null);
+                                    String M0 = qf6.M0(2131745804, null);
                                     qd qdVar = alertDialog$Builder.a;
                                     qdVar.S = M0;
-                                    qdVar.U = qf6.M0(2131745779, null);
+                                    qdVar.U = qf6.M0(2131745778, null);
                                     twoStepVerificationActivity2.showDialog(qdVar, new jf8(twoStepVerificationActivity2, (byte) 14));
                                     break;
                                 }
@@ -111,7 +111,7 @@ public final /* synthetic */ class tcc implements RequestDelegate {
                                     if (!(tLObject2 instanceof TL_account.resetPasswordRequestedWait)) {
                                         if (tLObject2 instanceof TL_account.resetPasswordFailedWait) {
                                             int currentTime = ((TL_account.resetPasswordFailedWait) tLObject2).retry_date - twoStepVerificationActivity2.getConnectionsManager().getCurrentTime();
-                                            twoStepVerificationActivity2.B0(qf6.M0(2131745805, null), qf6.a0("ResetPasswordWait", null, 2131745804, currentTime > 86400 ? qf6.G(currentTime / 86400, "Days", new Object[0]) : currentTime > 3600 ? qf6.G(currentTime / 86400, "Hours", new Object[0]) : currentTime > 60 ? qf6.G(currentTime / 60, "Minutes", new Object[0]) : qf6.G(Math.max(1, currentTime), "Seconds", new Object[0])));
+                                            twoStepVerificationActivity2.B0(qf6.M0(2131745804, null), qf6.a0("ResetPasswordWait", null, 2131745803, currentTime > 86400 ? qf6.G(currentTime / 86400, "Days", new Object[0]) : currentTime > 3600 ? qf6.G(currentTime / 86400, "Hours", new Object[0]) : currentTime > 60 ? qf6.G(currentTime / 60, "Minutes", new Object[0]) : qf6.G(Math.max(1, currentTime), "Seconds", new Object[0])));
                                             break;
                                         }
                                     } else {
@@ -122,10 +122,10 @@ public final /* synthetic */ class tcc implements RequestDelegate {
                                 } else {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
                                     alertDialog$Builder.g(qf6.M0(2131747545, null), null);
-                                    String M0 = qf6.M0(2131745805, null);
+                                    String M0 = qf6.M0(2131745804, null);
                                     qd qdVar = alertDialog$Builder.a;
                                     qdVar.S = M0;
-                                    qdVar.U = qf6.M0(2131745779, null);
+                                    qdVar.U = qf6.M0(2131745778, null);
                                     twoStepVerificationActivity2.showDialog(qdVar, new jf8(twoStepVerificationActivity2, (byte) 14));
                                     break;
                                 }

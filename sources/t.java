@@ -33,7 +33,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class t implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -405,7 +405,7 @@ public final /* synthetic */ class t implements View.OnClickListener {
                             fb fbVar2 = oVar.j0;
                             Bitmap favicon = webView != null ? webView.getFavicon() : null;
                             if (TextUtils.isEmpty(str)) {
-                                str = qf6.M0(2131742468, null);
+                                str = qf6.M0(2131742467, null);
                             }
                             String str4 = TextUtils.isEmpty(r) ? "about:blank" : r;
                             st stVar = new st(oVar, r, b4);
@@ -506,7 +506,7 @@ public final /* synthetic */ class t implements View.OnClickListener {
                         r20 r20Var = new r20(5, null, g30Var.getContext(), false);
                         g30Var.E2 = r20Var;
                         r20Var.setExtraTranslationY(pl.M(6.0f));
-                        g30Var.E2.setText(qf6.M0(2131744910, null));
+                        g30Var.E2.setText(qf6.M0(2131744909, null));
                         g30Var.t1.addView(g30Var.E2, sye.d(-2, -2.0f, 48, 0.0f, 0.0f, 6.0f, 0.0f));
                         g30Var.E2.c(g30Var.K1);
                     }

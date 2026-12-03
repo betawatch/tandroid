@@ -36,7 +36,7 @@ import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class d05 implements Runnable {
     public final /* synthetic */ byte a;
@@ -169,7 +169,7 @@ public final /* synthetic */ class d05 implements Runnable {
                     pj7.a0(l05Var.a).m2(userFull, false);
                 }
                 if (tL_error == null || (str = tL_error.text) == null || !str.startsWith("FLOOD_WAIT_")) {
-                    zt2.v(null, 2131743518, new c41(cy0Var, l05Var.H0), R.raw.error, 36);
+                    zt2.v(null, 2131743517, new c41(cy0Var, l05Var.H0), R.raw.error, 36);
                 } else {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, l05Var.H0, l05Var.getContext());
                     alertDialog$Builder.a.S = qf6.M0(2131746568, null);
@@ -549,10 +549,10 @@ public final /* synthetic */ class d05 implements Runnable {
                         ve4.g(e5, true);
                     }
                     if (b5 == 1) {
-                        launchActivity4.F0(rj.K(launchActivity4, qf6.M0(2131743827, null), qf6.M0(2131743810, null)));
+                        launchActivity4.F0(rj.K(launchActivity4, qf6.M0(2131743826, null), qf6.M0(2131743809, null)));
                         return;
                     } else {
-                        launchActivity4.F0(rj.K(launchActivity4, qf6.M0(2131743827, null), qf6.M0(2131743811, null)));
+                        launchActivity4.F0(rj.K(launchActivity4, qf6.M0(2131743826, null), qf6.M0(2131743810, null)));
                         return;
                     }
                 }
@@ -643,27 +643,27 @@ public final /* synthetic */ class d05 implements Runnable {
                         return;
                     }
                     if (tL_error8.text.contains("EMAIL_NOT_ALLOWED")) {
-                        tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131751157, null));
+                        tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131751157, null));
                         return;
                     }
                     if (tL_error8.text.contains("PHONE_PASSWORD_FLOOD")) {
-                        tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131750639, "FloodWait"));
+                        tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131750639, "FloodWait"));
                         return;
                     }
                     if (tL_error8.text.contains("PHONE_NUMBER_FLOOD")) {
-                        tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131747000, "PhoneNumberFlood"));
+                        tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131747000, "PhoneNumberFlood"));
                         return;
                     }
                     if (tL_error8.text.contains("PHONE_CODE_EMPTY") || tL_error8.text.contains("PHONE_CODE_INVALID")) {
-                        tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131748929, "InvalidCode"));
+                        tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131748929, "InvalidCode"));
                         return;
                     }
                     if (tL_error8.text.contains("PHONE_CODE_EXPIRED")) {
                         tl6Var2.J1(0, true, null, true);
-                        tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131751978, "CodeExpired"));
+                        tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131751978, "CodeExpired"));
                         return;
                     } else if (tL_error8.text.startsWith("FLOOD_WAIT")) {
-                        tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131750639, "FloodWait"));
+                        tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131750639, "FloodWait"));
                         return;
                     } else {
                         if (tL_error8.code != -1000) {
@@ -695,11 +695,11 @@ public final /* synthetic */ class d05 implements Runnable {
                 } else {
                     if (tL_error9 != null) {
                         if (tL_error9.text.contains("EMAIL_NOT_ALLOWED")) {
-                            tl6Var3.z1(qf6.M0(2131745783, null), qf6.M0(2131751157, null));
+                            tl6Var3.z1(qf6.M0(2131745782, null), qf6.M0(2131751157, null));
                             return;
                         }
                         if (tL_error9.text.contains("EMAIL_TOKEN_INVALID")) {
-                            tl6Var3.z1(qf6.M0(2131745783, null), qf6.M0(2131751154, null));
+                            tl6Var3.z1(qf6.M0(2131745782, null), qf6.M0(2131751154, null));
                             return;
                         } else {
                             if (tL_error9.code != -1000) {
@@ -920,7 +920,7 @@ public final /* synthetic */ class d05 implements Runnable {
                     return;
                 }
                 if (tL_error10 == null) {
-                    new c41(tl6Var4.a0, null).H(R.raw.error, qf6.M0(2131743518, null));
+                    new c41(tl6Var4.a0, null).H(R.raw.error, qf6.M0(2131743517, null));
                     return;
                 } else {
                     if ("PHONE_CODE_EXPIRED".equalsIgnoreCase(tL_error10.text)) {
@@ -929,7 +929,7 @@ public final /* synthetic */ class d05 implements Runnable {
                     }
                     String str18 = tL_error10.text;
                     bl6Var.e = str18;
-                    new c41(tl6Var4.a0, null).H(R.raw.error, qf6.a0(null, null, 2131743517, str18));
+                    new c41(tl6Var4.a0, null).H(R.raw.error, qf6.a0(null, null, 2131743516, str18));
                     return;
                 }
             case 20:

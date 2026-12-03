@@ -29,7 +29,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class dd8 extends FrameLayout {
     public static final Rect f0 = new Rect();
@@ -243,7 +243,7 @@ public final class dd8 extends FrameLayout {
             ad8Var.setVisibility(0);
             imageView.setVisibility(8);
             ((FrameLayout.LayoutParams) textView.getLayoutParams()).leftMargin = pl.M(0.0f);
-            textView.setText(qf6.M0(2131745078, null));
+            textView.setText(qf6.M0(2131745077, null));
         } else {
             imageView.setVisibility(8);
             ad8Var.setVisibility(4);
@@ -632,7 +632,7 @@ public final class dd8 extends FrameLayout {
                     ad8Var.setVisibility(0);
                     imageView.setVisibility(8);
                     ((FrameLayout.LayoutParams) textView.getLayoutParams()).leftMargin = pl.M(0.0f);
-                    textView.setText(qf6.M0(2131745078, null));
+                    textView.setText(qf6.M0(2131745077, null));
                 }
             }
         }

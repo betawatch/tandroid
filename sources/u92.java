@@ -33,7 +33,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class u92 extends FrameLayout implements ta4, as7, ptb {
     public a A0;
@@ -290,7 +290,7 @@ public class u92 extends FrameLayout implements ta4, as7, ptb {
             this.U = z;
             imageView2.setOnClickListener(new sc1((Object) this, (Object) stbVar, (byte) 13));
             if (z) {
-                imageView2.setContentDescription(qf6.M0(2131745222, null));
+                imageView2.setContentDescription(qf6.M0(2131745221, null));
             } else {
                 imageView2.setContentDescription(qf6.M0(2131754921, null));
             }
@@ -905,7 +905,7 @@ public class u92 extends FrameLayout implements ta4, as7, ptb {
                 iz9 iz9Var = new iz9(i);
                 iz9Var.b(wtb.v0(i == 2 ? wtb.p7 : wtb.B8, this.e0));
                 this.h.j(iz9Var);
-                this.r0 = qf6.M0(i == 2 ? 2131744985 : 2131745575, null);
+                this.r0 = qf6.M0(i == 2 ? 2131744984 : 2131745574, null);
                 this.o0 = true;
             }
         } else if (z4) {
@@ -1021,7 +1021,7 @@ public class u92 extends FrameLayout implements ta4, as7, ptb {
 
     public final void l() {
         int i = this.W;
-        String M0 = i == 2 ? qf6.M0(2131742848, null) : i == 1 ? qf6.M0(2131751766, null) : i == 5 ? qf6.M0(2131743449, null) : i == 4 ? qf6.M0(2131751764, null) : null;
+        String M0 = i == 2 ? qf6.M0(2131742847, null) : i == 1 ? qf6.M0(2131751766, null) : i == 5 ? qf6.M0(2131743448, null) : i == 4 ? qf6.M0(2131751764, null) : null;
         stb stbVar = this.e0;
         vn vnVar = this.s;
         pt1 pt1Var = this.r;
@@ -1265,7 +1265,7 @@ public class u92 extends FrameLayout implements ta4, as7, ptb {
                             } else {
                                 Object[] objArr2 = new Object[i3];
                                 objArr2[0] = chat.title;
-                                G = qf6.a0(null, null, 2131743651, objArr2);
+                                G = qf6.a0(null, null, 2131743650, objArr2);
                             }
                         } else if (chat != null) {
                             TLRPC.ChatFull chatFull = cw1Var.s8;
@@ -1288,9 +1288,9 @@ public class u92 extends FrameLayout implements ta4, as7, ptb {
                                     G = chat.megagroup ? qf6.G(iArr[0], "Members", new Object[0]).replace(String.format("%d", Integer.valueOf(iArr[0])), S) : qf6.G(iArr[0], "Subscribers", new Object[0]).replace(String.format("%d", Integer.valueOf(iArr[0])), S);
                                 }
                             } else if (oe2.k0(chat)) {
-                                G = qf6.M0(2131742371, null);
+                                G = qf6.M0(2131742370, null);
                             } else if (oe2.l0(chat)) {
-                                G = qf6.M0(2131742377, null);
+                                G = qf6.M0(2131742376, null);
                             } else {
                                 int i13 = chat.participants_count;
                                 if (chatFull != null && (chatParticipants = chatFull.participants) != null) {
@@ -1308,14 +1308,14 @@ public class u92 extends FrameLayout implements ta4, as7, ptb {
                                     long j = i8.id;
                                     if (j != 489000) {
                                         if (j == ygc.h(i7).e()) {
-                                            charSequence = z5 ? pl.F2(qf6.M0(2131745605, null), false) : qf6.M0(2131752146, null);
+                                            charSequence = z5 ? pl.F2(qf6.M0(2131745604, null), false) : qf6.M0(2131752146, null);
                                         } else {
                                             long j2 = i8.id;
                                             if (j2 == 333000 || j2 == 777000 || j2 == 42777) {
                                                 z2 = false;
-                                                charSequence = qf6.M0(2131745274, null);
+                                                charSequence = qf6.M0(2131745273, null);
                                             } else if (ah7.K2(i8)) {
-                                                charSequence = qf6.M0(2131743962, null);
+                                                charSequence = qf6.M0(2131743961, null);
                                             } else if (i8.bot) {
                                                 int i14 = i8.bot_active_users;
                                                 charSequence = i14 != 0 ? qf6.H(',', "BotUsers", i14) : mhc.e(i8);
@@ -1347,7 +1347,7 @@ public class u92 extends FrameLayout implements ta4, as7, ptb {
                     } else {
                         TLRPC.TL_forumTopic f2 = ah7.s1(i7).j4.f(chat.id, cw1Var.c());
                         int i15 = f2 != null ? f2.totalMessagesCount : 0;
-                        G = i15 > 0 ? qf6.G(i15, "messages", Integer.valueOf(i15)) : qf6.a0(null, null, 2131743651, lr4.j(i7, chat, false));
+                        G = i15 > 0 ? qf6.G(i15, "messages", Integer.valueOf(i15)) : qf6.a0(null, null, 2131743650, lr4.j(i7, chat, false));
                     }
                     charSequence = G;
                     z3 = false;

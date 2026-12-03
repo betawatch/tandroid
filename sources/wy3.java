@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class wy3 extends FrameLayout implements ptb {
     public final stb a;
@@ -65,7 +65,7 @@ public final class wy3 extends FrameLayout implements ptb {
         l7Var.setLines(1);
         l7Var.setSingleLine(true);
         l7Var.setImeOptions(268435459);
-        l7Var.setHint(qf6.M0(2131745549, null));
+        l7Var.setHint(qf6.M0(2131745548, null));
         int i3 = wtb.Di;
         uub.l(l7Var, 30, i3, stbVar);
         uub.l(l7Var, 36, i3, stbVar);

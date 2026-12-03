@@ -109,7 +109,7 @@ import org.telegram.ui.SecretMediaViewer;
 import org.telegram.ui.o;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
     public static final String C1 = UUID.randomUUID().toString();
@@ -1797,8 +1797,8 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                                                             bundle2.putBoolean("onlySelect", true);
                                                             bundle2.putBoolean("cantSendToChannels", true);
                                                             bundle2.putInt("dialogsType", 1);
-                                                            bundle2.putString("selectAlertString", qf6.M0(2131745337, null));
-                                                            bundle2.putString("selectAlertStringGroup", qf6.M0(2131745338, null));
+                                                            bundle2.putString("selectAlertString", qf6.M0(2131745336, null));
+                                                            bundle2.putString("selectAlertStringGroup", qf6.M0(2131745337, null));
                                                             sl3 sl3Var2 = new sl3(bundle2);
                                                             sl3Var2.E2 = new w36(launchActivity2, str37, i13, ah7.s1(i13).X1(l5));
                                                             if (pl.Q1()) {
@@ -3215,7 +3215,7 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                                     if (mhc.B(X1)) {
                                         strArr2[2] = qf6.M0(2131745978, str4).toLowerCase();
                                     } else if (X1.self) {
-                                        strArr2[2] = qf6.M0(2131745614, str4).toLowerCase();
+                                        strArr2[2] = qf6.M0(2131745613, str4).toLowerCase();
                                     }
                                     int i3 = z ? 1 : 0;
                                     int i4 = i3;
@@ -3332,12 +3332,12 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                     switch (b2) {
                         case 0:
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(view2.getContext());
-                            String M0 = qf6.M0(2131743835, null);
+                            String M0 = qf6.M0(2131743834, null);
                             qd qdVar = alertDialog$Builder.a;
                             qdVar.S = M0;
                             alertDialog$Builder.j(qf6.M0(2131751559, null), new kqb(mqbVar2, b3));
                             alertDialog$Builder.g(qf6.M0(2131753741, null), null);
-                            qdVar.U = qf6.M0(2131743614, null);
+                            qdVar.U = qf6.M0(2131743613, null);
                             alertDialog$Builder.o();
                             break;
                         default:
@@ -3346,12 +3346,12 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                                 break;
                             } else {
                                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(view2.getContext());
-                                String M02 = qf6.M0(2131743617, null);
+                                String M02 = qf6.M0(2131743616, null);
                                 qd qdVar2 = alertDialog$Builder2.a;
                                 qdVar2.S = M02;
                                 alertDialog$Builder2.j(qf6.M0(2131754291, null), new kqb(mqbVar2, (byte) 0));
                                 alertDialog$Builder2.g(qf6.M0(2131752562, null), null);
-                                qdVar2.U = qf6.a0("TosAgeText", null, 2131743618, qf6.G(mqbVar2.c.min_age_confirm, "Years", new Object[0]));
+                                qdVar2.U = qf6.a0("TosAgeText", null, 2131743617, qf6.G(mqbVar2.c.min_age_confirm, "Years", new Object[0]));
                                 alertDialog$Builder2.o();
                                 break;
                             }
@@ -3377,12 +3377,12 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                     switch (b2) {
                         case 0:
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(view2.getContext());
-                            String M0 = qf6.M0(2131743835, null);
+                            String M0 = qf6.M0(2131743834, null);
                             qd qdVar = alertDialog$Builder.a;
                             qdVar.S = M0;
                             alertDialog$Builder.j(qf6.M0(2131751559, null), new kqb(mqbVar2, b3));
                             alertDialog$Builder.g(qf6.M0(2131753741, null), null);
-                            qdVar.U = qf6.M0(2131743614, null);
+                            qdVar.U = qf6.M0(2131743613, null);
                             alertDialog$Builder.o();
                             break;
                         default:
@@ -3391,12 +3391,12 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                                 break;
                             } else {
                                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(view2.getContext());
-                                String M02 = qf6.M0(2131743617, null);
+                                String M02 = qf6.M0(2131743616, null);
                                 qd qdVar2 = alertDialog$Builder2.a;
                                 qdVar2.S = M02;
                                 alertDialog$Builder2.j(qf6.M0(2131754291, null), new kqb(mqbVar2, (byte) 0));
                                 alertDialog$Builder2.g(qf6.M0(2131752562, null), null);
-                                qdVar2.U = qf6.a0("TosAgeText", null, 2131743618, qf6.G(mqbVar2.c.min_age_confirm, "Years", new Object[0]));
+                                qdVar2.U = qf6.a0("TosAgeText", null, 2131743617, qf6.G(mqbVar2.c.min_age_confirm, "Years", new Object[0]));
                                 alertDialog$Builder2.o();
                                 break;
                             }
@@ -3553,10 +3553,10 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
             this.d0 = connectionState;
             if (connectionState == 2) {
                 str = "WaitingForNetwork";
-                i = 2131742848;
+                i = 2131742847;
             } else if (connectionState == 5) {
                 str = "Updating";
-                i = 2131743449;
+                i = 2131743448;
             } else if (connectionState == 4) {
                 str = "ConnectingToProxyWithDots";
                 i = 2131751762;
@@ -4218,7 +4218,7 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                         }
                         z32 = z36;
                         if (z32) {
-                            Toast.makeText(launchActivity3, qf6.L0(2131743469), 0).show();
+                            Toast.makeText(launchActivity3, qf6.L0(2131743468), 0).show();
                         }
                         str2 = "message_id";
                         str3 = "android.intent.action.MAIN";
@@ -14497,7 +14497,7 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                                                     e = e11;
                                                     ve4.f(e);
                                                     i28 = 0;
-                                                    Toast.makeText(launchActivity3, qf6.L0(2131743469), 0).show();
+                                                    Toast.makeText(launchActivity3, qf6.L0(2131743468), 0).show();
                                                     str2 = "message_id";
                                                     i2 = i28;
                                                     str4 = " ";
@@ -14626,7 +14626,7 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                             } else {
                                 str11 = "android.intent.action.MAIN";
                                 i28 = 0;
-                                Toast.makeText(launchActivity3, qf6.L0(2131743469), 0).show();
+                                Toast.makeText(launchActivity3, qf6.L0(2131743468), 0).show();
                                 str2 = "message_id";
                                 i2 = i28;
                                 str4 = " ";
@@ -15124,14 +15124,14 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                             alertDialog$Builder.j(qf6.M0(2131752562, null), null);
                             alertDialog$Builder.g(qf6.M0(2131748486, null), new xd(this, b2));
                         } else if (str.startsWith("PREMIUM_")) {
-                            alertDialog$Builder.k(qf6.L0(2131743868));
+                            alertDialog$Builder.k(qf6.L0(2131743867));
                             alertDialog$Builder.j(qf6.L0(2131747545), null);
                         } else {
                             alertDialog$Builder.j(qf6.L0(2131747545), null);
                         }
                     } else if (num.intValue() == 3) {
                         alertDialog$Builder.k(qf6.L0(2131746325));
-                        alertDialog$Builder.f(qf6.L0(2131743417));
+                        alertDialog$Builder.f(qf6.L0(2131743416));
                         alertDialog$Builder.j(qf6.L0(2131747545), null);
                         this.E0 = F0(alertDialog$Builder);
                         return;
@@ -15149,8 +15149,8 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(this);
             alertDialog$Builder2.k(qf6.L0(R.string.AppName));
             alertDialog$Builder2.j(qf6.L0(2131747545), null);
-            alertDialog$Builder2.g(qf6.L0(2131745134), new kf(this, hashMap2, i2, b4));
-            alertDialog$Builder2.f(qf6.L0(2131745135));
+            alertDialog$Builder2.g(qf6.L0(2131745133), new kf(this, hashMap2, i2, b4));
+            alertDialog$Builder2.f(qf6.L0(2131745134));
             if (this.e0.isEmpty()) {
                 return;
             }
@@ -15203,8 +15203,8 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
             int i7 = wtb.L5;
             alertDialog$Builder3.l(R.raw.permission_request_contacts, 72, wtb.u0(i7), null);
             alertDialog$Builder3.m(i7, null);
-            alertDialog$Builder3.k(qf6.L0(2131743457));
-            alertDialog$Builder3.f(qf6.L0(2131743458));
+            alertDialog$Builder3.k(qf6.L0(2131743456));
+            alertDialog$Builder3.f(qf6.L0(2131743457));
             alertDialog$Builder3.j(qf6.L0(2131747545), new e56(i2, hashMap3, booleanValue, booleanValue2, (byte) 0));
             alertDialog$Builder3.g(qf6.L0(2131752562), new e56(i2, hashMap3, booleanValue, booleanValue2, (byte) 1));
             alertDialog$Builder3.a.x0 = new e56(i2, hashMap3, booleanValue, booleanValue2, (byte) 2);
@@ -15356,10 +15356,10 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                             break;
                         }
                     case 2:
-                        (frameLayout2 != null ? c41.a0(frameLayout2, null) : c41.b0(eVar)).t(qf6.L0(((Long) objArr[c]).longValue() > 0 ? 2131742370 : 2131752382), null).j();
+                        (frameLayout2 != null ? c41.a0(frameLayout2, null) : c41.b0(eVar)).t(qf6.L0(((Long) objArr[c]).longValue() > 0 ? 2131742369 : 2131752382), null).j();
                         break;
                     case 3:
-                        (frameLayout2 != null ? c41.a0(frameLayout2, null) : c41.b0(eVar)).t(qf6.L0(((Long) objArr[c]).longValue() > 0 ? 2131742351 : 2131752243), null).j();
+                        (frameLayout2 != null ? c41.a0(frameLayout2, null) : c41.b0(eVar)).t(qf6.L0(((Long) objArr[c]).longValue() > 0 ? 2131742350 : 2131752243), null).j();
                         break;
                     case 4:
                         if (eVar == null) {
@@ -15499,7 +15499,7 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
             z = z5;
             if (objArr[2] == null) {
                 c3 = 0;
-                sl3.E4 = false;
+                sl3.F4 = false;
                 r5 = z5;
                 vtb vtbVar = (vtb) objArr[c3];
                 boolean booleanValue3 = ((Boolean) objArr[r5]).booleanValue();
@@ -15641,7 +15641,7 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                         try {
                             this.n0.setImageDrawable(null);
                             this.v0.removeView(this.n0);
-                            sl3.E4 = false;
+                            sl3.F4 = false;
                             z = z2;
                         } catch (Exception e) {
                             ve4.f(e);
@@ -15684,7 +15684,7 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                     ve4.f(th);
                     this.n0.setImageDrawable(null);
                     this.v0.removeView(this.n0);
-                    sl3.E4 = false;
+                    sl3.F4 = false;
                     z = z2;
                     c3 = 0;
                     r5 = z;
@@ -16004,11 +16004,11 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
         bundle.putBoolean("allowSwitchAccount", true);
         ArrayList arrayList2 = this.b0;
         if (arrayList2 == null) {
-            bundle.putString("selectAlertString", qf6.M0(2131745306, null));
-            bundle.putString("selectAlertStringGroup", qf6.M0(2131745307, null));
+            bundle.putString("selectAlertString", qf6.M0(2131745305, null));
+            bundle.putString("selectAlertStringGroup", qf6.M0(2131745306, null));
         } else if (arrayList2.size() != 1) {
-            bundle.putString("selectAlertString", qf6.M0(2131745306, null));
-            bundle.putString("selectAlertStringGroup", qf6.M0(2131745344, null));
+            bundle.putString("selectAlertString", qf6.M0(2131745305, null));
+            bundle.putString("selectAlertStringGroup", qf6.M0(2131745343, null));
         }
         sl3 sl3Var = new sl3(bundle);
         sl3Var.E2 = this;
@@ -17916,7 +17916,7 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                     textView.setTextSize(1, 20.0f);
                     textView.setGravity(49);
                     textView.setTypeface(pl.o());
-                    textView.setText(qf6.M0(2131743455, null));
+                    textView.setText(qf6.M0(2131743454, null));
                     frameLayout2.addView(textView, sye.e(-2, -2, 49));
                     TextView textView2 = new TextView(this);
                     ql0Var.a = textView2;
@@ -17973,9 +17973,9 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                 boolean z2 = tL_help_appUpdate.document instanceof TLRPC.TL_document;
                 TextView textView4 = ql0Var2.b;
                 if (z2) {
-                    textView4.setText(qf6.M0(2131743461, null).concat(String.format(Locale.US, " (%1$s)", pl.j0(tL_help_appUpdate.document.size, false, false))));
+                    textView4.setText(qf6.M0(2131743460, null).concat(String.format(Locale.US, " (%1$s)", pl.j0(tL_help_appUpdate.document.size, false, false))));
                 } else {
-                    textView4.setText(qf6.M0(2131743461, null));
+                    textView4.setText(qf6.M0(2131743460, null));
                 }
                 es7.f(ql0Var2.s).b(ql0Var2, es7.Y1);
                 es7.f(ql0Var2.s).b(ql0Var2, es7.Z1);

@@ -13,7 +13,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class i7b {
     public TLRPC.User a;
@@ -74,9 +74,9 @@ public final class i7b {
                 }
             }
         }
-        a10.s("StatisticOpenProfile", 2131744537, arrayList2, R.drawable.msg_openprofile, arrayList4);
+        a10.s("StatisticOpenProfile", 2131744536, arrayList2, R.drawable.msg_openprofile, arrayList4);
         arrayList3.add(2);
-        arrayList2.add(qf6.M0(2131744535, "StatisticSearchUserHistory"));
+        arrayList2.add(qf6.M0(2131744534, "StatisticSearchUserHistory"));
         arrayList4.add(Integer.valueOf(R.drawable.msg_msgbubble3));
         arrayList3.add(1);
         if (z) {
@@ -351,7 +351,7 @@ public final class i7b {
                 z2 = channelParticipant.admin_rights == null;
                 if (z2) {
                     str = "SetAsAdmin";
-                    i = 2131745260;
+                    i = 2131745259;
                 } else {
                     str = "EditAdminRights";
                     i = 2131751261;

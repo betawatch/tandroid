@@ -30,7 +30,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e implements as7 {
     public int E;
@@ -106,7 +106,7 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
         this.d.clear();
         this.c.f();
         if (getParentActivity() != null) {
-            Toast.makeText(getParentActivity(), qf6.M0(2131745806, "ResetNotificationsText"), 0).show();
+            Toast.makeText(getParentActivity(), qf6.M0(2131745805, "ResetNotificationsText"), 0).show();
         }
         pj7 messagesStorage = getMessagesStorage();
         messagesStorage.a.b(new mh7(messagesStorage, (byte) 13));
@@ -676,7 +676,7 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
             if (uri == null || (ringtone = RingtoneManager.getRingtone(getParentActivity(), uri)) == null) {
                 str = null;
             } else {
-                str = i == this.J ? uri.equals(Settings.System.DEFAULT_RINGTONE_URI) ? qf6.M0(2131751556, "DefaultRingtone") : ringtone.getTitle(getParentActivity()) : uri.equals(Settings.System.DEFAULT_NOTIFICATION_URI) ? qf6.M0(2131744993, "SoundDefault") : ringtone.getTitle(getParentActivity());
+                str = i == this.J ? uri.equals(Settings.System.DEFAULT_RINGTONE_URI) ? qf6.M0(2131751556, "DefaultRingtone") : ringtone.getTitle(getParentActivity()) : uri.equals(Settings.System.DEFAULT_NOTIFICATION_URI) ? qf6.M0(2131744992, "SoundDefault") : ringtone.getTitle(getParentActivity());
                 ringtone.stop();
             }
             SharedPreferences.Editor edit = ah7.s1(this.currentAccount).Z3.edit();
@@ -828,9 +828,9 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
                 }
             } else if (i == this.resetNotificationsRow) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                alertDialog$Builder.a.S = qf6.M0(2131745807, "ResetNotificationsAlertTitle");
-                alertDialog$Builder.a.U = qf6.M0(2131745808, "ResetNotificationsAlert");
-                alertDialog$Builder.j(qf6.M0(2131745830, "Reset"), new ru7(this));
+                alertDialog$Builder.a.S = qf6.M0(2131745806, "ResetNotificationsAlertTitle");
+                alertDialog$Builder.a.U = qf6.M0(2131745807, "ResetNotificationsAlert");
+                alertDialog$Builder.j(qf6.M0(2131745829, "Reset"), new ru7(this));
                 alertDialog$Builder.g(qf6.M0(2131752562, "Cancel"), null);
                 qd qdVar = alertDialog$Builder.a;
                 showDialog(qdVar);
@@ -1047,7 +1047,7 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
                     }
                     alertDialog$Builder3.a.S = qf6.M0(2131747626, "NotificationsExceptions");
                     byte b4 = 20;
-                    alertDialog$Builder3.h(qf6.M0(2131743190, "ViewExceptions"), new cw2(this, arrayList3, arrayList4, b4));
+                    alertDialog$Builder3.h(qf6.M0(2131743189, "ViewExceptions"), new cw2(this, arrayList3, arrayList4, b4));
                     alertDialog$Builder3.g(qf6.M0(2131747545, "OK"), new bq6(su7Var, b4));
                     showDialog(alertDialog$Builder3.a);
                 }

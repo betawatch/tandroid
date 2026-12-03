@@ -35,7 +35,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implements as7 {
     public ks0 A0;
@@ -375,7 +375,7 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
         arrayList.add(new zq8(22, R.drawable.premium_wallpaper, qf6.M0(2131746675, null), qf6.M0(2131746674, null)));
         arrayList.add(new zq8(23, R.drawable.premium_colors, qf6.M0(2131746701, null), qf6.M0(2131746700, null)));
         arrayList.add(new zq8(26, R.drawable.menu_premium_seen, qf6.M0(2131746716, null), qf6.M0(2131746715, null)));
-        arrayList.add(new zq8(28, R.drawable.filled_premium_business, qf6.M0(2131743889, null), qf6.M0(2131746733, null)));
+        arrayList.add(new zq8(28, R.drawable.filled_premium_business, qf6.M0(2131743888, null), qf6.M0(2131746733, null)));
         arrayList.add(new zq8(38, R.drawable.menu_premium_effects, qf6.M0(2131746725, null), qf6.M0(2131746724, null)));
         arrayList.add(new zq8(39, R.drawable.msg_premium_icons, qf6.M0(2131746684, null), qf6.M0(2131746683, null)));
         arrayList.add(new zq8(41, R.drawable.filled_sharing_off2_24, qf6.M0(2131746694, null), qf6.M0(2131746693, null)));
@@ -401,7 +401,7 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
         String str;
         String e;
         boolean z = e21.a;
-        int i2 = 2131744066;
+        int i2 = 2131744065;
         if (ar8Var != null) {
             if (!e21.b()) {
                 ar8Var.a();
@@ -415,7 +415,7 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
             boolean z3 = i3 == 12;
             String f = z3 ? ar8Var.f() : ar8Var.e();
             if (p) {
-                i2 = z3 ? 2131743446 : 2131743447;
+                i2 = z3 ? 2131743445 : 2131743446;
             } else {
                 if (z3) {
                     if (ah7.s1(i).n4.e3.f) {
@@ -427,18 +427,18 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
                     f = ar8Var.e();
                 } else {
                     if (!ah7.s1(i).n4.e3.f) {
-                        return qf6.a0(null, null, 2131744067, ar8Var.d(), qf6.G(ar8Var.a.months / 12, "Years", new Object[0]));
+                        return qf6.a0(null, null, 2131744066, ar8Var.d(), qf6.G(ar8Var.a.months / 12, "Years", new Object[0]));
                     }
                     f = ar8Var.e();
                 }
-                i2 = 2131744072;
+                i2 = 2131744071;
             }
             return qf6.a0(null, null, i2, f);
         }
         if (e21.b()) {
             TLRPC.TL_help_premiumPromo tL_help_premiumPromo = iw6.d0(i).E;
             if (tL_help_premiumPromo == null) {
-                return qf6.M0(2131744071, null);
+                return qf6.M0(2131744070, null);
             }
             ArrayList<TLRPC.TL_premiumSubscriptionOption> arrayList = tL_help_premiumPromo.period_options;
             int size = arrayList.size();
@@ -461,7 +461,7 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
                 }
             }
             if (tL_premiumSubscriptionOption == null) {
-                return qf6.M0(2131744071, null);
+                return qf6.M0(2131744070, null);
             }
             if (tL_premiumSubscriptionOption.months != 12) {
                 e = bj0.h().e(tL_premiumSubscriptionOption.amount, tL_premiumSubscriptionOption.currency);
@@ -472,7 +472,7 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
                 }
                 e = bj0.h().e(tL_premiumSubscriptionOption.amount / 12, tL_premiumSubscriptionOption.currency);
             }
-            i2 = 2131744072;
+            i2 = 2131744071;
             return qf6.a0(null, null, i2, e);
         }
         gu8 gu8Var = bj0.l;
@@ -502,12 +502,12 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
                         }
                     }
                 }
-                i2 = 2131744072;
+                i2 = 2131744071;
                 return str != null ? qf6.M0(2131748522, null) : qf6.a0(null, null, i2, str);
             }
         }
         str = null;
-        i2 = 2131744072;
+        i2 = 2131744071;
         if (str != null) {
         }
     }

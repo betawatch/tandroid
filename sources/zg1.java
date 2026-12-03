@@ -15,7 +15,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class zg1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -45,7 +45,7 @@ public final /* synthetic */ class zg1 implements Runnable {
                 ne5.k(context);
                 break;
             case 4:
-                l11.u(context, qf6.M0(2131744607, null));
+                l11.u(context, qf6.M0(2131744606, null));
                 break;
             case 5:
                 Activity X = pl.X(context);
@@ -88,22 +88,22 @@ public final /* synthetic */ class zg1 implements Runnable {
                 new sh5(context).show();
                 break;
             case 16:
-                l11.u(context, qf6.M0(2131744607, null));
+                l11.u(context, qf6.M0(2131744606, null));
                 break;
             case 17:
-                l11.u(context, qf6.M0(2131744607, null));
+                l11.u(context, qf6.M0(2131744606, null));
                 break;
             case 18:
                 l11.u(context, qf6.M0(2131747448, null));
                 break;
             case 19:
-                l11.u(context, qf6.M0(2131744660, null));
+                l11.u(context, qf6.M0(2131744659, null));
                 break;
             case 20:
-                l11.u(context, qf6.M0(2131744607, null));
+                l11.u(context, qf6.M0(2131744606, null));
                 break;
             case 21:
-                l11.u(context, qf6.M0(2131744685, null));
+                l11.u(context, qf6.M0(2131744684, null));
                 break;
             case 22:
                 Activity X2 = pl.X(context);
@@ -123,16 +123,16 @@ public final /* synthetic */ class zg1 implements Runnable {
                 new sh5(context).show();
                 break;
             case 25:
-                l11.w(context, qf6.M0(2131743833, null), false);
+                l11.w(context, qf6.M0(2131743832, null), false);
                 break;
             case 26:
-                l11.w(context, qf6.M0(2131743833, null), false);
+                l11.w(context, qf6.M0(2131743832, null), false);
                 break;
             case 27:
                 new bxc(context.getApplicationContext(), R.drawable.wallet_card_qr, 46, new sc((byte) 10));
                 break;
             case 28:
-                l11.u(context, qf6.M0(2131742485, null));
+                l11.u(context, qf6.M0(2131742484, null));
                 break;
             default:
                 z.d(context);

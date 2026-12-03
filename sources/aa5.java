@@ -32,7 +32,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class aa5 implements Runnable {
     public final /* synthetic */ byte a;
@@ -457,7 +457,7 @@ public final /* synthetic */ class aa5 implements Runnable {
                         alertDialog$Builder.a.S = qf6.M0(2131748800, null);
                         a0 = qf6.a0("LanguageSame", null, 2131748791, tL_langPackLanguage.name);
                         alertDialog$Builder.g(qf6.M0(2131747545, null), null);
-                        alertDialog$Builder.h(qf6.M0(2131745696, null), new xd(launchActivity, true ? (byte) 1 : (byte) 0));
+                        alertDialog$Builder.h(qf6.M0(2131745695, null), new xd(launchActivity, true ? (byte) 1 : (byte) 0));
                     } else if (tL_langPackLanguage.strings_count == 0) {
                         alertDialog$Builder.a.S = qf6.M0(2131748788, null);
                         a0 = qf6.a0("LanguageUnknownCustomAlert", null, 2131748789, tL_langPackLanguage.name);
@@ -619,10 +619,10 @@ public final /* synthetic */ class aa5 implements Runnable {
                 } else if (tL_error9 != null && !tL_error9.text.startsWith("CODE_INVALID")) {
                     if (tL_error9.text.startsWith("FLOOD_WAIT")) {
                         int intValue = Utilities.z(tL_error9.text).intValue();
-                        tl6Var.z1(qf6.M0(2131745783, null), qf6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? qf6.G(intValue, "Seconds", new Object[0]) : qf6.G(intValue / 60, "Minutes", new Object[0])));
+                        tl6Var.z1(qf6.M0(2131745782, null), qf6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? qf6.G(intValue, "Seconds", new Object[0]) : qf6.G(intValue / 60, "Minutes", new Object[0])));
                         break;
                     } else {
-                        tl6Var.z1(qf6.M0(2131745783, null), tL_error9.text);
+                        tl6Var.z1(qf6.M0(2131745782, null), tL_error9.text);
                         break;
                     }
                 } else {
@@ -663,17 +663,17 @@ public final /* synthetic */ class aa5 implements Runnable {
                     String str11 = tL_error10.text;
                     if (str11 != null) {
                         if (str11.contains("PHONE_NUMBER_INVALID")) {
-                            tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131748925, null));
+                            tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131748925, null));
                         } else if (tL_error10.text.contains("PHONE_CODE_EMPTY") || tL_error10.text.contains("PHONE_CODE_INVALID")) {
-                            tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131748929, null));
+                            tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131748929, null));
                         } else if (tL_error10.text.contains("PHONE_CODE_EXPIRED")) {
                             wk6Var.c(true);
                             tl6Var2.J1(0, true, null, true);
-                            tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131751978, null));
+                            tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131751978, null));
                         } else if (tL_error10.text.startsWith("FLOOD_WAIT")) {
-                            tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131750639, null));
+                            tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131750639, null));
                         } else if (tL_error10.code != -1000) {
-                            tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131751062, null) + "\n" + tL_error10.text);
+                            tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131751062, null) + "\n" + tL_error10.text);
                         }
                     }
                 }
@@ -718,11 +718,11 @@ public final /* synthetic */ class aa5 implements Runnable {
                         tl6Var4.J1(6, true, bundle3, false);
                         break;
                     } else {
-                        rj.u0(tl6Var4.getParentActivity(), qf6.M0(2131743459, "UpdateAppAlert"), true);
+                        rj.u0(tl6Var4.getParentActivity(), qf6.M0(2131743458, "UpdateAppAlert"), true);
                         break;
                     }
                 } else {
-                    tl6Var4.z1(qf6.M0(2131745783, null), tL_error11.text);
+                    tl6Var4.z1(qf6.M0(2131745782, null), tL_error11.text);
                     break;
                 }
             case 22:

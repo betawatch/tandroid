@@ -30,7 +30,7 @@ import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class gr7 {
     public final xq7 a;
@@ -60,7 +60,7 @@ public final class gr7 {
             }
         }
         fecVar.a();
-        c41.b0(this.a).i(qf6.M0(2131743831, null)).j();
+        c41.b0(this.a).i(qf6.M0(2131743830, null)).j();
     }
 
     public final boolean c(u87 u87Var, CharacterStyle characterStyle) {
@@ -456,7 +456,7 @@ public final class gr7 {
             spannableString = null;
         } else {
             spannableString = null;
-            L.b(R.drawable.outline_saved_24, qf6.M0(2131742483, null), new br7(this, str, b3), false);
+            L.b(R.drawable.outline_saved_24, qf6.M0(2131742482, null), new br7(this, str, b3), false);
         }
         if (startsWith) {
             spannableString3 = new SpannableString(str.substring(7));

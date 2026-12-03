@@ -24,7 +24,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class l1d extends FrameLayout {
     public final Rect E;
@@ -109,7 +109,7 @@ public final class l1d extends FrameLayout {
             textView2.setTextSize(14.0f);
             textView2.setTypeface(pl.o());
             textView2.setGravity(17);
-            op8.x(textView2, wtb.q6, stbVar, null, 2131742670);
+            op8.x(textView2, wtb.q6, stbVar, null, 2131742669);
             textView2.setPadding(pl.M(12.0f), pl.M(6.0f), pl.M(12.0f), pl.M(6.0f));
             int M2 = pl.M(28.0f);
             int i3 = wtb.d6;

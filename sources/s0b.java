@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class s0b {
     public float A;
@@ -318,7 +318,7 @@ public final class s0b {
                         } else if (this.L) {
                             e S = LaunchActivity.S();
                             if (S != null) {
-                                zt2.v(null, 2131743519, c41.b0(S), R.raw.fire_on, 36);
+                                zt2.v(null, 2131743518, c41.b0(S), R.raw.fire_on, 36);
                             }
                         } else {
                             q0b q0bVar = new q0b(this.b.getContext(), this.a, u87.B0(this.R.k), this.c, null);

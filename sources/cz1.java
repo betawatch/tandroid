@@ -16,7 +16,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.c;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cz1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -286,12 +286,12 @@ public final /* synthetic */ class cz1 implements Runnable {
                         }
                     } else {
                         bl6Var.e = "RESPONSE_FALSE";
-                        new c41(tl6Var.a0, null).H(R.raw.error, qf6.a0(null, null, 2131743517, "RESPONSE_FALSE"));
+                        new c41(tl6Var.a0, null).H(R.raw.error, qf6.a0(null, null, 2131743516, "RESPONSE_FALSE"));
                         break;
                     }
                 } else {
-                    b61Var.i(qf6.a0(null, null, 2131745680, cu8Var.a), false, true);
-                    b61Var.g(i == 7 ? qf6.M0(2131745684, null) : qf6.H(',', "SMSFeePurchaseTextDays", i), false);
+                    b61Var.i(qf6.a0(null, null, 2131745679, cu8Var.a), false, true);
+                    b61Var.g(i == 7 ? qf6.M0(2131745683, null) : qf6.H(',', "SMSFeePurchaseTextDays", i), false);
                     b61Var.setLoading(false);
                     b61Var.setOnClickListener(new vh(bl6Var, gu8Var, tL_inputStorePaymentAuthCode, str7, tL_payments_canPurchaseStore, (byte) 9));
                     break;

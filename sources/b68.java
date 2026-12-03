@@ -67,7 +67,7 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class b68 extends e implements as7 {
     public fia A0;
@@ -3470,7 +3470,7 @@ public final class b68 extends e implements as7 {
         boolean z;
         b68 b68Var = this;
         Context context2 = context;
-        b68Var.actionBar.setTitle(qf6.M0(2131743874, null));
+        b68Var.actionBar.setTitle(qf6.M0(2131743873, null));
         b68Var.actionBar.w().a(1, R.drawable.msg_info);
         hj5 hj5Var = new hj5(context2);
         b68Var.k0 = hj5Var;
@@ -3499,7 +3499,7 @@ public final class b68 extends e implements as7 {
         b68Var.z0 = osbVar2;
         uub.X(osbVar2.getTextView(), wtb.p7, null);
         uub.R(b68Var.z0, wtb.L0(true), uub.M(i), uub.M(i3), null);
-        b68Var.z0.b(qf6.M0(2131743871, null), false);
+        b68Var.z0.b(qf6.M0(2131743870, null), false);
         b68Var.d0.addView(b68Var.z0, sye.o(-1, -2));
         b68Var.z0.setOnClickListener(new s48(b68Var, (byte) 13));
         fia fiaVar2 = new fia(context2, (ep9) null);
@@ -3907,7 +3907,7 @@ public final class b68 extends e implements as7 {
                 f = ygc.h(b68Var.currentAccount).f();
             }
             FrameLayout frameLayout2 = (FrameLayout) b68Var.fragmentView;
-            b68Var.actionBar.setTitle(qf6.M0(2131743874, null));
+            b68Var.actionBar.setTitle(qf6.M0(2131743873, null));
             f54 f54Var = new f54(context, null);
             b68Var.G0 = f54Var;
             f54Var.b();
@@ -3942,7 +3942,7 @@ public final class b68 extends e implements as7 {
             b68Var.K0.setGravity(1);
             b68Var.K0.setPadding(pl.M(21.0f), pl.M(10.0f), pl.M(21.0f), pl.M(17.0f));
             uub.X(b68Var.K0, wtb.B6, null);
-            b68Var.K0.setText(qf6.M0(2131743872, null));
+            b68Var.K0.setText(qf6.M0(2131743871, null));
             b68Var.d0.addView(b68Var.K0, sye.d(-2, -2.0f, (qf6.a0 ? 5 : 3) | 48, 21.0f, 10.0f, 21.0f, 0.0f));
             TextView textView2 = new TextView(context);
             b68Var.L0 = textView2;
@@ -3950,7 +3950,7 @@ public final class b68 extends e implements as7 {
             b68Var.L0.setGravity(17);
             b68Var.L0.setTextSize(1, 16.0f);
             b68Var.L0.setTypeface(pl.o());
-            b68Var.L0.setText(qf6.M0(2131743873, null));
+            b68Var.L0.setText(qf6.M0(2131743872, null));
             b68Var.d0.addView(b68Var.L0, sye.d(-1, 24.0f, (qf6.a0 ? 5 : 3) | 48, 21.0f, 9.0f, 21.0f, 0.0f));
             b68Var.L0.setOnClickListener(new s48(b68Var, (byte) 10));
             b68Var.Z = new EditTextBoldCursor[1];
@@ -4011,7 +4011,7 @@ public final class b68 extends e implements as7 {
             str = str2;
             user = null;
             FrameLayout frameLayout4 = (FrameLayout) b68Var.fragmentView;
-            b68Var.actionBar.setTitle(qf6.M0(2131743874, null));
+            b68Var.actionBar.setTitle(qf6.M0(2131743873, null));
             b68Var.actionBar.w().a(1, R.drawable.msg_info);
             if (user != null) {
                 FrameLayout frameLayout5 = new FrameLayout(context);
@@ -4747,7 +4747,7 @@ public final class b68 extends e implements as7 {
             if (i == 1) {
                 if (intent == null || intent.getData() == null) {
                     if (getParentActivity() != null) {
-                        Toast.makeText(getParentActivity(), qf6.M0(2131743472, null), 0).show();
+                        Toast.makeText(getParentActivity(), qf6.M0(2131743471, null), 0).show();
                     }
                 } else {
                     ArrayList arrayList = new ArrayList();
@@ -5057,11 +5057,11 @@ public final class b68 extends e implements as7 {
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
         alertDialog$Builder.j(qf6.M0(2131747545, null), null);
-        alertDialog$Builder.g(qf6.M0(2131745782, null), new u48(this, (byte) 4));
-        String M0 = qf6.M0(2131745783, null);
+        alertDialog$Builder.g(qf6.M0(2131745781, null), new u48(this, (byte) 4));
+        String M0 = qf6.M0(2131745782, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
-        qdVar.U = qf6.M0(2131745785, null);
+        qdVar.U = qf6.M0(2131745784, null);
         showDialog(qdVar);
     }
 

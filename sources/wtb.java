@@ -75,7 +75,7 @@ import org.telegram.ui.Components.ThemeEditorView;
 import org.telegram.ui.Components.q;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class wtb {
     public static int A;
@@ -5951,7 +5951,7 @@ public abstract class wtb {
         if (o != 0) {
             if (eVar != null) {
                 try {
-                    c41.b0(eVar).J(R.raw.auto_night_off, o == 3 ? qf6.M0(2131753770, "AutoNightSystemModeOff") : qf6.M0(2131753775, "AutoNightModeOff"), qf6.M0(2131745208, "Settings"), 5000, false, new ox8(eVar, (byte) 7)).j();
+                    c41.b0(eVar).J(R.raw.auto_night_off, o == 3 ? qf6.M0(2131753770, "AutoNightSystemModeOff") : qf6.M0(2131753775, "AutoNightModeOff"), qf6.M0(2131745207, "Settings"), 5000, false, new ox8(eVar, (byte) 7)).j();
                 } catch (Exception e10) {
                     ve4.g(e10, true);
                 }

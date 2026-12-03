@@ -29,7 +29,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class dvc {
     public float A;
@@ -890,7 +890,7 @@ public final class dvc {
             this.J.e(true, 0.0f);
             fm1Var.invalidate();
         }
-        String M0 = z5 ? qf6.M0(2131742535, null) : z ? qf6.M0(2131742533, null) : qf6.M0(2131742534, null);
+        String M0 = z5 ? qf6.M0(2131742534, null) : z ? qf6.M0(2131742532, null) : qf6.M0(2131742533, null);
         avc avcVar = this.I;
         if (z6) {
             avcVar.h(10, M0, true);

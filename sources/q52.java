@@ -34,7 +34,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class q52 extends l22 implements as7 {
     public final b61 A0;
@@ -138,8 +138,8 @@ public final class q52 extends l22 implements as7 {
         r7 a = this.d.g2.w().a(31, R.drawable.ic_ab_other);
         this.N = a;
         a.setContentDescription(qf6.M0(2131754834, null));
-        a.e(2, R.drawable.msg_addbot, qf6.M0(2131742772, null));
-        a.e(3, R.drawable.menu_comments, qf6.M0(2131742840, null));
+        a.e(2, R.drawable.msg_addbot, qf6.M0(2131742771, null));
+        a.e(3, R.drawable.menu_comments, qf6.M0(2131742839, null));
         a.setVisibility(8);
         r7 r7Var = new r7(context, null, 0, wtb.v0(wtb.G6, this.c), false, stbVar);
         this.O = r7Var;
@@ -364,7 +364,7 @@ public final class q52 extends l22 implements as7 {
         textView.setTextSize(1, 14.0f);
         uub.X(textView, i4, stbVar);
         textView.setPadding(pl.M(10.0f), 0, pl.M(10.0f), 0);
-        ep9.p(textView, 17, null, 2131742563);
+        ep9.p(textView, 17, null, 2131742562);
         frameLayout3.addView(textView, sye.d(-2, 28.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
         d5f.a(textView);
         final byte b6 = 0;
@@ -510,7 +510,7 @@ public final class q52 extends l22 implements as7 {
         spannableString3.setSpan(new ze6(pl.M(80.0f), textView4), 0, spannableString3.length(), 33);
         b61 i6 = zzb.i(24, stbVar, context, true);
         this.A0 = i6;
-        i6.setText(qf6.M0(2131742635, null));
+        i6.setText(qf6.M0(2131742634, null));
         i6.setEnabled(false);
         final byte b7 = 2;
         i6.setOnClickListener(new View.OnClickListener(this) { // from class: g52
@@ -947,7 +947,7 @@ public final class q52 extends l22 implements as7 {
         szcVar.setTranslationY(0.0f);
         szcVar.setAlpha(1.0f);
         this.O0 = false;
-        x22Var.g2.setTitle(qf6.M0(2131742631, null));
+        x22Var.g2.setTitle(qf6.M0(2131742630, null));
         x22Var.g2.setDrawGlassTitle(false);
         this.N.setVisibility(0);
         editTextBoldCursor.clearFocus();
@@ -1460,10 +1460,10 @@ public final class q52 extends l22 implements as7 {
         oa6 oa6Var = this.k0;
         if (z) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            spannableStringBuilder.append((CharSequence) qf6.M0(2131742718, null));
+            spannableStringBuilder.append((CharSequence) qf6.M0(2131742717, null));
             spannableStringBuilder.append((CharSequence) " ");
             int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) qf6.M0(2131742772, null));
+            spannableStringBuilder.append((CharSequence) qf6.M0(2131742771, null));
             spannableStringBuilder.append((CharSequence) " >");
             no2 no2Var = new no2(R.drawable.settings_arrow, 0);
             no2Var.y = wtb.v0(wtb.Fi, this.c);
@@ -1600,7 +1600,7 @@ public final class q52 extends l22 implements as7 {
         boolean z3 = this.S == null && this.U;
         b61 b61Var = this.A0;
         b61Var.setLoading(z3);
-        b61Var.i(TextUtils.isEmpty(gramsText) ? qf6.M0(2131742635, null) : qf6.V(null, null, 2131742636, c.x(gramsText)), true, true);
+        b61Var.i(TextUtils.isEmpty(gramsText) ? qf6.M0(2131742634, null) : qf6.V(null, null, 2131742635, c.x(gramsText)), true, true);
         boolean isEmpty = TextUtils.isEmpty(editTextBoldCursor.getText());
         boolean z4 = !isEmpty;
         if (!isEmpty && z2 && !this.V) {
@@ -1635,7 +1635,7 @@ public final class q52 extends l22 implements as7 {
     public final void x0() {
         int i = this.J;
         c D = c.D(i);
-        this.l0.setText(qf6.V(null, null, 2131742820, c.x(c.t(D.A(), true))));
+        this.l0.setText(qf6.V(null, null, 2131742819, c.x(c.t(D.A(), true))));
         this.t0 = !D.O() && D.A() >= ah7.s1(i).n4.y0.f();
         boolean z = this.p0 | (!TextUtils.isEmpty(this.h0.getText()));
         this.p0 = z;
@@ -1662,9 +1662,9 @@ public final class q52 extends l22 implements as7 {
         long j = this.s0;
         TextView textView = this.m0;
         if (j >= 0) {
-            textView.setText(qf6.V(null, null, 2131742706, c.w(j, false)));
+            textView.setText(qf6.V(null, null, 2131742705, c.w(j, false)));
         } else {
-            textView.setText(qf6.V(null, null, 2131742706, this.n0));
+            textView.setText(qf6.V(null, null, 2131742705, this.n0));
         }
     }
 

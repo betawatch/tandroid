@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class VideoAds {
     private static final LruCache<VideoAdsLocation, VideoAdsCache> cached = new LruCache<>(3);
@@ -61,7 +61,7 @@ public class VideoAds {
     private boolean first = true;
     private final Runnable showRunnable = new ekc(this, 1);
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     /* loaded from: classes.dex */
     public static class CloseDrawable extends Drawable {
         private int alpha;
@@ -193,7 +193,7 @@ public class VideoAds {
         }
     }
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     private static class VideoAdsCache {
         final ArrayList<TLRPC.TL_sponsoredMessage> ads = new ArrayList<>();
         int betweenDelay;
@@ -207,7 +207,7 @@ public class VideoAds {
         }
     }
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     /* loaded from: classes.dex */
     private static class VideoAdsLocation {
         int currentAccount;
@@ -585,7 +585,7 @@ public class VideoAds {
             }
             M.r(view2, sye.o(i, -2));
         }
-        dy5Var.b(R.drawable.msg_channel, qf6.M0(2131744889, null), new a20(dy5Var, M, (byte) 13), false);
+        dy5Var.b(R.drawable.msg_channel, qf6.M0(2131744888, null), new a20(dy5Var, M, (byte) 13), false);
         if (!ygc.h(this.currentAccount).p()) {
             final byte b5 = 1;
             dy5Var.b(R.drawable.msg_block2, qf6.M0(2131749069, null), new Runnable(this) { // from class: dkc
@@ -977,7 +977,7 @@ public class VideoAds {
         setWaitingPaused(true);
     }
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     public static class AdLayout extends p21 {
         public final ImageView buttonView;
         public final bf0 imageView;
@@ -1046,13 +1046,13 @@ public class VideoAds {
         }
     }
 
-    /* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
     /* loaded from: classes3.dex */
     public static class AdOptionsDrawable extends Drawable {
         public final int color;
         public final Drawable icon;
         public final Paint backgroundPaint = new Paint(1);
-        public final nqb text = new nqb(qf6.M0(2131744899, null), 11.0f, pl.o());
+        public final nqb text = new nqb(qf6.M0(2131744898, null), 11.0f, pl.o());
         private float alpha = 1.0f;
 
         public AdOptionsDrawable(Context context, int i) {

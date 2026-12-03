@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class qfb {
     public final int a;
@@ -142,16 +142,16 @@ public final class qfb {
         }
         ArrayList arrayList2 = this.b;
         if (arrayList2.isEmpty()) {
-            return qf6.M0(2131744171, null);
+            return qf6.M0(2131744170, null);
         }
         TLRPC.InputPrivacyRule inputPrivacyRule = (TLRPC.InputPrivacyRule) arrayList2.get(0);
         int i = this.a;
         if (i == 4) {
             TLRPC.InputPrivacyRule inputPrivacyRule2 = arrayList2.size() >= 2 ? (TLRPC.InputPrivacyRule) arrayList2.get(1) : null;
-            return (!(inputPrivacyRule2 instanceof TLRPC.TL_inputPrivacyValueDisallowUsers) || (size = ((TLRPC.TL_inputPrivacyValueDisallowUsers) inputPrivacyRule2).users.size()) <= 0) ? qf6.M0(2131744183, null) : qf6.G(size, "StoryPrivacyEveryoneExclude", new Object[0]);
+            return (!(inputPrivacyRule2 instanceof TLRPC.TL_inputPrivacyValueDisallowUsers) || (size = ((TLRPC.TL_inputPrivacyValueDisallowUsers) inputPrivacyRule2).users.size()) <= 0) ? qf6.M0(2131744182, null) : qf6.G(size, "StoryPrivacyEveryoneExclude", new Object[0]);
         }
         if (i == 1) {
-            return qf6.M0(2131744190, null);
+            return qf6.M0(2131744189, null);
         }
         if (i == 3 && (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowUsers)) {
             return qf6.G(((TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule).users.size(), "StoryPrivacyContacts", new Object[0]);
@@ -159,19 +159,19 @@ public final class qfb {
         if (i == 2) {
             TLRPC.InputPrivacyRule inputPrivacyRule3 = arrayList2.size() >= 2 ? (TLRPC.InputPrivacyRule) arrayList2.get(1) : null;
             if (!(inputPrivacyRule3 instanceof TLRPC.TL_inputPrivacyValueDisallowUsers)) {
-                return qf6.M0(2131744198, null);
+                return qf6.M0(2131744197, null);
             }
             int size2 = ((TLRPC.TL_inputPrivacyValueDisallowUsers) inputPrivacyRule3).users.size();
-            return size2 > 0 ? qf6.G(size2, "StoryPrivacyContactsExclude", new Object[0]) : qf6.M0(2131744198, null);
+            return size2 > 0 ? qf6.G(size2, "StoryPrivacyContactsExclude", new Object[0]) : qf6.M0(2131744197, null);
         }
         if (i != 0) {
-            return qf6.M0(2131744171, null);
+            return qf6.M0(2131744170, null);
         }
         if (!(inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowUsers)) {
-            return qf6.M0(2131744171, null);
+            return qf6.M0(2131744170, null);
         }
         int size3 = ((TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule).users.size();
-        return size3 <= 0 ? qf6.M0(2131744171, null) : qf6.G(size3, "StoryPrivacyContacts", new Object[0]);
+        return size3 <= 0 ? qf6.M0(2131744170, null) : qf6.G(size3, "StoryPrivacyContacts", new Object[0]);
     }
 
     public qfb() {

@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class x2c extends lc9 {
     public int c;
@@ -127,12 +127,12 @@ public final class x2c extends lc9 {
             b91Var.setWillNotDraw(false);
             b91Var.addView(imageView, sye.e(-2, -2, 1));
             b3cVar.addView(b91Var, sye.d(-2, -2.0f, 49, 0.0f, 12.0f, 0.0f, 6.0f));
-            textView.setText(qf6.M0(2131743678, null));
+            textView.setText(qf6.M0(2131743677, null));
             imageView.setImageResource(R.drawable.groups_limit1);
             a3c a3cVar = this.r;
             a3cVar.y = b3cVar;
             int i3 = a3cVar.H;
-            a3cVar.y.setMessageText(i3 == 0 ? qf6.M0(2131743675, null) : i3 == 1 ? qf6.M0(2131743676, null) : qf6.M0(2131743677, null));
+            a3cVar.y.setMessageText(i3 == 0 ? qf6.M0(2131743674, null) : i3 == 1 ? qf6.M0(2131743675, null) : qf6.M0(2131743676, null));
             bd9 bd9Var = new bd9(-1, -2);
             ((ViewGroup.MarginLayoutParams) bd9Var).bottomMargin = pl.M(16.0f);
             ((ViewGroup.MarginLayoutParams) bd9Var).topMargin = pl.M(23.0f);

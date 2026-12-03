@@ -6,7 +6,7 @@ import java.util.Iterator;
 import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class vk9 {
     public static ArrayList d;
@@ -45,7 +45,7 @@ public final class vk9 {
             d.add(new vk9(R.drawable.iv_ordered_list, qf6.M0(2131754033, null), "1."));
             d.add(new vk9(R.drawable.iv_todo, qf6.M0(2131753989, null), "[]", "/todo", "/checklist"));
             d.add(new vk9(R.drawable.iv_details, qf6.M0(2131754031, null), ">", "/toggle", "/details"));
-            d.add(new vk9(R.drawable.iv_button, qf6.M0(2131745723, null), "/button"));
+            d.add(new vk9(R.drawable.iv_button, qf6.M0(2131745722, null), "/button"));
             d.add(new vk9(R.drawable.iv_table, qf6.M0(2131754032, null), "/table"));
             d.add(new vk9(R.drawable.iv_math, qf6.M0(2131754034, null), "/math", "/latex", "/expression"));
             d.add(new vk9(R.drawable.iv_divider, qf6.M0(2131754038, null), "---"));

@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class s12 extends mc9 {
     public final dn0 f3;
@@ -133,7 +133,7 @@ public final class s12 extends mc9 {
                     } else if (i4 == q22Var.d) {
                         str = qf6.M0(2131752195, null);
                     } else if (i4 == q22Var.r) {
-                        str = qf6.M0(2131742829, null);
+                        str = qf6.M0(2131742828, null);
                     } else if (i4 == q22Var.n) {
                         str = qf6.M0(2131752197, null);
                     } else if (i4 == q22Var.F) {
@@ -147,7 +147,7 @@ public final class s12 extends mc9 {
                     } else if (i4 == q22Var.E) {
                         str = qf6.M0(2131753927, null);
                     } else if (i4 == q22Var.x) {
-                        str = qf6.M0(2131743746, null);
+                        str = qf6.M0(2131743745, null);
                     } else if (i4 == q22Var.G) {
                         str = qf6.M0(2131752166, null);
                     } else if (i4 == q22Var.I) {

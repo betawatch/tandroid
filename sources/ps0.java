@@ -25,7 +25,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ps0 extends e implements as7 {
     public static final k63 F = new k63(0.2d, 0.1d, 0.35d, 0.9d);
@@ -85,9 +85,9 @@ public final class ps0 extends e implements as7 {
         a.setContentDescription(qf6.M0(2131754834, null));
         this.f.e(1, R.drawable.msg_info, qf6.M0(2131752979, null));
         this.f.e(2, R.drawable.msg_discussion, qf6.M0(2131752985, null));
-        this.f.e(3, R.drawable.msg_search, qf6.M0(2131745549, null));
+        this.f.e(3, R.drawable.msg_search, qf6.M0(2131745548, null));
         this.f.e(4, R.drawable.msg_mute, qf6.M0(2131748057, null));
-        this.f.e(5, R.drawable.msg_unmute, qf6.M0(2131743488, null));
+        this.f.e(5, R.drawable.msg_unmute, qf6.M0(2131743487, null));
         this.f.e(6, R.drawable.msg_share, qf6.M0(2131752955, null));
         this.f.e(7, R.drawable.msg_block2, qf6.M0(2131752980, null));
         this.f.e(8, R.drawable.msg_retry, qf6.M0(2131752968, null));

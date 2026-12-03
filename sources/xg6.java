@@ -13,7 +13,7 @@ import java.util.Locale;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class xg6 extends nh0 {
     public int E;
@@ -274,18 +274,18 @@ public class xg6 extends nh0 {
         if (maaVar != null) {
             byte b = this.L;
             if (b == 8) {
-                maaVar.b(qf6.M0(2131745224, null), !TextUtils.isEmpty(this.I) ? this.I : !TextUtils.isEmpty(this.J) ? this.J : this.R ? qf6.M0(2131748522, null) : qf6.M0(2131743516, null));
+                maaVar.b(qf6.M0(2131745223, null), !TextUtils.isEmpty(this.I) ? this.I : !TextUtils.isEmpty(this.J) ? this.J : this.R ? qf6.M0(2131748522, null) : qf6.M0(2131743515, null));
                 maaVar.setHasLocation(true);
                 return;
             }
             str = "";
             if (b != 4 && this.H == null) {
                 if (this.G != null) {
-                    maaVar.b(qf6.M0(2131745324, null), qf6.a0(null, null, 2131754688, qf6.G((int) this.G.getAccuracy(), "Meters", new Object[0])));
+                    maaVar.b(qf6.M0(2131745323, null), qf6.a0(null, null, 2131754688, qf6.G((int) this.G.getAccuracy(), "Meters", new Object[0])));
                     maaVar.setHasLocation(true);
                     return;
                 } else {
-                    maaVar.b(qf6.M0(2131745324, null), this.b0 ? "" : qf6.M0(2131748522, null));
+                    maaVar.b(qf6.M0(2131745323, null), this.b0 ? "" : qf6.M0(2131748522, null));
                     maaVar.setHasLocation(!this.b0);
                     return;
                 }
@@ -314,7 +314,7 @@ public class xg6 extends nh0 {
             } else if (b == 4) {
                 maaVar.b(qf6.M0(2131752168, null), str);
             } else {
-                maaVar.b(qf6.M0(2131745303, null), str);
+                maaVar.b(qf6.M0(2131745302, null), str);
             }
             maaVar.setHasLocation(true);
         }

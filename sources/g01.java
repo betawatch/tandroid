@@ -7,7 +7,7 @@ import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class g01 implements Runnable {
     public final /* synthetic */ byte a;
@@ -270,14 +270,14 @@ public final /* synthetic */ class g01 implements Runnable {
                 }
                 break;
             case 8:
-                v0a v0aVar = (v0a) obj3;
+                fw2 fw2Var = (fw2) obj3;
                 ArrayList arrayList4 = (ArrayList) obj;
-                v0aVar.getClass();
+                fw2Var.getClass();
                 String lowerCase = ((String) obj2).trim().toLowerCase();
                 int length = lowerCase.length();
                 int i11 = this.c;
                 if (length == 0) {
-                    pl.e3(new ob7((Object) v0aVar, i11, (Object) new ArrayList(), (Object) new ArrayList(), (Object) v0aVar.I, (byte) 25));
+                    pl.e3(new ob7((Object) fw2Var, i11, (Object) new ArrayList(), (Object) new ArrayList(), (Object) fw2Var.I, (byte) 25));
                     break;
                 } else {
                     String S0 = qf6.D0().S0(lowerCase, true, false);
@@ -297,7 +297,7 @@ public final /* synthetic */ class g01 implements Runnable {
                     while (i13 < arrayList4.size()) {
                         int i14 = i13;
                         TLRPC.User X1 = ah7.s1(i4).X1(Long.valueOf(((TLRPC.TL_contact) arrayList4.get(i13)).user_id));
-                        if (v0aVar.w || !X1.self) {
+                        if (fw2Var.w || !X1.self) {
                             String[] strArr3 = new String[i2];
                             strArr3[0] = jx2.m(0, X1.first_name, X1.last_name).toLowerCase();
                             strArr = strArr2;
@@ -309,7 +309,7 @@ public final /* synthetic */ class g01 implements Runnable {
                             if (mhc.B(X1)) {
                                 strArr3[2] = qf6.M0(2131745978, null).toLowerCase();
                             } else if (X1.self) {
-                                strArr3[2] = qf6.M0(2131745614, null).toLowerCase();
+                                strArr3[2] = qf6.M0(2131745613, null).toLowerCase();
                             }
                             boolean z2 = false;
                             int i15 = 0;
@@ -357,8 +357,8 @@ public final /* synthetic */ class g01 implements Runnable {
                         i12 = i;
                         i2 = 3;
                     }
-                    if (v0aVar.H == null) {
-                        v0aVar.H = new ArrayList();
+                    if (fw2Var.H == null) {
+                        fw2Var.H = new ArrayList();
                         ArrayList arrayList8 = jx2.r(i4).b0;
                         int size2 = arrayList8.size();
                         int i17 = 0;
@@ -370,16 +370,16 @@ public final /* synthetic */ class g01 implements Runnable {
                             u0aVar.b = gx2Var;
                             u0aVar.a = (gx2Var.i + " " + gx2Var.j).toLowerCase();
                             (gx2Var.j + " " + gx2Var.i).toLowerCase();
-                            v0aVar.H.add(u0aVar);
+                            fw2Var.H.add(u0aVar);
                         }
                     }
-                    for (int i18 = 0; i18 < v0aVar.H.size(); i18++) {
-                        u0a u0aVar2 = (u0a) v0aVar.H.get(i18);
+                    for (int i18 = 0; i18 < fw2Var.H.size(); i18++) {
+                        u0a u0aVar2 = (u0a) fw2Var.H.get(i18);
                         if ((S0 != null && (u0aVar2.a.toLowerCase().contains(S0) || u0aVar2.a.toLowerCase().contains(S0))) || u0aVar2.a.toLowerCase().contains(lowerCase) || u0aVar2.a.toLowerCase().contains(lowerCase)) {
                             arrayList7.add(u0aVar2.b);
                         }
                     }
-                    pl.e3(new ob7((Object) v0aVar, i11, (Object) arrayList5, (Object) arrayList6, (Object) arrayList7, (byte) 25));
+                    pl.e3(new ob7((Object) fw2Var, i11, (Object) arrayList5, (Object) arrayList6, (Object) arrayList7, (byte) 25));
                     break;
                 }
                 break;

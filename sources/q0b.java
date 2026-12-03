@@ -52,7 +52,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class q0b extends mz0 implements as7 {
     public TL_stars.TL_starGiftUnique A2;
@@ -566,7 +566,7 @@ public class q0b extends mz0 implements as7 {
         Calendar calendar2 = Calendar.getInstance();
         calendar.setTime(date);
         qf6 D0 = qf6.D0();
-        return qf6.a0(null, null, 2131742325, (calendar.get(1) == calendar2.get(1) ? D0.p0() : D0.r0()).format(date), D0.o0().format(date));
+        return qf6.a0(null, null, 2131742324, (calendar.get(1) == calendar2.get(1) ? D0.p0() : D0.r0()).format(date), D0.o0().format(date));
     }
 
     public static String o1(TL_stars.StarGift starGift) {
@@ -604,7 +604,7 @@ public class q0b extends mz0 implements as7 {
     }
 
     public static boolean y1(int i, TL_stars.StarGift starGift) {
-        if (!gy7.n(starGift)) {
+        if (!gy7.o(starGift)) {
             return false;
         }
         if (!ah7.s1(i).n4.w0.f) {
@@ -640,7 +640,7 @@ public class q0b extends mz0 implements as7 {
     }
 
     public final boolean C1(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        if (!op8.A(tL_starGiftUnique) || !gy7.n(tL_starGiftUnique)) {
+        if (!op8.A(tL_starGiftUnique) || !gy7.o(tL_starGiftUnique)) {
             return false;
         }
         if (tL_starGiftUnique.my_sale || this.W2 != null) {
@@ -700,10 +700,10 @@ public class q0b extends mz0 implements as7 {
         if (b61Var.R || v1 == null || y1(this.a, v1) || C1(v1)) {
             return;
         }
-        boolean n = gy7.n(v1);
+        boolean o = gy7.o(v1);
         TL_stars.TL_starGiftUnique tL_starGiftUnique = this.A2;
         long j = this.O1;
-        if (n) {
+        if (o) {
             if (tL_starGiftUnique == null || !this.B2 || j == 0) {
                 j = ygc.h(this.a).e();
             }
@@ -832,7 +832,7 @@ public class q0b extends mz0 implements as7 {
                 twoStepVerificationActivity.finishFragment();
             }
             if (z && ("WALLET_CREATING".equals(tL_error.text) || "WALLET_UNAVAILABLE".equals(tL_error.text))) {
-                gy7.t(getContext(), this.a, this.H0, null, tL_error.text, null);
+                gy7.u(getContext(), this.a, this.H0, null, tL_error.text, null);
                 return;
             }
             String str = tL_error.text;
@@ -926,12 +926,12 @@ public class q0b extends mz0 implements as7 {
         if (v1 == null) {
             return;
         }
-        if (!gy7.y(v1)) {
+        if (!gy7.z(v1)) {
             f5b.j1(getContext(), this.a, v1, new oya(this, v1, (byte) 2), this.H0);
         } else if (c1()) {
             Q1();
         } else {
-            gy7.t(getContext(), this.a, this.H0, j(), "STARGIFT_ONCHAIN_SALE_DISABLED", Boolean.valueOf(v1.fixed_sale));
+            gy7.u(getContext(), this.a, this.H0, j(), "STARGIFT_ONCHAIN_SALE_DISABLED", Boolean.valueOf(v1.fixed_sale));
         }
     }
 
@@ -1048,7 +1048,7 @@ public class q0b extends mz0 implements as7 {
                     if (arrayList3.size() == 1) {
                         Object[] objArr = new Object[1];
                         objArr[i7] = arrayList3.get(i7);
-                        V = qf6.V(null, null, 2131742741, objArr);
+                        V = qf6.V(null, null, 2131742740, objArr);
                     } else {
                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                         int i8 = 0;
@@ -1059,7 +1059,7 @@ public class q0b extends mz0 implements as7 {
                             spannableStringBuilder.append((CharSequence) arrayList3.get(i8));
                             i8++;
                         }
-                        V = qf6.V(null, null, 2131742742, spannableStringBuilder, a10.g(1, arrayList3));
+                        V = qf6.V(null, null, 2131742741, spannableStringBuilder, a10.g(1, arrayList3));
                     }
                     u31 M = j3.M(context.getResources().getDrawable(R.drawable.filled_card_color_28).mutate(), V);
                     y21 y21Var = M.e;
@@ -1203,7 +1203,7 @@ public class q0b extends mz0 implements as7 {
         if (j <= 0 || !mhc.c(ah7.s1(this.a).Y1(j))) {
             new i15(getContext(), this.a, j, null, new exa(this, b)).show();
         } else {
-            j().Q(R.raw.error, 36, pl.U2(qf6.a0(null, null, 2131743381, vh3.s(j)))).k(false);
+            j().Q(R.raw.error, 36, pl.U2(qf6.a0(null, null, 2131743380, vh3.s(j)))).k(false);
         }
     }
 
@@ -1280,7 +1280,7 @@ public class q0b extends mz0 implements as7 {
             }
             TL_stars.cancelStarGiftOnchainSale cancelstargiftonchainsale = new TL_stars.cancelStarGiftOnchainSale();
             cancelstargiftonchainsale.slug = v1.slug;
-            gy7.q(context, i, cancelstargiftonchainsale, Boolean.valueOf(v1.fixed_sale), stbVar, lm7Var, j, new u85(v1, context, i, stbVar, gy7.i(v1), bxaVar));
+            gy7.r(context, i, cancelstargiftonchainsale, Boolean.valueOf(v1.fixed_sale), stbVar, lm7Var, j, new u85(v1, context, i, stbVar, gy7.j(v1), bxaVar));
         }
     }
 
@@ -1987,7 +1987,7 @@ public class q0b extends mz0 implements as7 {
     public final boolean a1() {
         int i;
         TL_stars.TL_starGiftUnique v1 = v1();
-        if (v1 == null || v1.crafted || gy7.n(v1) || !B1(this.a, vh3.n(v1.owner_id))) {
+        if (v1 == null || v1.crafted || gy7.o(v1) || !B1(this.a, vh3.n(v1.owner_id))) {
             return false;
         }
         u87 u87Var = this.y2;
@@ -2069,7 +2069,7 @@ public class q0b extends mz0 implements as7 {
         if (v1 == null || TextUtils.isEmpty(v1.slug)) {
             return false;
         }
-        if (this.W2 == null && !C1(v1) && !z1(v1) && (!gy7.y(v1) || !A1(this.a, vh3.n(v1.owner_id)))) {
+        if (this.W2 == null && !C1(v1) && !z1(v1) && (!gy7.z(v1) || !A1(this.a, vh3.n(v1.owner_id)))) {
             return false;
         }
         tr trVar = ah7.s1(this.a).n4;
@@ -2879,7 +2879,7 @@ public class q0b extends mz0 implements as7 {
                         this.Z1.n(qf6.M0(2131749874, null), this.a, j4, new dxa(this, j4, (byte) 9), null, z31 ? null : new dxa(this, j4, (byte) 10));
                     }
                 }
-                epbVar.h(i7, qf6.M0(2131744601, null));
+                epbVar.h(i7, qf6.M0(2131744600, null));
                 byte b5 = 14;
                 if (starGift2.stars > 0) {
                     String M06 = qf6.M0(2131749785, null);
@@ -3033,7 +3033,7 @@ public class q0b extends mz0 implements as7 {
         TLRPC.User X12 = ah7.s1(this.a).X1(Long.valueOf(n));
         if (peer3 == null) {
         }
-        epbVar.h(i7, qf6.M0(2131744601, null));
+        epbVar.h(i7, qf6.M0(2131744600, null));
         byte b52 = 14;
         if (starGift2.stars > 0) {
         }
@@ -3279,7 +3279,7 @@ public class q0b extends mz0 implements as7 {
                             if (j == n || z7) {
                                 this.Z1.n(qf6.M0(2131750144, null), this.a, n, new dxa(this, n, (byte) 11), (n != j || n == 2666000 || v || mhc.z(ah7.s1(this.a).X1(Long.valueOf(n))) || z7) ? null : qf6.M0(2131750235, null), new dxa(this, n, (byte) 12));
                             }
-                            r2.g(qf6.M0(2131744601, null), qf6.a0(null, null, 2131742325, qf6.D0().r0().format(new Date(savedStarGift.date * 1000)), qf6.D0().o0().format(new Date(savedStarGift.date * 1000))), null, null);
+                            r2.g(qf6.M0(2131744600, null), qf6.a0(null, null, 2131742324, qf6.D0().r0().format(new Date(savedStarGift.date * 1000)), qf6.D0().o0().format(new Date(savedStarGift.date * 1000))), null, null);
                             String M05 = qf6.M0(2131749785, null);
                             String concat = "⭐️ ".concat(qf6.E(savedStarGift.gift.stars + savedStarGift.upgrade_stars, ','));
                             if (Z0() || z8) {
@@ -3425,7 +3425,7 @@ public class q0b extends mz0 implements as7 {
                     if (j == n) {
                     }
                     this.Z1.n(qf6.M0(2131750144, null), this.a, n, new dxa(this, n, (byte) 11), (n != j || n == 2666000 || v || mhc.z(ah7.s1(this.a).X1(Long.valueOf(n))) || z7) ? null : qf6.M0(2131750235, null), new dxa(this, n, (byte) 12));
-                    r2.g(qf6.M0(2131744601, null), qf6.a0(null, null, 2131742325, qf6.D0().r0().format(new Date(savedStarGift.date * 1000)), qf6.D0().o0().format(new Date(savedStarGift.date * 1000))), null, null);
+                    r2.g(qf6.M0(2131744600, null), qf6.a0(null, null, 2131742324, qf6.D0().r0().format(new Date(savedStarGift.date * 1000)), qf6.D0().o0().format(new Date(savedStarGift.date * 1000))), null, null);
                     String M052 = qf6.M0(2131749785, null);
                     String concat2 = "⭐️ ".concat(qf6.E(savedStarGift.gift.stars + savedStarGift.upgrade_stars, ','));
                     if (Z0()) {
@@ -3467,7 +3467,7 @@ public class q0b extends mz0 implements as7 {
             if (j == n) {
             }
             this.Z1.n(qf6.M0(2131750144, null), this.a, n, new dxa(this, n, (byte) 11), (n != j || n == 2666000 || v || mhc.z(ah7.s1(this.a).X1(Long.valueOf(n))) || z7) ? null : qf6.M0(2131750235, null), new dxa(this, n, (byte) 12));
-            r2.g(qf6.M0(2131744601, null), qf6.a0(null, null, 2131742325, qf6.D0().r0().format(new Date(savedStarGift.date * 1000)), qf6.D0().o0().format(new Date(savedStarGift.date * 1000))), null, null);
+            r2.g(qf6.M0(2131744600, null), qf6.a0(null, null, 2131742324, qf6.D0().r0().format(new Date(savedStarGift.date * 1000)), qf6.D0().o0().format(new Date(savedStarGift.date * 1000))), null, null);
             String M0522 = qf6.M0(2131749785, null);
             String concat22 = "⭐️ ".concat(qf6.E(savedStarGift.gift.stars + savedStarGift.upgrade_stars, ','));
             if (Z0()) {
@@ -3698,7 +3698,7 @@ public class q0b extends mz0 implements as7 {
                 ezc ezcVar2 = hwcVar2.c.p0;
                 boolean z8 = (ezcVar2 == null || (nftitem = hwcVar2.b) == null || (str2 = nftitem.address) == null || !str2.equals(ezcVar2.Q0)) ? false : true;
                 fu fuVar = m0bVar2.K;
-                fuVar.e(R.drawable.filled_card_color, qf6.M0(z8 ? 2131742737 : 2131742743, null), false);
+                fuVar.e(R.drawable.filled_card_color, qf6.M0(z8 ? 2131742736 : 2131742742, null), false);
                 fuVar.setAlpha((G || z8) ? 1.0f : 0.5f);
             }
         }
@@ -3714,11 +3714,11 @@ public class q0b extends mz0 implements as7 {
         if (wallettransaction == null || hy7.c(wallettransaction) == null) {
             TL_wallet.walletTransaction wallettransaction2 = this.Z2;
             if (wallettransaction2 != null) {
-                M0 = qf6.M0(wallettransaction2.incoming ? 2131742709 : 2131742708, null);
+                M0 = qf6.M0(wallettransaction2.incoming ? 2131742708 : 2131742707, null);
             } else {
                 if (tLObject != null) {
                     b = 1;
-                    charSequence2 = pl.U2(qf6.a0(null, null, 2131743521, vh3.t(tLObject)));
+                    charSequence2 = pl.U2(qf6.a0(null, null, 2131743520, vh3.t(tLObject)));
                 } else {
                     b = 1;
                     if (tL_starGiftUnique.released_by != null || stargiftattributemodel == null) {
@@ -3765,15 +3765,15 @@ public class q0b extends mz0 implements as7 {
                                             switch (b8) {
                                                 case 0:
                                                     pl.g(str6);
-                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742837, null)).k(false);
+                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742836, null)).k(false);
                                                     break;
                                                 case 1:
                                                     pl.g(str6);
-                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742837, null)).k(false);
+                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742836, null)).k(false);
                                                     break;
                                                 default:
                                                     pl.g(str6);
-                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742837, null)).k(false);
+                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742836, null)).k(false);
                                                     break;
                                             }
                                         }
@@ -3812,15 +3812,15 @@ public class q0b extends mz0 implements as7 {
                                             switch (b8) {
                                                 case 0:
                                                     pl.g(str62);
-                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742837, null)).k(false);
+                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742836, null)).k(false);
                                                     break;
                                                 case 1:
                                                     pl.g(str62);
-                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742837, null)).k(false);
+                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742836, null)).k(false);
                                                     break;
                                                 default:
                                                     pl.g(str62);
-                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742837, null)).k(false);
+                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742836, null)).k(false);
                                                     break;
                                             }
                                         }
@@ -4036,23 +4036,23 @@ public class q0b extends mz0 implements as7 {
                                 this.c3.setText(c.D(this.a).q(abs, false));
                                 boolean z10 = b10 == 0 || b10 == 1 || b10 == 2;
                                 if (b10 == 0 && j3 > 0 && j2 > 0) {
-                                    epbVar.g(qf6.M0(2131749486, null), gy7.j(j3), null, null);
+                                    epbVar.g(qf6.M0(2131749486, null), gy7.k(j3), null, null);
                                 } else if (z10 && j3 > 0) {
-                                    epbVar.g(qf6.M0(2131749488, null), gy7.j(j3), null, null);
+                                    epbVar.g(qf6.M0(2131749488, null), gy7.k(j3), null, null);
                                 }
                                 if (z10 && j2 > 0) {
-                                    CharSequence j4 = gy7.j(j2);
+                                    CharSequence k = gy7.k(j2);
                                     if (j3 > 0) {
                                         double d = (j2 * 100.0d) / j3;
                                         SpannableString spannableString3 = new SpannableString(en4.x("(", a10.k(new StringBuilder(), Math.abs(d - ((double) Math.round(d))) < 0.05d ? String.valueOf(Math.round(d)) : String.format(Locale.US, "%.1f", Double.valueOf(d)), "%"), ")"));
                                         spannableString3.setSpan(new br4(wtb.z6, this.H0), 0, spannableString3.length(), 33);
-                                        j4 = TextUtils.concat(j4, " ", spannableString3);
+                                        k = TextUtils.concat(k, " ", spannableString3);
                                     }
-                                    epbVar.g(qf6.M0(2131749528, null), j4, null, null);
+                                    epbVar.g(qf6.M0(2131749528, null), k, null, null);
                                 }
-                                long j5 = this.Z2.fee;
-                                if (j5 != 0) {
-                                    long abs2 = Math.abs(j5);
+                                long j4 = this.Z2.fee;
+                                if (j4 != 0) {
+                                    long abs2 = Math.abs(j4);
                                     StringBuilder sb2 = new StringBuilder("⭐️ ");
                                     BigDecimal movePointLeft = new BigDecimal(abs2).movePointLeft(9);
                                     sb2.append((movePointLeft.signum() == 0 ? new BigDecimal(BigInteger.ZERO, 0) : movePointLeft.stripTrailingZeros()).toPlainString());
@@ -4068,18 +4068,18 @@ public class q0b extends mz0 implements as7 {
                                 boolean z11 = b10 == 9;
                                 if ((b10 == 3 || z11) && j3 > 0) {
                                     r112 = 0;
-                                    epbVar.g(qf6.M0(z11 ? 2131749490 : 2131749488, null), gy7.j(j3), null, null);
+                                    epbVar.g(qf6.M0(z11 ? 2131749490 : 2131749488, null), gy7.k(j3), null, null);
                                 } else {
                                     r112 = 0;
                                 }
                                 if (z11 && c.i > 0) {
-                                    epbVar.g(qf6.M0(2131749489, r112), gy7.k(c.i), r112, r112);
+                                    epbVar.g(qf6.M0(2131749489, r112), gy7.l(c.i), r112, r112);
                                 }
                                 if (b10 == 5 && i9 > 0) {
                                     epbVar.g(qf6.M0(2131749492, r112), j1(i9), r112, r112);
                                 }
                                 if (b10 == 6 && c.k) {
-                                    epbVar.g(qf6.M0(2131749494, r112), gy7.j(c.h), r112, r112);
+                                    epbVar.g(qf6.M0(2131749494, r112), gy7.k(c.h), r112, r112);
                                 }
                                 final String str7 = c.l;
                                 if (str7 != null && (i3 = c.m) != 0) {
@@ -4099,22 +4099,22 @@ public class q0b extends mz0 implements as7 {
                                             switch (b82) {
                                                 case 0:
                                                     pl.g(str62);
-                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742837, null)).k(false);
+                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742836, null)).k(false);
                                                     break;
                                                 case 1:
                                                     pl.g(str62);
-                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742837, null)).k(false);
+                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742836, null)).k(false);
                                                     break;
                                                 default:
                                                     pl.g(str62);
-                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742837, null)).k(false);
+                                                    q0bVar.j().Q(R.raw.copy, 36, qf6.M0(2131742836, null)).k(false);
                                                     break;
                                             }
                                         }
                                     });
                                 }
                                 if (this.Z2.date != 0) {
-                                    epbVar.g(qf6.M0(2131742779, null), j1(this.Z2.date), null, null);
+                                    epbVar.g(qf6.M0(2131742778, null), j1(this.Z2.date), null, null);
                                 }
                             } else {
                                 m0bVar = m0bVar2;
@@ -4122,7 +4122,7 @@ public class q0b extends mz0 implements as7 {
                                 cls2 = TL_stars.starGiftAttributeBackdrop.class;
                                 cls3 = TL_stars.starGiftAttributeModel.class;
                                 long e = ygc.h(this.a).e();
-                                this.Z1.o(qf6.M0(this.Z2.incoming ? 2131742630 : 2131742655, null), this.a, e, new dxa(this, e, (byte) 3));
+                                this.Z1.o(qf6.M0(this.Z2.incoming ? 2131742629 : 2131742654, null), this.a, e, new dxa(this, e, (byte) 3));
                                 long abs3 = Math.abs(this.Z2.fee);
                                 if (abs3 > 0) {
                                     TextView textView2 = new TextView(getContext());
@@ -4132,12 +4132,12 @@ public class q0b extends mz0 implements as7 {
                                     uub.X(textView2, wtb.G6, this.H0);
                                     textView2.setText(ywc.p0(this.a, abs3, this.H0));
                                     r11 = 0;
-                                    epbVar.d(textView2, qf6.M0(2131742755, null));
+                                    epbVar.d(textView2, qf6.M0(2131742754, null));
                                 } else {
                                     r11 = 0;
                                 }
                                 if (this.Z2.date != 0) {
-                                    epbVar.g(qf6.M0(2131742779, r11), qf6.Q(this.Z2.date), r11, r11);
+                                    epbVar.g(qf6.M0(2131742778, r11), qf6.Q(this.Z2.date), r11, r11);
                                 }
                             }
                         } else {
@@ -4369,17 +4369,37 @@ public class q0b extends mz0 implements as7 {
         return this.X1.getMeasuredHeight();
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0081, code lost:
+    
+        if (r8 == 0) goto L19;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void k2(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        long e;
         wj resellAmount = tL_starGiftUnique.getResellAmount(xj.a);
         boolean z = tL_starGiftUnique.resale_ton_only;
+        xj xjVar = xj.b;
         b61 b61Var = this.b2;
         if (z) {
-            b61Var.i(f5b.t1(f5b.V0(qf6.a0(null, null, 2131745858, tL_starGiftUnique.getResellAmount(xj.b).d()), true), true), !this.V2, true);
-            b61Var.g(gy7.n(tL_starGiftUnique) ? null : f5b.T0(qf6.H(',', "ResellGiftBuyEq", (int) resellAmount.a())), !this.V2);
-        } else {
-            b61Var.i(f5b.T0(qf6.H(',', "ResellGiftBuy", (int) resellAmount.a())), !this.V2, true);
-            b61Var.g(null, !this.V2);
+            b61Var.i(f5b.t1(f5b.V0(qf6.a0(null, null, 2131745857, tL_starGiftUnique.getResellAmount(xjVar).d()), true), true), !this.V2, true);
+            b61Var.g(gy7.o(tL_starGiftUnique) ? null : f5b.T0(qf6.H(',', "ResellGiftBuyEq", (int) resellAmount.a())), !this.V2);
+            return;
         }
+        b61Var.i(f5b.T0(qf6.H(',', "ResellGiftBuy", (int) resellAmount.a())), !this.V2, true);
+        wj resellAmount2 = tL_starGiftUnique.getResellAmount(xjVar);
+        if (resellAmount2 != null && resellAmount2.b > 0) {
+            int i = this.a;
+            if (this.A2 != null && this.B2) {
+                e = this.O1;
+            }
+            e = ygc.h(i).e();
+            if (gy7.g(i, tL_starGiftUnique, e)) {
+                r4 = f5b.t1(f5b.V0(qf6.a0(null, null, 2131745858, resellAmount2.d()), true), true);
+            }
+        }
+        b61Var.g(r4, !this.V2);
     }
 
     @Override // ly0
@@ -4882,7 +4902,7 @@ public class q0b extends mz0 implements as7 {
     }
 
     public final boolean r2() {
-        if (!gy7.n(v1())) {
+        if (!gy7.o(v1())) {
             return false;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.H0, getContext());
@@ -4918,7 +4938,7 @@ public class q0b extends mz0 implements as7 {
     }
 
     public final boolean s2(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        if (!op8.A(tL_starGiftUnique) || TextUtils.isEmpty(tL_starGiftUnique.gift_address) || TextUtils.isEmpty(tL_starGiftUnique.owner_address) || gy7.n(tL_starGiftUnique)) {
+        if (!op8.A(tL_starGiftUnique) || TextUtils.isEmpty(tL_starGiftUnique.gift_address) || TextUtils.isEmpty(tL_starGiftUnique.owner_address) || gy7.o(tL_starGiftUnique)) {
             return false;
         }
         c D = c.D(this.a);

@@ -10,7 +10,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class u85 implements jic {
     public final /* synthetic */ byte a = 0;
@@ -52,7 +52,7 @@ public final /* synthetic */ class u85 implements jic {
                         break;
                     } else {
                         if (str == null) {
-                            str = qf6.M0(2131742542, null);
+                            str = qf6.M0(2131742541, null);
                         }
                         c41.c0(str);
                         g95Var.d = false;
@@ -80,7 +80,7 @@ public final /* synthetic */ class u85 implements jic {
                 if (updates == null) {
                     hashMap.remove(str2);
                     tx7.c();
-                    gy7.u(context, i2, stbVar, c41Var, tL_error, null);
+                    gy7.v(context, i2, stbVar, c41Var, tL_error, null);
                     break;
                 } else {
                     hashMap.put(str2, Long.valueOf(SystemClock.elapsedRealtime() + 60000));
@@ -107,7 +107,7 @@ public final /* synthetic */ class u85 implements jic {
                 kx7 kx7Var = new kx7(context2, i3, tL_starGiftUnique, stbVar2);
                 String str3 = this.b;
                 kx7Var.b1(qf6.M0(bool.booleanValue() ? 2131749466 : 2131749467, null), qf6.a0(null, null, 2131749824, str3));
-                kx7Var.U1.g(qf6.M0(2131749493, null), gy7.j(l65Var.b), null, null);
+                kx7Var.U1.g(qf6.M0(2131749493, null), gy7.k(l65Var.b), null, null);
                 kx7Var.Y0(qf6.M0(2131750385, null));
                 kx7Var.l2 = 2131749568;
                 kx7Var.Z0(l65Var);

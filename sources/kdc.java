@@ -6,7 +6,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kdc implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,11 +29,11 @@ public final /* synthetic */ class kdc implements Runnable {
                 pdcVar.B0();
                 if (tL_error != null) {
                     if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                        pdcVar.L0(qf6.M0(2131743570, null), tL_error.text);
+                        pdcVar.L0(qf6.M0(2131743569, null), tL_error.text);
                         break;
                     } else {
                         int intValue = Utilities.z(tL_error.text).intValue();
-                        pdcVar.L0(qf6.M0(2131743570, null), qf6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? qf6.G(intValue, "Seconds", new Object[0]) : qf6.G(intValue / 60, "Minutes", new Object[0])));
+                        pdcVar.L0(qf6.M0(2131743569, null), qf6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? qf6.G(intValue, "Seconds", new Object[0]) : qf6.G(intValue / 60, "Minutes", new Object[0])));
                         break;
                     }
                 } else {
@@ -43,7 +43,7 @@ public final /* synthetic */ class kdc implements Runnable {
                     String M0 = qf6.M0(2131747150, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.U = M0;
-                    qdVar.S = qf6.M0(2131743570, null);
+                    qdVar.S = qf6.M0(2131743569, null);
                     Dialog showDialog = pdcVar.showDialog(qdVar);
                     if (showDialog != null) {
                         showDialog.setCanceledOnTouchOutside(false);

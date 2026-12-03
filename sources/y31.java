@@ -22,7 +22,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class y31 implements Runnable {
     public final /* synthetic */ byte a;
@@ -241,7 +241,7 @@ public final /* synthetic */ class y31 implements Runnable {
             case 18:
                 yg1 yg1Var = (yg1) obj2;
                 yg1Var.getClass();
-                c41.b0(yg1Var).Q(R.raw.ic_ban, 36, pl.U2(qf6.a0(null, null, 2131745769, mhc.k((TLRPC.User) obj, true)))).k(false);
+                c41.b0(yg1Var).Q(R.raw.ic_ban, 36, pl.U2(qf6.a0(null, null, 2131745768, mhc.k((TLRPC.User) obj, true)))).k(false);
                 yg1Var.Z0();
                 break;
             case 19:
@@ -252,7 +252,7 @@ public final /* synthetic */ class y31 implements Runnable {
                     zt2.v(null, 2131752433, c41.b0(yg1Var2), R.raw.msg_antispam, 36);
                     break;
                 } else {
-                    zt2.v(null, 2131743518, tLObject2 instanceof TLRPC.TL_boolFalse ? c41.b0(yg1Var2) : c41.b0(yg1Var2), R.raw.error, 36);
+                    zt2.v(null, 2131743517, tLObject2 instanceof TLRPC.TL_boolFalse ? c41.b0(yg1Var2) : c41.b0(yg1Var2), R.raw.error, 36);
                     break;
                 }
             case 20:

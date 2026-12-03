@@ -26,7 +26,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class w5b extends ly0 implements as7 {
     public final jb4 A1;
@@ -247,7 +247,7 @@ public final class w5b extends ly0 implements as7 {
             uub.X(m69Var, i12, stbVar);
             m69Var.setTextSize(1, 20.0f);
             m69Var.setGravity(17);
-            m69Var.setText(qf6.M0(2131744679, null));
+            m69Var.setText(qf6.M0(2131744678, null));
             m69Var.setTypeface(pl.o());
             m69Var.setEllipsize(TextUtils.TruncateAt.END);
             linearLayout3.addView(m69Var, sye.q(-1, -2, 1.0f, es7.D1, 2, 0, 2, 0));
@@ -303,7 +303,7 @@ public final class w5b extends ly0 implements as7 {
                 iArr = null;
             } else {
                 iArr = null;
-                a0 = qf6.a0(null, null, 2131744684, M0 == null ? "" : M0.title);
+                a0 = qf6.a0(null, null, 2131744683, M0 == null ? "" : M0.title);
             }
             textView.setText(tx3.m(pl.U2(a0), textView.getPaint().getFontMetricsInt(), false, iArr, 0));
             if (z && !z2) {
@@ -390,7 +390,7 @@ public final class w5b extends ly0 implements as7 {
             TextView textView2 = new TextView(context);
             uub.X(textView2, i12, stbVar);
             textView2.setTextSize(1, 14.0f);
-            textView2.setText(qf6.M0(2131744687, null));
+            textView2.setText(qf6.M0(2131744686, null));
             i2 = ep9.i(context, 0);
             i2.setPadding(pl.M(12.0f), pl.M(8.0f), pl.M(12.0f), pl.M(8.0f));
             i2.addView(ei2Var, sye.t(21, 21, 16, 0, 0, 9, 0));
@@ -443,7 +443,7 @@ public final class w5b extends ly0 implements as7 {
                     b61Var.setEnabled(false);
                 }
                 D0(0L);
-                b61Var.i(f5b.Z0(false, qf6.a0(null, null, 2131744688, qf6.E(50L, ',')), this.I1), true, true);
+                b61Var.i(f5b.Z0(false, qf6.a0(null, null, 2131744687, qf6.E(50L, ',')), this.I1), true, true);
                 if (z) {
                     r14 = 0;
                     j3 = 0;
@@ -503,7 +503,7 @@ public final class w5b extends ly0 implements as7 {
                 uub.X(oa6Var, wtb.z6, stbVar);
                 if (z2 || z) {
                     i3 = 0;
-                    oa6Var.setText(pl.P2(qf6.M0(2131744686, r14), -1, 0, new zg1(context2, (byte) 21), r14));
+                    oa6Var.setText(pl.P2(qf6.M0(2131744685, r14), -1, 0, new zg1(context2, (byte) 21), r14));
                 } else {
                     oa6Var.setText(qf6.M0(2131748539, r14));
                     i3 = 0;
@@ -544,7 +544,7 @@ public final class w5b extends ly0 implements as7 {
             }
             this.l1.addView(b61Var, sye.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
             D0(0L);
-            b61Var.i(f5b.Z0(false, qf6.a0(null, null, 2131744688, qf6.E(50L, ',')), this.I1), true, true);
+            b61Var.i(f5b.Z0(false, qf6.a0(null, null, 2131744687, qf6.E(50L, ',')), this.I1), true, true);
             if (z) {
             }
             frameLayout2.setOnClickListener(new View.OnClickListener() { // from class: k5b
@@ -597,7 +597,7 @@ public final class w5b extends ly0 implements as7 {
             if (z2) {
             }
             i3 = 0;
-            oa6Var.setText(pl.P2(qf6.M0(2131744686, r14), -1, 0, new zg1(context2, (byte) 21), r14));
+            oa6Var.setText(pl.P2(qf6.M0(2131744685, r14), -1, 0, new zg1(context2, (byte) 21), r14));
             oa6Var.setGravity(17);
             uub.G(oa6Var, wtb.k5, stbVar);
             if (!z) {
@@ -658,7 +658,7 @@ public final class w5b extends ly0 implements as7 {
         uub.X(m69Var2, i122, stbVar);
         m69Var2.setTextSize(1, 20.0f);
         m69Var2.setGravity(17);
-        m69Var2.setText(qf6.M0(2131744679, null));
+        m69Var2.setText(qf6.M0(2131744678, null));
         m69Var2.setTypeface(pl.o());
         m69Var2.setEllipsize(TextUtils.TruncateAt.END);
         linearLayout32.addView(m69Var2, sye.q(-1, -2, 1.0f, es7.D1, 2, 0, 2, 0));
@@ -734,7 +734,7 @@ public final class w5b extends ly0 implements as7 {
         TextView textView22 = new TextView(context);
         uub.X(textView22, i122, stbVar);
         textView22.setTextSize(1, 14.0f);
-        textView22.setText(qf6.M0(2131744687, null));
+        textView22.setText(qf6.M0(2131744686, null));
         i2 = ep9.i(context, 0);
         i2.setPadding(pl.M(12.0f), pl.M(8.0f), pl.M(12.0f), pl.M(8.0f));
         i2.addView(ei2Var2, sye.t(21, 21, 16, 0, 0, 9, 0));
@@ -785,7 +785,7 @@ public final class w5b extends ly0 implements as7 {
         }
         this.l1.addView(b61Var2, sye.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
         D0(0L);
-        b61Var2.i(f5b.Z0(false, qf6.a0(null, null, 2131744688, qf6.E(50L, ',')), this.I1), true, true);
+        b61Var2.i(f5b.Z0(false, qf6.a0(null, null, 2131744687, qf6.E(50L, ',')), this.I1), true, true);
         if (z) {
         }
         frameLayout22.setOnClickListener(new View.OnClickListener() { // from class: k5b
@@ -838,7 +838,7 @@ public final class w5b extends ly0 implements as7 {
         if (z2) {
         }
         i3 = 0;
-        oa6Var.setText(pl.P2(qf6.M0(2131744686, r14), -1, 0, new zg1(context2, (byte) 21), r14));
+        oa6Var.setText(pl.P2(qf6.M0(2131744685, r14), -1, 0, new zg1(context2, (byte) 21), r14));
         oa6Var.setGravity(17);
         uub.G(oa6Var, wtb.k5, stbVar);
         if (!z) {

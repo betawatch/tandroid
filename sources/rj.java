@@ -64,7 +64,7 @@ import org.telegram.ui.Components.ThemeEditorView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class rj {
     public static final Pattern a = Pattern.compile("^([a-zA-Z][a-zA-Z0-9+\\-.]*://)?([a-zA-Z0-9\\-]+\\.)+[a-zA-Z]{2,}(:\\d+)?(/[^\\s]*)?$");
@@ -84,7 +84,7 @@ public abstract class rj {
 
     public static qd B(Activity activity, boolean z, TLRPC.User user, ij7 ij7Var, stb stbVar) {
         int[] iArr = new int[1];
-        String[] strArr = {qf6.M0(2131745330, null), qf6.M0(2131745329, null), qf6.M0(2131745328, null), qf6.M0(2131745327, null)};
+        String[] strArr = {qf6.M0(2131745329, null), qf6.M0(2131745328, null), qf6.M0(2131745327, null), qf6.M0(2131745326, null)};
         LinearLayout l = zt2.l(activity, 1);
         l.setPadding(0, 0, 0, pl.M(4.0f));
         TextView textView = new TextView(activity);
@@ -126,7 +126,7 @@ public abstract class rj {
             }
         }
         alertDialog$Builder.n(l);
-        alertDialog$Builder.j(qf6.M0(2131745172, null), new o(iArr, ij7Var, (byte) 7));
+        alertDialog$Builder.j(qf6.M0(2131745171, null), new o(iArr, ij7Var, (byte) 7));
         alertDialog$Builder.h(qf6.M0(2131752562, null), null);
         return qdVar;
     }
@@ -504,10 +504,10 @@ public abstract class rj {
         TextView textView4 = new TextView(context);
         if (j == e) {
             r22 = 0;
-            textView4.setText(qf6.M0(2131745227, null));
+            textView4.setText(qf6.M0(2131745226, null));
         } else {
             r22 = 0;
-            textView4.setText(qf6.M0(2131745572, null));
+            textView4.setText(qf6.M0(2131745571, null));
         }
         textView4.setTextColor(i6);
         textView4.setTextSize(1, 20.0f);
@@ -549,7 +549,7 @@ public abstract class rj {
             r7Var4.setBackground(wtb.f0(i7, 1, -1));
             viewGroup = frameLayout4;
             viewGroup.addView(r7Var4, sye.d(40, 40.0f, 53, 0.0f, 8.0f, 5.0f, 0.0f));
-            r7Var4.g(1, qf6.a0(null, null, 2131745563, str));
+            r7Var4.g(1, qf6.a0(null, null, 2131745562, str));
             r7Var4.setContentDescription(qf6.M0(2131754834, null));
             r7Var = r7Var4;
         }
@@ -774,13 +774,13 @@ public abstract class rj {
                 gk5Var2.r(20.0f);
                 gk5Var2.t(pl.M(12.0f), pl.M(4.0f), wtb.p1(0.25f, -16777216));
                 if (oe2.V(M02)) {
-                    M0 = qf6.M0(zArr8[0] ? 2131745567 : 2131745571, null);
+                    M0 = qf6.M0(zArr8[0] ? 2131745566 : 2131745570, null);
                 } else if (M02 != null || X12 == null) {
-                    M0 = qf6.M0(zArr8[0] ? 2131745565 : 2131745569, null);
-                } else if (j6 == j4) {
                     M0 = qf6.M0(zArr8[0] ? 2131745564 : 2131745568, null);
+                } else if (j6 == j4) {
+                    M0 = qf6.M0(zArr8[0] ? 2131745563 : 2131745567, null);
                 } else {
-                    M0 = qf6.a0(null, null, zArr8[0] ? 2131745566 : 2131745570, mhc.l(X12));
+                    M0 = qf6.a0(null, null, zArr8[0] ? 2131745565 : 2131745569, mhc.l(X12));
                 }
                 gk5Var2.u(M0);
                 gk5Var2.d = 5000L;
@@ -919,7 +919,7 @@ public abstract class rj {
     }
 
     public static void P(Context context, e eVar, stb stbVar, nj7 nj7Var) {
-        O(context, eVar, qf6.M0(2131744440, null), qf6.M0(2131744447, null), qf6.M0(2131744421, null), null, 12, qf6.M0(2131751710, null), stbVar, nj7Var);
+        O(context, eVar, qf6.M0(2131744439, null), qf6.M0(2131744446, null), qf6.M0(2131744420, null), null, 12, qf6.M0(2131751710, null), stbVar, nj7Var);
     }
 
     public static rfd Q(Context context, long j, final pj pjVar, stb stbVar, int i) {
@@ -962,7 +962,7 @@ public abstract class rj {
         LinearLayout i5 = ep9.i(context, 1);
         iiVar.addView(i5, sye.t(-1, -2, 51, 22, 0, 22, 4));
         TextView textView = new TextView(context);
-        textView.setText(qf6.M0(i == 1 ? 2131744011 : 2131746809, null));
+        textView.setText(qf6.M0(i == 1 ? 2131744010 : 2131746809, null));
         textView.setTextColor(w0);
         zt2.s(textView, 1, 20.0f);
         i5.addView(textView, sye.t(-2, -2, 51, 0, 12, 0, 0));
@@ -1372,7 +1372,7 @@ public abstract class rj {
         kiVar.addView(iiVar, sye.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         b61 b61Var = new b61(null, activity, true);
         b61Var.setRoundRadius(24);
-        b61Var.i(qf6.M0(2131745385, null), false, true);
+        b61Var.i(qf6.M0(2131745384, null), false, true);
         b61Var.setOnClickListener(new g5(r1, b2));
         kiVar.addView(b61Var, sye.t(-1, 48, 0, 16, 12, 16, 12));
         i4.N = kiVar;
@@ -1397,7 +1397,7 @@ public abstract class rj {
             } else if (i == 2) {
                 iArr[0] = 3;
             }
-            strArr = new String[]{qf6.M0(2131743252, null), qf6.M0(2131745079, null), qf6.M0(2131748466, null), qf6.M0(2131743251, null)};
+            strArr = new String[]{qf6.M0(2131743251, null), qf6.M0(2131745078, null), qf6.M0(2131748466, null), qf6.M0(2131743250, null)};
         } else {
             int i2 = sharedPreferences.getInt(str2, 0);
             iArr[0] = i2;
@@ -1408,7 +1408,7 @@ public abstract class rj {
             } else if (i2 == 2) {
                 iArr[0] = 0;
             }
-            strArr = new String[]{qf6.M0(2131743251, null), qf6.M0(2131743252, null), qf6.M0(2131745079, null), qf6.M0(2131748466, null), qf6.M0(2131747535, null)};
+            strArr = new String[]{qf6.M0(2131743250, null), qf6.M0(2131743251, null), qf6.M0(2131745078, null), qf6.M0(2131748466, null), qf6.M0(2131747535, null)};
         }
         String[] strArr2 = strArr;
         LinearLayout l = zt2.l(activity, 1);
@@ -1478,7 +1478,7 @@ public abstract class rj {
             str2 = str;
             z = true;
         }
-        String M0 = qf6.M0(2131743253, null);
+        String M0 = qf6.M0(2131743252, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
         alertDialog$Builder.n(l);
@@ -1998,7 +1998,7 @@ public abstract class rj {
                             return null;
                         }
                         if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                            u0(Q2.getParentActivity(), qf6.M0(2131743459, null), true);
+                            u0(Q2.getParentActivity(), qf6.M0(2131743458, null), true);
                             return null;
                         }
                         r0(Q2, null, qf6.M0(2131751062, null) + "\n" + tL_error.text, null);
@@ -2415,7 +2415,7 @@ public abstract class rj {
                                             break;
                                         }
                                     case "USER_RESTRICTED":
-                                        qdVar.U = qf6.M0(2131743367, null);
+                                        qdVar.U = qf6.M0(2131743366, null);
                                         break;
                                     case "PEER_FLOOD":
                                         qdVar.U = qf6.M0(2131747844, null);
@@ -2439,7 +2439,7 @@ public abstract class rj {
                                             break;
                                         }
                                     case "YOU_BLOCKED_USER":
-                                        qdVar.U = qf6.M0(2131742384, null);
+                                        qdVar.U = qf6.M0(2131742383, null);
                                         break;
                                     case "USER_ADMIN_INVALID":
                                         qdVar.U = qf6.M0(2131754458, null);
@@ -2471,7 +2471,7 @@ public abstract class rj {
                                         }
                                     case "USER_CHANNELS_TOO_MUCH":
                                         qdVar.S = qf6.M0(2131752240, null);
-                                        qdVar.U = qf6.M0(2131743396, null);
+                                        qdVar.U = qf6.M0(2131743395, null);
                                         break;
                                     case "USER_NOT_MUTUAL_CONTACT":
                                         if (!z) {
@@ -2498,8 +2498,8 @@ public abstract class rj {
                                             break;
                                         }
                                     case "USER_ALREADY_PARTICIPANT":
-                                        qdVar.S = qf6.M0(2131742942, null);
-                                        qdVar.U = qf6.M0(2131743012, null);
+                                        qdVar.S = qf6.M0(2131742941, null);
+                                        qdVar.U = qf6.M0(2131743011, null);
                                         break;
                                     default:
                                         qdVar.U = qf6.M0(2131751062, null) + "\n" + tL_error.text;
@@ -2706,12 +2706,12 @@ public abstract class rj {
                                         z = true;
                                         Object[] objArr = new Object[1];
                                         objArr[z2 ? 1 : 0] = G;
-                                        textView2.setText(qf6.a0("VoipChannelScheduleInfo", null, 2131743099, objArr));
+                                        textView2.setText(qf6.a0("VoipChannelScheduleInfo", null, 2131743098, objArr));
                                     } else {
                                         z = true;
                                         Object[] objArr2 = new Object[1];
                                         objArr2[z2 ? 1 : 0] = G;
-                                        textView2.setText(qf6.a0("VoipGroupScheduleInfo", null, 2131742978, objArr2));
+                                        textView2.setText(qf6.a0("VoipGroupScheduleInfo", null, 2131742977, objArr2));
                                     }
                                 } else {
                                     z = true;
@@ -2938,7 +2938,7 @@ public abstract class rj {
                                 if (!z) {
                                     return false;
                                 }
-                                K(context, M0.title, qf6.M0(2131745015, null)).o();
+                                K(context, M0.title, qf6.M0(2131745014, null)).o();
                                 return true;
                             }
 
@@ -2995,7 +2995,7 @@ public abstract class rj {
                                 while (true) {
                                     byte b = 4;
                                     if (i >= 4) {
-                                        qdVar.S = qf6.M0(2131745384, null);
+                                        qdVar.S = qf6.M0(2131745383, null);
                                         alertDialog$Builder.n(l);
                                         alertDialog$Builder.j(qf6.M0(2131752562, null), null);
                                         qdVarArr[0] = qdVar;
@@ -3529,7 +3529,7 @@ public abstract class rj {
                                         r8 = 0;
                                         bf0Var.n(null, null, pc0Var, user);
                                     }
-                                    alertDialog$Builder.j(qf6.M0(2131744556, r8), new be(runnable, (byte) 2));
+                                    alertDialog$Builder.j(qf6.M0(2131744555, r8), new be(runnable, (byte) 2));
                                     alertDialog$Builder.g(qf6.M0(2131752562, r8), r8);
                                     eVar.showDialog(qdVar);
                                     ljVar.setText(pl.P2(qf6.M0(2131752869, r8), -1, 0, new de(qdVar, context, (byte) 1), r8));
@@ -3567,7 +3567,7 @@ public abstract class rj {
                                 ji2VarArr[0].setOnClickListener(new k1(atomicBoolean, (byte) 8));
                                 if (mhc.B(user)) {
                                 }
-                                alertDialog$Builder.j(qf6.M0(2131744556, r8), new be(runnable, (byte) 2));
+                                alertDialog$Builder.j(qf6.M0(2131744555, r8), new be(runnable, (byte) 2));
                                 alertDialog$Builder.g(qf6.M0(2131752562, r8), r8);
                                 eVar.showDialog(qdVar);
                                 ljVar.setText(pl.P2(qf6.M0(2131752869, r8), -1, 0, new de(qdVar, context, (byte) 1), r8));
@@ -3689,7 +3689,7 @@ public abstract class rj {
                                     bf0Var.g(user, pc0Var);
                                 }
                                 byte b = 0;
-                                alertDialog$Builder.j(qf6.M0(2131744556, r5), new be(runnable, b));
+                                alertDialog$Builder.j(qf6.M0(2131744555, r5), new be(runnable, b));
                                 alertDialog$Builder.g(qf6.M0(2131752562, r5), r5);
                                 eVar.showDialog(qdVar, false, new ce(runnable2, b));
                                 hjVar.setText(pl.P2(qf6.M0(2131752869, r5), -1, 0, new de(qdVar, context, b), r5));
@@ -3797,8 +3797,8 @@ public abstract class rj {
                                 FrameLayout frameLayout = new FrameLayout(parentActivity);
                                 byte b = 0;
                                 if (z) {
-                                    M0 = qf6.M0(2131743248, null);
-                                    a0 = qf6.a0("VideoCallAlert", null, 2131743249, mhc.r(user));
+                                    M0 = qf6.M0(2131743247, null);
+                                    a0 = qf6.a0("VideoCallAlert", null, 2131743248, mhc.r(user));
                                 } else {
                                     M0 = qf6.M0(2131752604, null);
                                     a0 = qf6.a0("CallAlert", null, 2131752605, mhc.r(user));
@@ -4034,7 +4034,7 @@ public abstract class rj {
                                     return;
                                 }
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, eVar.getParentActivity());
-                                String M0 = qf6.M0(2131743555, null);
+                                String M0 = qf6.M0(2131743554, null);
                                 qd qdVar = alertDialog$Builder.a;
                                 qdVar.S = M0;
                                 if (i == 1) {
@@ -4967,7 +4967,7 @@ public abstract class rj {
                                 qd qdVar = alertDialog$Builder.a;
                                 qdVar.S = M0;
                                 alertDialog$Builder.n(l);
-                                alertDialog$Builder.j(qf6.M0(2131745263, null), new nd() { // from class: wf
+                                alertDialog$Builder.j(qf6.M0(2131745262, null), new nd() { // from class: wf
                                     @Override // nd
                                     public final void n(qd qdVar2, int i5) {
                                         SharedPreferences.Editor edit = ah7.s1(ygc.t0).Z3.edit();
@@ -5031,7 +5031,7 @@ public abstract class rj {
                                 qdVar.U = str;
                                 alertDialog$Builder.j(qf6.M0(2131747545, null), null);
                                 if (z) {
-                                    alertDialog$Builder.g(qf6.M0(2131743460, null), new yg(context, (byte) 1));
+                                    alertDialog$Builder.g(qf6.M0(2131743459, null), new yg(context, (byte) 1));
                                 }
                                 return alertDialog$Builder.o();
                             }
@@ -5214,7 +5214,7 @@ public abstract class rj {
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
                                 alertDialog$Builder.a.S = str;
                                 alertDialog$Builder.n(linearLayout);
-                                alertDialog$Builder.j(qf6.M0(2131745263, null), new ag(z, fv7Var2, fv7Var, fv7Var3, kfVar));
+                                alertDialog$Builder.j(qf6.M0(2131745262, null), new ag(z, fv7Var2, fv7Var, fv7Var3, kfVar));
                                 alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                                 return alertDialog$Builder;
                             }
@@ -6151,11 +6151,11 @@ public abstract class rj {
                                         } else if (i35 == 1) {
                                             str2 = null;
                                             qdVar2 = qdVar5;
-                                            qdVar2.S = qf6.M0(2131743475, null);
+                                            qdVar2.S = qf6.M0(2131743474, null);
                                         } else {
                                             qdVar2 = qdVar5;
                                             str2 = null;
-                                            qdVar2.S = qf6.a0(null, null, 2131743476, qf6.G(i35, "messages", new Object[0]));
+                                            qdVar2.S = qf6.a0(null, null, 2131743475, qf6.G(i35, "messages", new Object[0]));
                                         }
                                         if (z12) {
                                             if (chat == null || !z9) {
@@ -6225,9 +6225,9 @@ public abstract class rj {
                                             r8 = 0;
                                             if (z22) {
                                                 int g = (int) ah7.s1(i36).n4.h.g(timeUnit);
-                                                qdVar2.S = qf6.M0(2131743971, null);
-                                                qdVar2.U = pl.U2(qf6.a0(null, null, 2131743970, Integer.valueOf(g)));
-                                                alertDialog$Builder4.j(qf6.M0(2131743973, null), ndVar);
+                                                qdVar2.S = qf6.M0(2131743970, null);
+                                                qdVar2.U = pl.U2(qf6.a0(null, null, 2131743969, Integer.valueOf(g)));
+                                                alertDialog$Builder4.j(qf6.M0(2131743972, null), ndVar);
                                                 alertDialog$Builder = alertDialog$Builder4;
                                             } else if (!z13 || z12) {
                                                 alertDialog$Builder4.j(qf6.M0(z12 ? 2131746035 : 2131751555, null), ndVar);
@@ -6241,10 +6241,10 @@ public abstract class rj {
                                         } else {
                                             int g2 = (int) ah7.s1(i36).n4.h.g(timeUnit);
                                             r8 = 0;
-                                            qdVar2.S = qf6.M0(2131743974, null);
-                                            qdVar2.U = pl.U2(qf6.a0(null, null, 2131743972, Integer.valueOf(g2)));
+                                            qdVar2.S = qf6.M0(2131743973, null);
+                                            qdVar2.U = pl.U2(qf6.a0(null, null, 2131743971, Integer.valueOf(g2)));
                                             AlertDialog$Builder alertDialog$Builder5 = alertDialog$Builder2;
-                                            alertDialog$Builder5.j(qf6.M0(2131743973, null), ndVar);
+                                            alertDialog$Builder5.j(qf6.M0(2131743972, null), ndVar);
                                             alertDialog$Builder = alertDialog$Builder5;
                                         }
                                         alertDialog$Builder.g(qf6.M0(2131752562, r8), r8);

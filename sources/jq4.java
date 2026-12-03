@@ -13,7 +13,7 @@ import org.telegram.tgnet.tl.TL_chatlists;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class jq4 extends mz0 {
     public static final /* synthetic */ int w2 = 0;
@@ -190,7 +190,7 @@ public final class jq4 extends mz0 {
             }
         }
         X0(true);
-        gq4Var.a(qf6.M0(z ? 2131745383 : 2131751414, null), new ie7((Object) this, (Object) gq4Var, z, (byte) 20));
+        gq4Var.a(qf6.M0(z ? 2131745382 : 2131751414, null), new ie7((Object) this, (Object) gq4Var, z, (byte) 20));
         T0(true);
         while (true) {
             mc9 mc9Var = this.j1;
@@ -409,7 +409,7 @@ public final class jq4 extends mz0 {
             this.p2.a("", null);
         } else {
             boolean z = this.Z1.size() >= arrayList2.size() - arrayList.size();
-            this.p2.a(qf6.M0(z ? 2131751414 : 2131745383, null), new xgc((byte) 20, this, z));
+            this.p2.a(qf6.M0(z ? 2131751414 : 2131745382, null), new xgc((byte) 20, this, z));
         }
     }
 

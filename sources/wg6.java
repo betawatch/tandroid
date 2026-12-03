@@ -60,7 +60,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class wg6 extends e implements as7 {
     public Location A0;
@@ -924,7 +924,7 @@ public class wg6 extends e implements as7 {
         this.d = a;
         final byte b4 = 2;
         a.e(2, R.drawable.msg_map, qf6.M0(2131748433, null));
-        this.d.e(3, R.drawable.msg_satellite, qf6.M0(2131745661, null));
+        this.d.e(3, R.drawable.msg_satellite, qf6.M0(2131745660, null));
         this.d.e(4, R.drawable.msg_hybrid, qf6.M0(2131749021, null));
         this.d.setContentDescription(qf6.M0(2131754834, null));
         TLRPC.TL_channelLocation tL_channelLocation = this.H0;
@@ -934,14 +934,14 @@ public class wg6 extends e implements as7 {
         } else {
             u87 u87Var3 = this.J0;
             if (u87Var3 == null) {
-                this.simpleActionBar.setTitle(qf6.M0(2131745169, null));
+                this.simpleActionBar.setTitle(qf6.M0(2131745168, null));
                 if (b5 != 4) {
                     ira a2 = C.a(0, R.drawable.outline_header_search);
                     a2.N();
                     a2.E0 = new p20(this, (byte) 15);
                     this.r = a2;
-                    a2.setSearchFieldHint(qf6.M0(2131745549, null));
-                    this.r.setContentDescription(qf6.M0(2131745549, null));
+                    a2.setSearchFieldHint(qf6.M0(2131745548, null));
+                    this.r.setContentDescription(qf6.M0(2131745548, null));
                 }
             } else if (u87Var3.D3()) {
                 this.simpleActionBar.setTitle(qf6.M0(2131753951, null));
@@ -954,7 +954,7 @@ public class wg6 extends e implements as7 {
                     if (str == null || str.length() <= 0) {
                         this.simpleActionBar.setTitle(qf6.M0(2131752177, null));
                     } else {
-                        this.simpleActionBar.setTitle(qf6.M0(2131745117, null));
+                        this.simpleActionBar.setTitle(qf6.M0(2131745116, null));
                     }
                 }
                 if (b5 != 3) {
@@ -962,7 +962,7 @@ public class wg6 extends e implements as7 {
                     this.W = a4;
                     a4.e(1, R.drawable.msg_openin, qf6.M0(2131747510, null));
                     if (!getLocationController().i(this.m0) && this.V0) {
-                        this.W.e(5, R.drawable.msg_location, qf6.M0(2131745325, null));
+                        this.W.e(5, R.drawable.msg_location, qf6.M0(2131745324, null));
                     }
                     this.W.setContentDescription(qf6.M0(2131754834, null));
                 }

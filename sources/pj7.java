@@ -45,7 +45,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final class pj7 extends pg0 {
     public static volatile pj7[] p0 = new pj7[4];
@@ -6813,7 +6813,7 @@ public final class pj7 extends pg0 {
             if (TextUtils.isEmpty(lowerCase)) {
                 return;
             }
-            String lowerCase2 = qf6.L0(2131745614).toLowerCase();
+            String lowerCase2 = qf6.L0(2131745613).toLowerCase();
             String lowerCase3 = qf6.L0(2131745978).toLowerCase();
             String str9 = "replies";
             String R0 = qf6.D0().R0(lowerCase);

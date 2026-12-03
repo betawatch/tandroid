@@ -28,7 +28,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements as7 {
     public boolean E;
@@ -700,7 +700,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements as7
                 if (mka.y) {
                     return;
                 }
-                rj.r0(this, null, qf6.M0(2131745557, null), null);
+                rj.r0(this, null, qf6.M0(2131745556, null), null);
                 return;
             }
             if (i == this.K) {
@@ -805,7 +805,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements as7
         if (b == 2 || b == 3) {
             long j = mka.r;
             if (j > 0) {
-                Toast.makeText(getParentActivity(), qf6.a0("TooManyTries", null, 2131743674, qf6.G(Math.max(1, (int) Math.ceil(j / 1000.0d)), "Seconds", new Object[0])), 0).show();
+                Toast.makeText(getParentActivity(), qf6.a0("TooManyTries", null, 2131743673, qf6.G(Math.max(1, (int) Math.ceil(j / 1000.0d)), "Seconds", new Object[0])), 0).show();
                 for (fm2 fm2Var3 : this.n.f) {
                     fm2Var3.setText("");
                 }
@@ -917,7 +917,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements as7
         if (b == 2) {
             charSequence = qf6.M0(2131751068, null);
         } else if (b == 3) {
-            charSequence = qf6.M0(2131742828, null);
+            charSequence = qf6.M0(2131742827, null);
         } else if (this.F) {
             charSequence = this.e.getCurrentView().getText().toString();
         } else {
@@ -928,7 +928,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements as7
         if (b == 2) {
             this.e.a(qf6.M0(2131751068, null), z, false);
         } else if (b == 3) {
-            this.e.setText(qf6.M0(2131742828, null));
+            this.e.setText(qf6.M0(2131742827, null));
         } else if (!this.F) {
             this.e.a(qf6.M0(this.E ? 2131751663 : 2131751664, null), z, false);
         }

@@ -14,7 +14,7 @@ import java.util.Arrays;
 import org.telegram.tgnet.TLParseException;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class jcb implements Runnable {
     public final /* synthetic */ byte a;
@@ -132,7 +132,7 @@ public final /* synthetic */ class jcb implements Runnable {
                 if (ohbVar2.R1 || ohbVar2.Q1 || ohbVar2.C0 == null || ohbVar2.g0 != 0 || ohbVar2.n1 == null) {
                     return;
                 }
-                String M0 = qf6.M0(tgbVar.isFrontface() ? 2131744351 : 2131744350, null);
+                String M0 = qf6.M0(tgbVar.isFrontface() ? 2131744350 : 2131744349, null);
                 gk5 gk5Var2 = ohbVar2.n1;
                 gk5Var2.h = gk5.a(M0, gk5Var2.getTextPaint());
                 ohbVar2.n1.u(M0);

@@ -18,7 +18,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ne7 implements jic {
     public final /* synthetic */ byte a;
@@ -235,7 +235,7 @@ public final /* synthetic */ class ne7 implements jic {
                     long j3 = wallettransaction2.fee;
                     if (j3 > 0) {
                         jArr[0] = j3;
-                        textView.setText(qf6.V(null, null, 2131742706, c.w(j3, false)));
+                        textView.setText(qf6.V(null, null, 2131742705, c.w(j3, false)));
                         break;
                     }
                 }
@@ -397,12 +397,12 @@ public final /* synthetic */ class ne7 implements jic {
                 String str = (String) obj2;
                 if (v4bVar.getContext() != null) {
                     if (bool.booleanValue()) {
-                        new c41((FrameLayout) v4bVar.b, v4bVar.H0).I(R.raw.stars_topup, qf6.M0(2131744800, null), pl.U2(qf6.G((int) cecVar.C, "StarsAcquiredInfo", new Object[0]))).j();
+                        new c41((FrameLayout) v4bVar.b, v4bVar.H0).I(R.raw.stars_topup, qf6.M0(2131744799, null), pl.U2(qf6.G((int) cecVar.C, "StarsAcquiredInfo", new Object[0]))).j();
                         v4bVar.R1.c(true);
                         c3b.v(v4bVar.a, false).Q(true);
                         break;
                     } else if (str != null) {
-                        new c41((FrameLayout) v4bVar.b, v4bVar.H0).Q(R.raw.error, 36, qf6.a0(null, null, 2131743517, str)).j();
+                        new c41((FrameLayout) v4bVar.b, v4bVar.H0).Q(R.raw.error, 36, qf6.a0(null, null, 2131743516, str)).j();
                         break;
                     }
                 }
@@ -418,14 +418,14 @@ public final /* synthetic */ class ne7 implements jic {
                     e S = LaunchActivity.S();
                     if (S != null) {
                         if (bool2.booleanValue()) {
-                            c41.b0(S).I(R.raw.stars_topup, qf6.M0(2131744800, null), pl.U2(qf6.G((int) cecVar2.C, "StarsAcquiredInfo", new Object[0]))).j();
+                            c41.b0(S).I(R.raw.stars_topup, qf6.M0(2131744799, null), pl.U2(qf6.G((int) cecVar2.C, "StarsAcquiredInfo", new Object[0]))).j();
                             LaunchActivity launchActivity = LaunchActivity.H1;
                             if (launchActivity != null) {
                                 launchActivity.w0.c(true);
                                 break;
                             }
                         } else if (str2 != null) {
-                            c41.b0(S).Q(R.raw.error, 36, qf6.a0(null, null, 2131743517, str2)).j();
+                            c41.b0(S).Q(R.raw.error, 36, qf6.a0(null, null, 2131743516, str2)).j();
                             break;
                         }
                     }
@@ -450,10 +450,10 @@ public final /* synthetic */ class ne7 implements jic {
                         break;
                     } else if (p9cVar.K1) {
                         p9cVar.dismiss();
-                        es7.e().k(es7.S4, 1, qf6.M0(2131743585, null));
+                        es7.e().k(es7.S4, 1, qf6.M0(2131743584, null));
                         break;
                     } else {
-                        zzb.x(null, 2131743585, new c41((FrameLayout) p9cVar.b, p9cVar.H0), null);
+                        zzb.x(null, 2131743584, new c41((FrameLayout) p9cVar.b, p9cVar.H0), null);
                         k9c k9cVar = p9cVar.s1.e;
                         String str3 = p9cVar.r1;
                         p9cVar.q1 = str3;

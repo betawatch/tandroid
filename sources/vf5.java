@@ -26,7 +26,7 @@ import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class vf5 extends FrameLayout implements ptb {
     public final pc0 E;
@@ -421,14 +421,14 @@ public class vf5 extends FrameLayout implements ptb {
                     this.d[i].k(qf6.M0(2131748620, null));
                 } else if (i == 1) {
                     uub.W(this.d[i], wtb.hh, null);
-                    this.d[i].k(qf6.M0(2131744984, null));
+                    this.d[i].k(qf6.M0(2131744983, null));
                     this.d[i].setDrawablePadding(pl.M(2.0f));
                 } else if (i == 2) {
                     uub.W(this.d[i], wtb.jh, null);
-                    this.d[i].k(qf6.M0(2131742993, null));
+                    this.d[i].k(qf6.M0(2131742992, null));
                 } else if (i == 3) {
                     uub.W(this.d[i], wtb.gh, null);
-                    this.d[i].k(qf6.M0(2131742492, null));
+                    this.d[i].k(qf6.M0(2131742491, null));
                 }
                 View view2 = this.d[i];
                 boolean z5 = qf6.a0;
@@ -665,24 +665,24 @@ public class vf5 extends FrameLayout implements ptb {
                         TLRPC.User user = this.H;
                         if (z14) {
                             if (user != null) {
-                                uraVarArr22[4].k(qf6.M0(2131743903, null));
-                            } else {
                                 uraVarArr22[4].k(qf6.M0(2131743902, null));
+                            } else {
+                                uraVarArr22[4].k(qf6.M0(2131743901, null));
                             }
                             uub.W(uraVarArr22[4], this.U, null);
                         } else {
                             if (user != null) {
-                                uraVarArr22[4].k(qf6.M0(2131743900, null));
-                            } else {
                                 uraVarArr22[4].k(qf6.M0(2131743899, null));
+                            } else {
+                                uraVarArr22[4].k(qf6.M0(2131743898, null));
                             }
                             uub.W(uraVarArr22[4], this.U, null);
                         }
                     } else if (z14) {
-                        uraVarArr22[4].k(qf6.M0(2131743780, null));
+                        uraVarArr22[4].k(qf6.M0(2131743779, null));
                         uub.W(uraVarArr22[4], wtb.gh, null);
                     } else {
-                        uraVarArr22[4].k(qf6.M0(2131743901, null));
+                        uraVarArr22[4].k(qf6.M0(2131743900, null));
                         uub.W(uraVarArr22[4], this.U, null);
                     }
                     if (isEmpty) {
@@ -726,11 +726,11 @@ public class vf5 extends FrameLayout implements ptb {
                                 if (H < 100) {
                                     i5 = 1;
                                 }
-                                uraVar3.k(qf6.a0("SpeakingWithVolume", null, 2131744983, Integer.valueOf(i5)));
+                                uraVar3.k(qf6.a0("SpeakingWithVolume", null, 2131744982, Integer.valueOf(i5)));
                             } else {
                                 i = 0;
                                 uraVarArr22[1].setLeftDrawable((Drawable) null);
-                                uraVarArr22[1].k(qf6.M0(2131744984, null));
+                                uraVarArr22[1].k(qf6.M0(2131744983, null));
                             }
                         } else {
                             i = 0;
@@ -1200,7 +1200,7 @@ public class vf5 extends FrameLayout implements ptb {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         if (accessibilityNodeInfo.isEnabled()) {
             TLRPC.GroupCallParticipant groupCallParticipant = this.G;
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, qf6.M0((!groupCallParticipant.muted || groupCallParticipant.can_self_unmute) ? 2131742929 : 2131742866, null)));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, qf6.M0((!groupCallParticipant.muted || groupCallParticipant.can_self_unmute) ? 2131742928 : 2131742865, null)));
         }
     }
 

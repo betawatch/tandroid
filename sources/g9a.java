@@ -11,7 +11,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class g9a extends lc9 {
     public final ArrayList c = new ArrayList();
@@ -260,8 +260,8 @@ public final class g9a extends lc9 {
                     q42Var.setSubtitle(qf6.M0(2131747940, null));
                 } else if (i == 10) {
                     lvaVar.setVisibility(0);
-                    lvaVar.setText(qf6.M0(2131745275, null));
-                    q42Var.setSubtitle(qf6.M0(2131745277, null));
+                    lvaVar.setText(qf6.M0(2131745274, null));
+                    q42Var.setSubtitle(qf6.M0(2131745276, null));
                 } else if (k9aVar.G.j) {
                     lvaVar.setVisibility(8);
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
@@ -336,9 +336,9 @@ public final class g9a extends lc9 {
                 oa6Var2.setGravity(17);
                 oa6Var2.setDisablePaddingsOffsetY(true);
                 if (i == 11) {
-                    oa6Var2.setText(pl.P2(qf6.M0(2131744084, null), -1, 0, new d1a(this, (byte) 15), null));
+                    oa6Var2.setText(pl.P2(qf6.M0(2131744083, null), -1, 0, new d1a(this, (byte) 15), null));
                 } else {
-                    oa6Var2.setText(qf6.M0(2131745276, null));
+                    oa6Var2.setText(qf6.M0(2131745275, null));
                 }
                 oa6Var2.setLayoutParams(new bd9(-1, -2));
                 view = oa6Var2;

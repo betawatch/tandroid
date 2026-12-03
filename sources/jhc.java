@@ -18,7 +18,7 @@ import org.telegram.ui.Wallet.c;
 import org.telegram.ui.WallpapersListActivity;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jhc implements Runnable {
     public final /* synthetic */ byte a;
@@ -219,7 +219,7 @@ public final /* synthetic */ class jhc implements Runnable {
                             if (str5.length() > 80) {
                                 str5 = str5.substring(0, 80).concat("…");
                             }
-                            c41.b0(S).Q(R.raw.copy, 36, qf6.a0(null, null, 2131742408, str5)).j();
+                            c41.b0(S).Q(R.raw.copy, 36, qf6.a0(null, null, 2131742407, str5)).j();
                             break;
                         }
                     }

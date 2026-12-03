@@ -6,7 +6,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public abstract class xc9 {
     public yc9 a;
@@ -88,7 +88,7 @@ public abstract class xc9 {
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
             mb9 mb9Var = (mb9) arrayList.get(i);
-            mb9Var.a.o(mb9Var.b, mb9Var.c, mb9Var.d, false);
+            mb9Var.a.n(mb9Var.b, mb9Var.c, mb9Var.d, false);
         }
         arrayList.clear();
     }

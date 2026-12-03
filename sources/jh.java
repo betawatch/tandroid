@@ -27,7 +27,7 @@ import org.webrtc.MediaStreamTrack;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.RtpSender;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jh implements nd, nf9, bc9, Continuation, jw2, NativeLifecycleLock.NativePointerCallable, bdc {
     public final /* synthetic */ byte a;
@@ -338,7 +338,7 @@ public final /* synthetic */ class jh implements nd, nf9, bc9, Continuation, jw2
                     break;
                 } catch (Exception unused) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar2.getParentActivity());
-                    alertDialog$Builder.a.S = qf6.M0(2131745783, null);
+                    alertDialog$Builder.a.S = qf6.M0(2131745782, null);
                     alertDialog$Builder.a.U = qf6.M0(2131747917, "NoMailInstalled");
                     alertDialog$Builder.j(qf6.M0(2131747545, "OK"), null);
                     eVar2.showDialog(alertDialog$Builder.a);

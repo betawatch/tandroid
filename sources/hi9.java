@@ -8,7 +8,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class hi9 extends TextView {
     public final no2 a;
@@ -69,13 +69,13 @@ public final class hi9 extends TextView {
         if (oi9Var == oi9.b) {
             no2Var = new no2(R.drawable.mini_gift_sorting_date, 0);
             spannableStringBuilder.setSpan(no2Var, 0, 1, 33);
-            spannableStringBuilder.append((CharSequence) qf6.M0(2131745854, null));
+            spannableStringBuilder.append((CharSequence) qf6.M0(2131745853, null));
         } else {
             if (oi9Var != oi9.a) {
                 if (oi9Var == oi9.c) {
                     no2Var = new no2(R.drawable.mini_gift_sorting_num, 0);
                     spannableStringBuilder.setSpan(no2Var, 0, 1, 33);
-                    spannableStringBuilder.append((CharSequence) qf6.M0(2131745852, null));
+                    spannableStringBuilder.append((CharSequence) qf6.M0(2131745851, null));
                 }
                 if (no2Var2 != null) {
                     float M = pl.M(1.0f);
@@ -86,7 +86,7 @@ public final class hi9 extends TextView {
             }
             no2Var = new no2(R.drawable.mini_gift_sorting_price, 0);
             spannableStringBuilder.setSpan(no2Var, 0, 1, 33);
-            spannableStringBuilder.append((CharSequence) qf6.M0(2131745850, null));
+            spannableStringBuilder.append((CharSequence) qf6.M0(2131745849, null));
         }
         no2Var2 = no2Var;
         if (no2Var2 != null) {

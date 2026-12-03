@@ -18,7 +18,7 @@ import android.view.animation.OvershootInterpolator;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class nsb extends View {
     public int E;
@@ -273,7 +273,7 @@ public abstract class nsb extends View {
                 animator.removeAllListeners();
                 this.H.cancel();
             }
-            String M0 = qf6.M0(2131743829, null);
+            String M0 = qf6.M0(2131743828, null);
             Matcher matcher = Pattern.compile("\\*\\*.*\\*\\*").matcher(M0);
             String group = matcher.matches() ? matcher.group() : null;
             String replace = M0.replace("**", "");

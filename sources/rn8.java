@@ -36,7 +36,7 @@ import org.telegram.ui.PrivacySettingsActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rn8 implements jic {
     public final /* synthetic */ byte a;
@@ -580,7 +580,7 @@ public final /* synthetic */ class rn8 implements jic {
         r4b r4bVar = (r4b) this.b;
         ArrayList arrayList = (ArrayList) obj;
         arrayList.add(cec.k(r4bVar.O1));
-        arrayList.add(cec.v(qf6.M0(2131743851, null)));
+        arrayList.add(cec.v(qf6.M0(2131743850, null)));
         ArrayList r = c3b.v(r4bVar.a, false).r();
         if (r == null || r.isEmpty()) {
             arrayList.add(cec.p(31));
@@ -632,7 +632,7 @@ public final /* synthetic */ class rn8 implements jic {
         arrayList.add(cec.m(bs0Var));
         boolean z = v4bVar.U1;
         if (z) {
-            arrayList.add(cec.v(qf6.M0(2131743851, null)));
+            arrayList.add(cec.v(qf6.M0(2131743850, null)));
         }
         ArrayList w = c3b.v(v4bVar.a, false).w();
         if (z) {
@@ -661,7 +661,7 @@ public final /* synthetic */ class rn8 implements jic {
                 if (i < 3) {
                     arrayList.clear();
                     arrayList.add(cec.k(bs0Var));
-                    arrayList.add(cec.v(qf6.M0(2131743851, null)));
+                    arrayList.add(cec.v(qf6.M0(2131743850, null)));
                     int i5 = 0;
                     for (int i6 = 0; i6 < w.size(); i6++) {
                         TL_stars.TL_starsTopupOption tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) w.get(i6);
@@ -722,7 +722,7 @@ public final /* synthetic */ class rn8 implements jic {
     private final void j(Object obj, Object obj2) {
         w4b w4bVar = (w4b) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        arrayList.add(cec.v(qf6.M0(2131743851, null)));
+        arrayList.add(cec.v(qf6.M0(2131743850, null)));
         ArrayList w = c3b.v(w4bVar.a, false).w();
         if (w == null || w.isEmpty()) {
             arrayList.add(cec.p(31));
@@ -819,7 +819,7 @@ public final /* synthetic */ class rn8 implements jic {
                     boolean isEmpty = TextUtils.isEmpty(so8Var.x);
                     if (isEmpty) {
                         if (!arrayList4.isEmpty()) {
-                            arrayList3.add(cec.s(qf6.M0(2131745435, null)));
+                            arrayList3.add(cec.s(qf6.M0(2131745434, null)));
                         }
                         int size = arrayList4.size();
                         int i3 = 0;
@@ -832,7 +832,7 @@ public final /* synthetic */ class rn8 implements jic {
                         }
                     } else {
                         if (!arrayList5.isEmpty()) {
-                            arrayList3.add(cec.s(qf6.M0(2131745436, null)));
+                            arrayList3.add(cec.s(qf6.M0(2131745435, null)));
                         }
                         int size2 = arrayList5.size();
                         int i4 = 0;
@@ -1217,7 +1217,7 @@ public final /* synthetic */ class rn8 implements jic {
                             i20++;
                             TL_stars.SavedStarGift savedStarGift2 = (TL_stars.SavedStarGift) obj9;
                             char c2 = c;
-                            if (xi9Var.X1.contains(Long.valueOf(savedStarGift2.gift.id)) || gy7.n(savedStarGift2.gift)) {
+                            if (xi9Var.X1.contains(Long.valueOf(savedStarGift2.gift.id)) || gy7.o(savedStarGift2.gift)) {
                                 c = c2;
                             } else {
                                 boolean z3 = savedStarGift2.can_craft_at <= currentTime;

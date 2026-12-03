@@ -41,7 +41,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class c3b {
     public static volatile c3b[][] S = (c3b[][]) Array.newInstance((Class<?>) c3b.class, 2, 4);
@@ -127,10 +127,10 @@ public final class c3b {
 
     public static void d0(Context context, stb stbVar) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
-        String M0 = qf6.M0(2131744701, null);
+        String M0 = qf6.M0(2131744700, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
-        qdVar.U = qf6.M0(2131744702, null);
+        qdVar.U = qf6.M0(2131744701, null);
         a10.u(null, 2131747545, alertDialog$Builder, null);
     }
 
@@ -742,11 +742,11 @@ public final class c3b {
                             iArr = null;
                         } else {
                             iArr = null;
-                            M0 = qf6.M0(2131744756, null);
+                            M0 = qf6.M0(2131744755, null);
                         }
                         textView2.setText(tx3.m(M0, textView2.getPaint().getFontMetricsInt(), false, iArr, 0));
                     } else {
-                        textView2.setText(tx3.m(webDocument != null ? str4 : qf6.M0(2131744763, null), textView2.getPaint().getFontMetricsInt(), false, null, 0));
+                        textView2.setText(tx3.m(webDocument != null ? str4 : qf6.M0(2131744762, null), textView2.getPaint().getFontMetricsInt(), false, null, 0));
                     }
                     es7.i(textView2);
                     textView2.setGravity(17);
@@ -815,7 +815,7 @@ public final class c3b {
                                     str3 = z3 ? "StarsConfirmPurchaseMediaBotOne2" : "StarsConfirmPurchaseMediaOne2";
                                     int i17 = (int) j5;
                                     if (i16 == r2) {
-                                        G4 = qf6.M0(2131744772, null);
+                                        G4 = qf6.M0(2131744771, null);
                                         c2 = 0;
                                     } else {
                                         c2 = 0;
@@ -829,7 +829,7 @@ public final class c3b {
                                     str3 = z3 ? "StarsConfirmPurchaseMediaBotOne2" : "StarsConfirmPurchaseMediaOne2";
                                     int i18 = (int) j5;
                                     if (i3 == r2) {
-                                        G3 = qf6.M0(2131744771, null);
+                                        G3 = qf6.M0(2131744770, null);
                                         c = 0;
                                     } else {
                                         c = 0;
@@ -843,13 +843,13 @@ public final class c3b {
                                     String str5 = z3 ? "StarsConfirmPurchaseMediaBotTwo2" : "StarsConfirmPurchaseMediaTwo2";
                                     int i19 = (int) j5;
                                     if (i16 == r2) {
-                                        G = qf6.M0(2131744772, null);
+                                        G = qf6.M0(2131744771, null);
                                         i4 = 0;
                                     } else {
                                         i4 = 0;
                                         G = qf6.G(i16, "StarsConfirmPurchaseMedia_Photos", new Object[0]);
                                     }
-                                    String M03 = i3 == r2 ? qf6.M0(2131744771, null) : qf6.G(i3, "StarsConfirmPurchaseMedia_Videos", new Object[i4]);
+                                    String M03 = i3 == r2 ? qf6.M0(2131744770, null) : qf6.G(i3, "StarsConfirmPurchaseMedia_Videos", new Object[i4]);
                                     Object[] objArr3 = new Object[3];
                                     objArr3[i4] = G;
                                     objArr3[r2] = M03;
@@ -898,7 +898,7 @@ public final class c3b {
                     uub.X(oa6Var, wtb.z6, F);
                     uub.G(oa6Var, wtb.Xc, F);
                     oa6Var.setTextSize(r2, 14.0f);
-                    oa6Var.setText(pl.P2(qf6.M0(i <= 0 ? 2131744760 : 2131744767, null), -1, 0, new zg1(context2, (byte) 20), null));
+                    oa6Var.setText(pl.P2(qf6.M0(i <= 0 ? 2131744759 : 2131744766, null), -1, 0, new zg1(context2, (byte) 20), null));
                     oa6Var.setGravity(17);
                     i11.addView(oa6Var, sye.k(0.0f, 12.0f, 0.0f, 2.0f, -1, -2));
                     ly0 ly0Var2 = ly0Var;
@@ -1018,7 +1018,7 @@ public final class c3b {
             uub.X(oa6Var2, wtb.z6, F);
             uub.G(oa6Var2, wtb.Xc, F);
             oa6Var2.setTextSize(r2, 14.0f);
-            oa6Var2.setText(pl.P2(qf6.M0(i <= 0 ? 2131744760 : 2131744767, null), -1, 0, new zg1(context2, (byte) 20), null));
+            oa6Var2.setText(pl.P2(qf6.M0(i <= 0 ? 2131744759 : 2131744766, null), -1, 0, new zg1(context2, (byte) 20), null));
             oa6Var2.setGravity(17);
             i11.addView(oa6Var2, sye.k(0.0f, 12.0f, 0.0f, 2.0f, -1, -2));
             ly0 ly0Var22 = ly0Var;
@@ -1152,7 +1152,7 @@ public final class c3b {
                                     }
                                 }
                                 qicVar3.a(Boolean.FALSE);
-                                Y.Q(R.raw.error, 36, qf6.a0(null, null, 2131743517, tL_error2 != null ? tL_error2.text : "FAILED_SEND_STARS")).j();
+                                Y.Q(R.raw.error, 36, qf6.a0(null, null, 2131743516, tL_error2 != null ? tL_error2.text : "FAILED_SEND_STARS")).j();
                                 if (u87Var3 != null) {
                                     TLRPC.TL_messages_getExtendedMedia tL_messages_getExtendedMedia = new TLRPC.TL_messages_getExtendedMedia();
                                     tL_messages_getExtendedMedia.peer = ah7.s1(c3bVar2.a).j1(j7);
@@ -1166,7 +1166,7 @@ public final class c3b {
                             Utilities.d.b(new y1b(c3bVar2, (TLRPC.TL_payments_paymentResult) tLObject2, b));
                             if (u87Var4 != null && (message2 = u87Var4.k) != null && (message2.media instanceof TLRPC.TL_messageMediaPaidMedia)) {
                                 Drawable e = a10.e(context3, R.drawable.star_small_inner);
-                                String M02 = qf6.M0(2131744729, null);
+                                String M02 = qf6.M0(2131744728, null);
                                 SpannableStringBuilder U2 = pl.U2(qf6.G((int) j6, "StarsMediaPurchaseCompletedInfo", str6));
                                 Y.getClass();
                                 r31 r31Var = new r31(Y.X(), Y.c);
@@ -1177,7 +1177,7 @@ public final class c3b {
                             } else {
                                 if (i5 <= 0) {
                                     z = true;
-                                    Y.I(R.raw.stars_send, qf6.M0(2131744693, null), pl.U2(qf6.G((int) j6, "StarsPurchaseCompletedInfo", str7, str6))).j();
+                                    Y.I(R.raw.stars_send, qf6.M0(2131744692, null), pl.U2(qf6.G((int) j6, "StarsPurchaseCompletedInfo", str7, str6))).j();
                                     launchActivity = LaunchActivity.H1;
                                     if (launchActivity != null && (w56Var = launchActivity.w0) != null) {
                                         w56Var.c(z);
@@ -1194,7 +1194,7 @@ public final class c3b {
                                     }
                                     return;
                                 }
-                                Y.I(R.raw.stars_send, qf6.M0(2131744795, null), pl.U2(qf6.G((int) j6, "StarsBotSubscriptionCompletedInfo", str7, str6))).j();
+                                Y.I(R.raw.stars_send, qf6.M0(2131744794, null), pl.U2(qf6.G((int) j6, "StarsBotSubscriptionCompletedInfo", str7, str6))).j();
                             }
                             z = true;
                             launchActivity = LaunchActivity.H1;
@@ -1811,7 +1811,7 @@ public final class c3b {
                                                 jicVar5.a(Boolean.FALSE, null);
                                                 Object[] objArr = new Object[i3];
                                                 objArr[0] = tL_error4 != null ? tL_error4.text : "FAILED_SEND_STARS";
-                                                Y.Q(R.raw.error, 36, qf6.a0(null, null, 2131743517, objArr)).j();
+                                                Y.Q(R.raw.error, 36, qf6.a0(null, null, 2131743516, objArr)).j();
                                                 return;
                                             }
                                             Utilities.d.b(new y1b(c3bVar4, (TLRPC.TL_payments_paymentResult) tLObject8, (byte) 3));
@@ -1954,7 +1954,7 @@ public final class c3b {
                                 }
                             }
                             jicVar3.a(Boolean.FALSE, null);
-                            Y.Q(R.raw.error, 36, qf6.a0(null, null, 2131743517, tL_error2 != null ? tL_error2.text : "FAILED_SEND_STARS")).j();
+                            Y.Q(R.raw.error, 36, qf6.a0(null, null, 2131743516, tL_error2 != null ? tL_error2.text : "FAILED_SEND_STARS")).j();
                             return;
                         }
                         Utilities.d.b(new y1b(c3bVar2, (TLRPC.TL_payments_paymentResult) tLObject2, (byte) 4));
@@ -2148,7 +2148,7 @@ public final class c3b {
                                                 }
                                             }
                                             aaaVar5.a(Boolean.FALSE, null);
-                                            Y.Q(R.raw.error, 36, qf6.a0(null, null, 2131743517, tL_error4 != null ? tL_error4.text : "FAILED_SEND_STARS")).j();
+                                            Y.Q(R.raw.error, 36, qf6.a0(null, null, 2131743516, tL_error4 != null ? tL_error4.text : "FAILED_SEND_STARS")).j();
                                             return;
                                         }
                                         Utilities.d.b(new y1b(c3bVar4, (TLRPC.TL_payments_paymentResult) tLObject4, (byte) 2));
@@ -2194,7 +2194,7 @@ public final class c3b {
                                                     }
                                                     c41 b0 = c41.b0(Q);
                                                     TLRPC.Document document = starGift5.sticker;
-                                                    String M0 = qf6.M0(2131744750, null);
+                                                    String M0 = qf6.M0(2131744749, null);
                                                     if (spannableStringBuilder == null) {
                                                         Object[] objArr = new Object[1];
                                                         objArr[r10] = str4;
@@ -2212,7 +2212,7 @@ public final class c3b {
                                         } else if ((Q instanceof cw1) && ((cw1) Q).a() == j8) {
                                             c41 b02 = c41.b0(Q);
                                             TLRPC.Document document2 = starGift5.sticker;
-                                            String M02 = qf6.M0(2131744750, null);
+                                            String M02 = qf6.M0(2131744749, null);
                                             if (spannableStringBuilder == null) {
                                                 spannableStringBuilder = pl.U2(qf6.G((int) j7, "StarsGiftCompletedText", new Object[0]));
                                             }
@@ -2253,7 +2253,7 @@ public final class c3b {
         if (S2 == null) {
             return;
         }
-        u31 K = c41.b0(S2).K(R.raw.stars_topup, qf6.M0(2131744605, null), qf6.M0(2131744604, null), new hya((byte) 2));
+        u31 K = c41.b0(S2).K(R.raw.stars_topup, qf6.M0(2131744604, null), qf6.M0(2131744603, null), new hya((byte) 2));
         K.j = 5000;
         K.k(true);
     }
@@ -2338,7 +2338,7 @@ public final class c3b {
             textView.setTextSize(1, 20.0f);
             textView.setTypeface(pl.o());
             int i4 = wtb.j5;
-            op8.x(textView, i4, F, null, 2131744653);
+            op8.x(textView, i4, F, null, 2131744652);
             textView.setGravity(17);
             TextView m = op8.m(i2, textView, sye.t(-2, -2, 1, 0, 8, 0, 0), context2);
             m.setTextSize(1, 14.0f);
@@ -2362,10 +2362,10 @@ public final class c3b {
                 i2.addView(textView2, sye.t(-2, -2, 1, 0, 6, 0, 22));
             }
             b61 b61Var = new b61(F, context2, true);
-            b61Var.i(qf6.M0(2131744662, null), false, true);
+            b61Var.i(qf6.M0(2131744661, null), false, true);
             i2.addView(b61Var, sye.o(-1, 48));
             oa6 oa6Var = new oa6(context2, F);
-            oa6Var.setText(pl.P2(qf6.M0(2131744661, null), -1, 0, new zg1(context2, (byte) 19), null));
+            oa6Var.setText(pl.P2(qf6.M0(2131744660, null), -1, 0, new zg1(context2, (byte) 19), null));
             oa6Var.setGravity(17);
             oa6Var.setTextSize(1, 13.0f);
             uub.X(oa6Var, wtb.B6, F);

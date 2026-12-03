@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gv0 implements qic {
     public final /* synthetic */ byte a;
@@ -112,14 +112,14 @@ public final /* synthetic */ class gv0 implements qic {
                 }
                 if (user == null) {
                     L.b(R.drawable.menu_invit_telegram, qf6.M0(2131748853, null), new jm1(cw1Var2, str5, (byte) 6), false);
-                    L.b(R.drawable.msg_calls_regular, qf6.M0(2131743158, null), new jm1(cw1Var2, str5, (byte) 7), false);
+                    L.b(R.drawable.msg_calls_regular, qf6.M0(2131743157, null), new jm1(cw1Var2, str5, (byte) 7), false);
                     L.b(R.drawable.msg_copy, qf6.M0(2131751717, null), new jm1(cw1Var2, str5, (byte) 8), false);
                     L.k();
                     L.p(13, -1, qf6.M0(2131747547, null));
                 } else {
-                    L.b(R.drawable.msg_discussion, qf6.M0(2131745314, null), new lo1(cw1Var2, user, objArr2 == true ? 1 : 0), false);
+                    L.b(R.drawable.msg_discussion, qf6.M0(2131745313, null), new lo1(cw1Var2, user, objArr2 == true ? 1 : 0), false);
                     if (!mhc.D(user)) {
-                        String M0 = qf6.M0(2131743157, null);
+                        String M0 = qf6.M0(2131743156, null);
                         final Object[] objArr5 = objArr == true ? 1 : 0;
                         L.b(R.drawable.msg_calls, M0, new Runnable() { // from class: io1
                             @Override // java.lang.Runnable
@@ -139,7 +139,7 @@ public final /* synthetic */ class gv0 implements qic {
                             }
                         }, false);
                         final byte b3 = 1;
-                        L.b(R.drawable.msg_videocall, qf6.M0(2131743247, null), new Runnable() { // from class: io1
+                        L.b(R.drawable.msg_videocall, qf6.M0(2131743246, null), new Runnable() { // from class: io1
                             @Override // java.lang.Runnable
                             public final void run() {
                                 byte b32 = b3;
@@ -157,10 +157,10 @@ public final /* synthetic */ class gv0 implements qic {
                             }
                         }, false);
                     }
-                    L.b(R.drawable.msg_calls_regular, qf6.M0(2131743158, null), new jm1(cw1Var2, str5, (byte) 4), false);
+                    L.b(R.drawable.msg_calls_regular, qf6.M0(2131743157, null), new jm1(cw1Var2, str5, (byte) 4), false);
                     L.b(R.drawable.msg_copy, qf6.M0(2131751717, null), new jm1(cw1Var2, str5, (byte) 5), false);
                     L.k();
-                    L.n(user, qf6.M0(2131743182, null), new sv0(cw1Var2, wz9Var, user, (byte) 29));
+                    L.n(user, qf6.M0(2131743181, null), new sv0(cw1Var2, wz9Var, user, (byte) 29));
                 }
                 wz9Var.e(L);
                 if (characterStyle instanceof iec) {

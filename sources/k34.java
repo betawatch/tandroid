@@ -21,7 +21,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class k34 extends FrameLayout implements ptb, as7 {
     public Paint E;
@@ -98,7 +98,7 @@ public final class k34 extends FrameLayout implements ptb, as7 {
         this.n = textView3;
         textView3.setTextSize(1, 14.0f);
         textView3.setTypeface(pl.o());
-        textView3.setText(qf6.M0(2131744496, null));
+        textView3.setText(qf6.M0(2131744495, null));
         uub.X(textView3, wtb.Ii, stbVar);
         textView3.setBackground(otb.d(0, s44Var.x(i3) & 452984831, 16.0f));
         textView3.setPadding(pl.M(12.0f), 0, pl.M(12.0f), 0);
@@ -109,7 +109,7 @@ public final class k34 extends FrameLayout implements ptb, as7 {
         up8 up8Var = new up8(pl.M(16.0f), stbVar, context, false);
         this.r = up8Var;
         up8Var.setIcon(R.raw.unlock_icon);
-        up8Var.b(qf6.M0(2131743515, null), new j34(this, (byte) 4), false);
+        up8Var.b(qf6.M0(2131743514, null), new j34(this, (byte) 4), false);
         try {
             ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) up8Var.getIconView().getLayoutParams();
             marginLayoutParams.leftMargin = pl.M(1.0f);

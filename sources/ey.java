@@ -28,7 +28,7 @@ import java.util.Map;
 import java.util.zip.Deflater;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final class ey implements iq6, cf9 {
     public final /* synthetic */ byte a;
@@ -179,11 +179,7 @@ public final class ey implements iq6, cf9 {
         }
     }
 
-    public final float e() {
-        return ((otc) this.d).d.getTextSize();
-    }
-
-    public final void f() {
+    public final void e() {
         switch (this.a) {
             case 6:
                 this.b = false;
@@ -194,7 +190,7 @@ public final class ey implements iq6, cf9 {
         }
     }
 
-    public final void g() {
+    public final void f() {
         fz9 fz9Var = (fz9) this.c;
         i76 m = fz9Var.m();
         if (m.b != x66.b) {
@@ -223,9 +219,9 @@ public final class ey implements iq6, cf9 {
         this.b = true;
     }
 
-    public final void h(Bundle bundle) {
+    public final void g(Bundle bundle) {
         if (!this.b) {
-            g();
+            f();
         }
         i76 m = ((fz9) this.c).m();
         if (m.b.compareTo(x66.d) >= 0) {
@@ -242,7 +238,7 @@ public final class ey implements iq6, cf9 {
         }
     }
 
-    public final void i(Bundle bundle) {
+    public final void h(Bundle bundle) {
         bp bpVar = (bp) this.d;
         Bundle bundle2 = new Bundle();
         Bundle bundle3 = (Bundle) bpVar.a;
@@ -262,7 +258,7 @@ public final class ey implements iq6, cf9 {
         bundle.putBundle("androidx.lifecycle.BundlableSavedStateRegistry.key", bundle2);
     }
 
-    public final void j(CharSequence charSequence, boolean z) {
+    public final void i(CharSequence charSequence, boolean z) {
         nm4 nm4Var = (nm4) this.c;
         boolean isEmpty = TextUtils.isEmpty(charSequence);
         boolean z2 = !isEmpty;
@@ -278,11 +274,11 @@ public final class ey implements iq6, cf9 {
         nm4Var.invalidateSelf();
     }
 
-    public final synchronized zb6 k() {
+    public final synchronized zb6 j() {
         return (zb6) this.c;
     }
 
-    public final byte[] l() {
+    public final byte[] k() {
         yjd yjdVar;
         xv7 xv7Var;
         cwd cwdVar;

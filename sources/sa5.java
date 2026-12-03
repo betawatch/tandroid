@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class sa5 implements Runnable {
     public final /* synthetic */ fd5 a;
@@ -29,7 +29,7 @@ public final class sa5 implements Runnable {
                 mc5Var.l(pl.k0(Math.abs(currentTime)), false);
                 if (currentTime < 0 && uraVar.getTag() == null) {
                     uraVar.setTag(1);
-                    uraVar.l(qf6.M0(2131743077, null), false);
+                    uraVar.l(qf6.M0(2131743076, null), false);
                 }
             }
             fd5Var.L1.l(qf6.W(3, i, true), false);

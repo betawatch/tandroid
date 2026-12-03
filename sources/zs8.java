@@ -11,7 +11,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Components.Switch;
 import org.telegram.ui.PrivacySettingsActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class zs8 extends lc9 {
     public final Context c;
@@ -299,7 +299,7 @@ public final class zs8 extends lc9 {
             osbVar.setBetterLayout(true);
             i2 = this.d.webSessionsRow;
             if (i == i2) {
-                osbVar.b(qf6.M0(2131742453, "WebSessionsTitle"), false);
+                osbVar.b(qf6.M0(2131742452, "WebSessionsTitle"), false);
             } else {
                 i3 = this.d.phoneNumberRow;
                 PrivacySettingsActivity privacySettingsActivity = this.d;
@@ -454,7 +454,7 @@ public final class zs8 extends lc9 {
                                                                 i18 = this.d.musicRow;
                                                                 osbVar.c(z02, M02, false, i18 != -1);
                                                             } else if (i == privacySettingsActivity11.H) {
-                                                                osbVar.b(qf6.M0(2131743874, "TelegramPassport"), true);
+                                                                osbVar.b(qf6.M0(2131743873, "TelegramPassport"), true);
                                                             } else {
                                                                 i14 = privacySettingsActivity11.deleteAccountRow;
                                                                 PrivacySettingsActivity privacySettingsActivity12 = this.d;
@@ -485,7 +485,7 @@ public final class zs8 extends lc9 {
                                                                             } else {
                                                                                 i17 = this.d.contactsDeleteRow;
                                                                                 if (i == i17) {
-                                                                                    osbVar.b(qf6.M0(2131743933, "SyncContactsDelete"), true);
+                                                                                    osbVar.b(qf6.M0(2131743932, "SyncContactsDelete"), true);
                                                                                 }
                                                                             }
                                                                         }
@@ -528,11 +528,11 @@ public final class zs8 extends lc9 {
                 return;
             }
             if (i == privacySettingsActivity14.w) {
-                grbVar.setText(qf6.M0(2131745265, "SessionsSettingsInfo"));
+                grbVar.setText(qf6.M0(2131745264, "SessionsSettingsInfo"));
                 return;
             }
             if (i == privacySettingsActivity14.O) {
-                grbVar.setText(qf6.M0(2131745396, "SecretWebPageInfo"));
+                grbVar.setText(qf6.M0(2131745395, "SecretWebPageInfo"));
                 return;
             }
             if (i == privacySettingsActivity14.J) {
@@ -543,7 +543,7 @@ public final class zs8 extends lc9 {
                 grbVar.setText(qf6.M0(2131746532, null));
                 return;
             } else if (i == privacySettingsActivity14.M) {
-                grbVar.setText(qf6.M0(2131744047, "SuggestContactsInfo"));
+                grbVar.setText(qf6.M0(2131744046, "SuggestContactsInfo"));
                 return;
             } else {
                 if (i == privacySettingsActivity14.y) {
@@ -561,7 +561,7 @@ public final class zs8 extends lc9 {
                 return;
             }
             if (i == 0) {
-                hj5Var.setText(qf6.M0(2131745395, "SecurityTitle"));
+                hj5Var.setText(qf6.M0(2131745394, "SecurityTitle"));
                 return;
             }
             if (i == privacySettingsActivity15.E) {
@@ -569,7 +569,7 @@ public final class zs8 extends lc9 {
                 return;
             }
             if (i == privacySettingsActivity15.N) {
-                hj5Var.setText(qf6.M0(2131745408, "SecretChat"));
+                hj5Var.setText(qf6.M0(2131745407, "SecretChat"));
                 return;
             }
             if (i == privacySettingsActivity15.G) {
@@ -590,17 +590,17 @@ public final class zs8 extends lc9 {
             uqb uqbVar = (uqb) pd9Var.a;
             i20 = this.d.secretWebpageRow;
             if (i == i20) {
-                uqbVar.f(qf6.M0(2131745397, "SecretWebPage"), this.d.getMessagesController().B2 == 1, false);
+                uqbVar.f(qf6.M0(2131745396, "SecretWebPage"), this.d.getMessagesController().B2 == 1, false);
                 return;
             }
             i21 = this.d.contactsSyncRow;
             if (i == i21) {
-                uqbVar.f(qf6.M0(2131743935, "SyncContacts"), this.d.U, true);
+                uqbVar.f(qf6.M0(2131743934, "SyncContacts"), this.d.U, true);
                 return;
             }
             i22 = this.d.contactsSuggestRow;
             if (i == i22) {
-                uqbVar.f(qf6.M0(2131744049, "SuggestContacts"), this.d.W, false);
+                uqbVar.f(qf6.M0(2131744048, "SuggestContacts"), this.d.W, false);
                 return;
             }
             i23 = this.d.newChatsRow;
@@ -639,7 +639,7 @@ public final class zs8 extends lc9 {
                         str6 = String.format(qf6.D0().y, "%d", Integer.valueOf(this.d.getMessagesController().a));
                     }
                     this.d.getMessagesController().a = this.d.b0.i0();
-                    qqbVar.u(qf6.M0(2131745264, null), str6, true, R.drawable.msg2_devices, false);
+                    qqbVar.u(qf6.M0(2131745263, null), str6, true, R.drawable.msg2_devices, false);
                 } else {
                     i25 = privacySettingsActivity16.emailLoginRow;
                     PrivacySettingsActivity privacySettingsActivity17 = this.d;
@@ -713,7 +713,7 @@ public final class zs8 extends lc9 {
                                 i30 = i37;
                                 str4 = str3;
                             }
-                            qqbVar.u(qf6.M0(2131743577, null), str4, true, i30, true);
+                            qqbVar.u(qf6.M0(2131743576, null), str4, true, i30, true);
                         } else {
                             i27 = privacySettingsActivity18.passkeysRow;
                             PrivacySettingsActivity privacySettingsActivity19 = this.d;

@@ -10,7 +10,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public class e07 implements n67 {
     public final /* synthetic */ byte a;
@@ -286,12 +286,8 @@ public class e07 implements n67 {
         }
     }
 
-    public final void n(int i, int i2, boolean z) {
-        o(i, i2, z, false);
-    }
-
     /* JADX WARN: Multi-variable type inference failed */
-    public final void o(int i, int i2, boolean z, boolean z2) {
+    public final void n(int i, int i2, boolean z, boolean z2) {
         sc9 sc9Var;
         long j;
         HashMap hashMap = (HashMap) this.w;
@@ -309,7 +305,7 @@ public class e07 implements n67 {
                     itemAnimator.b.add(mb9Var);
                     return;
                 }
-                o(i, i2, z, false);
+                n(i, i2, z, false);
             } else if (mc9Var.getItemAnimator().k()) {
                 return;
             }
@@ -394,7 +390,7 @@ public class e07 implements n67 {
         mc9Var.addOnLayoutChangeListener(new nb9(this, sc9Var2, arrayList, z3, ob9Var));
     }
 
-    public void p(int i) {
+    public void o(int i) {
         this.b = i;
     }
 

@@ -22,7 +22,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class k91 extends e implements as7 {
     public long E;
@@ -252,7 +252,7 @@ public final class k91 extends e implements as7 {
             M0 = qf6.G(abs, "Days", new Object[0]);
             this.I.c(true, 1.0f);
         } else if (z3) {
-            M0 = qf6.M0(2131745373, null);
+            M0 = qf6.M0(2131745372, null);
             this.I.c(true, 1.0f);
         } else {
             M0 = qf6.M0(2131752615, null);
@@ -416,7 +416,7 @@ public final class k91 extends e implements as7 {
                                     gk5Var.setPadding(pl.M(8.0f), 0, pl.M(8.0f), 0);
                                     k91Var2.P.l(k91Var2.getBaseSimpleGlass().c);
                                     k91Var2.a.addView(k91Var2.P, sye.e(-1, es7.f2, 55));
-                                    k91Var2.P.u(qf6.M0(2131745372, null));
+                                    k91Var2.P.u(qf6.M0(2131745371, null));
                                 }
                                 k91Var2.P.y(k91Var2.c0, true);
                                 break;
@@ -424,7 +424,7 @@ public final class k91 extends e implements as7 {
                     }
                 }
             });
-            this.h.setText(qf6.M0(2131745373, null));
+            this.h.setText(qf6.M0(2131745372, null));
             this.c0.addView(this.h, sye.e(-2, 38, 17));
             TextView textView2 = new TextView(context);
             this.n = textView2;
@@ -468,7 +468,7 @@ public final class k91 extends e implements as7 {
                                     gk5Var.setPadding(pl.M(8.0f), 0, pl.M(8.0f), 0);
                                     k91Var2.P.l(k91Var2.getBaseSimpleGlass().c);
                                     k91Var2.a.addView(k91Var2.P, sye.e(-1, es7.f2, 55));
-                                    k91Var2.P.u(qf6.M0(2131745372, null));
+                                    k91Var2.P.u(qf6.M0(2131745371, null));
                                 }
                                 k91Var2.P.y(k91Var2.c0, true);
                                 break;

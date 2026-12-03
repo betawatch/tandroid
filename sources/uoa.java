@@ -70,7 +70,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
     public static final int[] v2 = {0, 1, 2, 4};
@@ -501,8 +501,8 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
             r7 K = a.M().K(new zma(r12));
             r12.q0 = K;
             oma omaVar2 = r12.M0;
-            K.setSearchFieldHint(qf6.L0((omaVar2 != null && omaVar2.a() && r12.getSelectedTab() == 11) ? 2131745581 : 2131745549));
-            K.setContentDescription(qf6.M0(2131745549, "Search"));
+            K.setSearchFieldHint(qf6.L0((omaVar2 != null && omaVar2.a() && r12.getSelectedTab() == 11) ? 2131745580 : 2131745548));
+            K.setContentDescription(qf6.M0(2131745548, "Search"));
             if (r12.I != null) {
                 ((ira) K).Y(false, false);
             } else {
@@ -578,7 +578,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
             r7 G = r12.G(context2, es7.n1, R.drawable.msg_pin, qf6.L0(2131746959));
             r12.y0 = G;
             G.setVisibility(8);
-            r7 G2 = r12.G(context2, es7.o1, R.drawable.msg_unpin, qf6.L0(2131743483));
+            r7 G2 = r12.G(context2, es7.o1, R.drawable.msg_unpin, qf6.L0(2131743482));
             r12.z0 = G2;
             G2.setVisibility(8);
             r12.J1();
@@ -629,7 +629,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
         if (o0) {
             r12.a0 = new rla(r12, context2, eVar2, r12.m1);
         } else if ((eVar2 instanceof ProfileActivity) && (braVar = r12.I) != null) {
-            era B = braVar.B(1592593678, qf6.L0(2131745659), null, null);
+            era B = braVar.B(1592593678, qf6.L0(2131745658), null, null);
             r12.P1 = B;
             B.a(true, false);
             B.c(false, false);
@@ -637,7 +637,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
         if ((r12.y1 instanceof ProfileActivity) && r12.t0 == null && r12.P1 == null && r12.H != null) {
             TextView textView = new TextView(context2);
             r12.t0 = textView;
-            textView.setText(qf6.L0(2131745659).toUpperCase());
+            textView.setText(qf6.L0(2131745658).toUpperCase());
             textView.setTypeface(pl.o());
             int i23 = wtb.Fi;
             uub.X(textView, i23, stbVar2);
@@ -767,7 +767,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
             r12.n0[i28].w.e(true, false);
             r12.n0[i28].w.d.setText(qf6.M0(2131747885, "NoResult"));
             r12.n0[i28].w.f.setVisibility(8);
-            r12.n0[i28].w.e.setText(qf6.L0(2131745520));
+            r12.n0[i28].w.e.setText(qf6.L0(2131745519));
             r12.n0[i28].w.f.setVisibility(8);
             pna pnaVar10 = r12.n0[i28];
             pnaVar10.w.addView(pnaVar10.s, sye.d(-1, -1.0f, es7.D1, 12.0f, 60.0f, 12.0f, 12.0f));
@@ -1062,7 +1062,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
         Context context = pnaVar.getContext();
         sw8 sw8Var = new sw8(context, (byte) 7);
         TextView textView = new TextView(context);
-        en4.u(14.0f, 2131745121, 1, textView, null);
+        en4.u(14.0f, 2131745120, 1, textView, null);
         textView.setMaxLines(3);
         int i3 = wtb.gg;
         uub.X(textView, i3, null);
@@ -1739,7 +1739,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
         long j = this.m1;
         if (contains) {
             getStoriesController().b(rbbVar.a, j, storyItem);
-            a0 = qf6.a0(null, null, 2131744372, rbbVar.b);
+            a0 = qf6.a0(null, null, 2131744371, rbbVar.b);
         } else {
             xbb storiesController = getStoriesController();
             int i = rbbVar.a;
@@ -1747,7 +1747,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
             ArrayList arrayList = new ArrayList(1);
             arrayList.add(storyItem);
             storiesController.e0(i, j, arrayList);
-            a0 = qf6.a0(null, null, 2131744132, rbbVar.b);
+            a0 = qf6.a0(null, null, 2131744131, rbbVar.b);
         }
         c41.b0(this.y1).Q(R.raw.contact_check, 36, pl.U2(a0)).j();
         dy5Var.v();
@@ -2310,7 +2310,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
                 bf0Var.setVisibility((x0 || v0() || o0()) ? 8 : 0);
                 if (x0) {
                     b61Var.setVisibility(0);
-                    b61Var.h(qf6.M0(2131744446, null), false);
+                    b61Var.h(qf6.M0(2131744445, null), false);
                     i2 = 8;
                 } else if (v0()) {
                     i2 = 8;
@@ -2323,8 +2323,8 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
                 }
                 lva lvaVar = lmaVar.d;
                 if (x0) {
-                    lvaVar.setText(qf6.M0(2131744424, null));
-                    lmaVar.e.setText(qf6.M0(2131744425, null));
+                    lvaVar.setText(qf6.M0(2131744423, null));
+                    lmaVar.e.setText(qf6.M0(2131744424, null));
                 } else {
                     lvaVar.setText(qf6.M0(!u0() ? w0() ? 2131747894 : 2131747865 : 2131747922, null));
                     lmaVar.e.setText(w0() ? qf6.M0(2131747866, null) : "");
@@ -2352,7 +2352,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
                     pnaVar11.w.b.setVisibility(0);
                     pnaVarArr2[z ? 1 : 0].w.setStickerType(1);
                     pnaVarArr2[z ? 1 : 0].w.d.setText(qf6.M0(2131747885, null));
-                    pnaVarArr2[z ? 1 : 0].w.e.setText(qf6.M0(2131745520, null));
+                    pnaVarArr2[z ? 1 : 0].w.e.setText(qf6.M0(2131745519, null));
                     i2 = 8;
                     pnaVarArr2[z ? 1 : 0].w.f.setVisibility(8);
                 }
@@ -2426,7 +2426,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
         ArrayList arrayList = new ArrayList(1);
         arrayList.add(storyItem);
         storiesController.e0(i, this.m1, arrayList);
-        c41.b0(this.y1).K(R.raw.chats_archived, pl.U2(qf6.G(1, "StoryRemovedFromAlbumTitle", str)), qf6.M0(2131743524, null), q49Var).j();
+        c41.b0(this.y1).K(R.raw.chats_archived, pl.U2(qf6.G(1, "StoryRemovedFromAlbumTitle", str)), qf6.M0(2131743523, null), q49Var).j();
     }
 
     public final void F1(a8 a8Var, a8 a8Var2, Runnable runnable) {
@@ -2858,10 +2858,10 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
         byte b5 = 1;
         if (x0(i) && h && (z1 = z1(i)) != null) {
             int i2 = z1.b;
-            snaVar.X(R.drawable.menu_add_stories, new zka(this, i2, b4), qf6.M0(2131744439, null), false, true);
+            snaVar.X(R.drawable.menu_add_stories, new zka(this, i2, b4), qf6.M0(2131744438, null), false, true);
             h(snaVar, eVar, this.m1, i2);
-            snaVar.X(R.drawable.tabs_reorder, new zka(this, i2, b3), qf6.M0(2131744431, null), false, true);
-            snaVar.X(R.drawable.msg_delete, new zka(this, i2, b2), qf6.M0(2131744437, null), true, true);
+            snaVar.X(R.drawable.tabs_reorder, new zka(this, i2, b3), qf6.M0(2131744430, null), false, true);
+            snaVar.X(R.drawable.msg_delete, new zka(this, i2, b2), qf6.M0(2131744436, null), true, true);
             snaVar.I();
             i(snaVar);
             return true;
@@ -2940,7 +2940,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
         }
         if (i != 13 || X1 == null || !X1.bot || !X1.bot_has_main_app || !X1.bot_can_edit || (rlaVar = this.a0) == null) {
             if (i == 11) {
-                snaVar.X(R.drawable.msg_discussion, new vka(this, (byte) 7), qf6.M0(2131745577, null), false, true);
+                snaVar.X(R.drawable.msg_discussion, new vka(this, (byte) 7), qf6.M0(2131745576, null), false, true);
                 snaVar.I();
                 snaVar.X(R.drawable.msg_home, new vka(this, b8), qf6.M0(2131754383, null), false, true);
                 snaVar.X(R.drawable.msg_delete, new vka(this, (byte) 9), qf6.M0(2131751547, null), false, true);
@@ -2949,7 +2949,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
             if ((i == 8 || x0(i)) && h) {
                 r15 = 1;
                 snaVar2 = snaVar;
-                snaVar2.X(R.drawable.menu_album_add, new vka(this, b5), qf6.M0(2131744448, null), false, true);
+                snaVar2.X(R.drawable.menu_album_add, new vka(this, b5), qf6.M0(2131744447, null), false, true);
                 snaVar2.I();
             } else {
                 snaVar2 = snaVar;
@@ -3907,21 +3907,21 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
                     M.b(R.drawable.ic_ab_back, qf6.M0(2131753741, null), new jo1(L, b), false);
                     M.k();
                     dy5.e(M, getStoriesController().A(j, true), hashSet, true, new is9((Object) this, (Object) storyItem2, (Object) L, (byte) 20), new jv0((Object) this, (Object) hashSet, (Object) storyItem2, (Object) L, (byte) 21));
-                    L.b(R.drawable.menu_album_add, qf6.M0(2131744446, null), new a20(L, M, (byte) 12), false);
+                    L.b(R.drawable.menu_album_add, qf6.M0(2131744445, null), new a20(L, M, (byte) 12), false);
                     L.k();
-                    L.b(R.drawable.msg_select, qf6.M0(2131744430, null), new tka((Object) this, (Object) u87Var, (Object) view, i, (byte) 1), false);
+                    L.b(R.drawable.msg_select, qf6.M0(2131744429, null), new tka((Object) this, (Object) u87Var, (Object) view, i, (byte) 1), false);
                     final byte b3 = 3;
                     if (x0) {
                         int x1 = x1(getClosestTab());
                         String v = getStoriesController().v(x1, j);
-                        L.b(R.drawable.tabs_reorder, qf6.M0(2131744431, null), new zka(this, x1, (byte) 4), false);
+                        L.b(R.drawable.tabs_reorder, qf6.M0(2131744430, null), new zka(this, x1, (byte) 4), false);
                         storyItem = storyItem2;
-                        L.b(R.drawable.msg_removefolder, qf6.M0(2131744432, null), new tka((Object) this, x1, (Object) storyItem, (Object) v, (byte) 2), false);
+                        L.b(R.drawable.msg_removefolder, qf6.M0(2131744431, null), new tka((Object) this, x1, (Object) storyItem, (Object) v, (byte) 2), false);
                     } else {
                         storyItem = storyItem2;
                         if (getClosestTab() == 8 && (enaVar = this.f0) != null && (qbbVar = enaVar.s) != null) {
                             if (qbbVar.m(storyItem.id)) {
-                                L.b(R.drawable.chats_unpin, qf6.M0(2131744428, null), new Runnable(this) { // from class: hla
+                                L.b(R.drawable.chats_unpin, qf6.M0(2131744427, null), new Runnable(this) { // from class: hla
                                     public final /* synthetic */ uoa b;
 
                                     {
@@ -3959,7 +3959,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
                                 }, false);
                             } else {
                                 final byte b4 = 2;
-                                L.b(R.drawable.chats_pin, qf6.M0(2131744433, null), new Runnable(this) { // from class: hla
+                                L.b(R.drawable.chats_pin, qf6.M0(2131744432, null), new Runnable(this) { // from class: hla
                                     public final /* synthetic */ uoa b;
 
                                     {
@@ -3997,7 +3997,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
                                 }, false);
                             }
                         }
-                        L.b(R.drawable.msg_archive, qf6.M0(2131744438, null), new Runnable(this) { // from class: hla
+                        L.b(R.drawable.msg_archive, qf6.M0(2131744437, null), new Runnable(this) { // from class: hla
                             public final /* synthetic */ uoa b;
 
                             {
@@ -4492,11 +4492,11 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
                     if (z6) {
                         arrayList.add(new Pair(13, qf6.M0(2131746406, null)));
                     }
-                    int i35 = 2131745126;
+                    int i35 = 2131745125;
                     if (!w0()) {
                         if (z7) {
                             str3 = null;
-                            arrayList.add(new Pair(11, qf6.M0(2131745620, null)));
+                            arrayList.add(new Pair(11, qf6.M0(2131745619, null)));
                         } else {
                             str3 = null;
                         }
@@ -4505,47 +4505,47 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
                         }
                         if (iArr[0] > 0) {
                             if (iArr[1] == 0 && iArr[2] == 0 && iArr[3] == 0 && iArr[4] == 0 && iArr[5] == 0 && iArr[6] == 0 && hnaVar.d == null) {
-                                arrayList.add(new Pair(0, qf6.M0(2131745119, null)));
+                                arrayList.add(new Pair(0, qf6.M0(2131745118, null)));
                             } else {
                                 str4 = null;
-                                arrayList.add(new Pair(0, qf6.M0(2131745120, null)));
+                                arrayList.add(new Pair(0, qf6.M0(2131745119, null)));
                                 if (z8) {
-                                    arrayList.add(new Pair(12, qf6.M0(2131745606, str4)));
+                                    arrayList.add(new Pair(12, qf6.M0(2131745605, str4)));
                                     ah7.e1().edit().putInt("savedhint", 3).apply();
                                 }
                                 if (iArr[1] <= 0) {
                                     str5 = null;
-                                    arrayList.add(new Pair(1, qf6.M0(2131745127, null)));
+                                    arrayList.add(new Pair(1, qf6.M0(2131745126, null)));
                                 } else {
                                     str5 = null;
                                 }
                                 if (vh3.B(j)) {
                                     if (iArr[3] > 0) {
-                                        arrayList.add(new Pair(3, qf6.M0(2131745123, str5)));
+                                        arrayList.add(new Pair(3, qf6.M0(2131745122, str5)));
                                     }
                                     if (iArr[4] > 0) {
-                                        arrayList.add(new Pair(num, qf6.M0(2131745118, str5)));
+                                        arrayList.add(new Pair(num, qf6.M0(2131745117, str5)));
                                     }
                                     if (iArr[8] > 0) {
-                                        arrayList.add(new Pair(15, qf6.M0(2131745116, str5)));
+                                        arrayList.add(new Pair(15, qf6.M0(2131745115, str5)));
                                     }
                                 } else {
                                     Integer num2 = num;
                                     if (iArr[4] > 0) {
-                                        arrayList.add(new Pair(num2, qf6.M0(2131745118, str5)));
+                                        arrayList.add(new Pair(num2, qf6.M0(2131745117, str5)));
                                     }
                                 }
                                 if (iArr[2] > 0) {
-                                    arrayList.add(new Pair(2, qf6.M0(2131745115, str5)));
+                                    arrayList.add(new Pair(2, qf6.M0(2131745114, str5)));
                                 }
                                 if (iArr[5] > 0) {
-                                    arrayList.add(new Pair(5, qf6.M0(2131745126, str5)));
+                                    arrayList.add(new Pair(5, qf6.M0(2131745125, str5)));
                                 }
                                 if (iArr[6] > 0) {
-                                    arrayList.add(new Pair(6, qf6.M0(2131745125, str5)));
+                                    arrayList.add(new Pair(6, qf6.M0(2131745124, str5)));
                                 }
                                 if (z4) {
-                                    arrayList.add(new Pair(10, qf6.M0(i3 > 0 ? 2131745031 : 2131745027, null)));
+                                    arrayList.add(new Pair(10, qf6.M0(i3 > 0 ? 2131745030 : 2131745026, null)));
                                 }
                             }
                         }
@@ -4587,15 +4587,15 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
                                 if (!bool.booleanValue()) {
                                     Integer valueOf2 = Integer.valueOf(i36);
                                     if (i36 == 0) {
-                                        M0 = qf6.M0(2131745119, null);
-                                    } else if (i36 == 1) {
-                                        M0 = qf6.M0(2131745127, null);
-                                    } else if (i36 == 2) {
-                                        M0 = qf6.M0(2131745115, null);
-                                    } else if (i36 == 3) {
-                                        M0 = qf6.M0(2131745123, null);
-                                    } else if (i36 == 4) {
                                         M0 = qf6.M0(2131745118, null);
+                                    } else if (i36 == 1) {
+                                        M0 = qf6.M0(2131745126, null);
+                                    } else if (i36 == 2) {
+                                        M0 = qf6.M0(2131745114, null);
+                                    } else if (i36 == 3) {
+                                        M0 = qf6.M0(2131745122, null);
+                                    } else if (i36 == 4) {
+                                        M0 = qf6.M0(2131745117, null);
                                     } else if (i36 == 5) {
                                         M0 = qf6.M0(i35, null);
                                     } else if (i36 == 8) {
@@ -4611,7 +4611,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
                                 }
                             }
                             i36++;
-                            i35 = 2131745126;
+                            i35 = 2131745125;
                             i19 = 14;
                         }
                     }
@@ -4857,7 +4857,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
         r7 r7Var = this.q0;
         if (r7Var != null) {
             oma omaVar = this.M0;
-            r7Var.setSearchFieldHint(qf6.M0((omaVar != null && omaVar.a() && getSelectedTab() == 11) ? 2131745581 : 2131745549, null));
+            r7Var.setSearchFieldHint(qf6.M0((omaVar != null && omaVar.a() && getSelectedTab() == 11) ? 2131745580 : 2131745548, null));
         }
         D();
         C(true, true);
@@ -4900,7 +4900,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
     }
 
     public final void Z0(int i, long j, e eVar) {
-        rj.s0(eVar, qf6.M0(2131751555, null), pl.U2(qf6.a0(null, null, 2131744436, getStoriesController().v(i, j))), qf6.M0(2131751555, null), true, new zc2((Object) this, j, i, (byte) 5));
+        rj.s0(eVar, qf6.M0(2131751555, null), pl.U2(qf6.a0(null, null, 2131744435, getStoriesController().v(i, j))), qf6.M0(2131751555, null), true, new zc2((Object) this, j, i, (byte) 5));
     }
 
     public final void a1(int i, long j, e eVar) {
@@ -4909,7 +4909,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
         stb resourceProvider = eVar.getResourceProvider();
         tf tfVar = new tf((Object) this, j, i, (byte) 6);
         Pattern pattern = rj.a;
-        rj.O(context, eVar, qf6.M0(2131744423, null), qf6.M0(2131744422, null), qf6.M0(2131744421, null), v, 12, qf6.M0(2131745992, null), resourceProvider, tfVar);
+        rj.O(context, eVar, qf6.M0(2131744422, null), qf6.M0(2131744421, null), qf6.M0(2131744420, null), v, 12, qf6.M0(2131745992, null), resourceProvider, tfVar);
     }
 
     @Override // ptb
@@ -5819,7 +5819,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
             } else {
                 spannableStringBuilder.append((CharSequence) "c");
                 this.c2.setSpan(new no2(R.drawable.filled_premium_camera, 0), 0, 1, 33);
-                this.c2.append((CharSequence) "  ").append((CharSequence) qf6.M0(2131744450, null));
+                this.c2.append((CharSequence) "  ").append((CharSequence) qf6.M0(2131744449, null));
             }
         }
         return this.c2;
@@ -6098,7 +6098,7 @@ public abstract class uoa extends FrameLayout implements ptb, as7, jh3, gc9 {
         StringBuilder sb = new StringBuilder("https://");
         x07.u(sb, ah7.s1(eVar.getCurrentAccount()).P2, "/", p, "/a/");
         sb.append(i);
-        snaVar.X(R.drawable.media_share, new is9((Object) this, (Object) sb.toString(), (Object) eVar, (byte) 19), qf6.M0(2131744429, null), false, true);
+        snaVar.X(R.drawable.media_share, new is9((Object) this, (Object) sb.toString(), (Object) eVar, (byte) 19), qf6.M0(2131744428, null), false, true);
     }
 
     public final boolean h0(int i) {

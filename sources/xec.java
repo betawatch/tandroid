@@ -10,7 +10,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class xec extends FrameLayout implements ptb {
     public final LinearLayout a;
@@ -32,7 +32,7 @@ public final class xec extends FrameLayout implements ptb {
         textView.setGravity(17);
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(pl.o());
-        textView.setText(qf6.M0(2131743530, null));
+        textView.setText(qf6.M0(2131743529, null));
         linearLayout.addView(textView, sye.q(-1, -2, 0.0f, 55, 28, 8, 28, 0));
         TextView textView2 = new TextView(activity);
         this.c = textView2;
@@ -49,7 +49,7 @@ public final class xec extends FrameLayout implements ptb {
         wecVar.setPadding(pl.M(10.0f), pl.M(5.0f), pl.M(10.0f), pl.M(7.0f));
         wecVar.setTypeface(pl.o());
         wecVar.setTextSize(1, 14.22f);
-        wecVar.setText(qf6.M0(2131743549, null));
+        wecVar.setText(qf6.M0(2131743548, null));
         linearLayout2.addView(wecVar, sye.o(-2, 30));
         linearLayout2.addView(new Space(activity), sye.p(-2, 1, 17.0f, 1));
         wec wecVar2 = new wec(activity);
@@ -57,7 +57,7 @@ public final class xec extends FrameLayout implements ptb {
         wecVar2.setPadding(pl.M(10.0f), pl.M(5.0f), pl.M(10.0f), pl.M(7.0f));
         wecVar2.setTypeface(pl.o());
         wecVar2.setTextSize(1, 14.22f);
-        wecVar2.setText(qf6.M0(2131743539, null));
+        wecVar2.setText(qf6.M0(2131743538, null));
         linearLayout2.addView(wecVar2, sye.o(-2, 30));
         linearLayout2.addView(new Space(activity), sye.p(-2, 1, 17.0f, 1));
         linearLayout.addView(linearLayout2, sye.k(28.0f, 4.0f, 28.0f, 8.0f, -1, -2));

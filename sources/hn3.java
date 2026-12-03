@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hn3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -160,7 +160,7 @@ public final /* synthetic */ class hn3 implements Runnable {
                         rn3Var2.d = false;
                         kub kubVar = rn3Var2.F0;
                         if (kubVar != null) {
-                            ((TextView) kubVar.b).setText(qf6.a0(null, null, 2131745463, rn3Var2.a0));
+                            ((TextView) kubVar.b).setText(qf6.a0(null, null, 2131745462, rn3Var2.a0));
                         }
                         rn3Var2.f();
                         rn3Var2.P = i;

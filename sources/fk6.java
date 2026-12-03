@@ -23,7 +23,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class fk6 extends vsa implements tr5 {
     public final TextView E;
@@ -363,7 +363,7 @@ public final class fk6 extends vsa implements tr5 {
         textView4.setGravity(16);
         frameLayout3.addView(textView4, sye.d(-2, 56.0f, 83, 14.0f, 0.0f, 70.0f, 32.0f));
         ys9.b(textView4);
-        String M0 = qf6.M0(2131743834, "TermsOfServiceLogin");
+        String M0 = qf6.M0(2131743833, "TermsOfServiceLogin");
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
         int indexOf = M0.indexOf(42);
         int lastIndexOf = M0.lastIndexOf(42);
@@ -396,11 +396,11 @@ public final class fk6 extends vsa implements tr5 {
             return true;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tl6Var.getParentActivity());
-        String M0 = qf6.M0(2131742490, null);
+        String M0 = qf6.M0(2131742489, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
         qdVar.U = qf6.M0(2131754065, "AreYouSureRegistration");
-        alertDialog$Builder.g(qf6.M0(2131744482, "Stop"), new zj6(this, b));
+        alertDialog$Builder.g(qf6.M0(2131744481, "Stop"), new zj6(this, b));
         alertDialog$Builder.j(qf6.M0(2131751728, "Continue"), null);
         tl6Var.showDialog(qdVar);
         return false;
@@ -423,7 +423,7 @@ public final class fk6 extends vsa implements tr5 {
 
     @Override // vsa
     public String getHeaderName() {
-        return qf6.M0(2131742352, "YourName");
+        return qf6.M0(2131742351, "YourName");
     }
 
     @Override // tr5
@@ -594,7 +594,7 @@ public final class fk6 extends vsa implements tr5 {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tl6Var.getParentActivity());
-        String M0 = qf6.M0(2131743835, "TermsOfService");
+        String M0 = qf6.M0(2131743834, "TermsOfService");
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
         if (z) {

@@ -6,7 +6,7 @@ import android.widget.FrameLayout;
 import java.util.HashMap;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class v7a extends mz0 implements as7 {
     public final s94 O1;
@@ -47,7 +47,7 @@ public final class v7a extends mz0 implements as7 {
         frameLayout.addView(view, sye.a(-1.0f, 1.0f / pl.p, 55));
         b61 b61Var = new b61(this.H0, getContext(), true);
         this.P1 = b61Var;
-        b61Var.i(qf6.M0(2131744439, null), false, true);
+        b61Var.i(qf6.M0(2131744438, null), false, true);
         b61Var.setEnabled(false);
         b61Var.setOnClickListener(new w29(this, ky7Var, (byte) 10));
         frameLayout.addView(b61Var, sye.d(-1, 48.0f, es7.D1, 10.0f, (1.0f / pl.p) + 10.0f, 10.0f, 10.0f));
@@ -77,7 +77,7 @@ public final class v7a extends mz0 implements as7 {
 
     @Override // mz0
     public final CharSequence E0() {
-        return qf6.M0(2131744439, null);
+        return qf6.M0(2131744438, null);
     }
 
     public final void T0() {

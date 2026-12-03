@@ -10,7 +10,7 @@ import org.telegram.ui.Cells.f;
 import org.telegram.ui.ThemeActivity;
 import org.telegram.ui.f0;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class lub extends f {
     public final /* synthetic */ byte r3 = 1;
@@ -41,13 +41,13 @@ public final class lub extends f {
                         } else {
                             TLRPC.TL_theme tL_theme = vtbVar.G;
                             boolean z2 = tL_theme == null || !tL_theme.isDefault;
-                            String M0 = qf6.M0(2131745172, "ShareFile");
+                            String M0 = qf6.M0(2131745171, "ShareFile");
                             String M02 = qf6.M0(2131750815, "ExportTheme");
                             TLRPC.TL_theme tL_theme2 = vtbVar.G;
                             String M03 = (tL_theme2 == null || (!tL_theme2.isDefault && tL_theme2.creator)) ? qf6.M0(2131751292, "Edit") : null;
                             TLRPC.TL_theme tL_theme3 = vtbVar.G;
                             boolean z3 = z2;
-                            charSequenceArr = new CharSequence[]{M0, M02, M03, (tL_theme3 == null || !tL_theme3.creator) ? null : qf6.M0(2131743782, "ThemeSetUrl"), z2 ? qf6.M0(2131751555, "Delete") : null};
+                            charSequenceArr = new CharSequence[]{M0, M02, M03, (tL_theme3 == null || !tL_theme3.creator) ? null : qf6.M0(2131743781, "ThemeSetUrl"), z2 ? qf6.M0(2131751555, "Delete") : null};
                             z = z3;
                             iArr = new int[]{R.drawable.msg_share, R.drawable.msg_shareout, R.drawable.msg_edit, R.drawable.msg_link, R.drawable.msg_delete};
                         }

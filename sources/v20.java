@@ -14,7 +14,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class v20 extends a {
     public final /* synthetic */ byte I1;
@@ -63,6 +63,19 @@ public final class v20 extends a {
                 break;
             default:
                 super.F(z);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a
+    public final void I(String str) {
+        switch (this.I1) {
+            case 1:
+                ((sl3) this.J1).Z.b(true);
+                setSearchFieldText("");
+                break;
+            default:
+                super.I(str);
                 break;
         }
     }
@@ -213,6 +226,21 @@ public final class v20 extends a {
                 SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
                 secretMediaViewer.r.setAlpha(f);
                 secretMediaViewer.n.setAlpha(f);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.a
+    public final void setSearchFieldText(String str) {
+        switch (this.I1) {
+            case 1:
+                sl3 sl3Var = (sl3) this.J1;
+                sl3Var.Y.r.setText(str);
+                l7 l7Var = sl3Var.Y.r;
+                l7Var.setSelection(l7Var.length());
+                break;
+            default:
+                super.setSearchFieldText(str);
                 break;
         }
     }

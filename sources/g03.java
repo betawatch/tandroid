@@ -5,7 +5,7 @@ import java.util.TimerTask;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class g03 extends TimerTask {
     public final /* synthetic */ byte a;
@@ -46,16 +46,16 @@ public final class g03 extends TimerTask {
                 }
                 return;
             default:
-                v0a v0aVar = (v0a) this.c;
+                fw2 fw2Var = (fw2) this.c;
                 try {
-                    v0aVar.n.cancel();
-                    v0aVar.n = null;
+                    fw2Var.n.cancel();
+                    fw2Var.n = null;
                 } catch (Exception e3) {
                     ve4.g(e3, true);
                 }
                 String str = (String) this.b;
-                v0aVar.getClass();
-                pl.e3(new zo9(v0aVar, str, (byte) 17));
+                fw2Var.getClass();
+                pl.e3(new zo9(fw2Var, str, (byte) 17));
                 return;
         }
     }

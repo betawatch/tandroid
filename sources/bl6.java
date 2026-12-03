@@ -29,7 +29,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class bl6 extends vsa {
     public final ImageView a;
@@ -91,21 +91,21 @@ public final class bl6 extends vsa {
         rv4Var.b();
         frameLayout.addView(jb4Var, sye.e(es7.p2, es7.p2, 1));
         TextView textView = new TextView(context);
-        textView.setText(qf6.M0(2131745679, null));
+        textView.setText(qf6.M0(2131745678, null));
         zt2.t(textView, i, null, 1, 20.0f);
         textView.setGravity(17);
         frameLayout.addView(textView, sye.d(-1, -2.0f, 49, 16.0f, 152.0f, 16.0f, 0.0f));
         stbVar2 = ((e) tl6Var).resourceProvider;
         m94 m94Var = new m94(1, stbVar2, context);
-        m94Var.a(R.drawable.menu_high_price, qf6.M0(2131745693, null), qf6.M0(2131745695, null));
+        m94Var.a(R.drawable.menu_high_price, qf6.M0(2131745692, null), qf6.M0(2131745694, null));
         addView(m94VarArr[0], sye.t(-1, -2, 55, 0, 0, 0, 6));
         stbVar3 = ((e) tl6Var).resourceProvider;
         m94 m94Var2 = new m94(1, stbVar3, context);
-        m94Var2.a(R.drawable.menu_feature_code, qf6.M0(2131745691, null), qf6.M0(2131745692, null));
+        m94Var2.a(R.drawable.menu_feature_code, qf6.M0(2131745690, null), qf6.M0(2131745691, null));
         addView(m94VarArr[1], sye.t(-1, -2, 55, 0, 0, 0, 6));
         stbVar4 = ((e) tl6Var).resourceProvider;
         m94 m94Var3 = new m94(1, stbVar4, context);
-        m94Var3.a(R.drawable.menu_feature_hands, pl.G2(pl.P2(qf6.M0(2131745686, null), -1, 0, new xk6(this, (byte) 1), null), true, pl.M(2.6666667f), pl.M(1.0f)), qf6.M0(2131745690, null));
+        m94Var3.a(R.drawable.menu_feature_hands, pl.G2(pl.P2(qf6.M0(2131745685, null), -1, 0, new xk6(this, (byte) 1), null), true, pl.M(2.6666667f), pl.M(1.0f)), qf6.M0(2131745689, null));
         addView(m94VarArr[2], sye.t(-1, -2, 55, 0, 0, 0, 6));
         addView(new Space(context), sye.p(0, 0, 1.0f, es7.D1));
         b61 i4 = zzb.i(24, null, context, true);
@@ -170,13 +170,13 @@ public final class bl6 extends vsa {
         boolean isEmpty = TextUtils.isEmpty(str);
         m94[] m94VarArr = this.c;
         if (isEmpty) {
-            m94VarArr[0].c.setText(qf6.M0(2131745695, null));
+            m94VarArr[0].c.setText(qf6.M0(2131745694, null));
             i2 = 0;
         } else {
             i2 = 0;
-            m94VarArr[0].c.setText(qf6.a0(null, null, 2131745694, str));
+            m94VarArr[0].c.setText(qf6.a0(null, null, 2131745693, str));
         }
-        m94VarArr[2].setSubtitle(i == 7 ? qf6.M0(2131745690, null) : qf6.H(',', "SMSFee3TextDays", i));
+        m94VarArr[2].setSubtitle(i == 7 ? qf6.M0(2131745689, null) : qf6.H(',', "SMSFee3TextDays", i));
         this.a.setOnClickListener(new kg((Object) this, (Object) str2, (Object) str4, (Object) string, (byte) 12));
         b61 b61Var = this.b;
         b61Var.setEnabled(true);
@@ -205,7 +205,7 @@ public final class bl6 extends vsa {
             b61Var.setVisibility(z2 ? 1 : 0);
             b61Var.setLoading(z2);
             b61Var.setEnabled(z2);
-            b61Var.i(qf6.M0(2131743552, null), z2, true);
+            b61Var.i(qf6.M0(2131743551, null), z2, true);
             return;
         }
         boolean z3 = i2;
@@ -213,8 +213,8 @@ public final class bl6 extends vsa {
         b61Var.setLoading(z3);
         Object[] objArr = new Object[1];
         objArr[z3 ? 1 : 0] = bj0.h().e(j, str5);
-        b61Var.i(qf6.a0(null, null, 2131745680, objArr), z3, true);
-        b61Var.g(i == 7 ? qf6.M0(2131745684, null) : qf6.H(',', "SMSFeePurchaseTextDays", i), z3);
+        b61Var.i(qf6.a0(null, null, 2131745679, objArr), z3, true);
+        b61Var.g(i == 7 ? qf6.M0(2131745683, null) : qf6.H(',', "SMSFeePurchaseTextDays", i), z3);
         b61Var.setOnClickListener(new xs0(this, str5, j, str6, string, i));
     }
 

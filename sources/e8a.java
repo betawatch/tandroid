@@ -24,7 +24,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class e8a extends mz0 {
     public final b61 O1;
@@ -423,7 +423,7 @@ public final class e8a extends mz0 {
         b61 b61Var = this.O1;
         b61Var.setShowZero(false);
         byte b = this.i2;
-        b61Var.i(b != 1 ? (b == 2 || b == 3) ? qf6.M0(2131745659, null) : "" : qf6.M0(2131753274, null), z, true);
+        b61Var.i(b != 1 ? (b == 2 || b == 3) ? qf6.M0(2131745658, null) : "" : qf6.M0(2131753274, null), z, true);
         HashSet hashSet = this.V1;
         b61Var.c(hashSet.size(), z);
         b61Var.setEnabled(hashSet.size() > 0);
@@ -512,7 +512,7 @@ public final class e8a extends mz0 {
         x7aVar6.k = max;
         arrayList2.add(x7aVar6);
         if (hashSet.size() > 0 && this.i2 != 3) {
-            i95Var.a(qf6.M0(2131743269, null), new a8a(this, b2));
+            i95Var.a(qf6.M0(2131743268, null), new a8a(this, b2));
         } else if (z) {
             i95Var.setRightText(null);
         } else {

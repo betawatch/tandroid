@@ -9,7 +9,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class e33 extends lc9 {
     public final /* synthetic */ f33 c;
@@ -49,7 +49,7 @@ public final class e33 extends lc9 {
         if (i2 != 3) {
             if (i2 != 2) {
                 if (i2 == 1) {
-                    ((grb) view).setText(pl.G2(pl.P2(qf6.M0(2131743066, null), wtb.L6, 0, new ce2(this, (byte) 21), null), true, pl.M(1.0f), pl.M(1.0f)));
+                    ((grb) view).setText(pl.G2(pl.P2(qf6.M0(2131743065, null), wtb.L6, 0, new ce2(this, (byte) 21), null), true, pl.M(1.0f), pl.M(1.0f)));
                     return;
                 }
                 return;
@@ -57,7 +57,7 @@ public final class e33 extends lc9 {
                 hj5 hj5Var = (hj5) view;
                 hj5Var.setTextSize(15.0f);
                 hj5Var.setPadding(0, 0, 0, pl.M(2.0f));
-                hj5Var.setText(qf6.M0(2131743079, null).replace(":", ""));
+                hj5Var.setText(qf6.M0(2131743078, null).replace(":", ""));
                 return;
             }
         }
@@ -67,7 +67,7 @@ public final class e33 extends lc9 {
         int i3 = f33Var.a;
         if (C1 > 0) {
             M0 = ah7.s1(i3).X1(Long.valueOf(C1));
-            str = qf6.M0(2131742985, null);
+            str = qf6.M0(2131742984, null);
         } else {
             M0 = ah7.s1(i3).M0(Long.valueOf(-C1));
             str = null;
@@ -103,7 +103,7 @@ public final class e33 extends lc9 {
             u1Var.addView(o79Var, sye.t(es7.w1, es7.w1, 49, 0, 24, 0, 0));
             TextView textView = new TextView(context);
             textView.setTypeface(pl.o());
-            textView.setText(z ? qf6.a0(null, null, 2131744544, new Object[0]) : qf6.a0(null, null, 2131744541, new Object[0]));
+            textView.setText(z ? qf6.a0(null, null, 2131744543, new Object[0]) : qf6.a0(null, null, 2131744540, new Object[0]));
             textView.setTextSize(1, 20.0f);
             uub.X(textView, wtb.G6, null);
             u1Var.addView(textView, sye.t(-2, -2, 1, 0, 14, 0, 7));
@@ -111,7 +111,7 @@ public final class e33 extends lc9 {
             textView2.setTextSize(1, 14.0f);
             textView2.setGravity(1);
             uub.X(textView2, wtb.j5, null);
-            textView2.setText(z ? qf6.a0(null, null, 2131743094, new Object[0]) : qf6.a0(null, null, 2131742969, new Object[0]));
+            textView2.setText(z ? qf6.a0(null, null, 2131743093, new Object[0]) : qf6.a0(null, null, 2131742968, new Object[0]));
             textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
             u1Var.addView(textView2, sye.t(-2, -2, 1, 28, 0, 28, 17));
             frameLayout = u1Var;

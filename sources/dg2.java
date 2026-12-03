@@ -16,7 +16,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Cells.f;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class dg2 extends lc9 {
     public final stb c;
@@ -415,7 +415,7 @@ public final class dg2 extends lc9 {
         }
         eg2 eg2Var3 = (eg2) this.d.get(i);
         eg2 eg2Var22 = wwbVar.H;
-        boolean z9 = (eg2Var22 == null && zub.a(eg2Var22.a.c, eg2Var3.a.c) && !sl3.E4 && wwbVar.W == eg2Var3.c) ? true : z ? 1 : 0;
+        boolean z9 = (eg2Var22 == null && zub.a(eg2Var22.a.c, eg2Var3.a.c) && !sl3.F4 && wwbVar.W == eg2Var3.c) ? true : z ? 1 : 0;
         wwbVar.setFocusable(true);
         wwbVar.setEnabled(true);
         uub.h(wtb.i5, null, wwbVar);

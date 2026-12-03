@@ -32,7 +32,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qw5 implements Runnable {
     public final /* synthetic */ byte a;
@@ -249,7 +249,7 @@ public final /* synthetic */ class qw5 implements Runnable {
                 try {
                     pk5Var2.run();
                     if ("APP_VERSION_OUTDATED".equals(tL_error4.text)) {
-                        rj.u0(launchActivity3, qf6.M0(2131743459, null), true);
+                        rj.u0(launchActivity3, qf6.M0(2131743458, null), true);
                     } else {
                         launchActivity3.F0(rj.K(launchActivity3, null, qf6.M0(2131751062, null) + "\n" + tL_error4.text));
                     }
@@ -366,7 +366,7 @@ public final /* synthetic */ class qw5 implements Runnable {
                 if (tLObject5 != null) {
                     TL_account.Password password = (TL_account.Password) tLObject5;
                     if (!TwoStepVerificationActivity.b0(password, false)) {
-                        rj.u0(da6Var.a, qf6.M0(2131743459, null), true);
+                        rj.u0(da6Var.a, qf6.M0(2131743458, null), true);
                     }
                     v96 v96Var = new v96(da6Var, str13, (byte) 2);
                     if (!password.has_password) {
@@ -685,18 +685,18 @@ public final /* synthetic */ class qw5 implements Runnable {
                         wk6Var2.f0 = true;
                         if (b9 != 3) {
                             if (tL_error7.text.contains("PHONE_NUMBER_INVALID")) {
-                                tl6Var3.z1(qf6.M0(2131745783, null), qf6.M0(2131748925, "InvalidPhoneNumber"));
+                                tl6Var3.z1(qf6.M0(2131745782, null), qf6.M0(2131748925, "InvalidPhoneNumber"));
                             } else if (tL_error7.text.contains("PHONE_CODE_EMPTY") || tL_error7.text.contains("PHONE_CODE_INVALID")) {
                                 wk6Var2.w();
                                 break;
                             } else if (tL_error7.text.contains("PHONE_CODE_EXPIRED")) {
                                 wk6Var2.c(true);
                                 tl6Var3.J1(0, true, null, true);
-                                tl6Var3.z1(qf6.M0(2131745783, null), qf6.M0(2131751978, "CodeExpired"));
+                                tl6Var3.z1(qf6.M0(2131745782, null), qf6.M0(2131751978, "CodeExpired"));
                             } else if (tL_error7.text.startsWith("FLOOD_WAIT")) {
-                                tl6Var3.z1(qf6.M0(2131745783, null), qf6.M0(2131750639, "FloodWait"));
+                                tl6Var3.z1(qf6.M0(2131745782, null), qf6.M0(2131750639, "FloodWait"));
                             } else {
-                                tl6Var3.z1(qf6.M0(2131745783, null), qf6.M0(2131751062, "ErrorOccurred") + "\n" + tL_error7.text);
+                                tl6Var3.z1(qf6.M0(2131745782, null), qf6.M0(2131751062, "ErrorOccurred") + "\n" + tL_error7.text);
                             }
                             int i17 = 0;
                             while (true) {
@@ -776,13 +776,13 @@ public final /* synthetic */ class qw5 implements Runnable {
                             String str15 = tL_error8.text;
                             if (str15 != null && "PHONE_CODE_EXPIRED".equalsIgnoreCase(str15)) {
                                 tl6Var4.J1(0, true, null, true);
-                                tl6Var4.z1(qf6.M0(2131745783, null), qf6.M0(2131751978, null));
+                                tl6Var4.z1(qf6.M0(2131745782, null), qf6.M0(2131751978, null));
                                 break;
                             } else {
                                 bl6Var.e = tL_error8.text;
                                 bl6Var.f = false;
                                 b61Var.setLoading(false);
-                                new c41(tl6Var4.a0, null).H(R.raw.error, qf6.a0(null, null, 2131743517, tL_error8.text));
+                                new c41(tl6Var4.a0, null).H(R.raw.error, qf6.a0(null, null, 2131743516, tL_error8.text));
                                 break;
                             }
                         }

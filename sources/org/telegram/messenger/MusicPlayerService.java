@@ -29,7 +29,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public class MusicPlayerService extends Service implements as7 {
     public static final boolean s;
@@ -264,7 +264,7 @@ public class MusicPlayerService extends Service implements as7 {
                 f fVar2 = this.c;
                 str2 = z1;
                 f10Var = f10Var3;
-                String M05 = qf6.M0(2131745035, null);
+                String M05 = qf6.M0(2131745034, null);
                 if (TextUtils.isEmpty(M05)) {
                     pf6.i("You must specify a name to build a CustomAction");
                     return;
@@ -297,7 +297,7 @@ public class MusicPlayerService extends Service implements as7 {
             }
             String M07 = qf6.M0(!G ? 2131754926 : 2131754925, str4);
             if (u87Var.J3()) {
-                builder.addAction(new Notification.Action.Builder(mka.I0 ? R.drawable.player_new_shuffle : R.drawable.player_new_shuffle_off, qf6.M0(2131745035, str4), pendingIntent).build());
+                builder.addAction(new Notification.Action.Builder(mka.I0 ? R.drawable.player_new_shuffle : R.drawable.player_new_shuffle_off, qf6.M0(2131745034, str4), pendingIntent).build());
                 builder.addAction(new Notification.Action.Builder(R.drawable.ic_action_previous, M04, broadcast).build());
             }
             builder.addAction(new Notification.Action.Builder(!G ? R.drawable.ic_action_pause : R.drawable.ic_action_play, M07, broadcast2).build());
@@ -558,7 +558,7 @@ public class MusicPlayerService extends Service implements as7 {
             } else {
                 int i = mka.I0 ? R.drawable.player_new_shuffle : R.drawable.player_new_shuffle_off;
                 f fVar2 = this.c;
-                String M0 = qf6.M0(2131745035, null);
+                String M0 = qf6.M0(2131745034, null);
                 if (TextUtils.isEmpty(M0)) {
                     pf6.i("You must specify a name to build a CustomAction");
                     return;

@@ -5,7 +5,7 @@ import java.math.BigInteger;
 import java.math.MathContext;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class wj {
     public final xj a;
@@ -130,7 +130,7 @@ public final class wj {
             return ordinal != 0 ? ordinal == 1 ? qf6.H(' ', "TonCount", (int) a()) : "" : qf6.H(' ', "StarsCount", (int) a());
         }
         int ordinal2 = xjVar.ordinal();
-        return ordinal2 != 0 ? ordinal2 != 1 ? "" : qf6.a0(null, null, 2131743687, b()) : qf6.a0(null, null, 2131744754, b());
+        return ordinal2 != 0 ? ordinal2 != 1 ? "" : qf6.a0(null, null, 2131743686, b()) : qf6.a0(null, null, 2131744753, b());
     }
 
     public final boolean l() {

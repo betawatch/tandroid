@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class w33 extends mz0 {
     public final boolean O1;
@@ -39,7 +39,7 @@ public final class w33 extends mz0 {
         textView.setSingleLine(true);
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(pl.o());
-        textView.setText(qf6.M0(2131743092, null));
+        textView.setText(qf6.M0(2131743091, null));
         uub.X(textView, wtb.Ji, this.H0);
         int M = pl.M(8.0f);
         int i = wtb.Fi;
@@ -99,7 +99,7 @@ public final class w33 extends mz0 {
 
     @Override // mz0
     public final CharSequence E0() {
-        return qf6.M0(2131744075, null);
+        return qf6.M0(2131744074, null);
     }
 
     /* JADX WARN: Multi-variable type inference failed */

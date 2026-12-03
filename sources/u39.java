@@ -10,7 +10,7 @@ import android.widget.TextView;
 import java.util.HashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class u39 extends ly0 {
     public final Bitmap h1;
@@ -71,7 +71,7 @@ public class u39 extends ly0 {
         textView2.setGravity(17);
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(pl.o());
-        textView2.setText(qf6.M0(2131745161, null));
+        textView2.setText(qf6.M0(2131745160, null));
         textView2.setOnClickListener(new w29(this, context, b));
         linearLayout.addView(textView2, sye.t(-1, 48, 80, 16, 15, 16, 3));
         if (z) {
@@ -80,7 +80,7 @@ public class u39 extends ly0 {
             textView3.setPadding(pl.M(34.0f), 0, pl.M(34.0f), 0);
             textView3.setGravity(17);
             textView3.setTextSize(1, 14.0f);
-            textView3.setText(qf6.M0(2131745171, null));
+            textView3.setText(qf6.M0(2131745170, null));
             textView3.setOnClickListener(new w29(str2, context, (byte) 2));
             linearLayout.addView(textView3, sye.t(-1, 48, 80, 16, 3, 16, 16));
         }

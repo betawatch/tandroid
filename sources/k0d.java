@@ -37,7 +37,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class k0d extends nfc implements as7 {
     public LinearLayout E;
@@ -175,17 +175,17 @@ public final class k0d extends nfc implements as7 {
         this.n = str;
         a aVar = this.actionBar;
         if (aVar != null) {
-            aVar.setTitle(qf6.M0(2131742631, null));
+            aVar.setTitle(qf6.M0(2131742630, null));
         }
     }
 
     public final void B0(boolean z) {
         if (z) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            spannableStringBuilder.append((CharSequence) qf6.M0(2131742718, null));
+            spannableStringBuilder.append((CharSequence) qf6.M0(2131742717, null));
             spannableStringBuilder.append((CharSequence) " ");
             int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) qf6.M0(2131742772, null));
+            spannableStringBuilder.append((CharSequence) qf6.M0(2131742771, null));
             spannableStringBuilder.append((CharSequence) " >");
             no2 no2Var = new no2(R.drawable.settings_arrow, 0);
             float O = pl.O(0.66f);
@@ -227,7 +227,7 @@ public final class k0d extends nfc implements as7 {
         }
         String format = l02 > 0 ? decimalFormat.format(BigDecimal.valueOf(l02, 9)) : "";
         this.e0.setLoading(this.r || this.q0);
-        this.e0.i(TextUtils.isEmpty(format) ? qf6.M0(2131742635, null) : qf6.V(null, null, 2131742636, c.x(format)), true, true);
+        this.e0.i(TextUtils.isEmpty(format) ? qf6.M0(2131742634, null) : qf6.V(null, null, 2131742635, c.x(format)), true, true);
         this.e0.setEnabled(z);
         D0();
         F0();
@@ -257,7 +257,7 @@ public final class k0d extends nfc implements as7 {
     public final void D0() {
         if (this.S != null) {
             c D = c.D(this.currentAccount);
-            this.S.setText(qf6.V(null, null, 2131742820, c.x(c.t(D.A(), false))));
+            this.S.setText(qf6.V(null, null, 2131742819, c.x(c.t(D.A(), false))));
             boolean z = this.X;
             EditTextBoldCursor editTextBoldCursor = this.I;
             this.X = z | ((editTextBoldCursor == null || TextUtils.isEmpty(editTextBoldCursor.getText())) ? false : true);
@@ -266,9 +266,9 @@ public final class k0d extends nfc implements as7 {
                 long j = this.f0;
                 dy0 dy0Var = this.U;
                 if (j >= 0) {
-                    dy0Var.setText(qf6.V(null, null, 2131742706, c.w(j, false)));
+                    dy0Var.setText(qf6.V(null, null, 2131742705, c.w(j, false)));
                 } else {
-                    dy0Var.setText(qf6.V(null, null, 2131742706, this.V));
+                    dy0Var.setText(qf6.V(null, null, 2131742705, this.V));
                 }
             }
             if (this.W == z2) {
@@ -380,7 +380,7 @@ public final class k0d extends nfc implements as7 {
 
     @Override // nfc
     public final CharSequence a0() {
-        return qf6.M0(2131742631, null);
+        return qf6.M0(2131742630, null);
     }
 
     @Override // nfc
@@ -404,9 +404,9 @@ public final class k0d extends nfc implements as7 {
         r7 a = this.actionBar.w().a(1, R.drawable.ic_ab_other);
         a.setContentDescription(qf6.M0(2131754834, null));
         final byte b3 = 2;
-        a.e(2, R.drawable.msg_addbot, qf6.M0(2131742772, null));
+        a.e(2, R.drawable.msg_addbot, qf6.M0(2131742771, null));
         byte b4 = 3;
-        a.e(3, R.drawable.menu_comments, qf6.M0(2131742840, null));
+        a.e(3, R.drawable.menu_comments, qf6.M0(2131742839, null));
         this.actionBar.setActionBarMenuOnItemClick(new bt8(this, (byte) 27));
         FrameLayout frameLayout = (FrameLayout) this.fragmentView;
         frameLayout.setClipChildren(false);
@@ -529,7 +529,7 @@ public final class k0d extends nfc implements as7 {
         this.P.setPadding(pl.M(10.0f), 0, pl.M(10.0f), 0);
         this.P.setGravity(17);
         this.P.setTypeface(pl.o());
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131742772, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131742771, null));
         spannableStringBuilder.append((CharSequence) " >");
         no2 no2Var3 = new no2(R.drawable.settings_arrow, 0);
         float O = pl.O(0.66f);
@@ -692,7 +692,7 @@ public final class k0d extends nfc implements as7 {
         b61 b61Var = new b61(getResourceProvider(), context, true);
         b61Var.setRoundRadius(24);
         this.e0 = b61Var;
-        b61Var.setText(qf6.M0(2131742635, null));
+        b61Var.setText(qf6.M0(2131742634, null));
         this.e0.setEnabled(false);
         this.e0.setOnClickListener(new View.OnClickListener(this) { // from class: wzc
             public final /* synthetic */ k0d b;
@@ -1141,14 +1141,14 @@ public final class k0d extends nfc implements as7 {
         if (parentActivity != null) {
             boolean z = this.k0 - this.j0 > pl.M(20.0f);
             AlertDialog$Builder vdVar = z ? new vd(0, getResourceProvider(), parentActivity) : new AlertDialog$Builder(0, getResourceProvider(), parentActivity);
-            String M0 = qf6.M0(2131742840, null);
+            String M0 = qf6.M0(2131742839, null);
             qd qdVar = vdVar.a;
             qdVar.S = M0;
             o52 o52Var = new o52(this, parentActivity);
             o52Var.setTextSize(1, 18.0f);
             uub.X(o52Var, wtb.j5, getResourceProvider());
             uub.D(o52Var, wtb.t5, getResourceProvider());
-            o52Var.setHint(qf6.M0(2131742804, null));
+            o52Var.setHint(qf6.M0(2131742803, null));
             o52Var.setText(this.h0);
             o52Var.setSelection(o52Var.length());
             o52Var.setInputType(147457);
@@ -1166,7 +1166,7 @@ public final class k0d extends nfc implements as7 {
             stb stbVar = this.resourceProvider;
             ji2Var.setBackground(f0);
             uub.j(ji2Var, f0, null, M, stbVar);
-            ji2Var.e(qf6.M0(2131742711, null), "", !this.i0 || n0() == null, false, false);
+            ji2Var.e(qf6.M0(2131742710, null), "", !this.i0 || n0() == null, false, false);
             ji2Var.setMultiline(true);
             FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) ji2Var.getCheckBoxView().getLayoutParams();
             layoutParams.topMargin = 0;

@@ -28,7 +28,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class e48 extends FrameLayout implements as7 {
     public static final int[] j0 = {R.id.passcode_btn_0, R.id.passcode_btn_1, R.id.passcode_btn_2, R.id.passcode_btn_3, R.id.passcode_btn_4, R.id.passcode_btn_5, R.id.passcode_btn_6, R.id.passcode_btn_7, R.id.passcode_btn_8, R.id.passcode_btn_9, R.id.passcode_btn_backspace, R.id.passcode_btn_fingerprint};
@@ -79,7 +79,7 @@ public class e48 extends FrameLayout implements as7 {
     public e48(Context context) {
         super(context);
         int i;
-        String M0 = qf6.M0(2131743489, null);
+        String M0 = qf6.M0(2131743488, null);
         int i2 = 0;
         this.H = 0;
         y25 y25Var = new y25();
@@ -1183,8 +1183,8 @@ public class e48 extends FrameLayout implements as7 {
             if (new ek0(new dk0(getContext(), (byte) 0)).a(15) == 0 && dse.d() && !dse.a()) {
                 rfd rfdVar = new rfd(LaunchActivity.H1, es.g(getContext()), new qp0(this, b));
                 hk0 hk0Var = new hk0();
-                hk0Var.a = qf6.M0(2131743489, null);
-                hk0Var.c = qf6.M0(2131743431, null);
+                hk0Var.a = qf6.M0(2131743488, null);
+                hk0Var.c = qf6.M0(2131743430, null);
                 hk0Var.d = (byte) 15;
                 rfdVar.F0(hk0Var.a(), null);
                 o(false);
@@ -1237,7 +1237,7 @@ public class e48 extends FrameLayout implements as7 {
         }
         int max = Math.max(1, (int) Math.ceil(j2 / 1000.0d));
         if (max != this.e0) {
-            textView.setText(qf6.a0(null, null, 2131743674, qf6.G(max, "Seconds", new Object[0])));
+            textView.setText(qf6.a0(null, null, 2131743673, qf6.G(max, "Seconds", new Object[0])));
             this.e0 = max;
         }
         if (textView.getVisibility() != 0) {

@@ -62,7 +62,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class ohb implements as7 {
     public static ohb H2;
@@ -553,7 +553,7 @@ public final class ohb implements as7 {
         gk5Var2.o(1.0f, -20.0f);
         gk5Var2.d = 5000L;
         gk5Var2.j(true);
-        gk5Var2.u(qf6.M0(2131744354, null));
+        gk5Var2.u(qf6.M0(2131744353, null));
         gk5Var2.r0 = new hya((byte) 4);
         this.m1 = gk5Var2;
         gk5Var2.setPadding(pl.M(8.0f), 0, pl.M(8.0f), 0);
@@ -567,7 +567,7 @@ public final class ohb implements as7 {
         gk5 gk5Var4 = new gk5(activity, 1);
         gk5Var4.o(1.0f, -20.0f);
         gk5Var4.d = 5000L;
-        gk5Var4.u(qf6.M0(2131744342, null));
+        gk5Var4.u(qf6.M0(2131744341, null));
         this.o1 = gk5Var4;
         gk5Var4.setPadding(pl.M(8.0f), 0, pl.M(8.0f), 0);
         this.j0.addView(this.o1, sye.d(-1, -1.0f, 48, 0.0f, 52.0f, 0.0f, 0.0f));
@@ -617,7 +617,7 @@ public final class ohb implements as7 {
         this.Q0.setOnClickListener(new fgb(this, b4));
         gk5 gk5Var5 = new gk5(activity, 3);
         gk5Var5.q(true);
-        gk5Var5.u(qf6.M0(2131744352, null));
+        gk5Var5.u(qf6.M0(2131744351, null));
         gk5Var5.h = pl.M(320.0f);
         gk5Var5.d = 5000L;
         gk5Var5.L = Layout.Alignment.ALIGN_CENTER;
@@ -668,7 +668,7 @@ public final class ohb implements as7 {
         this.s.a(this.U0);
         ck5 ck5Var2 = new ck5(activity);
         this.V0 = ck5Var2;
-        ck5Var2.a.t(qf6.M0(2131744341, null), false, true);
+        ck5Var2.a.t(qf6.M0(2131744340, null), false, true);
         ck5Var2.invalidate();
         this.V0.setAlpha(0.0f);
         this.n0.addView(this.V0, sye.d(-1, 32.0f, 17, 8.0f, 0.0f, 8.0f, 8.0f));
@@ -678,7 +678,7 @@ public final class ohb implements as7 {
         this.v1 = b61Var2;
         b61Var2.setVisibility(8);
         this.v1.setAlpha(0.0f);
-        this.v1.i(qf6.M0(2131744327, null), false, true);
+        this.v1.i(qf6.M0(2131744326, null), false, true);
         this.v1.setOnClickListener(new fgb(this, (byte) 12));
         this.n0.addView(this.v1, sye.d(-1, 48.0f, es7.D1, 10.0f, 10.0f, 10.0f, 10.0f));
         pr8 pr8Var = new pr8(activity);
@@ -694,12 +694,12 @@ public final class ohb implements as7 {
         pr8Var.a(1, R.drawable.msg_photo_text2, qf6.M0(2131754802, null));
         pr8Var.a(3, R.drawable.media_crop, qf6.M0(2131751656, null));
         pr8Var.a(4, R.drawable.msg_photo_settings, qf6.M0(2131754806, null));
-        String M0 = qf6.M0(2131745353, null);
+        String M0 = qf6.M0(2131745352, null);
         pr8Var.d = M0;
         pr8Var.e = true;
         or8 or8Var = new or8(pr8Var, activity, M0, true);
         pr8Var.c = or8Var;
-        or8Var.setContentDescription(qf6.M0(2131745353, null));
+        or8Var.setContentDescription(qf6.M0(2131745352, null));
         pr8Var.addView(pr8Var.c, sye.c(-2.0f, -2));
         pr8Var.e();
         this.c1 = pr8Var;
@@ -1166,10 +1166,10 @@ public final class ohb implements as7 {
                             qdVar.U = qf6.M0(2131746992, null);
                             wdb wdbVar6 = this.L1;
                             if (wdbVar6 != null && !wdbVar6.g && !wdbVar6.o) {
-                                alertDialog$Builder.h(qf6.M0(wdbVar6.c ? 2131744291 : 2131744123, null), new dgb(this, (byte) 9));
+                                alertDialog$Builder.h(qf6.M0(wdbVar6.c ? 2131744290 : 2131744122, null), new dgb(this, (byte) 9));
                             }
                             wdb wdbVar7 = this.L1;
-                            alertDialog$Builder.j(qf6.M0((wdbVar7 == null || !wdbVar7.c || wdbVar7.g) ? 2131751363 : 2131744324, null), new dgb(this, (byte) 10));
+                            alertDialog$Builder.j(qf6.M0((wdbVar7 == null || !wdbVar7.c || wdbVar7.g) ? 2131751363 : 2131744323, null), new dgb(this, (byte) 10));
                             alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                             qdVar.show();
                             View c = qdVar.c(-1);
@@ -1463,7 +1463,7 @@ public final class ohb implements as7 {
                     }
                     String str3 = this.L1.s;
                     if (TextUtils.isEmpty(str3)) {
-                        SpannableString spannableString = new SpannableString(qf6.M0(2131744376, null));
+                        SpannableString spannableString = new SpannableString(qf6.M0(2131744375, null));
                         i3 = i4;
                         spannableString.setSpan(new o77((byte) 4), 0, spannableString.length(), 33);
                         str = spannableString;
@@ -1515,7 +1515,7 @@ public final class ohb implements as7 {
             wdb wdbVar20 = this.L1;
             boolean z8 = (wdbVar20 == null || wdbVar20.J0 == 0) ? false : true;
             boolean z9 = wdbVar20 != null && wdbVar20.g;
-            String M02 = qf6.M0(z9 ? 2131751311 : z8 ? 2131743443 : 2131747968, null);
+            String M02 = qf6.M0(z9 ? 2131751311 : z8 ? 2131743442 : 2131747968, null);
             boolean z10 = !z8;
             boolean z11 = z9;
             if (TextUtils.equals(M02, pr8Var.d) && z10 == pr8Var.e) {
@@ -2339,7 +2339,7 @@ public final class ohb implements as7 {
             if (text instanceof Spannable) {
                 Spannable spannable = (Spannable) text;
                 if (((qsb[]) spannable.getSpans(0, text.length(), qsb.class)).length > 0 || ((URLSpan[]) spannable.getSpans(0, text.length(), URLSpan.class)).length > 0) {
-                    new c41(this.n, x73Var).Q(R.raw.voip_invite, 36, pl.P2(qf6.M0(2131744219, null), wtb.Xc, 0, new igb(this, (byte) 1), x73Var)).k(true);
+                    new c41(this.n, x73Var).Q(R.raw.voip_invite, 36, pl.P2(qf6.M0(2131744218, null), wtb.Xc, 0, new igb(this, (byte) 1), x73Var)).k(true);
                     int i4 = -this.V1;
                     this.V1 = i4;
                     pl.C3(i4, ehbVar, null);

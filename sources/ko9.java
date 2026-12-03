@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public abstract class ko9 {
     public static EditTextBoldCursor a(Context context, stb stbVar, String str, String str2) {
@@ -78,7 +78,7 @@ public abstract class ko9 {
                     }
                 }
             }, false);
-            dy5Var.b(R.drawable.left_status_profile, qf6.M0(2131745711, null), new tv6((Object) eVar, (Object) wn9Var, z, (byte) 18), false);
+            dy5Var.b(R.drawable.left_status_profile, qf6.M0(2131745710, null), new tv6((Object) eVar, (Object) wn9Var, z, (byte) 18), false);
             dy5Var.c0();
             return dy5Var;
         }
@@ -141,7 +141,7 @@ public abstract class ko9 {
                     }
                 }
             }, false);
-            dy5Var.b(R.drawable.left_status_profile, qf6.M0(2131745711, null), new af7(eVar, (Object) context, (Object) stbVar, (Object) un9Var, z, (byte) 17), false);
+            dy5Var.b(R.drawable.left_status_profile, qf6.M0(2131745710, null), new af7(eVar, (Object) context, (Object) stbVar, (Object) un9Var, z, (byte) 17), false);
             dy5Var.c0();
             return dy5Var;
         }
@@ -165,7 +165,7 @@ public abstract class ko9 {
         TL_iv.pageBlockButtonRow d = un9Var.d();
         TL_keyboard.PageButton pageButton = (d == null || i < 0 || i >= d.buttons.size()) ? null : d.buttons.get(i);
         TL_keyboard.InlineButtonType inlineButtonType = pageButton == null ? null : pageButton.type;
-        g(context, stbVar, un9Var, z, qf6.M0(c ? 2131745714 : 2131745718, null), qf6.M0(2131745722, null), inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy ? ((TL_keyboard.TL_inlineButtonTypeCopy) inlineButtonType).copy_text : "", new fo9(un9Var, (byte) 2));
+        g(context, stbVar, un9Var, z, qf6.M0(c ? 2131745713 : 2131745717, null), qf6.M0(2131745721, null), inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy ? ((TL_keyboard.TL_inlineButtonTypeCopy) inlineButtonType).copy_text : "", new fo9(un9Var, (byte) 2));
     }
 
     public static void e(Context context, stb stbVar, un9 un9Var, boolean z) {
@@ -174,7 +174,7 @@ public abstract class ko9 {
         TL_iv.pageBlockButtonRow d = un9Var.d();
         TL_keyboard.PageButton pageButton = (d == null || i < 0 || i >= d.buttons.size()) ? null : d.buttons.get(i);
         TL_keyboard.InlineButtonType inlineButtonType = pageButton == null ? null : pageButton.type;
-        g(context, stbVar, un9Var, z, qf6.M0(c ? 2131745713 : 2131745717, null), qf6.M0(2131745720, null), inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl ? ((TL_keyboard.TL_inlineButtonTypeUrl) inlineButtonType).url : "http://", new fo9(un9Var, (byte) 0));
+        g(context, stbVar, un9Var, z, qf6.M0(c ? 2131745712 : 2131745716, null), qf6.M0(2131745719, null), inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl ? ((TL_keyboard.TL_inlineButtonTypeUrl) inlineButtonType).url : "http://", new fo9(un9Var, (byte) 0));
     }
 
     public static void f(e eVar, Context context, stb stbVar, un9 un9Var, boolean z) {
@@ -182,7 +182,7 @@ public abstract class ko9 {
         LinearLayout i = ep9.i(context, 1);
         int i2 = 0;
         i.setPadding(pl.M(24.0f), 0, pl.M(24.0f), 0);
-        String M0 = qf6.M0(2131745721, null);
+        String M0 = qf6.M0(2131745720, null);
         int i3 = un9Var.b;
         TL_iv.pageBlockButtonRow d = un9Var.d();
         TL_keyboard.PageButton pageButton = (d == null || i3 < 0 || i3 >= d.buttons.size()) ? null : d.buttons.get(i3);
@@ -190,13 +190,13 @@ public abstract class ko9 {
         i.addView(a, sye.o(-1, 64));
         rf7 rf7Var = new rf7((Object) a, (Object) eVar, z, (Object) un9Var, (byte) 11);
         AlertDialog$Builder alertDialog$Builder = z ? new AlertDialog$Builder(0, stbVar, context) : new vd(0, stbVar, context);
-        String M02 = qf6.M0(c ? 2131745712 : 2131745716, null);
+        String M02 = qf6.M0(c ? 2131745711 : 2131745715, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M02;
         alertDialog$Builder.n(i);
         alertDialog$Builder.j(qf6.M0(2131747545, null), new ig(c, (Object) rf7Var, (Object) a, (Object) un9Var, (byte) 7));
         if (c) {
-            alertDialog$Builder.h(qf6.M0(2131745719, null), new jk9(rf7Var, (byte) 5));
+            alertDialog$Builder.h(qf6.M0(2131745718, null), new jk9(rf7Var, (byte) 5));
             String M03 = qf6.M0(2131751555, null);
             fo9 fo9Var = new fo9(un9Var, (byte) 1);
             qdVar.q0 = M03;
@@ -213,7 +213,7 @@ public abstract class ko9 {
     public static void g(Context context, stb stbVar, un9 un9Var, boolean z, String str, String str2, String str3, fo9 fo9Var) {
         LinearLayout i = ep9.i(context, 1);
         i.setPadding(pl.M(24.0f), 0, pl.M(24.0f), 0);
-        String M0 = qf6.M0(2131745721, null);
+        String M0 = qf6.M0(2131745720, null);
         int i2 = un9Var.b;
         TL_iv.pageBlockButtonRow d = un9Var.d();
         TL_keyboard.PageButton pageButton = (d == null || i2 < 0 || i2 >= d.buttons.size()) ? null : d.buttons.get(i2);
@@ -244,7 +244,7 @@ public abstract class ko9 {
         boolean z2 = inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy;
         String l = z2 ? ((TL_keyboard.TL_inlineButtonTypeCopy) inlineButtonType).copy_text : wr9.l(wn9Var.e);
         wn9Var.f.r3(false);
-        wn9Var.a.J(qf6.M0(z2 ? 2131745714 : 2131745718, null), qf6.M0(2131745722, null), l, false, !z, new ho9(wn9Var, (byte) 1));
+        wn9Var.a.J(qf6.M0(z2 ? 2131745713 : 2131745717, null), qf6.M0(2131745721, null), l, false, !z, new ho9(wn9Var, (byte) 1));
     }
 
     public static void i(wn9 wn9Var, boolean z) {
@@ -254,7 +254,7 @@ public abstract class ko9 {
         boolean z2 = inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl;
         String str = z2 ? ((TL_keyboard.TL_inlineButtonTypeUrl) inlineButtonType).url : "http://";
         wn9Var.f.r3(false);
-        wn9Var.a.J(qf6.M0(z2 ? 2131745713 : 2131745717, null), qf6.M0(2131745720, null), str, true, !z, new ho9(wn9Var, (byte) 0));
+        wn9Var.a.J(qf6.M0(z2 ? 2131745712 : 2131745716, null), qf6.M0(2131745719, null), str, true, !z, new ho9(wn9Var, (byte) 0));
     }
 
     public static void j(AlertDialog$Builder alertDialog$Builder, EditTextBoldCursor editTextBoldCursor, int i, stb stbVar) {

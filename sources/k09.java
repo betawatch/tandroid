@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class k09 extends e implements as7 {
     public int E;
@@ -132,7 +132,7 @@ public final class k09 extends e implements as7 {
         bra braVar = this.simpleActionBar;
         if (this.n) {
             braVar.setSubtitle(qf6.M0(2131747609, null));
-            this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+            this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         } else {
             braVar.setSubtitle(qf6.M0(2131751641, null));
         }
@@ -222,11 +222,11 @@ public final class k09 extends e implements as7 {
             Parcelable parcelable = null;
             if (i == i2) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
-                String M0 = qf6.M0(2131745814, null);
+                String M0 = qf6.M0(2131745813, null);
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
-                qdVar.U = qf6.M0(2131745815, null);
-                alertDialog$Builder.j(qf6.M0(2131745830, null), new f09(this, str));
+                qdVar.U = qf6.M0(2131745814, null);
+                alertDialog$Builder.j(qf6.M0(2131745829, null), new f09(this, str));
                 alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                 showDialog(qdVar);
                 TextView textView = (TextView) qdVar.c(-1);
@@ -655,7 +655,7 @@ public final class k09 extends e implements as7 {
         Uri uri = (Uri) intent.getParcelableExtra("android.intent.extra.ringtone.PICKED_URI");
         String str = null;
         if (uri != null && (ringtone = RingtoneManager.getRingtone(a.b, uri)) != null) {
-            str = i == 13 ? uri.equals(Settings.System.DEFAULT_RINGTONE_URI) ? qf6.M0(2131751556, null) : ringtone.getTitle(getParentActivity()) : uri.equals(Settings.System.DEFAULT_NOTIFICATION_URI) ? qf6.M0(2131744993, null) : ringtone.getTitle(getParentActivity());
+            str = i == 13 ? uri.equals(Settings.System.DEFAULT_RINGTONE_URI) ? qf6.M0(2131751556, null) : ringtone.getTitle(getParentActivity()) : uri.equals(Settings.System.DEFAULT_NOTIFICATION_URI) ? qf6.M0(2131744992, null) : ringtone.getTitle(getParentActivity());
             ringtone.stop();
         }
         SharedPreferences.Editor edit = ah7.s1(this.currentAccount).Z3.edit();

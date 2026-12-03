@@ -23,7 +23,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ig8 extends d6 {
     public final /* synthetic */ stb a;
@@ -186,11 +186,11 @@ public final class ig8 extends d6 {
                         }
                     }
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.b.E, this.a);
-                    alertDialog$Builder.k(qf6.M0(2131745654, "SaveGroupMedia"));
-                    alertDialog$Builder.f(qf6.M0(2131745653, "SaveGroupMediaMessage"));
+                    alertDialog$Builder.k(qf6.M0(2131745653, "SaveGroupMedia"));
+                    alertDialog$Builder.f(qf6.M0(2131745652, "SaveGroupMediaMessage"));
                     alertDialog$Builder.a.J = wtb.gh;
                     u87 u87Var6 = this.b.S4;
-                    String M02 = (u87Var6 == null || !u87Var6.H4() || this.b.S4.E3()) ? qf6.M0(2131743778, "ThisPhoto") : qf6.M0(2131743779, "ThisMedia");
+                    String M02 = (u87Var6 == null || !u87Var6.H4() || this.b.S4.E3()) ? qf6.M0(2131743777, "ThisPhoto") : qf6.M0(2131743778, "ThisMedia");
                     final byte b3 = true ? (byte) 1 : (byte) 0;
                     alertDialog$Builder.g(M02, new nd(this) { // from class: ag8
                         public final /* synthetic */ ig8 b;
@@ -658,7 +658,7 @@ public final class ig8 extends d6 {
                     alertDialog$Builder2.f(qf6.M0(2131750536, "ForwardGroupMediaMessage"));
                     alertDialog$Builder2.a.J = wtb.gh;
                     final byte b4 = 0;
-                    alertDialog$Builder2.g(r0 != false ? qf6.M0(2131743778, "ThisPhoto") : qf6.M0(2131743779, str2), new nd(this) { // from class: ag8
+                    alertDialog$Builder2.g(r0 != false ? qf6.M0(2131743777, "ThisPhoto") : qf6.M0(2131743778, str2), new nd(this) { // from class: ag8
                         public final /* synthetic */ ig8 b;
 
                         {

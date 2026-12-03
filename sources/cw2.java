@@ -49,7 +49,7 @@ import org.webrtc.RtpSender;
 import org.webrtc.RtpTransceiver;
 import org.webrtc.StatsObserver;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cw2 implements nd, Continuation, OnFailureListener, omb, jf3, tic, qp3, fw6, SuccessContinuation, bc9, zx, lv2, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable {
     public final /* synthetic */ byte a;
@@ -423,7 +423,7 @@ public final /* synthetic */ class cw2 implements nd, Continuation, OnFailureLis
         switch (b) {
             case 0:
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
-                ((ContactsActivity) obj3).h0((TLRPC.User) obj2, false, editTextBoldCursor != null ? editTextBoldCursor.getText().toString() : "0");
+                ((ContactsActivity) obj3).g0((TLRPC.User) obj2, false, editTextBoldCursor != null ? editTextBoldCursor.getText().toString() : "0");
                 break;
             case 3:
                 DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj3;

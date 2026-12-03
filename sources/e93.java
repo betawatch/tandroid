@@ -17,7 +17,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class e93 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -75,7 +75,7 @@ public final /* synthetic */ class e93 implements View.OnClickListener {
                         String M0 = qf6.M0(2131751558, null);
                         qd qdVar = alertDialog$Builder2.a;
                         qdVar.S = M0;
-                        qdVar.U = qf6.M0(2131745552, null);
+                        qdVar.U = qf6.M0(2131745551, null);
                         alertDialog$Builder2.j(qf6.M0(2131746459, null), new cw2(dataSettingsActivity, str, alertDialog$Builder, b3));
                         op8.y(null, 2131753741, alertDialog$Builder2, null);
                         break;
@@ -316,7 +316,7 @@ public final /* synthetic */ class e93 implements View.OnClickListener {
                                 break;
                             }
                         } else {
-                            new c41(z7bVar.c, stbVar).t(pl.U2(qf6.M0(2131744525, null)), null).k(true);
+                            new c41(z7bVar.c, stbVar).t(pl.U2(qf6.M0(2131744524, null)), null).k(true);
                             break;
                         }
                     }

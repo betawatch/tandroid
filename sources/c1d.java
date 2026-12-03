@@ -16,7 +16,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public abstract class c1d {
     public static DecimalFormat a;
@@ -102,11 +102,11 @@ public abstract class c1d {
         ly0 g = ep9.g(1, stbVar, context, false);
         TL_wallet.walletStakingInfo b2 = a75.c(i).b();
         String b3 = b(b2 != null ? b2.apr : 0.0d);
-        LinearLayout g2 = g(2131742573, stbVar, context);
-        g2.addView(a(context, R.drawable.outline_gram_24, qf6.M0(2131742595, null), qf6.a0(null, null, 2131742594, b3), stbVar), sye.k(16.0f, 0.0f, 16.0f, 18.0f, -1, -2));
-        g2.addView(a(context, R.drawable.menu_feature_withdrawals, qf6.M0(2131742593, null), qf6.M0(2131742592, null), stbVar), sye.k(16.0f, 0.0f, 16.0f, 8.0f, -1, -2));
+        LinearLayout g2 = g(2131742572, stbVar, context);
+        g2.addView(a(context, R.drawable.outline_gram_24, qf6.M0(2131742594, null), qf6.a0(null, null, 2131742593, b3), stbVar), sye.k(16.0f, 0.0f, 16.0f, 18.0f, -1, -2));
+        g2.addView(a(context, R.drawable.menu_feature_withdrawals, qf6.M0(2131742592, null), qf6.M0(2131742591, null), stbVar), sye.k(16.0f, 0.0f, 16.0f, 8.0f, -1, -2));
         b61 i2 = zzb.i(24, stbVar, context, true);
-        i2.i(gvcVar != null ? qf6.M0(2131742596, null) : q0b.f2(qf6.M0(2131743527, null)), false, true);
+        i2.i(gvcVar != null ? qf6.M0(2131742595, null) : q0b.f2(qf6.M0(2131743526, null)), false, true);
         i2.setOnClickListener(new aob(g, gvcVar, (byte) 24));
         g2.addView(i2, sye.t(-1, 48, 55, 8, 24, 8, 12));
         g.N = g2;

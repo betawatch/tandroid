@@ -20,7 +20,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class lj6 extends vsa {
     public boolean E;
@@ -60,7 +60,7 @@ public final class lj6 extends vsa {
         float f2 = 2.0f;
         textView.setLineSpacing(pl.M(2.0f), 1.0f);
         textView.setGravity(49);
-        textView.setText(qf6.M0(2131745235, null));
+        textView.setText(qf6.M0(2131745234, null));
         addView(textView, sye.t(-2, -2, 1, 8, pl.O1() ? 16 : 72, 8, 0));
         TextView textView2 = new TextView(context);
         this.d = textView2;
@@ -181,7 +181,7 @@ public final class lj6 extends vsa {
         textView4.setTextSize(1, 15.0f);
         textView4.setLineSpacing(pl.M(f4), 1.0f);
         textView4.setPadding(pl.M(16.0f), 0, pl.M(16.0f), 0);
-        textView4.setText(qf6.M0(2131742359, null));
+        textView4.setText(qf6.M0(2131742358, null));
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.addView(textView4, sye.d(-1, 56.0f, 80, 0.0f, 0.0f, 0.0f, 32.0f));
         addView(frameLayout, sye.r(-1, -1, 80));

@@ -13,7 +13,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class t75 implements jic {
     public final /* synthetic */ byte a;
@@ -146,13 +146,13 @@ public final /* synthetic */ class t75 implements jic {
                         iArr[0] = 1;
                         SpannableStringBuilder r = c.r(wallettransaction.fee, true);
                         CharSequence q = cVar2.q(wallettransaction.fee, true);
-                        textView.setText(TextUtils.isEmpty(q) ? qf6.V(null, null, 2131742754, r) : qf6.V(null, null, 2131742753, r, q));
+                        textView.setText(TextUtils.isEmpty(q) ? qf6.V(null, null, 2131742753, r) : qf6.V(null, null, 2131742752, r, q));
                     } else if (cVar2.A() < s85Var.c) {
                         iArr[0] = 2;
-                        textView.setText(qf6.M0(2131742700, null));
+                        textView.setText(qf6.M0(2131742699, null));
                     } else {
                         iArr[0] = 3;
-                        textView.setText(qf6.M0(2131742542, null));
+                        textView.setText(qf6.M0(2131742541, null));
                         if (str9 != null) {
                             t85.m("widget preview", str9);
                         }

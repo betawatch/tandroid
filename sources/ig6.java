@@ -4,7 +4,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ig6 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -38,7 +38,7 @@ public final /* synthetic */ class ig6 implements RequestDelegate {
                                         vg6Var2.finishFragment();
                                         break;
                                     } else {
-                                        zzb.x(null, 2131743518, c41.b0(vg6Var2), null);
+                                        zzb.x(null, 2131743517, c41.b0(vg6Var2), null);
                                         break;
                                     }
                                 } else {
@@ -52,7 +52,7 @@ public final /* synthetic */ class ig6 implements RequestDelegate {
                                         break;
                                     } else {
                                         vg6Var2.b.b(false);
-                                        zzb.x(null, 2131743518, c41.b0(vg6Var2), null);
+                                        zzb.x(null, 2131743517, c41.b0(vg6Var2), null);
                                         break;
                                     }
                                 } else {
@@ -81,7 +81,7 @@ public final /* synthetic */ class ig6 implements RequestDelegate {
                                         vg6Var2.finishFragment();
                                         break;
                                     } else {
-                                        zzb.x(null, 2131743518, c41.b0(vg6Var2), null);
+                                        zzb.x(null, 2131743517, c41.b0(vg6Var2), null);
                                         break;
                                     }
                                 } else {
@@ -95,7 +95,7 @@ public final /* synthetic */ class ig6 implements RequestDelegate {
                                         break;
                                     } else {
                                         vg6Var2.b.b(false);
-                                        zzb.x(null, 2131743518, c41.b0(vg6Var2), null);
+                                        zzb.x(null, 2131743517, c41.b0(vg6Var2), null);
                                         break;
                                     }
                                 } else {

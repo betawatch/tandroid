@@ -23,7 +23,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jg3 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -340,7 +340,7 @@ public final /* synthetic */ class jg3 implements View.OnClickListener {
                             if (eVar2 instanceof cw1) {
                                 gk5Var.l(((cw1) eVar2).L);
                             }
-                            gk5Var.u(qf6.M0(2131744910, null));
+                            gk5Var.u(qf6.M0(2131744909, null));
                             gk5Var.r0 = new ch(gk5Var, b2);
                             fragmentContextView.C0.addView(gk5Var, sye.e(-1, es7.f2, 55));
                             gk5Var.y(fragmentContextView.G, true);
@@ -451,7 +451,7 @@ public final /* synthetic */ class jg3 implements View.OnClickListener {
                 final l05 l05Var = (l05) this.b;
                 final TLRPC.User user = (TLRPC.User) this.c;
                 dy5 I = dy5.I(l05Var.c, l05Var.H0, (View) view.getParent());
-                I.b(R.drawable.profile_discuss, qf6.M0(2131745314, null), new Runnable() { // from class: c05
+                I.b(R.drawable.profile_discuss, qf6.M0(2131745313, null), new Runnable() { // from class: c05
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b5 = b4;
@@ -595,8 +595,8 @@ public final /* synthetic */ class jg3 implements View.OnClickListener {
             case 27:
                 uv5 uv5Var = (uv5) this.b;
                 o79 o79Var = (o79) this.c;
-                if (!sl3.E4) {
-                    sl3.E4 = true;
+                if (!sl3.F4) {
+                    sl3.F4 = true;
                     boolean o = wtb.I.o();
                     boolean z5 = !o;
                     vtb O0 = !o ? wtb.O0("Night") : wtb.O0("Blue");

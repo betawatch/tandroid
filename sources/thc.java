@@ -19,7 +19,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class thc extends mz0 implements as7 {
     public final byte O1;
@@ -94,7 +94,7 @@ public final class thc extends mz0 implements as7 {
         uub.h(i2, w73Var, om7Var);
         om7Var.setOnSearchTextChange(new ohc(this, b2));
         hashSet.isEmpty();
-        om7Var.b.s(qf6.M0(2131745549, null), false);
+        om7Var.b.s(qf6.M0(2131745548, null), false);
         yv8 yv8Var = new yv8((byte) 15, getContext(), this);
         this.R1 = yv8Var;
         ViewGroup viewGroup = this.b;
@@ -177,7 +177,7 @@ public final class thc extends mz0 implements as7 {
                                         if (arrayList4.size() == 1) {
                                             long j = ((TLRPC.User) arrayList4.get(0)).id;
                                             if (mhc.b(j)) {
-                                                a10.v(qf6.a0(null, null, 2131743381, vh3.s(j)), new c41(thcVar.c, thcVar.H0), R.raw.error, 36);
+                                                a10.v(qf6.a0(null, null, 2131743380, vh3.s(j)), new c41(thcVar.c, thcVar.H0), R.raw.error, 36);
                                                 break;
                                             } else {
                                                 i15 i15Var = new i15(thcVar.getContext(), thcVar.a, j, d, new ohc(thcVar, b5));
@@ -244,7 +244,7 @@ public final class thc extends mz0 implements as7 {
                                         if (arrayList4.size() == 1) {
                                             long j = ((TLRPC.User) arrayList4.get(0)).id;
                                             if (mhc.b(j)) {
-                                                a10.v(qf6.a0(null, null, 2131743381, vh3.s(j)), new c41(thcVar.c, thcVar.H0), R.raw.error, 36);
+                                                a10.v(qf6.a0(null, null, 2131743380, vh3.s(j)), new c41(thcVar.c, thcVar.H0), R.raw.error, 36);
                                                 break;
                                             } else {
                                                 i15 i15Var = new i15(thcVar.getContext(), thcVar.a, j, d, new ohc(thcVar, b5));
@@ -323,7 +323,7 @@ public final class thc extends mz0 implements as7 {
                 return qf6.M0(2131749370, null);
             }
             if (b != 2) {
-                return b != 4 ? qf6.M0(2131749363, null) : qf6.M0(2131743061, null);
+                return b != 4 ? qf6.M0(2131749363, null) : qf6.M0(2131743060, null);
             }
         }
         return qf6.M0(2131749364, null);
@@ -558,7 +558,7 @@ public final class thc extends mz0 implements as7 {
                 M = 0;
             }
             if (this.n2 != null && b == 4) {
-                String M02 = qf6.M0(2131743056, null);
+                String M02 = qf6.M0(2131743055, null);
                 x7a x7aVar3 = new x7a(9, false);
                 x7aVar3.h = (byte) 3;
                 x7aVar3.i = R.drawable.msg2_link2;

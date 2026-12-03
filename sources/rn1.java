@@ -15,7 +15,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.a;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rn1 implements jic {
     public final /* synthetic */ byte a;
@@ -115,10 +115,10 @@ public final /* synthetic */ class rn1 implements jic {
                 boolean z7 = z;
                 if (j != 0) {
                     if (z) {
-                        i = 2131743197;
+                        i = 2131743196;
                         i2 = R.drawable.msg_channel;
                     } else {
-                        i = 2131745314;
+                        i = 2131745313;
                         i2 = R.drawable.msg_discussion;
                     }
                     objArr2 = objArr;
@@ -135,7 +135,7 @@ public final /* synthetic */ class rn1 implements jic {
                 L.k();
                 if (j != 0) {
                     spannableString = null;
-                    L.n(tLObject, qf6.M0(objArr2 != false ? 2131743182 : z7 ? 2131743196 : 2131743189, null), new vo0(cw1Var2, j, (byte) 4));
+                    L.n(tLObject, qf6.M0(objArr2 != false ? 2131743181 : z7 ? 2131743195 : 2131743188, null), new vo0(cw1Var2, j, (byte) 4));
                 } else {
                     spannableString = null;
                     L.p(13, pl.M(200.0f), qf6.M0(2131747851, null));
@@ -355,10 +355,10 @@ public final /* synthetic */ class rn1 implements jic {
                     wz9 e = gr7Var.e(L2);
                     if (j2 != 0) {
                         if (z5) {
-                            i3 = 2131743197;
+                            i3 = 2131743196;
                             i4 = R.drawable.msg_channel;
                         } else {
-                            i3 = 2131745314;
+                            i3 = 2131745313;
                             i4 = R.drawable.msg_discussion;
                         }
                         L2.b(i4, qf6.M0(i3, null), new er7(gr7Var, j2, r10 ? (byte) 1 : (byte) 0), false);
@@ -369,7 +369,7 @@ public final /* synthetic */ class rn1 implements jic {
                     }
                     L2.k();
                     if (j2 != 0) {
-                        L2.n(tLObject2, qf6.M0(z6 ? 2131743182 : z5 ? 2131743196 : 2131743189, null), new er7(gr7Var, j2, (byte) 1));
+                        L2.n(tLObject2, qf6.M0(z6 ? 2131743181 : z5 ? 2131743195 : 2131743188, null), new er7(gr7Var, j2, (byte) 1));
                     } else {
                         L2.p(13, pl.M(200.0f), qf6.M0(2131747851, null));
                     }

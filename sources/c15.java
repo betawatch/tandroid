@@ -22,7 +22,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class c15 extends FrameLayout implements ptb {
     public static final int[] w0 = {-2781403, -3635939};
@@ -553,7 +553,7 @@ public class c15 extends FrameLayout implements ptb {
                 } else if (z4) {
                     textView3.setPadding(pl.M(8.0f), 0, pl.M(10.0f), 0);
                     int v4 = wtb.v(stargiftattributebackdrop.center_color | (-16777216), wtb.p1(0.55f, stargiftattributebackdrop.pattern_color | (-16777216)));
-                    if (gy7.n(starGift)) {
+                    if (gy7.o(starGift)) {
                         xj xjVar = xj.b;
                         no2[] no2VarArr = new no2[1];
                         b = 0;
@@ -796,7 +796,7 @@ public class c15 extends FrameLayout implements ptb {
                 f = 10.0f;
                 TL_stars.StarGift starGift = savedStarGift.gift;
                 f2 = 8.0f;
-                if (starGift.resell_amount != null && (!gy7.n(starGift) || ah7.s1(this.a).n4.w0.f)) {
+                if (starGift.resell_amount != null && (!gy7.o(starGift) || ah7.s1(this.a).n4.w0.f)) {
                     textView.setVisibility(0);
                     FrameLayout.LayoutParams layoutParams2 = this.F;
                     layoutParams2.topMargin = 0;
@@ -804,9 +804,9 @@ public class c15 extends FrameLayout implements ptb {
                     textView.setPadding(pl.M(8.0f), 0, pl.M(10.0f), 0);
                     textView.setTextSize(1, 12.0f);
                     no2[] no2VarArr = new no2[1];
-                    boolean n2 = gy7.n(savedStarGift.gift);
+                    boolean o = gy7.o(savedStarGift.gift);
                     TL_stars.StarGift starGift2 = savedStarGift.gift;
-                    if (n2) {
+                    if (o) {
                         if (starGift2 == null) {
                             hdVar2 = hdVar3;
                             j2 = j;
@@ -986,7 +986,7 @@ public class c15 extends FrameLayout implements ptb {
         if (this.P != z) {
             this.P = z;
             if (getUniqueStarGift() != null) {
-                String M0 = z ? qf6.M0(2131742738, null) : "#".concat(qf6.E(r2.num, ','));
+                String M0 = z ? qf6.M0(2131742737, null) : "#".concat(qf6.E(r2.num, ','));
                 d15 d15Var = this.f;
                 if (!z2) {
                     d15Var.b(M0, true);
@@ -1021,7 +1021,7 @@ public class c15 extends FrameLayout implements ptb {
             }
             d15Var.setVisibility(0);
             TL_stars.StarGift starGift2 = this.f0.gift;
-            if (starGift2.resell_amount == null || (gy7.n(starGift2) && !ah7.s1(this.a).n4.w0.f)) {
+            if (starGift2.resell_amount == null || (gy7.o(starGift2) && !ah7.s1(this.a).n4.w0.f)) {
                 setRibbonColorKey(wtb.Cj);
                 d15Var.setStrokeColor(0);
                 this.p0 = false;

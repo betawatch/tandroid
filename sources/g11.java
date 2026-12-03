@@ -41,7 +41,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class g11 implements RequestDelegateTimestamp, mic, nd, ml3, of9, r9, uc0, cc9, mg7, pj, b36, pb9, x89, gj7, ResultCallback, vn5, cd8, jr5, e32 {
     public final /* synthetic */ byte a;
@@ -171,7 +171,7 @@ public final /* synthetic */ class g11 implements RequestDelegateTimestamp, mic,
                 if (!x22Var.X2 || !(eVar instanceof cw1) || (chat = ((cw1) eVar).e) == null || oe2.N(chat) || !chat.slowmode_enabled || chatAttachAlertPhotoLayout.a0 == 2) {
                     return;
                 }
-                rj.L(chatAttachAlertPhotoLayout.getContext(), qf6.M0(2131745023, null), qf6.M0(2131745016, null), null, null, chatAttachAlertPhotoLayout.c).o();
+                rj.L(chatAttachAlertPhotoLayout.getContext(), qf6.M0(2131745022, null), qf6.M0(2131745015, null), null, null, chatAttachAlertPhotoLayout.c).o();
                 if (chatAttachAlertPhotoLayout.a0 == 1) {
                     chatAttachAlertPhotoLayout.a0 = (byte) 2;
                     return;

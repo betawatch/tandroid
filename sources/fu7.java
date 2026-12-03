@@ -77,7 +77,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final class fu7 extends pg0 implements as7 {
     public static String k0;
@@ -2163,7 +2163,7 @@ public final class fu7 extends pg0 implements as7 {
                                 user = null;
                             }
                             user2 = user;
-                            L0 = qf6.L0(2131745406);
+                            L0 = qf6.L0(2131745405);
                             fileLocation = null;
                             chat = null;
                             z10 = false;
@@ -2206,7 +2206,7 @@ public final class fu7 extends pg0 implements as7 {
                                 if (j6 == 489001) {
                                     L02 = qf6.L0(2131753106);
                                 } else if (j6 == 489000) {
-                                    L02 = qf6.L0(2131743255);
+                                    L02 = qf6.L0(2131743254);
                                 } else if (mhc.A(j6)) {
                                     L02 = qf6.L0(2131745978);
                                 } else if (j6 == j5) {
@@ -2770,9 +2770,9 @@ public final class fu7 extends pg0 implements as7 {
                                                 sb42.append(qf6.G(intValue2, "StoryNotification1", arrayList20.get(0)));
                                             }
                                         } else if (arrayList20.size() == 2) {
-                                            sb42.append(qf6.Z(2131744240, arrayList20.get(0), arrayList20.get(1)));
+                                            sb42.append(qf6.Z(2131744239, arrayList20.get(0), arrayList20.get(1)));
                                         } else if (arrayList20.size() == 3 && fu7Var.E.size() == 3) {
-                                            sb42.append(qf6.Z(2131744239, e((String) arrayList20.get(0)), e((String) arrayList20.get(1)), e((String) arrayList20.get(2))));
+                                            sb42.append(qf6.Z(2131744238, e((String) arrayList20.get(0)), e((String) arrayList20.get(1)), e((String) arrayList20.get(2))));
                                         } else {
                                             sb42.append(qf6.G(fu7Var.E.size() - 2, "StoryNotification4", e((String) arrayList20.get(0)), e((String) arrayList20.get(1))));
                                         }
@@ -4414,10 +4414,10 @@ public final class fu7 extends pg0 implements as7 {
                         tL_message.message = G;
                     }
                 } else if (arrayList.size() == 2) {
-                    G = qf6.Z(2131744240, arrayList.get(0), arrayList.get(1));
+                    G = qf6.Z(2131744239, arrayList.get(0), arrayList.get(1));
                     tL_message.message = G;
                 } else if (arrayList.size() == 3 && this.E.size() == 3) {
-                    G = qf6.Z(2131744239, e((String) arrayList.get(0)), e((String) arrayList.get(1)), e((String) arrayList.get(2)));
+                    G = qf6.Z(2131744238, e((String) arrayList.get(0)), e((String) arrayList.get(1)), e((String) arrayList.get(2)));
                     tL_message.message = G;
                 } else {
                     G = qf6.G(this.E.size() - 2, "StoryNotification4", e((String) arrayList.get(0)), e((String) arrayList.get(1)));
@@ -6667,7 +6667,7 @@ public final class fu7 extends pg0 implements as7 {
                             ok.g();
                             if (z6) {
                                 uri2 = null;
-                                str31 = qf6.M0(2131745406, null);
+                                str31 = qf6.M0(2131745405, null);
                             } else {
                                 uri2 = null;
                                 str31 = str23;
@@ -7150,7 +7150,7 @@ public final class fu7 extends pg0 implements as7 {
                                     return ((TLRPC.TL_messageMediaPoll) messageMedia2).poll.quiz ? qf6.L0(2131746159) : qf6.L0(2131746899);
                                 }
                                 if (messageMedia2 instanceof TLRPC.TL_messageMediaToDo) {
-                                    return qf6.L0(2131743746);
+                                    return qf6.L0(2131743745);
                                 }
                                 if (messageMedia2 instanceof TLRPC.TL_messageMediaWidget) {
                                     return TextUtils.isEmpty(message6.message) ? qf6.L0(2131753911) : O(u87Var);
@@ -7172,10 +7172,10 @@ public final class fu7 extends pg0 implements as7 {
                                         return !TextUtils.isEmpty(u87Var.v) ? O(u87Var) : qf6.L0(2131748346);
                                     }
                                     if (!((TLRPC.TL_messageMediaStory) messageMedia2).via_mention) {
-                                        return qf6.L0(2131744376);
+                                        return qf6.L0(2131744375);
                                     }
                                     String str2 = strArr[0];
-                                    return qf6.Z(2131744233, str2 != null ? str2 : "");
+                                    return qf6.Z(2131744232, str2 != null ? str2 : "");
                                 }
                                 if (u87Var.t4() || u87Var.K2()) {
                                     String W1 = u87Var.W1();
@@ -7205,10 +7205,10 @@ public final class fu7 extends pg0 implements as7 {
                                 return l(u87Var, s);
                             }
                             if (messageAction instanceof TLRPC.TL_messageActionSetSameChatWallPaper) {
-                                return qf6.L0(2131742493);
+                                return qf6.L0(2131742492);
                             }
                             if (messageAction instanceof TLRPC.TL_messageActionSetChatWallPaper) {
-                                return qf6.L0(2131742495);
+                                return qf6.L0(2131742494);
                             }
                             if (messageAction instanceof TLRPC.TL_messageActionGeoProximityReached) {
                                 return u87Var.v.toString();
@@ -7220,7 +7220,7 @@ public final class fu7 extends pg0 implements as7 {
                                 return qf6.Z(2131747760, s);
                             }
                             if (messageAction instanceof TLRPC.TL_messageActionLoginUnknownLocation) {
-                                String Z = qf6.Z(2131742325, qf6.D0().B0().format(u87Var.k.date * 1000), qf6.D0().o0().format(u87Var.k.date * 1000));
+                                String Z = qf6.Z(2131742324, qf6.D0().B0().format(u87Var.k.date * 1000), qf6.D0().o0().format(u87Var.k.date * 1000));
                                 String str3 = getUserConfig().f().first_name;
                                 TLRPC.MessageAction messageAction2 = u87Var.k.action;
                                 return qf6.Z(2131747641, str3, Z, messageAction2.title, messageAction2.address);

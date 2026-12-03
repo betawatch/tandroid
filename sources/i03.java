@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class i03 extends e {
     public mc9 a;
@@ -84,7 +84,7 @@ public final class i03 extends e {
         r7 a = this.actionBar.w().a(0, R.drawable.outline_header_search);
         a.N();
         a.I = new p20(this, (byte) 8);
-        a.setSearchFieldHint(qf6.M0(2131745549, null));
+        a.setSearchFieldHint(qf6.M0(2131745548, null));
         this.actionBar.P(wtb.w0(null, wtb.y6, false), true);
         this.actionBar.P(wtb.w0(null, i, false), false);
         this.actionBar.setSearchCursorColor(wtb.w0(null, i, false));

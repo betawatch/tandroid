@@ -16,7 +16,7 @@ import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class he implements Runnable {
     public final /* synthetic */ byte a;
@@ -371,14 +371,14 @@ public final /* synthetic */ class he implements Runnable {
                         qicVar2.a(Integer.valueOf(i10));
                     }
                     if (i10 == 0) {
-                        U2 = qf6.M0(uc1Var.q1 ? 2131743765 : 2131743770, null);
+                        U2 = qf6.M0(uc1Var.q1 ? 2131743764 : 2131743769, null);
                         gk5Var.h = uc1Var.getMeasuredWidth();
                         gk5Var.q(false);
                         gk5Var.n(13.0f, 4.0f, 10.0f, 4.0f);
                         gk5Var.f0 = pl.M(0.0f);
                         gk5Var.e0 = -pl.M(1.0f);
                     } else if (i10 == Integer.MAX_VALUE) {
-                        U2 = qf6.M0(uc1Var.q1 ? 2131743764 : 2131743769, null);
+                        U2 = qf6.M0(uc1Var.q1 ? 2131743763 : 2131743768, null);
                         gk5Var.h = uc1Var.getMeasuredWidth();
                         gk5Var.q(false);
                         gk5Var.n(13.0f, 4.0f, 10.0f, 4.0f);

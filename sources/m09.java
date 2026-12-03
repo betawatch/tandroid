@@ -25,7 +25,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class m09 extends hg0 implements as7, ptb {
     public final u51 A0;
@@ -791,7 +791,7 @@ public final class m09 extends hg0 implements as7, ptb {
         }
         if (this.y != null) {
             if (this.y0 == null) {
-                SpannableStringBuilder append = new SpannableStringBuilder(qf6.M0(2131745548, null)).append((CharSequence) " i");
+                SpannableStringBuilder append = new SpannableStringBuilder(qf6.M0(2131745547, null)).append((CharSequence) " i");
                 no2 no2Var = new no2(R.drawable.ic_ab_other, 0);
                 no2Var.I = 0.55f;
                 no2Var.J = 0.55f;
@@ -969,7 +969,7 @@ public final class m09 extends hg0 implements as7, ptb {
                 if (user5 == null) {
                     charSequence = null;
                 } else if (ah7.K2(user5)) {
-                    charSequence = qf6.M0(2131743962, null);
+                    charSequence = qf6.M0(2131743961, null);
                 } else {
                     TLRPC.User user6 = this.E;
                     if (user6.bot) {
@@ -978,9 +978,9 @@ public final class m09 extends hg0 implements as7, ptb {
                     } else {
                         long j = user6.id;
                         if (j == 489000) {
-                            charSequence = qf6.M0(2131743255, null);
+                            charSequence = qf6.M0(2131743254, null);
                         } else if (mhc.C(j)) {
-                            charSequence = qf6.M0(2131745274, null);
+                            charSequence = qf6.M0(2131745273, null);
                         } else {
                             boolean[] zArr = this.k0;
                             if (zArr == null) {

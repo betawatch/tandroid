@@ -47,7 +47,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class ezc extends View {
     public static final /* synthetic */ int J1 = 0;
@@ -979,7 +979,7 @@ public final class ezc extends View {
         dy5 L = dy5.L(this.a, sycVar);
         L.s = (short) 51;
         if (m(w) || str.equals(this.Q0)) {
-            L.b(R.drawable.msg_colors, qf6.M0(str.equals(this.Q0) ? 2131742737 : 2131742743, null), new Runnable(this) { // from class: wyc
+            L.b(R.drawable.msg_colors, qf6.M0(str.equals(this.Q0) ? 2131742736 : 2131742742, null), new Runnable(this) { // from class: wyc
                 public final /* synthetic */ ezc b;
 
                 {
@@ -1002,7 +1002,7 @@ public final class ezc extends View {
                 }
             }, false);
         }
-        L.b(R.drawable.msg_sticker, qf6.M0(w.b() ? 2131742736 : 2131742744, null), new Runnable(this) { // from class: wyc
+        L.b(R.drawable.msg_sticker, qf6.M0(w.b() ? 2131742735 : 2131742743, null), new Runnable(this) { // from class: wyc
             public final /* synthetic */ ezc b;
 
             {
@@ -1243,7 +1243,7 @@ public final class ezc extends View {
                     if (b02 != null) {
                         gk5 gk5Var = this.x1;
                         if (gk5Var == null) {
-                            gk5Var = C(2131742739, true);
+                            gk5Var = C(2131742738, true);
                             this.x1 = gk5Var;
                         } else if (this.k1 && !(z = gk5Var.W)) {
                             this.k1 = false;
@@ -1272,7 +1272,7 @@ public final class ezc extends View {
                     }
                     if (this.j1 && czcVar2.a > 0.5f && (qibVar = this.d) != null && qibVar.o() && D()) {
                         if (this.y1 == null) {
-                            this.y1 = C(2131742740, false);
+                            this.y1 = C(2131742739, false);
                         }
                         Path path = this.v1;
                         RectF rectF = this.w1;

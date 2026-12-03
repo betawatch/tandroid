@@ -30,7 +30,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public abstract class peb extends FrameLayout implements View.OnClickListener {
     public final um E;
@@ -512,13 +512,13 @@ public abstract class peb extends FrameLayout implements View.OnClickListener {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
             TL_stories.MediaArea mediaArea4 = this.b.b;
             if (mediaArea4 instanceof TL_stories.TL_mediaAreaChannelPost) {
-                spannableStringBuilder.append((CharSequence) qf6.M0(2131744085, null));
+                spannableStringBuilder.append((CharSequence) qf6.M0(2131744084, null));
             } else if (mediaArea4 instanceof TL_stories.TL_mediaAreaStarGift) {
-                spannableStringBuilder.append((CharSequence) qf6.M0(2131744087, null));
+                spannableStringBuilder.append((CharSequence) qf6.M0(2131744086, null));
             } else {
                 if (mediaArea4 instanceof TL_stories.TL_mediaAreaUrl) {
                     gk5Var2.q(true);
-                    spannableStringBuilder.append((CharSequence) qf6.M0(2131744231, null));
+                    spannableStringBuilder.append((CharSequence) qf6.M0(2131744230, null));
                     spannableStringBuilder.append((CharSequence) "\n");
                     TL_stories.TL_mediaAreaUrl tL_mediaAreaUrl = (TL_stories.TL_mediaAreaUrl) this.b.b;
                     int length = spannableStringBuilder.length();
@@ -570,7 +570,7 @@ public abstract class peb extends FrameLayout implements View.OnClickListener {
                     gk5Var2.w();
                     b(true);
                 }
-                spannableStringBuilder.append((CharSequence) qf6.M0(2131744086, null));
+                spannableStringBuilder.append((CharSequence) qf6.M0(2131744085, null));
             }
             z = false;
             SpannableString spannableString3 = new SpannableString(">");

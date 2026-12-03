@@ -11,7 +11,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class tzc extends FrameLayout {
     public boolean E;
@@ -50,7 +50,7 @@ public final class tzc extends FrameLayout {
         uub.X(editTextBoldCursor, i, stbVar);
         uub.D(editTextBoldCursor, wtb.H6, stbVar);
         uub.l(editTextBoldCursor, 30, i, stbVar);
-        editTextBoldCursor.setHint(qf6.M0(2131742641, null));
+        editTextBoldCursor.setHint(qf6.M0(2131742640, null));
         editTextBoldCursor.setBackground(null);
         editTextBoldCursor.setPadding(0, 0, 0, 0);
         editTextBoldCursor.setGravity(16);
@@ -62,7 +62,7 @@ public final class tzc extends FrameLayout {
         addView(editTextBoldCursor, sye.d(-1, 40.0f, 48, 40.0f, 0.0f, 44.0f, 0.0f));
         View view2 = new View(context);
         this.c = view2;
-        view2.setContentDescription(qf6.M0(2131745549, null));
+        view2.setContentDescription(qf6.M0(2131745548, null));
         int i2 = wtb.i6;
         Drawable f0 = wtb.f0(wtb.v0(i2, stbVar), 1, -1);
         qub M = uub.M(i2);
@@ -100,7 +100,7 @@ public final class tzc extends FrameLayout {
         EditTextBoldCursor editTextBoldCursor = this.b;
         editTextBoldCursor.setEnabled(z);
         editTextBoldCursor.setVisibility(0);
-        this.c.setContentDescription(qf6.M0(z ? 2131751998 : 2131745549, null));
+        this.c.setContentDescription(qf6.M0(z ? 2131751998 : 2131745548, null));
         if (!z) {
             pl.v1(editTextBoldCursor);
             editTextBoldCursor.clearFocus();
@@ -203,7 +203,7 @@ public final class tzc extends FrameLayout {
         TextPaint textPaint = this.n;
         textPaint.setTextSize(M);
         textPaint.setTypeface(pl.o());
-        int M2 = pl.M(62.0f) + ((int) Math.ceil(textPaint.measureText(qf6.M0(2131742538, null)))) + ((int) Math.ceil(textPaint.measureText(qf6.M0(2131742805, null))));
+        int M2 = pl.M(62.0f) + ((int) Math.ceil(textPaint.measureText(qf6.M0(2131742537, null)))) + ((int) Math.ceil(textPaint.measureText(qf6.M0(2131742804, null))));
         int size = View.MeasureSpec.getSize(i);
         int min = Math.min(M2, Math.max(0, size - pl.M(48.0f)));
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.a.getLayoutParams();

@@ -12,7 +12,7 @@ import android.os.Looper;
 import java.util.concurrent.CountDownLatch;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final class j75 {
     public final CountDownLatch a = new CountDownLatch(1);
@@ -33,7 +33,7 @@ public final class j75 {
         e();
         try {
             KeyguardManager keyguardManager = (KeyguardManager) this.e.getSystemService("keyguard");
-            Intent createConfirmDeviceCredentialIntent = keyguardManager != null ? keyguardManager.createConfirmDeviceCredentialIntent(qf6.M0(2131742526, null), null) : null;
+            Intent createConfirmDeviceCredentialIntent = keyguardManager != null ? keyguardManager.createConfirmDeviceCredentialIntent(qf6.M0(2131742525, null), null) : null;
             if (createConfirmDeviceCredentialIntent == null) {
                 c("AUTH_UNAVAILABLE");
                 return;
@@ -61,7 +61,7 @@ public final class j75 {
         this.h = new CancellationSignal();
         final byte b = 0;
         final byte b2 = 1;
-        this.i = new AlertDialog.Builder(this.e).setTitle(qf6.M0(2131742526, null)).setMessage(qf6.M0(2131742545, null)).setNegativeButton(qf6.M0(2131752562, null), new DialogInterface.OnClickListener(this) { // from class: g75
+        this.i = new AlertDialog.Builder(this.e).setTitle(qf6.M0(2131742525, null)).setMessage(qf6.M0(2131742544, null)).setNegativeButton(qf6.M0(2131752562, null), new DialogInterface.OnClickListener(this) { // from class: g75
             public final /* synthetic */ j75 b;
 
             {
@@ -81,7 +81,7 @@ public final class j75 {
                         break;
                 }
             }
-        }).setPositiveButton(qf6.M0(2131742507, null), new DialogInterface.OnClickListener(this) { // from class: g75
+        }).setPositiveButton(qf6.M0(2131742506, null), new DialogInterface.OnClickListener(this) { // from class: g75
             public final /* synthetic */ j75 b;
 
             {
@@ -116,7 +116,7 @@ public final class j75 {
 
     public final void d() {
         this.h = new CancellationSignal();
-        new BiometricPrompt.Builder(this.e).setTitle(qf6.M0(2131742526, null)).setAllowedAuthenticators(32783).build().authenticate(this.h, this.e.getMainExecutor(), new h75(this));
+        new BiometricPrompt.Builder(this.e).setTitle(qf6.M0(2131742525, null)).setAllowedAuthenticators(32783).build().authenticate(this.h, this.e.getMainExecutor(), new h75(this));
     }
 
     public final void e() {

@@ -34,7 +34,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class af7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -153,7 +153,7 @@ public final /* synthetic */ class af7 implements Runnable {
         u31 u31Var = sl3Var.k4;
         if (u31Var != null) {
             l31 l31Var = (l31) u31Var.e;
-            l31Var.d.c(qf6.M0(this.b ? 2131742335 : 2131742337, null), true, true);
+            l31Var.d.c(qf6.M0(this.b ? 2131742334 : 2131742336, null), true, true);
             l31Var.setProgress(1.0f);
             o21 button = l31Var.getButton();
             button.setScaleX(0.6f);

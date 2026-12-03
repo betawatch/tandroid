@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class ym2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -69,7 +69,7 @@ public final /* synthetic */ class ym2 implements Runnable {
                         imageView.setScaleType(ImageView.ScaleType.CENTER);
                         frameLayout.addView(imageView, sye.d(24, 24.0f, 19, 12.0f, 12.0f, 12.0f, 12.0f));
                         TextView textView = new TextView(cn2Var.getContext());
-                        en4.u(13.0f, 2131744343, 1, textView, null);
+                        en4.u(13.0f, 2131744342, 1, textView, null);
                         textView.setTextColor(-1);
                         frameLayout.addView(textView, sye.d(-1, -2.0f, 23, 47.0f, 8.0f, 24.0f, 8.0f));
                         dy5 I = dy5.I(cn2Var.a, cn2Var.b, cn2Var);
@@ -84,7 +84,7 @@ public final /* synthetic */ class ym2 implements Runnable {
                             I.o(true);
                         }
                         I.e0 = (short) 220;
-                        I.b(R.drawable.menu_camera_retake, qf6.M0(2131744452, null), new ym2(cn2Var, (byte) 4), false);
+                        I.b(R.drawable.menu_camera_retake, qf6.M0(2131744451, null), new ym2(cn2Var, (byte) 4), false);
                         I.b(R.drawable.msg_delete, qf6.M0(2131751555, null), new ym2(cn2Var, (byte) 5), true);
                         I.o(true);
                         I.r(frameLayout, sye.o(es7.w3, -2));

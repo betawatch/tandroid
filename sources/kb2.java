@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class kb2 extends e implements as7 {
     public LinearLayout E;
@@ -195,7 +195,7 @@ public final class kb2 extends e implements as7 {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
         this.simpleActionBar.setActionBarMenuOnItemClick(new bb2(this, context));
-        this.r = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+        this.r = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         this.n = new u1(context, (byte) 9);
         this.a = new cb2(this, context, this.n, this.resourceProvider);
         FrameLayout frameLayout = new FrameLayout(context);
@@ -208,7 +208,7 @@ public final class kb2 extends e implements as7 {
         this.n.setOrientation(1);
         boolean z = this.o0;
         if (z) {
-            this.simpleActionBar.setTitle(qf6.M0(2131743569, null));
+            this.simpleActionBar.setTitle(qf6.M0(2131743568, null));
         } else {
             boolean z2 = this.b0;
             bra braVar = this.simpleActionBar;
@@ -370,18 +370,18 @@ public final class kb2 extends e implements as7 {
         hj5 hj5Var4 = new hj5(context, 23);
         this.S = hj5Var4;
         hj5Var4.setHeight(46);
-        this.S.setText(qf6.M0(2131745576, null));
+        this.S.setText(qf6.M0(2131745575, null));
         this.R.addView(this.S, sye.o(-1, -2));
         uqb uqbVar = new uqb(context);
         this.T = uqbVar;
-        uqbVar.f(qf6.M0(2131745774, null), this.c0, false);
+        uqbVar.f(qf6.M0(2131745773, null), this.c0, false);
         this.T.setOnClickListener(new ab2(this, (byte) 4));
         this.R.addView(this.T, sye.o(-1, -2));
         this.U = new grb(12, this.resourceProvider, context);
         if (!this.b0 || oe2.n0(this.Y)) {
-            this.U.setText(qf6.M0(2131745772, null));
+            this.U.setText(qf6.M0(2131745771, null));
         } else {
-            this.U.setText(qf6.M0(2131745773, null));
+            this.U.setText(qf6.M0(2131745772, null));
         }
         this.R.addView(this.U, sye.o(-1, -2));
         String K = oe2.K(this.Y, true);

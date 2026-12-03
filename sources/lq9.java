@@ -7,7 +7,7 @@ import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class lq9 extends np9 implements Drawable.Callback {
     public final fgc Z;
@@ -25,9 +25,9 @@ public final class lq9 extends np9 implements Drawable.Callback {
         fgc fgcVar = new fgc();
         this.Z = fgcVar;
         fgcVar.setCallback(this);
-        fgcVar.n = qf6.M0(2131743470, null);
-        fgcVar.o = qf6.M0(2131743471, null);
-        fgcVar.p = qf6.M0(2131743465, null);
+        fgcVar.n = qf6.M0(2131743469, null);
+        fgcVar.o = qf6.M0(2131743470, null);
+        fgcVar.p = qf6.M0(2131743464, null);
         fgcVar.j = new n99(rq9Var, (byte) 17);
         int i4 = this.c;
         this.a0 = i4;

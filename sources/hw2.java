@@ -3,7 +3,7 @@
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class hw2 extends fd9 {
     public boolean a;
@@ -36,7 +36,7 @@ public final class hw2 extends fd9 {
         boolean z = i2 > 0;
         if (i2 != 0 && this.a && (z || this.b)) {
             contactsActivity.w = !z;
-            contactsActivity.f0();
+            contactsActivity.e0();
         }
         this.a = true;
     }

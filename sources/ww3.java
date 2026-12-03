@@ -16,7 +16,7 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ww3 extends e {
     public sw3 E;
@@ -80,9 +80,9 @@ public final class ww3 extends e {
         }
         a aVar = this.actionBar;
         if (this.x == 0) {
-            aVar.setTitle(qf6.M0(2131742419, null));
+            aVar.setTitle(qf6.M0(2131742418, null));
         } else {
-            aVar.setTitle(qf6.M0(2131742410, null));
+            aVar.setTitle(qf6.M0(2131742409, null));
         }
         this.actionBar.w().e(1, qf6.M0(2131751311, null).toUpperCase());
         this.actionBar.setActionBarMenuOnItemClick(new fp2(this, (byte) 13));

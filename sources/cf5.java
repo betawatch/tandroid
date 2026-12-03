@@ -13,7 +13,7 @@ import java.io.File;
 import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class cf5 extends tz7 {
     public final /* synthetic */ byte c;
@@ -95,11 +95,11 @@ public final class cf5 extends tz7 {
                 yj4Var.setScaleType(ImageView.ScaleType.FIT_XY);
                 yj4Var.setLayoutParams(new ViewGroup.LayoutParams(pl.M(200.0f), -1));
                 if (i == 0) {
-                    yj4Var.setContentDescription(qf6.M0(2131742888, null));
-                } else if (i == 1) {
-                    yj4Var.setContentDescription(qf6.M0(2131742886, null));
-                } else {
                     yj4Var.setContentDescription(qf6.M0(2131742887, null));
+                } else if (i == 1) {
+                    yj4Var.setContentDescription(qf6.M0(2131742885, null));
+                } else {
+                    yj4Var.setContentDescription(qf6.M0(2131742886, null));
                 }
                 cmb h = dmb.h(pl.x2(null, i == 0 ? R.raw.record_audio : i == 1 ? R.raw.record_video_p : R.raw.record_video_l));
                 h.s = false;
@@ -230,7 +230,7 @@ public final class cf5 extends tz7 {
                     imageView2.setImageResource(R.drawable.screencast_big);
                     frameLayout.addView(imageView2, sye.d(82, 82.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
                     TextView textView4 = new TextView(ht8Var.getContext());
-                    textView4.setText(qf6.M0(2131742859, null));
+                    textView4.setText(qf6.M0(2131742858, null));
                     textView4.setGravity(17);
                     textView4.setLineSpacing(pl.M(2.0f), 1.0f);
                     textView4.setTextColor(-1);

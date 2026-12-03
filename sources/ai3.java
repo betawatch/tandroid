@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ai3 extends e {
     public static final xh3 y = new xh3((byte) 0);
@@ -77,7 +77,7 @@ public final class ai3 extends e {
         a.N();
         a.I = new p20(this, (byte) 9);
         this.c = a;
-        a.setSearchFieldHint(qf6.M0(2131745549, null));
+        a.setSearchFieldHint(qf6.M0(2131745548, null));
         ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(context, null);
         this.e = scrollSlidingTextTabStrip;
         scrollSlidingTextTabStrip.setUseSameWidth(true);
@@ -115,7 +115,7 @@ public final class ai3 extends e {
             zh3 zh3Var4 = zh3VarArr[i];
             zh3Var4.b = (FrameLayout) zh3Var4.a.getFragmentView();
             zh3 zh3Var5 = zh3VarArr[i];
-            zh3Var5.c = zh3Var5.a.getActionBar();
+            zh3Var5.c = zh3Var5.a.getActionBar() != null ? zh3VarArr[i].a.getActionBar() : zh3VarArr[i].a.getSimpleActionBar();
             zh3 zh3Var6 = zh3VarArr[i];
             zh3Var6.addView(zh3Var6.b, sye.c(-1.0f, -1));
             pl.D2(zh3VarArr[i].c);
@@ -175,7 +175,7 @@ public final class ai3 extends e {
             rj.t0(qf6.M0(2131751062, null), this);
         } else {
             ah7.s1(this.currentAccount).u(user.id);
-            rj.t0(qf6.M0(2131743400, null), this);
+            rj.t0(qf6.M0(2131743399, null), this);
         }
         finishFragment();
     }

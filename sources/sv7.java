@@ -25,7 +25,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class sv7 {
     public static ly0 a;
@@ -119,7 +119,7 @@ public abstract class sv7 {
                 boolean z5 = urlAuthResult2 instanceof TLRPC.TL_urlAuthResultRequest;
                 if (z5) {
                     TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest = (TLRPC.TL_urlAuthResultRequest) urlAuthResult2;
-                    str5 = tL_urlAuthResultRequest.is_app ? !TextUtils.isEmpty(tL_urlAuthResultRequest.verified_app_name) ? tL_urlAuthResultRequest.verified_app_name : qf6.M0(2131743464, null) : tL_urlAuthResultRequest.domain;
+                    str5 = tL_urlAuthResultRequest.is_app ? !TextUtils.isEmpty(tL_urlAuthResultRequest.verified_app_name) ? tL_urlAuthResultRequest.verified_app_name : qf6.M0(2131743463, null) : tL_urlAuthResultRequest.domain;
                 } else {
                     str5 = null;
                 }
@@ -223,7 +223,7 @@ public abstract class sv7 {
                 str3 = tL_urlAuthResultRequest2.domain;
             } else if (TextUtils.isEmpty(tL_urlAuthResultRequest2.verified_app_name)) {
                 stbVar = null;
-                str3 = qf6.M0(2131743464, null);
+                str3 = qf6.M0(2131743463, null);
             } else {
                 str3 = tL_urlAuthResultRequest2.verified_app_name;
                 stbVar = null;

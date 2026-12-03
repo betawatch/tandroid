@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class tg implements Runnable {
     public final /* synthetic */ byte a;
@@ -154,7 +154,7 @@ public final /* synthetic */ class tg implements Runnable {
                 u87 u87Var = (u87) this.e;
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                 cw1 cw1Var2 = mv1Var.a;
-                x07.s(null, null, 2131744031, new Object[]{cw1Var2.getMessagesController().A1(vh3.n(message.from_id), false)}, spannableStringBuilder);
+                x07.s(null, null, 2131744030, new Object[]{cw1Var2.getMessagesController().A1(vh3.n(message.from_id), false)}, spannableStringBuilder);
                 spannableStringBuilder.append((CharSequence) "\n\n");
                 wj n = wj.n(message.suggested_post.price);
                 int f = n.a == xj.b ? cw1Var2.getMessagesController().n4.g.f() : cw1Var2.getMessagesController().n4.d.f();
@@ -163,28 +163,28 @@ public final /* synthetic */ class tg implements Runnable {
                 }
                 if (message.suggested_post.schedule_date == 0) {
                     if (z6) {
-                        x07.s(null, null, 2131744028, new Object[]{n.g(), cc.J0(f)}, spannableStringBuilder);
+                        x07.s(null, null, 2131744027, new Object[]{n.g(), cc.J0(f)}, spannableStringBuilder);
                     } else {
-                        x07.s(null, null, 2131744027, new Object[]{n.g()}, spannableStringBuilder);
+                        x07.s(null, null, 2131744026, new Object[]{n.g()}, spannableStringBuilder);
                     }
                 } else if (z6) {
-                    x07.s(null, null, 2131744029, new Object[]{n.g(), eb7.A0(message.suggested_post.schedule_date), cc.J0(f)}, spannableStringBuilder);
+                    x07.s(null, null, 2131744028, new Object[]{n.g(), eb7.A0(message.suggested_post.schedule_date), cc.J0(f)}, spannableStringBuilder);
                 } else {
-                    x07.s(null, null, 2131744026, new Object[]{n.g(), eb7.A0(message.suggested_post.schedule_date)}, spannableStringBuilder);
+                    x07.s(null, null, 2131744025, new Object[]{n.g(), eb7.A0(message.suggested_post.schedule_date)}, spannableStringBuilder);
                 }
                 spannableStringBuilder.append(' ');
                 i = ((e) cw1Var2).currentAccount;
-                x07.s(null, null, 2131744030, new Object[]{Long.valueOf(ah7.s1(i).n4.h.g(TimeUnit.HOURS))}, spannableStringBuilder);
+                x07.s(null, null, 2131744029, new Object[]{Long.valueOf(ah7.s1(i).n4.h.g(TimeUnit.HOURS))}, spannableStringBuilder);
                 u31[] u31VarArr = new u31[1];
                 o1 o1Var = new o1(u31VarArr, (byte) 13);
                 qd[] qdVarArr = new qd[1];
-                qd s0 = rj.s0(cw1Var2, qf6.M0(2131744011, null), spannableStringBuilder, qf6.M0(message.suggested_post.schedule_date == 0 ? 2131747968 : 2131744010, null), false, new pe7((Object) mv1Var, (Object) message, (Object) qdVarArr, (Object) u87Var, (Object) o1Var, (byte) 19));
+                qd s0 = rj.s0(cw1Var2, qf6.M0(2131744010, null), spannableStringBuilder, qf6.M0(message.suggested_post.schedule_date == 0 ? 2131747968 : 2131744009, null), false, new pe7((Object) mv1Var, (Object) message, (Object) qdVarArr, (Object) u87Var, (Object) o1Var, (byte) 19));
                 qdVarArr[0] = s0;
                 s0.setOnDismissListener(o1Var);
                 if (z6 && n.a == xj.a) {
                     m21 a = n21.a(cw1Var2.getParentActivity());
                     stbVar = ((e) cw1Var2).resourceProvider;
-                    u31 G = new c41(a, stbVar).G(R.raw.info, 10, qf6.M0(2131744025, null));
+                    u31 G = new c41(a, stbVar).G(R.raw.info, 10, qf6.M0(2131744024, null));
                     G.j = 60000;
                     G.k(true);
                     u31VarArr[0] = G;
@@ -263,8 +263,8 @@ public final /* synthetic */ class tg implements Runnable {
                             return;
                         }
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(kb2Var.getParentActivity());
-                        alertDialog$Builder2.a.U = qf6.M0(2131745737, null);
-                        alertDialog$Builder2.a.S = qf6.M0(2131745735, null);
+                        alertDialog$Builder2.a.U = qf6.M0(2131745736, null);
+                        alertDialog$Builder2.a.S = qf6.M0(2131745734, null);
                         alertDialog$Builder2.g(qf6.M0(2131747545, null), null);
                         kb2Var.showDialog(alertDialog$Builder2.a);
                     }
@@ -490,8 +490,8 @@ public final /* synthetic */ class tg implements Runnable {
                             return;
                         }
                         AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(yg5Var.getParentActivity());
-                        alertDialog$Builder3.a.U = qf6.M0(2131745737, null);
-                        alertDialog$Builder3.a.S = qf6.M0(2131745735, null);
+                        alertDialog$Builder3.a.U = qf6.M0(2131745736, null);
+                        alertDialog$Builder3.a.S = qf6.M0(2131745734, null);
                         alertDialog$Builder3.g(qf6.M0(2131747545, null), null);
                         yg5Var.showDialog(alertDialog$Builder3.a);
                     }

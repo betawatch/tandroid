@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mac implements jic {
     public final /* synthetic */ byte a;
@@ -38,7 +38,7 @@ public final /* synthetic */ class mac implements jic {
                 Boolean bool = (Boolean) obj2;
                 if (str2 == null) {
                     zacVar.K(j, false);
-                    es7.e().k(es7.S4, 1, qf6.M0(bool.booleanValue() ? 2131743586 : 2131743585, null));
+                    es7.e().k(es7.S4, 1, qf6.M0(bool.booleanValue() ? 2131743585 : 2131743584, null));
                     break;
                 } else {
                     TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
@@ -51,7 +51,7 @@ public final /* synthetic */ class mac implements jic {
                 Boolean bool2 = (Boolean) obj2;
                 if (str3 == null) {
                     zacVar.K(j, false);
-                    es7.e().k(es7.S4, 1, qf6.M0(bool2.booleanValue() ? 2131743586 : 2131743585, null));
+                    es7.e().k(es7.S4, 1, qf6.M0(bool2.booleanValue() ? 2131743585 : 2131743584, null));
                     break;
                 } else {
                     TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();

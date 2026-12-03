@@ -17,7 +17,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class b implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -96,7 +96,7 @@ public final /* synthetic */ class b implements View.OnClickListener {
                 EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(b1Var2.getContext());
                 editTextBoldCursor.setTextSize(1, 16.0f);
                 editTextBoldCursor.setTextColor(v0);
-                editTextBoldCursor.setHintText(qf6.M0(2131745549, null));
+                editTextBoldCursor.setHintText(qf6.M0(2131745548, null));
                 editTextBoldCursor.setHintColor(wtb.p1(0.45f, v0));
                 editTextBoldCursor.setCursorColor(wtb.v0(wtb.Fi, b1Var2.H0));
                 editTextBoldCursor.setCursorSize(pl.M(18.0f));

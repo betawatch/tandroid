@@ -26,7 +26,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class nt8 extends FrameLayout implements VoIPService.StateListener {
     public float E;
@@ -117,7 +117,7 @@ public abstract class nt8 extends FrameLayout implements VoIPService.StateListen
         lt8Var.setGravity(17);
         lt8Var.setTypeface(pl.o());
         lt8Var.getPaint().setTextAlign(Paint.Align.CENTER);
-        lt8Var.setContentDescription(qf6.M0(2131742876, null));
+        lt8Var.setContentDescription(qf6.M0(2131742875, null));
         int M = pl.M(8.0f);
         int o = mo2.o(wtb.w0(null, i, false), 76);
         lt8Var.setForeground(wtb.i0(M, M, M, M, 0, o, o));
@@ -130,7 +130,7 @@ public abstract class nt8 extends FrameLayout implements VoIPService.StateListen
         addView(kubVar, sye.e(-1, 64, 80));
         int i2 = 0;
         while (i2 < this.e.length) {
-            String M0 = i2 == 0 ? qf6.M0(2131742895, null) : i2 == 1 ? qf6.M0(2131743041, null) : qf6.M0(2131743129, null);
+            String M0 = i2 == 0 ? qf6.M0(2131742894, null) : i2 == 1 ? qf6.M0(2131743040, null) : qf6.M0(2131743128, null);
             this.e[i2] = new usc(context, M0);
             this.e[i2].setContentDescription(M0);
             this.e[i2].setPadding(pl.M(16.0f), 0, pl.M(10.0f), 0);
@@ -153,7 +153,7 @@ public abstract class nt8 extends FrameLayout implements VoIPService.StateListen
         imageView.setImageResource(R.drawable.screencast_big);
         frameLayout.addView(imageView, sye.d(82, 82.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
         TextView textView = new TextView(getContext());
-        textView.setText(qf6.M0(2131742859, null));
+        textView.setText(qf6.M0(2131742858, null));
         textView.setGravity(17);
         textView.setLineSpacing(pl.M(2.0f), 1.0f);
         textView.setTextColor(-1);

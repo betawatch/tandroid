@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class rea implements View.OnClickListener {
     public final /* synthetic */ hga a;
@@ -24,11 +24,11 @@ public final class rea implements View.OnClickListener {
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.i1.getParentActivity());
-        String M0 = qf6.M0(2131743841, null);
+        String M0 = qf6.M0(2131743840, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.U = M0;
         qdVar.S = qf6.M0(2131754058, null);
-        alertDialog$Builder.j(qf6.M0(2131743846, null), new o98((Object) this, (Object) this.a, (Object) this.b, (byte) 12));
+        alertDialog$Builder.j(qf6.M0(2131743845, null), new o98((Object) this, (Object) this.a, (Object) this.b, (byte) 12));
         alertDialog$Builder.g(qf6.M0(2131752562, null), null);
         this.c.showDialog(qdVar);
         TextView textView = (TextView) qdVar.c(-1);

@@ -33,7 +33,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class l extends FrameLayout implements ptb {
     public int A0;
@@ -199,7 +199,7 @@ public final class l extends FrameLayout implements ptb {
         this.c = wtb.b0(pl.M(5.0f), chatActivityEnterView.I0(wtb.hg));
         textPaint.setTextSize(pl.M(14.0f));
         this.d = context.getDrawable(R.drawable.tooltip_arrow);
-        this.e = qf6.M0(2131745025, "SlideUpToLock");
+        this.e = qf6.M0(2131745024, "SlideUpToLock");
         float M = pl.M(3.0f);
         float M2 = pl.M(3.0f);
         this.F = getResources().getDrawable(R.drawable.input_mic).mutate();
@@ -610,7 +610,7 @@ public final class l extends FrameLayout implements ptb {
         ChatActivityEnterView chatActivityEnterView = this.W0;
         boolean z = chatActivityEnterView.d1;
         boolean z2 = chatActivityEnterView.P;
-        this.b.u(pl.U2(qf6.M0(z ? z2 ? 2131743218 : 2131743219 : z2 ? 2131743146 : 2131743147, null)));
+        this.b.u(pl.U2(qf6.M0(z ? z2 ? 2131743217 : 2131743218 : z2 ? 2131743145 : 2131743146, null)));
         f02 f02Var2 = this.b;
         f02Var2.h = gk5.a(f02Var2.getText(), this.b.getTextPaint());
         if (chatActivityEnterView.P) {

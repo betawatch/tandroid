@@ -65,7 +65,7 @@ import org.telegram.ui.web.BotWebViewContainer$BotWebViewProxy;
 import org.telegram.ui.web.BotWebViewContainer$WebViewProxy;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public abstract class pw0 extends FrameLayout implements as7, ptb {
     public static boolean R0 = true;
@@ -1316,7 +1316,7 @@ public abstract class pw0 extends FrameLayout implements as7, ptb {
                         final lw0 lw0Var2 = this.a;
                         final String[] strArr = {"cancelled"};
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getContext(), stbVar);
-                        alertDialog$Builder2.k(qf6.L0(2131745133));
+                        alertDialog$Builder2.k(qf6.L0(2131745132));
                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                         String r = mhc.r(this.V);
                         if (TextUtils.isEmpty(r)) {
@@ -1330,7 +1330,7 @@ public abstract class pw0 extends FrameLayout implements as7, ptb {
                             spannableStringBuilder.append((CharSequence) qf6.L0(2131754053));
                         }
                         alertDialog$Builder2.f(spannableStringBuilder);
-                        alertDialog$Builder2.j(qf6.L0(2131745174), new nd() { // from class: ev0
+                        alertDialog$Builder2.j(qf6.L0(2131745173), new nd() { // from class: ev0
                             @Override // nd
                             public final void n(qd qdVar, int i7) {
                                 strArr[0] = null;
@@ -2890,7 +2890,7 @@ public abstract class pw0 extends FrameLayout implements as7, ptb {
     }
 
     public final void Y(String str) {
-        g(qf6.M0(2131743518, "UnknownError").concat(str != null ? ": ".concat(str) : ""));
+        g(qf6.M0(2131743517, "UnknownError").concat(str != null ? ": ".concat(str) : ""));
     }
 
     public final void a() {

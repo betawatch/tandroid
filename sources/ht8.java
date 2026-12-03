@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.LaunchActivity;
 import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class ht8 extends FrameLayout implements VoIPService.StateListener {
     public final boolean E;
@@ -80,7 +80,7 @@ public abstract class ht8 extends FrameLayout implements VoIPService.StateListen
         uub.X(t8Var, i, null);
         t8Var.setGravity(17);
         t8Var.setTypeface(pl.o());
-        t8Var.setText(qf6.M0(2131742876, null));
+        t8Var.setText(qf6.M0(2131742875, null));
         int M = pl.M(6.0f);
         int o = mo2.o(wtb.w0(null, i, false), 76);
         t8Var.setForeground(wtb.i0(M, M, M, M, 0, o, o));
@@ -106,14 +106,14 @@ public abstract class ht8 extends FrameLayout implements VoIPService.StateListen
             this.d.addView(this.f[i2], sye.o(-2, -1));
             if (i2 == 0) {
                 if (this.E) {
-                    this.f[i2].setText(qf6.M0(2131742895, null));
+                    this.f[i2].setText(qf6.M0(2131742894, null));
                 }
-                this.f[i2].setText(qf6.M0(2131743041, null));
+                this.f[i2].setText(qf6.M0(2131743040, null));
             } else {
                 if (i2 != 1 || !this.E) {
-                    this.f[i2].setText(qf6.M0(2131743129, null));
+                    this.f[i2].setText(qf6.M0(2131743128, null));
                 }
-                this.f[i2].setText(qf6.M0(2131743041, null));
+                this.f[i2].setText(qf6.M0(2131743040, null));
             }
             this.f[i2].setOnClickListener(new w0(this, i2, (byte) 18));
             i2++;

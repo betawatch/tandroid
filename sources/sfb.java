@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class sfb extends ly0 implements as7 {
     public static final /* synthetic */ int T1 = 0;
@@ -270,10 +270,10 @@ public final class sfb extends ly0 implements as7 {
             spannableStringBuilder.append((CharSequence) spannableString);
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.H0, getContext());
-        String M0 = qf6.M0(2131744127, null);
+        String M0 = qf6.M0(2131744126, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
-        qdVar.U = pl.I2(qf6.M0(2131744126, null), spannableStringBuilder, "%s");
+        qdVar.U = pl.I2(qf6.M0(2131744125, null), spannableStringBuilder, "%s");
         alertDialog$Builder.j(qf6.M0(2131746459, null), new o98((Object) this, (Object) qfbVar, (Object) runnable, (byte) 16));
         op8.y(null, 2131752562, alertDialog$Builder, null);
     }

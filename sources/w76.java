@@ -34,7 +34,7 @@ import org.telegram.ui.NotificationsCustomSettingsActivity;
 import org.telegram.ui.PasskeysActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class w76 implements Runnable {
     public final /* synthetic */ byte a;
@@ -718,7 +718,7 @@ public final /* synthetic */ class w76 implements Runnable {
                 if (i28 >= 0 && i28 < arrayList13.size()) {
                     ((ou7) arrayList13.get(i28)).f = M0;
                 }
-                ((osb) view).c(qf6.M0(2131743253, "Vibrate"), M0, true, true);
+                ((osb) view).c(qf6.M0(2131743252, "Vibrate"), M0, true, true);
                 return;
             case 15:
                 boolean[] zArr = (boolean[]) this.c;
@@ -752,7 +752,7 @@ public final /* synthetic */ class w76 implements Runnable {
                 String str3 = (String) this.e;
                 int i30 = this.b;
                 bxaVar.run();
-                gy7.v(tL_starGiftUnique, qf6.a0(null, null, 2131749465, str3));
+                gy7.w(tL_starGiftUnique, qf6.a0(null, null, 2131749465, str3));
                 String str4 = tL_starGiftUnique.slug;
                 if (TextUtils.isEmpty(str4)) {
                     return;

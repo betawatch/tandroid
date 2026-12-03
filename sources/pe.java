@@ -19,7 +19,7 @@ import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pe implements Runnable {
     public final /* synthetic */ byte a;
@@ -459,7 +459,7 @@ public final /* synthetic */ class pe implements Runnable {
                 int i8 = this.b;
                 long j9 = this.c;
                 bxaVar.run();
-                gy7.v(tL_starGiftUnique, qf6.a0(null, null, bool.booleanValue() ? 2131749471 : 2131749472, str));
+                gy7.w(tL_starGiftUnique, qf6.a0(null, null, bool.booleanValue() ? 2131749471 : 2131749472, str));
                 String str2 = tL_starGiftUnique.slug;
                 if (!TextUtils.isEmpty(str2)) {
                     pl.f3(new ww1(i8, 0, j9, str2, true), gy7.b[0]);

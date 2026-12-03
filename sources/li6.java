@@ -2,7 +2,7 @@
 
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class li6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -28,10 +28,10 @@ public final /* synthetic */ class li6 implements Runnable {
             default:
                 if (tl6Var.getParentActivity() != null && !tl6Var.getParentActivity().isFinishing() && tl6Var.getParentActivity() != null) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tl6Var.getParentActivity());
-                    String M0 = qf6.M0(2131745783, null);
+                    String M0 = qf6.M0(2131745782, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.S = M0;
-                    qdVar.U = qf6.M0(2131745662, null);
+                    qdVar.U = qf6.M0(2131745661, null);
                     alertDialog$Builder.j(qf6.M0(2131747545, null), new ni6(tl6Var, (byte) 1));
                     alertDialog$Builder.o();
                     break;

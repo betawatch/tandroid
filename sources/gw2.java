@@ -3,7 +3,7 @@
 import android.content.Context;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class gw2 extends lw2 {
     public final /* synthetic */ ContactsActivity P;
@@ -56,7 +56,7 @@ public final class gw2 extends lw2 {
                 i3 = 1;
             }
             ContactsActivity contactsActivity = this.P;
-            contactsActivity.f0();
+            contactsActivity.e0();
             iraVar = contactsActivity.n;
             if (iraVar != null) {
                 gw2 gw2Var = contactsActivity.b;
@@ -65,7 +65,7 @@ public final class gw2 extends lw2 {
                 }
                 iraVar.Y(z3, true);
             }
-            contactsActivity.g0();
+            contactsActivity.f0();
             return i3;
         }
         this.J = this.E.isEmpty();
@@ -83,11 +83,11 @@ public final class gw2 extends lw2 {
         if (z2) {
         }
         ContactsActivity contactsActivity2 = this.P;
-        contactsActivity2.f0();
+        contactsActivity2.e0();
         iraVar = contactsActivity2.n;
         if (iraVar != null) {
         }
-        contactsActivity2.g0();
+        contactsActivity2.f0();
         return i3;
     }
 

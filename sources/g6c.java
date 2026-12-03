@@ -14,7 +14,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class g6c extends lc9 {
     public final ArrayList c = new ArrayList();
@@ -125,7 +125,7 @@ public final class g6c extends lc9 {
             textPaint = textPaint4;
             textPaint2 = textPaint3;
             if (tL_forumTopic == null) {
-                String M02 = qf6.M0(2131743623, null);
+                String M02 = qf6.M0(2131743622, null);
                 if (z3) {
                     pc0 pc0Var2 = new pc0((stb) null);
                     pc0Var2.f(1);

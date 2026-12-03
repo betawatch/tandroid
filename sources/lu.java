@@ -2,7 +2,7 @@
 
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class lu extends u6f {
     public final /* synthetic */ byte a;
@@ -39,7 +39,7 @@ public final class lu extends u6f {
         switch (this.a) {
             case 0:
                 if (pl.E3()) {
-                    new c41(this.b.h0, null).i(qf6.M0(2131743831, null)).j();
+                    new c41(this.b.h0, null).i(qf6.M0(2131743830, null)).j();
                     break;
                 }
                 break;

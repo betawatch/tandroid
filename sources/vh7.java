@@ -42,7 +42,7 @@ import org.telegram.ui.NotificationsSettingsActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vh7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -1101,10 +1101,10 @@ public final /* synthetic */ class vh7 implements Runnable {
         }
         TLRPC.TL_auth_passwordRecovery tL_auth_passwordRecovery = (TLRPC.TL_auth_passwordRecovery) tLObject;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(b68Var.getParentActivity());
-        String a0 = qf6.a0("RestoreEmailSent", null, 2131745792, tL_auth_passwordRecovery.email_pattern);
+        String a0 = qf6.a0("RestoreEmailSent", null, 2131745791, tL_auth_passwordRecovery.email_pattern);
         qd qdVar = alertDialog$Builder.a;
         qdVar.U = a0;
-        qdVar.S = qf6.M0(2131745790, null);
+        qdVar.S = qf6.M0(2131745789, null);
         alertDialog$Builder.j(qf6.M0(2131747545, null), new rq6(b68Var, tL_auth_passwordRecovery, (byte) 15));
         Dialog showDialog = b68Var.showDialog(qdVar);
         if (showDialog != null) {

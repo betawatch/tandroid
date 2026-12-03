@@ -5,7 +5,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class adc extends lc9 {
     public final Context c;
@@ -47,7 +47,7 @@ public final class adc extends lc9 {
             if (i4 == 1) {
                 grb grbVar = (grb) view;
                 if (i == twoStepVerificationActivity.Q) {
-                    grbVar.setText(qf6.M0(2131745261, null));
+                    grbVar.setText(qf6.M0(2131745260, null));
                     return;
                 } else {
                     if (i == twoStepVerificationActivity.T) {
@@ -69,16 +69,16 @@ public final class adc extends lc9 {
             return;
         }
         if (i == twoStepVerificationActivity.P) {
-            osbVar.b(qf6.M0(2131745262, null), true);
+            osbVar.b(qf6.M0(2131745261, null), true);
             return;
         }
         i3 = twoStepVerificationActivity.turnPasswordOffRow;
         if (i == i3) {
-            osbVar.b(qf6.M0(2131743581, null), true);
+            osbVar.b(qf6.M0(2131743580, null), true);
         } else if (i == twoStepVerificationActivity.S) {
             osbVar.b(qf6.M0(2131752504, null), false);
         } else if (i == twoStepVerificationActivity.R) {
-            osbVar.b(qf6.M0(2131745228, null), false);
+            osbVar.b(qf6.M0(2131745227, null), false);
         }
     }
 

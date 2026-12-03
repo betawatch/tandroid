@@ -18,7 +18,7 @@ import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public abstract class gs2 extends fs2 implements unc, ki5, fz9 {
     public final CopyOnWriteArrayList E;
@@ -65,7 +65,7 @@ public abstract class gs2 extends fs2 implements unc, ki5, fz9 {
         i76Var.a(new bs2(this, b));
         i76Var.a(new bs2(this, (byte) 1));
         i76Var.a(new bs2(this, (byte) 2));
-        eyVar.g();
+        eyVar.f();
         eod.b(this);
         if (Build.VERSION.SDK_INT <= 23) {
             bs2 bs2Var = new bs2();
@@ -173,7 +173,7 @@ public abstract class gs2 extends fs2 implements unc, ki5, fz9 {
 
     @Override // fs2, android.app.Activity
     public void onCreate(Bundle bundle) {
-        this.e.h(bundle);
+        this.e.g(bundle);
         qy2 qy2Var = this.b;
         qy2Var.getClass();
         qy2Var.c = this;
@@ -314,7 +314,7 @@ public abstract class gs2 extends fs2 implements unc, ki5, fz9 {
             i76Var.f(x66.c);
         }
         super.onSaveInstanceState(bundle);
-        this.e.i(bundle);
+        this.e.h(bundle);
     }
 
     @Override // android.app.Activity, android.content.ComponentCallbacks2

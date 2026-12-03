@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public abstract class u3d extends FrameLayout {
     public final n3d A0;
@@ -213,16 +213,16 @@ public abstract class u3d extends FrameLayout {
                             int i4 = juVar2.h0;
                             if (i4 == 0) {
                                 I.b(R.drawable.msg_openin, qf6.M0(2131747510, null), (Runnable) z22Var.a(3), false);
-                                I.b(R.drawable.msg_search, qf6.M0(2131745549, null), (Runnable) z22Var.a(1), false);
-                                I.l(R.drawable.msg_share, qf6.M0(2131745172, null), (Runnable) z22Var.a(2), !juVar2.r0);
-                                I.b(R.drawable.msg_settings_old, qf6.M0(2131745208, null), (Runnable) z22Var.a(4), false);
+                                I.b(R.drawable.msg_search, qf6.M0(2131745548, null), (Runnable) z22Var.a(1), false);
+                                I.l(R.drawable.msg_share, qf6.M0(2131745171, null), (Runnable) z22Var.a(2), !juVar2.r0);
+                                I.b(R.drawable.msg_settings_old, qf6.M0(2131745207, null), (Runnable) z22Var.a(4), false);
                             } else if (i4 == 1) {
                                 if (!juVar2.q0) {
                                     I.b(R.drawable.msg_openin, qf6.M0(2131747510, null), (Runnable) z22Var.a(3), false);
                                     I.k();
                                 }
                                 if (juVar2.p0) {
-                                    I.b(R.drawable.msg_arrow_forward, qf6.M0(2131742463, null), (Runnable) z22Var.a(9), false);
+                                    I.b(R.drawable.msg_arrow_forward, qf6.M0(2131742462, null), (Runnable) z22Var.a(9), false);
                                 }
                                 h4d instantViewLoader = juVar2.getInstantViewLoader();
                                 byte b3 = 7;
@@ -237,15 +237,15 @@ public abstract class u3d extends FrameLayout {
                                     I.p = new qzc(instantViewLoader, qzcVar, b4);
                                 }
                                 I.b(R.drawable.msg_reset, qf6.M0(2131746054, null), (Runnable) z22Var.a(5), false);
-                                I.b(R.drawable.msg_search, qf6.M0(2131745549, null), (Runnable) z22Var.a(1), false);
-                                I.b(R.drawable.msg_saved, qf6.M0(2131742484, null), (Runnable) z22Var.a(6), false);
-                                I.b(R.drawable.msg_share, qf6.M0(2131745172, null), (Runnable) z22Var.a(2), false);
+                                I.b(R.drawable.msg_search, qf6.M0(2131745548, null), (Runnable) z22Var.a(1), false);
+                                I.b(R.drawable.msg_saved, qf6.M0(2131742483, null), (Runnable) z22Var.a(6), false);
+                                I.b(R.drawable.msg_share, qf6.M0(2131745171, null), (Runnable) z22Var.a(2), false);
                                 I.k();
                                 if (!x0e.a(null).isEmpty()) {
-                                    I.b(R.drawable.menu_views_recent, qf6.M0(2131742462, null), (Runnable) z22Var.a(8), false);
+                                    I.b(R.drawable.menu_views_recent, qf6.M0(2131742461, null), (Runnable) z22Var.a(8), false);
                                 }
-                                I.b(R.drawable.menu_browser_bookmarks, qf6.M0(2131742481, null), (Runnable) z22Var.a(7), false);
-                                I.b(R.drawable.msg_settings_old, qf6.M0(2131745208, null), (Runnable) z22Var.a(4), false);
+                                I.b(R.drawable.menu_browser_bookmarks, qf6.M0(2131742480, null), (Runnable) z22Var.a(7), false);
+                                I.b(R.drawable.msg_settings_old, qf6.M0(2131745207, null), (Runnable) z22Var.a(4), false);
                             }
                             I.p = new hya(juVar2);
                             I.c0();
@@ -269,7 +269,7 @@ public abstract class u3d extends FrameLayout {
         wt0Var.setAlpha(0.0f);
         wt0Var.setTextSize(1, 18.0f);
         wt0Var.setSingleLine(true);
-        wt0Var.setHint(qf6.M0(2131745549, null));
+        wt0Var.setHint(qf6.M0(2131745548, null));
         wt0Var.setBackgroundResource(0);
         wt0Var.setCursorWidth(1.5f);
         wt0Var.setGravity(es7.w1);
@@ -400,16 +400,16 @@ public abstract class u3d extends FrameLayout {
                             int i4 = juVar2.h0;
                             if (i4 == 0) {
                                 I.b(R.drawable.msg_openin, qf6.M0(2131747510, null), (Runnable) z22Var.a(3), false);
-                                I.b(R.drawable.msg_search, qf6.M0(2131745549, null), (Runnable) z22Var.a(1), false);
-                                I.l(R.drawable.msg_share, qf6.M0(2131745172, null), (Runnable) z22Var.a(2), !juVar2.r0);
-                                I.b(R.drawable.msg_settings_old, qf6.M0(2131745208, null), (Runnable) z22Var.a(4), false);
+                                I.b(R.drawable.msg_search, qf6.M0(2131745548, null), (Runnable) z22Var.a(1), false);
+                                I.l(R.drawable.msg_share, qf6.M0(2131745171, null), (Runnable) z22Var.a(2), !juVar2.r0);
+                                I.b(R.drawable.msg_settings_old, qf6.M0(2131745207, null), (Runnable) z22Var.a(4), false);
                             } else if (i4 == 1) {
                                 if (!juVar2.q0) {
                                     I.b(R.drawable.msg_openin, qf6.M0(2131747510, null), (Runnable) z22Var.a(3), false);
                                     I.k();
                                 }
                                 if (juVar2.p0) {
-                                    I.b(R.drawable.msg_arrow_forward, qf6.M0(2131742463, null), (Runnable) z22Var.a(9), false);
+                                    I.b(R.drawable.msg_arrow_forward, qf6.M0(2131742462, null), (Runnable) z22Var.a(9), false);
                                 }
                                 h4d instantViewLoader = juVar2.getInstantViewLoader();
                                 byte b3 = 7;
@@ -424,15 +424,15 @@ public abstract class u3d extends FrameLayout {
                                     I.p = new qzc(instantViewLoader, qzcVar, b4);
                                 }
                                 I.b(R.drawable.msg_reset, qf6.M0(2131746054, null), (Runnable) z22Var.a(5), false);
-                                I.b(R.drawable.msg_search, qf6.M0(2131745549, null), (Runnable) z22Var.a(1), false);
-                                I.b(R.drawable.msg_saved, qf6.M0(2131742484, null), (Runnable) z22Var.a(6), false);
-                                I.b(R.drawable.msg_share, qf6.M0(2131745172, null), (Runnable) z22Var.a(2), false);
+                                I.b(R.drawable.msg_search, qf6.M0(2131745548, null), (Runnable) z22Var.a(1), false);
+                                I.b(R.drawable.msg_saved, qf6.M0(2131742483, null), (Runnable) z22Var.a(6), false);
+                                I.b(R.drawable.msg_share, qf6.M0(2131745171, null), (Runnable) z22Var.a(2), false);
                                 I.k();
                                 if (!x0e.a(null).isEmpty()) {
-                                    I.b(R.drawable.menu_views_recent, qf6.M0(2131742462, null), (Runnable) z22Var.a(8), false);
+                                    I.b(R.drawable.menu_views_recent, qf6.M0(2131742461, null), (Runnable) z22Var.a(8), false);
                                 }
-                                I.b(R.drawable.menu_browser_bookmarks, qf6.M0(2131742481, null), (Runnable) z22Var.a(7), false);
-                                I.b(R.drawable.msg_settings_old, qf6.M0(2131745208, null), (Runnable) z22Var.a(4), false);
+                                I.b(R.drawable.menu_browser_bookmarks, qf6.M0(2131742480, null), (Runnable) z22Var.a(7), false);
+                                I.b(R.drawable.msg_settings_old, qf6.M0(2131745207, null), (Runnable) z22Var.a(4), false);
                             }
                             I.p = new hya(juVar2);
                             I.c0();

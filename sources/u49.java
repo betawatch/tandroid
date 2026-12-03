@@ -41,7 +41,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class u49 extends FrameLayout {
     public static final k63 A0 = new k63(0.05d, 0.7d, 0.1d, 1.0d);
@@ -852,7 +852,7 @@ public final class u49 extends FrameLayout {
         u49Var.h.set(f - f8, M3, f + f8, f9);
         float M4 = (f2 - pl.M(35.0f)) - f8;
         u49Var.n.set(M4 - f8, M3, M4 + f8, f9);
-        u49Var.R = new StaticLayout(qf6.M0(2131745574, null), u49Var.L, a10.d(72.0f, i5, 1), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        u49Var.R = new StaticLayout(qf6.M0(2131745573, null), u49Var.L, a10.d(72.0f, i5, 1), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
         RectF rectF2 = u49Var.f;
         if (!rectF2.isEmpty()) {
             return;

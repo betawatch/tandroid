@@ -19,7 +19,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class tf1 extends FrameLayout implements ptb {
     public final um E;
@@ -99,9 +99,9 @@ public abstract class tf1 extends FrameLayout implements ptb {
         boolean z4 = this.I;
         vn vnVar = this.f;
         if (z3) {
-            vnVar.c(qf6.M0(z4 ? 2131743285 : this.H ? 2131743286 : 2131743284, null), z2, !this.H);
+            vnVar.c(qf6.M0(z4 ? 2131743284 : this.H ? 2131743285 : 2131743283, null), z2, !this.H);
         } else {
-            vnVar.c(qf6.M0(z4 ? 2131743289 : this.H ? 2131743290 : 2131743288, null), z2, !this.H);
+            vnVar.c(qf6.M0(z4 ? 2131743288 : this.H ? 2131743289 : 2131743287, null), z2, !this.H);
         }
         boolean z5 = this.H || this.I;
         ValueAnimator valueAnimator = this.G;
@@ -144,7 +144,7 @@ public abstract class tf1 extends FrameLayout implements ptb {
             uraVar.l("@" + str, false);
         } else {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("@");
-            SpannableString spannableString = new SpannableString(qf6.M0(2131743287, null));
+            SpannableString spannableString = new SpannableString(qf6.M0(2131743286, null));
             spannableString.setSpan(new br4(wtb.H6, this.b), 0, spannableString.length(), 33);
             spannableStringBuilder.append((CharSequence) spannableString);
             uraVar.l(spannableStringBuilder, false);

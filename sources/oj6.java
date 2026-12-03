@@ -14,7 +14,7 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class oj6 extends vsa {
     public final /* synthetic */ tl6 E;
@@ -60,7 +60,7 @@ public final class oj6 extends vsa {
                 this.d = textView;
                 textView.setTextSize(1, 18.0f);
                 textView.setTypeface(pl.o());
-                textView.setText(qf6.M0(2131742345, null));
+                textView.setText(qf6.M0(2131742344, null));
                 textView.setGravity(17);
                 textView.setLineSpacing(pl.M(2.0f), 1.0f);
                 addView(textView, sye.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
@@ -113,7 +113,7 @@ public final class oj6 extends vsa {
         this.d = textView4;
         textView4.setTextSize(1, 18.0f);
         textView4.setTypeface(pl.o());
-        textView4.setText(qf6.M0(2131742345, null));
+        textView4.setText(qf6.M0(2131742344, null));
         textView4.setGravity(17);
         textView4.setLineSpacing(pl.M(2.0f), 1.0f);
         addView(textView4, sye.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));

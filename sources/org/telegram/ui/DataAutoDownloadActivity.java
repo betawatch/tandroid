@@ -20,7 +20,7 @@ import org.telegram.ui.Components.CheckBoxSquare;
 import org.telegram.ui.Components.Switch;
 import org.telegram.ui.DataAutoDownloadActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
     public final ms3 E;
@@ -650,7 +650,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
             uub.X(textView3, i19, null);
             textView3.setGravity(17);
             textView3.setTypeface(pl.o());
-            textView3.setText(qf6.M0(2131745659, null).toUpperCase());
+            textView3.setText(qf6.M0(2131745658, null).toUpperCase());
             textView3.setPadding(pl.M(10.0f), 0, pl.M(10.0f), 0);
             frameLayout.addView(textView3, sye.e(-2, 36, 53));
             final String str5 = str;

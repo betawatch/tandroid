@@ -3,7 +3,7 @@
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ks4 implements Runnable {
     public final /* synthetic */ FragmentContextView a;
@@ -30,7 +30,7 @@ public final class ks4 implements Runnable {
         String G = currentTime >= 86400 ? qf6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]) : pl.k0(currentTime);
         un unVar = fragmentContextView.j0;
         if (!fragmentContextView.i0) {
-            G = qf6.M0(2131743076, null);
+            G = qf6.M0(2131743075, null);
         }
         unVar.t(G, true, true);
         pl.f3(fragmentContextView.m0, 1000L);

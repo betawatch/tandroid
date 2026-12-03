@@ -8,7 +8,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ika extends FrameLayout {
     public final bf0 a;
@@ -59,7 +59,7 @@ public final class ika extends FrameLayout {
     }
 
     public void setAsNewBotForumTopic(boolean z) {
-        this.c.setText(qf6.M0(z ? 2131745148 : 2131745147, null));
+        this.c.setText(qf6.M0(z ? 2131745147 : 2131745146, null));
         bf0 bf0Var = this.a;
         bf0Var.setAnimatedEmojiDrawable(null);
         ir4 ir4Var = new ir4(ir4.k[0]);

@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class tw3 extends lc9 {
     public final Context c;
@@ -62,7 +62,7 @@ public final class tw3 extends lc9 {
                     spannableStringBuilder.append((CharSequence) qf6.M0(2131751168, null));
                 }
                 if (mka.q.length() > 0) {
-                    spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) pl.U2(qf6.M0(2131742413, null)));
+                    spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) pl.U2(qf6.M0(2131742412, null)));
                 }
                 grbVar.setText(spannableStringBuilder);
                 return;
@@ -97,7 +97,7 @@ public final class tw3 extends lc9 {
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
         uub.x(qqbVar, drawable, i4, null, mode);
         uub.x(qqbVar, drawable2, wtb.k7, null, mode);
-        qqbVar.p(qf6.M0(2131745381, null), new qo2(drawable, drawable2), ww3Var.n != -1);
+        qqbVar.p(qf6.M0(2131745380, null), new qo2(drawable, drawable2), ww3Var.n != -1);
         qqbVar.getImageView().setPadding(0, pl.M(7.0f), 0, 0);
     }
 

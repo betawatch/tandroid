@@ -9,7 +9,7 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class an8 extends lc9 {
     public final Context c;
@@ -77,12 +77,12 @@ public final class an8 extends lc9 {
         if (i2 == 0) {
             hj5 hj5Var = (hj5) view;
             if (i == cn8Var.i0) {
-                hj5Var.setText(qf6.M0(z ? cn8Var.A0 != null ? 2131743711 : 2131743691 : 2131746879, null));
+                hj5Var.setText(qf6.M0(z ? cn8Var.A0 != null ? 2131743710 : 2131743690 : 2131746879, null));
                 return;
             }
             if (i != cn8Var.n0) {
                 if (i == cn8Var.r0) {
-                    hj5Var.setText(qf6.M0(2131745208, null));
+                    hj5Var.setText(qf6.M0(2131745207, null));
                     return;
                 }
                 return;
@@ -90,7 +90,7 @@ public final class an8 extends lc9 {
                 hj5Var.setText(qf6.M0(2131746161, null));
                 return;
             } else {
-                hj5Var.setText(qf6.M0(z ? 2131743709 : 2131754231, null));
+                hj5Var.setText(qf6.M0(z ? 2131743708 : 2131754231, null));
                 return;
             }
         }
@@ -99,12 +99,12 @@ public final class an8 extends lc9 {
             uqbVar.setEnabled(!cn8Var.J);
             uqbVar.getCheckBox().setAlpha(!cn8Var.J ? 1.0f : 0.6f);
             if (i == cn8Var.v0) {
-                uqbVar.f(qf6.M0(2131743730, null), cn8Var.I, true);
+                uqbVar.f(qf6.M0(2131743729, null), cn8Var.I, true);
                 uqbVar.e(null, true);
                 return;
             }
             if (i == cn8Var.w0) {
-                uqbVar.f(qf6.M0(2131743729, null), cn8Var.K, false);
+                uqbVar.f(qf6.M0(2131743728, null), cn8Var.K, false);
                 uqbVar.e(null, true);
                 return;
             }
@@ -136,7 +136,7 @@ public final class an8 extends lc9 {
                 PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
                 uub.x(qqbVar, drawable, i3, null, mode);
                 uub.x(qqbVar, drawable2, wtb.k7, null, mode);
-                qqbVar.p(qf6.M0(z ? 2131743705 : 2131754464, null), new qo2(drawable, drawable2), false);
+                qqbVar.p(qf6.M0(z ? 2131743704 : 2131754464, null), new qo2(drawable, drawable2), false);
                 return;
             }
             return;
@@ -155,7 +155,7 @@ public final class an8 extends lc9 {
         }
         int i4 = cn8Var.n - cn8Var.E;
         if (i4 <= 0) {
-            grbVar.setText(qf6.M0(z ? 2131743745 : 2131754462, null));
+            grbVar.setText(qf6.M0(z ? 2131743744 : 2131754462, null));
         } else if (z) {
             grbVar.setText(qf6.H(',', "TodoNewTaskInfo", i4));
         } else {
@@ -230,7 +230,7 @@ public final class an8 extends lc9 {
             fn8Var.setTag(1);
             pz pzVar = fn8Var.d;
             CharSequence charSequence = cn8Var.F;
-            fn8Var.o(charSequence != null ? charSequence : "", qf6.M0(z ? 2131743690 : 2131746162, null), false);
+            fn8Var.o(charSequence != null ? charSequence : "", qf6.M0(z ? 2131743689 : 2131746162, null), false);
             fn8Var.setTag(null);
             fn8Var.setEnabled(!cn8Var.J);
             pzVar.setEnabled(!cn8Var.J);
@@ -258,7 +258,7 @@ public final class an8 extends lc9 {
         boolean z2 = !cn8Var.J || i2 >= cn8Var.y;
         pzVar2.setEnabled(z2);
         uub.Y(pzVar2, uub.K(z2 ? 1.0f : 0.6f, wtb.G6), cn8Var.getResourceProvider());
-        fn8Var3.o(cn8Var.w[i2], qf6.M0(z ? 2131743692 : 2131747488, null), true);
+        fn8Var3.o(cn8Var.w[i2], qf6.M0(z ? 2131743691 : 2131747488, null), true);
         fn8Var3.setTag(null);
         ImageView imageView = fn8Var3.f;
         if (imageView != null) {

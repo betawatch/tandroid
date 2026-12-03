@@ -37,7 +37,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hg2 implements jic {
     public final /* synthetic */ byte a;
@@ -236,7 +236,7 @@ public final /* synthetic */ class hg2 implements jic {
                         if (!bool2.booleanValue()) {
                             if (str2 != null) {
                                 yo0Var.dismiss();
-                                c41.b0(S).Q(R.raw.error, 36, qf6.a0(null, null, 2131743517, str2)).j();
+                                c41.b0(S).Q(R.raw.error, 36, qf6.a0(null, null, 2131743516, str2)).j();
                                 return;
                             }
                             return;

@@ -33,7 +33,7 @@ import org.telegram.ui.f0;
 import org.telegram.ui.g0;
 import org.telegram.utils.twidget.w;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class k2a implements nd, fw6, QuickAckDelegate, gj7, bc9, lv2, cc9, bn8, j09, dc9, omb, OnSuccessListener, e7d {
     public final /* synthetic */ byte a;
@@ -117,9 +117,9 @@ public final /* synthetic */ class k2a implements nd, fw6, QuickAckDelegate, gj7
                     if (utbVar.a >= 100 && !utbVar.z) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
                         String M0 = qf6.M0(2131747511, "OpenInEditor");
-                        String M02 = qf6.M0(2131745139, "ShareTheme");
+                        String M02 = qf6.M0(2131745138, "ShareTheme");
                         TLRPC.TL_theme tL_theme = utbVar.r;
-                        CharSequence[] charSequenceArr = {M0, M02, (tL_theme == null || !tL_theme.creator) ? null : qf6.M0(2131743782, "ThemeSetUrl"), qf6.M0(2131751443, "DeleteTheme")};
+                        CharSequence[] charSequenceArr = {M0, M02, (tL_theme == null || !tL_theme.creator) ? null : qf6.M0(2131743781, "ThemeSetUrl"), qf6.M0(2131751443, "DeleteTheme")};
                         int[] iArr = {R.drawable.msg_edit, R.drawable.msg_share, R.drawable.msg_link, R.drawable.msg_delete};
                         pr5 pr5Var = new pr5(f0Var, utbVar, g0Var, b2);
                         qd qdVar = alertDialog$Builder.a;
@@ -213,7 +213,7 @@ public final /* synthetic */ class k2a implements nd, fw6, QuickAckDelegate, gj7
                                         long m = inputPeer2 != null ? vh3.m(inputPeer2) : ygc.h(sfbVar.a).e();
                                         int i5 = sfb.T1;
                                         dy5 I = dy5.I(nfbVar, sfbVar.H0, view);
-                                        I.b(R.drawable.msg_addfolder, qf6.M0(2131744426, null), new hwa(nfbVar, m, b3), false);
+                                        I.b(R.drawable.msg_addfolder, qf6.M0(2131744425, null), new hwa(nfbVar, m, b3), false);
                                         I.k();
                                         dy5.e(I, ah7.s1(sfbVar.a).O1().A(m, true), sfbVar.q1, false, null, new pw9(nfbVar, I, (byte) 14));
                                         I.c0();
@@ -245,11 +245,11 @@ public final /* synthetic */ class k2a implements nd, fw6, QuickAckDelegate, gj7
                                     boolean z = sfbVar.i1 instanceof TLRPC.TL_inputPeerChannel;
                                     stb stbVar = sfbVar.H0;
                                     if (d) {
-                                        u31 G = new c41(cy0Var, stbVar).G(R.raw.msg_story_keep, 4, qf6.M0(z ? 2131744345 : 2131744309, null));
+                                        u31 G = new c41(cy0Var, stbVar).G(R.raw.msg_story_keep, 4, qf6.M0(z ? 2131744344 : 2131744308, null));
                                         G.j = 5000;
                                         G.k(true);
                                     } else {
-                                        u31 G2 = new c41(cy0Var, stbVar).G(R.raw.fire_on, 4, qf6.M0(z ? 2131744346 : 2131744323, null));
+                                        u31 G2 = new c41(cy0Var, stbVar).G(R.raw.fire_on, 4, qf6.M0(z ? 2131744345 : 2131744322, null));
                                         G2.j = 5000;
                                         G2.k(true);
                                     }
@@ -262,12 +262,12 @@ public final /* synthetic */ class k2a implements nd, fw6, QuickAckDelegate, gj7
                                 r11 = sfbVar.D1 == 4 ? (byte) 1 : (byte) 0;
                                 stb stbVar2 = sfbVar.H0;
                                 if (!d2) {
-                                    u31 G3 = new c41(cy0Var, stbVar2).G(R.raw.passcode_lock_close, 4, qf6.M0(r11 != 0 ? 2131744321 : 2131744322, null));
+                                    u31 G3 = new c41(cy0Var, stbVar2).G(R.raw.passcode_lock_close, 4, qf6.M0(r11 != 0 ? 2131744320 : 2131744321, null));
                                     G3.j = 5000;
                                     G3.k(true);
                                     break;
                                 } else {
-                                    u31 G4 = new c41(cy0Var, stbVar2).G(R.raw.ic_save_to_gallery, 4, qf6.M0(r11 != 0 ? 2131744307 : 2131744308, null));
+                                    u31 G4 = new c41(cy0Var, stbVar2).G(R.raw.ic_save_to_gallery, 4, qf6.M0(r11 != 0 ? 2131744306 : 2131744307, null));
                                     G4.j = 5000;
                                     G4.k(true);
                                     break;

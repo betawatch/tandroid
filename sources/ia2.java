@@ -24,7 +24,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ia2 extends e implements as7 {
     public final Paint E;
@@ -575,7 +575,7 @@ public final class ia2 extends e implements as7 {
         }
         if (z && z2) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M0 = qf6.M0(2131743474, "UnsavedChanges");
+            String M0 = qf6.M0(2131743473, "UnsavedChanges");
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
             qdVar.U = qf6.M0(2131746121, "ReactionApplyChangesDialog");

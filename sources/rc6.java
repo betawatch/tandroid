@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rc6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -159,7 +159,7 @@ public final /* synthetic */ class rc6 implements Runnable {
                     int i8 = vj6Var.F;
                     if (i8 != 4 && i8 != 3 && i8 != 11) {
                         if (i8 == 2) {
-                            uk6Var.setText(qf6.a0(null, null, 2131745009, Integer.valueOf(i6), Integer.valueOf(i7)));
+                            uk6Var.setText(qf6.a0(null, null, 2131745008, Integer.valueOf(i6), Integer.valueOf(i7)));
                             break;
                         }
                     } else {
@@ -222,11 +222,11 @@ public final /* synthetic */ class rc6 implements Runnable {
                     if (i17 != 4 && i17 != 3 && i17 != 11) {
                         if (wk6Var2.i0 != 2 || (i17 != 2 && i17 != 17 && i17 != 16)) {
                             if (i17 == 2 || i17 == 17 || i17 == 16) {
-                                uk6Var3.setText(qf6.a0("SmsAvailableIn", null, 2131745010, Integer.valueOf(i15), Integer.valueOf(i16)));
+                                uk6Var3.setText(qf6.a0("SmsAvailableIn", null, 2131745009, Integer.valueOf(i15), Integer.valueOf(i16)));
                                 break;
                             }
                         } else {
-                            uk6Var3.setText(qf6.a0("ResendSmsAvailableIn", null, 2131745831, Integer.valueOf(i15), Integer.valueOf(i16)));
+                            uk6Var3.setText(qf6.a0("ResendSmsAvailableIn", null, 2131745830, Integer.valueOf(i15), Integer.valueOf(i16)));
                             break;
                         }
                     } else {

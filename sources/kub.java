@@ -23,7 +23,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class kub extends LinearLayout {
     public final /* synthetic */ byte a;
@@ -37,7 +37,7 @@ public final class kub extends LinearLayout {
         final byte b = 1;
         setOrientation(1);
         final byte b2 = 0;
-        a8 c = r7.c(false, false, this, R.drawable.msg_speed_0_2, qf6.M0(2131744904, null), false, null);
+        a8 c = r7.c(false, false, this, R.drawable.msg_speed_0_2, qf6.M0(2131744903, null), false, null);
         c.d(-328966, -328966);
         c.setOnClickListener(new View.OnClickListener() { // from class: qua
             @Override // android.view.View.OnClickListener
@@ -74,7 +74,7 @@ public final class kub extends LinearLayout {
             }
         });
         c.setSelectorColor(268435455);
-        a8 c2 = r7.c(false, false, this, R.drawable.msg_speed_slow, qf6.M0(2131744907, null), false, null);
+        a8 c2 = r7.c(false, false, this, R.drawable.msg_speed_slow, qf6.M0(2131744906, null), false, null);
         c2.d(-328966, -328966);
         c2.setOnClickListener(new View.OnClickListener() { // from class: qua
             @Override // android.view.View.OnClickListener
@@ -111,7 +111,7 @@ public final class kub extends LinearLayout {
             }
         });
         c2.setSelectorColor(268435455);
-        a8 c3 = r7.c(false, false, this, R.drawable.msg_speed_normal, qf6.M0(2131744908, null), false, null);
+        a8 c3 = r7.c(false, false, this, R.drawable.msg_speed_normal, qf6.M0(2131744907, null), false, null);
         c3.d(-328966, -328966);
         final byte b3 = 2;
         c3.setOnClickListener(new View.OnClickListener() { // from class: qua
@@ -149,7 +149,7 @@ public final class kub extends LinearLayout {
             }
         });
         c3.setSelectorColor(268435455);
-        a8 c4 = r7.c(false, false, this, R.drawable.msg_speed_fast, qf6.M0(2131744911, null), false, null);
+        a8 c4 = r7.c(false, false, this, R.drawable.msg_speed_fast, qf6.M0(2131744910, null), false, null);
         c4.d(-328966, -328966);
         final byte b4 = 3;
         c4.setOnClickListener(new View.OnClickListener() { // from class: qua
@@ -187,7 +187,7 @@ public final class kub extends LinearLayout {
             }
         });
         c4.setSelectorColor(268435455);
-        a8 c5 = r7.c(false, false, this, R.drawable.msg_speed_superfast, qf6.M0(2131744905, null), false, null);
+        a8 c5 = r7.c(false, false, this, R.drawable.msg_speed_superfast, qf6.M0(2131744904, null), false, null);
         c5.d(-328966, -328966);
         final byte b5 = 4;
         c5.setOnClickListener(new View.OnClickListener() { // from class: qua

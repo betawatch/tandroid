@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class oa5 extends o79 {
     public final /* synthetic */ fd5 r;
@@ -26,7 +26,7 @@ public final class oa5 extends o79 {
         byte b = fd5Var.v3;
         accessibilityNodeInfo.setEnabled(b == 0 || b == 1);
         if (fd5Var.v3 == 1) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, qf6.M0(2131742929, null)));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, qf6.M0(2131742928, null)));
         }
     }
 

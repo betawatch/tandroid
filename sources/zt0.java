@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class zt0 extends e implements as7 {
     public final hk1 E;
@@ -538,7 +538,7 @@ public final class zt0 extends e implements as7 {
             arrayList.add(cec.w(this.E));
             arrayList.add(cec.w(this.F));
             arrayList.add(cec.w(this.G));
-            arrayList.add(cec.C(-2, qf6.M0(this.c ? 2131745358 : 2131752933, null)));
+            arrayList.add(cec.C(-2, qf6.M0(this.c ? 2131745357 : 2131752933, null)));
             arrayList.add(cec.b(qf6.M0(2131752945, null)));
             arrayList.add(cec.j(1, this.R));
             arrayList.add(cec.C(-3, this.K));
@@ -805,7 +805,7 @@ public final class zt0 extends e implements as7 {
         uub.X(textView, i2, null);
         textView.setTextSize(1, 16.0f);
         textView.setGravity((qf6.a0 ? 5 : 3) | 48);
-        textView.setText(pl.U2(qf6.M0(2131742406, null)));
+        textView.setText(pl.U2(qf6.M0(2131742405, null)));
         linearLayout.addView(textView, sye.o(-1, -2));
         LinearLayout linearLayout2 = new LinearLayout(activity);
         linearLayout2.setOrientation(0);

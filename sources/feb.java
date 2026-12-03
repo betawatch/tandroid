@@ -19,7 +19,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class feb extends Dialog {
     public float E;
@@ -64,11 +64,11 @@ public final class feb extends Dialog {
         frameLayout.setBackgroundColor(-14737633);
         cebVar.addView(frameLayout, sye.e(-1, 56, 55));
         TextView textView = new TextView(context);
-        textView.setText(qf6.M0(2131744271, null));
+        textView.setText(qf6.M0(2131744270, null));
         textView.setTextColor(-1);
         zt2.s(textView, 1, 18.0f);
         TextView l = op8.l(frameLayout, textView, sye.d(-1, -2.0f, 55, 18.0f, 8.33f, 18.0f, 0.0f), context);
-        l.setText(qf6.M0(2131744272, null));
+        l.setText(qf6.M0(2131744271, null));
         l.setTextColor(-8421505);
         l.setTextSize(1, 14.0f);
         frameLayout.addView(l, sye.d(-1, -2.0f, 55, 18.0f, 31.0f, 18.0f, 0.0f));
@@ -83,7 +83,7 @@ public final class feb extends Dialog {
         this.f = debVar;
         b91Var.addView(debVar, sye.e(-2, -2, 17));
         dy5 I = dy5.I(bebVar, x73Var, bebVar);
-        v97 v97Var = new v97(getContext(), R.raw.position_below, qf6.M0(2131744282, null), R.raw.position_above, qf6.M0(2131744281, null), x73Var);
+        v97 v97Var = new v97(getContext(), R.raw.position_below, qf6.M0(2131744281, null), R.raw.position_above, qf6.M0(2131744280, null), x73Var);
         this.x = v97Var;
         final Object[] objArr = 0 == true ? 1 : 0;
         v97Var.setOnClickListener(new View.OnClickListener(this) { // from class: aeb

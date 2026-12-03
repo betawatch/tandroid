@@ -26,7 +26,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.webrtc.EglBase10Impl;
 import org.webrtc.EglBase14Impl;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ho3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -111,7 +111,7 @@ public final /* synthetic */ class ho3 implements Runnable {
             case 10:
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    u31 I = c41.b0(S).I(R.raw.contact_check, qf6.M0(2131742826, null), qf6.M0(2131742824, null));
+                    u31 I = c41.b0(S).I(R.raw.contact_check, qf6.M0(2131742825, null), qf6.M0(2131742823, null));
                     I.j = 5000;
                     I.j();
                     return;

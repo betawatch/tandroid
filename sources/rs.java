@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class rs extends FrameLayout implements Checkable {
     public final boolean a;
@@ -62,7 +62,7 @@ public final class rs extends FrameLayout implements Checkable {
             e19Var2.setTextSize(1, 14.0f);
             int i2 = wtb.Ii;
             uub.X(e19Var2, i2, null);
-            e19Var2.setText(qf6.M0(2131744496, null));
+            e19Var2.setText(qf6.M0(2131744495, null));
             fg0 H0 = wtb.H0(pl.M(3.0f), wtb.w0(null, i2, false));
             qub g = uub.g(i2, 25);
             e19Var2.setBackground(H0);

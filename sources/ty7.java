@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ty7 extends e implements as7 {
     public qfc a;
@@ -232,7 +232,7 @@ public final class ty7 extends e implements as7 {
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
         this.simpleActionBar.setTitle(qf6.M0(2131752737, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new zv5(this, (byte) 14));
-        this.b = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+        this.b = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         a0(false);
         FrameLayout frameLayout = new FrameLayout(context);
         qfc qfcVar = new qfc(this, new ax4((Object) this, (byte) 24), new bq6(this, (byte) 23), null);
@@ -323,7 +323,7 @@ public final class ty7 extends e implements as7 {
             if (tLObject instanceof TLRPC.TL_boolFalse) {
                 if (getParentActivity() != null) {
                     this.b.b(false);
-                    zzb.x(null, 2131743518, c41.b0(this), null);
+                    zzb.x(null, 2131743517, c41.b0(this), null);
                     return;
                 }
                 return;

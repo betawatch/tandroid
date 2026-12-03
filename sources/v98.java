@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class v98 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -66,10 +66,10 @@ public final /* synthetic */ class v98 implements View.OnClickListener {
                             }
                             if (storyItem.close_friends) {
                                 ob8Var.z0.n(15.0f, 8.0f, 15.0f, 8.0f);
-                                U2 = pl.U2(qf6.a0("StoryCloseFriendsHint", null, 2131744344, str));
+                                U2 = pl.U2(qf6.a0("StoryCloseFriendsHint", null, 2131744343, str));
                             } else if (storyItem.contacts) {
                                 ob8Var.z0.n(11.0f, 6.0f, 11.0f, 7.0f);
-                                U2 = pl.U2(qf6.a0("StoryContactsHint", null, 2131744340, str));
+                                U2 = pl.U2(qf6.a0("StoryContactsHint", null, 2131744339, str));
                                 z = false;
                                 CharSequence m = tx3.m(U2, ob8Var.z0.getTextPaint().getFontMetricsInt(), false, null, 0);
                                 gk5 gk5Var2 = ob8Var.z0;
@@ -86,7 +86,7 @@ public final /* synthetic */ class v98 implements View.OnClickListener {
                                 break;
                             } else if (storyItem.selected_contacts) {
                                 ob8Var.z0.n(15.0f, 8.0f, 15.0f, 8.0f);
-                                U2 = pl.U2(qf6.a0("StorySelectedContactsHint", null, 2131744117, str));
+                                U2 = pl.U2(qf6.a0("StorySelectedContactsHint", null, 2131744116, str));
                             }
                             z = true;
                             CharSequence m2 = tx3.m(U2, ob8Var.z0.getTextPaint().getFontMetricsInt(), false, null, 0);
@@ -215,16 +215,16 @@ public final /* synthetic */ class v98 implements View.OnClickListener {
                 textView.setTypeface(pl.o());
                 textView.setGravity(17);
                 uub.X(textView, wtb.j5, x73Var);
-                zt2.q(20.0f, 1, 2131744144, textView, null);
+                zt2.q(20.0f, 1, 2131744143, textView, null);
                 linearLayout.addView(textView, sye.t(-1, -2, 1, 12, 0, 12, 0));
                 TextView textView2 = new TextView(ob8Var.getContext());
                 textView2.setGravity(17);
                 uub.X(textView2, wtb.r5, x73Var);
                 textView2.setTextSize(1, 14.0f);
-                textView2.setText(pl.U2(qf6.M0(2131744143, null)));
+                textView2.setText(pl.U2(qf6.M0(2131744142, null)));
                 linearLayout.addView(textView2, sye.t(-1, -2, 1, 32, 9, 32, 19));
                 b61 b61Var = new b61(x73Var, ob8Var.getContext(), true);
-                b61Var.i(qf6.M0(2131744147, null), false, true);
+                b61Var.i(qf6.M0(2131744146, null), false, true);
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("l");
                 no2 no2Var = new no2(R.drawable.mini_switch_lock, 0);
                 no2Var.n = 1;

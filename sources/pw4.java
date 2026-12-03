@@ -26,7 +26,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class pw4 extends FrameLayout {
     public static int e0;
@@ -337,9 +337,9 @@ public final class pw4 extends FrameLayout {
             }
             g((wdbVar == null || !wdbVar.K) ? null : pl.h0((int) Math.max(0.0f, ((wdbVar.a0 - wdbVar.Z) * wdbVar.h0) / 1000.0f), false, false));
             if (wdbVar == null || !wdbVar.K) {
-                this.P = qf6.M0(2131744320, null);
+                this.P = qf6.M0(2131744319, null);
             } else {
-                this.P = qf6.M0(2131744320, null) + ", " + qf6.z((int) Math.max(0.0f, ((wdbVar.a0 - wdbVar.Z) * wdbVar.h0) / 1000.0f));
+                this.P = qf6.M0(2131744319, null) + ", " + qf6.z((int) Math.max(0.0f, ((wdbVar.a0 - wdbVar.Z) * wdbVar.h0) / 1000.0f));
             }
         }
         b(wdbVar);

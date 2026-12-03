@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class q23 {
     public static boolean a(String str, String str2) {
@@ -73,10 +73,10 @@ public abstract class q23 {
                 case "ADDITIONAL_USERNAME_SUFFIX_MISSING":
                     return qf6.a0(null, null, 2131751679, b(treeSet));
                 case "USERNAME_INVALID":
-                    return qf6.M0(2131743295, null);
+                    return qf6.M0(2131743294, null);
                 case "USERNAME_PURCHASE_AVAILABLE":
                 case "USERNAME_OCCUPIED":
-                    return qf6.M0(2131743297, null);
+                    return qf6.M0(2131743296, null);
                 case "BOT_USERNAMES_LIMIT_EXCEEDED":
                     return qf6.M0(2131751685, null);
             }

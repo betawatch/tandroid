@@ -34,7 +34,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ContactsActivity;
 import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class p1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -95,7 +95,7 @@ public final class p1 implements Runnable {
                                     pl.g(str);
                                     if (pl.E3()) {
                                         if (str.startsWith("@")) {
-                                            zt2.v(null, 2131743304, c41.b0(eVar), R.raw.copy, 36);
+                                            zt2.v(null, 2131743303, c41.b0(eVar), R.raw.copy, 36);
                                         } else if (str.startsWith("#") || str.startsWith("$")) {
                                             zt2.v(null, 2131749108, c41.b0(eVar), R.raw.copy, 36);
                                         } else {
@@ -153,9 +153,8 @@ public final class p1 implements Runnable {
                 animatorSet.playTogether(ObjectAnimator.ofFloat(x22Var, d22Var, 0.0f, 400.0f));
                 x22Var.S3.setDuration(400L);
                 x22Var.S3.setStartDelay(20L);
-                Float valueOf = Float.valueOf(0.0f);
                 d22Var.getClass();
-                d22Var.a(x22Var, valueOf);
+                d22Var.c(x22Var, 0.0f);
                 x22Var.S3.start();
                 nva nvaVar = x22Var.R3;
                 if (nvaVar != null) {

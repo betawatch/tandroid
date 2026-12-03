@@ -24,7 +24,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.SaveToGallerySettingsActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ie implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -109,8 +109,8 @@ public final /* synthetic */ class ie implements View.OnClickListener {
                 stb stbVar = (stb) obj;
                 dy5 I = dy5.I(q52Var, stbVar, q52Var.O);
                 I.b0 = true;
-                I.b(R.drawable.msg_addbot, qf6.M0(2131742772, null), new fj7((Object) q52Var, i3, (Object) stbVar, (byte) 15), false);
-                I.b(R.drawable.menu_comments, qf6.M0(2131742840, null), new f52(q52Var, b3), false);
+                I.b(R.drawable.msg_addbot, qf6.M0(2131742771, null), new fj7((Object) q52Var, i3, (Object) stbVar, (byte) 15), false);
+                I.b(R.drawable.menu_comments, qf6.M0(2131742839, null), new f52(q52Var, b3), false);
                 I.s = (short) 0;
                 I.d0(0.0f, -pl.M(48.0f));
                 I.c0();
@@ -141,10 +141,10 @@ public final /* synthetic */ class ie implements View.OnClickListener {
                     break;
                 } else {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(mg3Var.getContext());
-                    String M0 = qf6.M0(2131743358, null);
+                    String M0 = qf6.M0(2131743357, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.S = M0;
-                    qdVar.U = qf6.M0(2131743357, null);
+                    qdVar.U = qf6.M0(2131743356, null);
                     alertDialog$Builder.j(qf6.M0(2131747545, null), null);
                     qdVar.show();
                     break;

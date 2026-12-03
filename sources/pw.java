@@ -6,7 +6,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class pw extends FrameLayout {
     public final LinearLayout a;
@@ -57,8 +57,8 @@ public final class pw extends FrameLayout {
     }
 
     public final void a(String str, String str2) {
-        this.d.setText(qf6.M0(2131742464, null));
-        ep9.q(null, null, 2131742466, new Object[]{str}, this.e);
+        this.d.setText(qf6.M0(2131742463, null));
+        ep9.q(null, null, 2131742465, new Object[]{str}, this.e);
         this.f.setText(str2);
     }
 

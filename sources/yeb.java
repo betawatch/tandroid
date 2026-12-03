@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class yeb extends ly0 implements as7 {
     public final int h1;
@@ -65,7 +65,7 @@ public final class yeb extends ly0 implements as7 {
         textView.setPadding(pl.M(22.0f) + this.s0, pl.M(2.0f), pl.M(22.0f) + this.s0, pl.M(14.0f));
         uub.h(wtb.h5, stbVar, textView);
         textView.setTypeface(pl.o());
-        textView.setText(qf6.M0(z ? 2131744155 : 2131744156, null));
+        textView.setText(qf6.M0(z ? 2131744154 : 2131744155, null));
         this.b.addView(textView, sye.c(-2.0f, -1));
     }
 

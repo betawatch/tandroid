@@ -20,7 +20,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class qq8 extends mz0 implements as7 {
     public boolean A2;
@@ -117,7 +117,7 @@ public class qq8 extends mz0 implements as7 {
 
     @Override // mz0
     public final CharSequence E0() {
-        return qf6.M0(2131743868, null);
+        return qf6.M0(2131743867, null);
     }
 
     @Override // mz0
@@ -257,10 +257,10 @@ public class qq8 extends mz0 implements as7 {
             if (lastIndexOf >= 0) {
                 str = str.substring(0, lastIndexOf);
             }
-            this.F2[0].setText(pl.P2(qf6.a0(null, null, 2131743856, vh3.t(user), str), -1, 0, new jq8(this, b2), null));
-            this.G2.setText(pl.U2(qf6.M0(2131743854, null)));
+            this.F2[0].setText(pl.P2(qf6.a0(null, null, 2131743855, vh3.t(user), str), -1, 0, new jq8(this, b2), null));
+            this.G2.setText(pl.U2(qf6.M0(2131743853, null)));
         } else if (this.t2 != null) {
-            CharSequence Y0 = Y0(qf6.a0(null, null, 2131743853, jx2.m(0, user.first_name, user.last_name), "<STICKERSET>"));
+            CharSequence Y0 = Y0(qf6.a0(null, null, 2131743852, jx2.m(0, user.first_name, user.last_name), "<STICKERSET>"));
             try {
                 Y0 = tx3.m(Y0, this.F2[0].getPaint().getFontMetricsInt(), false, null, 0);
             } catch (Exception unused) {
@@ -328,10 +328,10 @@ public class qq8 extends mz0 implements as7 {
                     }
                 }
             }
-            this.G2.setText(pl.U2(qf6.M0(2131743854, null)));
+            this.G2.setText(pl.U2(qf6.M0(2131743853, null)));
         } else if (this.v2) {
-            oa6VarArr[0].setText(pl.U2(qf6.a0(null, null, 2131743855, jx2.m(0, user.first_name, user.last_name))));
-            this.G2.setText(pl.U2(qf6.a0(null, null, 2131743854, jx2.m(0, user.first_name, user.last_name))));
+            oa6VarArr[0].setText(pl.U2(qf6.a0(null, null, 2131743854, jx2.m(0, user.first_name, user.last_name))));
+            this.G2.setText(pl.U2(qf6.a0(null, null, 2131743853, jx2.m(0, user.first_name, user.last_name))));
         } else {
             zz4 zz4Var = this.R1;
             if (zz4Var == null) {
@@ -348,21 +348,21 @@ public class qq8 extends mz0 implements as7 {
                     }
                     this.G2.setTextSize(1, 14.0f);
                 } else if (user == null) {
-                    oa6VarArr[0].setText(qf6.M0(2131743868, null));
-                    this.G2.setText(pl.U2(qf6.M0(2131743866, null)));
+                    oa6VarArr[0].setText(qf6.M0(2131743867, null));
+                    this.G2.setText(pl.U2(qf6.M0(2131743865, null)));
                 } else {
-                    oa6VarArr[0].setText(Y0(qf6.a0(null, null, 2131743862, jx2.m(0, user.first_name, user.last_name))));
-                    this.G2.setText(pl.U2(qf6.M0(2131743863, null)));
+                    oa6VarArr[0].setText(Y0(qf6.a0(null, null, 2131743861, jx2.m(0, user.first_name, user.last_name))));
+                    this.G2.setText(pl.U2(qf6.M0(2131743862, null)));
                 }
             } else if (this.T1) {
-                oa6VarArr[0].setText(Y0(qf6.a0(null, null, 2131743857, user != null ? user.first_name : "", qf6.G(zz4Var.d(), "GiftMonths", new Object[0]))));
-                this.G2.setText(Y0(qf6.a0(null, null, 2131743858, user != null ? user.first_name : "")));
+                oa6VarArr[0].setText(Y0(qf6.a0(null, null, 2131743856, user != null ? user.first_name : "", qf6.G(zz4Var.d(), "GiftMonths", new Object[0]))));
+                this.G2.setText(Y0(qf6.a0(null, null, 2131743857, user != null ? user.first_name : "")));
             } else if (user == null || TextUtils.isEmpty(user.first_name) || user.id == 777000) {
-                this.F2[0].setText(Y0(qf6.a0(null, null, 2131743859, qf6.G(zz4Var.d(), "GiftMonths", new Object[0]))));
-                this.G2.setText(pl.U2(qf6.M0(2131743861, null)));
+                this.F2[0].setText(Y0(qf6.a0(null, null, 2131743858, qf6.G(zz4Var.d(), "GiftMonths", new Object[0]))));
+                this.G2.setText(pl.U2(qf6.M0(2131743860, null)));
             } else {
-                this.F2[0].setText(Y0(qf6.a0(null, null, 2131743860, user.first_name, qf6.G(zz4Var.d(), "GiftMonths", new Object[0]))));
-                this.G2.setText(pl.U2(qf6.M0(2131743861, null)));
+                this.F2[0].setText(Y0(qf6.a0(null, null, 2131743859, user.first_name, qf6.G(zz4Var.d(), "GiftMonths", new Object[0]))));
+                this.G2.setText(pl.U2(qf6.M0(2131743860, null)));
             }
         }
         try {

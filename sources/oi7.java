@@ -28,7 +28,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SessionsActivity;
 import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class oi7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -125,22 +125,22 @@ public final /* synthetic */ class oi7 implements Runnable {
                     if (i8 != 5) {
                         if (i8 != 150) {
                             if (i8 == 100) {
-                                textView2.setText(qf6.M0(2131742373, null));
+                                textView2.setText(qf6.M0(2131742372, null));
                                 break;
                             } else if (i8 != 101) {
                             }
                         }
-                        textView2.setText(qf6.M0(2131742374, null));
-                        textView.setText(qf6.M0(2131742372, null));
+                        textView2.setText(qf6.M0(2131742373, null));
+                        textView.setText(qf6.M0(2131742371, null));
                         textView.setVisibility(0);
                         textView.setOnClickListener(new ov7(si8Var, (byte) 17));
                         break;
                     } else {
-                        textView2.setText(qf6.M0(2131742376, null));
+                        textView2.setText(qf6.M0(2131742375, null));
                         break;
                     }
                 } else {
-                    textView2.setText(qf6.M0(2131742375, null));
+                    textView2.setText(qf6.M0(2131742374, null));
                     break;
                 }
             case 9:
@@ -249,7 +249,7 @@ public final /* synthetic */ class oi7 implements Runnable {
                 k5 k5Var = (k5) this.c;
                 try {
                     if (i16 == 1) {
-                        es7.e().k(es7.S4, 1, qf6.M0(2131743472, null));
+                        es7.e().k(es7.S4, 1, qf6.M0(2131743471, null));
                     } else if (i16 == 2) {
                         es7.f(k5Var.a).k(es7.l5, 6);
                     }
@@ -445,7 +445,7 @@ public final /* synthetic */ class oi7 implements Runnable {
                         } else if (wtcVar.h != null && wtcVar.c == 2) {
                             String[] M = DictationAsr.M();
                             ArrayList arrayList3 = new ArrayList();
-                            arrayList3.add(qf6.M0(2131744975, null));
+                            arrayList3.add(qf6.M0(2131744974, null));
                             boolean y = DictationAsr.y();
                             int i26 = y ? 0 : -1;
                             for (int i27 = 0; i27 < M.length; i27++) {

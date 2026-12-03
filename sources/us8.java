@@ -16,7 +16,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.PrivacySettingsActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class us8 extends lc9 {
     public final Context c;
@@ -362,9 +362,9 @@ public final class us8 extends lc9 {
                         } else if (i24 == 3) {
                             grbVar.setText(qf6.M0(2131746564, null));
                         } else if (i24 == 2) {
-                            grbVar.setText(qf6.M0(2131742421, null));
+                            grbVar.setText(qf6.M0(2131742420, null));
                         } else if (i24 == 1) {
-                            grbVar.setText(qf6.M0(2131742423, null));
+                            grbVar.setText(qf6.M0(2131742422, null));
                         } else {
                             grbVar.setText(qf6.M0(2131751642, null));
                         }
@@ -487,11 +487,11 @@ public final class us8 extends lc9 {
                 return;
             }
             if (i26 == 2) {
-                hj5Var.setText(qf6.M0(2131742422, null));
+                hj5Var.setText(qf6.M0(2131742421, null));
                 return;
             }
             if (i26 == 1) {
-                hj5Var.setText(qf6.M0(2131742424, null));
+                hj5Var.setText(qf6.M0(2131742423, null));
                 return;
             }
             if (i26 == 8) {
@@ -718,9 +718,9 @@ public final class us8 extends lc9 {
                 qqb qqbVar = new qqb(privacyControlActivity.getParentActivity());
                 privacyControlActivity.w0 = qqbVar;
                 if (privacyControlActivity.z0 == null) {
-                    qqbVar.o(R.drawable.msg_addphoto, qf6.a0(null, null, 2131745230, new Object[0]), false);
+                    qqbVar.o(R.drawable.msg_addphoto, qf6.a0(null, null, 2131745229, new Object[0]), false);
                 } else {
-                    qqbVar.o(R.drawable.msg_addphoto, qf6.a0("UpdatePhotoForRest", null, 2131743456, new Object[0]), true);
+                    qqbVar.o(R.drawable.msg_addphoto, qf6.a0("UpdatePhotoForRest", null, 2131743455, new Object[0]), true);
                 }
                 privacyControlActivity.w0.setBackgroundDrawable(wtb.L0(false));
                 privacyControlActivity.w0.g(wtb.v6, wtb.u6);

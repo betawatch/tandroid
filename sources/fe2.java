@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class fe2 {
     public final a8 a;
@@ -44,7 +44,7 @@ public final class fe2 {
             this.a = c;
             c.setOnClickListener(new v70(mo8Var, (byte) 1));
         }
-        a8 c2 = r7.c(false, false, de2Var, R.drawable.msg_tone_on, qf6.M0(2131744988, null), false, stbVar);
+        a8 c2 = r7.c(false, false, de2Var, R.drawable.msg_tone_on, qf6.M0(2131744987, null), false, stbVar);
         this.b = c2;
         c2.setOnClickListener(new View.OnClickListener(this) { // from class: ae2
             public final /* synthetic */ fe2 b;
@@ -324,21 +324,21 @@ public final class fe2 {
         int i5 = (i3 - (i4 * 3600)) / 60;
         if (i2 != 0) {
             sb.append(i2);
-            sb.append(qf6.M0(2131745405, null));
+            sb.append(qf6.M0(2131745404, null));
         }
         if (i4 != 0) {
             if (sb.length() > 0) {
                 sb.append(" ");
             }
             sb.append(i4);
-            sb.append(qf6.M0(2131745404, null));
+            sb.append(qf6.M0(2131745403, null));
         }
         if (i5 != 0) {
             if (sb.length() > 0) {
                 sb.append(" ");
             }
             sb.append(i5);
-            sb.append(qf6.M0(2131745403, null));
+            sb.append(qf6.M0(2131745402, null));
         }
         return qf6.a0("MuteForButton", null, 2131748052, sb.toString());
     }
@@ -412,7 +412,7 @@ public final class fe2 {
         a8 a8Var = this.c;
         a8 a8Var2 = this.b;
         if (p2) {
-            a8Var.j(qf6.M0(2131743487, null), R.drawable.msg_unmute, null);
+            a8Var.j(qf6.M0(2131743486, null), R.drawable.msg_unmute, null);
             i = wtb.x6;
             a8Var2.setVisibility(8);
         } else {
@@ -420,9 +420,9 @@ public final class fe2 {
             int i5 = wtb.q7;
             a8Var2.setVisibility(0);
             if (ah7.s1(i4).q2(j, j2)) {
-                a8Var2.j(qf6.M0(2131744990, null), R.drawable.msg_tone_off, null);
+                a8Var2.j(qf6.M0(2131744989, null), R.drawable.msg_tone_off, null);
             } else {
-                a8Var2.j(qf6.M0(2131744988, null), R.drawable.msg_tone_on, null);
+                a8Var2.j(qf6.M0(2131744987, null), R.drawable.msg_tone_on, null);
             }
             i = i5;
         }

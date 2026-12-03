@@ -35,7 +35,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class l6c extends FrameLayout implements as7 {
     public static final /* synthetic */ int r0 = 0;
@@ -147,7 +147,7 @@ public final class l6c extends FrameLayout implements as7 {
             pc0Var.f(1);
             pc0Var.p = 0.75f;
             bf0Var.setImageDrawable(pc0Var);
-            String M03 = qf6.M0(2131745614, null);
+            String M03 = qf6.M0(2131745613, null);
             i2 = i3;
             M0 = qf6.G(s1.F1().j.size(), "Chats", new Object[0]);
             z = p0;
@@ -167,14 +167,14 @@ public final class l6c extends FrameLayout implements as7 {
                 } else {
                     str = "";
                 }
-                M0 = qf6.M0(2131743622, null);
+                M0 = qf6.M0(2131743621, null);
             } else if (M02 != null) {
                 pc0Var.p(M02);
                 bf0Var.g(M02, pc0Var);
                 str = M02.title;
                 TLRPC.ChatFull N0 = s1.N0(M02.id);
                 int i4 = (N0 == null || (i4 = N0.participants_count) <= 0) ? M02.participants_count : i4;
-                M0 = i4 > 0 ? qf6.H(',', "Members", i4) : qf6.M0(2131743635, null);
+                M0 = i4 > 0 ? qf6.H(',', "Members", i4) : qf6.M0(2131743634, null);
             } else {
                 TLRPC.User X1 = s1.X1(Long.valueOf(j));
                 if (X1 != null) {
@@ -184,7 +184,7 @@ public final class l6c extends FrameLayout implements as7 {
                 } else {
                     str = "";
                 }
-                M0 = qf6.M0(2131743635, null);
+                M0 = qf6.M0(2131743634, null);
             }
         }
         beb bebVar = new beb(activity);
@@ -437,7 +437,7 @@ public final class l6c extends FrameLayout implements as7 {
         editText.setTextSize(1, 15.0f);
         editText.setSingleLine();
         editText.setImeOptions(268435459);
-        editText.setHint(qf6.M0(2131745549, null));
+        editText.setHint(qf6.M0(2131745548, null));
         editText.setHintTextColor(wtb.v0(i6, stbVar));
         editText.setTextColor(wtb.v0(i5, stbVar));
         editText.addTextChangedListener(new ql6(this, (byte) 20));

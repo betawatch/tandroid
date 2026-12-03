@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class f0 extends lc9 {
     public final Context c;
@@ -198,7 +198,7 @@ public final class f0 extends lc9 {
             }
             if (i == themeActivity.R) {
                 int i19 = ah7.e1().getInt("sortContactsBy", 0);
-                osbVar.c(qf6.M0(2131745004, "SortBy"), i19 == 0 ? qf6.M0(2131751557, "Default") : i19 == 1 ? qf6.M0(2131745000, "FirstName") : qf6.M0(2131744999, "LastName"), false, true);
+                osbVar.c(qf6.M0(2131745003, "SortBy"), i19 == 0 ? qf6.M0(2131751557, "Default") : i19 == 1 ? qf6.M0(2131744999, "FirstName") : qf6.M0(2131744998, "LastName"), false, true);
                 return;
             }
             if (i == themeActivity.Q) {
@@ -211,7 +211,7 @@ public final class f0 extends lc9 {
                 themeActivity.Q0 = false;
                 return;
             } else if (i == themeActivity.M) {
-                osbVar.c(qf6.M0(2131745512, null), m1a.a().a, themeActivity.R0, false);
+                osbVar.c(qf6.M0(2131745511, null), m1a.a().a, themeActivity.R0, false);
                 return;
             } else {
                 if (i == themeActivity.N) {
@@ -280,7 +280,7 @@ public final class f0 extends lc9 {
                 return;
             }
             if (i == themeActivity.y) {
-                hj5Var.setText(qf6.M0(2131745696, "SETTINGS"));
+                hj5Var.setText(qf6.M0(2131745695, "SETTINGS"));
                 return;
             }
             if (i == themeActivity.j0) {
@@ -293,7 +293,7 @@ public final class f0 extends lc9 {
                 }
             }
             if (i == themeActivity.x) {
-                hj5Var.setText(qf6.M0(2131743828, "TextSizeHeader"));
+                hj5Var.setText(qf6.M0(2131743827, "TextSizeHeader"));
                 return;
             }
             if (i == themeActivity.m0) {
@@ -309,7 +309,7 @@ public final class f0 extends lc9 {
                 return;
             }
             if (i == themeActivity.x0) {
-                hj5Var.setText(qf6.M0(2131745364, "SelectTheme"));
+                hj5Var.setText(qf6.M0(2131745363, "SelectTheme"));
                 return;
             }
             if (i == themeActivity.J0) {
@@ -341,7 +341,7 @@ public final class f0 extends lc9 {
                 return;
             }
             if (i == themeActivity.H) {
-                uqbVar.f(qf6.M0(2131745345, "SendByEnter"), ah7.e1().getBoolean("send_by_enter", false), true);
+                uqbVar.f(qf6.M0(2131745344, "SendByEnter"), ah7.e1().getBoolean("send_by_enter", false), true);
                 return;
             }
             if (i == themeActivity.F) {
@@ -373,7 +373,7 @@ public final class f0 extends lc9 {
             }
             i6 = themeActivity.sensitiveContentRow;
             if (i == i6) {
-                uqbVar.g(qf6.M0(2131745043, null), qf6.M0(2131745042, null), themeActivity.getMessagesController().h5(), true, true);
+                uqbVar.g(qf6.M0(2131745042, null), qf6.M0(2131745041, null), themeActivity.getMessagesController().h5(), true, true);
                 return;
             } else {
                 if (i == themeActivity.t0) {
@@ -486,8 +486,8 @@ public final class f0 extends lc9 {
         i10 = themeActivity.stickersRow;
         if (i == i10) {
             qqbVar.g(wtb.J5, wtb.G6);
-            qqbVar.o(R.drawable.msg2_sticker, qf6.M0(2131744498, null), true);
-            qqbVar.setSubtitle(qf6.M0(2131744497, null));
+            qqbVar.o(R.drawable.msg2_sticker, qf6.M0(2131744497, null), true);
+            qqbVar.setSubtitle(qf6.M0(2131744496, null));
             qqbVar.s = 64;
             qqbVar.w = (byte) 60;
             qqbVar.x = 20;
@@ -495,8 +495,8 @@ public final class f0 extends lc9 {
         }
         if (i == themeActivity.B0) {
             qqbVar.g(wtb.J5, wtb.G6);
-            qqbVar.o(R.drawable.msg2_speech, qf6.M0(2131744943, null), false);
-            qqbVar.setSubtitle(qf6.M0(2131744969, null));
+            qqbVar.o(R.drawable.msg2_speech, qf6.M0(2131744942, null), false);
+            qqbVar.setSubtitle(qf6.M0(2131744968, null));
             qqbVar.s = 64;
             qqbVar.w = (byte) 60;
             qqbVar.x = 20;

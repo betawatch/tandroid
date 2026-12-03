@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class aw3 extends EditTextBoldCursor implements ep4 {
     public static final int[] e2 = {1, 2, 4, 8, 16, 256, TLObject.FLAG_14, 32768};
@@ -200,7 +200,7 @@ public class aw3 extends EditTextBoldCursor implements ep4 {
         fv7Var3.setValue(calendar.get(11));
         fv7Var.setValue(calendar.get(5));
         fv7Var2.setValue(calendar.get(2) + es7.E1);
-        nqb nqbVar = new nqb(qf6.a0(null, null, 2131742325, "", "").trim(), 16.0f, null);
+        nqb nqbVar = new nqb(qf6.a0(null, null, 2131742324, "", "").trim(), 16.0f, null);
         nqbVar.o(pl.M(100.0f));
         Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
         nqbVar.a();
@@ -261,7 +261,7 @@ public class aw3 extends EditTextBoldCursor implements ep4 {
             this.W1 = -1;
             this.V1 = -1;
         }
-        J(qf6.M0(2131751701, null), qf6.M0(2131743556, null), "http://", true, this.d2, new d01(this, i, selectionEnd, c92Var));
+        J(qf6.M0(2131751701, null), qf6.M0(2131743555, null), "http://", true, this.d2, new d01(this, i, selectionEnd, c92Var));
     }
 
     public final boolean I(int i) {
@@ -710,12 +710,12 @@ public class aw3 extends EditTextBoldCursor implements ep4 {
             i++;
         }
         if (hasSelection()) {
-            v4Var.b(new s4(R.id.menu_spoiler, qf6.M0(2131744903, null)));
+            v4Var.b(new s4(R.id.menu_spoiler, qf6.M0(2131744902, null)));
             v4Var.b(new s4(R.id.menu_bold, qf6.M0(2131753656, null)));
             v4Var.b(new s4(R.id.menu_italic, qf6.M0(2131748833, null)));
             v4Var.b(new s4(R.id.menu_mono, qf6.M0(2131748093, null)));
-            v4Var.b(new s4(R.id.menu_strike, qf6.M0(2131744074, null)));
-            v4Var.b(new s4(R.id.menu_underline, qf6.M0(2131743528, null)));
+            v4Var.b(new s4(R.id.menu_strike, qf6.M0(2131744073, null)));
+            v4Var.b(new s4(R.id.menu_underline, qf6.M0(2131743527, null)));
             v4Var.b(new s4(R.id.menu_link, qf6.M0(2131751701, null)));
             v4Var.b(new s4(R.id.menu_regular, qf6.M0(2131746051, null)));
             v4Var.b(new s4(R.id.menu_date, qf6.M0(2131750542, null)));

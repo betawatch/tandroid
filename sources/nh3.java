@@ -56,7 +56,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class nh3 extends hg0 implements ccb, ptb {
     public boolean A0;
@@ -3750,8 +3750,8 @@ public class nh3 extends hg0 implements ccb, ptb {
                     if (this.n1) {
                         v0 = wtb.v0(wtb.d9, stbVar5);
                         v02 = wtb.v0(wtb.c9, stbVar5);
-                        i = 2131743522;
-                        L0 = qf6.L0(2131743522);
+                        i = 2131743521;
+                        L0 = qf6.L0(2131743521);
                         l79Var = wtb.y1;
                         this.z1 = l79Var;
                     } else {
@@ -3773,13 +3773,13 @@ public class nh3 extends hg0 implements ccb, ptb {
                     v0 = wtb.v0(wtb.c9, stbVar5);
                     v02 = wtb.v0(wtb.d9, stbVar5);
                     if (oe2.Y(this.h2)) {
-                        String L02 = qf6.L0(2131743941);
+                        String L02 = qf6.L0(2131743940);
                         v0 = wtb.v0(wtb.Y5, stbVar5);
                         l79 l79Var5 = wtb.K1;
                         this.z1 = l79Var5;
                         str = L02;
                         l79Var2 = l79Var5;
-                        i2 = 2131743941;
+                        i2 = 2131743940;
                         i3 = v0;
                         if (this.x || (l79Var3 = this.s) == null) {
                             this.s = l79Var2;
@@ -3913,31 +3913,31 @@ public class nh3 extends hg0 implements ccb, ptb {
                         int i21 = this.G0;
                         if (mka.m(i21) == 3) {
                             if (this.a1) {
-                                i = 2131743940;
-                                L0 = qf6.L0(2131743940);
+                                i = 2131743939;
+                                L0 = qf6.L0(2131743939);
                                 l79Var = wtb.I1;
                                 this.z1 = l79Var;
                             } else {
-                                i = 2131743958;
-                                L0 = qf6.L0(2131743958);
+                                i = 2131743957;
+                                L0 = qf6.L0(2131743957);
                                 l79Var = wtb.H1;
                                 this.z1 = l79Var;
                             }
                         } else if (mka.m(i21) == 4) {
-                            i = 2131743961;
-                            L0 = qf6.L0(2131743961);
+                            i = 2131743960;
+                            L0 = qf6.L0(2131743960);
                             v0 = wtb.v0(wtb.Y5, stbVar5);
                             l79Var = wtb.J1;
                             this.z1 = l79Var;
                         } else if (mka.m(i21) == 1) {
                             if (this.T0 > 0 || this.U0) {
-                                i = 2131743960;
-                                L0 = qf6.L0(2131743960);
+                                i = 2131743959;
+                                L0 = qf6.L0(2131743959);
                                 l79Var = wtb.L1;
                                 this.z1 = l79Var;
                             } else {
-                                i = 2131743959;
-                                L0 = qf6.L0(2131743959);
+                                i = 2131743958;
+                                L0 = qf6.L0(2131743958);
                                 l79Var = wtb.M1;
                                 this.z1 = l79Var;
                             }
@@ -3947,13 +3947,13 @@ public class nh3 extends hg0 implements ccb, ptb {
                             l79Var = wtb.v1;
                             this.z1 = l79Var;
                         } else if (getIsPinned()) {
-                            i = 2131743939;
-                            L0 = qf6.L0(2131743939);
+                            i = 2131743938;
+                            L0 = qf6.L0(2131743938);
                             l79Var = wtb.O1;
                             this.z1 = l79Var;
                         } else {
-                            i = 2131743957;
-                            L0 = qf6.L0(2131743957);
+                            i = 2131743956;
+                            L0 = qf6.L0(2131743956);
                             l79Var = wtb.N1;
                             this.z1 = l79Var;
                         }
@@ -3961,8 +3961,8 @@ public class nh3 extends hg0 implements ccb, ptb {
                 } else {
                     v0 = wtb.v0(wtb.d9, stbVar5);
                     v02 = wtb.v0(wtb.c9, stbVar5);
-                    i = 2131743554;
-                    L0 = qf6.L0(2131743554);
+                    i = 2131743553;
+                    L0 = qf6.L0(2131743553);
                     l79Var = wtb.w1;
                     this.z1 = l79Var;
                 }
@@ -5901,7 +5901,7 @@ public class nh3 extends hg0 implements ccb, ptb {
                         }
                         TLRPC.User user2 = this.g2;
                         if (user2.self) {
-                            sb.append(qf6.M0(2131745614, null));
+                            sb.append(qf6.M0(2131745613, null));
                         } else {
                             sb.append(jx2.m(0, user2.first_name, user2.last_name));
                         }
@@ -7169,7 +7169,7 @@ public class nh3 extends hg0 implements ccb, ptb {
                                                                         str9 = str11;
                                                                     } else if (i20 == 3 && mhc.D(this.g2)) {
                                                                         sl3 sl3Var = this.E4;
-                                                                        str9 = qf6.L0((sl3Var == null || !sl3Var.P0) ? 2131745609 : 2131745608);
+                                                                        str9 = qf6.L0((sl3Var == null || !sl3Var.P0) ? 2131745608 : 2131745607);
                                                                     } else {
                                                                         boolean z23 = this.s2;
                                                                         if (!z23 && !mka.k1 && this.L0 != 0) {
@@ -7351,9 +7351,9 @@ public class nh3 extends hg0 implements ccb, ptb {
                                                                                                                 }
                                                                                                                 Object[] objArr2 = new Object[1];
                                                                                                                 objArr2[c2] = str6;
-                                                                                                                charSequence10 = qf6.Z(2131744077, objArr2);
+                                                                                                                charSequence10 = qf6.Z(2131744076, objArr2);
                                                                                                             } else {
-                                                                                                                charSequence10 = qf6.L0(2131744254);
+                                                                                                                charSequence10 = qf6.L0(2131744253);
                                                                                                             }
                                                                                                             u87 u87Var20 = this.g1;
                                                                                                             if (u87Var20.k.media == null || u87Var20.G3()) {
@@ -7886,7 +7886,7 @@ public class nh3 extends hg0 implements ccb, ptb {
                                                     }
                                                 } else if (this.k1 == 3 && mhc.D(this.g2)) {
                                                     sl3 sl3Var2 = this.E4;
-                                                    int i26 = (sl3Var2 == null || !sl3Var2.P0) ? 2131745609 : 2131745608;
+                                                    int i26 = (sl3Var2 == null || !sl3Var2.P0) ? 2131745608 : 2131745607;
                                                     charSequence4 = charSequence2;
                                                     charSequence5 = qf6.L0(i26);
                                                     z16 = z3;
@@ -8083,7 +8083,7 @@ public class nh3 extends hg0 implements ccb, ptb {
                                         this.Q2 = true;
                                         i8 = s1.v2;
                                         if (i8 != 0) {
-                                            str13 = qf6.L0(2131743420);
+                                            str13 = qf6.L0(2131743419);
                                         } else if (i8 == 1) {
                                             str13 = qf6.N0("PsaType_" + s1.x2);
                                             if (TextUtils.isEmpty(str13)) {
@@ -8214,7 +8214,7 @@ public class nh3 extends hg0 implements ccb, ptb {
                                                         if (this.k1 == 3) {
                                                             this.A3 = true;
                                                         }
-                                                        V2 = qf6.L0(2131745614);
+                                                        V2 = qf6.L0(2131745613);
                                                     }
                                                     if (V2 != null) {
                                                     }

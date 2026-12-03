@@ -27,7 +27,7 @@ import org.telegram.ui.Components.r;
 import org.telegram.ui.SecretMediaViewer;
 import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class zo9 implements Runnable {
     public final /* synthetic */ byte a;
@@ -160,10 +160,10 @@ public final /* synthetic */ class zo9 implements Runnable {
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
                 int i8 = js9Var.a;
                 if (tL_error.text.equals("RINGTONE_DURATION_TOO_LONG")) {
-                    es7.e().k(es7.S4, 4, qf6.a0("TooLongError", null, 2131743679, new Object[0]), qf6.a0("ErrorRingtoneDurationTooLong", null, 2131751061, Integer.valueOf(ah7.s1(i8).n4.c1.f())));
+                    es7.e().k(es7.S4, 4, qf6.a0("TooLongError", null, 2131743678, new Object[0]), qf6.a0("ErrorRingtoneDurationTooLong", null, 2131751061, Integer.valueOf(ah7.s1(i8).n4.c1.f())));
                     return;
                 } else if (tL_error.text.equals("RINGTONE_SIZE_TOO_BIG")) {
-                    es7.e().k(es7.S4, 4, qf6.a0("TooLargeError", null, 2131743680, new Object[0]), qf6.a0("ErrorRingtoneSizeTooBig", null, 2131751059, Integer.valueOf(ah7.s1(i8).n4.b1.f() / 1024)));
+                    es7.e().k(es7.S4, 4, qf6.a0("TooLargeError", null, 2131743679, new Object[0]), qf6.a0("ErrorRingtoneSizeTooBig", null, 2131751059, Integer.valueOf(ah7.s1(i8).n4.b1.f() / 1024)));
                     return;
                 } else {
                     es7.e().k(es7.S4, 4, qf6.a0("InvalidFormatError", null, 2131748927, new Object[0]), qf6.M0(2131751060, null));
@@ -384,20 +384,20 @@ public final /* synthetic */ class zo9 implements Runnable {
                 pl.e3(new vy9(xy9Var, b3));
                 return;
             case 17:
-                v0a v0aVar = (v0a) this.b;
+                fw2 fw2Var = (fw2) this.b;
                 String str3 = (String) this.c;
-                v0aVar.J = str3;
-                if (v0aVar.r) {
-                    v0aVar.f.g(str3, true, false, v0aVar.s, v0aVar.w, v0aVar.y, v0aVar.x, -1, 1);
+                fw2Var.J = str3;
+                if (fw2Var.r) {
+                    fw2Var.f.g(str3, true, false, fw2Var.s, fw2Var.w, fw2Var.y, fw2Var.x, -1, 1);
                 }
                 int i10 = ygc.t0;
                 ArrayList arrayList6 = new ArrayList(jx2.r(i10).f0);
-                v0aVar.E = true;
-                int i11 = v0aVar.G;
-                v0aVar.G = i11 + 1;
-                v0aVar.F = i11;
-                v0aVar.f();
-                Utilities.g.b(new g01((Object) v0aVar, (Object) str3, i11, (Object) arrayList6, i10, (byte) 8));
+                fw2Var.E = true;
+                int i11 = fw2Var.G;
+                fw2Var.G = i11 + 1;
+                fw2Var.F = i11;
+                fw2Var.f();
+                Utilities.g.b(new g01((Object) fw2Var, (Object) str3, i11, (Object) arrayList6, i10, (byte) 8));
                 return;
             case 18:
                 c1a c1aVar = (c1a) this.b;

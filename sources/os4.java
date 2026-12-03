@@ -7,7 +7,7 @@ import android.widget.Button;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class os4 extends o79 {
     public boolean r;
@@ -128,7 +128,7 @@ public final class os4 extends o79 {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName(Button.class.getName());
-        accessibilityNodeInfo.setText(qf6.M0(this.y.P ? 2131742866 : 2131742929, null));
+        accessibilityNodeInfo.setText(qf6.M0(this.y.P ? 2131742865 : 2131742928, null));
     }
 
     @Override // android.view.View

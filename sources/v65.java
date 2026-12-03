@@ -32,7 +32,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class v65 implements qic {
     public final /* synthetic */ byte a;
@@ -252,7 +252,7 @@ public final /* synthetic */ class v65 implements qic {
                 ((qv7) obj2).run();
                 break;
             case 14:
-                gy7.v((TL_stars.TL_starGiftUnique) obj3, qf6.a0(null, null, ((Boolean) obj).booleanValue() ? 2131749463 : 2131749573, (String) obj2));
+                gy7.w((TL_stars.TL_starGiftUnique) obj3, qf6.a0(null, null, ((Boolean) obj).booleanValue() ? 2131749463 : 2131749573, (String) obj2));
                 break;
             case 15:
                 ((ty7) obj3).g0((View) obj2, (String) obj);

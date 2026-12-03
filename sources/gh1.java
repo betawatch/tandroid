@@ -15,7 +15,7 @@ import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gh1 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -199,15 +199,15 @@ public final /* synthetic */ class gh1 implements Runnable {
                             if (TextUtils.isEmpty(c52Var.L) && this.f == 0 && j == 0) {
                                 lva lvaVar = q42Var.d;
                                 oa6 oa6Var = q42Var.e;
-                                lvaVar.setText(qf6.M0(2131745514, null));
+                                lvaVar.setText(qf6.M0(2131745513, null));
                                 oa6Var.setVisibility(0);
-                                oa6Var.setText(qf6.M0(2131745519, null));
+                                oa6Var.setText(qf6.M0(2131745518, null));
                             } else {
                                 lva lvaVar2 = q42Var.d;
                                 oa6 oa6Var2 = q42Var.e;
-                                lvaVar2.setText(qf6.M0(2131745513, null));
+                                lvaVar2.setText(qf6.M0(2131745512, null));
                                 oa6Var2.setVisibility(0);
-                                oa6Var2.setText(qf6.M0(2131745520, null));
+                                oa6Var2.setText(qf6.M0(2131745519, null));
                             }
                         }
                         if (!z) {
@@ -215,7 +215,7 @@ public final /* synthetic */ class gh1 implements Runnable {
                             if (arrayList5 != null) {
                                 arrayList9.addAll(arrayList5);
                             }
-                            if (str.length() >= 3 && (qf6.M0(2131745614, null).toLowerCase().startsWith(str) || "saved messages".startsWith(str))) {
+                            if (str.length() >= 3 && (qf6.M0(2131745613, null).toLowerCase().startsWith(str) || "saved messages".startsWith(str))) {
                                 int i8 = 0;
                                 while (true) {
                                     if (i8 >= arrayList9.size()) {
@@ -254,9 +254,9 @@ public final /* synthetic */ class gh1 implements Runnable {
                             }
                         }
                     } else {
-                        q42Var.d.setText(qf6.M0(2131745513, null));
+                        q42Var.d.setText(qf6.M0(2131745512, null));
                         q42Var.e.setVisibility(0);
-                        q42Var.e.setText(qf6.M0(2131745520, null));
+                        q42Var.e.setText(qf6.M0(2131745519, null));
                         q42Var.e(false, true);
                         break;
                     }

@@ -25,7 +25,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.SaveToGallerySettingsActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vz4 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -87,7 +87,7 @@ public final /* synthetic */ class vz4 implements View.OnClickListener {
                 vo7 vo7Var = (vo7) this.c;
                 stb stbVar2 = (stb) this.d;
                 if (pl.g(jSONObject.optString("text"))) {
-                    new c41(vo7Var.E, stbVar2).i(qf6.M0(2131742624, null)).j();
+                    new c41(vo7Var.E, stbVar2).i(qf6.M0(2131742623, null)).j();
                     break;
                 }
                 break;
@@ -245,7 +245,7 @@ public final /* synthetic */ class vz4 implements View.OnClickListener {
                 a8Var.performHapticFeedback(3);
                 c41 Y = c41.Y();
                 if (Y != null) {
-                    Y.Q(R.raw.ic_save_to_gallery, 36, pl.P2(qf6.M0(2131745646, null), -1, 0, new d78(ib8Var3, hibVar, b), null)).j();
+                    Y.Q(R.raw.ic_save_to_gallery, 36, pl.P2(qf6.M0(2131745645, null), -1, 0, new d78(ib8Var3, hibVar, b), null)).j();
                     break;
                 }
                 break;
@@ -258,7 +258,7 @@ public final /* synthetic */ class vz4 implements View.OnClickListener {
                 stb stbVar3 = (stb) this.d;
                 cx4 cx4Var = oi8Var.h;
                 if (cx4Var == null) {
-                    cx4 cx4Var2 = new cx4(context4, stbVar3, qf6.M0(2131743246, null), oi8Var.f);
+                    cx4 cx4Var2 = new cx4(context4, stbVar3, qf6.M0(2131743245, null), oi8Var.f);
                     oi8Var.h = cx4Var2;
                     cx4Var2.n(new v58(oi8Var, (byte) 25));
                     cx4Var = oi8Var.h;
@@ -478,7 +478,7 @@ public final /* synthetic */ class vz4 implements View.OnClickListener {
                 long j = bt1Var.b;
                 zacVar.J(j, true, false);
                 TLRPC.Chat M0 = ah7.s1(bt1Var.a).M0(Long.valueOf(-j));
-                c41.b0(bt1Var.c).K(R.raw.msg_translate, pl.U2(M0 != null ? oe2.V(M0) ? qf6.M0(2131743589, null) : qf6.M0(2131743587, null) : qf6.M0(2131743588, null)), qf6.M0(2131743524, null), new cac(bt1Var, zacVar, b4)).j();
+                c41.b0(bt1Var.c).K(R.raw.msg_translate, pl.U2(M0 != null ? oe2.V(M0) ? qf6.M0(2131743588, null) : qf6.M0(2131743586, null) : qf6.M0(2131743587, null)), qf6.M0(2131743523, null), new cac(bt1Var, zacVar, b4)).j();
                 m8Var2.d(true);
                 break;
             case 26:

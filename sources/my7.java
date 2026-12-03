@@ -18,7 +18,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class my7 extends ly0 {
     public static final int[] v1 = {21600, 43200, 86400, 129600, 172800, 259200};
@@ -46,7 +46,7 @@ public final class my7 extends ly0 {
         this.h1 = tL_starGiftUnique;
         this.i1 = j;
         this.j1 = bxaVar;
-        this.k1 = gy7.i(tL_starGiftUnique);
+        this.k1 = gy7.j(tL_starGiftUnique);
         HashMap hashMap = tx7.a;
         long j2 = tL_starGiftUnique.offer_min_amount;
         this.l1 = j2 <= 0 ? 1000000000L : j2;

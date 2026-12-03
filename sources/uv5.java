@@ -21,7 +21,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class uv5 extends e implements as7 {
     public boolean E;
@@ -254,7 +254,7 @@ public final class uv5 extends e implements as7 {
         t8 t8Var = new t8(this, context);
         this.n = t8Var;
         d5f.b(t8Var, 0.02f, 1.2f);
-        this.n.setText(qf6.M0(2131744552, null));
+        this.n.setText(qf6.M0(2131744551, null));
         this.n.setGravity(17);
         this.n.setTypeface(pl.o());
         this.n.setTextSize(1, 15.0f);

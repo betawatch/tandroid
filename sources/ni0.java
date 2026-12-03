@@ -6,7 +6,7 @@ import java.io.File;
 import org.telegram.messenger.a;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final class ni0 {
     public static ni0 m;
@@ -94,7 +94,7 @@ public final class ni0 {
         }
         this.h = true;
         this.g = false;
-        new km5(new y0(this, runnable, (byte) 3)).execute("https://telegram.org/dl/android/apk-public-beta.json");
+        new km5(new y0(this, runnable, (byte) 3)).execute("null");
     }
 
     public final void b(boolean z) {

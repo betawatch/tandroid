@@ -3,7 +3,7 @@
 import android.content.Context;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kla implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -40,13 +40,13 @@ public final /* synthetic */ class kla implements Runnable {
                 qdVar.Q0 = false;
                 u87 u87Var = this.d;
                 if (u87Var.c4()) {
-                    qdVar.S = qf6.M0(2131744465, null);
-                    qdVar.U = qf6.M0(2131744466, null);
+                    qdVar.S = qf6.M0(2131744464, null);
+                    qdVar.U = qf6.M0(2131744465, null);
                 } else {
-                    qdVar.S = qf6.M0(2131744470, null);
-                    qdVar.U = qf6.M0(2131744471, null);
+                    qdVar.S = qf6.M0(2131744469, null);
+                    qdVar.U = qf6.M0(2131744470, null);
                 }
-                alertDialog$Builder.j(qf6.M0(2131744482, null), new nn(uoaVar, stbVar, u87Var, this.e, (byte) 10));
+                alertDialog$Builder.j(qf6.M0(2131744481, null), new nn(uoaVar, stbVar, u87Var, this.e, (byte) 10));
                 op8.y(null, 2131752562, alertDialog$Builder, null);
                 break;
         }

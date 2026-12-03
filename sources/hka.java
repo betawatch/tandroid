@@ -15,7 +15,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class hka extends FrameLayout implements as7 {
     public static final /* synthetic */ int J = 0;
@@ -148,14 +148,14 @@ public final class hka extends FrameLayout implements as7 {
                 sb.append(", ");
             }
             if (longValue == this.d) {
-                sb.append(qf6.M0(2131745614, null));
+                sb.append(qf6.M0(2131745613, null));
             } else {
                 int size2 = arrayList.size();
                 int i2 = this.c;
                 sb.append(size2 == 1 ? vh3.k(i2, longValue) : vh3.r(i2, longValue));
             }
         }
-        String a0 = qf6.a0(null, null, 2131745152, sb.toString());
+        String a0 = qf6.a0(null, null, 2131745151, sb.toString());
         ura uraVar = (ura) dy3Var.e;
         return (arrayList.size() > 2 || uraVar.getPaint().measureText(a0) > ((float) (uraVar.getMeasuredWidth() <= 0 ? pl.q.x - pl.M(140.0f) : uraVar.getMeasuredWidth()))) ? qf6.G(arrayList.size(), "ShareSendToMany", new Object[0]) : a0;
     }
@@ -434,7 +434,7 @@ public final class hka extends FrameLayout implements as7 {
             }
             int size2 = arrayList2.size();
             if (size2 == 1) {
-                uraVar2.l(qf6.M0(((ms6) arrayList2.get(0)).b ? 2131745146 : 2131745157, null), false);
+                uraVar2.l(qf6.M0(((ms6) arrayList2.get(0)).b ? 2131745145 : 2131745156, null), false);
             } else if (i2 == 0) {
                 uraVar2.l(qf6.G(size2, "ShareSendPhotos", new Object[0]), false);
             } else if (i3 == 0) {

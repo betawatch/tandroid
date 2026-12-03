@@ -18,7 +18,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xj5 implements qic {
     public final /* synthetic */ byte a;
@@ -132,7 +132,7 @@ public final /* synthetic */ class xj5 implements qic {
                 Integer num = (Integer) obj;
                 long intValue = num.intValue();
                 jArr[0] = intValue;
-                ((b61) view).i(f5b.Z0(false, qf6.a0(null, null, 2131744797, qf6.E(intValue, ',')), (no2[]) obj8), true, true);
+                ((b61) view).i(f5b.Z0(false, qf6.a0(null, null, 2131744796, qf6.E(intValue, ',')), (no2[]) obj8), true, true);
                 od6Var.g = jArr[0];
                 ((jd6) obj6).set(od6Var);
                 int intValue2 = num.intValue();
@@ -140,7 +140,7 @@ public final /* synthetic */ class xj5 implements qic {
                 int b2 = zj5.b(i4, intValue2, 0);
                 int b3 = zj5.b(i4, num.intValue(), 1);
                 int b4 = zj5.b(i4, num.intValue(), 2);
-                ((vn) hdVar.b).c(b2 >= 60 ? qf6.a0(null, null, 2131745019, Integer.valueOf(b2 / 60)) : qf6.a0(null, null, 2131745017, Integer.valueOf(b2)), true, true);
+                ((vn) hdVar.b).c(b2 >= 60 ? qf6.a0(null, null, 2131745018, Integer.valueOf(b2 / 60)) : qf6.a0(null, null, 2131745016, Integer.valueOf(b2)), true, true);
                 ((vn) hdVar2.b).c(qf6.E(b3, ','), true, true);
                 ((vn) hdVar3.b).c(qf6.E(b4, ','), true, true);
                 yj5Var.f(zj5.b(i4, num.intValue(), 3), zj5.b(i4, num.intValue(), 4), !zArr[0]);
@@ -168,9 +168,9 @@ public final /* synthetic */ class xj5 implements qic {
                 bwcVar.setVisibility(z7 ? 8 : 0);
                 int i5 = this.b;
                 if (z7) {
-                    textView.setText(qf6.M0(2131742566, null));
+                    textView.setText(qf6.M0(2131742565, null));
                     if (z6 && (mp7Var4 = mp7VarArr[0]) != null && (iz0Var4 = mp7Var4.k1) != null) {
-                        iz0Var4.setTitle(qf6.M0(2131742580, null));
+                        iz0Var4.setTitle(qf6.M0(2131742579, null));
                     }
                     i = i5;
                     textViewArr = textViewArr2;
@@ -221,10 +221,10 @@ public final /* synthetic */ class xj5 implements qic {
                         bwcVar.setText(spannableStringBuilder);
                         CharSequence q = c.D(i).q(abs, false);
                         if (z2) {
-                            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(wallettransaction.failed ? qf6.M0(2131742757, null) : qgc.a(textView, qf6.M0(2131742629, null)));
+                            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(wallettransaction.failed ? qf6.M0(2131742756, null) : qgc.a(textView, qf6.M0(2131742628, null)));
                             c = 0;
                             spannableStringBuilder2.setSpan(new ForegroundColorSpan(wtb.v0(wallettransaction.failed ? wtb.p7 : wtb.n6, stbVar)), 0, spannableStringBuilder2.length(), 33);
-                            textView.setText(qf6.V(null, null, 2131742543, q, spannableStringBuilder2));
+                            textView.setText(qf6.V(null, null, 2131742542, q, spannableStringBuilder2));
                         } else {
                             c = 0;
                             textView.setText(q);
@@ -239,7 +239,7 @@ public final /* synthetic */ class xj5 implements qic {
                         z = z4;
                         z2 = z5;
                         if (z6 && (mp7Var2 = mp7VarArr[0]) != null && (iz0Var2 = mp7Var2.k1) != null) {
-                            iz0Var2.setTitle(TextUtils.isEmpty(nftitem.name) ? qf6.M0(2131742811, null) : wallettransaction.nft.name);
+                            iz0Var2.setTitle(TextUtils.isEmpty(nftitem.name) ? qf6.M0(2131742810, null) : wallettransaction.nft.name);
                         }
                     }
                 }
@@ -249,11 +249,11 @@ public final /* synthetic */ class xj5 implements qic {
                     TL_wallet.walletTransactionPeerUser wallettransactionpeeruser = (TL_wallet.walletTransactionPeerUser) walletTransactionPeer2;
                     TLRPC.User X1 = ah7.s1(i).X1(Long.valueOf(wallettransactionpeeruser.user_id));
                     if (X1 != null && !mhc.C(X1.id)) {
-                        epbVar2.n(z ? qf6.M0(2131742630, null) : qf6.M0(2131742655, null), i, wallettransactionpeeruser.user_id, new tyb((Object) licVar, (Object) mp7VarArr, (Object) wallettransactionpeeruser, (byte) 24), qf6.M0(2131742637, null), licVar != null ? null : new jmc(mp7VarArr, X1, (byte) 19));
+                        epbVar2.n(z ? qf6.M0(2131742629, null) : qf6.M0(2131742654, null), i, wallettransactionpeeruser.user_id, new tyb((Object) licVar, (Object) mp7VarArr, (Object) wallettransactionpeeruser, (byte) 24), qf6.M0(2131742636, null), licVar != null ? null : new jmc(mp7VarArr, X1, (byte) 19));
                     }
                     epb epbVar3 = epbVar2;
                     if (!TextUtils.isEmpty(wallettransactionpeeruser.domain) && !TextUtils.isEmpty(wallettransactionpeeruser.address)) {
-                        epbVar3.j(qf6.M0(2131742764, null), wallettransactionpeeruser.domain, new tyb((Object) mp7VarArr, (Object) X1, (Object) wallettransactionpeeruser, (byte) 25));
+                        epbVar3.j(qf6.M0(2131742763, null), wallettransactionpeeruser.domain, new tyb((Object) mp7VarArr, (Object) X1, (Object) wallettransactionpeeruser, (byte) 25));
                     }
                     i3 = i;
                     epbVar = epbVar3;
@@ -261,14 +261,14 @@ public final /* synthetic */ class xj5 implements qic {
                     epb epbVar4 = epbVar2;
                     if (walletTransactionPeer2 instanceof TL_wallet.walletTransactionPeerChannel) {
                         if (ah7.s1(i).M0(Long.valueOf(walletTransactionPeer2.channel_id)) != null) {
-                            epbVar4.o(z ? qf6.M0(2131742630, null) : qf6.M0(2131742655, null), i, -walletTransactionPeer2.channel_id, new tyb((Object) licVar, (Object) mp7VarArr, (Object) walletTransactionPeer2, (byte) 26));
+                            epbVar4.o(z ? qf6.M0(2131742629, null) : qf6.M0(2131742654, null), i, -walletTransactionPeer2.channel_id, new tyb((Object) licVar, (Object) mp7VarArr, (Object) walletTransactionPeer2, (byte) 26));
                         }
                         i3 = i;
                         epbVar = epbVar4;
                         if (!TextUtils.isEmpty(walletTransactionPeer2.domain)) {
                             epbVar = epbVar4;
                             if (!TextUtils.isEmpty(walletTransactionPeer2.address)) {
-                                epbVar4.j(qf6.M0(2131742764, null), walletTransactionPeer2.domain, new Runnable() { // from class: rvc
+                                epbVar4.j(qf6.M0(2131742763, null), walletTransactionPeer2.domain, new Runnable() { // from class: rvc
                                     @Override // java.lang.Runnable
                                     public final void run() {
                                         byte b6 = b5;
@@ -347,10 +347,10 @@ public final /* synthetic */ class xj5 implements qic {
                             epbVar = epbVar4;
                             if (!TextUtils.isEmpty(wallettransactionpeeraddress.domain)) {
                                 if (TextUtils.isEmpty(wallettransactionpeeraddress.address)) {
-                                    epbVar4.j(z ? qf6.M0(2131742630, null) : qf6.M0(2131742655, null), wallettransactionpeeraddress.domain, new sc((byte) 10));
+                                    epbVar4.j(z ? qf6.M0(2131742629, null) : qf6.M0(2131742654, null), wallettransactionpeeraddress.domain, new sc((byte) 10));
                                     epbVar = epbVar4;
                                 } else {
-                                    String M0 = z ? qf6.M0(2131742630, null) : qf6.M0(2131742655, null);
+                                    String M0 = z ? qf6.M0(2131742629, null) : qf6.M0(2131742654, null);
                                     String str = wallettransactionpeeraddress.domain;
                                     final byte b6 = 0;
                                     Runnable runnable = new Runnable() { // from class: svc
@@ -425,7 +425,7 @@ public final /* synthetic */ class xj5 implements qic {
                                             }
                                         }
                                     };
-                                    String M02 = qf6.M0(2131742637, null);
+                                    String M02 = qf6.M0(2131742636, null);
                                     if (licVar != null) {
                                         svcVar = null;
                                     } else {
@@ -514,22 +514,22 @@ public final /* synthetic */ class xj5 implements qic {
                     String str2 = c2.l;
                     int i6 = c2.j;
                     long j2 = c2.f;
-                    epbVar.g(qf6.M0(2131742685, null), c2.e(), null, null);
+                    epbVar.g(qf6.M0(2131742684, null), c2.e(), null, null);
                     boolean z8 = c2.a == 9;
                     if (j2 > 0) {
                         r14 = 0;
-                        epbVar.g(qf6.M0(z8 ? 2131749490 : 2131749488, null), gy7.j(j2), null, null);
+                        epbVar.g(qf6.M0(z8 ? 2131749490 : 2131749488, null), gy7.k(j2), null, null);
                     } else {
                         r14 = 0;
                     }
                     if (z8 && c2.i > 0) {
-                        epbVar.g(qf6.M0(2131749489, r14), gy7.k(c2.i), r14, r14);
+                        epbVar.g(qf6.M0(2131749489, r14), gy7.l(c2.i), r14, r14);
                     }
                     if (i6 > 0) {
                         epbVar.g(qf6.M0(2131749492, r14), qf6.Q(i6), r14, r14);
                     }
                     if (c2.k) {
-                        epbVar.g(qf6.M0(2131749494, r14), gy7.j(c2.h), r14, r14);
+                        epbVar.g(qf6.M0(2131749494, r14), gy7.k(c2.h), r14, r14);
                     }
                     if (str2 != null) {
                         final byte b8 = 0;
@@ -541,10 +541,10 @@ public final /* synthetic */ class xj5 implements qic {
                                 mp7[] mp7VarArr2 = mp7VarArr;
                                 switch (b9) {
                                     case 0:
-                                        new c41(mp7VarArr2[0].E, stbVar2).Q(R.raw.copy, 36, qf6.M0(2131742836, null)).k(false);
+                                        new c41(mp7VarArr2[0].E, stbVar2).Q(R.raw.copy, 36, qf6.M0(2131742835, null)).k(false);
                                         break;
                                     default:
-                                        new c41(mp7VarArr2[0].E, stbVar2).Q(R.raw.copy, 36, qf6.M0(2131742836, null)).k(false);
+                                        new c41(mp7VarArr2[0].E, stbVar2).Q(R.raw.copy, 36, qf6.M0(2131742835, null)).k(false);
                                         break;
                                 }
                             }
@@ -555,7 +555,7 @@ public final /* synthetic */ class xj5 implements qic {
                 if (walletTransactionPeer3 instanceof TL_wallet.walletTransactionPeerStaking) {
                     TL_wallet.WalletStakingAction walletStakingAction = ((TL_wallet.walletTransactionPeerStaking) walletTransactionPeer3).action;
                     a75 c3 = a75.c(i3);
-                    epbVar.g(qf6.M0(2131742584, null), qf6.M0(walletStakingAction instanceof TL_wallet.walletStakingActionDeposit ? 2131742590 : walletStakingAction instanceof TL_wallet.walletStakingActionWithdrawPending ? 2131742588 : 2131742589, null), null, null);
+                    epbVar.g(qf6.M0(2131742583, null), qf6.M0(walletStakingAction instanceof TL_wallet.walletStakingActionDeposit ? 2131742589 : walletStakingAction instanceof TL_wallet.walletStakingActionWithdrawPending ? 2131742587 : 2131742588, null), null, null);
                     if ((wallettransaction.peer instanceof z65) || (!wallettransaction.pending && c3.d(wallettransaction))) {
                         context2 = context;
                         gwc gwcVar = new gwc(context2, c3);
@@ -563,13 +563,13 @@ public final /* synthetic */ class xj5 implements qic {
                         gwcVar.setIncludeFontPadding(false);
                         gwcVar.setTextSize(1, 14.0f);
                         uub.X(gwcVar, wtb.G6, stbVar);
-                        epbVar.d(gwcVar, qf6.M0(2131742581, null));
+                        epbVar.d(gwcVar, qf6.M0(2131742580, null));
                         walletTransactionPeer = wallettransaction.peer;
                         z3 = walletTransactionPeer instanceof TL_wallet.walletTransactionPeerUser;
                         if (!z3 || (walletTransactionPeer instanceof TL_wallet.walletTransactionPeerChannel) || (walletTransactionPeer instanceof TL_wallet.walletTransactionPeerAddress)) {
                             final byte b9 = 1;
                             final byte b10 = 0;
-                            epbVar.k(qf6.M0(2131742838, null), ywc.o0(walletTransactionPeer.address, new Runnable() { // from class: tvc
+                            epbVar.k(qf6.M0(2131742837, null), ywc.o0(walletTransactionPeer.address, new Runnable() { // from class: tvc
                                 @Override // java.lang.Runnable
                                 public final void run() {
                                     byte b92 = b9;
@@ -577,14 +577,14 @@ public final /* synthetic */ class xj5 implements qic {
                                     mp7[] mp7VarArr2 = mp7VarArr;
                                     switch (b92) {
                                         case 0:
-                                            new c41(mp7VarArr2[0].E, stbVar2).Q(R.raw.copy, 36, qf6.M0(2131742836, null)).k(false);
+                                            new c41(mp7VarArr2[0].E, stbVar2).Q(R.raw.copy, 36, qf6.M0(2131742835, null)).k(false);
                                             break;
                                         default:
-                                            new c41(mp7VarArr2[0].E, stbVar2).Q(R.raw.copy, 36, qf6.M0(2131742836, null)).k(false);
+                                            new c41(mp7VarArr2[0].E, stbVar2).Q(R.raw.copy, 36, qf6.M0(2131742835, null)).k(false);
                                             break;
                                     }
                                 }
-                            }), 14, null, !(licVar != null && !(!z3 && ah7.s1(i3).X1(Long.valueOf(walletTransactionPeer.user_id)) != null && !mhc.C(walletTransactionPeer.user_id)) && TextUtils.isEmpty(walletTransactionPeer.domain) && !TextUtils.isEmpty(walletTransactionPeer.address)) ? qf6.M0(2131742637, null) : null, new Runnable() { // from class: rvc
+                            }), 14, null, !(licVar != null && !(!z3 && ah7.s1(i3).X1(Long.valueOf(walletTransactionPeer.user_id)) != null && !mhc.C(walletTransactionPeer.user_id)) && TextUtils.isEmpty(walletTransactionPeer.domain) && !TextUtils.isEmpty(walletTransactionPeer.address)) ? qf6.M0(2131742636, null) : null, new Runnable() { // from class: rvc
                                 @Override // java.lang.Runnable
                                 public final void run() {
                                     byte b62 = b10;
@@ -668,7 +668,7 @@ public final /* synthetic */ class xj5 implements qic {
                             }
                             textViewArr[0].setText(ywc.p0(i3, j, stbVar));
                             r11 = 0;
-                            epbVar.d(textViewArr[0], qf6.M0(2131742755, null));
+                            epbVar.d(textViewArr[0], qf6.M0(2131742754, null));
                         } else if (wallettransaction.gasless) {
                             SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder("x ");
                             no2 no2Var = new no2(R.drawable.wallet_gram_small, 2);
@@ -678,8 +678,8 @@ public final /* synthetic */ class xj5 implements qic {
                             no2Var.r = 0.0f;
                             no2Var.s = M;
                             spannableStringBuilder3.setSpan(no2Var, 0, 1, 33);
-                            spannableStringBuilder3.append((CharSequence) qf6.M0(2131742752, null));
-                            epbVar.f(qf6.M0(2131742755, null), spannableStringBuilder3, "?", new ub7((Object) context2, (Object) stbVar, i3, abs2, (byte) 21), null);
+                            spannableStringBuilder3.append((CharSequence) qf6.M0(2131742751, null));
+                            epbVar.f(qf6.M0(2131742754, null), spannableStringBuilder3, "?", new ub7((Object) context2, (Object) stbVar, i3, abs2, (byte) 21), null);
                             r11 = 0;
                         } else {
                             j = abs2;
@@ -700,10 +700,10 @@ public final /* synthetic */ class xj5 implements qic {
                                 textViewArr[0].setText(spannableStringArr[0]);
                             }
                             r11 = 0;
-                            epbVar.d(textViewArr[0], qf6.M0(2131742755, null));
+                            epbVar.d(textViewArr[0], qf6.M0(2131742754, null));
                         }
                         if (wallettransaction.date == 0) {
-                            epbVar.g(qf6.M0(2131742779, r11), qf6.Q(wallettransaction.date), r11, r11);
+                            epbVar.g(qf6.M0(2131742778, r11), qf6.Q(wallettransaction.date), r11, r11);
                             break;
                         }
                     }
@@ -715,7 +715,7 @@ public final /* synthetic */ class xj5 implements qic {
                 }
                 final byte b92 = 1;
                 final byte b102 = 0;
-                epbVar.k(qf6.M0(2131742838, null), ywc.o0(walletTransactionPeer.address, new Runnable() { // from class: tvc
+                epbVar.k(qf6.M0(2131742837, null), ywc.o0(walletTransactionPeer.address, new Runnable() { // from class: tvc
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b922 = b92;
@@ -723,14 +723,14 @@ public final /* synthetic */ class xj5 implements qic {
                         mp7[] mp7VarArr2 = mp7VarArr;
                         switch (b922) {
                             case 0:
-                                new c41(mp7VarArr2[0].E, stbVar2).Q(R.raw.copy, 36, qf6.M0(2131742836, null)).k(false);
+                                new c41(mp7VarArr2[0].E, stbVar2).Q(R.raw.copy, 36, qf6.M0(2131742835, null)).k(false);
                                 break;
                             default:
-                                new c41(mp7VarArr2[0].E, stbVar2).Q(R.raw.copy, 36, qf6.M0(2131742836, null)).k(false);
+                                new c41(mp7VarArr2[0].E, stbVar2).Q(R.raw.copy, 36, qf6.M0(2131742835, null)).k(false);
                                 break;
                         }
                     }
-                }), 14, null, !(licVar != null && !(!z3 && ah7.s1(i3).X1(Long.valueOf(walletTransactionPeer.user_id)) != null && !mhc.C(walletTransactionPeer.user_id)) && TextUtils.isEmpty(walletTransactionPeer.domain) && !TextUtils.isEmpty(walletTransactionPeer.address)) ? qf6.M0(2131742637, null) : null, new Runnable() { // from class: rvc
+                }), 14, null, !(licVar != null && !(!z3 && ah7.s1(i3).X1(Long.valueOf(walletTransactionPeer.user_id)) != null && !mhc.C(walletTransactionPeer.user_id)) && TextUtils.isEmpty(walletTransactionPeer.domain) && !TextUtils.isEmpty(walletTransactionPeer.address)) ? qf6.M0(2131742636, null) : null, new Runnable() { // from class: rvc
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b62 = b102;

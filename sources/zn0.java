@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.WeakHashMap;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class zn0 extends ooc {
     public final /* synthetic */ byte a;
@@ -418,11 +418,11 @@ public final class zn0 extends ooc {
             case 1:
                 return i == 0 ? qf6.M0(2131746424, null) : p9c.F0(((kbb) ((rla) this.c).f.get(i - 1)).E);
             case 2:
-                return i != 1 ? i != 2 ? qf6.M0(2131745422, null) : qf6.M0(2131745425, null) : qf6.M0(2131745451, null);
+                return i != 1 ? i != 2 ? qf6.M0(2131745421, null) : qf6.M0(2131745424, null) : qf6.M0(2131745450, null);
             case 6:
                 ArrayList arrayList = (ArrayList) obj;
                 if (((y2a) arrayList.get(i)).a == 0) {
-                    return qf6.M0(2131745536, null);
+                    return qf6.M0(2131745535, null);
                 }
                 if (((y2a) arrayList.get(i)).a == 1) {
                     return qf6.M0(2131752215, null);
@@ -431,7 +431,7 @@ public final class zn0 extends ooc {
                     return qf6.M0(2131754163, null);
                 }
                 if (((y2a) arrayList.get(i)).a == 6) {
-                    return qf6.M0(2131745446, null);
+                    return qf6.M0(2131745445, null);
                 }
                 if (((y2a) arrayList.get(i)).a == 2) {
                     return qf6.M0(2131751300, null);
@@ -445,7 +445,7 @@ public final class zn0 extends ooc {
             case 9:
                 ArrayList arrayList2 = (ArrayList) obj;
                 if (((k5c) arrayList2.get(i)).a == 0) {
-                    return qf6.M0(2131745469, null);
+                    return qf6.M0(2131745468, null);
                 }
                 if (((k5c) arrayList2.get(i)).a == 1) {
                     return qf6.M0(2131751300, null);
@@ -454,7 +454,7 @@ public final class zn0 extends ooc {
                 String str2 = kk4Var2.c;
                 return str2 != null ? str2 : qf6.M0(kk4Var2.b, null);
             case 11:
-                return qf6.M0(i == 0 ? 2131742538 : 2131742805, null);
+                return qf6.M0(i == 0 ? 2131742537 : 2131742804, null);
             default:
                 return super.g(i);
         }

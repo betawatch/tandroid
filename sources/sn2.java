@@ -56,7 +56,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.SaveToGallerySettingsActivity;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final class sn2 implements ta4, e29, tn5, d29, hs2, e4a, ekb {
     public static final ly6 h = new ly6(4);
@@ -1104,7 +1104,7 @@ public final class sn2 implements ta4, e29, tn5, d29, hs2, e4a, ekb {
             ry9Var.e(false, isAttachedToWindow);
             pl.V3(ry9Var3, false, 0.8f, true, isAttachedToWindow);
         } else {
-            ry9Var3.c(qf6.a0("UpToFileSize", null, 2131743462, pl.j0(B, true, false)), false, true);
+            ry9Var3.c(qf6.a0("UpToFileSize", null, 2131743461, pl.j0(B, true, false)), false, true);
             ry9Var2.e(false, isAttachedToWindow);
             ry9Var3.e(true, isAttachedToWindow);
             ry9Var.e(false, isAttachedToWindow);

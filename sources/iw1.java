@@ -11,7 +11,7 @@ import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class iw1 extends FrameLayout implements ta4, ptb {
     public static final int[] J = {R.drawable.msg_search, R.drawable.input_gift_s, R.drawable.input_message, R.drawable.msg_help, R.drawable.msg_help};
@@ -125,7 +125,7 @@ public class iw1 extends FrameLayout implements ta4, ptb {
                                                     cw1Var2.a1.l(cw1Var2.L);
                                                     cw1Var2.a1.q(false);
                                                     gk5 gk5Var3 = cw1Var2.a1;
-                                                    String M0 = qf6.M0(2131744061, null);
+                                                    String M0 = qf6.M0(2131744060, null);
                                                     if (gk5Var3.getMeasuredWidth() < 0) {
                                                         gk5Var3.H = M0;
                                                     } else {
@@ -185,7 +185,7 @@ public class iw1 extends FrameLayout implements ta4, ptb {
                                                     cw1Var2.a1.l(cw1Var2.L);
                                                     cw1Var2.a1.q(false);
                                                     gk5 gk5Var3 = cw1Var2.a1;
-                                                    String M0 = qf6.M0(2131744061, null);
+                                                    String M0 = qf6.M0(2131744060, null);
                                                     if (gk5Var3.getMeasuredWidth() < 0) {
                                                         gk5Var3.H = M0;
                                                     } else {
@@ -358,7 +358,7 @@ public class iw1 extends FrameLayout implements ta4, ptb {
                     } else if (i == 2) {
                         d.setContentDescription(qf6.M0(2131752299, null));
                     } else if (i == 0) {
-                        d.setContentDescription(qf6.M0(2131745549, null));
+                        d.setContentDescription(qf6.M0(2131745548, null));
                     } else if (i == 3) {
                         d.setContentDescription(qf6.M0(2131752853, null));
                     }

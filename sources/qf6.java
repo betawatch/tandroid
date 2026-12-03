@@ -38,7 +38,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.xmlpull.v1.XmlPullParser;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final class qf6 {
     public static boolean a0 = false;
@@ -401,7 +401,7 @@ public final class qf6 {
             }
             format2 = str;
         } else if (!isEmpty3) {
-            a02 = a0(null, null, 2131742325, format2, str);
+            a02 = a0(null, null, 2131742324, format2, str);
             return isEmpty ? a0(null, null, 2131746048, format, a02) : a02;
         }
         a02 = format2;
@@ -412,7 +412,7 @@ public final class qf6 {
     public static String B(long j) {
         long j2 = j * 1000;
         try {
-            return a0(null, null, 2131752297, Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131742325, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2))) : a0(null, null, 2131742325, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2))));
+            return a0(null, null, 2131752297, Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131742324, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2))) : a0(null, null, 2131742324, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2))));
         } catch (Exception e) {
             ve4.g(e, true);
             return "LOC_ERR";
@@ -443,10 +443,10 @@ public final class qf6 {
             int i3 = calendar.get(6);
             int i4 = calendar.get(1);
             if (i3 != i || i2 != i4) {
-                return (i3 + 1 == i && i2 == i4) ? a0(null, null, 2131748489, a0("YesterdayAtFormatted", null, 2131742385, D0().o0().format(new Date(j2)))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131748489, a0(null, null, 2131742325, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2)))) : a0(null, null, 2131748489, a0(null, null, 2131742325, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2))));
+                return (i3 + 1 == i && i2 == i4) ? a0(null, null, 2131748489, a0("YesterdayAtFormatted", null, 2131742384, D0().o0().format(new Date(j2)))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131748489, a0(null, null, 2131742324, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2)))) : a0(null, null, 2131748489, a0(null, null, 2131742324, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2))));
             }
             int currentTime = ((int) (ConnectionsManager.getInstance(ygc.t0).getCurrentTime() - (j2 / 1000))) / 60;
-            return currentTime < 1 ? M0(2131748488, null) : currentTime < 60 ? G(currentTime, "UpdatedMinutes", new Object[0]) : a0(null, null, 2131748489, a0("TodayAtFormatted", null, 2131743748, D0().o0().format(new Date(j2))));
+            return currentTime < 1 ? M0(2131748488, null) : currentTime < 60 ? G(currentTime, "UpdatedMinutes", new Object[0]) : a0(null, null, 2131748489, a0("TodayAtFormatted", null, 2131743747, D0().o0().format(new Date(j2))));
         } catch (Exception e) {
             ve4.g(e, true);
             return "LOC_ERR";
@@ -681,7 +681,7 @@ public final class qf6 {
             long j4 = j3 / 24;
             long j5 = j4 / 30;
             long j6 = j4 / 365;
-            return j6 >= 1 ? j6 == 1 ? M0(2131742398, null) : H(',', "YearsAgo", (int) j6) : j5 >= 1 ? j5 == 1 ? M0(2131748088, null) : H(',', "MonthsAgo", (int) j5) : j4 >= 1 ? j4 == 1 ? M0(2131751625, null) : H(',', "DaysAgo", (int) j4) : j3 >= 1 ? j3 == 1 ? M0(2131749035, null) : H(',', "HoursAgo", (int) j3) : j2 >= 1 ? j2 == 1 ? M0(2131748169, null) : H(',', "MinutesAgo", (int) j2) : M0(2131748730, null);
+            return j6 >= 1 ? j6 == 1 ? M0(2131742397, null) : H(',', "YearsAgo", (int) j6) : j5 >= 1 ? j5 == 1 ? M0(2131748088, null) : H(',', "MonthsAgo", (int) j5) : j4 >= 1 ? j4 == 1 ? M0(2131751625, null) : H(',', "DaysAgo", (int) j4) : j3 >= 1 ? j3 == 1 ? M0(2131749035, null) : H(',', "HoursAgo", (int) j3) : j2 >= 1 ? j2 == 1 ? M0(2131748169, null) : H(',', "MinutesAgo", (int) j2) : M0(2131748730, null);
         } catch (Exception e) {
             ve4.g(e, true);
             return "LOC_ERR";
@@ -701,7 +701,7 @@ public final class qf6 {
             calendar.setTimeInMillis(j2);
             int i3 = calendar.get(6);
             int i4 = calendar.get(1);
-            return (i3 == i && i2 == i4) ? a0(null, null, 2131743747, D0().o0().format(new Date(j2))) : (i3 + 1 == i && i2 == i4) ? a0(null, null, 2131742385, D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131742325, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2))) : a0(null, null, 2131742325, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2)));
+            return (i3 == i && i2 == i4) ? a0(null, null, 2131743746, D0().o0().format(new Date(j2))) : (i3 + 1 == i && i2 == i4) ? a0(null, null, 2131742384, D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131742324, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2))) : a0(null, null, 2131742324, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2)));
         } catch (Exception e) {
             ve4.g(e, true);
             return "LOC_ERR";
@@ -719,7 +719,7 @@ public final class qf6 {
             int i3 = calendar.get(6);
             int i4 = calendar.get(1);
             long j3 = timeInMillis - j2;
-            return j3 < 60000 ? M0(2131745070, null) : j3 < 3600000 ? G((int) (j3 / 60000), "ShortMinutesAgo", new Object[0]) : (i3 == i && i2 == i4) ? j3 < 43200000 ? G((int) (j3 / 3600000), "ShortHoursAgo", new Object[0]) : M0(2131745068, null) : (i3 + 1 == i && i2 == i4) ? M0(2131745067, null) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? D0().p0().format(new Date(j2)) : a0(null, null, 2131742325, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2)));
+            return j3 < 60000 ? M0(2131745069, null) : j3 < 3600000 ? G((int) (j3 / 60000), "ShortMinutesAgo", new Object[0]) : (i3 == i && i2 == i4) ? j3 < 43200000 ? G((int) (j3 / 3600000), "ShortHoursAgo", new Object[0]) : M0(2131745067, null) : (i3 + 1 == i && i2 == i4) ? M0(2131745066, null) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? D0().p0().format(new Date(j2)) : a0(null, null, 2131742324, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2)));
         } catch (Exception e) {
             ve4.g(e, true);
             return "LOC_ERR";
@@ -941,10 +941,10 @@ public final class qf6 {
             int i4 = calendar.get(1);
             long j3 = timeInMillis - j2;
             if (j3 < 60000) {
-                return M0(2131745710, null);
+                return M0(2131745709, null);
             }
             if (j3 >= 3600000) {
-                return (i3 == i && i2 == i4) ? a0(null, null, 2131743747, D0().o0().format(new Date(j2))) : (i3 + 1 == i && i2 == i4) ? a0(null, null, 2131742385, D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131742325, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2))) : a0(null, null, 2131742325, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2)));
+                return (i3 == i && i2 == i4) ? a0(null, null, 2131743746, D0().o0().format(new Date(j2))) : (i3 + 1 == i && i2 == i4) ? a0(null, null, 2131742384, D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131742324, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2))) : a0(null, null, 2131742324, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2)));
             }
             int i5 = (int) (j3 / 60000);
             return G(i5, "MinutesAgo", Integer.valueOf(i5));
@@ -1047,7 +1047,7 @@ public final class qf6 {
         int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
         int i2 = user.status.expires;
         if (i2 <= currentTime) {
-            return i2 == -1 ? M0(2131748924, "Invisible") : (i2 == -100 || i2 == -1000) ? M0(2131748754, "Lately") : (i2 == -101 || i2 == -1001) ? M0(2131742404, "WithinAWeek") : (i2 == -102 || i2 == -1002) ? M0(2131742405, "WithinAMonth") : w(i2, zArr2);
+            return i2 == -1 ? M0(2131748924, "Invisible") : (i2 == -100 || i2 == -1000) ? M0(2131748754, "Lately") : (i2 == -101 || i2 == -1001) ? M0(2131742403, "WithinAWeek") : (i2 == -102 || i2 == -1002) ? M0(2131742404, "WithinAMonth") : w(i2, zArr2);
         }
         if (zArr != null) {
             zArr[0] = true;
@@ -1063,7 +1063,7 @@ public final class qf6 {
             calendar.setTimeInMillis(j2);
             int i2 = calendar.get(1);
             int i3 = calendar.get(2);
-            String[] strArr = {M0(2131748832, null), M0(2131750786, null), M0(2131748426, null), M0(2131754158, null), M0(2131748405, null), M0(2131748810, null), M0(2131748812, null), M0(2131753880, null), M0(2131745278, null), M0(2131747544, null), M0(2131747549, null), M0(2131751562, null)};
+            String[] strArr = {M0(2131748832, null), M0(2131750786, null), M0(2131748426, null), M0(2131754158, null), M0(2131748405, null), M0(2131748810, null), M0(2131748812, null), M0(2131753880, null), M0(2131745277, null), M0(2131747544, null), M0(2131747549, null), M0(2131751562, null)};
             if (i == i2 && !z) {
                 return strArr[i3];
             }
@@ -1099,7 +1099,7 @@ public final class qf6 {
             calendar.setTimeInMillis(j2);
             int i = calendar.get(1);
             int i2 = calendar.get(2);
-            return new String[]{M0(2131748832, null), M0(2131750786, null), M0(2131748426, null), M0(2131754158, null), M0(2131748405, null), M0(2131748810, null), M0(2131748812, null), M0(2131753880, null), M0(2131745278, null), M0(2131747544, null), M0(2131747549, null), M0(2131751562, null)}[i2] + " " + calendar.get(5) + ", " + i;
+            return new String[]{M0(2131748832, null), M0(2131750786, null), M0(2131748426, null), M0(2131754158, null), M0(2131748405, null), M0(2131748810, null), M0(2131748812, null), M0(2131753880, null), M0(2131745277, null), M0(2131747544, null), M0(2131747549, null), M0(2131751562, null)}[i2] + " " + calendar.get(5) + ", " + i;
         } catch (Exception e) {
             ve4.g(e, true);
             return "LOC_ERR";
@@ -1363,7 +1363,7 @@ public final class qf6 {
             calendar.setTimeInMillis(j2);
             int i3 = calendar.get(6);
             int i4 = calendar.get(1);
-            return (i3 == i && i2 == i4) ? z ? M0(2131745068, null) : D0().o0().format(new Date(j2)) : (i3 + 1 == i && i2 == i4) ? M0(2131742387, "Yesterday") : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? D0().p0().format(new Date(j2)) : D0().B0().format(new Date(j2));
+            return (i3 == i && i2 == i4) ? z ? M0(2131745067, null) : D0().o0().format(new Date(j2)) : (i3 + 1 == i && i2 == i4) ? M0(2131742386, "Yesterday") : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? D0().p0().format(new Date(j2)) : D0().B0().format(new Date(j2));
         } catch (Exception e) {
             ve4.g(e, true);
             return "LOC_ERR: formatDate";
@@ -1379,7 +1379,7 @@ public final class qf6 {
             calendar.setTimeInMillis(j2);
             int i3 = calendar.get(6);
             int i4 = calendar.get(1);
-            return (i3 == i && i2 == i4) ? z ? a0(null, null, 2131743748, D0().o0().format(new Date(j2))) : a0(null, null, 2131743747, D0().o0().format(new Date(j2))) : (i3 + 1 == i && i2 == i4) ? a0(null, null, 2131742385, D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131742325, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2))) : a0(null, null, 2131742325, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2)));
+            return (i3 == i && i2 == i4) ? z ? a0(null, null, 2131743747, D0().o0().format(new Date(j2))) : a0(null, null, 2131743746, D0().o0().format(new Date(j2))) : (i3 + 1 == i && i2 == i4) ? a0(null, null, 2131742384, D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131742324, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2))) : a0(null, null, 2131742324, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2)));
         } catch (Exception e) {
             ve4.g(e, true);
             return "LOC_ERR";
@@ -1399,10 +1399,10 @@ public final class qf6 {
                 return D0().o0().format(new Date(j2));
             }
             if (i3 + 1 == i && i2 == i4) {
-                return a0(null, null, 2131742385, D0().o0().format(new Date(j2)));
+                return a0(null, null, 2131742384, D0().o0().format(new Date(j2)));
             }
             if (Math.abs(System.currentTimeMillis() - j2) >= 31536000000L) {
-                return a0(null, null, 2131742325, D0().h0().format(new Date(j2)), D0().o0().format(new Date(j2)));
+                return a0(null, null, 2131742324, D0().h0().format(new Date(j2)), D0().o0().format(new Date(j2)));
             }
             qf6 D0 = D0();
             if (D0.m == null) {
@@ -1413,13 +1413,13 @@ public final class qf6 {
                             if (locale == null) {
                                 locale = Locale.getDefault();
                             }
-                            D0.m = k(D0.O0(2131742327, "chatDateShort", null), "d MMM", locale);
+                            D0.m = k(D0.O0(2131742326, "chatDateShort", null), "d MMM", locale);
                         }
                     } finally {
                     }
                 }
             }
-            return a0(null, null, 2131742325, D0.m.format(new Date(j2)), D0().o0().format(new Date(j2)));
+            return a0(null, null, 2131742324, D0.m.format(new Date(j2)), D0().o0().format(new Date(j2)));
         } catch (Exception e) {
             ve4.g(e, true);
             return "LOC_ERR";
@@ -1477,16 +1477,16 @@ public final class qf6 {
             int i5 = calendar.get(1);
             int i6 = calendar.get(11);
             if (i4 == i && i2 == i5) {
-                return a0(null, null, 2131748760, a0("TodayAtFormatted", null, 2131743748, D0().o0().format(new Date(j2))));
+                return a0(null, null, 2131748760, a0("TodayAtFormatted", null, 2131743747, D0().o0().format(new Date(j2))));
             }
             if (i4 + 1 != i || i2 != i5) {
-                return Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0("LastSeenDateFormatted", null, 2131748763, a0("formatDateAtTime", null, 2131742325, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2)))) : a0("LastSeenDateFormatted", null, 2131748763, a0("formatDateAtTime", null, 2131742325, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2))));
+                return Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0("LastSeenDateFormatted", null, 2131748763, a0("formatDateAtTime", null, 2131742324, D0().p0().format(new Date(j2)), D0().o0().format(new Date(j2)))) : a0("LastSeenDateFormatted", null, 2131748763, a0("formatDateAtTime", null, 2131742324, D0().B0().format(new Date(j2)), D0().o0().format(new Date(j2))));
             }
             if (zArr == null) {
-                return a0(null, null, 2131748760, a0("YesterdayAtFormatted", null, 2131742385, D0().o0().format(new Date(j2))));
+                return a0(null, null, 2131748760, a0("YesterdayAtFormatted", null, 2131742384, D0().o0().format(new Date(j2))));
             }
             zArr[0] = true;
-            return (i3 > 6 || i6 <= 18 || !c0) ? a0(null, null, 2131742385, D0().o0().format(new Date(j2))) : a0(null, null, 2131748760, D0().o0().format(new Date(j2)));
+            return (i3 > 6 || i6 <= 18 || !c0) ? a0(null, null, 2131742384, D0().o0().format(new Date(j2))) : a0(null, null, 2131748760, D0().o0().format(new Date(j2)));
         } catch (Exception e) {
             ve4.g(e, true);
             return "LOC_ERR";
@@ -1502,7 +1502,7 @@ public final class qf6 {
             calendar.setTimeInMillis(j2);
             int i3 = calendar.get(6);
             int i4 = calendar.get(1);
-            return (i3 == i && i2 == i4 && z) ? a0(null, null, 2131743747, D0().o0().format(new Date(j2))) : (i3 + 1 == i && i2 == i4 && z) ? a0(null, null, 2131742385, D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131742325, D0().g0().format(new Date(j2)), D0().o0().format(new Date(j2))) : a0(null, null, 2131742325, D0().h0().format(new Date(j2)), D0().o0().format(new Date(j2)));
+            return (i3 == i && i2 == i4 && z) ? a0(null, null, 2131743746, D0().o0().format(new Date(j2))) : (i3 + 1 == i && i2 == i4 && z) ? a0(null, null, 2131742384, D0().o0().format(new Date(j2))) : Math.abs(System.currentTimeMillis() - j2) < 31536000000L ? a0(null, null, 2131742324, D0().g0().format(new Date(j2)), D0().o0().format(new Date(j2))) : a0(null, null, 2131742324, D0().h0().format(new Date(j2)), D0().o0().format(new Date(j2)));
         } catch (Exception e) {
             ve4.g(e, true);
             return "LOC_ERR";
@@ -1564,7 +1564,7 @@ public final class qf6 {
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    this.e = k(O0(2131742302, "formatterWeekLong", null), "EEEE", locale);
+                    this.e = k(O0(2131742301, "formatterWeekLong", null), "EEEE", locale);
                 }
             }
         }
@@ -1579,7 +1579,7 @@ public final class qf6 {
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    this.g = k(O0(2131742301, "formatterYear", null), "dd.MM.yy", locale);
+                    this.g = k(O0(2131742300, "formatterYear", null), "dd.MM.yy", locale);
                 }
             }
         }
@@ -1594,7 +1594,7 @@ public final class qf6 {
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    this.h = k(O0(2131742300, "formatterYearMax", null), "dd.MM.yyyy", locale);
+                    this.h = k(O0(2131742299, "formatterYearMax", null), "dd.MM.yyyy", locale);
                 }
             }
         }
@@ -4476,7 +4476,7 @@ public final class qf6 {
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    this.l = k(O0(2131742328, "chatDate", null), "d MMMM", locale);
+                    this.l = k(O0(2131742327, "chatDate", null), "d MMMM", locale);
                 }
             }
         }
@@ -4491,7 +4491,7 @@ public final class qf6 {
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    this.n = k(O0(2131742326, "chatFullDate", null), "d MMMM yyyy", locale);
+                    this.n = k(O0(2131742325, "chatFullDate", null), "d MMMM yyyy", locale);
                 }
             }
         }
@@ -4760,7 +4760,7 @@ public final class qf6 {
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    this.j = k(c0 ? O0(2131742321, "formatterBannedUntil24H", null) : O0(2131742322, "formatterBannedUntil12H", null), c0 ? "MMM dd yyyy, HH:mm" : "MMM dd yyyy, h:mm a", locale);
+                    this.j = k(c0 ? O0(2131742320, "formatterBannedUntil24H", null) : O0(2131742321, "formatterBannedUntil12H", null), c0 ? "MMM dd yyyy, HH:mm" : "MMM dd yyyy, h:mm a", locale);
                 }
             }
         }
@@ -4775,7 +4775,7 @@ public final class qf6 {
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    this.k = k(c0 ? O0(2131742319, "formatterBannedUntilThisYear24H", null) : O0(2131742320, "formatterBannedUntilThisYear12H", null), c0 ? "MMM dd, HH:mm" : "MMM dd, h:mm a", locale);
+                    this.k = k(c0 ? O0(2131742318, "formatterBannedUntilThisYear24H", null) : O0(2131742319, "formatterBannedUntilThisYear12H", null), c0 ? "MMM dd, HH:mm" : "MMM dd, h:mm a", locale);
                 }
             }
         }
@@ -4790,7 +4790,7 @@ public final class qf6 {
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    this.t = k(O0(2131742318, "formatterBoostExpired", null), "MMM dd, yyyy", locale);
+                    this.t = k(O0(2131742317, "formatterBoostExpired", null), "MMM dd, yyyy", locale);
                 }
             }
         }
@@ -4813,7 +4813,7 @@ public final class qf6 {
                     if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
                         locale = Locale.US;
                     }
-                    this.a = k(c0 ? O0(2131742316, "formatterDay24H", null) : O0(2131742317, "formatterDay12H", null), c0 ? "HH:mm" : "h:mm a", locale);
+                    this.a = k(c0 ? O0(2131742315, "formatterDay24H", null) : O0(2131742316, "formatterDay12H", null), c0 ? "HH:mm" : "h:mm a", locale);
                 }
             }
         }
@@ -4832,7 +4832,7 @@ public final class qf6 {
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    this.f = k(O0(2131742310, "formatterMonth", null), "dd MMM", locale);
+                    this.f = k(O0(2131742309, "formatterMonth", null), "dd MMM", locale);
                 }
             }
         }
@@ -5132,7 +5132,7 @@ public final class qf6 {
                     if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
                         locale = Locale.US;
                     }
-                    this.b = k(c0 ? O0(2131742314, "formatterDayWithSeconds24H", null) : O0(2131742315, "formatterDayWithSeconds12H", null), c0 ? "HH:mm:ss" : "h:mm:ss a", locale);
+                    this.b = k(c0 ? O0(2131742313, "formatterDayWithSeconds24H", null) : O0(2131742314, "formatterDayWithSeconds12H", null), c0 ? "HH:mm:ss" : "h:mm:ss a", locale);
                 }
             }
         }
@@ -5147,7 +5147,7 @@ public final class qf6 {
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    this.s = k(O0(2131742313, "formatterGiveawayCard", null), "dd MMM yyyy", locale);
+                    this.s = k(O0(2131742312, "formatterGiveawayCard", null), "dd MMM yyyy", locale);
                 }
             }
         }
@@ -5162,7 +5162,7 @@ public final class qf6 {
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    this.u = k(O0(2131742312, "formatterGiveawayMonthDay", null), "MMMM dd", locale);
+                    this.u = k(O0(2131742311, "formatterGiveawayMonthDay", null), "MMMM dd", locale);
                 }
             }
         }
@@ -5177,7 +5177,7 @@ public final class qf6 {
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    this.v = k(O0(2131742311, "formatterGiveawayMonthDayYear", null), "MMMM dd, yyyy", locale);
+                    this.v = k(O0(2131742310, "formatterGiveawayMonthDayYear", null), "MMMM dd, yyyy", locale);
                 }
             }
         }
@@ -5192,7 +5192,7 @@ public final class qf6 {
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    this.q = k(O0(2131742307, "formatterMonthYear", null), "MMM yyyy", locale);
+                    this.q = k(O0(2131742306, "formatterMonthYear", null), "MMM yyyy", locale);
                 }
             }
         }
@@ -5207,7 +5207,7 @@ public final class qf6 {
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    this.o = k(O0(2131742324, "formatDateSchedule", null), "MMM d", locale);
+                    this.o = k(O0(2131742323, "formatDateSchedule", null), "MMM d", locale);
                 }
             }
         }
@@ -5225,13 +5225,13 @@ public final class qf6 {
                     }
                     switch (i) {
                         case 0:
-                            fastDateFormatArr[i] = k(O0(2131745300, "SendTodayAt", null), "'Send today at' HH:mm", locale);
+                            fastDateFormatArr[i] = k(O0(2131745299, "SendTodayAt", null), "'Send today at' HH:mm", locale);
                             break;
                         case 1:
-                            fastDateFormatArr[i] = k(O0(2131745342, "SendDayAt", null), "'Send on' MMM d 'at' HH:mm", locale);
+                            fastDateFormatArr[i] = k(O0(2131745341, "SendDayAt", null), "'Send on' MMM d 'at' HH:mm", locale);
                             break;
                         case 2:
-                            fastDateFormatArr[i] = k(O0(2131745341, "SendDayYearAt", null), "'Send on' MMM d yyyy 'at' HH:mm", locale);
+                            fastDateFormatArr[i] = k(O0(2131745340, "SendDayYearAt", null), "'Send on' MMM d yyyy 'at' HH:mm", locale);
                             break;
                         case 3:
                             fastDateFormatArr[i] = k(O0(2131746037, "RemindTodayAt", null), "'Remind today at' HH:mm", locale);
@@ -5243,31 +5243,31 @@ public final class qf6 {
                             fastDateFormatArr[i] = k(O0(2131746038, "RemindDayYearAt", null), "'Remind on' MMM d yyyy 'at' HH:mm", locale);
                             break;
                         case 6:
-                            fastDateFormatArr[i] = k(O0(2131744546, "StartTodayAt", null), "'Start today at' HH:mm", locale);
+                            fastDateFormatArr[i] = k(O0(2131744545, "StartTodayAt", null), "'Start today at' HH:mm", locale);
                             break;
                         case 7:
-                            fastDateFormatArr[i] = k(O0(2131744555, "StartDayAt", null), "'Start on' MMM d 'at' HH:mm", locale);
+                            fastDateFormatArr[i] = k(O0(2131744554, "StartDayAt", null), "'Start on' MMM d 'at' HH:mm", locale);
                             break;
                         case 8:
-                            fastDateFormatArr[i] = k(O0(2131744554, "StartDayYearAt", null), "'Start on' MMM d yyyy 'at' HH:mm", locale);
+                            fastDateFormatArr[i] = k(O0(2131744553, "StartDayYearAt", null), "'Start on' MMM d yyyy 'at' HH:mm", locale);
                             break;
                         case 9:
-                            fastDateFormatArr[i] = k(O0(2131744549, "StartShortTodayAt", null), "'Today,' HH:mm", locale);
+                            fastDateFormatArr[i] = k(O0(2131744548, "StartShortTodayAt", null), "'Today,' HH:mm", locale);
                             break;
                         case 10:
-                            fastDateFormatArr[i] = k(O0(2131744551, "StartShortDayAt", null), "MMM d',' HH:mm", locale);
+                            fastDateFormatArr[i] = k(O0(2131744550, "StartShortDayAt", null), "MMM d',' HH:mm", locale);
                             break;
                         case 11:
-                            fastDateFormatArr[i] = k(O0(2131744550, "StartShortDayYearAt", null), "MMM d yyyy, HH:mm", locale);
+                            fastDateFormatArr[i] = k(O0(2131744549, "StartShortDayYearAt", null), "MMM d yyyy, HH:mm", locale);
                             break;
                         case 12:
-                            fastDateFormatArr[i] = k(O0(2131744538, "StartsTodayAt", null), "'Starts today at' HH:mm", locale);
+                            fastDateFormatArr[i] = k(O0(2131744537, "StartsTodayAt", null), "'Starts today at' HH:mm", locale);
                             break;
                         case 13:
-                            fastDateFormatArr[i] = k(O0(2131744540, "StartsDayAt", null), "'Starts on' MMM d 'at' HH:mm", locale);
+                            fastDateFormatArr[i] = k(O0(2131744539, "StartsDayAt", null), "'Starts on' MMM d 'at' HH:mm", locale);
                             break;
                         case 14:
-                            fastDateFormatArr[i] = k(O0(2131744539, "StartsDayYearAt", null), "'Starts on' MMM d yyyy 'at' HH:mm", locale);
+                            fastDateFormatArr[i] = k(O0(2131744538, "StartsDayYearAt", null), "'Starts on' MMM d yyyy 'at' HH:mm", locale);
                             break;
                         case 15:
                             fastDateFormatArr[i] = k(O0(2131746291, "PublishTodayAt", null), "'Publish today at' HH:mm", locale);
@@ -5294,7 +5294,7 @@ public final class qf6 {
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    this.p = k(O0(2131742323, "formatDateScheduleYear", null), "MMM d yyyy", locale);
+                    this.p = k(O0(2131742322, "formatDateScheduleYear", null), "MMM d yyyy", locale);
                 }
             }
         }
@@ -5309,7 +5309,7 @@ public final class qf6 {
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    this.i = k(c0 ? O0(2131742304, "formatterStats24H", null) : O0(2131742305, "formatterStats12H", null), c0 ? "MMM dd yyyy, HH:mm" : "MMM dd yyyy, h:mm a", locale);
+                    this.i = k(c0 ? O0(2131742303, "formatterStats24H", null) : O0(2131742304, "formatterStats12H", null), c0 ? "MMM dd yyyy, HH:mm" : "MMM dd yyyy, h:mm a", locale);
                 }
             }
         }
@@ -5324,7 +5324,7 @@ public final class qf6 {
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    this.d = k(O0(2131742303, "formatterWeek", null), "EEE", locale);
+                    this.d = k(O0(2131742302, "formatterWeek", null), "EEE", locale);
                 }
             }
         }

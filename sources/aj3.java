@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class aj3 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
@@ -59,9 +59,9 @@ public final /* synthetic */ class aj3 implements View.OnLongClickListener {
                     ArrayList arrayList3 = sl3Var.F2;
                     boolean z4 = arrayList3 != null && arrayList3.size() > 1;
                     dy5 K = dy5.K(sl3Var, view);
-                    K.l(R.drawable.msg_sendfile, qf6.M0(z4 ? 2131745348 : 2131745349, null), new qi3(sl3Var, (byte) 22), z3);
-                    K.b(R.drawable.input_notify_off, qf6.M0(2131745296, null), new qi3(sl3Var, (byte) 23), false);
-                    K.l(R.drawable.msg_calendar2, qf6.M0(z ? 2131745227 : 2131745572, null), new xgc((byte) 15, sl3Var, z), z2);
+                    K.l(R.drawable.msg_sendfile, qf6.M0(z4 ? 2131745347 : 2131745348, null), new qi3(sl3Var, (byte) 22), z3);
+                    K.b(R.drawable.input_notify_off, qf6.M0(2131745295, null), new qi3(sl3Var, (byte) 23), false);
+                    K.l(R.drawable.msg_calendar2, qf6.M0(z ? 2131745226 : 2131745571, null), new xgc((byte) 15, sl3Var, z), z2);
                     K.c0();
                     break;
                 }

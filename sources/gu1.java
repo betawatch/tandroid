@@ -19,7 +19,7 @@ import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class gu1 implements cm1 {
     public final /* synthetic */ lu1 a;
@@ -237,7 +237,7 @@ public final class gu1 implements cm1 {
                 if (videoSize != null) {
                     PhotoViewer.r0().k1(videoSize.location, er5.j(videoSize, messageObject.k.action.photo), cw1Var.fb);
                     if (fm1Var.getMessageObject().D == 21) {
-                        PhotoViewer.r0().X1(qf6.M0(2131744009, null));
+                        PhotoViewer.r0().X1(qf6.M0(2131744008, null));
                         return;
                     }
                     return;
@@ -248,7 +248,7 @@ public final class gu1 implements cm1 {
                 }
                 PhotoViewer.r0().k1(x.location, er5.i(x, messageObject.k.action.photo), cw1Var.fb);
                 if (fm1Var.getMessageObject().D == 21) {
-                    PhotoViewer.r0().X1(qf6.M0(2131744012, null));
+                    PhotoViewer.r0().X1(qf6.M0(2131744011, null));
                     return;
                 }
                 return;
@@ -289,9 +289,9 @@ public final class gu1 implements cm1 {
             arrayList3.add(ms6Var);
             PhotoViewer.r0().o1(arrayList3, 0, 1, false, new fu1(this, messageObject, ms6Var), null);
             if (ms6Var.b) {
-                PhotoViewer.r0().X1(qf6.M0(2131744009, null));
+                PhotoViewer.r0().X1(qf6.M0(2131744008, null));
             } else {
-                PhotoViewer.r0().X1(qf6.M0(2131744012, null));
+                PhotoViewer.r0().X1(qf6.M0(2131744011, null));
             }
             sr5 sr5Var = new sr5(1, cw1Var.getUserConfig().f());
             sr5Var.e = videoSize != null;

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class ngb implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -28,7 +28,7 @@ public final /* synthetic */ class ngb implements Runnable {
                 runnable.run();
                 ohb ohbVar = ogbVar.a;
                 ck5 ck5Var = ohbVar.U0;
-                ck5Var.a.t(qf6.M0(z ? 2131744298 : 2131744299, null), false, true);
+                ck5Var.a.t(qf6.M0(z ? 2131744297 : 2131744298, null), false, true);
                 ck5Var.invalidate();
                 ohbVar.f(true, true);
                 ohbVar.d0(true);

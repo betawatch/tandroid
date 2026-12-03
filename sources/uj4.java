@@ -25,7 +25,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class uj4 extends FrameLayout implements ptb, as7, ta4 {
     public static final SpannableStringBuilder[] t0 = new SpannableStringBuilder[3];
@@ -157,7 +157,7 @@ public final class uj4 extends FrameLayout implements ptb, as7, ta4 {
         }
         CharSequence charSequence = null;
         if (u87Var.r4()) {
-            return u87Var.b1 ? qf6.M0(2131744899, null) : u87Var.U0 ? qf6.M0(2131744900, null) : qf6.M0(2131744901, null);
+            return u87Var.b1 ? qf6.M0(2131744898, null) : u87Var.U0 ? qf6.M0(2131744899, null) : qf6.M0(2131744900, null);
         }
         SpannableStringBuilder[] spannableStringBuilderArr = t0;
         if (spannableStringBuilderArr[i] == null) {
@@ -744,9 +744,9 @@ public final class uj4 extends FrameLayout implements ptb, as7, ta4 {
                                 if (tL_error != null) {
                                     lva lvaVar = t8bVar2.d;
                                     oa6 oa6Var = t8bVar2.e;
-                                    lvaVar.setText(qf6.M0(2131745513, null));
+                                    lvaVar.setText(qf6.M0(2131745512, null));
                                     oa6Var.setVisibility(0);
-                                    oa6Var.setText(qf6.M0(2131745520, null));
+                                    oa6Var.setText(qf6.M0(2131745519, null));
                                     t8bVar2.e(false, true);
                                     return;
                                 }
@@ -837,21 +837,21 @@ public final class uj4 extends FrameLayout implements ptb, as7, ta4 {
                                     if (TextUtils.isEmpty(uj4Var3.R)) {
                                         str8 = str9;
                                         if (j12 == 0 && j13 == 0) {
-                                            lvaVar2.setText(qf6.M0(2131745514, null));
+                                            lvaVar2.setText(qf6.M0(2131745513, null));
                                             byte b2 = kk4Var4.d;
-                                            String M0 = b2 == 1 ? qf6.M0(2131745519, null) : b2 == 0 ? qf6.M0(2131745517, null) : b2 == 2 ? qf6.M0(2131745518, null) : b2 == 3 ? qf6.M0(2131745516, null) : qf6.M0(2131745515, null);
+                                            String M0 = b2 == 1 ? qf6.M0(2131745518, null) : b2 == 0 ? qf6.M0(2131745516, null) : b2 == 2 ? qf6.M0(2131745517, null) : b2 == 3 ? qf6.M0(2131745515, null) : qf6.M0(2131745514, null);
                                             oa6Var2.setVisibility(0);
                                             oa6Var2.setText(M0);
                                         }
                                     } else {
                                         str8 = str9;
                                     }
-                                    lvaVar2.setText(qf6.M0(2131745513, null));
+                                    lvaVar2.setText(qf6.M0(2131745512, null));
                                     oa6Var2.setVisibility(0);
-                                    oa6Var2.setText(qf6.M0(2131745520, null));
+                                    oa6Var2.setText(qf6.M0(2131745519, null));
                                 } else {
                                     str8 = str9;
-                                    lvaVar2.setText(qf6.M0(2131745513, null));
+                                    lvaVar2.setText(qf6.M0(2131745512, null));
                                     oa6Var2.setVisibility(8);
                                 }
                                 if (kk4Var4 != null) {
@@ -888,7 +888,7 @@ public final class uj4 extends FrameLayout implements ptb, as7, ta4 {
                                     if (arrayList23 != null) {
                                         arrayList17.addAll(arrayList23);
                                     }
-                                    if (str8 != null && str8.length() >= 3 && (qf6.M0(2131745614, null).toLowerCase().startsWith(str8) || "saved messages".startsWith(str8))) {
+                                    if (str8 != null && str8.length() >= 3 && (qf6.M0(2131745613, null).toLowerCase().startsWith(str8) || "saved messages".startsWith(str8))) {
                                         for (int i18 = 0; i18 < arrayList17.size(); i18++) {
                                             if (!(arrayList17.get(i18) instanceof TLRPC.User) || ygc.h(ygc.t0).f().id != ((TLRPC.User) arrayList17.get(i18)).id) {
                                             }

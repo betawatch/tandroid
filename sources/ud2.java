@@ -8,7 +8,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ud2 extends View implements ptb {
     public final fgc a;
@@ -25,9 +25,9 @@ public final class ud2 extends View implements ptb {
         fgc fgcVar = new fgc();
         this.a = fgcVar;
         fgcVar.setCallback(this);
-        fgcVar.n = qf6.M0(2131743466, null);
-        fgcVar.o = qf6.M0(2131743467, null);
-        fgcVar.p = qf6.M0(2131743465, null);
+        fgcVar.n = qf6.M0(2131743465, null);
+        fgcVar.o = qf6.M0(2131743466, null);
+        fgcVar.p = qf6.M0(2131743464, null);
         fgcVar.j = new cp1(this, (byte) 29);
     }
 

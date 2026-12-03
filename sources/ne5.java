@@ -28,7 +28,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ne5 implements as7 {
     public static ne5 f0 = null;
@@ -241,7 +241,7 @@ public final class ne5 implements as7 {
         });
         nsc nscVar3 = new nsc(context, 44.0f);
         nscVar3.setTextSize(12);
-        nscVar3.c(R.drawable.calls_decline, -1, -3257782, 0.3f, false, qf6.M0(2131743000, null), false, false);
+        nscVar3.c(R.drawable.calls_decline, -1, -3257782, 0.3f, false, qf6.M0(2131742999, null), false, false);
         nscVar3.setOnClickListener(new View.OnClickListener() { // from class: pe5
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {

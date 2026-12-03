@@ -8,7 +8,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vr implements ac9 {
     public final /* synthetic */ byte a;
@@ -142,7 +142,7 @@ public final /* synthetic */ class vr implements ac9 {
                                         r4bVar.show();
                                         break;
                                     } else if (mhc.b(user3.id)) {
-                                        a10.v(qf6.a0(null, null, 2131743381, vh3.s(user3.id)), new c41(cy0Var, l05Var.H0), R.raw.error, 36);
+                                        a10.v(qf6.a0(null, null, 2131743380, vh3.s(user3.id)), new c41(cy0Var, l05Var.H0), R.raw.error, 36);
                                         break;
                                     } else {
                                         i15 i15Var = new i15(l05Var.getContext(), l05Var.a, user3.id, mo0.d(mo0.c(1, l05Var.d2)), new b05(l05Var, false ? (byte) 1 : (byte) 0));

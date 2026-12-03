@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ly2 implements Runnable {
     public final /* synthetic */ py2 a;
@@ -170,20 +170,20 @@ public final class ly2 implements Runnable {
                     ny2 ny2Var5 = py2Var.l;
                     if (ny2Var5 == null || !ny2Var5.y()) {
                         if (py2Var.l.t()) {
-                            a10.t(null, 2131745301, arrayList, arrayList3, valueOf4);
+                            a10.t(null, 2131745300, arrayList, arrayList3, valueOf4);
                             arrayList2.add(0);
                         }
                         a10.s(null, 2131754367, arrayList, R.drawable.msg_fave, arrayList3);
                         arrayList2.add(1);
                     } else {
-                        a10.s(null, 2131745237, arrayList, R.drawable.menu_sticker_add, arrayList3);
+                        a10.s(null, 2131745236, arrayList, R.drawable.menu_sticker_add, arrayList3);
                         arrayList2.add(0);
                     }
                 }
                 ny2 ny2Var6 = py2Var.l;
                 if (ny2Var6 == null || !ny2Var6.y()) {
                     ny2 ny2Var7 = py2Var.l;
-                    arrayList.add(qf6.M0((ny2Var7 == null || !ny2Var7.M()) ? 2131754363 : 2131744490, null));
+                    arrayList.add(qf6.M0((ny2Var7 == null || !ny2Var7.M()) ? 2131754363 : 2131744489, null));
                     ny2 ny2Var8 = py2Var.l;
                     if (ny2Var8 != null && ny2Var8.M()) {
                         i7 = R.drawable.msg_replace;
@@ -249,7 +249,7 @@ public final class ly2 implements Runnable {
                     py2Var.P.setClipChildren(false);
                     py2Var.P.setClipToPadding(false);
                     py2Var.P.setVisibility(0);
-                    py2Var.P.setHint(qf6.M0(2131744489, null));
+                    py2Var.P.setHint(qf6.M0(2131744488, null));
                     py2Var.P.setBubbleOffset(-pl.M(105.0f));
                     py2Var.P.setMiniBubblesOffset(-pl.M(14.0f));
                     FrameLayout frameLayout2 = new FrameLayout(py2Var.z.getContext());
@@ -280,15 +280,15 @@ public final class ly2 implements Runnable {
                             ArrayList arrayList7 = new ArrayList();
                             ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout5 = actionBarPopupWindow$ActionBarPopupWindowLayout;
                             if (py2Var.l.j(py2Var.V) && !py2Var.l.c()) {
-                                dq1.p(2131745336, arrayList5, arrayList7, valueOf4);
+                                dq1.p(2131745335, arrayList5, arrayList7, valueOf4);
                                 arrayList6.add(0);
                             }
                             if (py2Var.l.j(py2Var.V) && !py2Var.l.c()) {
-                                dq1.p(2131745296, arrayList5, arrayList7, valueOf3);
+                                dq1.p(2131745295, arrayList5, arrayList7, valueOf3);
                                 arrayList6.add(4);
                             }
                             if (py2Var.l.b()) {
-                                dq1.p(2131745573, arrayList5, arrayList7, valueOf2);
+                                dq1.p(2131745572, arrayList5, arrayList7, valueOf2);
                                 arrayList6.add(3);
                             }
                             TLRPC.Document document = py2Var.W;
@@ -318,7 +318,7 @@ public final class ly2 implements Runnable {
                                     arrayList7.add(valueOf5);
                                     arrayList6.add(1);
                                 } else {
-                                    arrayList5.add(qf6.Y(2131745643, "SaveToGIFs", new Object[0]));
+                                    arrayList5.add(qf6.Y(2131745642, "SaveToGIFs", new Object[0]));
                                     arrayList7.add(Integer.valueOf(R.drawable.msg_gif_add));
                                     arrayList6.add(2);
                                 }
@@ -423,13 +423,13 @@ public final class ly2 implements Runnable {
                         ArrayList arrayList9 = new ArrayList();
                         ArrayList arrayList10 = new ArrayList();
                         if (py2Var.l.j(py2Var.V)) {
-                            dq1.p(2131745339, arrayList8, arrayList10, valueOf4);
+                            dq1.p(2131745338, arrayList8, arrayList10, valueOf4);
                             arrayList9.add(0);
                         }
                         Boolean T = py2Var.l.T(py2Var.W);
                         if (T != null) {
                             if (T.booleanValue()) {
-                                dq1.p(2131745259, arrayList8, arrayList10, valueOf);
+                                dq1.p(2131745258, arrayList8, arrayList10, valueOf);
                                 arrayList9.add(1);
                             } else {
                                 dq1.p(2131746002, arrayList8, arrayList10, valueOf);
@@ -586,18 +586,18 @@ public final class ly2 implements Runnable {
                     ny2 ny2Var9 = py2Var.l;
                     if (ny2Var9 != null) {
                         if (ny2Var9.j(py2Var.V) && !py2Var.l.c()) {
-                            a10.t(null, 2131745301, arrayList11, arrayList13, valueOf4);
+                            a10.t(null, 2131745300, arrayList11, arrayList13, valueOf4);
                             arrayList12.add(0);
                         }
                         if (!py2Var.l.j(py2Var.V) || py2Var.l.c()) {
                             str = null;
                         } else {
                             str = null;
-                            a10.t(null, 2131745296, arrayList11, arrayList13, valueOf3);
+                            a10.t(null, 2131745295, arrayList11, arrayList13, valueOf3);
                             arrayList12.add(6);
                         }
                         if (py2Var.l.b()) {
-                            a10.t(str, 2131745573, arrayList11, arrayList13, valueOf2);
+                            a10.t(str, 2131745572, arrayList11, arrayList13, valueOf2);
                             arrayList12.add(3);
                         }
                         if (py2Var.l.f()) {
@@ -615,7 +615,7 @@ public final class ly2 implements Runnable {
                     }
                     ny2 ny2Var10 = py2Var.l;
                     if (ny2Var10 != null && (inputStickerSet = py2Var.a0) != null && !(inputStickerSet instanceof TLRPC.TL_inputStickerSetEmpty) && ny2Var10.U()) {
-                        arrayList11.add(qf6.a0(null, null, 2131743184, new Object[0]));
+                        arrayList11.add(qf6.a0(null, null, 2131743183, new Object[0]));
                         arrayList13.add(Integer.valueOf(R.drawable.msg_media));
                         arrayList12.add(1);
                     }

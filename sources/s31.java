@@ -8,7 +8,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class s31 extends o21 implements ptb {
     public final stb a;
@@ -32,7 +32,7 @@ public final class s31 extends o21 implements ptb {
             textView.setBackground(wtb.f0((i2 & 16777215) | 419430400, 7, -1));
             this.h = textView.getBackground();
             zt2.s(textView, 1, 14.0f);
-            op8.x(textView, i, stbVar, null, 2131743524);
+            op8.x(textView, i, stbVar, null, 2131743523);
             textView.setGravity(16);
             float f2 = z2 ? 34.0f : 12.0f;
             if (qf6.a0) {

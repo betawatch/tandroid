@@ -14,7 +14,7 @@ import android.text.TextPaint;
 import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class oyb extends Drawable {
     public final TextPaint a;
@@ -72,39 +72,39 @@ public final class oyb extends Drawable {
             if (i2 >= 1 && i2 < 60) {
                 valueOf = String.valueOf(i);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(qf6.M0(2131745401, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745400, null));
                 }
             } else if (i2 >= 60 && i2 < 3600) {
                 valueOf = String.valueOf(i / 60);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(qf6.M0(2131745403, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745402, null));
                 }
             } else if (i2 >= 3600 && i2 < 86400) {
                 valueOf = String.valueOf((i / 60) / 60);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(qf6.M0(2131745404, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745403, null));
                 }
             } else if (i2 >= 86400 && i2 < 604800) {
                 valueOf = String.valueOf(((i / 60) / 60) / 24);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(qf6.M0(2131745405, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745404, null));
                 }
             } else if (i2 < 2678400) {
                 valueOf = String.valueOf((((i / 60) / 60) / 24) / 7);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(qf6.M0(2131745400, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745399, null));
                 } else if (valueOf.length() > 2) {
                     valueOf = "c";
                 }
             } else if (i2 < 31449600) {
                 valueOf = String.valueOf((((i / 60) / 60) / 24) / 30);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(qf6.M0(2131745402, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745401, null));
                 }
             } else {
                 valueOf = String.valueOf((((i / 60) / 60) / 24) / 364);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(qf6.M0(2131745399, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745398, null));
                 }
             }
             String str = valueOf;

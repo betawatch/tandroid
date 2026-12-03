@@ -4,7 +4,7 @@ import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextPaint;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class ydb {
     public final mb8 a;
@@ -25,7 +25,7 @@ public final class ydb {
         textPaint.setTextSize(pl.M(14.0f));
         textPaint.setColor(-1);
         textPaint.setShadowLayer(pl.M(3.0f), 0.0f, pl.M(1.0f), 805306368);
-        StaticLayout staticLayout = new StaticLayout(qf6.M0(2131744118, null), textPaint, pl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        StaticLayout staticLayout = new StaticLayout(qf6.M0(2131744117, null), textPaint, pl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
         this.d = staticLayout;
         this.e = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
         this.f = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;

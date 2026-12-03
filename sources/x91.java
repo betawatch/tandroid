@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ContactsActivity;
 import org.telegram.ui.PopupNotificationActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class x91 extends psa {
     public final /* synthetic */ byte q0;
@@ -183,13 +183,13 @@ public final class x91 extends psa {
             case 1:
                 super.onLayout(z, i, i2, i3, i4);
                 ContactsActivity contactsActivity = (ContactsActivity) this.r0;
-                contactsActivity.d0();
+                contactsActivity.c0();
                 ira iraVar = contactsActivity.n;
                 if (iraVar != null) {
                     gw2 gw2Var = contactsActivity.b;
                     iraVar.Y((gw2Var == null || gw2Var.J) ? false : true, true);
                 }
-                contactsActivity.e0();
+                contactsActivity.d0();
                 break;
             case 2:
                 int childCount = getChildCount();
@@ -326,7 +326,6 @@ public final class x91 extends psa {
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         bra braVar;
-        bra braVar2;
         switch (this.q0) {
             case 0:
                 ((ja1) this.r0).c0();
@@ -336,9 +335,7 @@ public final class x91 extends psa {
                 ContactsActivity contactsActivity = (ContactsActivity) this.r0;
                 braVar = ((e) contactsActivity).simpleActionBar;
                 measureChildWithMargins(braVar, i, 0, i2, 0);
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) contactsActivity.c.getLayoutParams();
-                braVar2 = ((e) contactsActivity).simpleActionBar;
-                marginLayoutParams.topMargin = braVar2.getMeasuredHeight();
+                ((ViewGroup.MarginLayoutParams) contactsActivity.c.getLayoutParams()).topMargin = contactsActivity.d.getPaddingTop() + ((ViewGroup.MarginLayoutParams) contactsActivity.d.getLayoutParams()).topMargin;
                 super.onMeasure(i, i2);
                 break;
             case 2:
@@ -361,17 +358,17 @@ public final class x91 extends psa {
                 break;
             case 5:
                 tl6 tl6Var = (tl6) this.r0;
-                ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) tl6Var.O.getLayoutParams();
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) tl6Var.O.getLayoutParams();
                 int M = tl6Var.s1() ? pl.M(226.0f) : 0;
                 if (tl6Var.s1() && R() > pl.M(20.0f)) {
                     M -= R();
                 }
                 u31 u31Var = u31.x;
                 if (u31Var == null || !u31Var.m) {
-                    marginLayoutParams2.bottomMargin = pl.M(14.0f) + M;
+                    marginLayoutParams.bottomMargin = pl.M(14.0f) + M;
                 } else {
                     super.onMeasure(i, i2);
-                    marginLayoutParams2.bottomMargin = a10.A(10.0f, u31.x.e.getMeasuredHeight() + pl.M(14.0f), M);
+                    marginLayoutParams.bottomMargin = a10.A(10.0f, u31.x.e.getMeasuredHeight() + pl.M(14.0f), M);
                 }
                 int i4 = pl.Q1() ? 0 : pl.m;
                 ((ViewGroup.MarginLayoutParams) tl6Var.V.getLayoutParams()).topMargin = pl.M(16.0f) + i4;

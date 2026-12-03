@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ax4 implements jic {
     public final /* synthetic */ byte a;
@@ -298,7 +298,7 @@ public final /* synthetic */ class ax4 implements jic {
                             }
                             i2 = pl.M(168.0f) + d1;
                         } else {
-                            arrayList7.add(f32.i(qf6.M0(2131745520, null), qf6.M0(2131747885, null)));
+                            arrayList7.add(f32.i(qf6.M0(2131745519, null), qf6.M0(2131747885, null)));
                             i2 = pl.M(200.0f);
                         }
                         f = 8.0f;
@@ -546,26 +546,26 @@ public final /* synthetic */ class ax4 implements jic {
                 } else {
                     tl6Var.y1(false, true);
                     if (tL_error6.text.contains("PHONE_NUMBER_INVALID")) {
-                        tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131748925, "InvalidPhoneNumber"));
+                        tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131748925, "InvalidPhoneNumber"));
                         break;
                     } else if (!tL_error6.text.contains("PHONE_CODE_EMPTY") && !tL_error6.text.contains("PHONE_CODE_INVALID")) {
                         if (tL_error6.text.contains("PHONE_CODE_EXPIRED")) {
                             fk6Var.c(true);
                             tl6Var.J1(0, true, null, true);
-                            tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131751978, "CodeExpired"));
+                            tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131751978, "CodeExpired"));
                             break;
                         } else if (tL_error6.text.contains("FIRSTNAME_INVALID")) {
-                            tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131748928, "InvalidFirstName"));
+                            tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131748928, "InvalidFirstName"));
                             break;
                         } else if (tL_error6.text.contains("LASTNAME_INVALID")) {
-                            tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131748926, "InvalidLastName"));
+                            tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131748926, "InvalidLastName"));
                             break;
                         } else {
-                            tl6Var.z1(qf6.M0(2131745783, null), tL_error6.text);
+                            tl6Var.z1(qf6.M0(2131745782, null), tL_error6.text);
                             break;
                         }
                     } else {
-                        tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131748929, "InvalidCode"));
+                        tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131748929, "InvalidCode"));
                         break;
                     }
                 }
@@ -682,7 +682,7 @@ public final /* synthetic */ class ax4 implements jic {
                     long j3 = wallettransaction2.fee;
                     if (j3 > 0) {
                         kx7Var.b2 = j3;
-                        textView.setText(qf6.a0(null, null, 2131749569, gy7.l(j3)));
+                        textView.setText(qf6.a0(null, null, 2131749569, gy7.m(j3)));
                         if (!kx7Var.g2) {
                             kx7Var.g2 = false;
                             pl.r(kx7Var.h2);

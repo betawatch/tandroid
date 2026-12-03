@@ -14,7 +14,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class lp0 extends FrameLayout {
     public final stb a;
@@ -148,7 +148,7 @@ public final class lp0 extends FrameLayout {
                 bf0Var.setVisibility(8);
                 imageView.setVisibility(0);
                 z2 = false;
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131744899, null));
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131744898, null));
                 int i = wtb.Fi;
                 stb stbVar = this.a;
                 spannableStringBuilder.setSpan(new br4(i, stbVar), 0, spannableStringBuilder.length(), 33);
@@ -160,7 +160,7 @@ public final class lp0 extends FrameLayout {
                 measureText2 = ((M - textView2.getPaint().measureText(textView2.getText().toString())) - pl.M(32.0f)) - pl.M(!z2 ? 58.0f : 0.0f);
                 TextView textView3 = this.e;
                 if (measureText <= measureText2) {
-                    spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131744899, null));
+                    spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131744898, null));
                     spannableStringBuilder.setSpan(new br4(i, stbVar), 0, spannableStringBuilder.length(), 33);
                     textView3.setVisibility(0);
                     textView3.setText(m);
@@ -198,7 +198,7 @@ public final class lp0 extends FrameLayout {
             imageView.setVisibility(8);
         }
         z2 = z;
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(qf6.M0(2131744899, null));
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(qf6.M0(2131744898, null));
         int i2 = wtb.Fi;
         stb stbVar2 = this.a;
         spannableStringBuilder2.setSpan(new br4(i2, stbVar2), 0, spannableStringBuilder2.length(), 33);

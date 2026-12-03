@@ -19,7 +19,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.UsersSelectActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ql6 implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -544,7 +544,7 @@ public final class ql6 implements TextWatcher {
                         break;
                     } else {
                         String str14 = "https://" + uwbVar.getMessagesController().P2 + "/addtheme/" + ((Object) uwbVar.a.getText());
-                        String a0 = qf6.a0("ThemeHelpLink", null, 2131743818, str14);
+                        String a0 = qf6.a0("ThemeHelpLink", null, 2131743817, str14);
                         int indexOf3 = a0.indexOf(str14);
                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(a0);
                         if (indexOf3 >= 0) {

@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class l04 extends FrameLayout {
     public final oa6 a;
@@ -56,7 +56,7 @@ public final class l04 extends FrameLayout {
                 f2 = 28.0f;
                 up8 up8Var = new up8(pl.M(4.0f), p04Var.H0, context, false);
                 this.e = up8Var;
-                up8Var.b(qf6.M0(2131743515, null), new View.OnClickListener(this) { // from class: j04
+                up8Var.b(qf6.M0(2131743514, null), new View.OnClickListener(this) { // from class: j04
                     public final /* synthetic */ l04 b;
 
                     {
@@ -170,7 +170,7 @@ public final class l04 extends FrameLayout {
             stb stbVar2 = p04Var.H0;
             textView2.setBackground(Y);
             uub.j(textView2, Y, null, g, stbVar2);
-            textView2.setText(qf6.M0(2131744496, null));
+            textView2.setText(qf6.M0(2131744495, null));
             textView2.setPadding(pl.M(12.0f), 0, pl.M(12.0f), 0);
             textView2.setGravity(17);
             final byte b3 = 2;
@@ -258,7 +258,7 @@ public final class l04 extends FrameLayout {
         r7Var.setBackground(f0);
         uub.j(r7Var, f0, null, M3, stbVar3);
         addView(r7Var, sye.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f - (p04Var.s0 / pl.p), 0.0f));
-        r7Var.e(1, R.drawable.msg_share, qf6.M0(2131744487, null));
+        r7Var.e(1, R.drawable.msg_share, qf6.M0(2131744486, null));
         r7Var.e(2, R.drawable.msg_link, qf6.M0(2131751719, null));
         final byte b4 = 3;
         r7Var.setOnClickListener(new View.OnClickListener(this) { // from class: j04

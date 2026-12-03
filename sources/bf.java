@@ -27,7 +27,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.PollVotesAlert$UserCell;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bf implements Runnable {
     public final /* synthetic */ byte a;
@@ -474,7 +474,7 @@ public final /* synthetic */ class bf implements Runnable {
                     TLRPC.ChatInvite chatInvite = (TLRPC.ChatInvite) tLObject6;
                     TL_stars.TL_starsSubscriptionPricing tL_starsSubscriptionPricing = chatInvite.subscription_pricing;
                     if (tL_starsSubscriptionPricing == null) {
-                        new c41(ly0VarArr[0].E, stbVar2).t(qf6.M0(2131743518, null), null).k(false);
+                        new c41(ly0VarArr[0].E, stbVar2).t(qf6.M0(2131743517, null), null).k(false);
                         break;
                     } else {
                         final long j = tL_starsSubscriptionPricing.amount;

@@ -21,7 +21,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadioButton;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class my0 extends lc9 {
     public final /* synthetic */ byte c;
@@ -285,11 +285,11 @@ public final class my0 extends lc9 {
                     hj5 hj5Var = (hj5) view;
                     if (i != 0) {
                         if (i == yu7Var.y) {
-                            hj5Var.setText(qf6.M0(2131743926, null));
+                            hj5Var.setText(qf6.M0(2131743925, null));
                             break;
                         }
                     } else {
-                        hj5Var.setText(qf6.M0(2131743848, null));
+                        hj5Var.setText(qf6.M0(2131743847, null));
                         break;
                     }
                 } else if (i2 == 2) {
@@ -301,7 +301,7 @@ public final class my0 extends lc9 {
                     uub.x(d43Var, drawable, i5, stbVar, mode);
                     uub.x(d43Var, drawable2, wtb.k7, stbVar, mode);
                     qo2 qo2Var = new qo2(drawable, drawable2);
-                    d43Var.a.l(qf6.M0(2131743442, null), false);
+                    d43Var.a.l(qf6.M0(2131743441, null), false);
                     d43Var.b.setImageDrawable(qo2Var);
                     d43Var.c = false;
                     break;
@@ -325,39 +325,39 @@ public final class my0 extends lc9 {
                     View view3 = pd9Var.a;
                     if (i7 != 1) {
                         if (i7 != 2) {
-                            ((grb) view3).setText(i == 5 ? qf6.M0(2131745699, null) : qf6.M0(2131745702, null));
+                            ((grb) view3).setText(i == 5 ? qf6.M0(2131745698, null) : qf6.M0(2131745701, null));
                             break;
                         } else {
                             osb osbVar = (osb) view3;
                             if (i != 1) {
                                 if (i != 2) {
                                     if (i != 3) {
-                                        osbVar.c(qf6.M0(2131745709, null), uu9.b0(kod.g.a()), false, false);
+                                        osbVar.c(qf6.M0(2131745708, null), uu9.b0(kod.g.a()), false, false);
                                         break;
                                     } else {
-                                        osbVar.c(qf6.M0(2131745701, null), ep9.k(new StringBuilder(), ((ou9) kod.f.a()).a, " FPS"), false, true);
+                                        osbVar.c(qf6.M0(2131745700, null), ep9.k(new StringBuilder(), ((ou9) kod.f.a()).a, " FPS"), false, true);
                                         break;
                                     }
                                 } else {
-                                    String M0 = qf6.M0(2131745708, null);
+                                    String M0 = qf6.M0(2131745707, null);
                                     nu9 nu9Var = (nu9) kod.e.a();
-                                    osbVar.c(M0, nu9Var == nu9.a ? qf6.M0(2131745707, null) : nu9Var == nu9.b ? qf6.M0(2131745705, null) : qf6.M0(2131745706, null), false, true);
+                                    osbVar.c(M0, nu9Var == nu9.a ? qf6.M0(2131745706, null) : nu9Var == nu9.b ? qf6.M0(2131745704, null) : qf6.M0(2131745705, null), false, true);
                                     break;
                                 }
                             } else {
-                                osbVar.c(qf6.M0(2131745698, null), ep9.k(new StringBuilder(), ((ru9) kod.d.a()).a, "p"), false, true);
+                                osbVar.c(qf6.M0(2131745697, null), ep9.k(new StringBuilder(), ((ru9) kod.d.a()).a, "p"), false, true);
                                 break;
                             }
                         }
                     } else {
-                        String M02 = qf6.M0(2131745703, null);
+                        String M02 = qf6.M0(2131745702, null);
                         gn0 gn0Var = kod.h;
                         gn0Var.a();
                         ((uqb) view3).f(M02, gn0Var.d, false);
                         break;
                     }
                 } else {
-                    ((hj5) pd9Var.a).setText(i == 0 ? qf6.M0(2131745700, null) : qf6.M0(2131745704, null));
+                    ((hj5) pd9Var.a).setText(i == 0 ? qf6.M0(2131745699, null) : qf6.M0(2131745703, null));
                     break;
                 }
             case 8:
@@ -413,7 +413,7 @@ public final class my0 extends lc9 {
                     i95 i95Var = (i95) view4;
                     if (i != l1aVar.s) {
                         if (i == l1aVar.y) {
-                            i95Var.b(qf6.M0(2131746076, null), qf6.M0(2131745208, null), new xs8(this, (byte) 15));
+                            i95Var.b(qf6.M0(2131746076, null), qf6.M0(2131745207, null), new xs8(this, (byte) 15));
                             break;
                         }
                     } else {
@@ -421,10 +421,10 @@ public final class my0 extends lc9 {
                         boolean equals = i95Var.getText().equals(M03);
                         boolean z6 = l1aVar.I;
                         if (!equals) {
-                            i95Var.b(M03, z6 ? qf6.M0(2131747147, null) : qf6.M0(2131745765, null), new k1a(this));
+                            i95Var.b(M03, z6 ? qf6.M0(2131747147, null) : qf6.M0(2131745764, null), new k1a(this));
                             break;
                         } else {
-                            String M04 = z6 ? qf6.M0(2131747147, null) : qf6.M0(2131745765, null);
+                            String M04 = z6 ? qf6.M0(2131747147, null) : qf6.M0(2131745764, null);
                             boolean z7 = l1aVar.I;
                             aj ajVar = i95Var.b;
                             ajVar.c(M04, true, z7);
@@ -533,7 +533,7 @@ public final class my0 extends lc9 {
                         j6cVar.h = emVar;
                         bf0Var.setAnimatedEmojiDrawable(emVar);
                     } else {
-                        j6cVar.f = qf6.M0(i6cVar.b.booleanValue() ? 2131743630 : 2131743629, null);
+                        j6cVar.f = qf6.M0(i6cVar.b.booleanValue() ? 2131743629 : 2131743628, null);
                         bf0Var.setVisibility(8);
                     }
                     j6cVar.setContentDescription(j6cVar.f);
@@ -777,7 +777,7 @@ public final class my0 extends lc9 {
                             my0 my0Var = this.b;
                             switch (b5) {
                                 case 0:
-                                    l11.u(((qq8) my0Var.d).k2.getParentActivity(), qf6.M0(2131743833, null));
+                                    l11.u(((qq8) my0Var.d).k2.getParentActivity(), qf6.M0(2131743832, null));
                                     break;
                                 default:
                                     l11.u(((qq8) my0Var.d).k2.getParentActivity(), qf6.M0(2131746497, null));
@@ -797,7 +797,7 @@ public final class my0 extends lc9 {
                             my0 my0Var = this.b;
                             switch (b5) {
                                 case 0:
-                                    l11.u(((qq8) my0Var.d).k2.getParentActivity(), qf6.M0(2131743833, null));
+                                    l11.u(((qq8) my0Var.d).k2.getParentActivity(), qf6.M0(2131743832, null));
                                     break;
                                 default:
                                     l11.u(((qq8) my0Var.d).k2.getParentActivity(), qf6.M0(2131746497, null));

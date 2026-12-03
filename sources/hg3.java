@@ -7,7 +7,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hg3 implements tic, bc9, jj7 {
     public final /* synthetic */ byte a;
@@ -192,10 +192,10 @@ public final /* synthetic */ class hg3 implements tic, bc9, jj7 {
                 if (i3 == 39) {
                     if (G.u) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(mg3Var.getContext());
-                        String M0 = qf6.M0(2131743358, null);
+                        String M0 = qf6.M0(2131743357, null);
                         qd qdVar = alertDialog$Builder.a;
                         qdVar.S = M0;
-                        qdVar.U = qf6.M0(2131743357, null);
+                        qdVar.U = qf6.M0(2131743356, null);
                         alertDialog$Builder.j(qf6.M0(2131747545, null), null);
                         qdVar.show();
                         return;
@@ -273,10 +273,10 @@ public final /* synthetic */ class hg3 implements tic, bc9, jj7 {
             if (i3 == 35) {
                 if (G.u) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(mg3Var.getContext());
-                    String M02 = qf6.M0(2131743358, null);
+                    String M02 = qf6.M0(2131743357, null);
                     qd qdVar2 = alertDialog$Builder2.a;
                     qdVar2.S = M02;
-                    qdVar2.U = qf6.M0(2131743357, null);
+                    qdVar2.U = qf6.M0(2131743356, null);
                     alertDialog$Builder2.j(qf6.M0(2131747545, null), null);
                     qdVar2.show();
                     return;

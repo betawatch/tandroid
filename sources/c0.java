@@ -27,7 +27,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class c0 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -442,7 +442,7 @@ public final /* synthetic */ class c0 implements View.OnClickListener {
             case 26:
                 zv2 zv2Var = (zv2) obj3;
                 TLRPC.User user = (TLRPC.User) obj;
-                rj.L((Context) obj2, qf6.M0(2131745798, null), qf6.a0(null, null, 2131745799, user.first_name), qf6.M0(2131745830, null), new pv2(zv2Var, user, 1 == true ? 1 : 0), zv2Var.r).o();
+                rj.L((Context) obj2, qf6.M0(2131745797, null), qf6.a0(null, null, 2131745798, user.first_name), qf6.M0(2131745829, null), new pv2(zv2Var, user, 1 == true ? 1 : 0), zv2Var.r).o();
                 break;
             case 27:
                 aw3 aw3Var = (aw3) obj3;

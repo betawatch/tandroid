@@ -6,7 +6,7 @@ import android.view.View;
 import android.widget.TextView;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class lzc extends bec {
     public static final /* synthetic */ int b = 0;
@@ -33,7 +33,7 @@ public final class lzc extends bec {
             spannableStringBuilder.append((CharSequence) c.w(j, false));
         }
         if (i > 0) {
-            spannableStringBuilder = new SpannableStringBuilder(qf6.V(null, null, 2131742665, spannableStringBuilder, qf6.Q(i)));
+            spannableStringBuilder = new SpannableStringBuilder(qf6.V(null, null, 2131742664, spannableStringBuilder, qf6.Q(i)));
         }
         textView.setText(spannableStringBuilder);
         textView2.setAlpha(z2 ? 0.5f : 1.0f);

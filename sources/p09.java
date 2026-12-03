@@ -5,7 +5,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class p09 extends ooc {
     public boolean a;
@@ -74,13 +74,13 @@ public final class p09 extends ooc {
     @Override // ooc
     public final CharSequence g(int i) {
         if (i == 0) {
-            return qf6.M0(2131744427, null);
+            return qf6.M0(2131744426, null);
         }
         if (!this.a || i != e() - 1) {
             return ((rbb) this.b.c.h.get(i - 1)).b;
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
-        spannableStringBuilder.append((CharSequence) qf6.M0(2131744448, null));
+        spannableStringBuilder.append((CharSequence) qf6.M0(2131744447, null));
         no2 no2Var = new no2(R.drawable.poll_add_plus, 0);
         no2Var.H = 0.8f;
         spannableStringBuilder.setSpan(no2Var, 0, 1, 33);

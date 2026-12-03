@@ -27,7 +27,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class m0b extends FrameLayout {
     public float A0;
@@ -238,7 +238,7 @@ public class m0b extends FrameLayout {
         }
         fu fuVar = new fu(context);
         this.K = fuVar;
-        fuVar.e(R.drawable.filled_card_color, qf6.M0(2131742743, null), false);
+        fuVar.e(R.drawable.filled_card_color, qf6.M0(2131742742, null), false);
         fuVar.setBackground(wtb.Z(0, 285212671, 16, 16));
         d5f.b(fuVar, 0.075f, 1.5f);
         fuVar.setVisibility(8);
@@ -924,9 +924,9 @@ public class m0b extends FrameLayout {
                 textView.setStateListAnimator(null);
             } else if (starGift.resell_amount != null && !q0b.y1(ygc.t0, starGift)) {
                 this.O = true;
-                boolean n = gy7.n(starGift);
+                boolean o = gy7.o(starGift);
                 xj xjVar = xj.b;
-                if (n && starGift.fixed_sale) {
+                if (o && starGift.fixed_sale) {
                     resellAmount = starGift.getResellAmount(xjVar);
                 } else {
                     resellAmount = starGift.getResellAmount(starGift.resale_ton_only ? xjVar : xj.a);
@@ -1359,10 +1359,10 @@ public class m0b extends FrameLayout {
         fu fuVar = this.J[1];
         if (z) {
             i = R.drawable.filled_card_remove;
-            i2 = 2131742736;
+            i2 = 2131742735;
         } else {
             i = R.drawable.filled_card_add;
-            i2 = 2131742744;
+            i2 = 2131742743;
         }
         fuVar.e(i, qf6.M0(i2, null), false);
     }

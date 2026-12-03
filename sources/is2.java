@@ -10,7 +10,7 @@ import android.view.Window;
 import android.window.OnBackInvokedDispatcher;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public class is2 extends Dialog implements g76, fz9 {
     public i76 a;
@@ -84,7 +84,7 @@ public class is2 extends Dialog implements g76, fz9 {
             tw7Var.e = onBackInvokedDispatcher;
             tw7Var.b(tw7Var.g);
         }
-        this.b.h(bundle);
+        this.b.g(bundle);
         i76 i76Var = this.a;
         if (i76Var == null) {
             i76Var = new i76(this);
@@ -97,7 +97,7 @@ public class is2 extends Dialog implements g76, fz9 {
     public final Bundle onSaveInstanceState() {
         Bundle onSaveInstanceState = super.onSaveInstanceState();
         onSaveInstanceState.getClass();
-        this.b.i(onSaveInstanceState);
+        this.b.h(onSaveInstanceState);
         return onSaveInstanceState;
     }
 

@@ -36,7 +36,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class we7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -657,18 +657,18 @@ public final /* synthetic */ class we7 implements Runnable {
                         } else if (tL_error8.text.contains("PHONE_NUMBER_INVALID")) {
                             tl6.A1(tl6Var2, str13, oo3Var, false);
                         } else if (tL_error8.text.contains("PHONE_PASSWORD_FLOOD")) {
-                            tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131750639, "FloodWait"));
+                            tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131750639, "FloodWait"));
                         } else if (tL_error8.text.contains("PHONE_NUMBER_FLOOD")) {
-                            tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131747000, "PhoneNumberFlood"));
+                            tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131747000, "PhoneNumberFlood"));
                         } else if (tL_error8.text.contains("PHONE_NUMBER_BANNED")) {
                             tl6.A1(tl6Var2, str13, oo3Var, true);
                         } else if (tL_error8.text.contains("PHONE_CODE_EMPTY") || tL_error8.text.contains("PHONE_CODE_INVALID")) {
-                            tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131748929, null));
+                            tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131748929, null));
                         } else if (tL_error8.text.contains("PHONE_CODE_EXPIRED")) {
                             tl6Var2.J1(0, true, null, true);
-                            tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131751978, "CodeExpired"));
+                            tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131751978, "CodeExpired"));
                         } else if (tL_error8.text.startsWith("FLOOD_WAIT")) {
-                            tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131750639, "FloodWait"));
+                            tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131750639, "FloodWait"));
                         } else if (tL_error8.code != -1000) {
                             i2 = ((e) tl6Var2).currentAccount;
                             rj.c0(i2, tL_error8, tl6Var2, tLObject8, (String) oo3Var.c);
@@ -791,7 +791,7 @@ public final /* synthetic */ class we7 implements Runnable {
                     break;
                 } else {
                     qicVar3.a(Boolean.FALSE);
-                    c41Var.Q(R.raw.error, 36, qf6.a0(null, null, 2131743517, tL_error10 != null ? tL_error10.text : "FAILED_GETTING_FORM")).j();
+                    c41Var.Q(R.raw.error, 36, qf6.a0(null, null, 2131743516, tL_error10 != null ? tL_error10.text : "FAILED_GETTING_FORM")).j();
                     break;
                 }
             case 21:

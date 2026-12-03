@@ -18,7 +18,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class k42 extends l22 implements ptb, as7, ta4 {
     public final dn0 J;
@@ -50,7 +50,7 @@ public final class k42 extends l22 implements ptb, as7, ta4 {
         v22 v22Var = new v22(context, this.d, new se1((Object) p22Var, (byte) 20));
         this.T = v22Var;
         p22Var.setPadding(pl.M(4.0f), pl.M(4.0f), pl.M(4.0f), pl.M(4.0f));
-        String M0 = qf6.M0(2131745480, null);
+        String M0 = qf6.M0(2131745479, null);
         l7 l7Var = p22Var.r;
         l7Var.setHint(M0);
         byte b = 8;

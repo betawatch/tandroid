@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class gk6 extends vsa {
     public Boolean E;
@@ -53,7 +53,7 @@ public final class gk6 extends vsa {
         this.b = textView;
         textView.setTextSize(1, 18.0f);
         textView.setTypeface(pl.o());
-        textView.setText(qf6.M0(2131745829, null));
+        textView.setText(qf6.M0(2131745828, null));
         textView.setGravity(17);
         textView.setLineSpacing(pl.M(2.0f), 1.0f);
         linearLayout.addView(textView, sye.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
@@ -66,7 +66,7 @@ public final class gk6 extends vsa {
         addView(linearLayout, sye.l(1.0f, -1, 0));
         TextView textView3 = new TextView(context);
         this.f = textView3;
-        ep9.p(textView3, 1, "ResetAccountStatus", 2131745825);
+        ep9.p(textView3, 1, "ResetAccountStatus", 2131745824);
         textView3.setTextSize(1, 14.0f);
         textView3.setLineSpacing(pl.M(2.0f), 1.0f);
         addView(textView3, sye.t(-2, -2, 49, 0, 24, 0, 0));
@@ -80,7 +80,7 @@ public final class gk6 extends vsa {
         TextView textView5 = new TextView(context);
         this.d = textView5;
         textView5.setGravity(17);
-        textView5.setText(qf6.M0(2131745829, null));
+        textView5.setText(qf6.M0(2131745828, null));
         textView5.setTypeface(pl.o());
         textView5.setTextSize(1, 15.0f);
         textView5.setLineSpacing(pl.M(2.0f), 1.0f);
@@ -106,7 +106,7 @@ public final class gk6 extends vsa {
 
     @Override // vsa
     public String getHeaderName() {
-        return qf6.M0(2131745829, "ResetAccount");
+        return qf6.M0(2131745828, "ResetAccount");
     }
 
     @Override // vsa
@@ -137,7 +137,7 @@ public final class gk6 extends vsa {
         this.w = bundle.getString("code");
         this.x = bundle.getInt("startTime");
         this.y = bundle.getInt("waitTime");
-        ep9.q("ResetAccountInfo", null, 2131745826, new Object[]{qf6.a(fc8.g().f("+" + this.r))}, this.c);
+        ep9.q("ResetAccountInfo", null, 2131745825, new Object[]{qf6.a(fc8.g().f("+" + this.r))}, this.c);
         n();
         gw3 gw3Var = new gw3(this, (byte) 25);
         this.h = gw3Var;

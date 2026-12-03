@@ -24,7 +24,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class mc0 extends e {
     public static final int[][] d0 = {new int[]{-11302949, -11562789, -10430789, -11480359}, new int[]{-11229725, -12014137, -10234219, -10819908}, new int[]{-12927610, -11158198, -3355566, -5191850}, new int[]{-8164117, -5281560, -2200166, -2525971}, new int[]{-1287263, -1350281, -1337532, -885148}, new int[]{-1419145, -1936819, -742839, -1014448}, new int[]{-1017772, -1212871, -998847, -1003446}};
@@ -111,7 +111,7 @@ public final class mc0 extends e {
         w.setClipChildren(false);
         byte b2 = 2;
         sr5 sr5Var = this.U;
-        r7 e = w.e(1, (sr5Var == null || sr5Var.c != 2) ? qf6.M0(2131745232, null) : qf6.M0(2131744045, null));
+        r7 e = w.e(1, (sr5Var == null || sr5Var.c != 2) ? qf6.M0(2131745231, null) : qf6.M0(2131744044, null));
         this.S = e;
         e.setBackground(wtb.f0(o, 3, -1));
         this.I.setActionBarMenuOnItemClick(new bc0(this, (byte) 1));
@@ -165,15 +165,15 @@ public final class mc0 extends e {
         this.y.d.r(false, false);
         byte b3 = this.Y.W;
         if (b3 == 1) {
-            this.s = qf6.M0(2131745252, null);
+            this.s = qf6.M0(2131745251, null);
         } else if (b3 == 3) {
-            this.s = qf6.M0(2131745249, null);
+            this.s = qf6.M0(2131745248, null);
         } else if (b3 == 2) {
-            this.s = qf6.M0(2131745238, null);
+            this.s = qf6.M0(2131745237, null);
         } else if (sr5Var == null || sr5Var.c != 2) {
-            this.s = qf6.M0(2131745236, null);
+            this.s = qf6.M0(2131745235, null);
         } else {
-            this.s = qf6.M0(2131744045, null);
+            this.s = qf6.M0(2131744044, null);
         }
         this.s = new SpannableStringBuilder(this.s);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.s);

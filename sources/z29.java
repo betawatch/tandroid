@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class z29 extends e {
     public float E;
@@ -128,7 +128,7 @@ public final class z29 extends e {
             } else if (i2 == 2) {
                 grbVarArr[0].setVisibility(8);
                 grbVarArr[1].setVisibility(0);
-                grbVarArr[1].setText(qf6.M0(2131743416, null) + "\n\n" + qf6.M0(2131743415, null));
+                grbVarArr[1].setText(qf6.M0(2131743415, null) + "\n\n" + qf6.M0(2131743414, null));
                 ((View) this.a[4].getParent()).setVisibility(0);
                 ((View) this.a[3].getParent()).setVisibility(8);
                 ((View) this.a[2].getParent()).setVisibility(8);
@@ -136,7 +136,7 @@ public final class z29 extends e {
             } else if (i2 == 3) {
                 grbVarArr[0].setVisibility(8);
                 grbVarArr[1].setVisibility(0);
-                grbVarArr[1].setText(qf6.M0(2131743411, null));
+                grbVarArr[1].setText(qf6.M0(2131743410, null));
                 ((View) this.a[4].getParent()).setVisibility(0);
                 ((View) this.a[3].getParent()).setVisibility(8);
                 ((View) this.a[2].getParent()).setVisibility(8);
@@ -166,7 +166,7 @@ public final class z29 extends e {
     }
 
     public final void b0(Context context, String str) {
-        u39 u39Var = new u39(context, qf6.M0(2131745161, null), str, qf6.M0(2131746218, null), true);
+        u39 u39Var = new u39(context, qf6.M0(2131745160, null), str, qf6.M0(2131746218, null), true);
         u39Var.m1.setImageBitmap(dmb.e(pl.M(60.0f), pl.M(60.0f), pl.x2(null, R.raw.qr_dog)));
         showDialog(u39Var);
     }
@@ -238,7 +238,7 @@ public final class z29 extends e {
             this.simpleActionBar.setOccupyStatusBar(false);
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new bt8(this, (byte) 5));
-        this.r = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+        this.r = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         this.c = new o96(context);
@@ -326,11 +326,11 @@ public final class z29 extends e {
             uub.R(s79Var, wtb.L0(true), uub.M(wtb.d6), uub.M(wtb.i6), null);
             s79VarArr[i2].setTag(Integer.valueOf(i2));
             if (i2 == 0) {
-                s79VarArr[i2].c(qf6.M0(2131743421, null), f == this.w, true);
+                s79VarArr[i2].c(qf6.M0(2131743420, null), f == this.w, true);
             } else if (i2 == 1) {
-                s79VarArr[i2].c(qf6.M0(2131743418, null), f == this.w, true);
+                s79VarArr[i2].c(qf6.M0(2131743417, null), f == this.w, true);
             } else {
-                s79VarArr[i2].c(qf6.M0(2131743412, null), f == this.w, false);
+                s79VarArr[i2].c(qf6.M0(2131743411, null), f == this.w, false);
             }
             this.c.addView(s79VarArr[i2], sye.o(-1, 50));
             s79VarArr[i2].setOnClickListener(onClickListener);
@@ -390,19 +390,19 @@ public final class z29 extends e {
             }
             this.a[i5].setImeOptions(268435461);
             if (i5 == 0) {
-                this.a[i5].setHintText(qf6.M0(2131743430, null));
+                this.a[i5].setHintText(qf6.M0(2131743429, null));
                 this.a[i5].setText(lkaVar.a.b);
             } else if (i5 == 1) {
-                this.a[i5].setHintText(qf6.M0(2131743425, null));
+                this.a[i5].setHintText(qf6.M0(2131743424, null));
                 this.a[i5].setText(Integer.toString(lkaVar.a.c));
             } else if (i5 == 2) {
-                this.a[i5].setHintText(qf6.M0(2131743413, null));
+                this.a[i5].setHintText(qf6.M0(2131743412, null));
                 this.a[i5].setText(lkaVar.a.d);
             } else if (i5 == 3) {
-                this.a[i5].setHintText(qf6.M0(2131743426, null));
+                this.a[i5].setHintText(qf6.M0(2131743425, null));
                 this.a[i5].setText(lkaVar.a.e);
             } else if (i5 == 4) {
-                this.a[i5].setHintText(qf6.M0(2131743423, null));
+                this.a[i5].setHintText(qf6.M0(2131743422, null));
                 this.a[i5].setText(lkaVar.a.f);
             }
             EditTextBoldCursor editTextBoldCursor2 = this.a[i5];
@@ -418,9 +418,9 @@ public final class z29 extends e {
             grb grbVar = new grb(context);
             grbVarArr[i7] = grbVar;
             if (i7 == 0) {
-                grbVar.setText(qf6.M0(2131743427, null));
+                grbVar.setText(qf6.M0(2131743426, null));
             } else {
-                grbVar.setText(qf6.M0(2131743416, null) + "\n\n" + qf6.M0(2131743415, null));
+                grbVar.setText(qf6.M0(2131743415, null) + "\n\n" + qf6.M0(2131743414, null));
                 grbVarArr[i7].setVisibility(8);
             }
             this.c.addView(grbVarArr[i7], sye.o(-1, -2));
@@ -517,7 +517,7 @@ public final class z29 extends e {
         qub M4 = uub.M(i9);
         osbVar2.setBackground(L02);
         uub.j(osbVar2, L02, M3, M4, null);
-        this.h.b(qf6.M0(2131745172, null), false);
+        this.h.b(qf6.M0(2131745171, null), false);
         uub.X(this.h.getTextView(), i10, null);
         this.c.addView(this.h, sye.o(-1, -2));
         this.h.setOnClickListener(new w29(this, context, b2));

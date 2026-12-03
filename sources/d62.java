@@ -39,7 +39,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class d62 extends l22 implements ptb, as7 {
     public Location A0;
@@ -169,8 +169,8 @@ public final class d62 extends l22 implements ptb, as7 {
         a.E0 = new p20(this, (byte) 3);
         this.N = a;
         a.setVisibility(8);
-        a.setSearchFieldHint(qf6.M0(2131745549, null));
-        a.setContentDescription(qf6.M0(2131745549, null));
+        a.setSearchFieldHint(qf6.M0(2131745548, null));
+        a.setContentDescription(qf6.M0(2131745548, null));
         EditTextBoldCursor searchField = a.getSearchField();
         int i2 = wtb.j5;
         uub.X(searchField, i2, stbVar);
@@ -191,7 +191,7 @@ public final class d62 extends l22 implements ptb, as7 {
         r7Var.setAdditionalXOffset(pl.M(10.0f));
         r7Var.setAdditionalYOffset(-pl.M(10.0f));
         r7Var.d(2, R.drawable.msg_map, null, qf6.M0(2131748433, null), true, false, stbVar);
-        r7Var.d(3, R.drawable.msg_satellite, null, qf6.M0(2131745661, null), true, false, stbVar);
+        r7Var.d(3, R.drawable.msg_satellite, null, qf6.M0(2131745660, null), true, false, stbVar);
         r7Var.d(4, R.drawable.msg_hybrid, null, qf6.M0(2131749021, null), true, false, stbVar);
         r7Var.setContentDescription(qf6.M0(2131754834, null));
         int M2 = pl.M(40.0f);
@@ -500,7 +500,7 @@ public final class d62 extends l22 implements ptb, as7 {
 
     @Override // l22
     public final void T(l22 l22Var) {
-        setHeaderTitle(qf6.M0(2131745169, null));
+        setHeaderTitle(qf6.M0(2131745168, null));
         byte b = 1;
         if (((fu) ((sn2) this.W).b).getParent() == null) {
             fu fuVar = (fu) ((sn2) this.W).b;

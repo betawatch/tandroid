@@ -36,7 +36,7 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jya implements Runnable {
     public final /* synthetic */ byte a;
@@ -822,10 +822,10 @@ public final /* synthetic */ class jya implements Runnable {
                     return;
                 }
                 if (tL_error3 == null || !("THEME_SLUG_INVALID".equals(tL_error3.text) || "THEME_SLUG_OCCUPIED".equals(tL_error3.text))) {
-                    uwbVar.f0(wtb.w6, qf6.a0("SetUrlAvailable", null, 2131745221, str13));
+                    uwbVar.f0(wtb.w6, qf6.a0("SetUrlAvailable", null, 2131745220, str13));
                     return;
                 } else {
-                    uwbVar.f0(wtb.p7, qf6.M0(2131745219, null));
+                    uwbVar.f0(wtb.p7, qf6.M0(2131745218, null));
                     return;
                 }
             default:

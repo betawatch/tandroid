@@ -35,7 +35,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class d52 extends l22 {
     public byte J;
@@ -179,8 +179,8 @@ public final class d52 extends l22 {
         a.N();
         a.E0 = new p20(this, b4);
         this.R = a;
-        a.setSearchFieldHint(qf6.M0(2131745549, null));
-        a.setContentDescription(qf6.M0(2131745549, null));
+        a.setSearchFieldHint(qf6.M0(2131745548, null));
+        a.setContentDescription(qf6.M0(2131745548, null));
         EditTextBoldCursor searchField = a.getSearchField();
         int i2 = wtb.j5;
         uub.X(searchField, i2, stbVar);
@@ -384,7 +384,7 @@ public final class d52 extends l22 {
         g0();
         n0();
         l0();
-        setHeaderTitle(qf6.M0(2131745370, null));
+        setHeaderTitle(qf6.M0(2131745369, null));
         this.Q.g1(0, 0);
     }
 
@@ -459,7 +459,7 @@ public final class d52 extends l22 {
             return false;
         }
         if (file.length() > ah7.s1(ygc.t0).n4.b1.f()) {
-            new c41(this.d.b, null).u(qf6.a0("TooLargeError", null, 2131743680, new Object[0]), qf6.a0("ErrorRingtoneSizeTooBig", null, 2131751059, Integer.valueOf(ah7.s1(ygc.t0).n4.b1.f() / 1024)), null).j();
+            new c41(this.d.b, null).u(qf6.a0("TooLargeError", null, 2131743679, new Object[0]), qf6.a0("ErrorRingtoneSizeTooBig", null, 2131751059, Integer.valueOf(ah7.s1(ygc.t0).n4.b1.f() / 1024)), null).j();
             return false;
         }
         try {
@@ -472,7 +472,7 @@ public final class d52 extends l22 {
         if (i <= ah7.s1(ygc.t0).n4.c1.f() * 1000) {
             return true;
         }
-        new c41(this.d.b, null).u(qf6.a0("TooLongError", null, 2131743679, new Object[0]), qf6.a0("ErrorRingtoneDurationTooLong", null, 2131751061, Integer.valueOf(ah7.s1(ygc.t0).n4.c1.f())), null).j();
+        new c41(this.d.b, null).u(qf6.a0("TooLongError", null, 2131743678, new Object[0]), qf6.a0("ErrorRingtoneDurationTooLong", null, 2131751061, Integer.valueOf(ah7.s1(ygc.t0).n4.c1.f())), null).j();
         return false;
     }
 
@@ -503,7 +503,7 @@ public final class d52 extends l22 {
                 this.f0.z();
                 return;
             } else if (ah7.s1(i3).N3() || ah7.s1(i3).n4.r1.f() <= x22Var.M0) {
-                zzb.x(null, 2131743679, new c41(g22Var, stbVar), stbVar);
+                zzb.x(null, 2131743678, new c41(g22Var, stbVar), stbVar);
                 return;
             } else {
                 new c41(g22Var, stbVar).f(ah7.s1(i3).n4.r1.f(), new tr0(x22Var, (byte) 8)).j();
@@ -607,7 +607,7 @@ public final class d52 extends l22 {
         try {
             File[] listFiles = file.listFiles();
             if (listFiles == null) {
-                k0(qf6.M0(2131743518, null));
+                k0(qf6.M0(2131743517, null));
                 return false;
             }
             this.d0 = file;
@@ -706,7 +706,7 @@ public final class d52 extends l22 {
         if (externalStorageState.equals("mounted") || externalStorageState.equals("mounted_ro")) {
             w42 w42Var = new w42();
             if (Environment.isExternalStorageRemovable()) {
-                w42Var.b = qf6.M0(2131745553, null);
+                w42Var.b = qf6.M0(2131745552, null);
                 w42Var.a = R.drawable.files_internal;
                 w42Var.c = qf6.M0(2131750813, null);
             } else {
@@ -752,7 +752,7 @@ public final class d52 extends l22 {
                                 try {
                                     w42 w42Var2 = new w42();
                                     if (nextToken.toLowerCase().contains("sd")) {
-                                        w42Var2.b = qf6.M0(2131745553, null);
+                                        w42Var2.b = qf6.M0(2131745552, null);
                                     } else {
                                         w42Var2.b = qf6.M0(2131750812, null);
                                     }

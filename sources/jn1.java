@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jn1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -148,7 +148,7 @@ public final /* synthetic */ class jn1 implements Runnable {
                         cw1Var.v2 = x4;
                         x4.v0 = 0.0f;
                         x4.w0 = pl.M(56.0f) / 2.0f;
-                        cw1Var.v2.u(qf6.M0(2131745560, null));
+                        cw1Var.v2.u(qf6.M0(2131745559, null));
                     }
                     cw1Var.v2.y(sendButton, true);
                     cw1Var.w2 = true;
@@ -188,7 +188,7 @@ public final /* synthetic */ class jn1 implements Runnable {
                         gk5 x42 = cw1Var.x4(280.0f, 3, -1, true);
                         cw1Var.x2 = x42;
                         x42.v0 = 0.0f;
-                        x42.u(qf6.M0(2131745562, null));
+                        x42.u(qf6.M0(2131745561, null));
                     }
                     cw1Var.x2.y(sendButton2, true);
                     cw1Var.y2 = true;

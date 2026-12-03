@@ -40,7 +40,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.p;
 import org.telegram.ui.v;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zt7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -299,7 +299,7 @@ public final /* synthetic */ class zt7 implements Runnable {
                     }
                     z = false;
                 } else {
-                    zt2.v(null, 2131743518, new c41(ta8Var, x73Var), R.raw.error, 36);
+                    zt2.v(null, 2131743517, new c41(ta8Var, x73Var), R.raw.error, 36);
                     z = false;
                 }
                 ob8Var.e1(z);
@@ -481,7 +481,7 @@ public final /* synthetic */ class zt7 implements Runnable {
                             break;
                         }
                     } else {
-                        zt2.v(null, 2131743518, c41.b0(privacyControlActivity2), R.raw.error, 36);
+                        zt2.v(null, 2131743517, c41.b0(privacyControlActivity2), R.raw.error, 36);
                         break;
                     }
                 }
@@ -570,7 +570,7 @@ public final /* synthetic */ class zt7 implements Runnable {
                     if (!qx8Var.x && (eVar instanceof ProfileActivity)) {
                         try {
                             ((ProfileActivity) eVar).P.b.getImageReceiver().w0(false);
-                            ((ProfileActivity) eVar).P.d.setText(qf6.M0(2131745189, null));
+                            ((ProfileActivity) eVar).P.d.setText(qf6.M0(2131745188, null));
                         } catch (Exception e3) {
                             ve4.g(e3, true);
                         }

@@ -24,7 +24,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class s0d extends nfc {
     public String E;
@@ -135,7 +135,7 @@ public final class s0d extends nfc {
         if (this.N != null) {
             arrayList.add(cec.E(pl.M(4.0f)));
             lfcVar.V();
-            arrayList.add(cec.v(qf6.M0(2131742655, null)));
+            arrayList.add(cec.v(qf6.M0(2131742654, null)));
             beb bebVar = this.N;
             cec cecVar = new cec(-1);
             cecVar.c = bebVar;
@@ -160,7 +160,7 @@ public final class s0d extends nfc {
                     frameLayout.addView(imageView, sye.d(46, 46.0f, i | 16, z ? 0.0f : 11.0f, 0.0f, z ? 11.0f : 0.0f, 0.0f));
                     TextView textView = new TextView(getParentActivity());
                     this.G = textView;
-                    en4.u(16.0f, 2131742733, 1, textView, null);
+                    en4.u(16.0f, 2131742732, 1, textView, null);
                     uub.X(textView, wtb.G6, getResourceProvider());
                     textView.setTypeface(pl.o());
                     textView.setSingleLine();
@@ -180,7 +180,7 @@ public final class s0d extends nfc {
                 TextView textView3 = this.G;
                 String str = this.E;
                 if (str == null) {
-                    str = qf6.M0(2131742733, null);
+                    str = qf6.M0(2131742732, null);
                 }
                 textView3.setText(str);
                 this.I.setText(this.y);
@@ -268,13 +268,13 @@ public final class s0d extends nfc {
             if (this.M || i4 > 0 || TextUtils.isEmpty(lowerCase)) {
                 return;
             }
-            arrayList.add(f32.i(qf6.a0(null, null, 2131742640, lowerCase), qf6.M0(2131745514, null)));
+            arrayList.add(f32.i(qf6.a0(null, null, 2131742639, lowerCase), qf6.M0(2131745513, null)));
         }
     }
 
     @Override // nfc
     public final CharSequence a0() {
-        return qf6.M0(this.e == null ? 2131742635 : 2131742536, null);
+        return qf6.M0(this.e == null ? 2131742634 : 2131742535, null);
     }
 
     @Override // nfc
@@ -313,7 +313,7 @@ public final class s0d extends nfc {
         qub K = uub.K(0.72f, wtb.H6);
         uub.n(l7Var2, 1, K.a, -1, 2, K.d, getResourceProvider());
         this.O.setTextSize(1, 16.0f);
-        this.O.setHint(qf6.M0(2131742832, null));
+        this.O.setHint(qf6.M0(2131742831, null));
         this.O.setSingleLine(true);
         this.O.setBackground(null);
         this.O.setPadding(pl.M(12.0f), 0, pl.M(12.0f), 0);
@@ -325,7 +325,7 @@ public final class s0d extends nfc {
         bebVar.addView(this.O, sye.d(-1, -1.0f, es7.D1, 8.0f, 0.0f, 52.0f, 0.0f));
         TextView textView = new TextView(context);
         this.P = textView;
-        textView.setText(qf6.M0(2131742670, null));
+        textView.setText(qf6.M0(2131742669, null));
         TextView textView2 = this.P;
         int i = wtb.n6;
         uub.X(textView2, i, getResourceProvider());
@@ -347,7 +347,7 @@ public final class s0d extends nfc {
         this.Q.setImageResource(R.drawable.scan_qr);
         uub.s(this.Q, i, getResourceProvider(), PorterDuff.Mode.SRC_IN);
         uub.R(this.Q, wtb.f0(wtb.p1(0.12f, getThemedColor(i)), 1, -1), null, uub.K(0.12f, i), getResourceProvider());
-        this.Q.setContentDescription(qf6.M0(2131742642, null));
+        this.Q.setContentDescription(qf6.M0(2131742641, null));
         this.Q.setOnClickListener(new n0d(this, (byte) 3));
         bebVar.addView(this.Q, sye.d(32, 40.0f, 21, 0.0f, 0.0f, 20.0f, 0.0f));
         k0(false);
@@ -368,7 +368,7 @@ public final class s0d extends nfc {
         b61 b61Var = new b61(getResourceProvider(), context, true);
         b61Var.setRoundRadius(24);
         this.a0 = b61Var;
-        b61Var.setText(qf6.M0(2131742789, null));
+        b61Var.setText(qf6.M0(2131742788, null));
         this.a0.setEnabled(false);
         this.a0.setOnClickListener(new n0d(this, 1 == true ? 1 : 0));
         b61 b61Var2 = this.a0;
@@ -419,7 +419,7 @@ public final class s0d extends nfc {
             this.h = false;
             c41 b0 = c41.b0(this);
             if (str2 == null) {
-                str2 = qf6.M0(2131742807, null);
+                str2 = qf6.M0(2131742806, null);
             }
             b0.f0(str2, false);
             return;

@@ -5,7 +5,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class qf1 extends lc9 {
     public final /* synthetic */ xf1 c;
@@ -62,11 +62,11 @@ public final class qf1 extends lc9 {
         int i2 = pd9Var.f;
         View view = pd9Var.a;
         if (i2 == 0) {
-            ((hj5) view).setText(qf6.M0(i == 0 ? j != 0 ? 2131752958 : 2131745211 : 2131743281, null));
+            ((hj5) view).setText(qf6.M0(i == 0 ? j != 0 ? 2131752958 : 2131745210 : 2131743280, null));
             return;
         }
         if (i2 == 2) {
-            ((grb) view).setText(qf6.M0(j != 0 ? 2131752910 : 2131743280, null));
+            ((grb) view).setText(qf6.M0(j != 0 ? 2131752910 : 2131743279, null));
             return;
         }
         if (i2 == 3) {

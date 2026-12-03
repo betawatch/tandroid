@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class hw9 extends d6 {
     public final /* synthetic */ ow9 a;
@@ -40,7 +40,7 @@ public final class hw9 extends d6 {
         if (i == 10) {
             AlertDialog$Builder c = ow9Var.c();
             qd qdVar = c.a;
-            qdVar.S = qf6.M0(oe2.W(ow9Var.d) ? 2131743089 : 2131742956, null);
+            qdVar.S = qf6.M0(oe2.W(ow9Var.d) ? 2131743088 : 2131742955, null);
             TLRPC.Chat chat = ow9Var.d;
             final EditTextBoldCursor d = ow9Var.d(c, chat != null ? chat.title : "");
             d.setFilters(new InputFilter[]{new InputFilter.LengthFilter(40)});
@@ -48,7 +48,7 @@ public final class hw9 extends d6 {
                 d.setText(me2Var.b.title);
                 d.setSelection(d.length());
             }
-            c.j(qf6.M0(2131745659, null), new nd() { // from class: aw9
+            c.j(qf6.M0(2131745658, null), new nd() { // from class: aw9
                 @Override // nd
                 public final void n(qd qdVar2, int i2) {
                     byte b3 = b;
@@ -82,9 +82,9 @@ public final class hw9 extends d6 {
                 AlertDialog$Builder c2 = ow9Var.c();
                 qd qdVar2 = c2.a;
                 boolean W = oe2.W(ow9Var.d);
-                qdVar2.S = qf6.M0(W ? 2131743118 : 2131743017, null);
-                qdVar2.U = qf6.M0(W ? 2131743119 : 2131743018, null);
-                c2.j(qf6.M0(2131743019, null), new bw9(ow9Var));
+                qdVar2.S = qf6.M0(W ? 2131743117 : 2131743016, null);
+                qdVar2.U = qf6.M0(W ? 2131743118 : 2131743017, null);
+                c2.j(qf6.M0(2131743018, null), new bw9(ow9Var));
                 c2.g(qf6.M0(2131752562, null), null);
                 ow9.o(qdVar2);
                 View c3 = qdVar2.c(-1);
@@ -100,17 +100,17 @@ public final class hw9 extends d6 {
         qd qdVar3 = c4.a;
         if (me2Var.w) {
             boolean z = me2Var.b.record_video_active;
-            qdVar3.S = qf6.M0(2131742957, null);
-            qdVar3.U = qf6.M0(oe2.W(ow9Var.d) ? 2131743090 : 2131742958, null);
-            c4.j(qf6.M0(2131744482, null), new s51((byte) 13, ow9Var, z));
+            qdVar3.S = qf6.M0(2131742956, null);
+            qdVar3.U = qf6.M0(oe2.W(ow9Var.d) ? 2131743089 : 2131742957, null);
+            c4.j(qf6.M0(2131744481, null), new s51((byte) 13, ow9Var, z));
             c4.g(qf6.M0(2131752562, null), null);
             ow9.o(qdVar3);
             return;
         }
-        qdVar3.S = qf6.M0(2131742962, null);
-        qdVar3.U = qf6.M0(2131742964, null);
-        final EditTextBoldCursor d2 = ow9Var.d(c4, qf6.M0(2131742979, null));
-        c4.j(qf6.M0(2131744556, null), new nd() { // from class: aw9
+        qdVar3.S = qf6.M0(2131742961, null);
+        qdVar3.U = qf6.M0(2131742963, null);
+        final EditTextBoldCursor d2 = ow9Var.d(c4, qf6.M0(2131742978, null));
+        c4.j(qf6.M0(2131744555, null), new nd() { // from class: aw9
             @Override // nd
             public final void n(qd qdVar22, int i2) {
                 byte b3 = b2;

@@ -8,7 +8,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class w8a implements cc9 {
     public final /* synthetic */ hib a;
@@ -58,7 +58,7 @@ public final class w8a implements cc9 {
         boolean z4 = (!b || M || z2 || D) ? false : true;
         final byte b2 = 0;
         final String str2 = str;
-        I.l(R.drawable.msg_stories_myhide, qf6.a0(null, null, 2131744300, str), new Runnable(this) { // from class: u8a
+        I.l(R.drawable.msg_stories_myhide, qf6.a0(null, null, 2131744299, str), new Runnable(this) { // from class: u8a
             public final /* synthetic */ w8a b;
 
             {
@@ -78,13 +78,13 @@ public final class w8a implements cc9 {
                     case 0:
                         ah7Var.O1().m0(user.id, true, true);
                         k9a k9aVar2 = w8aVar.b;
-                        new c41(k9aVar2, k9aVar2.s).Q(R.raw.ic_ban, 36, qf6.a0(null, null, 2131744301, str3)).j();
+                        new c41(k9aVar2, k9aVar2.s).Q(R.raw.ic_ban, 36, qf6.a0(null, null, 2131744300, str3)).j();
                         n89Var2.a(true, k9aVar2.b(storyView2) ? 1.0f : 0.5f);
                         break;
                     default:
                         ah7Var.O1().m0(user.id, false, true);
                         k9a k9aVar3 = w8aVar.b;
-                        new c41(k9aVar3, k9aVar3.s).Q(R.raw.contact_check, 36, qf6.a0(null, null, 2131744099, str3)).j();
+                        new c41(k9aVar3, k9aVar3.s).Q(R.raw.contact_check, 36, qf6.a0(null, null, 2131744098, str3)).j();
                         n89Var2.a(true, k9aVar3.b(storyView2) ? 1.0f : 0.5f);
                         break;
                 }
@@ -93,7 +93,7 @@ public final class w8a implements cc9 {
         I.H();
         I.u();
         final byte b3 = 1;
-        I.l(R.drawable.msg_menu_stories, qf6.a0(null, null, 2131744100, str2), new Runnable(this) { // from class: u8a
+        I.l(R.drawable.msg_menu_stories, qf6.a0(null, null, 2131744099, str2), new Runnable(this) { // from class: u8a
             public final /* synthetic */ w8a b;
 
             {
@@ -113,13 +113,13 @@ public final class w8a implements cc9 {
                     case 0:
                         ah7Var.O1().m0(user.id, true, true);
                         k9a k9aVar2 = w8aVar.b;
-                        new c41(k9aVar2, k9aVar2.s).Q(R.raw.ic_ban, 36, qf6.a0(null, null, 2131744301, str3)).j();
+                        new c41(k9aVar2, k9aVar2.s).Q(R.raw.ic_ban, 36, qf6.a0(null, null, 2131744300, str3)).j();
                         n89Var2.a(true, k9aVar2.b(storyView2) ? 1.0f : 0.5f);
                         break;
                     default:
                         ah7Var.O1().m0(user.id, false, true);
                         k9a k9aVar3 = w8aVar.b;
-                        new c41(k9aVar3, k9aVar3.s).Q(R.raw.contact_check, 36, qf6.a0(null, null, 2131744099, str3)).j();
+                        new c41(k9aVar3, k9aVar3.s).Q(R.raw.contact_check, 36, qf6.a0(null, null, 2131744098, str3)).j();
                         n89Var2.a(true, k9aVar3.b(storyView2) ? 1.0f : 0.5f);
                         break;
                 }
@@ -161,7 +161,7 @@ public final class w8a implements cc9 {
             }
         }, qf6.M0(2131753677, null), (z3 || z2 || D) ? false : true, true);
         final byte b5 = 1;
-        I.l(R.drawable.msg_block, qf6.M0(2131743550, null), new Runnable(this) { // from class: v8a
+        I.l(R.drawable.msg_block, qf6.M0(2131743549, null), new Runnable(this) { // from class: v8a
             public final /* synthetic */ w8a b;
 
             {
@@ -193,7 +193,7 @@ public final class w8a implements cc9 {
                 }
             }
         }, (z3 || !z2 || D) ? false : true);
-        I.m(R.drawable.msg_user_remove, new zt7(this, X1, str2, n89Var, storyView, (byte) 20), qf6.M0(2131744325, null), z3 && !D, true);
+        I.m(R.drawable.msg_user_remove, new zt7(this, X1, str2, n89Var, storyView, (byte) 20), qf6.M0(2131744324, null), z3 && !D, true);
         TLRPC.Reaction reaction = storyView.reaction;
         if (!(reaction instanceof TLRPC.TL_reactionCustomEmoji) || (c = em.g(i2).c(((TLRPC.TL_reactionCustomEmoji) reaction).document_id)) == null) {
             z = false;

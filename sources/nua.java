@@ -23,7 +23,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class nua extends FrameLayout {
     public final nm4 E;
@@ -87,10 +87,10 @@ public final class nua extends FrameLayout {
         this.E = nm4Var;
         k63 k63Var = k63.h;
         um umVar = new um(this, 0L, 320L, k63Var);
-        String M0 = qf6.M0(2131744968, null);
+        String M0 = qf6.M0(2131744967, null);
         this.F = M0;
-        this.G = qf6.M0(2131744926, null);
-        this.H = qf6.M0(2131744913, null);
+        this.G = qf6.M0(2131744925, null);
+        this.H = qf6.M0(2131744912, null);
         this.I = M0;
         this.J = new RectF();
         this.K = new RectF();
@@ -360,9 +360,9 @@ public final class nua extends FrameLayout {
                             mo3Var = this.h;
                             if (mo3Var != null) {
                                 if (this.d0) {
-                                    str = qf6.a0(null, null, 2131744957, Integer.valueOf(Math.round(this.i0 * 100.0f)));
+                                    str = qf6.a0(null, null, 2131744956, Integer.valueOf(Math.round(this.i0 * 100.0f)));
                                 } else if (this.b0 || this.c0) {
-                                    str = qf6.M0(2131744958, null);
+                                    str = qf6.M0(2131744957, null);
                                 } else if (mo3Var.e > 0) {
                                     str = pl.j0(this.h.e, false, false);
                                 }
@@ -372,7 +372,7 @@ public final class nua extends FrameLayout {
                                 }
                                 nm4Var.t(str, (isAttachedToWindow() || qf6.a0) ? false : true, true);
                                 if (z6 && !this.d0 && this.b0 && isAttachedToWindow() && pl.C1()) {
-                                    announceForAccessibility(qf6.a0(null, null, 2131744982, this.b));
+                                    announceForAccessibility(qf6.a0(null, null, 2131744981, this.b));
                                 }
                                 z5 = this.b0;
                                 if (z5 != (getBackground() != null)) {
@@ -386,7 +386,7 @@ public final class nua extends FrameLayout {
                             }
                             nm4Var2.t(str, (isAttachedToWindow() || qf6.a0) ? false : true, true);
                             if (z6) {
-                                announceForAccessibility(qf6.a0(null, null, 2131744982, this.b));
+                                announceForAccessibility(qf6.a0(null, null, 2131744981, this.b));
                             }
                             z5 = this.b0;
                             if (z5 != (getBackground() != null)) {
@@ -701,13 +701,13 @@ public final class nua extends FrameLayout {
         boolean z = false;
         if (this.d0) {
             sb.append(", ");
-            sb.append(qf6.a0(null, null, 2131744981, Integer.valueOf(Math.round(this.i0 * 100.0f))));
+            sb.append(qf6.a0(null, null, 2131744980, Integer.valueOf(Math.round(this.i0 * 100.0f))));
         } else if (!this.b0) {
             sb.append(", ");
-            sb.append(qf6.M0(this.c0 ? 2131744958 : 2131744980, null));
+            sb.append(qf6.M0(this.c0 ? 2131744957 : 2131744979, null));
         } else if (this.e0) {
             sb.append(", ");
-            sb.append(qf6.M0(2131744979, null));
+            sb.append(qf6.M0(2131744978, null));
         }
         accessibilityNodeInfo.setText(sb);
         accessibilityNodeInfo.setClassName(this.b0 ? "android.widget.CheckBox" : "android.widget.Button");
@@ -725,7 +725,7 @@ public final class nua extends FrameLayout {
         if (this.k0 == null || this.l0 == null) {
             return;
         }
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_speech_variants, qf6.M0(2131744978, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_speech_variants, qf6.M0(2131744977, null)));
     }
 
     @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View

@@ -6,7 +6,7 @@ import j$.util.Objects;
 import java.util.HashMap;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kxa implements qic {
     public final /* synthetic */ byte a;
@@ -45,21 +45,21 @@ public final /* synthetic */ class kxa implements qic {
                     TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice = new TL_stars.updateStarGiftOnchainPrice();
                     updatestargiftonchainprice.slug = tL_starGiftUnique.slug;
                     updatestargiftonchainprice.amount = longValue;
-                    String i2 = gy7.i(tL_starGiftUnique);
-                    gy7.q(context, i, updatestargiftonchainprice, tL_starGiftUnique.onchain_sale ? Boolean.valueOf(tL_starGiftUnique.fixed_sale) : null, stbVar, lm7Var, j, new ux7(longValue, tL_starGiftUnique, context, i, stbVar, i2, bxaVar));
+                    String j2 = gy7.j(tL_starGiftUnique);
+                    gy7.r(context, i, updatestargiftonchainprice, tL_starGiftUnique.onchain_sale ? Boolean.valueOf(tL_starGiftUnique.fixed_sale) : null, stbVar, lm7Var, j, new ux7(longValue, tL_starGiftUnique, context, i, stbVar, j2, bxaVar));
                     break;
                 }
                 break;
             default:
                 ny7VarArr[0].dismiss();
                 Context context2 = q0bVar.getContext();
-                int i3 = q0bVar.a;
+                int i2 = q0bVar.a;
                 long longValue2 = l.longValue();
                 stb stbVar2 = q0bVar.H0;
                 b61 b61Var2 = q0bVar.b2;
                 Objects.requireNonNull(b61Var2);
                 lm7 lm7Var2 = new lm7(b61Var2, (byte) 7);
-                c41 j2 = q0bVar.j();
+                c41 j3 = q0bVar.j();
                 bxa bxaVar2 = new bxa(q0bVar, (byte) 9);
                 HashMap hashMap2 = gy7.a;
                 TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.d;
@@ -67,7 +67,7 @@ public final /* synthetic */ class kxa implements qic {
                     TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice2 = new TL_stars.updateStarGiftOnchainPrice();
                     updatestargiftonchainprice2.slug = tL_starGiftUnique2.slug;
                     updatestargiftonchainprice2.amount = longValue2;
-                    gy7.q(context2, i3, updatestargiftonchainprice2, Boolean.TRUE, stbVar2, lm7Var2, j2, new ux7(tL_starGiftUnique2, longValue2, context2, i3, stbVar2, gy7.i(tL_starGiftUnique2), bxaVar2));
+                    gy7.r(context2, i2, updatestargiftonchainprice2, Boolean.TRUE, stbVar2, lm7Var2, j3, new ux7(tL_starGiftUnique2, longValue2, context2, i2, stbVar2, gy7.j(tL_starGiftUnique2), bxaVar2));
                     break;
                 }
                 break;

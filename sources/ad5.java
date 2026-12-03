@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ad5 extends lc9 {
     public int E;
@@ -234,22 +234,22 @@ public final class ad5 extends lc9 {
             if (i == this.y) {
                 int v0 = wtb.v0(wtb.v6, fd5Var.H0);
                 pf5Var.a(v0, v0);
-                pf5Var.b(R.drawable.msg_contact_add, qf6.M0(2131743061, null), true);
+                pf5Var.b(R.drawable.msg_contact_add, qf6.M0(2131743060, null), true);
                 return;
             } else {
                 if (i == this.E) {
                     int v02 = wtb.v0(wtb.v6, fd5Var.H0);
                     pf5Var.a(v02, v02);
-                    pf5Var.b(R.drawable.msg_link2, qf6.M0(2131743056, null), false);
+                    pf5Var.b(R.drawable.msg_link2, qf6.M0(2131743055, null), false);
                     return;
                 }
                 int S0 = pl.S0(fd5Var.D1.getTag() != null ? 1.0f : 0.0f, 1.0f, wtb.w0(null, wtb.ch, false), wtb.w0(null, wtb.fh, false));
                 pf5Var.a(S0, S0);
                 if (!oe2.T(fd5Var.O2) || (chat = fd5Var.O2) == null || chat.megagroup || !oe2.t0(chat)) {
-                    pf5Var.b(R.drawable.msg_contact_add, qf6.M0(2131743009, null), false);
+                    pf5Var.b(R.drawable.msg_contact_add, qf6.M0(2131743008, null), false);
                     return;
                 } else {
-                    pf5Var.b(R.drawable.msg_link, qf6.M0(2131742972, null), false);
+                    pf5Var.b(R.drawable.msg_link, qf6.M0(2131742971, null), false);
                     return;
                 }
             }
@@ -372,7 +372,7 @@ public final class ad5 extends lc9 {
                 uraVar2.l(mhc.r(nd5Var.f), false);
                 bf0Var.getImageReceiver().d = i8;
                 bf0Var.g(nd5Var.f, pc0Var);
-                uraVar.l(qf6.M0(z3 ? 2131745176 : z2 ? 2131745177 : z ? 2131751781 : 2131748851, null), false);
+                uraVar.l(qf6.M0(z3 ? 2131745175 : z2 ? 2131745176 : z ? 2131751781 : 2131748851, null), false);
                 float f3 = 0.5f;
                 bf0Var.setAlpha((z2 || z3) ? 0.5f : 1.0f);
                 uraVar2.setAlpha((z2 || z3) ? 0.5f : 1.0f);
@@ -457,10 +457,10 @@ public final class ad5 extends lc9 {
                     boolean W = oe2.W(fd5Var.O2);
                     k5 k5Var = fd5Var.j1;
                     if (W) {
-                        textView.setText(qf6.a0(null, null, 2131743085, qf6.G(ah7.s1(k5Var.a).n4.W0.f(), "Participants", new Object[0])));
+                        textView.setText(qf6.a0(null, null, 2131743084, qf6.G(ah7.s1(k5Var.a).n4.W0.f(), "Participants", new Object[0])));
                         view2 = textView;
                     } else {
-                        textView.setText(qf6.a0(null, null, 2131742861, qf6.G(ah7.s1(k5Var.a).n4.W0.f(), "Members", new Object[0])));
+                        textView.setText(qf6.a0(null, null, 2131742860, qf6.G(ah7.s1(k5Var.a).n4.W0.f(), "Members", new Object[0])));
                         view2 = textView;
                     }
                 } else if (i != 7) {

@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class m0 implements nd, lw7, k8, yz2, bc9, cv7, dv7, wa6, b4a, q32, jr5, aic, pj {
     public final /* synthetic */ byte a;
@@ -92,7 +92,7 @@ public final /* synthetic */ class m0 implements nd, lw7, k8, yz2, bc9, cv7, dv7
             if (i == 0) {
                 ajVar.setText(qf6.M0(2131751391, null));
             } else {
-                ajVar.setText(qf6.M0(2131745253, null));
+                ajVar.setText(qf6.M0(2131745252, null));
             }
         } catch (Exception unused) {
         }

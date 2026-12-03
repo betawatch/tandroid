@@ -25,7 +25,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class a4d extends nfc implements as7 {
     public ca8 e;
@@ -102,10 +102,10 @@ public final class a4d extends nfc implements as7 {
         int i = 0;
         if (!S2) {
             getMessagesController().U2();
-            cec i2 = cec.i(17, qf6.M0(2131742476, null));
+            cec i2 = cec.i(17, qf6.M0(2131742475, null));
             i2.M(getMessagesController().U2());
             arrayList.add(i2);
-            arrayList.add(cec.D(qf6.M0(2131742475, null)));
+            arrayList.add(cec.D(qf6.M0(2131742474, null)));
             arrayList.add(cec.v(qf6.M0(2131752838, null)));
             arrayList.size();
             ca8 ca8Var = this.e;
@@ -197,7 +197,7 @@ public final class a4d extends nfc implements as7 {
             arrayList.add(cec.D(null));
         }
         arrayList.size();
-        arrayList.add(cec.d(6, R.drawable.msg_search, qf6.M0(2131745512, null), m1a.a().a));
+        arrayList.add(cec.d(6, R.drawable.msg_search, qf6.M0(2131745511, null), m1a.a().a));
         arrayList.add(cec.D(qf6.M0(2131752815, null)));
         boolean z = e21.a;
     }
@@ -606,10 +606,10 @@ public final class a4d extends nfc implements as7 {
         }
         if (i == 5) {
             AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M04 = qf6.M0(2131742479, null);
+            String M04 = qf6.M0(2131742478, null);
             qd qdVar4 = alertDialog$Builder4.a;
             qdVar4.S = M04;
-            qdVar4.U = qf6.M0(2131742480, null);
+            qdVar4.U = qf6.M0(2131742479, null);
             alertDialog$Builder4.j(qf6.M0(2131751555, null), new nd(this) { // from class: x3d
                 public final /* synthetic */ a4d b;
 
@@ -745,7 +745,7 @@ public final class a4d extends nfc implements as7 {
                     i4++;
                 }
                 AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(getParentActivity());
-                String M05 = qf6.M0(2131745512, null);
+                String M05 = qf6.M0(2131745511, null);
                 qd qdVar5 = alertDialog$Builder5.a;
                 qdVar5.S = M05;
                 alertDialog$Builder5.n(linearLayout);
@@ -759,7 +759,7 @@ public final class a4d extends nfc implements as7 {
         if (i3 == 15 || i3 == 16) {
             boolean S22 = getMessagesController().S2();
             if (getMessagesController().R2(S22)) {
-                rj.r0(this, qf6.M0(2131742477, null), qf6.M0(2131742478, null), null);
+                rj.r0(this, qf6.M0(2131742476, null), qf6.M0(2131742477, null), null);
                 return;
             }
             Activity parentActivity = getParentActivity();

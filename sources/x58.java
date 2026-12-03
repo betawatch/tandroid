@@ -22,7 +22,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class x58 extends vsa implements as7, ptb {
     public int E;
@@ -108,14 +108,14 @@ public final class x58 extends vsa implements as7, ptb {
                 imageView.setImageResource(R.drawable.sms_bubble);
                 uub.s(imageView, wtb.P9, null, mode);
                 frameLayout2.addView(imageView, sye.d(-2, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
-                textView2.setText(qf6.M0(2131745285, null));
+                textView2.setText(qf6.M0(2131745284, null));
             } else {
                 ImageView imageView2 = new ImageView(context);
                 this.h = imageView2;
                 imageView2.setImageResource(R.drawable.sms_code);
                 uub.s(imageView2, wtb.P9, null, PorterDuff.Mode.MULTIPLY);
                 frameLayout2.addView(imageView2, sye.d(-2, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
-                textView2.setText(qf6.M0(2131745279, null));
+                textView2.setText(qf6.M0(2131745278, null));
             }
             addView(textView2, sye.t(-2, -2, 49, 0, 18, 0, 0));
             addView(textView, sye.t(-2, -2, 49, 0, 17, 0, 0));
@@ -198,9 +198,9 @@ public final class x58 extends vsa implements as7, ptb {
             String M0 = qf6.M0(R.string.AppName, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.M0(2131744464, null);
+            qdVar.U = qf6.M0(2131744463, null);
             alertDialog$Builder.j(qf6.M0(2131751728, null), null);
-            alertDialog$Builder.g(qf6.M0(2131744482, null), new s58(this, b));
+            alertDialog$Builder.g(qf6.M0(2131744481, null), new s58(this, b));
             b68Var.showDialog(qdVar);
             return false;
         }
@@ -416,11 +416,11 @@ public final class x58 extends vsa implements as7, ptb {
             }
             String k = zzb.k(new StringBuilder("+"), this.a, fc8.g());
             if (i3 == 2) {
-                charSequence = pl.U2(qf6.a0("SentSmsCode", null, 2131745280, qf6.a(k)));
+                charSequence = pl.U2(qf6.a0("SentSmsCode", null, 2131745279, qf6.a(k)));
             } else if (i3 == 3) {
-                charSequence = pl.U2(qf6.a0("SentCallCode", null, 2131745283, qf6.a(k)));
+                charSequence = pl.U2(qf6.a0("SentCallCode", null, 2131745282, qf6.a(k)));
             } else if (i3 == 4) {
-                charSequence = pl.U2(qf6.a0("SentCallOnly", null, 2131745282, qf6.a(k)));
+                charSequence = pl.U2(qf6.a0("SentCallOnly", null, 2131745281, qf6.a(k)));
             }
             this.e.setText(charSequence);
             EditTextBoldCursor[] editTextBoldCursorArr4 = this.d;
@@ -445,7 +445,7 @@ public final class x58 extends vsa implements as7, ptb {
                     if (i10 == 4) {
                         xbVar2.setText(qf6.a0("CallText", null, 2131752574, 1, 0));
                     } else if (i10 == 2) {
-                        xbVar2.setText(qf6.a0("SmsText", null, 2131745008, 1, 0));
+                        xbVar2.setText(qf6.a0("SmsText", null, 2131745007, 1, 0));
                     }
                     p();
                     return;
@@ -478,7 +478,7 @@ public final class x58 extends vsa implements as7, ptb {
             Object[] objArr2 = new Object[2];
             objArr2[i2] = 2;
             objArr2[1] = 0;
-            xbVar2.setText(qf6.a0("SmsText", null, 2131745008, objArr2));
+            xbVar2.setText(qf6.a0("SmsText", null, 2131745007, objArr2));
             xbVar.setVisibility(this.E < 1000 ? i2 : 8);
             xbVar2.setVisibility(this.E < 1000 ? 8 : i2);
             p();

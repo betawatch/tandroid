@@ -44,7 +44,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class s44 extends FrameLayout implements ptb, ta4, as7, at5 {
     public static final /* synthetic */ int U2 = 0;
@@ -1032,7 +1032,7 @@ public class s44 extends FrameLayout implements ptb, ta4, as7, at5 {
                 imageView.setColorFilter(new PorterDuffColorFilter(z7 ? t(0.6f) : x(wtb.Jf), mode));
                 imageView.setScaleType(scaleType);
                 imageView.setFocusable(true);
-                imageView.setContentDescription(qf6.M0(2131745208, null));
+                imageView.setContentDescription(qf6.M0(2131745207, null));
                 d5f.a(imageView);
                 frameLayout3.addView(imageView, sye.d(48, 48.0f, 85, 2.0f, 0.0f, 2.0f, 0.0f));
                 final byte b8 = 2;
@@ -1112,7 +1112,7 @@ public class s44 extends FrameLayout implements ptb, ta4, as7, at5 {
             imageView2.setImageResource(R.drawable.smiles_tab_search);
             imageView2.setColorFilter(new PorterDuffColorFilter(z7 ? t(0.6f) : x(wtb.Jf), mode));
             imageView2.setScaleType(scaleType);
-            imageView2.setContentDescription(qf6.M0(2131745549, null));
+            imageView2.setContentDescription(qf6.M0(2131745548, null));
             imageView2.setFocusable(true);
             imageView2.setVisibility(8);
             frameLayout3.addView(imageView2, sye.d(48, 48.0f, 83, 2.0f, 0.0f, 2.0f, 0.0f));
@@ -1530,7 +1530,7 @@ public class s44 extends FrameLayout implements ptb, ta4, as7, at5 {
             r3 = t24Var.K0() < i ? (byte) 0 : (byte) 1;
             e07 e07Var = this.c0;
             e07Var.b = r3;
-            e07Var.o(i, i2, false, false);
+            e07Var.n(i, i2, false, false);
             return;
         }
         this.K0 = true;
@@ -1551,7 +1551,7 @@ public class s44 extends FrameLayout implements ptb, ta4, as7, at5 {
             int i3 = b24Var.K0() < i ? 0 : 1;
             e07 e07Var = this.b0;
             e07Var.b = i3;
-            e07Var.o(i, i2, false, false);
+            e07Var.n(i, i2, false, false);
         }
     }
 
@@ -1626,9 +1626,9 @@ public class s44 extends FrameLayout implements ptb, ta4, as7, at5 {
                 e eVar = this.Z1;
                 c41 b0 = eVar != null ? c41.b0(eVar) : new c41(this.r, this.a2);
                 if (this.i2 || eVar == null) {
-                    b0.r(document, pl.U2(qf6.M0(2131743503, null)), qf6.M0(2131746749, null), new k14(this, (byte) 4)).j();
+                    b0.r(document, pl.U2(qf6.M0(2131743502, null)), qf6.M0(2131746749, null), new k14(this, (byte) 4)).j();
                 } else {
-                    b0.K(R.raw.saved_messages, pl.U2(qf6.M0(2131743502, null)), qf6.M0(2131747531, null), new k14(this, (byte) 5)).j();
+                    b0.K(R.raw.saved_messages, pl.U2(qf6.M0(2131743501, null)), qf6.M0(2131747531, null), new k14(this, (byte) 5)).j();
                 }
                 this.i2 = !this.i2;
             }

@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.AnimatedFileNative;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class bw6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -249,7 +249,7 @@ public final /* synthetic */ class bw6 implements Runnable {
                     return;
                 } catch (NumberFormatException unused) {
                     zArr[0] = false;
-                    x51VarArr[0].setText(qf6.M0(2131743552, null));
+                    x51VarArr[0].setText(qf6.M0(2131743551, null));
                     uub.X(x51VarArr[0], wtb.p7, null);
                     return;
                 }
@@ -376,7 +376,7 @@ public final /* synthetic */ class bw6 implements Runnable {
                     return;
                 } else {
                     be0Var.a.b(false);
-                    zzb.x(null, 2131743518, c41.b0(be0Var), null);
+                    zzb.x(null, 2131743517, c41.b0(be0Var), null);
                     return;
                 }
             case 16:
@@ -477,7 +477,7 @@ public final /* synthetic */ class bw6 implements Runnable {
                     if (runnable == null) {
                     }
                 } catch (Exception e4) {
-                    ve4.e("Failed to check for beta update at https://telegram.org/dl/android/apk-public-beta.json received: " + str2, e4);
+                    ve4.e("Failed to check for beta update at null received: " + str2, e4);
                     return;
                 }
                 break;

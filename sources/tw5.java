@@ -11,7 +11,7 @@ import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class tw5 extends lc9 {
     public final /* synthetic */ yw5 c;
@@ -374,7 +374,7 @@ public final class tw5 extends lc9 {
                     TextView textView5 = ww5Var.c0;
                     SpannableStringBuilder b1 = f5b.b1(false, "⭐️" + tL_starsSubscriptionPricing.amount, 0.7f, null);
                     int i18 = tL_starsSubscriptionPricing.period;
-                    String M0 = i18 == 2592000 ? qf6.M0(2131744697, null) : i18 == 300 ? "per 5 minutes" : "per each minute";
+                    String M0 = i18 == 2592000 ? qf6.M0(2131744696, null) : i18 == 300 ? "per 5 minutes" : "per each minute";
                     textView5.setText(b1);
                     textView4.setText(M0);
                     ww5Var.h((int) Math.max(gk5.h(b1, textView5.getPaint()), gk5.h(M0, textView4.getPaint())), true);

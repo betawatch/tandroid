@@ -27,7 +27,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class yu7 extends e implements t42, as7 {
     public int E;
@@ -100,7 +100,7 @@ public final class yu7 extends e implements t42, as7 {
         if (str != null && (lastIndexOf = str.lastIndexOf(46)) != -1) {
             str = str.substring(0, lastIndexOf);
         }
-        return (!TextUtils.isEmpty(str) || document == null) ? str : qf6.a0("SoundNameEmpty", null, 2131744991, qf6.u(document.date, true));
+        return (!TextUtils.isEmpty(str) || document == null) ? str : qf6.a0("SoundNameEmpty", null, 2131744990, qf6.u(document.date, true));
     }
 
     public final void c0(wu7 wu7Var) {
@@ -161,7 +161,7 @@ public final class yu7 extends e implements t42, as7 {
             this.simpleActionBar.addView(this.K.e, sye.d(42, 42.0f, 5, 0.0f, 0.0f, 8.0f, 0.0f));
         }
         hra z = this.simpleActionBar.z();
-        z.c(2, R.drawable.msg_forward, pl.M(54.0f), qf6.M0(2131745172, null));
+        z.c(2, R.drawable.msg_forward, pl.M(54.0f), qf6.M0(2131745171, null));
         z.c(1, R.drawable.msg_delete, pl.M(54.0f), qf6.M0(2131751555, null));
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;

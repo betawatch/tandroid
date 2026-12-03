@@ -33,7 +33,7 @@ import org.webrtc.MediaSource;
 import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bq6 implements ta4, qm4, udb, v17, lv2, n37, k37, NativeLifecycleLock.NativeDisposer, cc9, pj, vm7, so6, oic, jr5, b1a, nd, afc, jd1, xx4 {
     public final /* synthetic */ byte a;
@@ -127,7 +127,7 @@ public final /* synthetic */ class bq6 implements ta4, qm4, udb, v17, lv2, n37, 
                         arrayList.add(qf6.M0(D ? 2131747500 : 2131747525, null));
                         arrayList3.add(Integer.valueOf(D ? R.drawable.msg_openprofile : R.drawable.msg_channel));
                     } else {
-                        a10.s(null, 2131743186, arrayList, R.drawable.msg_msgbubble3, arrayList3);
+                        a10.s(null, 2131743185, arrayList, R.drawable.msg_msgbubble3, arrayList3);
                     }
                     arrayList2.add(0);
                     CharSequence[] charSequenceArr = (CharSequence[]) arrayList.toArray(new CharSequence[arrayList2.size()]);

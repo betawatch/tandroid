@@ -11,7 +11,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ty implements q21 {
     public final /* synthetic */ byte a;
@@ -66,7 +66,7 @@ public final class ty implements q21 {
             case 7:
                 ContactsActivity contactsActivity = (ContactsActivity) obj;
                 contactsActivity.k0 = Math.max(0.0f, (f - contactsActivity.l0) - contactsActivity.j0);
-                contactsActivity.e0();
+                contactsActivity.d0();
                 break;
             case 9:
                 sl3 sl3Var = (sl3) obj;

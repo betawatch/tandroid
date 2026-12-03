@@ -17,7 +17,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class f51 extends nfc implements as7 {
     public String E;
@@ -186,7 +186,7 @@ public final class f51 extends nfc implements as7 {
         this.a.setSectionsDrawBackground(true);
         this.a.g3.r = false;
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 12));
-        this.f = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+        this.f = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         g0(false);
         this.a.addOnLayoutChangeListener(new hx0(this, b));
         byte b3 = 10;
@@ -485,7 +485,7 @@ public final class f51 extends nfc implements as7 {
         final byte b = 0;
         if (z) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = qf6.M0(2131743474, null);
+            String M0 = qf6.M0(2131743473, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
             qdVar.U = qf6.M0(2131752690, null);

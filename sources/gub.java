@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class gub extends d6 {
     public final /* synthetic */ ThemeActivity a;
@@ -51,9 +51,9 @@ public final class gub extends d6 {
         if (i == 4) {
             if (this.a.getParentActivity() != null) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.a.getParentActivity());
-                alertDialog$Builder.a.S = qf6.M0(2131743783, "ThemeResetToDefaultsTitle");
-                alertDialog$Builder.a.U = qf6.M0(2131743784, "ThemeResetToDefaultsText");
-                alertDialog$Builder.j(qf6.M0(2131745830, "Reset"), new xoa(this, (byte) 27));
+                alertDialog$Builder.a.S = qf6.M0(2131743782, "ThemeResetToDefaultsTitle");
+                alertDialog$Builder.a.U = qf6.M0(2131743783, "ThemeResetToDefaultsText");
+                alertDialog$Builder.j(qf6.M0(2131745829, "Reset"), new xoa(this, (byte) 27));
                 alertDialog$Builder.g(qf6.M0(2131752562, "Cancel"), null);
                 qd qdVar = alertDialog$Builder.a;
                 this.a.showDialog(qdVar);

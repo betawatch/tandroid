@@ -19,7 +19,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class gy7 {
     public static final HashMap a = new HashMap();
@@ -55,9 +55,9 @@ public abstract class gy7 {
             return;
         }
         if (i > 0) {
-            epbVar.g(qf6.M0(2131749528, null), TextUtils.concat(j(p(i, j)), " ", y51.b(h(i), null, stbVar, null)), null, null);
+            epbVar.g(qf6.M0(2131749528, null), TextUtils.concat(k(q(i, j)), " ", y51.b(i(i), null, stbVar, null)), null, null);
         }
-        epbVar.g(qf6.M0(2131749485, null), j(j - p(i, j)), null, null);
+        epbVar.g(qf6.M0(2131749485, null), k(j - q(i, j)), null, null);
     }
 
     public static void d(final Context context, final int i, final TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, final TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, final stb stbVar, nxa nxaVar, c41 c41Var, final oxa oxaVar, final pxa pxaVar) {
@@ -88,42 +88,42 @@ public abstract class gy7 {
                 buystargiftonchain.peer = j1;
                 buystargiftonchain.message = tL_textWithEntities;
                 buystargiftonchain.show_name = z;
-                final String i2 = i(tL_starGiftUnique);
-                q(context, i, buystargiftonchain, Boolean.valueOf(tL_starGiftUnique.fixed_sale), stbVar, nxaVar, c41Var, new jic() { // from class: fy7
+                final String j4 = j(tL_starGiftUnique);
+                r(context, i, buystargiftonchain, Boolean.valueOf(tL_starGiftUnique.fixed_sale), stbVar, nxaVar, c41Var, new jic() { // from class: fy7
                     @Override // jic
                     public final void a(Object obj, Object obj2) {
                         String str;
                         l65 l65Var = (l65) obj;
                         Boolean bool = (Boolean) obj2;
                         boolean booleanValue = bool.booleanValue();
-                        long j4 = j3;
+                        long j5 = j3;
                         Context context2 = context;
                         stb stbVar2 = stbVar;
-                        if (!booleanValue && l65Var.b != j4) {
-                            gy7.s(context2, stbVar2, qf6.M0(gy7.f(bool, 2131749594, 2131749593, 2131749593), null), bool);
+                        if (!booleanValue && l65Var.b != j5) {
+                            gy7.t(context2, stbVar2, qf6.M0(gy7.f(bool, 2131749594, 2131749593, 2131749593), null), bool);
                             return;
                         }
                         l65Var.h = new TL_wallet.walletOnchainGiftActionBuy();
-                        long j5 = l65Var.b;
+                        long j6 = l65Var.b;
                         TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
                         l65Var.i = tL_starGiftUnique2;
-                        int i3 = i;
-                        kx7 kx7Var = new kx7(context2, i3, tL_starGiftUnique2, stbVar2);
+                        int i2 = i;
+                        kx7 kx7Var = new kx7(context2, i2, tL_starGiftUnique2, stbVar2);
                         String M0 = qf6.M0(2131749612, null);
-                        int i4 = bool.booleanValue() ? 2131749613 : 2131749614;
-                        String a0 = qf6.a0(null, null, 2131749572, wj.j(j4, xj.b).d());
-                        String str2 = i2;
-                        kx7Var.b1(pl.U2(qf6.a0(null, null, i4, str2, a0)), M0);
+                        int i3 = bool.booleanValue() ? 2131749613 : 2131749614;
+                        String a0 = qf6.a0(null, null, 2131749572, wj.j(j5, xj.b).d());
+                        String str2 = j4;
+                        kx7Var.b1(pl.U2(qf6.a0(null, null, i3, str2, a0)), M0);
                         String M02 = qf6.M0(2131749488, null);
-                        SpannableStringBuilder m = gy7.m(j4);
+                        SpannableStringBuilder n = gy7.n(j5);
                         epb epbVar = kx7Var.U1;
-                        epbVar.g(M02, m, null, null);
-                        if (j5 > j4) {
-                            epbVar.g(qf6.M0(2131749493, null), gy7.j(j5 - j4), null, null);
+                        epbVar.g(M02, n, null, null);
+                        if (j6 > j5) {
+                            epbVar.g(qf6.M0(2131749493, null), gy7.k(j6 - j5), null, null);
                         }
-                        long j6 = j2;
-                        if (j6 != 0) {
-                            epbVar.g(qf6.M0(2131742655, null), vh3.k(i3, j6), null, null);
+                        long j7 = j2;
+                        if (j7 != 0) {
+                            epbVar.g(qf6.M0(2131742654, null), vh3.k(i2, j7), null, null);
                             TLRPC.TL_textWithEntities tL_textWithEntities2 = tL_textWithEntities;
                             if (tL_textWithEntities2 == null || TextUtils.isEmpty(tL_textWithEntities2.text)) {
                                 str = null;
@@ -141,7 +141,7 @@ public abstract class gy7 {
                         kx7Var.Y0(qf6.M0(2131749615, str));
                         kx7Var.l2 = 2131749567;
                         kx7Var.Z0(l65Var);
-                        kx7Var.X0(new vz(oxaVar, tL_starGiftUnique2, j6, str2, i3), new xd2(tL_starGiftUnique2, str2, pxaVar, i3, j6, e), new vx7(context2, i3, stbVar2, kx7Var, bool, (byte) 0));
+                        kx7Var.X0(new vz(oxaVar, tL_starGiftUnique2, j7, str2, i2), new xd2(tL_starGiftUnique2, str2, pxaVar, i2, j7, e), new vx7(context2, i2, stbVar2, kx7Var, bool, (byte) 0));
                         kx7Var.show();
                     }
                 });
@@ -162,14 +162,14 @@ public abstract class gy7 {
             Long l = (Long) hashMap.get(i + "_" + str);
             if (l != null) {
                 if (SystemClock.elapsedRealtime() - l.longValue() <= 600000) {
-                    s(context, stbVar, qf6.M0(2131749381, null), null);
+                    t(context, stbVar, qf6.M0(2131749381, null), null);
                     return;
                 }
                 hashMap.remove(i + "_" + str);
             }
             final long a2 = tL_starGiftUnique.getResellAmount(xj.a).a();
-            final String i2 = i(tL_starGiftUnique);
-            r(i, tL_starGiftUnique, j1, tL_textWithEntities, z, 0L, nxaVar, new jic() { // from class: xx7
+            final String j3 = j(tL_starGiftUnique);
+            s(i, tL_starGiftUnique, j1, tL_textWithEntities, z, 0L, nxaVar, new jic() { // from class: xx7
                 /* JADX WARN: Multi-variable type inference failed */
                 /* JADX WARN: Type inference failed for: r10v15 */
                 /* JADX WARN: Type inference failed for: r10v4 */
@@ -186,25 +186,25 @@ public abstract class gy7 {
                     l65 l65Var = (l65) obj;
                     TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                     final Context context2 = context;
-                    final int i3 = i;
+                    final int i2 = i;
                     final stb stbVar2 = stbVar;
                     c41 c41Var2 = c41Var;
-                    final long j3 = j2;
+                    final long j4 = j2;
                     if (l65Var == null) {
-                        gy7.w(context2, i3, stbVar2, c41Var2, tL_error, j3);
+                        gy7.x(context2, i2, stbVar2, c41Var2, tL_error, j4);
                         return;
                     }
-                    if (kx7.T0(context2, i3, stbVar2, l65Var.b, 2131749567)) {
-                        long j4 = l65Var.b;
+                    if (kx7.T0(context2, i2, stbVar2, l65Var.b, 2131749567)) {
+                        long j5 = l65Var.b;
                         final TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
-                        final kx7 kx7Var = new kx7(context2, i3, tL_starGiftUnique2, stbVar2);
-                        long j5 = a2;
-                        String H = qf6.H(',', "Stars", (int) j5);
-                        String a02 = qf6.a0(null, null, 2131749572, wj.j(j4, xj.b).d());
+                        final kx7 kx7Var = new kx7(context2, i2, tL_starGiftUnique2, stbVar2);
+                        long j6 = a2;
+                        String H = qf6.H(',', "Stars", (int) j6);
+                        String a02 = qf6.a0(null, null, 2131749572, wj.j(j5, xj.b).d());
                         String M0 = qf6.M0(2131749385, null);
-                        String str5 = i2;
-                        if (j3 != 0) {
-                            Object[] objArr = {str5, H, a02, vh3.r(i3, j3)};
+                        String str5 = j3;
+                        if (j4 != 0) {
+                            Object[] objArr = {str5, H, a02, vh3.r(i2, j4)};
                             str2 = a02;
                             str3 = H;
                             r10 = 0;
@@ -217,13 +217,13 @@ public abstract class gy7 {
                         }
                         kx7Var.b1(pl.U2(a0), M0);
                         String M02 = qf6.M0(2131749488, r10);
-                        SpannableStringBuilder b1 = f5b.b1(false, "⭐️ ".concat(qf6.E(j5, ',')), 0.8f, r10);
+                        SpannableStringBuilder b1 = f5b.b1(false, "⭐️ ".concat(qf6.E(j6, ',')), 0.8f, r10);
                         epb epbVar = kx7Var.U1;
                         epbVar.g(M02, b1, r10, r10);
-                        epbVar.g(qf6.M0(2131749374, r10), gy7.m(j4), r10, r10);
+                        epbVar.g(qf6.M0(2131749374, r10), gy7.n(j5), r10, r10);
                         TLRPC.TL_textWithEntities tL_textWithEntities2 = tL_textWithEntities;
-                        if (j3 != 0) {
-                            epbVar.g(qf6.M0(2131742655, r10), vh3.k(i3, j3), r10, r10);
+                        if (j4 != 0) {
+                            epbVar.g(qf6.M0(2131742654, r10), vh3.k(i2, j4), r10, r10);
                             if (tL_textWithEntities2 == null || TextUtils.isEmpty(tL_textWithEntities2.text)) {
                                 str4 = null;
                                 c2 = 0;
@@ -251,31 +251,31 @@ public abstract class gy7 {
                         kx7Var.Z0(l65Var);
                         TLRPC.InputPeer inputPeer = j1;
                         boolean z2 = z;
-                        long j6 = j;
+                        long j7 = j;
                         nxa nxaVar2 = nxaVar;
                         oxa oxaVar2 = oxaVar;
                         pxa pxaVar2 = pxaVar;
-                        kx7Var.s2 = new ay7(i3, tL_starGiftUnique2, inputPeer, tL_textWithEntities2, z2, j4, kx7Var, context2, j6, stbVar2, nxaVar2, c41Var2, oxaVar2, pxaVar2, j3);
-                        final long j7 = e;
-                        kx7Var.X0(new yd2(i3, tL_starGiftUnique2, j3, j7, oxaVar2, str5, (byte) 6), new qq2(i3, tL_starGiftUnique2, str5, pxaVar2), new qic() { // from class: by7
+                        kx7Var.s2 = new ay7(i2, tL_starGiftUnique2, inputPeer, tL_textWithEntities2, z2, j5, kx7Var, context2, j7, stbVar2, nxaVar2, c41Var2, oxaVar2, pxaVar2, j4);
+                        final long j8 = e;
+                        kx7Var.X0(new yd2(i2, tL_starGiftUnique2, j4, j8, oxaVar2, str5, (byte) 6), new qq2(i2, tL_starGiftUnique2, str5, pxaVar2), new qic() { // from class: by7
                             @Override // qic
                             public final void a(Object obj3) {
                                 String str6 = (String) obj3;
                                 boolean equals = "WALLET_SEND_UNCERTAIN".equals(str6);
-                                int i4 = i3;
-                                long j8 = j3;
+                                int i3 = i2;
+                                long j9 = j4;
                                 if (equals) {
                                     TL_stars.TL_starGiftUnique tL_starGiftUnique3 = tL_starGiftUnique2;
-                                    gy7.o(i4, tL_starGiftUnique3.slug, true);
+                                    gy7.p(i3, tL_starGiftUnique3.slug, true);
                                     String str7 = tL_starGiftUnique3.slug;
-                                    long j9 = j8 != 0 ? j8 : j7;
-                                    es7 f = es7.f(i4);
+                                    long j10 = j9 != 0 ? j9 : j8;
+                                    es7 f = es7.f(i3);
                                     yx7 yx7Var = new yx7(new as7[]{r5}, f);
-                                    cy7 cy7Var = new cy7(str7, i4, j9, yx7Var);
+                                    cy7 cy7Var = new cy7(str7, i3, j10, yx7Var);
                                     f.a(cy7Var, 1);
                                     pl.f3(yx7Var, 600000L);
                                 }
-                                gy7.w(context2, i4, stbVar2, kx7Var.j(), str6, j8);
+                                gy7.x(context2, i3, stbVar2, kx7Var.j(), str6, j9);
                             }
                         });
                         kx7Var.show();
@@ -289,7 +289,15 @@ public abstract class gy7 {
         return bool == null ? i3 : bool.booleanValue() ? i2 : i;
     }
 
-    public static int g(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+    public static boolean g(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
+        if (TextUtils.isEmpty(tL_starGiftUnique.slug) || tL_starGiftUnique.resale_ton_only || o(tL_starGiftUnique) || tL_starGiftUnique.onchain_sale || tL_starGiftUnique.fixed_sale || j < 0) {
+            return false;
+        }
+        tr trVar = ah7.s1(i).n4;
+        return trVar.x.f && trVar.w0.f && tL_starGiftUnique.getResellAmount(xj.a).a() > 0;
+    }
+
+    public static int h(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
         int i;
         if (tL_starGiftUnique == null || (tL_starGiftUnique.flags & TLObject.FLAG_20) == 0 || (i = tL_starGiftUnique.fee_bps) < 0) {
             return -1;
@@ -297,7 +305,7 @@ public abstract class gy7 {
         return i;
     }
 
-    public static String h(int i) {
+    public static String i(int i) {
         StringBuilder sb = new StringBuilder();
         BigDecimal movePointLeft = new BigDecimal(i).movePointLeft(2);
         sb.append((movePointLeft.signum() == 0 ? new BigDecimal(BigInteger.ZERO, 0) : movePointLeft.stripTrailingZeros()).toPlainString());
@@ -305,42 +313,42 @@ public abstract class gy7 {
         return sb.toString();
     }
 
-    public static String i(TL_stars.StarGift starGift) {
+    public static String j(TL_stars.StarGift starGift) {
         StringBuilder sb = new StringBuilder();
         sb.append(starGift.title);
         sb.append(" #");
         return x07.m(starGift.num, ',', sb);
     }
 
-    public static SpannableStringBuilder j(long j) {
+    public static SpannableStringBuilder k(long j) {
         return f5b.b1(true, "⭐️ ".concat(wj.j(j, xj.b).d()), 0.8f, null);
     }
 
-    public static SpannableStringBuilder k(long j) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(j(j));
+    public static SpannableStringBuilder l(long j) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(k(j));
         spannableStringBuilder.setSpan(new StrikethroughSpan(), TextUtils.indexOf((CharSequence) spannableStringBuilder, ' ') + 1, spannableStringBuilder.length(), 33);
         return spannableStringBuilder;
     }
 
-    public static String l(long j) {
+    public static String m(long j) {
         return qf6.a0(null, null, 2131749572, c.s(j, false));
     }
 
-    public static SpannableStringBuilder m(long j) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(j(j));
-        String x = x(j);
-        if (x != null) {
-            spannableStringBuilder.append((CharSequence) " (~").append((CharSequence) x).append((CharSequence) ")");
+    public static SpannableStringBuilder n(long j) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(k(j));
+        String y = y(j);
+        if (y != null) {
+            spannableStringBuilder.append((CharSequence) " (~").append((CharSequence) y).append((CharSequence) ")");
         }
         return spannableStringBuilder;
     }
 
-    public static boolean n(TL_stars.StarGift starGift) {
+    public static boolean o(TL_stars.StarGift starGift) {
         ArrayList<TL_stars.StarsAmount> arrayList;
-        return (!y(starGift) || (arrayList = starGift.resell_amount) == null || arrayList.isEmpty()) ? false : true;
+        return (!z(starGift) || (arrayList = starGift.resell_amount) == null || arrayList.isEmpty()) ? false : true;
     }
 
-    public static void o(int i, String str, boolean z) {
+    public static void p(int i, String str, boolean z) {
         HashMap hashMap = a;
         if (z) {
             hashMap.put(i + "_" + str, Long.valueOf(SystemClock.elapsedRealtime()));
@@ -349,7 +357,7 @@ public abstract class gy7 {
         hashMap.remove(i + "_" + str);
     }
 
-    public static long p(int i, long j) {
+    public static long q(int i, long j) {
         if (j <= 0 || i <= 0) {
             return 0L;
         }
@@ -357,12 +365,12 @@ public abstract class gy7 {
         return (((j % 10000) * j2) / 10000) + ((j / 10000) * j2);
     }
 
-    public static void q(Context context, int i, TLMethod tLMethod, Boolean bool, stb stbVar, qic qicVar, c41 c41Var, jic jicVar) {
+    public static void r(Context context, int i, TLMethod tLMethod, Boolean bool, stb stbVar, qic qicVar, c41 c41Var, jic jicVar) {
         qicVar.a(Boolean.TRUE);
         ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod, new qc((byte) 0), new ul4(qicVar, context, i, stbVar, c41Var, bool, jicVar));
     }
 
-    public static void r(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.InputPeer inputPeer, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, long j, nxa nxaVar, jic jicVar) {
+    public static void s(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.InputPeer inputPeer, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, long j, nxa nxaVar, jic jicVar) {
         TL_stars.buyStarGiftOnchain buystargiftonchain = new TL_stars.buyStarGiftOnchain();
         buystargiftonchain.slug = tL_starGiftUnique.slug;
         buystargiftonchain.expected_amount = j;
@@ -375,7 +383,7 @@ public abstract class gy7 {
         ConnectionsManager.getInstance(i).sendRequestTyped(buystargiftonchain, new qc((byte) 0), new p((Object) nxaVar, (Object) jicVar, (Object) tL_starGiftUnique, (byte) 24), 2);
     }
 
-    public static void s(Context context, stb stbVar, String str, Boolean bool) {
+    public static void t(Context context, stb stbVar, String str, Boolean bool) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
         String M0 = qf6.M0(bool == null ? R.string.AppName : bool.booleanValue() ? 2131749579 : 2131749580, null);
         qd qdVar = alertDialog$Builder.a;
@@ -388,7 +396,7 @@ public abstract class gy7 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void t(Context context, int i, stb stbVar, c41 c41Var, String str, Boolean bool) {
+    public static void u(Context context, int i, stb stbVar, c41 c41Var, String str, Boolean bool) {
         byte b2;
         boolean z;
         String M0;
@@ -402,70 +410,70 @@ public abstract class gy7 {
                     c41Var.t(M0, stbVar).j();
                     break;
                 } else {
-                    s(context, stbVar, M0, bool);
+                    t(context, stbVar, M0, bool);
                     break;
                 }
             case "STARGIFT_ONCHAIN_OFFER_ALREADY_ACTIVE":
                 M0 = qf6.M0(2131749553, null);
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             case "STARGIFT_ONCHAIN_ITEM_NOT_FOUND":
             case "STARGIFT_ONCHAIN_NOT_FOR_SALE":
                 M0 = qf6.M0(f(bool, 2131749601, 2131749600, 2131749600), null);
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             case "STARGIFT_ONCHAIN_SALE_ACTIVE":
                 M0 = qf6.M0(f(bool, 2131749590, 2131749589, 2131749589), null);
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             case "STARGIFT_ONCHAIN_PRICE_INVALID":
                 tr trVar = ah7.s1(i).n4;
                 long f = trVar.q.f();
                 long f2 = trVar.r.f();
-                M0 = (f <= 0 || f2 <= f) ? qf6.M0(2131749592, null) : qf6.a0(null, null, 2131749591, l(f), l(f2));
+                M0 = (f <= 0 || f2 <= f) ? qf6.M0(2131749592, null) : qf6.a0(null, null, 2131749591, m(f), m(f2));
                 z = false;
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             case "STARGIFT_ONCHAIN_SALE_INACTIVE":
                 M0 = qf6.M0(f(bool, 2131749586, 2131749585, 2131749585), null);
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             case "WALLET_UNLOCK_FAILED":
             case "LOCAL_STORAGE_ERROR":
-                M0 = qf6.M0(2131742758, null);
+                M0 = qf6.M0(2131742757, null);
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             case "STARGIFT_ONCHAIN_SALE_DISABLED":
                 M0 = qf6.M0(f(bool, 2131749588, 2131749587, 2131749587), null);
                 z = false;
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             case "WALLET_SEND_UNCERTAIN":
                 M0 = qf6.M0(2131749581, null);
                 z = false;
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             case "WALLET_CREATING":
                 M0 = qf6.M0(2131749576, null);
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             case "WALLET_SEND_FAILED":
             case "WALLET_TRANSFER_SEND_FAILED":
@@ -473,34 +481,34 @@ public abstract class gy7 {
                 z = false;
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             case "TRANSACTION_CREATION_FAILED":
                 M0 = qf6.M0(2131749578, null);
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             case "PEER_INVALID":
                 M0 = qf6.M0(f(bool, 2131749603, 2131749602, 2131749602), null);
                 z = false;
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             case "WALLET_UNSUPPORTED_SEND_MODE":
                 M0 = qf6.M0(2131749577, null);
                 z = false;
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             case "STARGIFT_ONCHAIN_NOT_OWNER":
                 M0 = qf6.M0(f(bool, 2131749597, 2131749596, 2131749597), null);
                 z = false;
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             case "PASSCODE_FAILED":
             case "WALLET_SEND_CANCELLED":
@@ -510,20 +518,20 @@ public abstract class gy7 {
                 z = false;
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             case "STARGIFT_ONCHAIN_OFFER_NOT_ACTIVE":
                 M0 = qf6.M0(2131749595, null);
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             case "STARGIFT_ONCHAIN_SELF_PURCHASE":
                 M0 = qf6.M0(f(bool, 2131749584, 2131749583, 2131749583), null);
                 z = false;
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             case "WALLET_UNAVAILABLE":
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
@@ -540,7 +548,7 @@ public abstract class gy7 {
                 z = false;
                 if (!z) {
                 }
-                s(context, stbVar, M0, bool);
+                t(context, stbVar, M0, bool);
                 break;
             default:
                 if (c41Var == null) {
@@ -553,15 +561,15 @@ public abstract class gy7 {
         }
     }
 
-    public static void u(Context context, int i, stb stbVar, c41 c41Var, TLRPC.TL_error tL_error, Boolean bool) {
+    public static void v(Context context, int i, stb stbVar, c41 c41Var, TLRPC.TL_error tL_error, Boolean bool) {
         String str;
         if (tL_error == null || (str = tL_error.text) == null) {
             str = "NULL_ERROR";
         }
-        t(context, i, stbVar, c41Var, str, bool);
+        u(context, i, stbVar, c41Var, str, bool);
     }
 
-    public static void v(TL_stars.StarGift starGift, String str) {
+    public static void w(TL_stars.StarGift starGift, String str) {
         pl.e3(new sp7(starGift, str, (byte) 16));
     }
 
@@ -570,7 +578,7 @@ public abstract class gy7 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void w(Context context, int i, stb stbVar, c41 c41Var, Object obj, long j) {
+    public static void x(Context context, int i, stb stbVar, c41 c41Var, Object obj, long j) {
         String str;
         String str2;
         if (obj instanceof TLRPC.TL_error) {
@@ -579,36 +587,36 @@ public abstract class gy7 {
             if (!(obj instanceof String)) {
                 str = null;
                 if (str != null) {
-                    t(context, i, stbVar, c41Var, "NULL_ERROR", null);
+                    u(context, i, stbVar, c41Var, "NULL_ERROR", null);
                     return;
                 }
                 switch (str) {
                     case "USER_DISALLOWED_STARGIFTS":
-                        s(context, stbVar, qf6.a0(null, null, 2131749383, j != 0 ? vh3.r(i, j) : ""), null);
+                        t(context, stbVar, qf6.a0(null, null, 2131749383, j != 0 ? vh3.r(i, j) : ""), null);
                         break;
                     case "STARGIFT_NOT_FOUND":
                     case "STARGIFT_RESELL_NOT_ALLOWED":
                         if (c41Var == null) {
-                            s(context, stbVar, qf6.M0(2131749382, null), null);
+                            t(context, stbVar, qf6.M0(2131749382, null), null);
                             break;
                         } else {
                             zzb.x(null, 2131749382, c41Var, stbVar);
                             break;
                         }
                     case "STARGIFT_ONCHAIN_SALE_DISABLED":
-                        s(context, stbVar, qf6.M0(2131749384, null), null);
+                        t(context, stbVar, qf6.M0(2131749384, null), null);
                         break;
                     case "PEER_INVALID":
-                        s(context, stbVar, qf6.M0(2131749378, null), null);
+                        t(context, stbVar, qf6.M0(2131749378, null), null);
                         break;
                     case "STARGIFT_ONCHAIN_PRICE_CHANGED":
-                        s(context, stbVar, qf6.M0(2131749379, null), null);
+                        t(context, stbVar, qf6.M0(2131749379, null), null);
                         break;
                     case "STARGIFT_MESSAGE_INVALID":
-                        s(context, stbVar, qf6.M0(2131749380, null), null);
+                        t(context, stbVar, qf6.M0(2131749380, null), null);
                         break;
                     default:
-                        t(context, i, stbVar, c41Var, str, null);
+                        u(context, i, stbVar, c41Var, str, null);
                         break;
                 }
                 return;
@@ -620,7 +628,7 @@ public abstract class gy7 {
         }
     }
 
-    public static String x(long j) {
+    public static String y(long j) {
         double f = wj.j(j, xj.b).f();
         if (f <= 0.0d) {
             return null;
@@ -629,7 +637,7 @@ public abstract class gy7 {
         return bj0.f("USD", 2, (long) (f * 100.0d), false);
     }
 
-    public static boolean y(TL_stars.StarGift starGift) {
+    public static boolean z(TL_stars.StarGift starGift) {
         if (!(starGift instanceof TL_stars.TL_starGiftUnique)) {
             return false;
         }

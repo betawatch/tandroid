@@ -25,7 +25,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.web.BotWebViewContainer$BotWebViewProxy;
 import org.telegram.ui.web.BotWebViewContainer$WebViewProxy;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sv0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -282,7 +282,7 @@ public final /* synthetic */ class sv0 implements Runnable {
                     return;
                 } else if (tLObject instanceof TLRPC.TL_boolFalse) {
                     f51Var.f.b(false);
-                    zzb.x(null, 2131743518, c41.b0(f51Var), null);
+                    zzb.x(null, 2131743517, c41.b0(f51Var), null);
                     return;
                 } else {
                     if (f51Var.F != null) {

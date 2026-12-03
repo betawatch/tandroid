@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class alb {
     public final stb a;
@@ -30,7 +30,7 @@ public final class alb {
         if (sb.length() > 0) {
             if (z) {
                 sb.append(' ');
-                sb.append(qf6.M0(2131743982, null));
+                sb.append(qf6.M0(2131743981, null));
                 sb.append(' ');
             } else {
                 sb.append(", ");
@@ -145,10 +145,10 @@ public final class alb {
         ArrayList arrayList = this.c;
         arrayList.clear();
         if (wjVar != null && !wjVar.l()) {
-            arrayList.add(new zkb(new nqb(qf6.M0(2131743985, null), textPaint), new nqb(qf6.g(wjVar.g()), textPaint)));
+            arrayList.add(new zkb(new nqb(qf6.M0(2131743984, null), textPaint), new nqb(qf6.g(wjVar.g()), textPaint)));
         }
         if (suggestedPost3.schedule_date > 0) {
-            arrayList.add(new zkb(new nqb(qf6.M0(2131743984, null), textPaint), new nqb(qf6.g(qf6.x(suggestedPost3.schedule_date, true)), textPaint)));
+            arrayList.add(new zkb(new nqb(qf6.M0(2131743983, null), textPaint), new nqb(qf6.g(qf6.x(suggestedPost3.schedule_date, true)), textPaint)));
         }
         int size = arrayList.size();
         float f2 = 0.0f;
@@ -262,38 +262,38 @@ public final class alb {
             int i12 = i3 & 1;
             int i13 = (i9 != 0 ? 1 : i2) + (i10 != 0 ? 1 : i2) + (i11 != 0 ? 1 : i2) + (i12 != 0 ? 1 : i2);
             if (i12 != 0) {
-                b(sb, 2131743978, i13 == 1 ? 1 : i2);
+                b(sb, 2131743977, i13 == 1 ? 1 : i2);
                 i4 = 1;
             } else {
                 i4 = i2;
             }
             if (i10 != 0) {
                 i4++;
-                b(sb, 2131743976, i13 == i4 ? 1 : i2);
+                b(sb, 2131743975, i13 == i4 ? 1 : i2);
             }
             if (i9 != 0) {
                 i4++;
-                b(sb, 2131743977, i13 == i4 ? 1 : i2);
+                b(sb, 2131743976, i13 == i4 ? 1 : i2);
             }
             if (i11 != 0) {
-                b(sb, 2131743979, i13 == i4 + 1 ? 1 : i2);
+                b(sb, 2131743978, i13 == i4 + 1 ? 1 : i2);
             }
             if (u87Var.P3()) {
                 Object[] objArr = new Object[1];
                 objArr[i2] = sb;
-                spannableStringBuilder.append((CharSequence) qf6.a0(null, null, 2131743980, objArr));
+                spannableStringBuilder.append((CharSequence) qf6.a0(null, null, 2131743979, objArr));
             } else {
                 Object[] objArr2 = new Object[2];
                 objArr2[i2] = k;
                 objArr2[1] = sb;
-                spannableStringBuilder.append((CharSequence) qf6.a0(null, null, 2131743981, objArr2));
+                spannableStringBuilder.append((CharSequence) qf6.a0(null, null, 2131743980, objArr2));
             }
         } else if (u87Var.P3()) {
-            spannableStringBuilder.append((CharSequence) qf6.M0(2131743975, null));
+            spannableStringBuilder.append((CharSequence) qf6.M0(2131743974, null));
         } else {
             Object[] objArr3 = new Object[i];
             objArr3[i2] = k;
-            spannableStringBuilder.append((CharSequence) qf6.a0(null, null, 2131743983, objArr3));
+            spannableStringBuilder.append((CharSequence) qf6.a0(null, null, 2131743982, objArr3));
         }
         this.b = new StaticLayout(pl.S2(spannableStringBuilder), textPaint, max, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
         int i14 = i2;

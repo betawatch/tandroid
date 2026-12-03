@@ -16,7 +16,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class kx7 extends oy0 {
     public static final /* synthetic */ int u2 = 0;
@@ -279,12 +279,12 @@ public final class kx7 extends oy0 {
         String a0 = qf6.a0(null, null, i2, c.r(j, false));
         HashMap hashMap = gy7.a;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
-        String M0 = qf6.M0(2131742700, null);
+        String M0 = qf6.M0(2131742699, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
         qdVar.U = a0;
-        alertDialog$Builder.g(qf6.M0(2131742698, null), null);
-        alertDialog$Builder.j(qf6.M0(2131742546, null), new kf(context, i, stbVar, (byte) 11));
+        alertDialog$Builder.g(qf6.M0(2131742697, null), null);
+        alertDialog$Builder.j(qf6.M0(2131742545, null), new kf(context, i, stbVar, (byte) 11));
         alertDialog$Builder.o();
         return false;
     }
@@ -601,12 +601,12 @@ public final class kx7 extends oy0 {
         stb stbVar = this.H0;
         String a0 = qf6.a0(null, null, this.l2, c.r(j, false));
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
-        String M0 = qf6.M0(2131742700, null);
+        String M0 = qf6.M0(2131742699, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
         qdVar.U = a0;
-        alertDialog$Builder.g(qf6.M0(2131742698, null), null);
-        alertDialog$Builder.j(qf6.M0(2131742546, null), new kf(context, i, stbVar, (byte) 11));
+        alertDialog$Builder.g(qf6.M0(2131742697, null), null);
+        alertDialog$Builder.j(qf6.M0(2131742545, null), new kf(context, i, stbVar, (byte) 11));
         alertDialog$Builder.o();
     }
 

@@ -24,7 +24,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class l05 extends mz0 implements as7 {
     public static l05 o2;
@@ -108,10 +108,10 @@ public final class l05 extends mz0 implements as7 {
         }
         braVar.setActionBarMenuOnItemClick(new fp2(this, (byte) 19));
         ira a = braVar.C().a(2, R.drawable.outline_header_search);
-        a.setContentDescription(qf6.M0(2131745549, null));
+        a.setContentDescription(qf6.M0(2131745548, null));
         a.N();
         a.E0 = new p20(this, (byte) 11);
-        braVar.setSearchFieldHint(qf6.M0(2131745549, null));
+        braVar.setSearchFieldHint(qf6.M0(2131745548, null));
         dh0Var.j((FrameLayout) this.b, this.j1, braVar, stbVar);
         int i4 = this.s0;
         pl.x3(braVar, i4, 0, i4, 0);

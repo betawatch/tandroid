@@ -29,7 +29,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cr7 implements qic {
     public final /* synthetic */ byte a;
@@ -142,7 +142,7 @@ public final /* synthetic */ class cr7 implements qic {
                 }
                 break;
             case 1:
-                gy7.v((TL_stars.TL_starGiftUnique) this.c, qf6.a0(null, null, !((Boolean) obj).booleanValue() ? 2131749573 : ((Boolean) this.d).booleanValue() ? 2131749570 : 2131749571, (String) this.b));
+                gy7.w((TL_stars.TL_starGiftUnique) this.c, qf6.a0(null, null, !((Boolean) obj).booleanValue() ? 2131749573 : ((Boolean) this.d).booleanValue() ? 2131749570 : 2131749571, (String) this.b));
                 break;
             case 2:
                 xa8 xa8Var = (xa8) this.c;
@@ -188,7 +188,7 @@ public final /* synthetic */ class cr7 implements qic {
                 rbb rbbVar = (rbb) obj;
                 ob8 ob8Var2 = ib8Var2.x;
                 ob8Var2.M1.b(rbbVar.a, ob8Var2.v1, storyItem3);
-                a10.v(qf6.a0(null, null, 2131744372, rbbVar.b), new c41(ob8Var2.W0, x73Var2), R.raw.contact_check, 36);
+                a10.v(qf6.a0(null, null, 2131744371, rbbVar.b), new c41(ob8Var2.W0, x73Var2), R.raw.contact_check, 36);
                 break;
             case 5:
                 vx8 vx8Var = (vx8) this.c;
@@ -422,7 +422,7 @@ public final /* synthetic */ class cr7 implements qic {
                     if (TextUtils.isEmpty(str10) || !c.b(s0dVar.f, cVar.y())) {
                         s0dVar.h = false;
                         s0dVar.a0.setLoading(false);
-                        c41.b0(s0dVar).f0(TextUtils.isEmpty(str10) ? qf6.M0(2131742654, null) : "WALLET_CHANGED", false);
+                        c41.b0(s0dVar).f0(TextUtils.isEmpty(str10) ? qf6.M0(2131742653, null) : "WALLET_CHANGED", false);
                         break;
                     } else {
                         f65 f65Var = new f65(cVar, str10, s0dVar.e, null, new mv0(s0dVar, cVar, user2, str10));

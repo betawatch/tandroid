@@ -12,7 +12,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class an0 extends n7 {
     public final /* synthetic */ byte a;
@@ -119,7 +119,7 @@ public final class an0 extends n7 {
                     waVar2.g3.O(true);
                     jk5Var.a.f3.g1(0, 0);
                 }
-                jk5Var.y.d.setText(qf6.M0(TextUtils.isEmpty(jk5Var.r) ? 2131742460 : 2131742459, null));
+                jk5Var.y.d.setText(qf6.M0(TextUtils.isEmpty(jk5Var.r) ? 2131742459 : 2131742458, null));
                 break;
         }
     }
@@ -248,7 +248,7 @@ public final class an0 extends n7 {
                     sc5 sc5Var = (sc5) this.b;
                     pl.r(sc5Var);
                     pl.f3(sc5Var, 500L);
-                    jk5Var.y.d.setText(qf6.M0(TextUtils.isEmpty(obj4) ? 2131742460 : 2131742459, null));
+                    jk5Var.y.d.setText(qf6.M0(TextUtils.isEmpty(obj4) ? 2131742459 : 2131742458, null));
                 }
                 wa waVar2 = jk5Var.a;
                 if (waVar2 != null) {

@@ -16,7 +16,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class nda extends m8 {
     public boolean A;
@@ -96,9 +96,9 @@ public abstract class nda extends m8 {
                 int themedColor = u7aVar.getThemedColor(wtb.yj);
                 u7aVar.c = themedColor;
                 bf0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
-                u7aVar.b.setText(pl.U2(qf6.M0(2131745368, null)));
+                u7aVar.b.setText(pl.U2(qf6.M0(2131745367, null)));
                 s31 s31Var = new s31(aw1Var, context, true);
-                s31Var.e(qf6.M0(2131745367, null));
+                s31Var.e(qf6.M0(2131745366, null));
                 s31Var.b = kcaVar2;
                 u7aVar.setButton(s31Var);
                 u31 f = u31.f(kdaVar, u7aVar, 1500);

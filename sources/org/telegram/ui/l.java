@@ -4,7 +4,7 @@ import android.content.Context;
 import android.net.Uri;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class l extends pw0 {
     public final /* synthetic */ m U0;
@@ -30,9 +30,9 @@ public final class l extends pw0 {
             pw pwVar2 = mVar.r;
             String url = getWebView() != null ? getWebView().getUrl() : null;
             TextView textView = pwVar2.e;
-            pwVar2.d.setText(qf6.M0(2131742464, null));
+            pwVar2.d.setText(qf6.M0(2131742463, null));
             String r = pw0.r(url);
-            textView.setText(tx3.m(pl.U2((r == null || Uri.parse(r) == null || Uri.parse(r).getAuthority() == null) ? qf6.M0(2131742467, null) : qf6.a0(null, null, 2131742465, Uri.parse(r).getAuthority())), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            textView.setText(tx3.m(pl.U2((r == null || Uri.parse(r) == null || Uri.parse(r).getAuthority() == null) ? qf6.M0(2131742466, null) : qf6.a0(null, null, 2131742464, Uri.parse(r).getAuthority())), textView.getPaint().getFontMetricsInt(), false, null, 0));
             pwVar2.f.setText(str);
             pw pwVar3 = mVar.r;
             int i = wtb.Gl;

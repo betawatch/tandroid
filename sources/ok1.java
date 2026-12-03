@@ -23,7 +23,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ok1 {
     public boolean A;
@@ -694,7 +694,7 @@ public final class ok1 {
             }
         }
         if (this.u == null) {
-            nqb nqbVar = new nqb(qf6.M0(this.c > 0 ? 2131745032 : 2131745030, null), 14.0f, pl.o());
+            nqb nqbVar = new nqb(qf6.M0(this.c > 0 ? 2131745031 : 2131745029, null), 14.0f, pl.o());
             nqbVar.o = true;
             this.u = nqbVar;
         }

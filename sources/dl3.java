@@ -8,7 +8,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class dl3 implements tr5 {
     public final /* synthetic */ sl3 a;
@@ -62,11 +62,11 @@ public final class dl3 implements tr5 {
         Activity parentActivity2 = sl3Var.getParentActivity();
         stbVar2 = ((e) sl3Var).resourceProvider;
         s31 s31Var = new s31(stbVar2, parentActivity2, true);
-        s31Var.e(qf6.M0(2131743199, null));
+        s31Var.e(qf6.M0(2131743198, null));
         s31Var.b = new cf3(this, (byte) 8);
         l31Var.setButton(s31Var);
         l31Var.getButton().setVisibility(8);
-        vnVar.c(qf6.M0(z2 ? 2131742334 : 2131742336, null), true, true);
+        vnVar.c(qf6.M0(z2 ? 2131742333 : 2131742335, null), true, true);
         u31 b = c41.b0(sl3Var).b(l31Var, -1);
         sl3Var.k4 = b;
         b.s = false;

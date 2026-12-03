@@ -23,7 +23,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.StickersActivity;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class bn9 implements qic {
     public final /* synthetic */ byte a;
@@ -276,7 +276,7 @@ public final /* synthetic */ class bn9 implements qic {
                     hzcVar.a = r2;
                     hzcVar.Z(hzcVar.getParentActivity());
                     hzcVar.d0();
-                    hzcVar.h.setText(hzcVar.s != null ? qf6.V(null, null, 2131742727, Integer.valueOf(r2)) : qf6.V(null, null, 2131742725, Integer.valueOf(r2)));
+                    hzcVar.h.setText(hzcVar.s != null ? qf6.V(null, null, 2131742726, Integer.valueOf(r2)) : qf6.V(null, null, 2131742724, Integer.valueOf(r2)));
                     break;
                 }
                 break;

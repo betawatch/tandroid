@@ -24,7 +24,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.d;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class sp3 extends FrameLayout {
     public static TextPaint K0;
@@ -138,7 +138,7 @@ public final class sp3 extends FrameLayout {
         this.s0 = new um(this, 0L, 300L, k63Var);
         this.t0 = new Paint(1);
         this.v0 = new um(this, 0L, 260L, k63Var3);
-        String M02 = qf6.M0(2131744971, null);
+        String M02 = qf6.M0(2131744970, null);
         this.w0 = M02;
         this.z0 = true;
         this.C0 = new um(this, 0L, 380L, k63Var2);
@@ -170,7 +170,7 @@ public final class sp3 extends FrameLayout {
         unVar.w(pl.M(15.0f));
         unVar.x(pl.o());
         unVar.setCallback(this);
-        unVar.t(qf6.M0(2131744964, null), false, true);
+        unVar.t(qf6.M0(2131744963, null), false, true);
         un unVar2 = new un(false, false, false);
         this.x0 = unVar2;
         unVar2.n(0.33f, 260L, k63Var3);
@@ -843,7 +843,7 @@ public final class sp3 extends FrameLayout {
                                         jz4Var2.L = 0;
                                         int v02 = wtb.v0(wtb.G6, stbVar2);
                                         boolean y = DictationAsr.y();
-                                        jz4Var2.a(new k7(dp3Var.h, qf6.M0(2131744975, null), null, v02, y), 44, new ho3((byte) 1));
+                                        jz4Var2.a(new k7(dp3Var.h, qf6.M0(2131744974, null), null, v02, y), 44, new ho3((byte) 1));
                                         String[] M = DictationAsr.M();
                                         int length2 = M.length;
                                         int i4 = 0;

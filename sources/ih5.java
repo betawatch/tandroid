@@ -11,7 +11,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ih5 extends e implements as7 {
     public int E;
@@ -76,7 +76,7 @@ public final class ih5 extends e implements as7 {
         this.M = a;
         a.N();
         a.E0 = new p20(this, (byte) 12);
-        this.M.setSearchFieldHint(qf6.M0(2131745549, null));
+        this.M.setSearchFieldHint(qf6.M0(2131745548, null));
         this.e = new gh5(this, context);
         this.f = new hh5(this, context);
         FrameLayout frameLayout = new FrameLayout(context);

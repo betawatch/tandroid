@@ -18,7 +18,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class aab implements jic {
     public final /* synthetic */ byte a;
@@ -60,7 +60,7 @@ public final /* synthetic */ class aab implements jic {
                 }
                 arrayList.add(cec.k(mebVar.P1));
                 arrayList.add(cec.C(1, null));
-                cec i2 = cec.i(2, qf6.M0(2131744275, null));
+                cec i2 = cec.i(2, qf6.M0(2131744274, null));
                 i2.M(mebVar.d2);
                 arrayList.add(i2);
                 if (mebVar.d2) {
@@ -142,7 +142,7 @@ public final /* synthetic */ class aab implements jic {
                 if (str2 == null) {
                     if (!p9cVar.I) {
                         if (!p9cVar.K1) {
-                            zzb.x(null, bool.booleanValue() ? 2131743586 : 2131743585, new c41((FrameLayout) p9cVar.b, p9cVar.H0), null);
+                            zzb.x(null, bool.booleanValue() ? 2131743585 : 2131743584, new c41((FrameLayout) p9cVar.b, p9cVar.H0), null);
                             k9c k9cVar = p9cVar.s1.e;
                             String str3 = p9cVar.r1;
                             p9cVar.q1 = str3;
@@ -151,7 +151,7 @@ public final /* synthetic */ class aab implements jic {
                             break;
                         } else {
                             p9cVar.dismiss();
-                            es7.e().k(es7.S4, 1, qf6.M0(bool.booleanValue() ? 2131743586 : 2131743585, null));
+                            es7.e().k(es7.S4, 1, qf6.M0(bool.booleanValue() ? 2131743585 : 2131743584, null));
                             break;
                         }
                     }

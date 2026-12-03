@@ -9,7 +9,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class b15 extends bec {
     public static final /* synthetic */ int b = 0;
@@ -61,7 +61,7 @@ public final class b15 extends bec {
             z05Var.e(null);
             z05Var.g(null);
             textView2.setText(qf6.G(d, "Gift2Months", new Object[0]));
-            textView.setText(qf6.M0(2131743867, null));
+            textView.setText(qf6.M0(2131743866, null));
             textView2.setVisibility(0);
             textView.setVisibility(0);
             bf0Var.setTranslationY(-pl.M(8.0f));

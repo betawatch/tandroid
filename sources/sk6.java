@@ -16,7 +16,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sk6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -59,10 +59,10 @@ public final /* synthetic */ class sk6 implements Runnable {
                 es7.e().k(es7.m5, new Object[0]);
                 return;
             case 6:
-                c41.Y().N(qf6.M0(2131745574, null), qf6.M0(2131751062, null)).j();
+                c41.Y().N(qf6.M0(2131745573, null), qf6.M0(2131751062, null)).j();
                 return;
             case 7:
-                c41.Y().N(qf6.M0(2131745574, null), qf6.M0(2131751062, null)).j();
+                c41.Y().N(qf6.M0(2131745573, null), qf6.M0(2131751062, null)).j();
                 return;
             case 8:
                 es7.e().k(es7.g4, new Object[0]);
@@ -95,7 +95,7 @@ public final /* synthetic */ class sk6 implements Runnable {
             case 16:
                 throw null;
             case 17:
-                c41.Y().N(qf6.M0(2131745574, null), qf6.M0(2131751062, null)).j();
+                c41.Y().N(qf6.M0(2131745573, null), qf6.M0(2131751062, null)).j();
                 return;
             case 18:
                 l05.a1(false, null);
@@ -169,8 +169,8 @@ public final /* synthetic */ class sk6 implements Runnable {
                 dr5.z().e(new sc((byte) 10));
                 mka.a = true;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(Q.getParentActivity());
-                alertDialog$Builder.a.S = qf6.M0(2131745551, null);
-                alertDialog$Builder.a.T = qf6.M0(2131745550, null);
+                alertDialog$Builder.a.S = qf6.M0(2131745550, null);
+                alertDialog$Builder.a.T = qf6.M0(2131745549, null);
                 alertDialog$Builder.j(qf6.M0(2131751312, null), new dx9((byte) 26));
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.setCanceledOnTouchOutside(false);

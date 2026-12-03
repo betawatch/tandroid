@@ -9,13 +9,14 @@ import android.util.Property;
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class yh3 extends FrameLayout {
     public int a;
@@ -151,7 +152,7 @@ public final class yh3 extends FrameLayout {
             if (zh3Var != null) {
                 mc9 mc9Var = zh3Var.d;
                 if (mc9Var != null) {
-                    mc9Var.setPadding(0, measuredHeight, 0, 0);
+                    zh3VarArr[i3].d.setPadding(0, measuredHeight - ((ViewGroup.MarginLayoutParams) mc9Var.getLayoutParams()).topMargin, 0, 0);
                 }
                 s1a s1aVar = zh3VarArr[i3].e;
                 if (s1aVar != null) {
@@ -159,6 +160,9 @@ public final class yh3 extends FrameLayout {
                 }
             }
         }
+        sl3 sl3Var = ai3Var.a;
+        sl3Var.q4 = measuredHeight;
+        sl3Var.c3(true);
         this.h = false;
         int childCount = getChildCount();
         for (int i4 = 0; i4 < childCount; i4++) {

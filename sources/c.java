@@ -28,7 +28,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class c implements jic {
     public final /* synthetic */ byte a;
@@ -352,7 +352,7 @@ public final /* synthetic */ class c implements jic {
                     arrayList.add(cec.q(43, 4));
                 }
                 if (!vg7Var.f && !vg7Var.e) {
-                    cec c = cec.c(h32Var.g0, R.drawable.arrow_more, qf6.M0(2131745052, null));
+                    cec c = cec.c(h32Var.g0, R.drawable.arrow_more, qf6.M0(2131745051, null));
                     c.r = z5;
                     arrayList.add(c);
                 }
@@ -377,7 +377,7 @@ public final /* synthetic */ class c implements jic {
                     arrayList.add(cec.q(23, 4));
                 }
                 if (h32Var.o0) {
-                    cec c2 = cec.c(z2 ? 1 : 0, R.drawable.arrow_more, qf6.M0(2131745052, null));
+                    cec c2 = cec.c(z2 ? 1 : 0, R.drawable.arrow_more, qf6.M0(2131745051, null));
                     c2.r = true;
                     arrayList.add(c2);
                 }
@@ -457,7 +457,7 @@ public final /* synthetic */ class c implements jic {
                     arrayList.add(cec.q(23, 4));
                 }
                 if (h32Var.o0) {
-                    cec c3 = cec.c(z2 ? 1 : 0, R.drawable.arrow_more, qf6.M0(2131745052, null));
+                    cec c3 = cec.c(z2 ? 1 : 0, R.drawable.arrow_more, qf6.M0(2131745051, null));
                     c3.r = true;
                     arrayList.add(c3);
                 }
@@ -483,7 +483,7 @@ public final /* synthetic */ class c implements jic {
                     arrayList.add(cec.q(33, 4));
                 }
                 if (h32Var.s0) {
-                    cec c4 = cec.c(h32Var.f0, R.drawable.arrow_more, qf6.M0(2131745052, null));
+                    cec c4 = cec.c(h32Var.f0, R.drawable.arrow_more, qf6.M0(2131745051, null));
                     c4.r = true;
                     arrayList.add(c4);
                 }
@@ -833,7 +833,7 @@ public final /* synthetic */ class c implements jic {
                                 i4 = 1;
                             }
                             if (!arrayList8.isEmpty()) {
-                                arrayList6.add(cec.t(qf6.M0(2131742454, null), qf6.M0(2131742458, null), new k1(fbVar, (byte) 5)));
+                                arrayList6.add(cec.t(qf6.M0(2131742453, null), qf6.M0(2131742457, null), new k1(fbVar, (byte) 5)));
                                 int i13 = 0;
                                 while (i13 < arrayList8.size()) {
                                     final String str5 = (String) arrayList8.get(i13);
@@ -880,7 +880,7 @@ public final /* synthetic */ class c implements jic {
                             if (dbVar != null) {
                                 ArrayList arrayList9 = dbVar.a;
                                 if (!arrayList9.isEmpty()) {
-                                    arrayList6.add(cec.s(qf6.M0(2131742455, null)));
+                                    arrayList6.add(cec.s(qf6.M0(2131742454, null)));
                                     while (b4 < arrayList9.size()) {
                                         u87 u87Var = (u87) arrayList9.get(b4);
                                         if (!TextUtils.isEmpty(fb.a(u87Var))) {
@@ -1558,7 +1558,7 @@ public final /* synthetic */ class c implements jic {
                     arrayList15.add(L5);
                 }
                 if (yt0Var.h) {
-                    arrayList15.add(cec.e(-1, qf6.M0(2131745764, null)));
+                    arrayList15.add(cec.e(-1, qf6.M0(2131745763, null)));
                     break;
                 } else if (!yt0Var.f) {
                     for (int i19 = 0; i19 < 3; i19++) {

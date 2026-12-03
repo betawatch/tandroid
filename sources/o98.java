@@ -54,7 +54,7 @@ import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnection;
 import org.webrtc.RtpSender;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class o98 implements NativeLifecycleLock.NativeCallable, nj7, ml3, of9, b62, nd, lx9, bdc, cib, jr5, ftc, gj7, e11, OnSuccessListener {
     public final /* synthetic */ byte a;
@@ -603,7 +603,7 @@ public final /* synthetic */ class o98 implements NativeLifecycleLock.NativeCall
             LinearLayout i3 = ep9.i(context, 1);
             a3dVar.addView(i3, sye.e(-1, -1, es7.D1));
             TextView b = t6f.b(context, 20.0f, wtb.j5, true, resourceProvider);
-            ep9.p(b, 17, null, 2131742489);
+            ep9.p(b, 17, null, 2131742488);
             i3.addView(b, sye.s(-1, -2, 49, 32.0f, 24.0f, 32.0f, 9.66f));
             LinearLayout linearLayout = new LinearLayout(context);
             linearLayout.setOrientation(0);
@@ -623,7 +623,7 @@ public final /* synthetic */ class o98 implements NativeLifecycleLock.NativeCall
             }
             i3.addView(linearLayout, sye.t(-2, -2, 49, 32, 12, 32, 12));
             b61 i5 = zzb.i(24, resourceProvider, context, true);
-            i5.setText(qf6.M0(2131742488, null));
+            i5.setText(qf6.M0(2131742487, null));
             i3.addView(i5, sye.t(-1, 48, 7, 12, 12, 12, 8));
             int i6 = wtb.a7;
             g.p0(i6);

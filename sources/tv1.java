@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class tv1 extends n7 {
     public float a;
@@ -71,7 +71,7 @@ public final class tv1 extends n7 {
             cw1Var.C3 = false;
             cw1Var.k0.P("", true);
         }
-        cw1Var.k0.setSearchFieldHint(qf6.M0(cw1Var.i8() ? 2131745581 : 2131745549, null));
+        cw1Var.k0.setSearchFieldHint(qf6.M0(cw1Var.i8() ? 2131745580 : 2131745548, null));
         cw1Var.h3.setVisibility(0);
         ImageView imageView2 = cw1Var.i3;
         if (imageView2 != null) {
@@ -109,7 +109,7 @@ public final class tv1 extends n7 {
         cw1Var.D3 = null;
         cw1Var.E3 = null;
         cw1Var.J3 = null;
-        cw1Var.k0.setSearchFieldHint(qf6.M0(cw1Var.i8() ? 2131745581 : 2131745549, null));
+        cw1Var.k0.setSearchFieldHint(qf6.M0(cw1Var.i8() ? 2131745580 : 2131745548, null));
         cw1Var.k0.setSearchFieldCaption(null);
         cw1Var.zd.a(false, true);
         cw1Var.Ad.a(false, true);
@@ -378,7 +378,7 @@ public final class tv1 extends n7 {
         cw1Var.c6();
         if (cw1Var.C3) {
             cw1Var.X1.getAdapter().U("@" + editTextBoldCursor.getText().toString(), 0, cw1Var.M6, true, true);
-        } else if (cw1Var.D3 == null && cw1Var.E3 == null && cw1Var.i3 != null && TextUtils.equals(editTextBoldCursor.getText(), qf6.M0(2131745479, null))) {
+        } else if (cw1Var.D3 == null && cw1Var.E3 == null && cw1Var.i3 != null && TextUtils.equals(editTextBoldCursor.getText(), qf6.M0(2131745478, null))) {
             cw1Var.i3.callOnClick();
         }
         if (cw1Var.J3 != null) {

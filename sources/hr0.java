@@ -20,7 +20,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hr0 implements qic {
     public final /* synthetic */ byte a;
@@ -141,7 +141,7 @@ public final /* synthetic */ class hr0 implements qic {
                 xecVar.getClass();
                 if (LaunchActivity.E1) {
                     if (arrayList2 == null || arrayList2.size() == 0) {
-                        zzb.x(null, 2131743518, new c41(n21.a(xecVar.getContext()), null), null);
+                        zzb.x(null, 2131743517, new c41(n21.a(xecVar.getContext()), null), null);
                     } else {
                         LinearLayout linearLayout = new LinearLayout(xecVar.getContext());
                         linearLayout.setOrientation(1);
@@ -168,7 +168,7 @@ public final /* synthetic */ class hr0 implements qic {
                         textView2.setTextSize(1, 14.0f);
                         textView2.setGravity(17);
                         if (arrayList2.size() == 1) {
-                            textView2.setText(qf6.a0(null, null, 2131743544, xec.a((uec) arrayList2.get(0))));
+                            textView2.setText(qf6.a0(null, null, 2131743543, xec.a((uec) arrayList2.get(0))));
                         } else {
                             String str = "\n";
                             for (int i11 = 0; i11 < Math.min(arrayList2.size(), 10); i11++) {
@@ -177,7 +177,7 @@ public final /* synthetic */ class hr0 implements qic {
                                 l.append("\n");
                                 str = l.toString();
                             }
-                            textView2.setText(qf6.a0(null, null, 2131743545, str));
+                            textView2.setText(qf6.a0(null, null, 2131743544, str));
                         }
                         uub.X(textView2, wtb.j5, null);
                         linearLayout.addView(textView2, sye.k(40.0f, 9.0f, 40.0f, 0.0f, -1, -2));
@@ -193,7 +193,7 @@ public final /* synthetic */ class hr0 implements qic {
                         textView3.setTypeface(pl.o());
                         textView3.setTextSize(1, 14.0f);
                         textView3.setGravity(17);
-                        op8.x(textView3, i12, null, null, 2131743540);
+                        op8.x(textView3, i12, null, null, 2131743539);
                         frameLayout.addView(textView3, sye.e(-1, -1, es7.D1));
                         linearLayout.addView(frameLayout, sye.k(14.0f, 19.0f, 14.0f, 0.0f, -1, -2));
                         b61 b61Var = new b61(null, xecVar.getContext(), true);

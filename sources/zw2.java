@@ -25,7 +25,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class zw2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -349,10 +349,10 @@ public final /* synthetic */ class zw2 implements Runnable {
                 boolean i1 = wtb.i1();
                 qqb qqbVar = af3Var.e;
                 if (i1) {
-                    qqbVar.p(qf6.M0(2131745179, null), l79Var, true);
+                    qqbVar.p(qf6.M0(2131745178, null), l79Var, true);
                     qqbVar.x += 2;
                 } else {
-                    qqbVar.p(qf6.M0(2131745180, null), l79Var, true);
+                    qqbVar.p(qf6.M0(2131745179, null), l79Var, true);
                     qqbVar.x += 2;
                 }
                 wtb.K1(eVar);

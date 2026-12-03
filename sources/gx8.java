@@ -37,7 +37,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class gx8 extends lc9 {
     public final Context c;
@@ -112,7 +112,7 @@ public final class gx8 extends lc9 {
                         spannableStringBuilder.append((CharSequence) ", ");
                     }
                 }
-                String M0 = qf6.M0(2131743307, null);
+                String M0 = qf6.M0(2131743306, null);
                 SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(M0);
                 int indexOf = M0.indexOf("%1$s");
                 if (indexOf >= 0) {
@@ -323,13 +323,13 @@ public final class gx8 extends lc9 {
                 } else if (i == profileActivity.w4) {
                     hj5Var.setText(qf6.L0(2131752341));
                 } else if (i == profileActivity.f3) {
-                    hj5Var.setText(qf6.L0(2131745696));
+                    hj5Var.setText(qf6.L0(2131745695));
                 } else if (i == profileActivity.T2) {
                     hj5Var.setText(qf6.L0(2131754705));
                 } else if (i == profileActivity.q3) {
-                    hj5Var.setText(qf6.L0(2131745192));
+                    hj5Var.setText(qf6.L0(2131745191));
                 } else if (i == profileActivity.v3) {
-                    hj5Var.setText(qf6.L0(2131745199));
+                    hj5Var.setText(qf6.L0(2131745198));
                 } else if (i == profileActivity.q4) {
                     hj5Var.setText(qf6.L0(2131752981));
                 }
@@ -421,7 +421,7 @@ public final class gx8 extends lc9 {
                                             }
                                         }
                                     }
-                                    String L04 = qf6.L0(2131743313);
+                                    String L04 = qf6.L0(2131743312);
                                     if (str5 == null) {
                                         String concat = "@".concat(str5);
                                         if (tL_username == null || tL_username.editable) {
@@ -454,7 +454,7 @@ public final class gx8 extends lc9 {
                             }
                             if (TextUtils.isEmpty(str5)) {
                             }
-                            String L042 = qf6.L0(2131743313);
+                            String L042 = qf6.L0(2131743312);
                             if (str5 == null) {
                             }
                             z = !profileActivity.s1;
@@ -516,16 +516,16 @@ public final class gx8 extends lc9 {
                     } else if (i == profileActivity.U2) {
                         i3 = ((e) profileActivity).currentAccount;
                         TLRPC.User f = ygc.h(i3).f();
-                        arbVar.c((f == null || (str2 = f.phone) == null || str2.length() == 0) ? qf6.L0(2131747546) : zzb.k(new StringBuilder("+"), f.phone, fc8.g()), qf6.L0(2131743897), true);
+                        arbVar.c((f == null || (str2 = f.phone) == null || str2.length() == 0) ? qf6.L0(2131747546) : zzb.k(new StringBuilder("+"), f.phone, fc8.g()), qf6.L0(2131743896), true);
                         arbVar.setContentDescriptionValueFirst(false);
                     } else if (i == profileActivity.W2) {
                         i2 = ((e) profileActivity).currentAccount;
                         TLRPC.User f2 = ygc.h(i2).f();
-                        String L05 = qf6.L0(2131743313);
+                        String L05 = qf6.L0(2131743312);
                         if (f2 == null || f2.usernames.size() <= 0) {
                             String p = mhc.p(f2);
                             if (f2 == null || TextUtils.isEmpty(p)) {
-                                L0 = qf6.L0(2131743300);
+                                L0 = qf6.L0(2131743299);
                                 charSequence = L05;
                             } else {
                                 L0 = a10.i("@", p);
@@ -548,7 +548,7 @@ public final class gx8 extends lc9 {
                             if (str == null) {
                                 str = f2.username;
                             }
-                            L0 = (str == null || TextUtils.isEmpty(str)) ? qf6.L0(2131743300) : "@".concat(str);
+                            L0 = (str == null || TextUtils.isEmpty(str)) ? qf6.L0(2131743299) : "@".concat(str);
                             charSequence = E(str, f2.usernames, L05);
                         }
                         arbVar.c(L0, charSequence, true);
@@ -592,7 +592,7 @@ public final class gx8 extends lc9 {
                     if (user == null) {
                         user = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.w2.id));
                     }
-                    t1Var.f(profileActivity.w2.about, qf6.L0(2131743404), profileActivity.s2 || !(user == null || !user.premium || profileActivity.w2.about == null));
+                    t1Var.f(profileActivity.w2.about, qf6.L0(2131743403), profileActivity.s2 || !(user == null || !user.premium || profileActivity.w2.about == null));
                     break;
                 } else if (i == profileActivity.L3) {
                     String str15 = profileActivity.v2.about;
@@ -605,11 +605,11 @@ public final class gx8 extends lc9 {
                     TLRPC.UserFull userFull = profileActivity.w2;
                     if (userFull == null || !TextUtils.isEmpty(userFull.about)) {
                         TLRPC.UserFull userFull2 = profileActivity.w2;
-                        t1Var.f(userFull2 == null ? qf6.L0(2131748522) : userFull2.about, qf6.L0(2131743404), profileActivity.getUserConfig().p());
+                        t1Var.f(userFull2 == null ? qf6.L0(2131748522) : userFull2.about, qf6.L0(2131743403), profileActivity.getUserConfig().p());
                         TLRPC.UserFull userFull3 = profileActivity.w2;
                         profileActivity.A2 = userFull3 != null ? userFull3.about : null;
                     } else {
-                        t1Var.f(qf6.L0(2131743404), qf6.L0(2131743403), false);
+                        t1Var.f(qf6.L0(2131743403), qf6.L0(2131743402), false);
                         profileActivity.A2 = null;
                     }
                     t1Var.setMoreButtonDisabled(true);
@@ -626,9 +626,9 @@ public final class gx8 extends lc9 {
                 qqbVar.setTag(Integer.valueOf(i24));
                 if (i == profileActivity.t4) {
                     int i25 = profileActivity.getMessagesController().a1(Integer.valueOf(vh3.h(profileActivity.i1))).ttl;
-                    qqbVar.q(qf6.L0(2131748330), i25 == 0 ? qf6.L0(2131745074) : qf6.c0(i25), false, false);
+                    qqbVar.q(qf6.L0(2131748330), i25 == 0 ? qf6.L0(2131745073) : qf6.c0(i25), false, false);
                 } else if (i == profileActivity.O4) {
-                    qqbVar.k(qf6.L0(2131743550), false);
+                    qqbVar.k(qf6.L0(2131743549), false);
                     qqbVar.g(-1, wtb.p7);
                 } else if (i == profileActivity.u4) {
                     wp5 wp5Var = new wp5();
@@ -668,7 +668,7 @@ public final class gx8 extends lc9 {
                     }
                 } else if (i == profileActivity.B4) {
                     if (profileActivity.v2 != null) {
-                        qqbVar.s(qf6.L0(2131744073), String.format("%d", Integer.valueOf(profileActivity.v2.requests_pending)), R.drawable.msg_requests, i != profileActivity.K4 - 1);
+                        qqbVar.s(qf6.L0(2131744072), String.format("%d", Integer.valueOf(profileActivity.v2.requests_pending)), R.drawable.msg_requests, i != profileActivity.K4 - 1);
                     }
                 } else if (i == profileActivity.C4) {
                     if (profileActivity.v2 != null) {
@@ -745,7 +745,7 @@ public final class gx8 extends lc9 {
                     int i28 = i + 1;
                     qqbVar.o(R.drawable.msg_contact_add, qf6.L0(2131754394), profileActivity.K4 == -1 || (i28 >= profileActivity.x4 && i28 < profileActivity.y4));
                 } else if (i == profileActivity.V3) {
-                    qqbVar.k(qf6.L0(2131745312), true);
+                    qqbVar.k(qf6.L0(2131745311), true);
                 } else if (i == profileActivity.a4) {
                     qqbVar.o(R.drawable.msg_contact_add, qf6.L0(2131754370), false);
                     qqbVar.g(i23, i24);
@@ -779,13 +779,13 @@ public final class gx8 extends lc9 {
                 } else if (i == profileActivity.l3) {
                     qqbVar.o(R.drawable.msg2_folder, qf6.L0(2131750648), true);
                 } else if (i == profileActivity.n3) {
-                    qqbVar.o(R.drawable.msg2_sticker, qf6.L0(2131744498), true);
+                    qqbVar.o(R.drawable.msg2_sticker, qf6.L0(2131744497), true);
                 } else if (i == profileActivity.m3) {
                     qqbVar.o(R.drawable.msg2_battery, qf6.L0(2131746782), true);
                 } else if (i == profileActivity.r3) {
                     qqbVar.o(R.drawable.msg2_ask_question, qf6.L0(2131753971), true);
                 } else if (i == profileActivity.s3) {
-                    qqbVar.o(R.drawable.msg2_help, qf6.L0(2131743879), true);
+                    qqbVar.o(R.drawable.msg2_help, qf6.L0(2131743878), true);
                 } else if (i == profileActivity.t3) {
                     qqbVar.o(R.drawable.msg2_policy, qf6.L0(2131746499), false);
                 } else if (i == profileActivity.w3) {
@@ -801,7 +801,7 @@ public final class gx8 extends lc9 {
                 } else if (i == profileActivity.P2) {
                     profileActivity.W.L(86);
                     profileActivity.W.H();
-                    qqbVar.p(qf6.L0(2131745229), profileActivity.W, false);
+                    qqbVar.p(qf6.L0(2131745228), profileActivity.W, false);
                     qqbVar.g(wtb.v6, wtb.u6);
                     qqbVar.getImageView().setPadding(0, 0, 0, pl.M(8.0f));
                     qqbVar.setImageLeft(12);
@@ -812,7 +812,7 @@ public final class gx8 extends lc9 {
                 } else if (i == profileActivity.d4) {
                     qqbVar.o(R.drawable.msg_groups_create, qf6.L0(2131754365), false);
                 } else if (i == profileActivity.f4) {
-                    qqbVar.p(qf6.L0(2131743868), new dm(pl.M(24.0f), pl.M(24.0f), hq8.d().f), true);
+                    qqbVar.p(qf6.L0(2131743867), new dm(pl.M(24.0f), pl.M(24.0f), hq8.d().f), true);
                     qqbVar.setImageLeft(23);
                 } else if (i == profileActivity.g4) {
                     i12 = ((e) profileActivity).currentAccount;
@@ -843,10 +843,10 @@ public final class gx8 extends lc9 {
                     qqbVar.s(L08, charSequence3, R.drawable.settings_gram_24, true);
                     qqbVar.setImageLeft(23);
                 } else if (i == profileActivity.i4) {
-                    qqbVar.o(R.drawable.menu_shop, qf6.L0(2131743889), true);
+                    qqbVar.o(R.drawable.menu_shop, qf6.L0(2131743888), true);
                     qqbVar.setImageLeft(23);
                 } else if (i == profileActivity.j4) {
-                    qqbVar.o(R.drawable.menu_gift, qf6.L0(2131745352), false);
+                    qqbVar.o(R.drawable.menu_gift, qf6.L0(2131745351), false);
                     qqbVar.setImageLeft(23);
                 } else {
                     i5 = profileActivity.botPermissionLocation;
@@ -910,11 +910,11 @@ public final class gx8 extends lc9 {
                             z5 = true;
                         } else {
                             if (currentTime < 3600) {
-                                str11 = qf6.Y(2131742407, "WillUnmuteIn", qf6.G(currentTime / 60, "Minutes", new Object[0]));
+                                str11 = qf6.Y(2131742406, "WillUnmuteIn", qf6.G(currentTime / 60, "Minutes", new Object[0]));
                             } else if (currentTime < 86400) {
-                                str11 = qf6.Y(2131742407, "WillUnmuteIn", qf6.G((int) Math.ceil((currentTime / 60.0f) / 60.0f), "Hours", new Object[0]));
+                                str11 = qf6.Y(2131742406, "WillUnmuteIn", qf6.G((int) Math.ceil((currentTime / 60.0f) / 60.0f), "Hours", new Object[0]));
                             } else if (currentTime < 31536000) {
-                                str11 = qf6.Y(2131742407, "WillUnmuteIn", qf6.G((int) Math.ceil(((currentTime / 60.0f) / 60.0f) / 24.0f), "Days", new Object[0]));
+                                str11 = qf6.Y(2131742406, "WillUnmuteIn", qf6.G((int) Math.ceil(((currentTime / 60.0f) / 60.0f) / 24.0f), "Days", new Object[0]));
                             }
                             z5 = false;
                         }

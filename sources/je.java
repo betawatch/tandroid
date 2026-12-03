@@ -18,7 +18,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class je implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -134,7 +134,7 @@ public final /* synthetic */ class je implements View.OnClickListener {
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
                 qdVar.U = qf6.M0(2131748542, null);
-                alertDialog$Builder.j(qf6.M0(2131745736, null), new nn(obj5, obj2, obj, this.b, (byte) 3));
+                alertDialog$Builder.j(qf6.M0(2131745735, null), new nn(obj5, obj2, obj, this.b, (byte) 3));
                 alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                 alertDialog$Builder.c(-1);
                 alertDialog$Builder.o();
@@ -162,9 +162,9 @@ public final /* synthetic */ class je implements View.OnClickListener {
                 Context context = (Context) obj;
                 dy5 I = dy5.I(((mp7[]) obj5)[0].c, stbVar2, (ImageView) obj3);
                 if (!TextUtils.isEmpty(wallettransactionArr[0].tx_hash)) {
-                    I.b(R.drawable.msg_search, qf6.M0(2131742505, null), new jhc(context, i, wallettransactionArr, b2), false);
+                    I.b(R.drawable.msg_search, qf6.M0(2131742504, null), new jhc(context, i, wallettransactionArr, b2), false);
                 }
-                I.b(R.drawable.wallet_help, qf6.M0(2131742503, null), new ff0(context, stbVar2, b2), false);
+                I.b(R.drawable.wallet_help, qf6.M0(2131742502, null), new ff0(context, stbVar2, b2), false);
                 I.d0(0.0f, -pl.M(48.0f));
                 I.c0();
                 break;

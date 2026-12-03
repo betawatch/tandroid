@@ -31,7 +31,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public abstract class tw4 extends FrameLayout implements as7 {
     public static final cs6 m0 = new cs6();
@@ -293,7 +293,7 @@ public abstract class tw4 extends FrameLayout implements as7 {
         t8bVar.d.setTextSize(1, 16.0f);
         uub.X(t8bVar.d, wtb.y6, x73Var);
         t8bVar.d.setTypeface(null);
-        t8bVar.d.setText(qf6.M0(2131745473, null));
+        t8bVar.d.setText(qf6.M0(2131745472, null));
         this.w = new o16(this, false, new xl3(this, (byte) 10));
         frameLayout.addView(t8bVar, sye.e(-1, -1, es7.D1));
         mc9Var.setEmptyView(t8bVar);
@@ -302,7 +302,7 @@ public abstract class tw4 extends FrameLayout implements as7 {
         a.I = new an0(this);
         this.H = a;
         a.setVisibility(8);
-        a.setSearchFieldHint(qf6.M0(2131745474, null));
+        a.setSearchFieldHint(qf6.M0(2131745473, null));
         final byte b5 = 1;
         mc9Var.setOnItemClickListener(new ac9(this) { // from class: iw4
             public final /* synthetic */ tw4 b;
@@ -456,7 +456,7 @@ public abstract class tw4 extends FrameLayout implements as7 {
             no2Var.r = f3;
             no2Var.s = M;
             spannableStringBuilder.setSpan(no2Var, 0, 1, 33);
-            spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qf6.M0(2131744420, null));
+            spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qf6.M0(2131744419, null));
             b61Var2.i(spannableStringBuilder, false, true);
             linearLayout.addView(b61Var2, sye.k(0.0f, 0.0f, 0.0f, 0.0f, -1, 48));
             b61Var2.setOnClickListener(new View.OnClickListener(this) { // from class: gw4
@@ -572,7 +572,7 @@ public abstract class tw4 extends FrameLayout implements as7 {
         cs6 cs6Var4 = m0;
         TextView textView2 = this.E;
         if (cs6Var3 == cs6Var4) {
-            textView2.setText(qf6.M0(2131744317, null));
+            textView2.setText(qf6.M0(2131744316, null));
         } else {
             textView2.setText(cs6Var3.c);
         }
@@ -734,7 +734,7 @@ public abstract class tw4 extends FrameLayout implements as7 {
         if (cs6Var2 == cs6Var3) {
             textView.setText(qf6.M0(2131752195, null));
         } else if (cs6Var2 == m0) {
-            textView.setText(qf6.M0(2131744317, null));
+            textView.setText(qf6.M0(2131744316, null));
         } else {
             textView.setText(cs6Var2.c);
         }

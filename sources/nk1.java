@@ -10,7 +10,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class nk1 {
     public final md2 a;
@@ -61,7 +61,7 @@ public final class nk1 {
         }
         this.d.setTextSize(pl.M(11.0f));
         boolean p = ygc.h(md2Var.d6).p();
-        this.e = qf6.M0(p ? 2131748073 : 2131743493, null);
+        this.e = qf6.M0(p ? 2131748073 : 2131743492, null);
         this.i.setStyle(Paint.Style.STROKE);
         this.g = true;
         this.h = p ? null : md2Var.getContext().getResources().getDrawable(R.drawable.mini_switch_lock).mutate();

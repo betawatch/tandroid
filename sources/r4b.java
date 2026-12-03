@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class r4b extends mz0 implements as7 {
     public final ii2 O1;
@@ -65,7 +65,7 @@ public final class r4b extends mz0 implements as7 {
                         owaVar.show();
                         break;
                     default:
-                        l11.u(r4bVar.getContext(), qf6.M0(2131744607, null));
+                        l11.u(r4bVar.getContext(), qf6.M0(2131744606, null));
                         break;
                 }
             }
@@ -82,7 +82,7 @@ public final class r4b extends mz0 implements as7 {
         oa6Var2.setTextSize(1, 12.0f);
         uub.X(oa6Var2, wtb.B6, stbVar);
         uub.G(oa6Var2, wtb.Xc, stbVar);
-        oa6Var2.setText(pl.P2(qf6.M0(2131744608, null), -1, 0, new Runnable(this) { // from class: q4b
+        oa6Var2.setText(pl.P2(qf6.M0(2131744607, null), -1, 0, new Runnable(this) { // from class: q4b
             public final /* synthetic */ r4b b;
 
             {
@@ -103,7 +103,7 @@ public final class r4b extends mz0 implements as7 {
                         owaVar.show();
                         break;
                     default:
-                        l11.u(r4bVar.getContext(), qf6.M0(2131744607, null));
+                        l11.u(r4bVar.getContext(), qf6.M0(2131744606, null));
                         break;
                 }
             }
@@ -154,10 +154,10 @@ public final class r4b extends mz0 implements as7 {
             if (S != null) {
                 if (!bool.booleanValue()) {
                     if (str != null) {
-                        c41.b0(S).Q(R.raw.error, 36, qf6.a0(null, null, 2131743517, str)).j();
+                        c41.b0(S).Q(R.raw.error, 36, qf6.a0(null, null, 2131743516, str)).j();
                     }
                 } else {
-                    u31 L = c41.b0(S).L(R.raw.stars_send, qf6.M0(2131744741, null), pl.U2(qf6.G((int) cecVar.C, "StarsGiftSentPopupInfo", mhc.l(this.Q1))), qf6.M0(2131743188, null), new r37((byte) 5, j));
+                    u31 L = c41.b0(S).L(R.raw.stars_send, qf6.M0(2131744740, null), pl.U2(qf6.G((int) cecVar.C, "StarsGiftSentPopupInfo", mhc.l(this.Q1))), qf6.M0(2131743187, null), new r37((byte) 5, j));
                     L.j = 5000;
                     L.k(true);
                     if (w56Var != null) {

@@ -33,7 +33,7 @@ import org.telegram.ui.Components.a;
 import org.telegram.ui.Components.d;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class dp3 implements dq3 {
     public static final k63 J0 = new k63(0.3d, 0.0d, 0.2d, 1.0d);
@@ -680,15 +680,15 @@ public final class dp3 implements dq3 {
     }
 
     public final void Q(boolean z) {
-        String concat = !DictationAsr.Q(new long[2]) ? null : " ".concat(qf6.a0(null, null, 2131744967, Long.valueOf(Math.round(r1[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(r1[1] / 1048576.0d)))));
+        String concat = !DictationAsr.Q(new long[2]) ? null : " ".concat(qf6.a0(null, null, 2131744966, Long.valueOf(Math.round(r1[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(r1[1] / 1048576.0d)))));
         if (z || !TextUtils.equals(concat, this.m0)) {
             this.m0 = concat;
             d dVar = this.f;
             if (concat == null) {
-                dVar.d(qf6.M0(2131744952, null));
+                dVar.d(qf6.M0(2131744951, null));
                 return;
             }
-            String M0 = qf6.M0(2131744966, null);
+            String M0 = qf6.M0(2131744965, null);
             ChatActivityEnterView chatActivityEnterView = dVar.a;
             chatActivityEnterView.V1("", true);
             wy1 wy1Var = chatActivityEnterView.F0;
@@ -750,7 +750,7 @@ public final class dp3 implements dq3 {
             this.Q = 0.0f;
             pl.f3(this.u0, 460L);
             this.w.setStopMode(false);
-            this.w.e(qf6.M0(2131744964, null), false);
+            this.w.e(qf6.M0(2131744963, null), false);
             wy1 wy1Var2 = dVar.a.F0;
             wy1Var2.setSelection(wy1Var2.length());
             if (!this.p0) {
@@ -798,7 +798,7 @@ public final class dp3 implements dq3 {
             J(4);
             this.b = 0L;
             this.W = SystemClock.uptimeMillis();
-            this.w.e(ao3Var.d ? qf6.M0(2131744963, null) : qf6.a0(null, null, 2131744976, ao3Var.a()), true);
+            this.w.e(ao3Var.d ? qf6.M0(2131744962, null) : qf6.a0(null, null, 2131744975, ao3Var.a()), true);
             this.F.a();
             this.F.f(true);
             this.x.f();

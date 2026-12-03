@@ -24,7 +24,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class wc8 extends e implements as7 {
     public final byte E;
@@ -243,7 +243,7 @@ public final class wc8 extends e implements as7 {
         this.actionBar.setActionBarMenuOnItemClick(new zv5(this, (byte) 18));
         r6 w = this.actionBar.w();
         if (this.F) {
-            w.a(2, R.drawable.outline_header_search).setContentDescription(qf6.M0(2131745549, null));
+            w.a(2, R.drawable.outline_header_search).setContentDescription(qf6.M0(2131745548, null));
         }
         r7 a = w.a(0, R.drawable.ic_ab_other);
         a.setContentDescription(qf6.M0(2131754834, null));

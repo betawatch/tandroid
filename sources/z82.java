@@ -11,7 +11,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class z82 implements jic {
     public final /* synthetic */ byte a = 0;
@@ -90,7 +90,7 @@ public final /* synthetic */ class z82 implements jic {
                     b61Var.setEnabled(z2);
                     if (!zArr2[0]) {
                         if (str == null) {
-                            str = qf6.M0(2131742542, null);
+                            str = qf6.M0(2131742541, null);
                             t85.m("preview", str);
                         }
                         c41.d0(str, vo7Var.E, stbVar);
@@ -98,7 +98,7 @@ public final /* synthetic */ class z82 implements jic {
                     } else if (!z) {
                         SpannableStringBuilder r = c.r(wallettransaction.fee, true);
                         CharSequence q = cVar.q(wallettransaction.fee, true);
-                        textView.setText(TextUtils.isEmpty(q) ? qf6.V(null, null, 2131742754, r) : qf6.V(null, null, 2131742753, r, q));
+                        textView.setText(TextUtils.isEmpty(q) ? qf6.V(null, null, 2131742753, r) : qf6.V(null, null, 2131742752, r, q));
                         break;
                     }
                 }

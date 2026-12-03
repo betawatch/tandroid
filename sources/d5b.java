@@ -4,7 +4,7 @@ import android.content.Context;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class d5b extends ooc {
     public final Context a;
@@ -63,7 +63,7 @@ public final class d5b extends ooc {
     @Override // ooc
     public final CharSequence g(int i) {
         int h = h(i);
-        return h != 0 ? h != 1 ? h != 2 ? "" : qf6.M0(2131744559, null) : qf6.M0(2131744560, null) : qf6.M0(2131744561, null);
+        return h != 0 ? h != 1 ? h != 2 ? "" : qf6.M0(2131744558, null) : qf6.M0(2131744559, null) : qf6.M0(2131744560, null);
     }
 
     @Override // ooc

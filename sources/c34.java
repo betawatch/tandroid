@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class c34 extends lc9 {
     public int E;
@@ -423,9 +423,9 @@ public final class c34 extends lc9 {
                 k34Var.d.l(g34Var2.b.title, false);
                 k34Var.e.setVisibility(g34Var2.i ? 0 : 8);
                 if (!g34Var2.f || g34Var2.b.official) {
-                    up8Var.b(qf6.M0(2131743515, null), new j34(k34Var, b), false);
+                    up8Var.b(qf6.M0(2131743514, null), new j34(k34Var, b), false);
                 } else {
-                    up8Var.b(qf6.M0(2131745794, null), new j34(k34Var, b2), false);
+                    up8Var.b(qf6.M0(2131745793, null), new j34(k34Var, b2), false);
                 }
                 k34Var.a(false);
                 return;

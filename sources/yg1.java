@@ -53,7 +53,7 @@ import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LanguageSelectActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class yg1 extends e implements as7 {
     public static int R0 = 10;
@@ -604,7 +604,7 @@ public final class yg1 extends e implements as7 {
             } else if (c == 3) {
                 TLRPC.MessageMedia messageMedia = yg1Var.Z.k.media;
                 if ((messageMedia instanceof TLRPC.TL_messageMediaWebPage) && u87.N3(messageMedia.webpage.document)) {
-                    a10.t(null, 2131745643, arrayList, arrayList3, valueOf);
+                    a10.t(null, 2131745642, arrayList, arrayList3, valueOf);
                     arrayList2.add(11);
                 }
             } else if (c != 4) {
@@ -613,10 +613,10 @@ public final class yg1 extends e implements as7 {
                 if (c == 5) {
                     a10.s(null, 2131754202, arrayList, R.drawable.msg_language, arrayList3);
                     arrayList2.add(num);
-                    arrayList.add(qf6.M0(2131745644, null));
+                    arrayList.add(qf6.M0(2131745643, null));
                     arrayList3.add(num6);
                     arrayList2.add(num5);
-                    arrayList.add(qf6.M0(2131745172, null));
+                    arrayList.add(qf6.M0(2131745171, null));
                     arrayList3.add(valueOf5);
                     arrayList2.add(6);
                 } else {
@@ -624,19 +624,19 @@ public final class yg1 extends e implements as7 {
                     if (c == '\n') {
                         a10.s(null, 2131754200, arrayList, R.drawable.msg_theme, arrayList3);
                         arrayList2.add(num7);
-                        arrayList.add(qf6.M0(2131745644, null));
+                        arrayList.add(qf6.M0(2131745643, null));
                         arrayList3.add(num6);
                         arrayList2.add(num5);
-                        arrayList.add(qf6.M0(2131745172, null));
+                        arrayList.add(qf6.M0(2131745171, null));
                         arrayList3.add(valueOf5);
                         arrayList2.add(6);
                     } else if (c == 6) {
-                        a10.t(null, 2131745642, arrayList, arrayList3, valueOf3);
+                        a10.t(null, 2131745641, arrayList, arrayList3, valueOf3);
                         arrayList2.add(7);
-                        arrayList.add(qf6.M0(2131745644, null));
+                        arrayList.add(qf6.M0(2131745643, null));
                         arrayList3.add(num6);
                         arrayList2.add(num5);
-                        arrayList.add(qf6.M0(2131745172, null));
+                        arrayList.add(qf6.M0(2131745171, null));
                         arrayList3.add(valueOf5);
                         arrayList2.add(6);
                     } else if (c == 7) {
@@ -665,17 +665,17 @@ public final class yg1 extends e implements as7 {
                     }
                 }
             } else if (u87.L4(yg1Var.Z.k)) {
-                a10.t(null, 2131745642, arrayList, arrayList3, valueOf3);
+                a10.t(null, 2131745641, arrayList, arrayList3, valueOf3);
                 arrayList2.add(num4);
-                arrayList.add(qf6.M0(2131745172, null));
+                arrayList.add(qf6.M0(2131745171, null));
                 arrayList3.add(valueOf5);
                 arrayList2.add(6);
             } else {
                 Integer num8 = num4;
                 if (yg1Var.Z.J3()) {
-                    a10.t(null, 2131745624, arrayList, arrayList3, num3);
+                    a10.t(null, 2131745623, arrayList, arrayList3, num3);
                     arrayList2.add(num2);
-                    arrayList.add(qf6.M0(2131745172, null));
+                    arrayList.add(qf6.M0(2131745171, null));
                     arrayList3.add(valueOf5);
                     arrayList2.add(6);
                 } else {
@@ -684,18 +684,18 @@ public final class yg1 extends e implements as7 {
                     if (yg1Var.Z.F0() != null) {
                         if (u87.N3(yg1Var.Z.F0())) {
                             str2 = null;
-                            a10.t(null, 2131745643, arrayList, arrayList3, valueOf);
+                            a10.t(null, 2131745642, arrayList, arrayList3, valueOf);
                             arrayList2.add(11);
                         } else {
                             str2 = null;
                         }
-                        a10.t(str2, 2131745644, arrayList, arrayList3, num10);
+                        a10.t(str2, 2131745643, arrayList, arrayList3, num10);
                         arrayList2.add(num9);
-                        arrayList.add(qf6.M0(2131745172, str2));
+                        arrayList.add(qf6.M0(2131745171, str2));
                         arrayList3.add(valueOf5);
                         arrayList2.add(6);
                     } else {
-                        a10.t(null, 2131745642, arrayList, arrayList3, valueOf3);
+                        a10.t(null, 2131745641, arrayList, arrayList3, valueOf3);
                         arrayList2.add(num8);
                     }
                 }
@@ -1062,7 +1062,7 @@ public final class yg1 extends e implements as7 {
                         intent.putExtra("android.intent.extra.STREAM", Uri.fromFile(new File(str3)));
                     }
                     try {
-                        getParentActivity().startActivityForResult(Intent.createChooser(intent, qf6.M0(2131745172, null)), 500);
+                        getParentActivity().startActivityForResult(Intent.createChooser(intent, qf6.M0(2131745171, null)), 500);
                     } catch (Exception unused2) {
                     }
                 } else if (intValue != 7) {
@@ -1846,7 +1846,7 @@ public final class yg1 extends e implements as7 {
                             xg1Var.b = indexOf2;
                             xg1Var.d = max;
                             xg1Var.c = false;
-                            e07Var.o(indexOf2, max, false, false);
+                            e07Var.n(indexOf2, max, false, false);
                             return;
                         }
                         return;
@@ -1898,7 +1898,7 @@ public final class yg1 extends e implements as7 {
         a.N();
         a.I = new p20(this, b2);
         this.O = a;
-        a.setSearchFieldHint(qf6.M0(2131745549, null));
+        a.setSearchFieldHint(qf6.M0(2131745548, null));
         this.O.setSearchPaddingStart(7);
         this.J.setEnabled(false);
         u92 u92Var2 = this.J;
@@ -2068,7 +2068,7 @@ public final class yg1 extends e implements as7 {
         this.G.setTextSize(1, 15.0f);
         this.G.setTypeface(pl.o());
         uub.X(this.G, wtb.sf, null);
-        this.G.setText(qf6.M0(2131745696, null));
+        this.G.setText(qf6.M0(2131745695, null));
         this.G.setPadding(pl.M(24.0f), 0, pl.M(24.0f), 0);
         this.H.getContainer().addView(this.G, sye.e(-2, -2, 17));
         this.H.f.add(this.G);

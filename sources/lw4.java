@@ -2,7 +2,7 @@
 
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class lw4 extends sw4 {
     public final /* synthetic */ tw4 y;
@@ -30,7 +30,7 @@ public final class lw4 extends sw4 {
         t8b t8bVar = this.y.s;
         if (isEmpty) {
             t8bVar.setStickerType(11);
-            t8bVar.d.setText(qf6.M0(2131745473, null));
+            t8bVar.d.setText(qf6.M0(2131745472, null));
         } else {
             t8bVar.setStickerType(1);
             t8bVar.d.setText(qf6.a0(null, null, 2131747884, this.f));

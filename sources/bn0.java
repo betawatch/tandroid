@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class bn0 extends nfc {
     public db f;
@@ -196,15 +196,15 @@ public final class bn0 extends nfc {
         b.N();
         b.I = new an0(this);
         this.r = b;
-        b.setSearchFieldHint(qf6.M0(2131745549, null));
-        this.r.setContentDescription(qf6.M0(2131745549, null));
+        b.setSearchFieldHint(qf6.M0(2131745548, null));
+        this.r.setContentDescription(qf6.M0(2131745548, null));
         EditTextBoldCursor searchField = this.r.getSearchField();
         uub.X(searchField, i2, getResourceProvider());
         uub.D(searchField, wtb.Jj, getResourceProvider());
         uub.v(searchField, i2, getResourceProvider());
         this.a.j(new y(this, (byte) 6));
         t8b t8bVar = new t8b(context, null, 1, null);
-        t8bVar.d.setText(qf6.M0(2131742461, null));
+        t8bVar.d.setText(qf6.M0(2131742460, null));
         t8bVar.e.setVisibility(8);
         t8bVar.e(false, false);
         t8bVar.setAnimateLayoutChange(true);

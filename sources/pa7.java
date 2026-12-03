@@ -9,7 +9,7 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.view.View;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class pa7 extends psa {
     public final int[] q0;
@@ -186,24 +186,24 @@ public final class pa7 extends psa {
                         int[] iArr4 = otcVar.I3;
                         f = textY;
                         fArr2[0] = iArr4[0] + otcVar.e3;
-                        int i5 = iArr4[1];
-                        fArr2[1] = i5 + otcVar.f3;
+                        float f9 = iArr4[1];
+                        fArr2[1] = otcVar.f3 + f9;
                         RectF rectF = otcVar.j0;
-                        fArr2[2] = i5 + rectF.top;
-                        fArr2[c2] = i5 + rectF.bottom;
+                        fArr2[2] = rectF.top + f9;
+                        fArr2[c2] = f9 + rectF.bottom;
                         qk4Var2.a = true;
                         i = 4;
                     }
                     System.arraycopy(fArr2, 0, fArr, 0, i);
-                    float e = ((ey) ua7Var.m0.d).e();
+                    float textSize3 = ((otc) ((ey) ua7Var.m0.d).d).d.getTextSize();
                     f4 = fArr[2];
-                    float f9 = fArr[c2];
+                    float f10 = fArr[c2];
                     float T14 = pl.T1(fArr[0], x, ua7Var.E);
                     float T15 = pl.T1(fArr[1], y, ua7Var.E);
-                    height = f9;
+                    height = f10;
                     f2 = T14;
                     f3 = T15;
-                    f5 = pl.T1(e, textSize, ua7Var.E);
+                    f5 = pl.T1(textSize3, textSize, ua7Var.E);
                 } else {
                     f = textY;
                     height = getHeight();
@@ -213,7 +213,7 @@ public final class pa7 extends psa {
                     f5 = textSize;
                 }
             }
-            float f10 = ua7Var.E;
+            float f11 = ua7Var.E;
             if (ua7Var.v0 != null) {
                 f4 = ua7Var.w0;
             }
@@ -225,11 +225,11 @@ public final class pa7 extends psa {
             float T18 = pl.T1(height, qa7Var.getY() + qa7Var.getHeight(), ua7Var.E);
             float T19 = pl.T1(0.0f, qa7Var.canScrollVertically(1) ? 1.0f : 0.0f, ua7Var.E);
             iArr = iArr2;
-            float f11 = f;
+            float f12 = f;
             canvas.saveLayerAlpha(0.0f, T16 + 1.0f, getWidth(), T18 - 1.0f, es7.d4, 31);
             if (ua7Var.S != null) {
                 canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - f10) * 255.0f), 31);
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - f11) * 255.0f), 31);
                 canvas2.translate(f2, f3);
                 canvas2.translate((-ua7Var.S.getX()) - ua7Var.S.getPaddingLeft(), ((-ua7Var.S.getY()) - ua7Var.S.getPaddingTop()) + ua7Var.S.getScrollY());
                 float alpha = ua7Var.S.getAlpha();
@@ -259,8 +259,8 @@ public final class pa7 extends psa {
                             canvas3.save();
                             ua7 ua7Var2 = pa7.this.x0;
                             canvas3.translate(ua7Var2.S.getX(), ua7Var2.S.getY() - ua7Var2.S.getScrollY());
-                            float textSize3 = f5 / ua7Var2.S.getTextSize();
-                            canvas3.scale(textSize3, textSize3, ua7Var2.S.getPaddingLeft(), ua7Var2.S.getPaddingTop());
+                            float textSize4 = f5 / ua7Var2.S.getTextSize();
+                            canvas3.scale(textSize4, textSize4, ua7Var2.S.getPaddingLeft(), ua7Var2.S.getPaddingTop());
                             ua7Var2.S.draw(canvas3);
                             canvas3.restore();
                             return Boolean.TRUE;
@@ -272,10 +272,10 @@ public final class pa7 extends psa {
             } else {
                 canvas2 = canvas;
                 if (ua7Var.m0 != null) {
-                    canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - f10) * 255.0f), 31);
+                    canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - f11) * 255.0f), 31);
                     canvas2.translate(f2, f3);
-                    float e2 = f5 / ((ey) ua7Var.m0.d).e();
-                    canvas2.scale(e2, e2);
+                    float textSize4 = f5 / ((otc) ((ey) ua7Var.m0.d).d).d.getTextSize();
+                    canvas2.scale(textSize4, textSize4);
                     qk4 qk4Var3 = ua7Var.m0;
                     if (!((boolean[]) qk4Var3.c)[0]) {
                         otc otcVar2 = (otc) ((ey) qk4Var3.d).d;
@@ -295,13 +295,13 @@ public final class pa7 extends psa {
             ua7Var.Q.getTransitionParams().y0 = true;
             md2 md2Var2 = ua7Var.v0;
             if (md2Var2 == null) {
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (f10 * 255.0f), 31);
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (f11 * 255.0f), 31);
                 canvas2.translate(f2, f3);
-                canvas2.translate(-f7, -f11);
+                canvas2.translate(-f7, -f12);
                 float T110 = pl.T1(1.0f, qa7Var.getScaleX(), ua7Var.E);
                 canvas2.scale(T110, T110, (-ua7Var.Q.getX()) + qa7Var.getWidth(), (-ua7Var.Q.getY()) + qa7Var.getHeight());
-                float f12 = f5 / textSize;
-                canvas2.scale(f12, f12, f7, f11);
+                float f13 = f5 / textSize;
+                canvas2.scale(f13, f13, f7, f12);
                 if (ua7Var.Q.L0()) {
                     canvas2.save();
                     canvas2.translate(0.0f, ua7Var.Q.getPaddingTop());
@@ -314,9 +314,9 @@ public final class pa7 extends psa {
                 int[] iArr5 = this.r0;
                 md2Var2.getLocationInWindow(iArr5);
                 int translationY = ua7Var.v0.getParent() instanceof View ? (int) ((View) ua7Var.v0.getParent()).getTranslationY() : 0;
-                int i6 = this.s0;
+                int i5 = this.s0;
                 int[] iArr6 = this.t0;
-                if (i6 <= translationY || iArr6[1] - iArr5[1] <= i6) {
+                if (i5 <= translationY || iArr6[1] - iArr5[1] <= i5) {
                     c3 = 0;
                     iArr6[0] = iArr5[0];
                     iArr6[1] = iArr5[1];
@@ -335,10 +335,10 @@ public final class pa7 extends psa {
                 ua7Var.Q.getTransitionParams().k0 = rect.top * ua7Var.E;
                 ua7Var.Q.getTransitionParams().i0 = rect.right * ua7Var.E;
                 td2 transitionParams = ua7Var.Q.getTransitionParams();
-                float f13 = rect.bottom;
-                float f14 = ua7Var.E;
-                transitionParams.j0 = f13 * f14;
-                ua7Var.Q.setTimeAlpha(1.0f - f14);
+                float f14 = rect.bottom;
+                float f15 = ua7Var.E;
+                transitionParams.j0 = f14 * f15;
+                ua7Var.Q.setTimeAlpha(1.0f - f15);
                 if (ua7Var.Q.L0()) {
                     canvas2.saveLayerAlpha(0.0f, 0.0f, ua7Var.v0.getWidth(), ua7Var.v0.getHeight(), (int) (ua7Var.E * 255.0f), 31);
                     canvas2.translate(0.0f, ua7Var.Q.getPaddingTop());
@@ -379,10 +379,10 @@ public final class pa7 extends psa {
                 c = 0;
             }
             canvas2.save();
-            int i7 = iArr[c];
+            int i6 = iArr[c];
             int width = ua7Var.X.getWidth();
             ua7Var.X.getHeight();
-            canvas2.translate(pl.T1(pl.M(6.0f) + (i7 - (width - r4.m())), ua7Var.X.getX(), ua7Var.E), pl.T1(iArr[r10], ua7Var.X.getY(), ua7Var.E));
+            canvas2.translate(pl.T1(pl.M(6.0f) + (i6 - (width - r4.m())), ua7Var.X.getX(), ua7Var.E), pl.T1(iArr[r10], ua7Var.X.getY(), ua7Var.E));
             if (ua7Var.s && ua7Var.r) {
                 canvas2.saveLayerAlpha(0.0f, 0.0f, ua7Var.X.getWidth(), ua7Var.X.getHeight(), (int) (ua7Var.E * 255.0f), 31);
             }

@@ -13,7 +13,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class hmb extends FrameLayout implements ptb {
     public int E;
@@ -48,7 +48,7 @@ public final class hmb extends FrameLayout implements ptb {
         Paint paint3 = new Paint(1);
         this.e = paint3;
         this.f = new RectF();
-        this.n = new String[]{qf6.M0(2131743952, null), qf6.M0(2131743951, null), qf6.M0(2131743956, null), qf6.M0(2131743953, null), qf6.M0(2131743955, null), qf6.M0(2131743954, null)};
+        this.n = new String[]{qf6.M0(2131743951, null), qf6.M0(2131743950, null), qf6.M0(2131743955, null), qf6.M0(2131743952, null), qf6.M0(2131743954, null), qf6.M0(2131743953, null)};
         this.r = new int[]{r7, r7, r7, r7, wtb.Y5, wtb.d9};
         this.s = new l79[6];
         this.w = new l79[6];

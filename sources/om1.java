@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class om1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -69,8 +69,8 @@ public final /* synthetic */ class om1 implements View.OnClickListener {
                 cw1Var4.C3 = true;
                 cw1Var4.D3 = null;
                 cw1Var4.E3 = null;
-                cw1Var4.k0.setSearchFieldHint(qf6.M0(2131745470, null));
-                cw1Var4.k0.setSearchFieldCaption(qf6.M0(2131745479, null));
+                cw1Var4.k0.setSearchFieldHint(qf6.M0(2131745469, null));
+                cw1Var4.k0.setSearchFieldCaption(qf6.M0(2131745478, null));
                 pl.G3(cw1Var4.k0.getSearchField());
                 cw1Var4.k0.o();
                 break;
@@ -213,14 +213,14 @@ public final /* synthetic */ class om1 implements View.OnClickListener {
             case 23:
                 cw1 cw1Var14 = this.b;
                 if (pl.g(cw1Var14.v5.W0)) {
-                    new c41(n21.a(cw1Var14.getParentActivity()), cw1Var14.Da).i(qf6.M0(2131743831, null)).j();
+                    new c41(n21.a(cw1Var14.getParentActivity()), cw1Var14.Da).i(qf6.M0(2131743830, null)).j();
                     break;
                 }
                 break;
             case 24:
                 cw1 cw1Var15 = this.b;
                 if (pl.g(cw1Var15.v5.X0)) {
-                    new c41(n21.a(cw1Var15.getParentActivity()), cw1Var15.Da).i(qf6.M0(2131743831, null)).j();
+                    new c41(n21.a(cw1Var15.getParentActivity()), cw1Var15.Da).i(qf6.M0(2131743830, null)).j();
                     break;
                 }
                 break;
@@ -236,7 +236,7 @@ public final /* synthetic */ class om1 implements View.OnClickListener {
                     final sw8 sw8Var = new sw8(parentActivity, (byte) 11);
                     LinearLayout l = zt2.l(parentActivity, 1);
                     TextView textView = new TextView(parentActivity);
-                    textView.setText(qf6.M0(2131744895, null));
+                    textView.setText(qf6.M0(2131744894, null));
                     textView.setTypeface(pl.o());
                     int i6 = wtb.G6;
                     uub.X(textView, i6, aw1Var);
@@ -319,7 +319,7 @@ public final /* synthetic */ class om1 implements View.OnClickListener {
                     dy0 dy0Var = new dy0(parentActivity, paint);
                     dy0Var.setOnClickListener(new g6(parentActivity, (byte) 15));
                     dy0Var.setPadding(pl.M(12.0f), 0, pl.M(12.0f), 0);
-                    dy0Var.setText(qf6.M0(2131744896, null));
+                    dy0Var.setText(qf6.M0(2131744895, null));
                     uub.X(dy0Var, i7, aw1Var);
                     int i8 = wtb.h5;
                     fg0 e = otb.e(wtb.v0(i8, aw1Var), 4.0f);

@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qf2 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -29,7 +29,7 @@ public final /* synthetic */ class qf2 implements View.OnClickListener {
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = x22Var.p1;
                 vn vnVar = fg2Var.P1;
                 if (l22Var != chatAttachAlertPhotoLayout) {
-                    vnVar.setText(qf6.M0(2131745250, null));
+                    vnVar.setText(qf6.M0(2131745249, null));
                     x22 x22Var2 = fg2Var.N1;
                     x22Var2.d1(x22Var2.p1);
                     break;

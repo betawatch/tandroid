@@ -14,7 +14,7 @@ import org.telegram.tgnet.tl.TL_chatlists;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class dh4 extends e {
     public boolean E;
@@ -73,10 +73,10 @@ public final class dh4 extends e {
         final byte b2 = 0;
         if (z) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = qf6.M0(2131743474, null);
+            String M0 = qf6.M0(2131743473, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.M0(2131743473, null);
+            qdVar.U = qf6.M0(2131743472, null);
             alertDialog$Builder.j(qf6.M0(2131754201, null), new nd(this) { // from class: qg4
                 public final /* synthetic */ dh4 b;
 
@@ -158,7 +158,7 @@ public final class dh4 extends e {
         if (!z) {
             arrayList.addAll(arrayList2.subList(0, Math.min(d0(), arrayList2.size())));
         }
-        gq4Var.a(qf6.M0(arrayList.size() >= Math.min(d0(), arrayList2.size()) ? 2131751414 : 2131745383, null), new ie7((Object) this, (Object) gq4Var, z, (byte) 19));
+        gq4Var.a(qf6.M0(arrayList.size() >= Math.min(d0(), arrayList2.size()) ? 2131751414 : 2131745382, null), new ie7((Object) this, (Object) gq4Var, z, (byte) 19));
         this.G = true;
         b0();
         a0();
@@ -192,7 +192,7 @@ public final class dh4 extends e {
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
         i0(false);
         this.simpleActionBar.setActionBarMenuOnItemClick(new fp2(this, (byte) 15));
-        this.n = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+        this.n = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         a0();
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
@@ -457,7 +457,7 @@ public final class dh4 extends e {
             ArrayList arrayList2 = this.f;
             if (arrayList2.size() > 1) {
                 boolean z2 = arrayList.size() >= Math.min(d0(), arrayList2.size());
-                this.P.a(qf6.M0(!z2 ? 2131745383 : 2131751414, null), new xgc((byte) 19, this, z2));
+                this.P.a(qf6.M0(!z2 ? 2131745382 : 2131751414, null), new xgc((byte) 19, this, z2));
             } else {
                 this.P.a("", null);
             }

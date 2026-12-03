@@ -27,7 +27,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qe implements m7, dv7, xb9, kv2, nd, a88, dc9, c36, pj, w89, uc0, ml3, b62, jj7 {
     public final /* synthetic */ byte a;
@@ -257,9 +257,9 @@ public final /* synthetic */ class qe implements m7, dv7, xb9, kv2, nd, a88, dc9
         }
         b81 b81Var = o81Var.d;
         if (b81Var.b != 0 && b81Var.g != 0) {
-            r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_viewintopic, qf6.M0(2131743188, str), false, null).setOnClickListener(new c0(g81Var, o81Var, eVar, (byte) 12));
+            r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_viewintopic, qf6.M0(2131743187, str), false, null).setOnClickListener(new c0(g81Var, o81Var, eVar, (byte) 12));
         }
-        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_select, qf6.M0(!v81Var.h.j.contains(o81Var.d) ? 2131745385 : 2131751415, str), false, null).setOnClickListener(new t(g81Var, o81Var, (byte) 28));
+        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_select, qf6.M0(!v81Var.h.j.contains(o81Var.d) ? 2131745384 : 2131751415, str), false, null).setOnClickListener(new t(g81Var, o81Var, (byte) 28));
         g81Var.a = rj.N(eVar, actionBarPopupWindow$ActionBarPopupWindowLayout, view, (int) f, (int) f2);
         v81Var.getRootView().dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
         return true;

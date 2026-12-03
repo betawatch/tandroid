@@ -29,7 +29,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class hyb extends View {
     public final Paint A0;
@@ -231,7 +231,7 @@ public final class hyb extends View {
         paint3.setColor(-16777216);
         paint5.setColor(-1);
         paint4.setColor(637534208);
-        this.r0 = new nqb(qf6.M0(2131744094, null), 12.0f, pl.o());
+        this.r0 = new nqb(qf6.M0(2131744093, null), 12.0f, pl.o());
         Drawable mutate = getContext().getResources().getDrawable(R.drawable.timeline).mutate();
         this.s0 = mutate;
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
@@ -1754,7 +1754,7 @@ public final class hyb extends View {
                 dy5 I = dy5.I(viewGroup, stbVar, this);
                 I.q(xsaVar);
                 I.o(true);
-                I.b(R.drawable.msg_delete, qf6.M0(2131744361, null), new xxb(this, (byte) 1), false);
+                I.b(R.drawable.msg_delete, qf6.M0(2131744360, null), new xxb(this, (byte) 1), false);
                 I.Y(5);
                 I.f0 = true;
                 I.d0((-(this.w1 - min2)) + pl.M(18.0f), this.G0.top);
@@ -1818,7 +1818,7 @@ public final class hyb extends View {
                     dy5 I2 = dy5.I(viewGroup, stbVar, this);
                     I2.q(xsaVar2);
                     I2.o(true);
-                    I2.b(R.drawable.msg_delete, qf6.M0(2131744125, null), new xxb(this, b2), false);
+                    I2.b(R.drawable.msg_delete, qf6.M0(2131744124, null), new xxb(this, b2), false);
                     I2.Y(5);
                     I2.f0 = true;
                     I2.d0((-(this.w1 - min4)) + pl.M(18.0f), this.y0.top);

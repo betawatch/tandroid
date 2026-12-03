@@ -16,7 +16,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class rfb extends FrameLayout implements ptb {
     public boolean E;
@@ -189,49 +189,49 @@ public final class rfb extends FrameLayout implements ptb {
         ura uraVar2 = this.e;
         pc0 pc0Var = this.b;
         if (i == 4) {
-            uraVar.l(qf6.M0(2131744166, null), false);
+            uraVar.l(qf6.M0(2131744165, null), false);
             if (i2 == 1 && user != null) {
-                setSubtitle(g(a10.f(uraVar2, qf6.a0(null, null, 2131744162, mhc.r(user)), false, null, 0)));
+                setSubtitle(g(a10.f(uraVar2, qf6.a0(null, null, 2131744161, mhc.r(user)), false, null, 0)));
             } else if (i2 > 0) {
                 setSubtitle(g(qf6.G(i2, "StoryPrivacyOptionExcludePeople", new Object[0])));
             } else {
-                setSubtitle(g(qf6.M0(2131744167, null)));
+                setSubtitle(g(qf6.M0(2131744166, null)));
             }
             uub.W(uraVar2, wtb.n5, stbVar);
             pc0Var.f(7);
             pc0Var.h(-15292942, -15630089);
         } else if (i == 2) {
-            uraVar.l(qf6.M0(2131744168, null), false);
+            uraVar.l(qf6.M0(2131744167, null), false);
             if (i2 == 1 && user != null) {
-                setSubtitle(g(a10.f(uraVar2, qf6.a0(null, null, 2131744162, mhc.r(user)), false, null, 0)));
+                setSubtitle(g(a10.f(uraVar2, qf6.a0(null, null, 2131744161, mhc.r(user)), false, null, 0)));
             } else if (i2 > 0) {
                 setSubtitle(g(qf6.G(i2, "StoryPrivacyOptionExcludePeople", new Object[0])));
             } else {
-                setSubtitle(g(qf6.M0(2131744167, null)));
+                setSubtitle(g(qf6.M0(2131744166, null)));
             }
             uub.W(uraVar2, wtb.n5, stbVar);
             pc0Var.f(4);
             pc0Var.h(-3905294, -6923014);
         } else if (i == 1) {
-            uraVar.l(qf6.M0(2131744170, null), false);
+            uraVar.l(qf6.M0(2131744169, null), false);
             if (i2 == 1 && user != null) {
                 setSubtitle(g(a10.f(uraVar2, mhc.r(user), false, null, 0)));
             } else if (i2 > 0) {
                 setSubtitle(g(qf6.G(i2, "StoryPrivacyOptionPeople", new Object[0])));
             } else {
-                setSubtitle(g(qf6.M0(2131744169, null)));
+                setSubtitle(g(qf6.M0(2131744168, null)));
             }
             uub.W(uraVar2, wtb.n5, stbVar);
             pc0Var.f(15);
             pc0Var.h(-7808710, -13781445);
         } else if (i == 3) {
-            uraVar.l(qf6.M0(2131744158, null), false);
+            uraVar.l(qf6.M0(2131744157, null), false);
             if (i2 == 1 && user != null) {
                 setSubtitle(g(a10.f(uraVar2, mhc.r(user), false, null, 0)));
             } else if (i2 > 0) {
                 setSubtitle(g(qf6.G(i2, "StoryPrivacyOptionPeople", new Object[0])));
             } else {
-                setSubtitle(g(qf6.M0(2131744157, null)));
+                setSubtitle(g(qf6.M0(2131744156, null)));
             }
             uub.W(uraVar2, wtb.n5, stbVar);
             pc0Var.f(6);
@@ -434,7 +434,7 @@ public final class rfb extends FrameLayout implements ptb {
         stb stbVar = this.a;
         ura uraVar2 = this.e;
         if (z) {
-            setSubtitle(qf6.M0(2131742985, null));
+            setSubtitle(qf6.M0(2131742984, null));
             uub.W(uraVar2, wtb.r5, stbVar);
         } else {
             setSubtitle(qf6.d0(ygc.t0, user, zArr, null));

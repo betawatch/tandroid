@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class vj3 extends fd9 {
     public boolean a;
@@ -182,7 +182,7 @@ public final class vj3 extends fd9 {
         ?? y3 = sl3Var.y3();
         View childAt2 = rl3Var.a.getChildAt(y3 == true ? 1 : 0);
         sl3Var.e.a(i7 > y3 || (((float) (childAt2 != null ? childAt2.getTop() : 0)) - sl3Var.O) + ((float) pl.M(5.0f)) < ((float) rl3Var.a.getPaddingTop()), true);
-        if (i2 == 0 || (vs3Var = sl3Var.q4) == null || Build.VERSION.SDK_INT < 31) {
+        if (i2 == 0 || (vs3Var = sl3Var.r4) == null || Build.VERSION.SDK_INT < 31) {
             return;
         }
         vs3Var.f(i, i2);

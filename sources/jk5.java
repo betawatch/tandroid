@@ -13,7 +13,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class jk5 extends nfc {
     public final qic e;
@@ -96,7 +96,7 @@ public final class jk5 extends nfc {
 
     @Override // nfc
     public final CharSequence a0() {
-        return qf6.M0(2131742462, null);
+        return qf6.M0(2131742461, null);
     }
 
     @Override // nfc
@@ -141,15 +141,15 @@ public final class jk5 extends nfc {
         b.N();
         b.I = new an0(this);
         this.x = b;
-        b.setSearchFieldHint(qf6.M0(2131745549, null));
-        this.x.setContentDescription(qf6.M0(2131745549, null));
+        b.setSearchFieldHint(qf6.M0(2131745548, null));
+        this.x.setContentDescription(qf6.M0(2131745548, null));
         EditTextBoldCursor searchField = this.x.getSearchField();
         uub.X(searchField, i2, getResourceProvider());
         uub.D(searchField, wtb.Jj, getResourceProvider());
         uub.v(searchField, i2, getResourceProvider());
         t8b t8bVar = new t8b(context, null, 1, null);
         this.y = t8bVar;
-        t8bVar.d.setText(qf6.M0(TextUtils.isEmpty(this.r) ? 2131742460 : 2131742459, null));
+        t8bVar.d.setText(qf6.M0(TextUtils.isEmpty(this.r) ? 2131742459 : 2131742458, null));
         this.y.e.setVisibility(8);
         this.y.e(false, false);
         this.y.setAnimateLayoutChange(true);

@@ -22,7 +22,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class epb extends TableLayout implements ptb {
     public final stb a;
@@ -137,7 +137,7 @@ public final class epb extends TableLayout implements ptb {
 
     public final void h(int i, String str) {
         long j = i * 1000;
-        g(str, qf6.a0(null, null, 2131742325, qf6.D0().r0().format(new Date(j)), qf6.D0().o0().format(new Date(j))), null, null);
+        g(str, qf6.a0(null, null, 2131742324, qf6.D0().r0().format(new Date(j)), qf6.D0().o0().format(new Date(j))), null, null);
     }
 
     public final TableRow i(String str, CharSequence charSequence, Runnable runnable, String str2, svc svcVar) {
@@ -253,7 +253,7 @@ public final class epb extends TableLayout implements ptb {
         ed0 ed0Var = new ed0(24.0f, i, x51Var);
         ImageReceiver imageReceiver = ed0Var.b;
         if (j == 2666000) {
-            str4 = qf6.M0(2131744590, null);
+            str4 = qf6.M0(2131744589, null);
             qo2 a = a5b.a(44, "anonymous");
             int M = pl.M(16.0f);
             int M2 = pl.M(16.0f);
@@ -263,7 +263,7 @@ public final class epb extends TableLayout implements ptb {
             z2 = false;
             z3 = false;
         } else if (mhc.C(j)) {
-            str4 = qf6.M0(2131744566, null);
+            str4 = qf6.M0(2131744565, null);
             qo2 a2 = a5b.a(44, "fragment");
             int M3 = pl.M(16.0f);
             int M4 = pl.M(16.0f);
@@ -393,7 +393,7 @@ public final class epb extends TableLayout implements ptb {
         ed0 ed0Var = new ed0(24.0f, i, ma6Var);
         ImageReceiver imageReceiver = ed0Var.b;
         if (j == 2666000) {
-            str2 = qf6.M0(2131744590, null);
+            str2 = qf6.M0(2131744589, null);
             qo2 a = a5b.a(44, "anonymous");
             int M = pl.M(16.0f);
             int M2 = pl.M(16.0f);
@@ -403,7 +403,7 @@ public final class epb extends TableLayout implements ptb {
             z = false;
         } else {
             if (mhc.C(j)) {
-                str2 = qf6.M0(2131744566, null);
+                str2 = qf6.M0(2131744565, null);
                 qo2 a2 = a5b.a(44, "fragment");
                 int M3 = pl.M(16.0f);
                 int M4 = pl.M(16.0f);

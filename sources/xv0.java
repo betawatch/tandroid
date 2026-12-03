@@ -11,7 +11,7 @@ import android.webkit.WebView;
 import java.net.URLDecoder;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class xv0 implements View.OnLongClickListener {
     public final /* synthetic */ lw0 a;
@@ -99,7 +99,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                                 }
                                                                 DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                                 request.setMimeType("image/*");
-                                                                request.setDescription(qf6.M0(2131742470, null));
+                                                                request.setDescription(qf6.M0(2131742469, null));
                                                                 request.setNotificationVisibility(1);
                                                                 request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                                 DownloadManager downloadManager = (DownloadManager) lw0Var2.getContext().getSystemService("download");
@@ -108,7 +108,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                                 }
                                                                 pw0 pw0Var2 = lw0Var2.R;
                                                                 if (pw0Var2 != null) {
-                                                                    new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742469, guessFileName))).k(true);
+                                                                    new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
                                                                     break;
                                                                 }
                                                             } catch (Exception e3) {
@@ -204,7 +204,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             }
                                                             DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                             request.setMimeType("image/*");
-                                                            request.setDescription(qf6.M0(2131742470, null));
+                                                            request.setDescription(qf6.M0(2131742469, null));
                                                             request.setNotificationVisibility(1);
                                                             request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                             DownloadManager downloadManager = (DownloadManager) lw0Var2.getContext().getSystemService("download");
@@ -213,7 +213,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             }
                                                             pw0 pw0Var2 = lw0Var2.R;
                                                             if (pw0Var2 != null) {
-                                                                new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742469, guessFileName))).k(true);
+                                                                new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
                                                                 break;
                                                             }
                                                         } catch (Exception e3) {
@@ -306,7 +306,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         }
                                                         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                         request.setMimeType("image/*");
-                                                        request.setDescription(qf6.M0(2131742470, null));
+                                                        request.setDescription(qf6.M0(2131742469, null));
                                                         request.setNotificationVisibility(1);
                                                         request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                         DownloadManager downloadManager = (DownloadManager) lw0Var2.getContext().getSystemService("download");
@@ -315,7 +315,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         }
                                                         pw0 pw0Var2 = lw0Var2.R;
                                                         if (pw0Var2 != null) {
-                                                            new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742469, guessFileName))).k(true);
+                                                            new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
                                                             break;
                                                         }
                                                     } catch (Exception e3) {
@@ -421,7 +421,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                                 }
                                                                 DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                                 request.setMimeType("image/*");
-                                                                request.setDescription(qf6.M0(2131742470, null));
+                                                                request.setDescription(qf6.M0(2131742469, null));
                                                                 request.setNotificationVisibility(1);
                                                                 request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                                 DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -430,7 +430,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                                 }
                                                                 pw0 pw0Var2 = lw0Var22.R;
                                                                 if (pw0Var2 != null) {
-                                                                    new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742469, guessFileName))).k(true);
+                                                                    new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
                                                                     break;
                                                                 }
                                                             } catch (Exception e32) {
@@ -528,7 +528,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             }
                                                             DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                             request.setMimeType("image/*");
-                                                            request.setDescription(qf6.M0(2131742470, null));
+                                                            request.setDescription(qf6.M0(2131742469, null));
                                                             request.setNotificationVisibility(1);
                                                             request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                             DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -537,7 +537,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             }
                                                             pw0 pw0Var2 = lw0Var22.R;
                                                             if (pw0Var2 != null) {
-                                                                new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742469, guessFileName))).k(true);
+                                                                new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
                                                                 break;
                                                             }
                                                         } catch (Exception e32) {
@@ -628,7 +628,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         }
                                                         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                         request.setMimeType("image/*");
-                                                        request.setDescription(qf6.M0(2131742470, null));
+                                                        request.setDescription(qf6.M0(2131742469, null));
                                                         request.setNotificationVisibility(1);
                                                         request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                         DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -637,7 +637,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         }
                                                         pw0 pw0Var2 = lw0Var22.R;
                                                         if (pw0Var2 != null) {
-                                                            new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742469, guessFileName))).k(true);
+                                                            new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
                                                             break;
                                                         }
                                                     } catch (Exception e32) {
@@ -777,7 +777,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             }
                                                             DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                             request.setMimeType("image/*");
-                                                            request.setDescription(qf6.M0(2131742470, null));
+                                                            request.setDescription(qf6.M0(2131742469, null));
                                                             request.setNotificationVisibility(1);
                                                             request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                             DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -786,7 +786,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             }
                                                             pw0 pw0Var2 = lw0Var22.R;
                                                             if (pw0Var2 != null) {
-                                                                new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742469, guessFileName))).k(true);
+                                                                new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
                                                                 break;
                                                             }
                                                         } catch (Exception e32) {
@@ -882,7 +882,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         }
                                                         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                         request.setMimeType("image/*");
-                                                        request.setDescription(qf6.M0(2131742470, null));
+                                                        request.setDescription(qf6.M0(2131742469, null));
                                                         request.setNotificationVisibility(1);
                                                         request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                         DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -891,7 +891,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         }
                                                         pw0 pw0Var2 = lw0Var22.R;
                                                         if (pw0Var2 != null) {
-                                                            new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742469, guessFileName))).k(true);
+                                                            new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
                                                             break;
                                                         }
                                                     } catch (Exception e32) {
@@ -984,7 +984,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                     }
                                                     DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                     request.setMimeType("image/*");
-                                                    request.setDescription(qf6.M0(2131742470, null));
+                                                    request.setDescription(qf6.M0(2131742469, null));
                                                     request.setNotificationVisibility(1);
                                                     request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                     DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -993,7 +993,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                     }
                                                     pw0 pw0Var2 = lw0Var22.R;
                                                     if (pw0Var2 != null) {
-                                                        new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742469, guessFileName))).k(true);
+                                                        new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
                                                         break;
                                                     }
                                                 } catch (Exception e32) {
@@ -1099,7 +1099,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             }
                                                             DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                             request.setMimeType("image/*");
-                                                            request.setDescription(qf6.M0(2131742470, null));
+                                                            request.setDescription(qf6.M0(2131742469, null));
                                                             request.setNotificationVisibility(1);
                                                             request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                             DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -1108,7 +1108,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             }
                                                             pw0 pw0Var2 = lw0Var22.R;
                                                             if (pw0Var2 != null) {
-                                                                new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742469, guessFileName))).k(true);
+                                                                new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
                                                                 break;
                                                             }
                                                         } catch (Exception e32) {
@@ -1206,7 +1206,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         }
                                                         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                         request.setMimeType("image/*");
-                                                        request.setDescription(qf6.M0(2131742470, null));
+                                                        request.setDescription(qf6.M0(2131742469, null));
                                                         request.setNotificationVisibility(1);
                                                         request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                         DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -1215,7 +1215,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         }
                                                         pw0 pw0Var2 = lw0Var22.R;
                                                         if (pw0Var2 != null) {
-                                                            new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742469, guessFileName))).k(true);
+                                                            new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
                                                             break;
                                                         }
                                                     } catch (Exception e32) {
@@ -1306,7 +1306,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                     }
                                                     DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                     request.setMimeType("image/*");
-                                                    request.setDescription(qf6.M0(2131742470, null));
+                                                    request.setDescription(qf6.M0(2131742469, null));
                                                     request.setNotificationVisibility(1);
                                                     request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                     DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -1315,7 +1315,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                     }
                                                     pw0 pw0Var2 = lw0Var22.R;
                                                     if (pw0Var2 != null) {
-                                                        new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742469, guessFileName))).k(true);
+                                                        new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
                                                         break;
                                                     }
                                                 } catch (Exception e32) {

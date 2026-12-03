@@ -2,7 +2,7 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vx7 implements qic {
     public final /* synthetic */ byte a;
@@ -28,19 +28,19 @@ public final /* synthetic */ class vx7 implements qic {
         switch (b) {
             case 0:
                 c41 j = kx7Var.j();
-                gy7.t(this.b, this.c, this.d, j, (String) obj, this.f);
+                gy7.u(this.b, this.c, this.d, j, (String) obj, this.f);
                 break;
             case 1:
                 c41 j2 = kx7Var.j();
-                gy7.t(this.b, this.c, this.d, j2, (String) obj, this.f);
+                gy7.u(this.b, this.c, this.d, j2, (String) obj, this.f);
                 break;
             case 2:
                 c41 j3 = kx7Var.j();
-                gy7.t(this.b, this.c, this.d, j3, (String) obj, this.f);
+                gy7.u(this.b, this.c, this.d, j3, (String) obj, this.f);
                 break;
             default:
                 c41 j4 = kx7Var.j();
-                gy7.t(this.b, this.c, this.d, j4, (String) obj, this.f);
+                gy7.u(this.b, this.c, this.d, j4, (String) obj, this.f);
                 break;
         }
     }

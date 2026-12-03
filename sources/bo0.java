@@ -8,7 +8,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class bo0 extends ly0 {
     public static bo0 k1;
@@ -93,7 +93,7 @@ public final class bo0 extends ly0 {
         z7a z7aVar = new z7a(e8aVar, (byte) 0);
         z7a z7aVar2 = new z7a(e8aVar, (byte) 6);
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
-        String M0 = qf6.M0(2131743474, "UnsavedChanges");
+        String M0 = qf6.M0(2131743473, "UnsavedChanges");
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
         qdVar.U = b != 1 ? b != 2 ? b != 3 ? "" : qf6.M0(2131753581, "BoostingApplyChangesCountries") : qf6.M0(2131753582, "BoostingApplyChangesChannels") : qf6.M0(2131753580, "BoostingApplyChangesUsers");

@@ -9,7 +9,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class z88 extends FrameLayout implements ptb {
     public final TextView a;
@@ -31,9 +31,9 @@ public final class z88 extends FrameLayout implements ptb {
         boolean z = a98Var.n0;
         boolean z2 = h98Var.a;
         if (z) {
-            textView.setText(qf6.M0(z2 ? 2131752270 : 2131743369, null));
+            textView.setText(qf6.M0(z2 ? 2131752270 : 2131743368, null));
         } else {
-            textView.setText(qf6.M0(z2 ? 2131752283 : 2131743372, null));
+            textView.setText(qf6.M0(z2 ? 2131752283 : 2131743371, null));
         }
         addView(textView, sye.d(-1, -2.0f, 23, 20.0f, 0.0f, 20.0f, 0.0f));
         this.c = new cm(pl.M(24.0f), 13, this, false);
@@ -92,7 +92,7 @@ public final class z88 extends FrameLayout implements ptb {
         } else {
             cmVar.g(null, z);
             if (this.b == null) {
-                this.b = new nqb(qf6.M0(a98Var.q0.a ? 2131752269 : 2131743368, null), 16.0f, null);
+                this.b = new nqb(qf6.M0(a98Var.q0.a ? 2131752269 : 2131743367, null), 16.0f, null);
             }
         }
     }

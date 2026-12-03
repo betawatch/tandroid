@@ -3,7 +3,7 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class fqc extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -61,7 +61,7 @@ public final class fqc extends AnimatorListenerAdapter {
                 qqcVar.S.setVisibility(8);
                 break;
             case 5:
-                qqcVar.F.setText(qf6.M0(2131743126, null));
+                qqcVar.F.setText(qf6.M0(2131743125, null));
                 qqcVar.F.animate().alpha(1.0f).setDuration(70L).setListener(null).start();
                 break;
             case 6:

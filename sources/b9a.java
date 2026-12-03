@@ -6,7 +6,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class b9a extends f9 {
     public final /* synthetic */ c9a c;
@@ -26,7 +26,7 @@ public final class b9a extends f9 {
         j9a j9aVar = k9aVar.F;
         final byte b2 = 0;
         boolean z = j9aVar != null && j9aVar.f;
-        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, z ? R.drawable.menu_views_reposts : k9aVar.P.a ? R.drawable.menu_views_reactions2 : R.drawable.menu_views_reactions, qf6.M0(z ? 2131745002 : 2131745003, null), false, k9aVar.s);
+        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, z ? R.drawable.menu_views_reposts : k9aVar.P.a ? R.drawable.menu_views_reactions2 : R.drawable.menu_views_reactions, qf6.M0(z ? 2131745001 : 2131745002, null), false, k9aVar.s);
         if (!k9aVar.P.a) {
             c.setAlpha(0.5f);
         }
@@ -87,7 +87,7 @@ public final class b9a extends f9 {
                 }
             }
         });
-        a8 c2 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, !k9aVar.P.a ? R.drawable.menu_views_recent2 : R.drawable.menu_views_recent, qf6.M0(2131745001, null), false, k9aVar.s);
+        a8 c2 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, !k9aVar.P.a ? R.drawable.menu_views_recent2 : R.drawable.menu_views_recent, qf6.M0(2131745000, null), false, k9aVar.s);
         if (k9aVar.P.a) {
             c2.setAlpha(0.5f);
         }
@@ -151,7 +151,7 @@ public final class b9a extends f9 {
         View j8Var = new j8(wtb.H8, k9aVar.s, c9aVar.getContext());
         j8Var.setTag(R.id.fit_width_tag, 1);
         actionBarPopupWindow$ActionBarPopupWindowLayout.a(j8Var, sye.o(-1, 8));
-        String M0 = qf6.M0(z ? 2131744140 : 2131744083, null);
+        String M0 = qf6.M0(z ? 2131744139 : 2131744082, null);
         x73 x73Var = k9aVar.s;
         TextView textView = new TextView(actionBarPopupWindow$ActionBarPopupWindowLayout.getContext());
         textView.setTextSize(1, 13.0f);

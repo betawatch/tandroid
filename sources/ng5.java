@@ -30,7 +30,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class ng5 extends e implements as7, ta4, View.OnClickListener, a8d {
     public ss4 E;
@@ -519,7 +519,7 @@ public class ng5 extends e implements as7, ta4, View.OnClickListener, a8d {
                     if (z2) {
                         if (z) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                            String M0 = qf6.M0(2131743365, null);
+                            String M0 = qf6.M0(2131743364, null);
                             qd qdVar = alertDialog$Builder.a;
                             qdVar.S = M0;
                             qdVar.U = qf6.M0(2131746486, null);
@@ -786,7 +786,7 @@ public class ng5 extends e implements as7, ta4, View.OnClickListener, a8d {
                     pl.C3(i3, wg5Var, null);
                     wx0.E.a();
                     String r = j >= 0 ? mhc.r(ah7.s1(this.currentAccount).X1(Long.valueOf(j))) : "";
-                    (ah7.s1(this.currentAccount).N3() ? c41.b0(this).Q(R.raw.star_premium_2, 36, pl.U2(qf6.a0(null, null, 2131743399, r))) : c41.b0(this).K(R.raw.star_premium_2, pl.U2(qf6.a0(null, null, 2131743399, r)), qf6.M0(2131743398, null), new cg5(this, (byte) 2))).j();
+                    (ah7.s1(this.currentAccount).N3() ? c41.b0(this).Q(R.raw.star_premium_2, 36, pl.U2(qf6.a0(null, null, 2131743398, r))) : c41.b0(this).K(R.raw.star_premium_2, pl.U2(qf6.a0(null, null, 2131743398, r)), qf6.M0(2131743397, null), new cg5(this, (byte) 2))).j();
                     return;
                 }
                 vg5 vg5Var5 = (vg5) this.a0.f(j);
@@ -802,7 +802,7 @@ public class ng5 extends e implements as7, ta4, View.OnClickListener, a8d {
                         String M0 = qf6.M0(R.string.AppName, null);
                         qd qdVar2 = alertDialog$Builder.a;
                         qdVar2.S = M0;
-                        qdVar2.U = qf6.M0(2131745007, null);
+                        qdVar2.U = qf6.M0(2131745006, null);
                         alertDialog$Builder.j(qf6.M0(2131747545, null), null);
                         showDialog(qdVar2);
                         return;
@@ -1071,15 +1071,15 @@ public class ng5 extends e implements as7, ta4, View.OnClickListener, a8d {
             return;
         }
         if (this.S || ((lg5Var = this.w) != null && lg5Var.H == 0)) {
-            l7Var.setHint(qf6.M0(2131745482, null));
+            l7Var.setHint(qf6.M0(2131745481, null));
             return;
         }
         if (this.P || this.Q) {
-            l7Var.setHint(qf6.M0(2131745481, null));
+            l7Var.setHint(qf6.M0(2131745480, null));
         } else if (this.R) {
             l7Var.setHint(qf6.M0(2131748030, null));
         } else {
-            l7Var.setHint(qf6.M0(2131745308, null));
+            l7Var.setHint(qf6.M0(2131745307, null));
         }
     }
 

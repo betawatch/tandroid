@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class n7a extends mz0 {
     public TLRPC.Chat O1;
@@ -75,7 +75,7 @@ public final class n7a extends mz0 {
         f7aVar.setTextIsSelectable(false);
         f7aVar.setOnEditorActionListener(new j(this, (byte) 23));
         f7aVar.addTextChangedListener(new g7a(this));
-        f7aVar.setHint(qf6.M0(2131745470, null));
+        f7aVar.setHint(qf6.M0(2131745469, null));
         frameLayout2.addView(f7aVar, sye.e(-1, -1, es7.D1));
         frameLayout.addView(frameLayout2, sye.d(-1, 40.0f, 23, 11.0f, 0.0f, 11.0f, 0.0f));
         ViewGroup viewGroup = this.b;

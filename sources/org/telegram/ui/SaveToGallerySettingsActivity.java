@@ -10,7 +10,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
     public int a;
@@ -67,17 +67,17 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             if (z) {
                 braVar.setTitle(qf6.M0(2131747609, null));
             } else {
-                braVar.setTitle(qf6.M0(2131745640, null));
+                braVar.setTitle(qf6.M0(2131745639, null));
             }
         } else {
             int i = this.a;
             bra braVar2 = this.simpleActionBar;
             if (i == 1) {
-                braVar2.setTitle(qf6.M0(2131745632, null));
+                braVar2.setTitle(qf6.M0(2131745631, null));
             } else if (i == 2) {
-                braVar2.setTitle(qf6.M0(2131745639, null));
+                braVar2.setTitle(qf6.M0(2131745638, null));
             } else {
-                braVar2.setTitle(qf6.M0(2131745641, null));
+                braVar2.setTitle(qf6.M0(2131745640, null));
             }
         }
         mc9 mc9Var = new mc9(context, null);
@@ -103,7 +103,7 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             frameLayout2.setBackground(otb.f(wtb.Fi, 8.0f));
             TextView textView = new TextView(getParentActivity());
             textView.setTextSize(1, 14.0f);
-            textView.setText(qf6.M0(this.d ? 2131754425 : 2131745656, null));
+            textView.setText(qf6.M0(this.d ? 2131754425 : 2131745655, null));
             textView.setGravity(17);
             textView.setTypeface(pl.o());
             uub.X(textView, wtb.Ji, null);
@@ -148,16 +148,16 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             arrayList2.add(new qy9(9));
             arrayList2.add(new qy9(3));
         }
-        arrayList2.add(new qy9(5, qf6.M0(2131745642, null)));
+        arrayList2.add(new qy9(5, qf6.M0(2131745641, null)));
         this.e = arrayList2.size();
         arrayList2.add(new qy9(6));
         this.f = arrayList2.size();
         arrayList2.add(new qy9(6));
         if (this.c != null) {
-            M0 = qf6.M0(2131745637, null);
+            M0 = qf6.M0(2131745636, null);
         } else {
             int i = this.a;
-            M0 = i == 1 ? qf6.M0(2131745635, null) : i == 4 ? qf6.M0(2131745638, null) : i == 2 ? qf6.M0(2131745636, null) : null;
+            M0 = i == 1 ? qf6.M0(2131745634, null) : i == 4 ? qf6.M0(2131745637, null) : i == 2 ? qf6.M0(2131745635, null) : null;
         }
         arrayList2.add(new qy9(7, M0));
         if (c0().b) {

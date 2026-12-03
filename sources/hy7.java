@@ -9,7 +9,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class hy7 {
     public final byte a;
@@ -86,7 +86,7 @@ public final class hy7 {
             if (i2 != 0 && wallettransaction.amount > 0 && (nftitem = wallettransaction.nft) != null) {
                 TL_stars.StarGift starGift = nftitem.gift;
                 if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                    i = gy7.g((TL_stars.TL_starGiftUnique) starGift);
+                    i = gy7.h((TL_stars.TL_starGiftUnique) starGift);
                     if (i > 0 || i >= 10000) {
                         j = 0;
                     } else {
@@ -119,7 +119,7 @@ public final class hy7 {
         if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
             TL_wallet.walletOnchainGiftActionOfferCreate walletonchaingiftactionoffercreate = (TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction;
             long j4 = wallettransaction.amount;
-            return new hy7(5, R.drawable.wallet_transaction_out, false, 0, -(j4 != 0 ? Math.abs(j4) : walletonchaingiftactionoffercreate.amount), walletonchaingiftactionoffercreate.price, walletonchaingiftactionoffercreate.service_fee, 0L, walletonchaingiftactionoffercreate.expires_at, walletonchaingiftactionoffercreate.counterparty_address, 2131742655);
+            return new hy7(5, R.drawable.wallet_transaction_out, false, 0, -(j4 != 0 ? Math.abs(j4) : walletonchaingiftactionoffercreate.amount), walletonchaingiftactionoffercreate.price, walletonchaingiftactionoffercreate.service_fee, 0L, walletonchaingiftactionoffercreate.expires_at, walletonchaingiftactionoffercreate.counterparty_address, 2131742654);
         }
         if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
             TL_wallet.walletOnchainGiftActionOfferAccept walletonchaingiftactionofferaccept = (TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction;
@@ -149,7 +149,7 @@ public final class hy7 {
 
     public static hy7 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
         long j4 = wallettransaction.amount;
-        return new hy7(i, R.drawable.wallet_transaction_in, true, 0, j4 != 0 ? Math.abs(j4) : j, j2, 0L, j3, 0, str, 2131742655);
+        return new hy7(i, R.drawable.wallet_transaction_in, true, 0, j4 != 0 ? Math.abs(j4) : j, j2, 0L, j3, 0, str, 2131742654);
     }
 
     public static SpannableStringBuilder f(int i, long j) {
@@ -165,28 +165,28 @@ public final class hy7 {
                 if (j2 == 0) {
                     j2 = Math.abs(j);
                 }
-                return f(2131742695, j2);
+                return f(2131742694, j2);
             case 1:
                 if (j != 0) {
                     j2 = Math.abs(j);
                 }
-                return f(2131742684, j2);
+                return f(2131742683, j2);
             case 2:
-                return f(2131742694, Math.abs(j));
+                return f(2131742693, Math.abs(j));
             case 3:
-                return j2 != 0 ? f(2131742688, j2) : qf6.M0(2131742689, null);
+                return j2 != 0 ? f(2131742687, j2) : qf6.M0(2131742688, null);
             case 4:
-                return qf6.M0(2131742687, null);
+                return qf6.M0(2131742686, null);
             case 5:
-                return qf6.M0(2131742690, null);
+                return qf6.M0(2131742689, null);
             case 6:
-                return qf6.M0(2131742693, null);
-            case 7:
                 return qf6.M0(2131742692, null);
-            case 8:
+            case 7:
                 return qf6.M0(2131742691, null);
+            case 8:
+                return qf6.M0(2131742690, null);
             case 9:
-                return f(2131742686, j2);
+                return f(2131742685, j2);
             default:
                 return "";
         }
@@ -195,25 +195,25 @@ public final class hy7 {
     public final String e() {
         switch (this.a) {
             case 0:
-                return qf6.M0(2131742681, null);
-            case 1:
-                return qf6.M0(2131742678, null);
-            case 2:
-                return qf6.M0(2131742683, null);
-            case 3:
                 return qf6.M0(2131742680, null);
-            case 4:
-                return qf6.M0(2131742679, null);
-            case 5:
-                return qf6.M0(2131742690, null);
-            case 6:
-                return qf6.M0(2131742693, null);
-            case 7:
-                return qf6.M0(2131742692, null);
-            case 8:
-                return qf6.M0(2131742691, null);
-            case 9:
+            case 1:
+                return qf6.M0(2131742677, null);
+            case 2:
                 return qf6.M0(2131742682, null);
+            case 3:
+                return qf6.M0(2131742679, null);
+            case 4:
+                return qf6.M0(2131742678, null);
+            case 5:
+                return qf6.M0(2131742689, null);
+            case 6:
+                return qf6.M0(2131742692, null);
+            case 7:
+                return qf6.M0(2131742691, null);
+            case 8:
+                return qf6.M0(2131742690, null);
+            case 9:
+                return qf6.M0(2131742681, null);
             default:
                 return "";
         }

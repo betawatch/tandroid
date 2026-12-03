@@ -38,7 +38,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class hm9 extends e implements as7 {
     public o3c A0;
@@ -174,13 +174,13 @@ public final class hm9 extends e implements as7 {
             return qf6.M0(2131748833, null);
         }
         if (i == 16) {
-            return qf6.M0(2131743528, null);
+            return qf6.M0(2131743527, null);
         }
         if (i == 8) {
-            return qf6.M0(2131744074, null);
+            return qf6.M0(2131744073, null);
         }
         if (i == 256) {
-            return qf6.M0(2131744903, null);
+            return qf6.M0(2131744902, null);
         }
         if (i == 4) {
             return qf6.M0(2131748093, null);
@@ -189,10 +189,10 @@ public final class hm9 extends e implements as7 {
             return qf6.M0(2131749049, null);
         }
         if (i == 16384) {
-            return qf6.M0(2131744062, null);
+            return qf6.M0(2131744061, null);
         }
         if (i == 32768) {
-            return qf6.M0(2131743964, null);
+            return qf6.M0(2131743963, null);
         }
         return null;
     }
@@ -778,7 +778,7 @@ public final class hm9 extends e implements as7 {
         uub.R(this.W, wtb.f0(getThemedColor(i3), 1, -1), null, uub.M(i3), getResourceProvider());
         uub.s(this.W, i4, getResourceProvider(), mode);
         d5f.a(this.W);
-        this.W.setContentDescription(qf6.M0(2131743526, null));
+        this.W.setContentDescription(qf6.M0(2131743525, null));
         this.W.setOnClickListener(new pl9(this, (byte) 3));
         this.V.addView(this.W, sye.r(41, 41, 16));
         ImageView imageView6 = new ImageView(context);
@@ -920,7 +920,7 @@ public final class hm9 extends e implements as7 {
         linearLayout5.addView(this.v0, sye.t(38, 38, 16, linearLayout5.getChildCount() > 0 ? 2 : 0, 0, 0, 0));
         dm9 dm9Var2 = new dm9(R.drawable.iv_button, getResourceProvider(), context);
         this.s0 = dm9Var2;
-        dm9Var2.setContentDescription(qf6.M0(2131745723, null));
+        dm9Var2.setContentDescription(qf6.M0(2131745722, null));
         this.s0.setOnClickListener(new pl9(this, (byte) 13));
         LinearLayout linearLayout6 = this.j0;
         linearLayout6.addView(this.s0, sye.t(38, 38, 16, linearLayout6.getChildCount() > 0 ? 2 : 0, 0, 0, 0));
@@ -970,7 +970,7 @@ public final class hm9 extends e implements as7 {
         ck3Var.setBackground(new gm9(wtb.b0(pl.M(22.0f), getThemedColor(wtb.Pe))));
         d5f.a(this.z0);
         this.b0.addView(this.z0, sye.q(44, 44, 0.0f, 5, 8, 0, 0, 0));
-        this.z0.setContentDescription(qf6.M0(2131745353, null));
+        this.z0.setContentDescription(qf6.M0(2131745352, null));
         this.z0.setOnClickListener(new pl9(this, b2));
         this.z0.setOnLongClickListener(new mt(this, (byte) 13));
         ck3 ck3Var2 = this.z0;
@@ -1810,13 +1810,13 @@ public final class hm9 extends e implements as7 {
                 dy5 K = dy5.K(this, this.z0);
                 boolean D = mhc.D(this.K.i());
                 if (this.K.M4()) {
-                    K.b(R.drawable.msg_calendar2, qf6.M0(D ? 2131745227 : 2131745572, null), new wt((Object) this, a, (byte) 28), false);
+                    K.b(R.drawable.msg_calendar2, qf6.M0(D ? 2131745226 : 2131745571, null), new wt((Object) this, a, (byte) 28), false);
                     if (!D && a > 0) {
-                        K.b(R.drawable.msg_online, qf6.M0(2131745299, null), new ql9(this, b), false);
+                        K.b(R.drawable.msg_online, qf6.M0(2131745298, null), new ql9(this, b), false);
                     }
                 }
                 if (!D) {
-                    K.b(R.drawable.input_notify_off, qf6.M0(2131745296, null), new ql9(this, (byte) 6), false);
+                    K.b(R.drawable.input_notify_off, qf6.M0(2131745295, null), new ql9(this, (byte) 6), false);
                 }
                 K.b0();
                 this.P0.q(K);

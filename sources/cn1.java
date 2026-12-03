@@ -18,7 +18,7 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cn1 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
@@ -38,7 +38,7 @@ public final /* synthetic */ class cn1 implements View.OnLongClickListener {
     /* JADX WARN: Can't wrap try/catch for region: R(7:(4:244|245|246|(14:248|249|250|251|252|253|254|255|256|257|258|259|260|(2:262|263)))(1:332)|256|257|258|259|260|(0)) */
     /* JADX WARN: Code restructure failed: missing block: B:109:0x0713, code lost:
     
-        r5 = 2131745572;
+        r5 = 2131745571;
      */
     /* JADX WARN: Code restructure failed: missing block: B:111:0x070b, code lost:
     
@@ -63,7 +63,7 @@ public final /* synthetic */ class cn1 implements View.OnLongClickListener {
      */
     /* JADX WARN: Code restructure failed: missing block: B:65:0x070f, code lost:
     
-        r5 = 2131745227;
+        r5 = 2131745226;
      */
     /* JADX WARN: Code restructure failed: missing block: B:66:0x0716, code lost:
     
@@ -911,7 +911,7 @@ public final /* synthetic */ class cn1 implements View.OnLongClickListener {
                             cw1Var2 = cw1Var5;
                         }
                         if (x22Var.L2 == null && !D) {
-                            I.b(R.drawable.input_notify_off, qf6.M0(2131745296, r4), new tr0(x22Var, (byte) 6), false);
+                            I.b(R.drawable.input_notify_off, qf6.M0(2131745295, r4), new tr0(x22Var, (byte) 6), false);
                         }
                         if (x22Var.L2 == null && z && cw1Var2 != null && oe2.V(cw1Var2.e) && (chatFull = cw1Var2.s8) != null && chatFull.paid_media_allowed) {
                             I.b(R.drawable.menu_feature_paid, qf6.M0(2131747444, r4), r4, false);

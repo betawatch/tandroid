@@ -54,7 +54,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.CheckBoxSquare;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class sl6 extends vsa implements AdapterView.OnItemSelectedListener, as7 {
     public final ji2 E;
@@ -125,7 +125,7 @@ public final class sl6 extends vsa implements AdapterView.OnItemSelectedListener
         this.c = textView;
         zt2.s(textView, 1, 18.0f);
         final byte b3 = 2;
-        textView.setText(qf6.M0(tl6Var.G == 2 ? 2131752511 : 2131742348, null));
+        textView.setText(qf6.M0(tl6Var.G == 2 ? 2131752511 : 2131742347, null));
         textView.setGravity(17);
         textView.setLineSpacing(pl.M(2.0f), 1.0f);
         addView(textView, sye.d(-1, -2.0f, 1, 32.0f, 0.0f, 32.0f, 0.0f));
@@ -133,7 +133,7 @@ public final class sl6 extends vsa implements AdapterView.OnItemSelectedListener
         textView.setOnClickListener(new sz5(this, context, b4));
         oa6 oa6Var = new oa6(context, null);
         this.n = oa6Var;
-        oa6Var.setText(qf6.M0(tl6Var.G == 2 ? 2131752512 : 2131744548, null));
+        oa6Var.setText(qf6.M0(tl6Var.G == 2 ? 2131752512 : 2131744547, null));
         oa6Var.setTextSize(1, 14.0f);
         oa6Var.setGravity(17);
         oa6Var.setLineSpacing(pl.M(2.0f), 1.0f);
@@ -188,12 +188,12 @@ public final class sl6 extends vsa implements AdapterView.OnItemSelectedListener
                             if (z2) {
                                 c41Var = new c41(b66Var, null);
                                 str = "SyncContactsOn";
-                                i2 = 2131743927;
+                                i2 = 2131743926;
                                 i3 = R.raw.contacts_sync_on;
                             } else {
                                 c41Var = new c41(b66Var, null);
                                 str = "SyncContactsOff";
-                                i2 = 2131743928;
+                                i2 = 2131743927;
                                 i3 = R.raw.contacts_sync_off;
                             }
                             zt2.v(str, i2, c41Var, i3, 36);
@@ -340,7 +340,7 @@ public final class sl6 extends vsa implements AdapterView.OnItemSelectedListener
         if (tl6Var.y && tl6Var.G == 0) {
             ji2 ji2Var = new ji2(context, 2);
             this.y = ji2Var;
-            ji2Var.e(qf6.M0(2131743935, "SyncContacts"), "", tl6Var.E, false, false);
+            ji2Var.e(qf6.M0(2131743934, "SyncContacts"), "", tl6Var.E, false, false);
             addView(ji2Var, sye.t(-2, -1, 51, 16, 0, 16 + ((qf6.a0 && pl.O1()) ? 56 : 0), 0));
             ji2Var.setOnClickListener(new View.OnClickListener(this) { // from class: jl6
                 public final /* synthetic */ sl6 b;
@@ -369,12 +369,12 @@ public final class sl6 extends vsa implements AdapterView.OnItemSelectedListener
                                 if (z2) {
                                     c41Var = new c41(b66Var, null);
                                     str = "SyncContactsOn";
-                                    i2 = 2131743927;
+                                    i2 = 2131743926;
                                     i3 = R.raw.contacts_sync_on;
                                 } else {
                                     c41Var = new c41(b66Var, null);
                                     str = "SyncContactsOff";
-                                    i2 = 2131743928;
+                                    i2 = 2131743927;
                                     i3 = R.raw.contacts_sync_off;
                                 }
                                 zt2.v(str, i2, c41Var, i3, 36);
@@ -443,12 +443,12 @@ public final class sl6 extends vsa implements AdapterView.OnItemSelectedListener
                                 if (z22) {
                                     c41Var = new c41(b66Var, null);
                                     str = "SyncContactsOn";
-                                    i2 = 2131743927;
+                                    i2 = 2131743926;
                                     i3 = R.raw.contacts_sync_on;
                                 } else {
                                     c41Var = new c41(b66Var, null);
                                     str = "SyncContactsOff";
-                                    i2 = 2131743928;
+                                    i2 = 2131743927;
                                     i3 = R.raw.contacts_sync_off;
                                 }
                                 zt2.v(str, i2, c41Var, i3, 36);
@@ -621,7 +621,7 @@ public final class sl6 extends vsa implements AdapterView.OnItemSelectedListener
 
     @Override // vsa
     public String getHeaderName() {
-        return qf6.M0(2131742338, "YourPhone");
+        return qf6.M0(2131742337, "YourPhone");
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -739,7 +739,7 @@ public final class sl6 extends vsa implements AdapterView.OnItemSelectedListener
             z5 = true;
         }
         if (this.F == z2) {
-            this.h0.z1(qf6.M0(2131745783, null), qf6.M0(2131752091, "ChooseCountry"));
+            this.h0.z1(qf6.M0(2131745782, null), qf6.M0(2131752091, "ChooseCountry"));
             this.h0.y1(false, z2);
             return;
         }

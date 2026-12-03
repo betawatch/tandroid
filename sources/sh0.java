@@ -5,7 +5,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class sh0 extends ds4 {
     public int P = -1;
@@ -20,7 +20,7 @@ public abstract class sh0 extends ds4 {
         boolean z = iArr.length > 0 && iArr[0] == 0;
         if (i == 104) {
             if (!z) {
-                y(R.raw.permission_request_camera, qf6.M0(2131742921, null));
+                y(R.raw.permission_request_camera, qf6.M0(2131742920, null));
                 return true;
             }
             fd5 fd5Var = fd5.o5;

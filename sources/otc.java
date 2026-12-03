@@ -36,7 +36,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.c;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class otc extends View {
     public static int L3;
@@ -328,7 +328,7 @@ public final class otc extends View {
         this.u1 = new Paint(1);
         this.v1 = new Paint(1);
         this.y1 = Float.NaN;
-        this.A1 = qf6.M0(2131744971, null);
+        this.A1 = qf6.M0(2131744970, null);
         this.O1 = new RectF();
         this.P1 = new RectF();
         this.Q1 = new RectF();
@@ -1318,7 +1318,7 @@ public final class otc extends View {
                 eyVar = new ey(this, this.e.getTextSize());
                 this.D1 = eyVar;
             }
-            eyVar.j(qf6.M0(2131744952, null), false);
+            eyVar.i(qf6.M0(2131744951, null), false);
             this.S0 = null;
             this.G1 = 0.0f;
             this.q2 = false;
@@ -2089,7 +2089,7 @@ public final class otc extends View {
         if (str != null) {
             f3 = 6.0f;
             f4 = 22.0f;
-            if (textPaint.measureText(this.B1) + pl.M(6.0f) + pl.M(18.0f) + pl.M(12.0f) + pl.M(8.0f) + pl.M(8.0f) + pl.M(13.0f) > (rectF.right - (((rectF.left + pl.M(2.0f)) + i) + pl.M(8.0f))) - ((this.T || !z) ? 0.0f : (textPaint.measureText(qf6.M0(2131745353, null)) + (pl.M(8.0f) + (pl.M(22.0f) + (pl.M(12.0f) + pl.M(8.0f))))) + pl.M(16.0f))) {
+            if (textPaint.measureText(this.B1) + pl.M(6.0f) + pl.M(18.0f) + pl.M(12.0f) + pl.M(8.0f) + pl.M(8.0f) + pl.M(13.0f) > (rectF.right - (((rectF.left + pl.M(2.0f)) + i) + pl.M(8.0f))) - ((this.T || !z) ? 0.0f : (textPaint.measureText(qf6.M0(2131745352, null)) + (pl.M(8.0f) + (pl.M(22.0f) + (pl.M(12.0f) + pl.M(8.0f))))) + pl.M(16.0f))) {
                 this.F1 = this.E1;
             }
         } else {
@@ -2199,7 +2199,7 @@ public final class otc extends View {
             rectF4.setEmpty();
             return;
         }
-        String M0 = qf6.M0(2131745353, null);
+        String M0 = qf6.M0(2131745352, null);
         float M7 = s + pl.M(8.0f);
         rectF4.set(M7, f8, textPaint.measureText(M0) + pl.M(12.0f) + M7 + pl.M(f4) + pl.M(8.0f) + pl.M(16.0f), M2);
         if (this.d2 == null) {
@@ -2238,7 +2238,7 @@ public final class otc extends View {
         float M;
         float f4 = this.a0;
         float M2 = pl.M(36.0f);
-        String M0 = qf6.M0(this.q2 ? 2131744963 : 2131744964, null);
+        String M0 = qf6.M0(this.q2 ? 2131744962 : 2131744963, null);
         float m = m();
         RectF rectF = this.j0;
         float M4 = rectF.left + pl.M(2.0f);
@@ -2447,7 +2447,7 @@ public final class otc extends View {
     }
 
     public final float m() {
-        return this.n.measureText(qf6.M0(this.q2 ? 2131744963 : 2131744964, null)) + pl.M(6.0f) + pl.M(24.0f) + pl.M(12.0f) + pl.M(12.0f) + pl.M(1.0f) + pl.M(8.0f) + pl.M(14.0f) + pl.M(10.0f);
+        return this.n.measureText(qf6.M0(this.q2 ? 2131744962 : 2131744963, null)) + pl.M(6.0f) + pl.M(24.0f) + pl.M(12.0f) + pl.M(12.0f) + pl.M(1.0f) + pl.M(8.0f) + pl.M(14.0f) + pl.M(10.0f);
     }
 
     public final boolean n() {
@@ -2767,21 +2767,21 @@ public final class otc extends View {
         StaticLayout staticLayout2 = this.S0;
         TextPaint textPaint5 = this.f;
         if (staticLayout2 == null) {
-            this.S0 = b(qf6.L0(2131744952), textPaint4);
+            this.S0 = b(qf6.L0(2131744951), textPaint4);
             i2 = -16777216;
             int v0 = wtb.v0(wtb.Me, this.b);
             textPaint5.setTextSize(textPaint4.getTextSize());
             if (this.M) {
-                i = 2131744952;
+                i = 2131744951;
                 v0 = mo2.f(0.3f, hp3.d(v0) | (-16777216), hp3.e(-7359233));
             } else {
-                i = 2131744952;
+                i = 2131744951;
             }
             textPaint5.setColor(v0);
             this.h = Color.alpha(textPaint5.getColor());
-            this.T0 = b(qf6.L0(2131744946), textPaint5);
+            this.T0 = b(qf6.L0(2131744945), textPaint5);
         } else {
-            i = 2131744952;
+            i = 2131744951;
             i2 = -16777216;
         }
         float height = this.S0.getHeight();
@@ -3220,7 +3220,7 @@ public final class otc extends View {
                                             if (str == null) {
                                                 str = qf6.L0(i);
                                             }
-                                            eyVar.j(str, false);
+                                            eyVar.i(str, false);
                                         }
                                         ey eyVar2 = otcVar.D1;
                                         ((um) eyVar2.d).d(eyVar2.b);
@@ -3707,7 +3707,7 @@ public final class otc extends View {
                         if (wtcVar4.L != null && ((b = wtcVar4.c) == 2 || b == 4)) {
                             String[] M = DictationAsr.M();
                             ArrayList arrayList = new ArrayList();
-                            arrayList.add(qf6.M0(2131744975, null));
+                            arrayList.add(qf6.M0(2131744974, null));
                             boolean y = DictationAsr.y();
                             int i4 = y ? 0 : -1;
                             for (int i5 = 0; i5 < M.length; i5++) {
@@ -4016,15 +4016,15 @@ public final class otc extends View {
         }
         this.C1 = str;
         if (str == null) {
-            str = qf6.M0(2131744952, null);
+            str = qf6.M0(2131744951, null);
         }
         ey eyVar = this.D1;
         if (eyVar == null) {
             ey eyVar2 = new ey(this, this.e.getTextSize());
             this.D1 = eyVar2;
-            eyVar2.j(str, false);
+            eyVar2.i(str, false);
         } else {
-            eyVar.j(str, true);
+            eyVar.i(str, true);
         }
         invalidate();
     }

@@ -61,7 +61,7 @@ import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class x22 extends xy implements as7, gy0, ta4 {
     public final vn A0;
@@ -481,7 +481,7 @@ public class x22 extends xy implements as7, gy0, ta4 {
         b2.Y(false, false);
         ira a2 = braVar.getMenu().a(-102, R.drawable.outline_header_search);
         this.n2 = a2;
-        a2.setContentDescription(qf6.M0(2131745549, null));
+        a2.setContentDescription(qf6.M0(2131745548, null));
         a2.Y(false, false);
         ira a3 = braVar.getMenu().a(-103, R.drawable.ic_ab_other);
         this.o2 = a3;
@@ -621,7 +621,7 @@ public class x22 extends xy implements as7, gy0, ta4 {
             this.u2 = r7Var3;
             r7Var3.setLongClickEnabled(false);
             r7Var3.setIcon(R.drawable.outline_header_search);
-            r7Var3.setContentDescription(qf6.M0(2131745549, null));
+            r7Var3.setContentDescription(qf6.M0(2131745548, null));
             r7Var3.setVisibility(4);
             r7Var3.setAlpha(0.0f);
             r7Var3.setTranslationX(-pl.M(42.0f));
@@ -644,7 +644,7 @@ public class x22 extends xy implements as7, gy0, ta4 {
         r7Var4.setBackground(f04);
         uub.j(r7Var4, f04, null, M6, stbVar);
         final byte b4 = 0;
-        r7Var4.e(1, R.drawable.msg_addbot, qf6.M0(2131744518, null)).setOnClickListener(new View.OnClickListener(this) { // from class: c12
+        r7Var4.e(1, R.drawable.msg_addbot, qf6.M0(2131744517, null)).setOnClickListener(new View.OnClickListener(this) { // from class: c12
             public final /* synthetic */ x22 b;
 
             {

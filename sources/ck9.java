@@ -21,7 +21,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ck9 extends FrameLayout {
     public final /* synthetic */ byte a = 0;
@@ -50,21 +50,21 @@ public final class ck9 extends FrameLayout {
         TextView textView = new TextView(context);
         textView.setTextColor(-1);
         textView.setTypeface(pl.o());
-        textView.setText(qf6.M0(2131744404, null));
+        textView.setText(qf6.M0(2131744403, null));
         textView.setTextSize(1, 20.0f);
         linearLayout.addView(textView, sye.o(-2, -2));
         TextView textView2 = new TextView(context);
         textView2.setTextColor(-1761607681);
-        textView2.setText(qf6.M0(2131744401, null));
+        textView2.setText(qf6.M0(2131744400, null));
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(1);
         linearLayout.addView(textView2, sye.k(68.0f, 8.0f, 68.0f, 36.0f, -2, -2));
         ArrayList arrayList = new ArrayList(4);
         this.d = arrayList;
-        arrayList.add(new acb(context, R.raw.stories_intro_go_forward, qf6.M0(2131744408, null), qf6.M0(2131744407, null)));
-        arrayList.add(new acb(context, R.raw.stories_intro_pause, qf6.M0(2131744403, null), qf6.M0(2131744402, null)));
-        arrayList.add(new acb(context, R.raw.stories_intro_go_back, qf6.M0(2131744410, null), qf6.M0(2131744409, null)));
-        arrayList.add(new acb(context, R.raw.stories_intro_go_to_next, qf6.M0(2131744406, null), qf6.M0(2131744405, null)));
+        arrayList.add(new acb(context, R.raw.stories_intro_go_forward, qf6.M0(2131744407, null), qf6.M0(2131744406, null)));
+        arrayList.add(new acb(context, R.raw.stories_intro_pause, qf6.M0(2131744402, null), qf6.M0(2131744401, null)));
+        arrayList.add(new acb(context, R.raw.stories_intro_go_back, qf6.M0(2131744409, null), qf6.M0(2131744408, null)));
+        arrayList.add(new acb(context, R.raw.stories_intro_go_to_next, qf6.M0(2131744405, null), qf6.M0(2131744404, null)));
         int measuredWidth = vhbVar.getMeasuredWidth() - pl.M(100.0f);
         int size = arrayList.size();
         int i2 = 0;
@@ -98,7 +98,7 @@ public final class ck9 extends FrameLayout {
         TextView textView3 = new TextView(context);
         textView3.setTextColor(-1);
         textView3.setTypeface(pl.o());
-        textView3.setText(qf6.M0(2131744411, null));
+        textView3.setText(qf6.M0(2131744410, null));
         textView3.setTextSize(1, 14.0f);
         linearLayout.addView(textView3, sye.k(0.0f, 73.0f, 0.0f, 0.0f, -2, -2));
         addView(linearLayout, sye.e(-1, -2, 17));

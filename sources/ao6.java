@@ -20,7 +20,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ao6 extends FrameLayout {
     public int E;
@@ -157,7 +157,7 @@ public final class ao6 extends FrameLayout {
             int i4 = tL_chatInviteExported.subscription_pricing.period;
             TextView textView2 = this.h;
             if (i4 == 2592000) {
-                textView2.setText(qf6.M0(2131744697, null));
+                textView2.setText(qf6.M0(2131744696, null));
             } else if (i4 == 300) {
                 textView2.setText("per 5 minutes");
             } else if (i4 == 60) {
@@ -234,7 +234,7 @@ public final class ao6 extends FrameLayout {
             spannableStringBuilder2.append((CharSequence) "  .  ").setSpan(pr3Var2, spannableStringBuilder2.length() - 3, spannableStringBuilder2.length() - 2, 0);
             boolean z = tL_chatInviteExported.revoked;
             if (z || (i3 = tL_chatInviteExported.usage_limit) <= 0 || tL_chatInviteExported.usage < i3) {
-                spannableStringBuilder2.append((CharSequence) qf6.M0(z ? 2131745727 : 2131750833, null));
+                spannableStringBuilder2.append((CharSequence) qf6.M0(z ? 2131745726 : 2131750833, null));
             } else {
                 spannableStringBuilder2.append((CharSequence) qf6.M0(2131748643, null));
             }

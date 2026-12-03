@@ -11,7 +11,7 @@ import java.util.Iterator;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class doa implements Runnable {
     public final /* synthetic */ byte a;
@@ -294,10 +294,10 @@ public final /* synthetic */ class doa implements Runnable {
                 ((s9a[]) this.b)[0].dismiss();
                 return;
             case 18:
-                l11.u(((v4b) this.b).getContext(), qf6.M0(2131744607, null));
+                l11.u(((v4b) this.b).getContext(), qf6.M0(2131744606, null));
                 return;
             case 19:
-                l11.u(((w4b) this.b).getContext(), qf6.M0(2131744607, null));
+                l11.u(((w4b) this.b).getContext(), qf6.M0(2131744606, null));
                 return;
             case 20:
                 p7b p7bVar = (p7b) this.b;

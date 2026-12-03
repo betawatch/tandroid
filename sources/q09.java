@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class q09 extends FrameLayout implements as7 {
     public final sr0 a;
@@ -78,7 +78,7 @@ public abstract class q09 extends FrameLayout implements as7 {
                                 dy5 K = dy5.K(eVar, view);
                                 K.Z(new yy8(ulaVar2));
                                 final byte b4 = 0;
-                                K.b(R.drawable.menu_add_stories, qf6.M0(2131744439, null), new Runnable() { // from class: tla
+                                K.b(R.drawable.menu_add_stories, qf6.M0(2131744438, null), new Runnable() { // from class: tla
                                     @Override // java.lang.Runnable
                                     public final void run() {
                                         byte b5 = b4;
@@ -105,7 +105,7 @@ public abstract class q09 extends FrameLayout implements as7 {
                                 }, false);
                                 uoaVar.h(new yt8(K, (byte) 16), eVar, uoaVar.m1, intValue);
                                 final byte b5 = 1;
-                                K.b(R.drawable.msg_edit, qf6.M0(2131744434, null), new Runnable() { // from class: tla
+                                K.b(R.drawable.msg_edit, qf6.M0(2131744433, null), new Runnable() { // from class: tla
                                     @Override // java.lang.Runnable
                                     public final void run() {
                                         byte b52 = b5;
@@ -131,7 +131,7 @@ public abstract class q09 extends FrameLayout implements as7 {
                                     }
                                 }, false);
                                 final byte b6 = 2;
-                                K.b(R.drawable.tabs_reorder, qf6.M0(2131744431, null), new Runnable() { // from class: tla
+                                K.b(R.drawable.tabs_reorder, qf6.M0(2131744430, null), new Runnable() { // from class: tla
                                     @Override // java.lang.Runnable
                                     public final void run() {
                                         byte b52 = b6;
@@ -157,7 +157,7 @@ public abstract class q09 extends FrameLayout implements as7 {
                                     }
                                 }, false);
                                 final byte b7 = 3;
-                                K.b(R.drawable.msg_delete, qf6.M0(2131744437, null), new Runnable() { // from class: tla
+                                K.b(R.drawable.msg_delete, qf6.M0(2131744436, null), new Runnable() { // from class: tla
                                     @Override // java.lang.Runnable
                                     public final void run() {
                                         byte b52 = b7;
@@ -223,7 +223,7 @@ public abstract class q09 extends FrameLayout implements as7 {
                                 dy5 K = dy5.K(eVar, view);
                                 K.Z(new yy8(ulaVar2));
                                 final byte b4 = 0;
-                                K.b(R.drawable.menu_add_stories, qf6.M0(2131744439, null), new Runnable() { // from class: tla
+                                K.b(R.drawable.menu_add_stories, qf6.M0(2131744438, null), new Runnable() { // from class: tla
                                     @Override // java.lang.Runnable
                                     public final void run() {
                                         byte b52 = b4;
@@ -250,7 +250,7 @@ public abstract class q09 extends FrameLayout implements as7 {
                                 }, false);
                                 uoaVar.h(new yt8(K, (byte) 16), eVar, uoaVar.m1, intValue);
                                 final byte b5 = 1;
-                                K.b(R.drawable.msg_edit, qf6.M0(2131744434, null), new Runnable() { // from class: tla
+                                K.b(R.drawable.msg_edit, qf6.M0(2131744433, null), new Runnable() { // from class: tla
                                     @Override // java.lang.Runnable
                                     public final void run() {
                                         byte b52 = b5;
@@ -276,7 +276,7 @@ public abstract class q09 extends FrameLayout implements as7 {
                                     }
                                 }, false);
                                 final byte b6 = 2;
-                                K.b(R.drawable.tabs_reorder, qf6.M0(2131744431, null), new Runnable() { // from class: tla
+                                K.b(R.drawable.tabs_reorder, qf6.M0(2131744430, null), new Runnable() { // from class: tla
                                     @Override // java.lang.Runnable
                                     public final void run() {
                                         byte b52 = b6;
@@ -302,7 +302,7 @@ public abstract class q09 extends FrameLayout implements as7 {
                                     }
                                 }, false);
                                 final byte b7 = 3;
-                                K.b(R.drawable.msg_delete, qf6.M0(2131744437, null), new Runnable() { // from class: tla
+                                K.b(R.drawable.msg_delete, qf6.M0(2131744436, null), new Runnable() { // from class: tla
                                     @Override // java.lang.Runnable
                                     public final void run() {
                                         byte b52 = b7;

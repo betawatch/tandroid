@@ -32,7 +32,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.PopupNotificationActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class PopupNotificationActivity extends Activity implements as7 {
     public static final /* synthetic */ int c0 = 0;
@@ -1636,10 +1636,10 @@ public class PopupNotificationActivity extends Activity implements as7 {
         if (user2 != null) {
             long j2 = user2.id;
             if (j2 == 489000) {
-                this.e.setText(qf6.M0(2131743255, null));
+                this.e.setText(qf6.M0(2131743254, null));
                 return;
             } else if (j2 == 777000) {
-                this.e.setText(qf6.M0(2131745274, null));
+                this.e.setText(qf6.M0(2131745273, null));
                 return;
             }
         }

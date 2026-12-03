@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class pwb extends LinearLayout {
     public final jcb E;
@@ -72,7 +72,7 @@ public class pwb extends LinearLayout {
             boolean z = j < 0;
             i2 = 4;
             TLRPC.TL_message tL_message = new TLRPC.TL_message();
-            tL_message.message = qf6.M0(z ? 2131752399 : 2131743390, null);
+            tL_message.message = qf6.M0(z ? 2131752399 : 2131743389, null);
             TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
             tL_message.reply_to = tL_messageReplyHeader;
             tL_messageReplyHeader.flags |= 1;
@@ -100,7 +100,7 @@ public class pwb extends LinearLayout {
                 message3.peer_id = new TLRPC.TL_peerChannel();
                 tL_message.replyMessage.peer_id.channel_id = j2;
             }
-            tL_message.replyMessage.message = qf6.M0(z ? 2131752396 : 2131743387, null);
+            tL_message.replyMessage.message = qf6.M0(z ? 2131752396 : 2131743386, null);
             TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage = new TLRPC.TL_messageMediaWebPage();
             tL_message.media = tL_messageMediaWebPage;
             tL_messageMediaWebPage.webpage = new TLRPC.TL_webPage();
@@ -110,10 +110,10 @@ public class pwb extends LinearLayout {
             webPage.site_name = qf6.M0(R.string.AppName, null);
             TLRPC.WebPage webPage2 = tL_message.media.webpage;
             webPage2.flags |= 4;
-            webPage2.title = qf6.M0(z ? 2131752397 : 2131743388, null);
+            webPage2.title = qf6.M0(z ? 2131752397 : 2131743387, null);
             TLRPC.WebPage webPage3 = tL_message.media.webpage;
             webPage3.flags |= 8;
-            webPage3.description = qf6.M0(z ? 2131752398 : 2131743389, null);
+            webPage3.description = qf6.M0(z ? 2131752398 : 2131743388, null);
             tL_message.date = currentTimeMillis - 3540;
             tL_message.dialog_id = 1L;
             tL_message.flags = es7.h4;

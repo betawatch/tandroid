@@ -3,7 +3,7 @@
 import android.view.KeyEvent;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class aq8 implements eoc {
     public final /* synthetic */ byte a;
@@ -28,13 +28,13 @@ public final class aq8 implements eoc {
                     dq8Var.D1.setTitle(qf6.M0(2131751306, null));
                     dq8Var.D1.requestLayout();
                 } else if (((zq8) arrayList.get(i)).a == 14) {
-                    dq8Var.D1.setTitle(qf6.M0(2131743444, null));
+                    dq8Var.D1.setTitle(qf6.M0(2131743443, null));
                     dq8Var.D1.requestLayout();
                 } else if (((zq8) arrayList.get(i)).a == 40) {
                     dq8Var.D1.setTitle(qf6.M0(2131750794, null));
                     dq8Var.D1.requestLayout();
                 } else if (((zq8) arrayList.get(i)).a == 28) {
-                    dq8Var.D1.setTitle(qf6.M0(2131743889, null));
+                    dq8Var.D1.setTitle(qf6.M0(2131743888, null));
                     dq8Var.D1.requestLayout();
                 }
                 d();

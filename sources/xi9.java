@@ -18,7 +18,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class xi9 extends mz0 {
     public static final /* synthetic */ int b2 = 0;
@@ -388,7 +388,7 @@ public final class xi9 extends mz0 {
                                 dy5Var.k();
                             }
                             if (!pi9Var.k.isEmpty()) {
-                                dy5Var.b(R.drawable.msg_select, qf6.M0(2131745383, null), new ti9(wi9Var2, (byte) 0), false);
+                                dy5Var.b(R.drawable.msg_select, qf6.M0(2131745382, null), new ti9(wi9Var2, (byte) 0), false);
                             }
                             dy5Var.q(h54Var);
                             dy5Var.c0();
@@ -703,7 +703,7 @@ public final class xi9 extends mz0 {
                                 dy5Var2.k();
                             }
                             if (!pi9Var2.l.isEmpty()) {
-                                dy5Var2.b(R.drawable.msg_select, qf6.M0(2131745383, null), new ti9(wi9Var2, (byte) 1), false);
+                                dy5Var2.b(R.drawable.msg_select, qf6.M0(2131745382, null), new ti9(wi9Var2, (byte) 1), false);
                             }
                             dy5Var2.q(h54Var2);
                             dy5Var2.c0();
@@ -1018,7 +1018,7 @@ public final class xi9 extends mz0 {
                                 dy5Var3.k();
                             }
                             if (!pi9Var3.m.isEmpty()) {
-                                dy5Var3.b(R.drawable.msg_select, qf6.M0(2131745383, null), new ti9(wi9Var2, (byte) 2), false);
+                                dy5Var3.b(R.drawable.msg_select, qf6.M0(2131745382, null), new ti9(wi9Var2, (byte) 2), false);
                             }
                             dy5Var3.q(h54Var3);
                             dy5Var3.c0();
@@ -1354,7 +1354,7 @@ public final class xi9 extends mz0 {
                                 dy5Var.k();
                             }
                             if (!pi9Var.k.isEmpty()) {
-                                dy5Var.b(R.drawable.msg_select, qf6.M0(2131745383, null), new ti9(wi9Var2, (byte) 0), false);
+                                dy5Var.b(R.drawable.msg_select, qf6.M0(2131745382, null), new ti9(wi9Var2, (byte) 0), false);
                             }
                             dy5Var.q(h54Var);
                             dy5Var.c0();
@@ -1669,7 +1669,7 @@ public final class xi9 extends mz0 {
                                 dy5Var2.k();
                             }
                             if (!pi9Var2.l.isEmpty()) {
-                                dy5Var2.b(R.drawable.msg_select, qf6.M0(2131745383, null), new ti9(wi9Var2, (byte) 1), false);
+                                dy5Var2.b(R.drawable.msg_select, qf6.M0(2131745382, null), new ti9(wi9Var2, (byte) 1), false);
                             }
                             dy5Var2.q(h54Var2);
                             dy5Var2.c0();
@@ -1984,7 +1984,7 @@ public final class xi9 extends mz0 {
                                 dy5Var3.k();
                             }
                             if (!pi9Var3.m.isEmpty()) {
-                                dy5Var3.b(R.drawable.msg_select, qf6.M0(2131745383, null), new ti9(wi9Var2, (byte) 2), false);
+                                dy5Var3.b(R.drawable.msg_select, qf6.M0(2131745382, null), new ti9(wi9Var2, (byte) 2), false);
                             }
                             dy5Var3.q(h54Var3);
                             dy5Var3.c0();
@@ -2319,7 +2319,7 @@ public final class xi9 extends mz0 {
                                 dy5Var.k();
                             }
                             if (!pi9Var.k.isEmpty()) {
-                                dy5Var.b(R.drawable.msg_select, qf6.M0(2131745383, null), new ti9(wi9Var2, (byte) 0), false);
+                                dy5Var.b(R.drawable.msg_select, qf6.M0(2131745382, null), new ti9(wi9Var2, (byte) 0), false);
                             }
                             dy5Var.q(h54Var);
                             dy5Var.c0();
@@ -2634,7 +2634,7 @@ public final class xi9 extends mz0 {
                                 dy5Var2.k();
                             }
                             if (!pi9Var2.l.isEmpty()) {
-                                dy5Var2.b(R.drawable.msg_select, qf6.M0(2131745383, null), new ti9(wi9Var2, (byte) 1), false);
+                                dy5Var2.b(R.drawable.msg_select, qf6.M0(2131745382, null), new ti9(wi9Var2, (byte) 1), false);
                             }
                             dy5Var2.q(h54Var2);
                             dy5Var2.c0();
@@ -2949,7 +2949,7 @@ public final class xi9 extends mz0 {
                                 dy5Var3.k();
                             }
                             if (!pi9Var3.m.isEmpty()) {
-                                dy5Var3.b(R.drawable.msg_select, qf6.M0(2131745383, null), new ti9(wi9Var2, (byte) 2), false);
+                                dy5Var3.b(R.drawable.msg_select, qf6.M0(2131745382, null), new ti9(wi9Var2, (byte) 2), false);
                             }
                             dy5Var3.q(h54Var3);
                             dy5Var3.c0();

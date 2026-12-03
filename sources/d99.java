@@ -32,7 +32,7 @@ import org.telegram.ui.SessionsActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class d99 implements ac9 {
     public final /* synthetic */ byte a;
@@ -111,15 +111,15 @@ public final /* synthetic */ class d99 implements ac9 {
             case 3:
                 uu9 uu9Var = (uu9) this.b;
                 if (i == 1) {
-                    uu9Var.d0(2131745698, new CharSequence[]{"480p", "360p"}, new zf8((byte) 24));
+                    uu9Var.d0(2131745697, new CharSequence[]{"480p", "360p"}, new zf8((byte) 24));
                     return;
                 }
                 if (i == 2) {
-                    uu9Var.d0(2131745708, new CharSequence[]{qf6.M0(2131745707, null), qf6.M0(2131745705, null), qf6.M0(2131745706, null)}, new zf8((byte) 25));
+                    uu9Var.d0(2131745707, new CharSequence[]{qf6.M0(2131745706, null), qf6.M0(2131745704, null), qf6.M0(2131745705, null)}, new zf8((byte) 25));
                     return;
                 }
                 if (i == 3) {
-                    uu9Var.d0(2131745701, new CharSequence[]{"30 FPS", "60 FPS"}, new zf8((byte) 26));
+                    uu9Var.d0(2131745700, new CharSequence[]{"30 FPS", "60 FPS"}, new zf8((byte) 26));
                     return;
                 }
                 if (i != 4) {
@@ -142,7 +142,7 @@ public final /* synthetic */ class d99 implements ac9 {
                 while (true) {
                     int[] iArr = uu9.d;
                     if (b >= 3) {
-                        uu9Var.d0(2131745709, charSequenceArr, new zf8((byte) 27));
+                        uu9Var.d0(2131745708, charSequenceArr, new zf8((byte) 27));
                         return;
                     } else {
                         charSequenceArr[b] = uu9.b0(iArr[b]);
@@ -445,9 +445,9 @@ public final /* synthetic */ class d99 implements ac9 {
                         ArrayList arrayList4 = new ArrayList();
                         ArrayList arrayList5 = new ArrayList();
                         ArrayList arrayList6 = new ArrayList();
-                        a10.s(null, 2131744503, arrayList4, R.drawable.menu_sticker_add, arrayList6);
+                        a10.s(null, 2131744502, arrayList4, R.drawable.menu_sticker_add, arrayList6);
                         arrayList5.add(0);
-                        arrayList4.add(qf6.M0(2131744510, null));
+                        arrayList4.add(qf6.M0(2131744509, null));
                         arrayList6.add(Integer.valueOf(R.drawable.menu_sticker_select));
                         arrayList5.add(1);
                         m8 m8Var = new m8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
@@ -705,7 +705,7 @@ public final /* synthetic */ class d99 implements ac9 {
                             ly0 i21 = op8.i((Activity) sn2Var.c, false, 1, null);
                             i21.O = qf6.M0(2131752080, null);
                             i21.P = true;
-                            CharSequence[] charSequenceArr2 = {qf6.M0(2131752070, null), qf6.M0(2131745369, null), qf6.M0(2131745376, null), qf6.M0(2131751557, null)};
+                            CharSequence[] charSequenceArr2 = {qf6.M0(2131752070, null), qf6.M0(2131745368, null), qf6.M0(2131745375, null), qf6.M0(2131751557, null)};
                             p30 p30Var = new p30(sn2Var, (byte) 5);
                             i21.L = charSequenceArr2;
                             i21.M = null;

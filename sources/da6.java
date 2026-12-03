@@ -47,7 +47,7 @@ import org.telegram.ui.Wallet.c;
 import org.telegram.ui.WallpapersListActivity;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class da6 {
     public static final Pattern k = Pattern.compile("^[a-z0-9_]{1,32}$");
@@ -1573,11 +1573,11 @@ public final class da6 {
                             return true;
                         }
                         if ("faq".equalsIgnoreCase(str3)) {
-                            l11.u(launchActivity, qf6.L0(2131743877));
+                            l11.u(launchActivity, qf6.L0(2131743876));
                             return true;
                         }
                         if ("features".equalsIgnoreCase(str3)) {
-                            l11.u(launchActivity, qf6.L0(2131743875));
+                            l11.u(launchActivity, qf6.L0(2131743874));
                             return true;
                         }
                         if ("privacy-policy".equalsIgnoreCase(str3)) {

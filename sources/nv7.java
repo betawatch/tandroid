@@ -11,7 +11,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nv7 implements qic {
     public final /* synthetic */ byte a = 1;
@@ -67,16 +67,16 @@ public final /* synthetic */ class nv7 implements qic {
                 long max = Math.max(0L, tL_messageActionStarGiftOnchainOffer.amount - j);
                 if (j > 0) {
                     b = 0;
-                    a0 = qf6.a0(null, null, 2131749503, gy7.l(j), gy7.l(max));
+                    a0 = qf6.a0(null, null, 2131749503, gy7.m(j), gy7.m(max));
                 } else {
                     b = 0;
-                    a0 = qf6.a0(null, null, 2131749501, gy7.l(max));
+                    a0 = qf6.a0(null, null, 2131749501, gy7.m(max));
                 }
                 SpannableStringBuilder U2 = pl.U2(a0);
                 if (j > 0) {
-                    String l = gy7.l(j);
+                    String m = gy7.m(j);
                     Object[] objArr = new Object[1];
-                    objArr[b] = l;
+                    objArr[b] = m;
                     M0 = qf6.a0(null, null, 2131749502, objArr);
                 } else {
                     M0 = qf6.M0(2131749505, null);

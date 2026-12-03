@@ -37,7 +37,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class fg2 extends ly0 implements as7 {
     public static final /* synthetic */ int b2 = 0;
@@ -122,7 +122,7 @@ public final class fg2 extends ly0 implements as7 {
         textView.setEllipsize(TextUtils.TruncateAt.MIDDLE);
         textView.setLines(1);
         textView.setSingleLine(true);
-        textView.setText(qf6.M0(2131745364, null));
+        textView.setText(qf6.M0(2131745363, null));
         zt2.t(textView, wtb.j5, this.H0, 1, 20.0f);
         textView.setPadding(pl.M(12.0f), pl.M(6.0f), pl.M(12.0f), pl.M(8.0f));
         ImageView imageView = new ImageView(getContext());
@@ -231,7 +231,7 @@ public final class fg2 extends ly0 implements as7 {
             textView3.setGravity(17);
             textView3.setLines(1);
             textView3.setSingleLine(true);
-            textView3.setText(qf6.M0(2131745797, null));
+            textView3.setText(qf6.M0(2131745796, null));
             textView3.setTextSize(1, 15.0f);
             textView3.setOnClickListener(new sc1((Object) this, (Object) cw1Var, (byte) 20));
             frameLayout.addView(textView3, sye.d(-1, 48.0f, 8388611, 16.0f, 214.0f, 16.0f, 12.0f));
@@ -1185,11 +1185,11 @@ public final class fg2 extends ly0 implements as7 {
                                 if (z3) {
                                     Object[] objArr = new Object[1];
                                     objArr[c] = str;
-                                    ep9.q("ThemeAlsoAppliedForHint", null, 2131743826, objArr, textView);
+                                    ep9.q("ThemeAlsoAppliedForHint", null, 2131743825, objArr, textView);
                                 } else {
                                     Object[] objArr2 = new Object[1];
                                     objArr2[c] = str;
-                                    ep9.q("ThemeAlsoDisabledForHint", null, 2131743825, objArr2, textView);
+                                    ep9.q("ThemeAlsoDisabledForHint", null, 2131743824, objArr2, textView);
                                 }
                                 textView.setTypeface(null);
                                 u31Var = u31.g(cw1Var, g9bVar, 2750);

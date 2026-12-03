@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ew5 extends e implements as7, View.OnClickListener, ta4, a8d {
     public final HashMap E;
@@ -130,11 +130,11 @@ public final class ew5 extends e implements as7, View.OnClickListener, ta4, a8d 
         this.simpleActionBar.setActionBarMenuOnItemClick(new zv5(this, (byte) 0));
         ira a = this.simpleActionBar.C().a(1, R.drawable.outline_header_search);
         this.c = a;
-        a.setContentDescription(qf6.M0(2131745549, null));
+        a.setContentDescription(qf6.M0(2131745548, null));
         ira iraVar = this.c;
         iraVar.N();
         iraVar.E0 = new p20(this, (byte) 13);
-        this.c.setSearchFieldHint(qf6.M0(2131745549, null));
+        this.c.setSearchFieldHint(qf6.M0(2131745548, null));
         hd hdVar = new hd((byte) 28, context, (Object) this);
         this.fragmentView = hdVar;
         ScrollView scrollView = new ScrollView(context);

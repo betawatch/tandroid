@@ -38,7 +38,7 @@ import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ep1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -567,7 +567,7 @@ public final /* synthetic */ class ep1 implements Runnable {
                     FrameLayout frameLayout4 = new FrameLayout(context);
                     iiVar.addView(frameLayout4, sye.t(-1, -2, 51, 22, 0, 0, 4));
                     TextView textView2 = new TextView(context);
-                    textView2.setText(qf6.M0(2131744468, null));
+                    textView2.setText(qf6.M0(2131744467, null));
                     textView2.setTextColor(w0);
                     zt2.s(textView2, 1, 20.0f);
                     frameLayout4.addView(textView2, sye.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
@@ -582,7 +582,7 @@ public final /* synthetic */ class ep1 implements Runnable {
                     textView3.setGravity(17);
                     final Calendar calendar = Calendar.getInstance();
                     xb xbVar = new xb(context, (byte) 3);
-                    xbVar.setText(qf6.M0(2131744469, null));
+                    xbVar.setText(qf6.M0(2131744468, null));
                     d5f.b(xbVar, 0.02f, 1.2f);
                     linearLayout.addView(fv7Var, sye.l(0.5f, 0, es7.s4));
                     fv7Var.setMinValue(0);
@@ -1077,7 +1077,7 @@ public final /* synthetic */ class ep1 implements Runnable {
                 int[] iArr3 = (int[]) obj2;
                 b61 b61Var2 = (b61) obj;
                 boolean a2 = g95Var.a();
-                b61Var.setText(qf6.M0(iArr3[0] == 2 ? 2131742546 : 2131742803, null));
+                b61Var.setText(qf6.M0(iArr3[0] == 2 ? 2131742545 : 2131742802, null));
                 b61Var.setEnabled((a2 || g95Var.d || ((i5 = iArr3[0]) != 1 && i5 != 2)) ? false : true);
                 b61Var2.setEnabled((a2 || g95Var.d) ? false : true);
                 return;

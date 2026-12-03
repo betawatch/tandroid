@@ -33,7 +33,7 @@ import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vj4 implements ac9 {
     public final /* synthetic */ byte a;
@@ -201,9 +201,9 @@ public final /* synthetic */ class vj4 implements ac9 {
                     if (i != yg5Var.s) {
                         if (i == yg5Var.r) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(yg5Var.getParentActivity());
-                            alertDialog$Builder.a.U = qf6.M0(2131745738, null);
-                            alertDialog$Builder.a.S = qf6.M0(2131745735, null);
-                            alertDialog$Builder.j(qf6.M0(2131745736, null), new p35(yg5Var, b2));
+                            alertDialog$Builder.a.U = qf6.M0(2131745737, null);
+                            alertDialog$Builder.a.S = qf6.M0(2131745734, null);
+                            alertDialog$Builder.j(qf6.M0(2131745735, null), new p35(yg5Var, b2));
                             alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                             yg5Var.showDialog(alertDialog$Builder.a);
                             return;
@@ -303,7 +303,7 @@ public final /* synthetic */ class vj4 implements ac9 {
                             String l = j >= 0 ? mhc.l(ah7.s1(k86Var.a).X1(Long.valueOf(j))) : "";
                             boolean N3 = ah7.s1(k86Var.a).N3();
                             ViewGroup viewGroup = k86Var.b;
-                            (N3 ? new c41((FrameLayout) viewGroup, k86Var.H0).Q(R.raw.star_premium_2, 36, pl.U2(qf6.a0(null, null, 2131743399, l))) : new c41((FrameLayout) viewGroup, k86Var.H0).K(R.raw.star_premium_2, pl.U2(qf6.a0(null, null, 2131743399, l)), qf6.M0(2131743398, null), new u76(k86Var, r14))).j();
+                            (N3 ? new c41((FrameLayout) viewGroup, k86Var.H0).Q(R.raw.star_premium_2, 36, pl.U2(qf6.a0(null, null, 2131743398, l))) : new c41((FrameLayout) viewGroup, k86Var.H0).K(R.raw.star_premium_2, pl.U2(qf6.a0(null, null, 2131743398, l)), qf6.M0(2131743397, null), new u76(k86Var, r14))).j();
                             return;
                         }
                         return;

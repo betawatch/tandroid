@@ -24,7 +24,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class c19 extends Dialog {
     public final RectF E;
@@ -179,7 +179,7 @@ public final class c19 extends Dialog {
         b61Var.setUseWrapContent(true);
         b61Var.setPadding(pl.M(16.0f), 0, pl.M(16.0f), 0);
         b61Var.setRoundRadius(19);
-        CharSequence M0 = qf6.M0(z ? 2131742676 : z2 ? 2131742632 : 2131749022, null);
+        CharSequence M0 = qf6.M0(z ? 2131742675 : z2 ? 2131742631 : 2131749022, null);
         if (z2) {
             SpannableStringBuilder append = new SpannableStringBuilder("G  ").append(M0);
             no2 no2Var = new no2(R.drawable.mini_gram_24, 0);
@@ -250,10 +250,10 @@ public final class c19 extends Dialog {
         d();
         textView.setAlpha(0.0f);
         if (z) {
-            textView.setText(qf6.M0(2131742658, null));
+            textView.setText(qf6.M0(2131742657, null));
         } else if (user != null) {
             String k = mhc.k(user, true);
-            textView.setText(gk5.b(new BigDecimal(c.t(cardVar.balance, false)).signum() == 0 ? qf6.a0(null, null, 2131742660, k) : qf6.a0(null, null, 2131742661, k, c.x(lxc.e(cardVar.balance).toString()).toString().replace(' ', (char) 160)), textView.getPaint()));
+            textView.setText(gk5.b(new BigDecimal(c.t(cardVar.balance, false)).signum() == 0 ? qf6.a0(null, null, 2131742659, k) : qf6.a0(null, null, 2131742660, k, c.x(lxc.e(cardVar.balance).toString()).toString().replace(' ', (char) 160)), textView.getPaint()));
         }
         textView.setVisibility(user != null ? 0 : 8);
         a19Var.addView(textView, sye.e(-2, -2, 49));

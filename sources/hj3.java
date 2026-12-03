@@ -3,7 +3,7 @@
 import java.util.Collections;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hj3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -45,7 +45,7 @@ public final /* synthetic */ class hj3 implements Runnable {
                     str = M0.title;
                     chat = M0;
                 }
-                sl3Var2.T = c41.Y().V(Collections.singletonList(chat), sl3Var2.F3() ? pl.U2(qf6.a0("StoriesMovedToDialogs", null, 2131744399, str)) : pl.U2(qf6.a0("StoriesMovedToContacts", null, 2131744400, jx2.m(15, str, null))), null, o17Var).j();
+                sl3Var2.T = c41.Y().V(Collections.singletonList(chat), sl3Var2.F3() ? pl.U2(qf6.a0("StoriesMovedToDialogs", null, 2131744398, str)) : pl.U2(qf6.a0("StoriesMovedToContacts", null, 2131744399, jx2.m(15, str, null))), null, o17Var).j();
                 break;
             case 1:
                 sl3Var.getMessagesController().O1().l0(j, !z, false);

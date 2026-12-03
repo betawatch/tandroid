@@ -19,7 +19,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qq2 implements qic {
     public final /* synthetic */ byte a;
@@ -113,7 +113,7 @@ public final /* synthetic */ class qq2 implements qic {
                 if (tL_storyAlbum == null) {
                     c41 Y = c41.Y();
                     if (Y != null) {
-                        zt2.v(null, 2131744371, Y, R.raw.story_bomb2, 36);
+                        zt2.v(null, 2131744370, Y, R.raw.story_bomb2, 36);
                         break;
                     }
                 } else {
@@ -136,11 +136,11 @@ public final /* synthetic */ class qq2 implements qic {
                 if (((Boolean) obj).booleanValue()) {
                     c3b.v(i, false).O(tL_starGiftUnique.slug);
                     pxaVar.run();
-                    gy7.v(tL_starGiftUnique, qf6.a0(null, null, 2131749376, str2));
+                    gy7.w(tL_starGiftUnique, qf6.a0(null, null, 2131749376, str2));
                     break;
                 } else {
-                    gy7.o(i, tL_starGiftUnique.slug, false);
-                    gy7.v(tL_starGiftUnique, qf6.a0(null, null, 2131749573, str2));
+                    gy7.p(i, tL_starGiftUnique.slug, false);
+                    gy7.w(tL_starGiftUnique, qf6.a0(null, null, 2131749573, str2));
                     break;
                 }
             case 5:
@@ -202,7 +202,7 @@ public final /* synthetic */ class qq2 implements qic {
                 TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
                 if (savedStarGift != null) {
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(x51Var.getText());
-                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) y51.b(qf6.M0(2131744860, null), new tka(this.b, (Object) context, (Object) stbVar, (Object) savedStarGift, (byte) 4), stbVar, null));
+                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) y51.b(qf6.M0(2131744859, null), new tka(this.b, (Object) context, (Object) stbVar, (Object) savedStarGift, (byte) 4), stbVar, null));
                     x51Var.setText(spannableStringBuilder);
                     break;
                 }

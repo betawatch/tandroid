@@ -11,7 +11,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class uh2 extends mz0 {
     public static final int b2 = -2;
@@ -61,7 +61,7 @@ public final class uh2 extends mz0 {
         TextView textView2 = new TextView(activity);
         textView2.setTextSize(1, 14.0f);
         uub.X(textView2, wtb.y6, stbVar);
-        ep9.p(textView2, 17, null, 2131745273);
+        ep9.p(textView2, 17, null, 2131745272);
         linearLayout.addView(textView2, sye.s(-1, -2, 1, 32.0f, 0.0f, 32.0f, 3.66f));
         String p = mhc.p(X1);
         if (!TextUtils.isEmpty(p)) {
@@ -91,7 +91,7 @@ public final class uh2 extends mz0 {
         int v0 = wtb.v0(wtb.nk, this.H0);
         this.a2 = v0;
         b61Var.setColor(v0);
-        b61Var.setText(qf6.M0(2131743842, null));
+        b61Var.setText(qf6.M0(2131743841, null));
         b61Var.setOnClickListener(new c0(this, tL_connectedBot, oi7Var, (byte) 23));
         frameLayout.addView(b61Var, sye.d(-1, 48.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
         b61 b61Var2 = new b61(stbVar, activity, true);

@@ -21,7 +21,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class eb4 extends FrameLayout implements as7, ptb {
     public boolean E;
@@ -99,12 +99,12 @@ public final class eb4 extends FrameLayout implements as7, ptb {
         this.h = textView3;
         textView3.setGravity(17);
         zt2.t(textView3, wtb.Ii, null, 1, 14.0f);
-        textView3.setText(qf6.M0(2131744496, null));
+        textView3.setText(qf6.M0(2131744495, null));
         addView(textView3, sye.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
         up8 up8Var = new up8(pl.M(4.0f), stbVar, context, false);
         this.n = up8Var;
         up8Var.setIcon(R.raw.unlock_icon);
-        up8Var.b(qf6.M0(2131743515, null), new w10(this, b), false);
+        up8Var.b(qf6.M0(2131743514, null), new w10(this, b), false);
         up8Var.setVisibility(8);
         try {
             ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) up8Var.getIconView().getLayoutParams();

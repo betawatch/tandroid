@@ -19,7 +19,7 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final class di2 implements RemoteViewsService.RemoteViewsFactory {
     public ArrayList a;
@@ -107,12 +107,12 @@ public final class di2 implements RemoteViewsService.RemoteViewsFactory {
         k5 k5Var = this.d;
         if (this.i) {
             RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.widget_deleted);
-            remoteViews.setTextViewText(R.id.widget_deleted_text, qf6.M0(2131742416, null));
+            remoteViews.setTextViewText(R.id.widget_deleted_text, qf6.M0(2131742415, null));
             return remoteViews;
         }
         if (i >= arrayList.size()) {
             RemoteViews remoteViews2 = new RemoteViews(context.getPackageName(), R.layout.widget_edititem);
-            remoteViews2.setTextViewText(R.id.widget_edititem_text, qf6.M0(2131743894, null));
+            remoteViews2.setTextViewText(R.id.widget_edititem_text, qf6.M0(2131743893, null));
             Bundle bundle = new Bundle();
             bundle.putInt("appWidgetId", this.c);
             bundle.putInt("appWidgetType", 0);
@@ -127,7 +127,7 @@ public final class di2 implements RemoteViewsService.RemoteViewsFactory {
         if (vh3.D(l.longValue())) {
             user = ah7.s1(k5Var.a).X1(l);
             if (user != null) {
-                str = mhc.D(user) ? qf6.M0(2131745614, null) : mhc.B(user) ? qf6.M0(2131745978, null) : mhc.z(user) ? qf6.M0(2131749074, null) : jx2.m(0, user.first_name, user.last_name);
+                str = mhc.D(user) ? qf6.M0(2131745613, null) : mhc.B(user) ? qf6.M0(2131745978, null) : mhc.z(user) ? qf6.M0(2131749074, null) : jx2.m(0, user.first_name, user.last_name);
                 if (mhc.B(user) || mhc.D(user) || (userProfilePhoto = user.photo) == null || (fileLocation = userProfilePhoto.photo_small) == null || fileLocation.volume_id == 0 || fileLocation.local_id == 0) {
                     chat = null;
                     fileLocation = null;

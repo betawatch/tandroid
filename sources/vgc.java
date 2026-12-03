@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.CheckBoxSquare;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class vgc extends FrameLayout implements as7, ptb {
     public final stb E;
@@ -340,7 +340,7 @@ public class vgc extends FrameLayout implements as7, ptb {
                 M0 = qf6.M0(i4, null);
             } else {
                 int currentTime = i3 - ConnectionsManager.getInstance(i).getCurrentTime();
-                M0 = currentTime <= 0 ? z3 ? qf6.M0(2131747632, null) : qf6.M0(2131747570, null) : currentTime < 3600 ? qf6.a0("WillUnmuteIn", null, 2131742407, qf6.G(currentTime / 60, "Minutes", new Object[0])) : currentTime < 86400 ? qf6.a0("WillUnmuteIn", null, 2131742407, qf6.G((int) Math.ceil((currentTime / 60.0f) / 60.0f), "Hours", new Object[0])) : currentTime < 31536000 ? qf6.a0("WillUnmuteIn", null, 2131742407, qf6.G((int) Math.ceil(((currentTime / 60.0f) / 60.0f) / 24.0f), "Days", new Object[0])) : null;
+                M0 = currentTime <= 0 ? z3 ? qf6.M0(2131747632, null) : qf6.M0(2131747570, null) : currentTime < 3600 ? qf6.a0("WillUnmuteIn", null, 2131742406, qf6.G(currentTime / 60, "Minutes", new Object[0])) : currentTime < 86400 ? qf6.a0("WillUnmuteIn", null, 2131742406, qf6.G((int) Math.ceil((currentTime / 60.0f) / 60.0f), "Hours", new Object[0])) : currentTime < 31536000 ? qf6.a0("WillUnmuteIn", null, 2131742406, qf6.G((int) Math.ceil(((currentTime / 60.0f) / 60.0f) / 24.0f), "Days", new Object[0])) : null;
             }
             if (M0 == null) {
                 M0 = qf6.M0(2131747608, null);
@@ -670,7 +670,7 @@ public class vgc extends FrameLayout implements as7, ptb {
                 }
             } else {
                 if (this.L && mhc.D(user)) {
-                    uraVar2.l(qf6.M0(2131745614, null), true);
+                    uraVar2.l(qf6.M0(2131745613, null), true);
                     uraVar.l(null, false);
                     pc0Var2.f(1);
                     bf0Var2.n(null, "50_50", pc0Var2, user);

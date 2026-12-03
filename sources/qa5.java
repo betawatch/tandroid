@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class qa5 implements View.OnClickListener {
     public final gw3 a = new gw3(this, (byte) 13);
@@ -132,7 +132,7 @@ public final class qa5 implements View.OnClickListener {
                 }
                 LaunchActivity launchActivity = fd5Var.X1;
                 if (launchActivity != null && launchActivity.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
-                    h2f.c(R.raw.permission_request_microphone, 2131742919, new String[]{"android.permission.RECORD_AUDIO"}, new String[]{"android.permission.RECORD_AUDIO"}, new zm0((byte) 15));
+                    h2f.c(R.raw.permission_request_microphone, 2131742918, new String[]{"android.permission.RECORD_AUDIO"}, new String[]{"android.permission.RECORD_AUDIO"}, new zm0((byte) 15));
                     return;
                 }
                 fd5Var.C1(1, true);

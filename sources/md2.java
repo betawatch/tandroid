@@ -89,7 +89,7 @@ import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class md2 extends hg0 implements b4a, jr5, ls3, gsb, as7, ta4, lo5, cy5 {
     public static final float[] Md = new float[8];
@@ -10126,7 +10126,7 @@ public class md2 extends hg0 implements b4a, jr5, ls3, gsb, as7, ta4, lo5, cy5 {
         Od.setTextSize(wtb.Z2.getTextSize());
         int repliesCount = getRepliesCount();
         if (this.x6) {
-            i = 2131743188;
+            i = 2131743187;
         } else {
             if (repliesCount != 0) {
                 G = qf6.G(repliesCount, "CommentsCount", new Object[0]);
@@ -11206,7 +11206,7 @@ public class md2 extends hg0 implements b4a, jr5, ls3, gsb, as7, ta4, lo5, cy5 {
         }
         String O3 = O3(u87Var3, u87Var, z2, i);
         if (this.T5.k.video_processing_pending) {
-            O3 = qf6.a0(null, null, 2131745559, O3);
+            O3 = qf6.a0(null, null, 2131745558, O3);
         }
         if (replace != null) {
             TLRPC.Message message3 = u87Var.k;
@@ -26549,7 +26549,7 @@ public class md2 extends hg0 implements b4a, jr5, ls3, gsb, as7, ta4, lo5, cy5 {
                 String p2 = mhc.p(X1);
                 if (X1 != null && !TextUtils.isEmpty(p2)) {
                     str = a10.i("@", p2);
-                    U2 = pl.U2(" " + qf6.M0(2131743254, "ViaBot") + " <b>" + str + "</b>");
+                    U2 = pl.U2(" " + qf6.M0(2131743253, "ViaBot") + " <b>" + str + "</b>");
                     this.T6 = (int) Math.ceil((double) wtb.Y2.measureText(U2, 0, U2.length()));
                     this.Ja = X1;
                 }
@@ -26558,7 +26558,7 @@ public class md2 extends hg0 implements b4a, jr5, ls3, gsb, as7, ta4, lo5, cy5 {
             } else {
                 if (!TextUtils.isEmpty(message3.via_bot_name)) {
                     String str9 = "@" + u87Var.k.via_bot_name;
-                    U2 = pl.U2(" " + qf6.M0(2131743254, "ViaBot") + " <b>" + str9 + "</b>");
+                    U2 = pl.U2(" " + qf6.M0(2131743253, "ViaBot") + " <b>" + str9 + "</b>");
                     this.T6 = (int) Math.ceil((double) wtb.Y2.measureText(U2, 0, U2.length()));
                     str = str9;
                 }
@@ -26570,7 +26570,7 @@ public class md2 extends hg0 implements b4a, jr5, ls3, gsb, as7, ta4, lo5, cy5 {
             String p3 = mhc.p(X12);
             if (X12 != null && !TextUtils.isEmpty(p3)) {
                 str = a10.i("@", p3);
-                U2 = pl.U2(" " + qf6.M0(2131743254, "ViaBot") + " <b>" + str + "</b>");
+                U2 = pl.U2(" " + qf6.M0(2131743253, "ViaBot") + " <b>" + str + "</b>");
                 this.T6 = (int) Math.ceil((double) wtb.Y2.measureText(U2, 0, U2.length()));
                 this.Ja = X12;
             }
@@ -26703,7 +26703,7 @@ public class md2 extends hg0 implements b4a, jr5, ls3, gsb, as7, ta4, lo5, cy5 {
                                     this.U6 = pl.M(4.0f) + ceil;
                                 }
                                 int a2 = this.T5.Q5() ? a2(wtb.Id) : a2(this.T5.P3() ? wtb.Qb : wtb.Hd);
-                                String L0 = qf6.L0(2131743254);
+                                String L0 = qf6.L0(2131743253);
                                 if (this.Ca.length() > 0) {
                                     SpannableStringBuilder spannableStringBuilder9 = new SpannableStringBuilder();
                                     spannableStringBuilder9.append(ellipsize2).append((CharSequence) " ").append((CharSequence) L0).append((CharSequence) " ").append((CharSequence) str);
@@ -27218,7 +27218,7 @@ public class md2 extends hg0 implements b4a, jr5, ls3, gsb, as7, ta4, lo5, cy5 {
                         }
                         if (spannableStringBuilder == null) {
                             z3 = D2;
-                            spannableStringBuilder2 = new SpannableStringBuilder(a10.j(C24, " ", qf6.M0(2131743254, "ViaBot"), " ", str));
+                            spannableStringBuilder2 = new SpannableStringBuilder(a10.j(C24, " ", qf6.M0(2131743253, "ViaBot"), " ", str));
                             this.U6 = ((int) Math.ceil(wtb.X2.measureText(C24, 0, z3 ? length2 : C24.length()))) + textSize2;
                             zdc zdcVar5 = new zdc(pl.o());
                             int length3 = spannableStringBuilder2.length() - str.length();
@@ -27558,8 +27558,8 @@ public class md2 extends hg0 implements b4a, jr5, ls3, gsb, as7, ta4, lo5, cy5 {
                                 } else {
                                     this.v8 = true;
                                     if (this.z8 == null) {
-                                        this.z8 = new nqb(qf6.L0(2131743965), 14.0f, pl.o());
-                                        this.A8 = new nqb(qf6.L0(2131743966), 14.0f);
+                                        this.z8 = new nqb(qf6.L0(2131743964), 14.0f, pl.o());
+                                        this.A8 = new nqb(qf6.L0(2131743965), 14.0f);
                                     }
                                     nqb nqbVar = this.z8;
                                     nqbVar.l(3);
@@ -29183,7 +29183,7 @@ public class md2 extends hg0 implements b4a, jr5, ls3, gsb, as7, ta4, lo5, cy5 {
                 } else if (b == 29) {
                     charSequence = qf6.M0(2131747523, null);
                 } else if (b == 13) {
-                    charSequence = qf6.M0(2131745314, null).toUpperCase();
+                    charSequence = qf6.M0(2131745313, null).toUpperCase();
                 } else if (b == 32) {
                     charSequence = qf6.M0(2131747500, null).toUpperCase();
                 } else if (b == 85) {
@@ -29195,24 +29195,24 @@ public class md2 extends hg0 implements b4a, jr5, ls3, gsb, as7, ta4, lo5, cy5 {
                 } else if (b == 3) {
                     charSequence = qf6.M0(2131747501, null);
                 } else if (b == 5) {
-                    charSequence = qf6.M0(2131743192, null);
+                    charSequence = qf6.M0(2131743191, null);
                 } else if (b == 6) {
                     charSequence = qf6.M0(2131747528, null);
                 } else if (b == 7) {
                     charSequence = qf6.M0(2131747498, null);
                 } else if (b == 9 || b == 11) {
                     TLRPC.TL_webPage tL_webPage = (TLRPC.TL_webPage) u87.o1(this.T5.k).webpage;
-                    charSequence = (tL_webPage == null || !tL_webPage.url.contains("voicechat=")) ? qf6.M0(2131743003, null) : qf6.M0(2131743002, null);
+                    charSequence = (tL_webPage == null || !tL_webPage.url.contains("voicechat=")) ? qf6.M0(2131743002, null) : qf6.M0(2131743001, null);
                 } else if (b == 25) {
-                    charSequence = qf6.M0(2131743003, null);
+                    charSequence = qf6.M0(2131743002, null);
                 } else if (b == 14) {
-                    charSequence = qf6.M0(2131743194, null).toUpperCase();
+                    charSequence = qf6.M0(2131743193, null).toUpperCase();
                 } else if (b == 15) {
                     charSequence = qf6.M0(2131752891, null).toUpperCase();
                 } else if (b == 16) {
                     charSequence = qf6.M0(2131747503, null).toUpperCase();
                 } else if (b == 17) {
-                    charSequence = qf6.M0(2131743177, null).toUpperCase();
+                    charSequence = qf6.M0(2131743176, null).toUpperCase();
                 } else if (b == 18 || b == 22) {
                     charSequence = qf6.M0(2131753601, null);
                 } else if (b == 19) {
@@ -29244,7 +29244,7 @@ public class md2 extends hg0 implements b4a, jr5, ls3, gsb, as7, ta4, lo5, cy5 {
                         charSequence = qf6.M0(2131747497, null);
                     }
                 } else {
-                    charSequence = b == 27 ? qf6.M0(2131748826, null).toUpperCase() : b == 28 ? qf6.M0(2131743193, null) : qf6.M0(2131748939, null);
+                    charSequence = b == 27 ? qf6.M0(2131748826, null).toUpperCase() : b == 28 ? qf6.M0(2131743192, null) : qf6.M0(2131748939, null);
                 }
             }
             if (this.T5.r4() && this.e7 < (measureText = (int) (wtb.M2.measureText(charSequence, 0, charSequence.length()) + pl.M(75.0f)))) {

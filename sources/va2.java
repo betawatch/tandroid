@@ -41,7 +41,7 @@ import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class va2 extends e implements tr5, as7 {
     public TLRPC.TL_chatBannedRights A0;
@@ -235,7 +235,7 @@ public class va2 extends e implements tr5, as7 {
             if ((ow3Var2 != null && !this.D0.first_name.equals(ow3Var2.getText().toString())) || ((editTextBoldCursor2 = this.F) != null && !str3.equals(editTextBoldCursor2.getText().toString()))) {
                 if (z) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    String M0 = qf6.M0(2131743365, null);
+                    String M0 = qf6.M0(2131743364, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.S = M0;
                     qdVar.U = qf6.M0(2131752956, null);
@@ -255,7 +255,7 @@ public class va2 extends e implements tr5, as7 {
         if ((chatFull != null && oe2.T(this.x0) && this.y0.hidden_prehistory != this.K0) || (((ow3Var = this.w) != null && !this.x0.title.equals(ow3Var.getText().toString())) || (((editTextBoldCursor = this.F) != null && !str3.equals(editTextBoldCursor.getText().toString())) || this.F0 != this.x0.forum))) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                String M02 = qf6.M0(2131743365, "UserRestrictionsApplyChanges");
+                String M02 = qf6.M0(2131743364, "UserRestrictionsApplyChanges");
                 qd qdVar2 = alertDialog$Builder2.a;
                 qdVar2.S = M02;
                 if (this.J0) {
@@ -2534,7 +2534,7 @@ public class va2 extends e implements tr5, as7 {
             qubVar = null;
         } else {
             qubVar = null;
-            va2Var.a = va2Var.simpleActionBar.B(1, qf6.L0(2131745659), null, null);
+            va2Var.a = va2Var.simpleActionBar.B(1, qf6.L0(2131745658), null, null);
         }
         if (va2Var.I == null && va2Var.O == null && va2Var.J == null && va2Var.K == null && va2Var.R == null) {
             i4 = -2;
@@ -4736,7 +4736,7 @@ public class va2 extends e implements tr5, as7 {
                     if (oe2.R(va2Var.x0)) {
                         qqb qqbVar24 = new qqb(context2);
                         va2Var.b0 = qqbVar24;
-                        qqbVar24.o(R.drawable.msg_stats, qf6.L0(2131744532), true);
+                        qqbVar24.o(R.drawable.msg_stats, qf6.L0(2131744531), true);
                         uub.Q(va2Var.b0, wtb.L0(false), qubVar, uub.M(i12));
                         final byte b23 = 6;
                         va2Var.b0.setOnClickListener(new View.OnClickListener(va2Var) { // from class: ja2
@@ -9080,9 +9080,9 @@ public class va2 extends e implements tr5, as7 {
         }
         TLRPC.ChatFull chatFull = this.y0;
         if (chatFull != null && !chatFull.has_welcome_messages && str == null) {
-            str = qf6.M0(2131742434, null);
+            str = qf6.M0(2131742433, null);
         }
-        this.f0.u(qf6.M0(2131742440, null), str, false, R.drawable.menu_welcome_messages, true);
+        this.f0.u(qf6.M0(2131742439, null), str, false, R.drawable.menu_welcome_messages, true);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:33:0x0056, code lost:
@@ -10247,25 +10247,25 @@ public class va2 extends e implements tr5, as7 {
                 if (this.J0) {
                     if (t0) {
                         str3 = "TypePublic";
-                        i7 = 2131743559;
+                        i7 = 2131743558;
                     } else if (z5) {
                         str3 = "TypePrivateRestrictedForwards";
-                        i7 = 2131743560;
+                        i7 = 2131743559;
                     } else {
                         str3 = "TypePrivate";
-                        i7 = 2131743563;
+                        i7 = 2131743562;
                     }
                     M0 = qf6.M0(i7, str3);
                 } else {
                     if (t0) {
                         str2 = "TypePublicGroup";
-                        i6 = 2131743558;
+                        i6 = 2131743557;
                     } else if (z5) {
                         str2 = "TypePrivateGroupRestrictedForwards";
-                        i6 = 2131743561;
+                        i6 = 2131743560;
                     } else {
                         str2 = "TypePrivateGroup";
-                        i6 = 2131743562;
+                        i6 = 2131743561;
                     }
                     M0 = qf6.M0(i6, str2);
                 }
@@ -10282,9 +10282,9 @@ public class va2 extends e implements tr5, as7 {
                     qqbVar18.u(M07, str5, false, R.drawable.msg_groups, (qqbVar20 != null && qqbVar20.getVisibility() == 0) || ((qqbVar = this.K) != null && qqbVar.getVisibility() == 0) || ((qqbVar2 = this.R) != null && qqbVar2.getVisibility() == 0));
                 }
             } else {
-                String M08 = !t0 ? qf6.M0(2131743568, "TypeLocationGroupEdit") : String.format(a10.k(new StringBuilder("https://"), getMessagesController().P2, "/%s"), oe2.K(this.x0, false));
+                String M08 = !t0 ? qf6.M0(2131743567, "TypeLocationGroupEdit") : String.format(a10.k(new StringBuilder("https://"), getMessagesController().P2, "/%s"), oe2.K(this.x0, false));
                 qqb qqbVar21 = this.J;
-                String M09 = qf6.M0(2131743569, "TypeLocationGroup");
+                String M09 = qf6.M0(2131743568, "TypeLocationGroup");
                 qqb qqbVar22 = this.O;
                 qqbVar21.u(M09, M08, false, R.drawable.msg_channel, (qqbVar22 != null && qqbVar22.getVisibility() == 0) || ((qqbVar5 = this.K) != null && qqbVar5.getVisibility() == 0) || ((qqbVar6 = this.R) != null && qqbVar6.getVisibility() == 0));
             }

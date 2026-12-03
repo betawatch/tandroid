@@ -33,7 +33,7 @@ import org.telegram.ui.SessionsActivity;
 import org.telegram.ui.StickersActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class qx8 extends lc9 {
     public String E;
@@ -164,7 +164,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -573,7 +573,7 @@ public class qx8 extends lc9 {
         px8 px8Var28 = new px8(4, qf6.L0(2131747635), qf6.L0(2131747636), R.drawable.msg_notifications, new bx1(eVar, (byte) 22));
         px8Var28.h = "tg://settings/notifications/channels";
         final byte b7 = 4;
-        px8 px8Var29 = new px8(5, qf6.L0(2131742915), "callsSectionRow", qf6.L0(2131747636), R.drawable.msg_notifications, new Runnable() { // from class: jx8
+        px8 px8Var29 = new px8(5, qf6.L0(2131742914), "callsSectionRow", qf6.L0(2131747636), R.drawable.msg_notifications, new Runnable() { // from class: jx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b8 = b7;
@@ -1048,7 +1048,7 @@ public class qx8 extends lc9 {
         });
         px8Var33.h = "tg://settings/notifications/pinned-messages";
         final byte b11 = 20;
-        px8 px8Var34 = new px8(10, qf6.L0(2131745824), "resetNotificationsRow", qf6.L0(2131747636), R.drawable.msg_notifications, new Runnable() { // from class: kx8
+        px8 px8Var34 = new px8(10, qf6.L0(2131745823), "resetNotificationsRow", qf6.L0(2131747636), R.drawable.msg_notifications, new Runnable() { // from class: kx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b112 = b11;
@@ -1267,7 +1267,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -1393,7 +1393,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -1519,7 +1519,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -1645,7 +1645,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -1711,7 +1711,7 @@ public class qx8 extends lc9 {
         });
         px8Var38.h = "tg://settings/privacy";
         final byte b16 = 16;
-        px8 px8Var39 = new px8(es7.t1, qf6.L0(2131743577), qf6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: lx8
+        px8 px8Var39 = new px8(es7.t1, qf6.L0(2131743576), qf6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: lx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b42 = b16;
@@ -1772,7 +1772,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -1941,7 +1941,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -2071,7 +2071,7 @@ public class qx8 extends lc9 {
                             eVar2.showDialog(rj.R(eVar2, null));
                             break;
                         case 11:
-                            l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                            l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                             break;
                         case 12:
                             l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -2202,7 +2202,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -2268,7 +2268,7 @@ public class qx8 extends lc9 {
         });
         px8Var43.h = "tg://settings/privacy/blocked";
         final byte b21 = 22;
-        px8 px8Var44 = new px8(es7.u1, qf6.L0(2131745264), R.drawable.msg2_secret, new Runnable() { // from class: lx8
+        px8 px8Var44 = new px8(es7.u1, qf6.L0(2131745263), R.drawable.msg2_secret, new Runnable() { // from class: lx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b42 = b21;
@@ -2329,7 +2329,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -2456,7 +2456,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -2583,7 +2583,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -2710,7 +2710,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -2837,7 +2837,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -2964,7 +2964,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -3091,7 +3091,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -3657,7 +3657,7 @@ public class qx8 extends lc9 {
         });
         px8Var54.h = "tg://settings/privacy/data-settings/clear-payment-info";
         final byte b33 = 5;
-        px8 px8Var55 = new px8(es7.y1, qf6.L0(2131742453), qf6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: nx8
+        px8 px8Var55 = new px8(es7.y1, qf6.L0(2131742452), qf6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: nx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b33;
@@ -3770,7 +3770,7 @@ public class qx8 extends lc9 {
         });
         px8Var55.h = "tg://settings/privacy/active-websites";
         final byte b34 = 6;
-        px8 px8Var56 = new px8(es7.z1, qf6.L0(2131743933), "contactsDeleteRow", qf6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: nx8
+        px8 px8Var56 = new px8(es7.z1, qf6.L0(2131743932), "contactsDeleteRow", qf6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: nx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b34;
@@ -3883,7 +3883,7 @@ public class qx8 extends lc9 {
         });
         px8Var56.h = "tg://settings/privacy/data-settings/delete-synced";
         final byte b35 = 7;
-        px8 px8Var57 = new px8(es7.A1, qf6.L0(2131743935), "contactsSyncRow", qf6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: nx8
+        px8 px8Var57 = new px8(es7.A1, qf6.L0(2131743934), "contactsSyncRow", qf6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: nx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b35;
@@ -3996,7 +3996,7 @@ public class qx8 extends lc9 {
         });
         px8Var57.h = "tg://settings/privacy/data-settings/sync-contacts";
         final byte b36 = 8;
-        px8 px8Var58 = new px8(es7.B1, qf6.L0(2131744049), "contactsSuggestRow", qf6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: nx8
+        px8 px8Var58 = new px8(es7.B1, qf6.L0(2131744048), "contactsSuggestRow", qf6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: nx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b36;
@@ -4222,7 +4222,7 @@ public class qx8 extends lc9 {
         });
         px8Var59.h = "tg://settings/privacy/data-settings/map-provider";
         final byte b38 = 11;
-        px8 px8Var60 = new px8(es7.D1, qf6.L0(2131745397), "secretWebpageRow", qf6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: nx8
+        px8 px8Var60 = new px8(es7.D1, qf6.L0(2131745396), "secretWebpageRow", qf6.L0(2131746487), R.drawable.msg2_secret, new Runnable() { // from class: nx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b38;
@@ -4448,7 +4448,7 @@ public class qx8 extends lc9 {
         });
         px8Var61.h = "tg://settings/devices";
         final byte b40 = 14;
-        px8 px8Var62 = new px8(121, qf6.L0(2131743845), "terminateAllSessionsRow", qf6.L0(2131751412), R.drawable.msg2_devices, new Runnable() { // from class: nx8
+        px8 px8Var62 = new px8(121, qf6.L0(2131743844), "terminateAllSessionsRow", qf6.L0(2131751412), R.drawable.msg2_devices, new Runnable() { // from class: nx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b40;
@@ -4899,7 +4899,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b44 = 18;
-        px8 px8Var66 = new px8(es7.f3, qf6.L0(2131744457), qf6.L0(2131751634), R.drawable.msg2_data, new Runnable() { // from class: nx8
+        px8 px8Var66 = new px8(es7.f3, qf6.L0(2131744456), qf6.L0(2131751634), R.drawable.msg2_data, new Runnable() { // from class: nx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b44;
@@ -5012,7 +5012,7 @@ public class qx8 extends lc9 {
         });
         px8Var66.h = "tg://settings/data/storage";
         final byte b45 = 19;
-        px8 px8Var67 = new px8(203, qf6.L0(2131748806), "keepMediaRow", qf6.L0(2131751634), qf6.L0(2131744457), R.drawable.msg2_data, new Runnable() { // from class: nx8
+        px8 px8Var67 = new px8(203, qf6.L0(2131748806), "keepMediaRow", qf6.L0(2131751634), qf6.L0(2131744456), R.drawable.msg2_data, new Runnable() { // from class: nx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b45;
@@ -5124,7 +5124,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b46 = 21;
-        px8 px8Var68 = new px8(es7.h3, qf6.L0(2131752032), "cacheRow", qf6.L0(2131751634), qf6.L0(2131744457), R.drawable.msg2_data, new Runnable() { // from class: nx8
+        px8 px8Var68 = new px8(es7.h3, qf6.L0(2131752032), "cacheRow", qf6.L0(2131751634), qf6.L0(2131744456), R.drawable.msg2_data, new Runnable() { // from class: nx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b46;
@@ -5236,7 +5236,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b47 = 22;
-        px8 px8Var69 = new px8(es7.i3, qf6.L0(2131748517), "databaseRow", qf6.L0(2131751634), qf6.L0(2131744457), R.drawable.msg2_data, new Runnable() { // from class: nx8
+        px8 px8Var69 = new px8(es7.i3, qf6.L0(2131748517), "databaseRow", qf6.L0(2131751634), qf6.L0(2131744456), R.drawable.msg2_data, new Runnable() { // from class: nx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b47;
@@ -5573,7 +5573,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b50 = 26;
-        px8 px8Var72 = new px8(es7.l3, qf6.L0(2131742426), qf6.L0(2131751634), R.drawable.msg2_data, new Runnable() { // from class: nx8
+        px8 px8Var72 = new px8(es7.l3, qf6.L0(2131742425), qf6.L0(2131751634), R.drawable.msg2_data, new Runnable() { // from class: nx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b50;
@@ -5685,7 +5685,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b51 = 27;
-        px8 px8Var73 = new px8(es7.m3, qf6.L0(2131742428), qf6.L0(2131751634), R.drawable.msg2_data, new Runnable() { // from class: nx8
+        px8 px8Var73 = new px8(es7.m3, qf6.L0(2131742427), qf6.L0(2131751634), R.drawable.msg2_data, new Runnable() { // from class: nx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b52 = b51;
@@ -5797,7 +5797,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b52 = 28;
-        px8 px8Var74 = new px8(210, qf6.L0(2131742427), qf6.L0(2131751634), R.drawable.msg2_data, new Runnable() { // from class: nx8
+        px8 px8Var74 = new px8(210, qf6.L0(2131742426), qf6.L0(2131751634), R.drawable.msg2_data, new Runnable() { // from class: nx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b522 = b52;
@@ -5909,7 +5909,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b53 = 29;
-        px8 px8Var75 = new px8(es7.n3, qf6.L0(2131745823), "resetDownloadRow", qf6.L0(2131751634), R.drawable.msg2_data, new Runnable() { // from class: nx8
+        px8 px8Var75 = new px8(es7.n3, qf6.L0(2131745822), "resetDownloadRow", qf6.L0(2131751634), R.drawable.msg2_data, new Runnable() { // from class: nx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b522 = b53;
@@ -6021,31 +6021,31 @@ public class qx8 extends lc9 {
             }
         });
         px8Var75.h = "tg://settings/data/auto-download/reset";
-        px8 px8Var76 = new px8(es7.r3, qf6.L0(2131744075), "streamSectionRow", qf6.L0(2131751634), R.drawable.msg2_data, new ox8(eVar, (byte) 0));
+        px8 px8Var76 = new px8(es7.r3, qf6.L0(2131744074), "streamSectionRow", qf6.L0(2131751634), R.drawable.msg2_data, new ox8(eVar, (byte) 0));
         px8 px8Var77 = new px8(es7.s3, qf6.L0(2131751101), "enableStreamRow", qf6.L0(2131751634), R.drawable.msg2_data, new bx1(eVar, (byte) 6));
         px8 px8Var78 = new px8(es7.t3, qf6.L0(2131752569), "callsSectionRow", qf6.L0(2131751634), R.drawable.msg2_data, new bx1(eVar, (byte) 7));
-        px8 px8Var79 = new px8(es7.u3, qf6.L0(2131742865), "useLessDataForCallsRow", qf6.L0(2131751634), R.drawable.msg2_data, new bx1(eVar, (byte) 8));
+        px8 px8Var79 = new px8(es7.u3, qf6.L0(2131742864), "useLessDataForCallsRow", qf6.L0(2131751634), R.drawable.msg2_data, new bx1(eVar, (byte) 8));
         px8Var79.h = "tg://settings/data/use-less-data";
-        px8 px8Var80 = new px8(es7.v3, qf6.L0(2131742894), "quickRepliesRow", qf6.L0(2131751634), R.drawable.msg2_data, new bx1(eVar, (byte) 9));
+        px8 px8Var80 = new px8(es7.v3, qf6.L0(2131742893), "quickRepliesRow", qf6.L0(2131751634), R.drawable.msg2_data, new bx1(eVar, (byte) 9));
         px8 px8Var81 = new px8(es7.w3, qf6.L0(2131746315), qf6.L0(2131751634), R.drawable.msg2_data, new bx1(eVar, (byte) 11));
         px8Var81.h = "tg://settings/data/proxy";
         px8 px8Var82 = new px8(es7.v1, qf6.L0(2131746557), "clearDraftsRow", qf6.L0(2131751634), R.drawable.msg2_data, new bx1(eVar, (byte) 12));
         px8Var82.h = "tg://settings/privacy/data-settings/delete-cloud-drafts";
-        px8 px8Var83 = new px8(es7.y3, qf6.L0(2131745642), "saveToGallerySectionRow", qf6.L0(2131751634), R.drawable.msg2_data, new bx1(eVar, (byte) 13));
-        px8 px8Var84 = new px8(es7.z3, qf6.L0(2131745632), "saveToGalleryPeerRow", qf6.L0(2131751634), qf6.L0(2131745642), R.drawable.msg2_data, new bx1(eVar, (byte) 14));
+        px8 px8Var83 = new px8(es7.y3, qf6.L0(2131745641), "saveToGallerySectionRow", qf6.L0(2131751634), R.drawable.msg2_data, new bx1(eVar, (byte) 13));
+        px8 px8Var84 = new px8(es7.z3, qf6.L0(2131745631), "saveToGalleryPeerRow", qf6.L0(2131751634), qf6.L0(2131745641), R.drawable.msg2_data, new bx1(eVar, (byte) 14));
         px8Var84.h = "tg://settings/data/save-to-photos/chats";
-        px8 px8Var85 = new px8(es7.A3, qf6.L0(2131745639), "saveToGalleryGroupsRow", qf6.L0(2131751634), qf6.L0(2131745642), R.drawable.msg2_data, new bx1(eVar, (byte) 15));
+        px8 px8Var85 = new px8(es7.A3, qf6.L0(2131745638), "saveToGalleryGroupsRow", qf6.L0(2131751634), qf6.L0(2131745641), R.drawable.msg2_data, new bx1(eVar, (byte) 15));
         px8Var85.h = "tg://settings/data/save-to-photos/groups";
-        px8 px8Var86 = new px8(es7.B3, qf6.L0(2131745641), "saveToGalleryChannelsRow", qf6.L0(2131751634), qf6.L0(2131745642), R.drawable.msg2_data, new bx1(eVar, (byte) 17));
+        px8 px8Var86 = new px8(es7.B3, qf6.L0(2131745640), "saveToGalleryChannelsRow", qf6.L0(2131751634), qf6.L0(2131745641), R.drawable.msg2_data, new bx1(eVar, (byte) 17));
         px8Var86.h = "tg://settings/data/save-to-photos/channels";
         px8 px8Var87 = new px8(es7.W4, qf6.L0(2131752167), R.drawable.msg2_discussion, new bx1(eVar, (byte) 18));
         px8Var87.h = "tg://settings/appearance/themes";
-        px8 px8Var88 = new px8(es7.X4, qf6.L0(2131743828), "textSizeHeaderRow", qf6.L0(2131752167), R.drawable.msg2_discussion, new bx1(eVar, (byte) 19));
+        px8 px8Var88 = new px8(es7.X4, qf6.L0(2131743827), "textSizeHeaderRow", qf6.L0(2131752167), R.drawable.msg2_discussion, new bx1(eVar, (byte) 19));
         px8Var88.h = "tg://settings/appearance/text-size";
         px8 px8Var89 = new px8(es7.Y4, qf6.L0(2131752523), qf6.L0(2131752167), R.drawable.msg2_discussion, new bx1(eVar, (byte) 20));
         px8Var89.h = "tg://settings/appearance/wallpapers";
-        px8 px8Var90 = new px8(es7.Z4, qf6.L0(2131745251), null, qf6.L0(2131752167), qf6.L0(2131752201), R.drawable.msg2_discussion, new bx1(eVar, (byte) 21));
-        px8 px8Var91 = new px8(es7.a5, qf6.L0(2131745820), "resetRow", qf6.L0(2131752167), qf6.L0(2131752201), R.drawable.msg2_discussion, new bx1(eVar, (byte) 23));
+        px8 px8Var90 = new px8(es7.Z4, qf6.L0(2131745250), null, qf6.L0(2131752167), qf6.L0(2131752201), R.drawable.msg2_discussion, new bx1(eVar, (byte) 21));
+        px8 px8Var91 = new px8(es7.a5, qf6.L0(2131745819), "resetRow", qf6.L0(2131752167), qf6.L0(2131752201), R.drawable.msg2_discussion, new bx1(eVar, (byte) 23));
         px8 px8Var92 = new px8(es7.c5, qf6.L0(2131751968), "themeHeaderRow", qf6.L0(2131752167), R.drawable.msg2_discussion, new bx1(eVar, (byte) 24));
         px8 px8Var93 = new px8(es7.p5, qf6.L0(2131752851), null, qf6.L0(2131752167), R.drawable.msg2_discussion, new bx1(eVar, (byte) 25));
         px8 px8Var94 = new px8(es7.q5, qf6.L0(2131751669), "createNewThemeRow", qf6.L0(2131752167), qf6.L0(2131752851), R.drawable.msg2_discussion, new bx1(eVar, (byte) 26));
@@ -7004,7 +7004,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b63 = 11;
-        px8 px8Var106 = new px8(es7.h5, qf6.L0(2131745345), "sendByEnterRow", qf6.L0(2131752167), R.drawable.msg2_discussion, new Runnable() { // from class: jx8
+        px8 px8Var106 = new px8(es7.h5, qf6.L0(2131745344), "sendByEnterRow", qf6.L0(2131752167), R.drawable.msg2_discussion, new Runnable() { // from class: jx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b82 = b63;
@@ -7214,7 +7214,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b65 = 13;
-        px8 px8Var108 = new px8(1000, qf6.L0(2131744943), qf6.L0(2131752167), R.drawable.msg2_speech, new Runnable() { // from class: jx8
+        px8 px8Var108 = new px8(1000, qf6.L0(2131744942), qf6.L0(2131752167), R.drawable.msg2_speech, new Runnable() { // from class: jx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b82 = b65;
@@ -7319,7 +7319,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b66 = 14;
-        px8 px8Var109 = new px8(1001, qf6.L0(2131744942), null, qf6.L0(2131752167), qf6.L0(2131744943), R.drawable.msg2_speech, new Runnable() { // from class: jx8
+        px8 px8Var109 = new px8(1001, qf6.L0(2131744941), null, qf6.L0(2131752167), qf6.L0(2131744942), R.drawable.msg2_speech, new Runnable() { // from class: jx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b82 = b66;
@@ -7424,7 +7424,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b67 = 15;
-        px8 px8Var110 = new px8(1002, qf6.L0(2131744974), null, qf6.L0(2131752167), qf6.L0(2131744943), R.drawable.msg2_speech, new Runnable() { // from class: jx8
+        px8 px8Var110 = new px8(1002, qf6.L0(2131744973), null, qf6.L0(2131752167), qf6.L0(2131744942), R.drawable.msg2_speech, new Runnable() { // from class: jx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b82 = b67;
@@ -7529,7 +7529,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b68 = 17;
-        px8 px8Var111 = new px8(1003, qf6.L0(2131744948), null, qf6.L0(2131752167), qf6.L0(2131744943), R.drawable.msg2_speech, new Runnable() { // from class: jx8
+        px8 px8Var111 = new px8(1003, qf6.L0(2131744947), null, qf6.L0(2131752167), qf6.L0(2131744942), R.drawable.msg2_speech, new Runnable() { // from class: jx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b82 = b68;
@@ -7634,7 +7634,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b69 = 18;
-        px8 px8Var112 = new px8(1004, qf6.L0(2131744956), null, qf6.L0(2131752167), qf6.L0(2131744943), R.drawable.msg2_speech, new Runnable() { // from class: jx8
+        px8 px8Var112 = new px8(1004, qf6.L0(2131744955), null, qf6.L0(2131752167), qf6.L0(2131744942), R.drawable.msg2_speech, new Runnable() { // from class: jx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b82 = b69;
@@ -7739,7 +7739,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b70 = 20;
-        px8 px8Var113 = new px8(1005, qf6.L0(2131744975), null, qf6.L0(2131752167), qf6.L0(2131744943), R.drawable.msg2_speech, new Runnable() { // from class: jx8
+        px8 px8Var113 = new px8(1005, qf6.L0(2131744974), null, qf6.L0(2131752167), qf6.L0(2131744942), R.drawable.msg2_speech, new Runnable() { // from class: jx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b82 = b70;
@@ -7844,7 +7844,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b71 = 21;
-        px8 px8Var114 = new px8(1006, qf6.L0(2131744973), null, qf6.L0(2131752167), qf6.L0(2131744943), R.drawable.msg2_speech, new Runnable() { // from class: jx8
+        px8 px8Var114 = new px8(1006, qf6.L0(2131744972), null, qf6.L0(2131752167), qf6.L0(2131744942), R.drawable.msg2_speech, new Runnable() { // from class: jx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b82 = b71;
@@ -7949,7 +7949,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b72 = 22;
-        px8 px8Var115 = new px8(1007, qf6.L0(2131744919), null, qf6.L0(2131752167), qf6.L0(2131744943), R.drawable.msg2_speech, new Runnable() { // from class: jx8
+        px8 px8Var115 = new px8(1007, qf6.L0(2131744918), null, qf6.L0(2131752167), qf6.L0(2131744942), R.drawable.msg2_speech, new Runnable() { // from class: jx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b82 = b72;
@@ -8054,7 +8054,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b73 = 23;
-        px8 px8Var116 = new px8(1008, qf6.L0(2131744917), null, qf6.L0(2131752167), qf6.L0(2131744943), R.drawable.msg2_speech, new Runnable() { // from class: jx8
+        px8 px8Var116 = new px8(1008, qf6.L0(2131744916), null, qf6.L0(2131752167), qf6.L0(2131744942), R.drawable.msg2_speech, new Runnable() { // from class: jx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b82 = b73;
@@ -8159,7 +8159,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b74 = 24;
-        px8 px8Var117 = new px8(1009, qf6.L0(2131744921), null, qf6.L0(2131752167), qf6.L0(2131744943), R.drawable.msg2_speech, new Runnable() { // from class: jx8
+        px8 px8Var117 = new px8(1009, qf6.L0(2131744920), null, qf6.L0(2131752167), qf6.L0(2131744942), R.drawable.msg2_speech, new Runnable() { // from class: jx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b82 = b74;
@@ -8264,7 +8264,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b75 = 25;
-        px8 px8Var118 = new px8(600, qf6.L0(2131744498), R.drawable.msg2_sticker, new Runnable() { // from class: jx8
+        px8 px8Var118 = new px8(600, qf6.L0(2131744497), R.drawable.msg2_sticker, new Runnable() { // from class: jx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b82 = b75;
@@ -8370,7 +8370,7 @@ public class qx8 extends lc9 {
         });
         px8Var118.h = "tg://settings/appearance/stickers-and-emoji";
         final byte b76 = 26;
-        px8 px8Var119 = new px8(601, qf6.L0(2131744039), "suggestRow", qf6.L0(2131744498), R.drawable.msg2_sticker, new Runnable() { // from class: jx8
+        px8 px8Var119 = new px8(601, qf6.L0(2131744038), "suggestRow", qf6.L0(2131744497), R.drawable.msg2_sticker, new Runnable() { // from class: jx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b82 = b76;
@@ -8475,7 +8475,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b77 = 27;
-        px8 px8Var120 = new px8(602, qf6.L0(2131750790), "featuredStickersHeaderRow", qf6.L0(2131744498), R.drawable.msg2_sticker, new Runnable() { // from class: jx8
+        px8 px8Var120 = new px8(602, qf6.L0(2131750790), "featuredStickersHeaderRow", qf6.L0(2131744497), R.drawable.msg2_sticker, new Runnable() { // from class: jx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b82 = b77;
@@ -8580,7 +8580,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b78 = 5;
-        px8 px8Var121 = new px8(603, qf6.L0(2131748422), null, qf6.L0(2131744498), R.drawable.msg2_sticker, new Runnable() { // from class: kx8
+        px8 px8Var121 = new px8(603, qf6.L0(2131748422), null, qf6.L0(2131744497), R.drawable.msg2_sticker, new Runnable() { // from class: kx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b112 = b78;
@@ -8737,7 +8737,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b79 = 16;
-        px8 px8Var122 = new px8(604, qf6.L0(2131754113), null, qf6.L0(2131744498), R.drawable.msg2_sticker, new Runnable() { // from class: kx8
+        px8 px8Var122 = new px8(604, qf6.L0(2131754113), null, qf6.L0(2131744497), R.drawable.msg2_sticker, new Runnable() { // from class: kx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b112 = b79;
@@ -8895,7 +8895,7 @@ public class qx8 extends lc9 {
         });
         px8Var122.h = "tg://settings/appearance/stickers-and-emoji/archived";
         final byte b80 = 27;
-        px8 px8Var123 = new px8(605, qf6.L0(2131754118), null, qf6.L0(2131744498), R.drawable.msg2_sticker, new Runnable() { // from class: kx8
+        px8 px8Var123 = new px8(605, qf6.L0(2131754118), null, qf6.L0(2131744497), R.drawable.msg2_sticker, new Runnable() { // from class: kx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b112 = b80;
@@ -9052,7 +9052,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b81 = 8;
-        px8 px8Var124 = new px8(606, qf6.L0(2131748777), "largeEmojiRow", qf6.L0(2131744498), R.drawable.msg2_sticker, new Runnable() { // from class: lx8
+        px8 px8Var124 = new px8(606, qf6.L0(2131748777), "largeEmojiRow", qf6.L0(2131744497), R.drawable.msg2_sticker, new Runnable() { // from class: lx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b422 = b81;
@@ -9113,7 +9113,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -9240,7 +9240,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -9305,7 +9305,7 @@ public class qx8 extends lc9 {
             }
         });
         final byte b83 = 29;
-        px8 px8Var126 = new px8(608, qf6.L0(2131751153), null, qf6.L0(2131744498), R.drawable.input_smile, new Runnable() { // from class: lx8
+        px8 px8Var126 = new px8(608, qf6.L0(2131751153), null, qf6.L0(2131744497), R.drawable.input_smile, new Runnable() { // from class: lx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b422 = b83;
@@ -9366,7 +9366,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -9432,7 +9432,7 @@ public class qx8 extends lc9 {
         });
         px8Var126.h = "tg://settings/appearance/stickers-and-emoji/emoji";
         final byte b84 = 9;
-        px8 px8Var127 = new px8(609, qf6.L0(2131744053), "suggestAnimatedEmojiRow", qf6.L0(2131744498), qf6.L0(2131751153), R.drawable.input_smile, new Runnable() { // from class: nx8
+        px8 px8Var127 = new px8(609, qf6.L0(2131744052), "suggestAnimatedEmojiRow", qf6.L0(2131744497), qf6.L0(2131751153), R.drawable.input_smile, new Runnable() { // from class: nx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b522 = b84;
@@ -9545,7 +9545,7 @@ public class qx8 extends lc9 {
         });
         px8Var127.h = "tg://settings/appearance/stickers-and-emoji/emoji/suggest";
         final byte b85 = 20;
-        px8 px8Var128 = new px8(610, qf6.L0(2131750792), "featuredStickersHeaderRow", qf6.L0(2131744498), qf6.L0(2131751153), R.drawable.input_smile, new Runnable() { // from class: nx8
+        px8 px8Var128 = new px8(610, qf6.L0(2131750792), "featuredStickersHeaderRow", qf6.L0(2131744497), qf6.L0(2131751153), R.drawable.input_smile, new Runnable() { // from class: nx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b522 = b85;
@@ -9656,7 +9656,7 @@ public class qx8 extends lc9 {
                 }
             }
         });
-        px8 px8Var129 = new px8(611, qf6.L0(2131751307), null, qf6.L0(2131744498), R.drawable.msg2_sticker, new ox8(eVar, (byte) 1));
+        px8 px8Var129 = new px8(611, qf6.L0(2131751307), null, qf6.L0(2131744497), R.drawable.msg2_sticker, new ox8(eVar, (byte) 1));
         px8Var129.h = "tg://settings/appearance/stickers-and-emoji/emoji/quick-reaction";
         px8 px8Var130 = new px8(700, qf6.L0(2131750648), null, R.drawable.msg2_folder, new bx1(eVar, (byte) 16));
         px8Var130.h = "tg://settings/folders";
@@ -9772,7 +9772,7 @@ public class qx8 extends lc9 {
             px8Var7 = px8Var124;
             final byte b87 = 19;
             px8Var8 = px8Var126;
-            px8Var9 = new px8(800, qf6.L0(2131743868), R.drawable.msg_settings_premium, new Runnable() { // from class: jx8
+            px8Var9 = new px8(800, qf6.L0(2131743867), R.drawable.msg_settings_premium, new Runnable() { // from class: jx8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b822 = b87;
@@ -9885,7 +9885,7 @@ public class qx8 extends lc9 {
         }
         if (F(currentAccount, 0)) {
             final byte b88 = 29;
-            px8Var10 = new px8(801, qf6.L0(2131746714), qf6.L0(2131743868), R.drawable.msg_settings_premium, new Runnable() { // from class: jx8
+            px8Var10 = new px8(801, qf6.L0(2131746714), qf6.L0(2131743867), R.drawable.msg_settings_premium, new Runnable() { // from class: jx8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b822 = b88;
@@ -9994,7 +9994,7 @@ public class qx8 extends lc9 {
         }
         if (F(currentAccount, 11)) {
             final byte b89 = 0;
-            px8Var11 = new px8(802, qf6.L0(2131746723), qf6.L0(2131743868), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
+            px8Var11 = new px8(802, qf6.L0(2131746723), qf6.L0(2131743867), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b112 = b89;
@@ -10154,7 +10154,7 @@ public class qx8 extends lc9 {
             px8Var11 = null;
         }
         final byte b90 = 1;
-        px8 px8Var132 = F(currentAccount, 1) ? new px8(803, qf6.L0(2131746680), qf6.L0(2131743868), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
+        px8 px8Var132 = F(currentAccount, 1) ? new px8(803, qf6.L0(2131746680), qf6.L0(2131743867), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b112 = b90;
@@ -10311,7 +10311,7 @@ public class qx8 extends lc9 {
             }
         }) : null;
         final byte b91 = 2;
-        px8 px8Var133 = F(currentAccount, 2) ? new px8(804, qf6.L0(2131746728), qf6.L0(2131743868), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
+        px8 px8Var133 = F(currentAccount, 2) ? new px8(804, qf6.L0(2131746728), qf6.L0(2131743867), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b112 = b91;
@@ -10469,7 +10469,7 @@ public class qx8 extends lc9 {
         }) : null;
         if (F(currentAccount, 8)) {
             final byte b92 = 3;
-            px8Var12 = new px8(805, qf6.L0(2131746678), qf6.L0(2131743868), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
+            px8Var12 = new px8(805, qf6.L0(2131746678), qf6.L0(2131743867), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b112 = b92;
@@ -10630,7 +10630,7 @@ public class qx8 extends lc9 {
         }
         if (F(currentAccount, 3)) {
             b = 4;
-            px8Var13 = new px8(806, qf6.L0(2131746708), qf6.L0(2131743868), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
+            px8Var13 = new px8(806, qf6.L0(2131746708), qf6.L0(2131743867), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b112 = b;
@@ -10792,7 +10792,7 @@ public class qx8 extends lc9 {
         }
         if (F(currentAccount, b)) {
             final byte b93 = 6;
-            px8Var14 = new px8(807, qf6.L0(2131746699), qf6.L0(2131743868), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
+            px8Var14 = new px8(807, qf6.L0(2131746699), qf6.L0(2131743867), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b112 = b93;
@@ -10953,7 +10953,7 @@ public class qx8 extends lc9 {
         }
         if (F(currentAccount, 5)) {
             final byte b94 = 7;
-            px8Var15 = new px8(808, qf6.L0(2131746692), qf6.L0(2131743868), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
+            px8Var15 = new px8(808, qf6.L0(2131746692), qf6.L0(2131743867), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b112 = b94;
@@ -11114,7 +11114,7 @@ public class qx8 extends lc9 {
         }
         if (F(currentAccount, 9)) {
             final byte b95 = 9;
-            px8Var16 = new px8(809, qf6.L0(2131746741), qf6.L0(2131743868), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
+            px8Var16 = new px8(809, qf6.L0(2131746741), qf6.L0(2131743867), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b112 = b95;
@@ -11275,7 +11275,7 @@ public class qx8 extends lc9 {
         }
         if (F(currentAccount, 6)) {
             final byte b96 = 10;
-            px8Var17 = new px8(810, qf6.L0(2131746703), qf6.L0(2131743868), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
+            px8Var17 = new px8(810, qf6.L0(2131746703), qf6.L0(2131743867), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b112 = b96;
@@ -11436,7 +11436,7 @@ public class qx8 extends lc9 {
         }
         if (F(currentAccount, 7)) {
             final byte b97 = 11;
-            px8Var18 = new px8(811, qf6.L0(2131746738), qf6.L0(2131743868), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
+            px8Var18 = new px8(811, qf6.L0(2131746738), qf6.L0(2131743867), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b112 = b97;
@@ -11597,7 +11597,7 @@ public class qx8 extends lc9 {
         }
         if (F(currentAccount, 10)) {
             b2 = 12;
-            px8Var19 = new px8(812, qf6.L0(2131746736), qf6.L0(2131743868), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
+            px8Var19 = new px8(812, qf6.L0(2131746736), qf6.L0(2131743867), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b112 = b2;
@@ -11759,7 +11759,7 @@ public class qx8 extends lc9 {
         }
         if (F(currentAccount, b2)) {
             final byte b98 = 13;
-            px8Var20 = new px8(813, qf6.L0(2131746720), qf6.L0(2131743868), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
+            px8Var20 = new px8(813, qf6.L0(2131746720), qf6.L0(2131743867), R.drawable.msg_settings_premium, new Runnable() { // from class: kx8
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b112 = b98;
@@ -14030,7 +14030,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -14156,7 +14156,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -14283,7 +14283,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -14410,7 +14410,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -14537,7 +14537,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -14664,7 +14664,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -14730,7 +14730,7 @@ public class qx8 extends lc9 {
         });
         px8Var151.h = "tg://settings/language";
         final byte b118 = 7;
-        px8 px8Var152 = new px8(405, qf6.L0(2131745040), qf6.L0(2131748800), R.drawable.msg2_language, new Runnable() { // from class: lx8
+        px8 px8Var152 = new px8(405, qf6.L0(2131745039), qf6.L0(2131748800), R.drawable.msg2_language, new Runnable() { // from class: lx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b422 = b118;
@@ -14791,7 +14791,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -14919,7 +14919,7 @@ public class qx8 extends lc9 {
                             eVar2.showDialog(rj.R(eVar2, null));
                             break;
                         case 11:
-                            l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                            l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                             break;
                         case 12:
                             l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -14987,7 +14987,7 @@ public class qx8 extends lc9 {
             px8Var42 = px8Var153;
         }
         final byte b120 = 10;
-        px8 px8Var154 = new px8(402, qf6.L0(2131753971), qf6.L0(2131745192), R.drawable.msg2_help, new Runnable() { // from class: lx8
+        px8 px8Var154 = new px8(402, qf6.L0(2131753971), qf6.L0(2131745191), R.drawable.msg2_help, new Runnable() { // from class: lx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b422 = b120;
@@ -15048,7 +15048,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -15114,7 +15114,7 @@ public class qx8 extends lc9 {
         });
         px8Var154.h = "tg://settings/ask-question";
         final byte b121 = 11;
-        px8 px8Var155 = new px8(403, qf6.L0(2131743879), qf6.L0(2131745192), R.drawable.msg2_help, new Runnable() { // from class: lx8
+        px8 px8Var155 = new px8(403, qf6.L0(2131743878), qf6.L0(2131745191), R.drawable.msg2_help, new Runnable() { // from class: lx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b422 = b121;
@@ -15175,7 +15175,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -15241,7 +15241,7 @@ public class qx8 extends lc9 {
         });
         px8Var155.h = "tg://settings/faq";
         final byte b122 = 12;
-        px8 px8Var156 = new px8(404, qf6.L0(2131746499), qf6.L0(2131745192), R.drawable.msg2_help, new Runnable() { // from class: lx8
+        px8 px8Var156 = new px8(404, qf6.L0(2131746499), qf6.L0(2131745191), R.drawable.msg2_help, new Runnable() { // from class: lx8
             @Override // java.lang.Runnable
             public final void run() {
                 byte b422 = b122;
@@ -15302,7 +15302,7 @@ public class qx8 extends lc9 {
                         eVar2.showDialog(rj.R(eVar2, null));
                         break;
                     case 11:
-                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743877, null));
+                        l11.u(eVar2.getParentActivity(), qf6.M0(2131743876, null));
                         break;
                     case 12:
                         l11.u(eVar2.getParentActivity(), qf6.M0(2131746497, null));
@@ -15414,7 +15414,7 @@ public class qx8 extends lc9 {
         }
         this.G = true;
         TLRPC.TL_messages_getWebPage tL_messages_getWebPage = new TLRPC.TL_messages_getWebPage();
-        tL_messages_getWebPage.url = qf6.M0(2131743877, null);
+        tL_messages_getWebPage.url = qf6.M0(2131743876, null);
         tL_messages_getWebPage.hash = 0;
         ConnectionsManager.getInstance(i).sendRequest(tL_messages_getWebPage, new h55(this, (byte) 22));
     }
@@ -15440,7 +15440,7 @@ public class qx8 extends lc9 {
         if (eVar instanceof ProfileActivity) {
             try {
                 ((ProfileActivity) eVar).P.b.getImageReceiver().w0(false);
-                ((ProfileActivity) this.e).P.d.setText(qf6.M0(2131745190, null));
+                ((ProfileActivity) this.e).P.d.setText(qf6.M0(2131745189, null));
             } catch (Exception e) {
                 ve4.g(e, true);
             }
@@ -15544,11 +15544,11 @@ public class qx8 extends lc9 {
         View view = pd9Var.a;
         if (i2 != 0) {
             if (i2 == 1) {
-                ((i95) view).setText(qf6.M0(2131745195, null));
+                ((i95) view).setText(qf6.M0(2131745194, null));
                 return;
             } else {
                 if (i2 == 2) {
-                    ((hj5) view).setText(qf6.M0(2131745182, null));
+                    ((hj5) view).setText(qf6.M0(2131745181, null));
                     return;
                 }
                 return;

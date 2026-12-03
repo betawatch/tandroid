@@ -33,7 +33,7 @@ import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
 import org.telegram.ui.web.BotWebViewContainer$BotWebViewProxy;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class p implements jic {
     public final /* synthetic */ byte a;
@@ -807,7 +807,7 @@ public final /* synthetic */ class p implements jic {
                         stb resourceProvider = nzcVar.getResourceProvider();
                         ji2Var.setBackground(f0);
                         uub.j(ji2Var, f0, null, M, resourceProvider);
-                        ji2Var.e(qf6.M0(2131742511, null), "", false, false, false);
+                        ji2Var.e(qf6.M0(2131742510, null), "", false, false, false);
                         ji2Var.setMultiline(true);
                         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) ji2Var.getCheckBoxView().getLayoutParams();
                         layoutParams.topMargin = 0;
@@ -826,22 +826,22 @@ public final /* synthetic */ class p implements jic {
                         textView.setBackground(b02);
                         uub.j(textView, b02, M3, null, resourceProvider2);
                         textView.setPadding(pl.M(16.0f), pl.M(12.0f), pl.M(16.0f), pl.M(12.0f));
-                        textView.setText(l2.longValue() > 0 ? qf6.V(null, null, 2131742509, c.r(l2.longValue(), false), cVar8.q(l2.longValue(), true)) : qf6.M0(2131742510, null));
+                        textView.setText(l2.longValue() > 0 ? qf6.V(null, null, 2131742508, c.r(l2.longValue(), false), cVar8.q(l2.longValue(), true)) : qf6.M0(2131742509, null));
                         textView.setVisibility(8);
                         ji2Var.setOnClickListener(new aob(ji2Var, textView, (byte) 20));
                         LinearLayout l3 = zt2.l(parentActivity, 1);
                         l3.addView(ji2Var, sye.t(-1, -2, 83, 8, 0, 8, 0));
                         l3.addView(textView, sye.k(16.0f, 8.0f, 16.0f, 16.0f, -1, -2));
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, nzcVar.getResourceProvider(), parentActivity);
-                        alertDialog$Builder.a.S = qf6.M0(2131742766, null);
-                        String M0 = qf6.M0(2131742767, null);
+                        alertDialog$Builder.a.S = qf6.M0(2131742765, null);
+                        String M0 = qf6.M0(2131742766, null);
                         qd qdVar5 = alertDialog$Builder.a;
                         qdVar5.U = M0;
                         qdVar5.H = (byte) 6;
                         alertDialog$Builder.n(l3);
                         alertDialog$Builder.a.a = pl.M(312.0f);
                         alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                        alertDialog$Builder.j(qf6.M0(2131742771, null), new bu((Object) nzcVar, (Object) ji2Var, (Object) cVar8, (Object) l2, (byte) 27));
+                        alertDialog$Builder.j(qf6.M0(2131742770, null), new bu((Object) nzcVar, (Object) ji2Var, (Object) cVar8, (Object) l2, (byte) 27));
                         qd qdVar6 = alertDialog$Builder.a;
                         nzcVar.showDialog(qdVar6);
                         TextView textView2 = (TextView) qdVar6.c(-1);

@@ -35,7 +35,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class y0 implements qic {
     public final /* synthetic */ byte a;
@@ -792,7 +792,7 @@ public final /* synthetic */ class y0 implements qic {
                 cw1 cw1Var10 = mv1Var.a;
                 if (booleanValue) {
                     cw1Var10.getMessagesController().T4(true);
-                    c41.b0(cw1Var10).P(R.raw.chats_infotip, pl.F2(pl.P2(qf6.M0(2131745287, null), -1, 2, new vu1(mv1Var, b3), null), true)).k(true);
+                    c41.b0(cw1Var10).P(R.raw.chats_infotip, pl.F2(pl.P2(qf6.M0(2131745286, null), -1, 2, new vu1(mv1Var, b3), null), true)).k(true);
                     y0Var.a(Boolean.TRUE);
                     break;
                 } else {

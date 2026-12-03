@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class wy0 {
     public boolean A;
@@ -65,7 +65,7 @@ public class wy0 {
 
     public String b() {
         if (this.J != null) {
-            return TextUtils.isEmpty(this.E) ? qf6.M0(2131742468, null) : this.E;
+            return TextUtils.isEmpty(this.E) ? qf6.M0(2131742467, null) : this.E;
         }
         x5d x5dVar = this.a;
         return x5dVar == null ? "" : x5dVar.g == 6 ? x5dVar.e : mhc.r(ah7.s1(x5dVar.a).X1(Long.valueOf(this.a.c)));

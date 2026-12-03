@@ -4,7 +4,7 @@ import android.os.Bundle;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sj6 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -40,25 +40,25 @@ public final /* synthetic */ class sj6 implements Runnable {
                                 if (!tL_error.text.contains("PHONE_CODE_EXPIRED")) {
                                     if (!tL_error.text.startsWith("FLOOD_WAIT")) {
                                         if (tL_error.code != -1000) {
-                                            tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131751062, null) + "\n" + tL_error.text);
+                                            tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131751062, null) + "\n" + tL_error.text);
                                             break;
                                         }
                                     } else {
-                                        tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131750639, null));
+                                        tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131750639, null));
                                         break;
                                     }
                                 } else {
                                     vj6Var.c(true);
                                     tl6Var.J1(0, true, null, true);
-                                    tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131751978, null));
+                                    tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131751978, null));
                                     break;
                                 }
                             } else {
-                                tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131748929, null));
+                                tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131748929, null));
                                 break;
                             }
                         } else {
-                            tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131748925, null));
+                            tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131748925, null));
                             break;
                         }
                     }
@@ -79,17 +79,17 @@ public final /* synthetic */ class sj6 implements Runnable {
                     String str2 = tL_error.text;
                     if (str2 != null) {
                         if (str2.contains("PHONE_NUMBER_INVALID")) {
-                            tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131748925, null));
+                            tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131748925, null));
                         } else if (tL_error.text.contains("PHONE_CODE_EMPTY") || tL_error.text.contains("PHONE_CODE_INVALID")) {
-                            tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131748929, null));
+                            tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131748929, null));
                         } else if (tL_error.text.contains("PHONE_CODE_EXPIRED")) {
                             vj6Var.c(true);
                             tl6Var2.J1(0, true, null, true);
-                            tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131751978, null));
+                            tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131751978, null));
                         } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                            tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131750639, null));
+                            tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131750639, null));
                         } else if (tL_error.code != -1000) {
-                            tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131751062, null) + "\n" + tL_error.text);
+                            tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131751062, null) + "\n" + tL_error.text);
                         }
                     }
                 }

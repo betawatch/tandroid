@@ -25,7 +25,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class yi9 extends e implements ta4 {
     public static final ArrayList c0 = new ArrayList();
@@ -310,10 +310,10 @@ public class yi9 extends e implements ta4 {
                         pi9 pi9Var3 = yi9Var.e;
                         if (yi9Var.Y) {
                             dy5 K = dy5.K(yi9Var, yi9Var.H);
-                            K.b(R.drawable.menu_sort_value, qf6.M0(2131745851, null), new mh9(yi9Var, (byte) 1), false);
+                            K.b(R.drawable.menu_sort_value, qf6.M0(2131745850, null), new mh9(yi9Var, (byte) 1), false);
                             final byte b5 = 2;
-                            K.b(R.drawable.menu_sort_date, qf6.M0(2131745855, null), new mh9(yi9Var, (byte) 2), false);
-                            K.b(R.drawable.menu_sort_number, qf6.M0(2131745853, null), new mh9(yi9Var, (byte) 3), false);
+                            K.b(R.drawable.menu_sort_date, qf6.M0(2131745854, null), new mh9(yi9Var, (byte) 2), false);
+                            K.b(R.drawable.menu_sort_number, qf6.M0(2131745852, null), new mh9(yi9Var, (byte) 3), false);
                             boolean h = pi9Var3.h();
                             int i3 = (pi9Var3.f() ? 1 : 0) + (pi9Var3.g() ? 1 : 0) + (h ? 1 : 0);
                             if (i3 > 1) {
@@ -492,7 +492,7 @@ public class yi9 extends e implements ta4 {
         imageView.setImageResource(R.drawable.outline_header_search);
         uub.s(imageView, i, this.resourceProvider, PorterDuff.Mode.SRC_IN);
         frameLayout3.addView(imageView, sye.c(40.0f, 40));
-        frameLayout3.setContentDescription(qf6.M0(2131745549, null));
+        frameLayout3.setContentDescription(qf6.M0(2131745548, null));
         final byte b3 = 2;
         frameLayout3.setOnClickListener(new View.OnClickListener(this) { // from class: ph9
             public final /* synthetic */ yi9 b;
@@ -597,10 +597,10 @@ public class yi9 extends e implements ta4 {
                         pi9 pi9Var3 = yi9Var.e;
                         if (yi9Var.Y) {
                             dy5 K = dy5.K(yi9Var, yi9Var.H);
-                            K.b(R.drawable.menu_sort_value, qf6.M0(2131745851, null), new mh9(yi9Var, (byte) 1), false);
+                            K.b(R.drawable.menu_sort_value, qf6.M0(2131745850, null), new mh9(yi9Var, (byte) 1), false);
                             final byte b5 = 2;
-                            K.b(R.drawable.menu_sort_date, qf6.M0(2131745855, null), new mh9(yi9Var, (byte) 2), false);
-                            K.b(R.drawable.menu_sort_number, qf6.M0(2131745853, null), new mh9(yi9Var, (byte) 3), false);
+                            K.b(R.drawable.menu_sort_date, qf6.M0(2131745854, null), new mh9(yi9Var, (byte) 2), false);
+                            K.b(R.drawable.menu_sort_number, qf6.M0(2131745852, null), new mh9(yi9Var, (byte) 3), false);
                             boolean h = pi9Var3.h();
                             int i3 = (pi9Var3.f() ? 1 : 0) + (pi9Var3.g() ? 1 : 0) + (h ? 1 : 0);
                             if (i3 > 1) {
@@ -884,7 +884,7 @@ public class yi9 extends e implements ta4 {
                 dy5Var.k();
             }
             if (!pi9Var.k.isEmpty()) {
-                dy5Var.b(R.drawable.msg_select, qf6.M0(2131745383, null), new th9(this, qfcVarArr, dy5Var, b), false);
+                dy5Var.b(R.drawable.msg_select, qf6.M0(2131745382, null), new th9(this, qfcVarArr, dy5Var, b), false);
             }
             dy5Var.q(h54Var);
             q0(this.I, dy5Var);
@@ -936,7 +936,7 @@ public class yi9 extends e implements ta4 {
                 dy5Var.k();
             }
             if (!pi9Var.l.isEmpty()) {
-                dy5Var.b(R.drawable.msg_select, qf6.M0(2131745383, null), new th9(this, qfcVarArr, dy5Var, objArr == true ? 1 : 0), false);
+                dy5Var.b(R.drawable.msg_select, qf6.M0(2131745382, null), new th9(this, qfcVarArr, dy5Var, objArr == true ? 1 : 0), false);
             }
             dy5Var.q(h54Var);
             q0(this.M, dy5Var);
@@ -995,7 +995,7 @@ public class yi9 extends e implements ta4 {
                 dy5Var.k();
             }
             if (!pi9Var.m.isEmpty()) {
-                dy5Var.b(R.drawable.msg_select, qf6.M0(2131745383, null), new th9(this, qfcVarArr, dy5Var, (byte) 2), false);
+                dy5Var.b(R.drawable.msg_select, qf6.M0(2131745382, null), new th9(this, qfcVarArr, dy5Var, (byte) 2), false);
             }
             dy5Var.q(h54Var);
             q0(this.N, dy5Var);

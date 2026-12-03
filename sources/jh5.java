@@ -8,7 +8,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class jh5 extends lc9 {
     public final Context c;
@@ -101,7 +101,7 @@ public final class jh5 extends lc9 {
                 if ((!nh5Var.S1 || nh5Var.T1) && nh5Var.f2 == -1 && !arrayList.isEmpty()) {
                     r2 = true;
                 }
-                jn6Var.b(R.drawable.msg_link, 7, qf6.M0(2131743026, null), r2);
+                jn6Var.b(R.drawable.msg_link, 7, qf6.M0(2131743025, null), r2);
                 return;
             }
             return;
@@ -112,7 +112,7 @@ public final class jh5 extends lc9 {
                 i95Var.setText(qf6.M0(2131752298, null));
             } else if (i == nh5Var.c2) {
                 if (nh5Var.X1) {
-                    i95Var.setText(qf6.M0(2131742367, null));
+                    i95Var.setText(qf6.M0(2131742366, null));
                 } else {
                     i95Var.setText(qf6.M0(2131749202, null));
                 }

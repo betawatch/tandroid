@@ -40,7 +40,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class zja extends ly0 implements as7 {
     public static final /* synthetic */ int P2 = 0;
@@ -308,7 +308,7 @@ public class zja extends ly0 implements as7 {
         fja fjaVar = new fja(this, b2);
         l7 l7Var = kt4Var.r;
         l7Var.addTextChangedListener(fjaVar);
-        l7Var.setHint(qf6.M0(2131745153, null));
+        l7Var.setHint(qf6.M0(2131745152, null));
         byte b8 = 24;
         l7Var.setOnEditorActionListener(new j(this, b8));
         kt4Var.setCloseButtonOnClickListener(new uia(this, b4));
@@ -1032,7 +1032,7 @@ public class zja extends ly0 implements as7 {
                 if (!this.Y1 || this.f2[1] == null) {
                     textView3.setText(qf6.M0(2131751719, null).toUpperCase());
                 } else {
-                    textView3.setText(qf6.M0(2131743023, null).toUpperCase());
+                    textView3.setText(qf6.M0(2131743022, null).toUpperCase());
                 }
                 textView3.setOnClickListener(new sia(this, (byte) 6));
                 frameLayout5.addView(textView3, sye.e(-1, -1, es7.D1));
@@ -1136,7 +1136,7 @@ public class zja extends ly0 implements as7 {
             editText.setTextColor(wtb.v0(i14, this.H0));
             ejaVar.getEditText().setCursorColor(wtb.v0(i14, this.H0));
         }
-        ejaVar.setHint(qf6.M0(2131745175, null));
+        ejaVar.setHint(qf6.M0(2131745174, null));
         ejaVar.v();
         ejaVar.setPadding(0, 0, pl.M(84.0f), 0);
         cjaVar.addView(ejaVar, sye.e(-1, -2, 51));
@@ -1194,7 +1194,7 @@ public class zja extends ly0 implements as7 {
             TextView textView5 = new TextView(context);
             uub.X(textView5, i8, this.H0);
             textView5.setTextSize(1, 14.0f);
-            textView5.setText(qf6.Z(2131743217, pl.h0(num.intValue(), false, false)));
+            textView5.setText(qf6.Z(2131743216, pl.h0(num.intValue(), false, false)));
             linearLayout5.addView(textView5, sye.t(-2, -2, 16, 9, 0, 0, 0));
             d5f.b(linearLayout5, 0.025f, 1.5f);
             linearLayout5.setOnClickListener(new sia(this, (byte) 1));
@@ -1463,7 +1463,7 @@ public class zja extends ly0 implements as7 {
                 TLRPC.Chat M02 = ah7.s1(this.a).M0(Long.valueOf(-dialog.id));
                 if ((!oe2.n(M02) && !M02.megagroup) || b == 2 || b == 3) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M03 = qf6.M0(2131745309, null);
+                    String M03 = qf6.M0(2131745308, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.S = M03;
                     if (b == 3) {
@@ -1487,11 +1487,11 @@ public class zja extends ly0 implements as7 {
             }
         } else if (vh3.B(dialog.id) && b != 0) {
             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(activity);
-            String M04 = qf6.M0(2131745309, null);
+            String M04 = qf6.M0(2131745308, null);
             qd qdVar2 = alertDialog$Builder2.a;
             qdVar2.S = M04;
             if (b == 3) {
-                qdVar2.U = qf6.M0(2131743727, null);
+                qdVar2.U = qf6.M0(2131743726, null);
             } else if (b != 0) {
                 qdVar2.U = qf6.M0(2131746890, null);
             } else {
@@ -2026,7 +2026,7 @@ public class zja extends ly0 implements as7 {
         stb stbVar = this.H0;
         byte b = 1;
         FrameLayout frameLayout = this.r1;
-        (N3 ? new c41(frameLayout, stbVar).Q(R.raw.star_premium_2, 36, pl.U2(qf6.a0(null, null, 2131743399, r))) : new c41(frameLayout, stbVar).K(R.raw.star_premium_2, pl.U2(qf6.a0(null, null, 2131743399, r)), qf6.M0(2131743398, null), new uia(this, b))).j();
+        (N3 ? new c41(frameLayout, stbVar).Q(R.raw.star_premium_2, 36, pl.U2(qf6.a0(null, null, 2131743398, r))) : new c41(frameLayout, stbVar).K(R.raw.star_premium_2, pl.U2(qf6.a0(null, null, 2131743398, r)), qf6.M0(2131743397, null), new uia(this, b))).j();
     }
 
     public final void O0() {

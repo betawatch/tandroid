@@ -5,7 +5,7 @@ import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class w4b extends mz0 implements as7 {
     public final FrameLayout O1;
@@ -27,7 +27,7 @@ public final class w4b extends mz0 implements as7 {
         int i2 = wtb.d6;
         p0(i2);
         I(i2);
-        this.k1.setTitle(qf6.M0(2131744792, null));
+        this.k1.setTitle(qf6.M0(2131744791, null));
         FrameLayout frameLayout = new FrameLayout(context);
         this.O1 = frameLayout;
         oa6 oa6Var = new oa6(context, stbVar);
@@ -35,7 +35,7 @@ public final class w4b extends mz0 implements as7 {
         oa6Var.setTextSize(1, 12.0f);
         uub.X(oa6Var, wtb.B6, stbVar);
         uub.G(oa6Var, wtb.Xc, stbVar);
-        oa6Var.setText(pl.P2(qf6.M0(2131744608, null), -1, 0, new doa((Object) this, (byte) 19), null));
+        oa6Var.setText(pl.P2(qf6.M0(2131744607, null), -1, 0, new doa((Object) this, (byte) 19), null));
         oa6Var.setGravity(17);
         oa6Var.setMaxWidth(gk5.a(oa6Var.getText(), oa6Var.getPaint()));
         frameLayout.addView(oa6Var, sye.e(-2, -1, 17));
@@ -64,7 +64,7 @@ public final class w4b extends mz0 implements as7 {
 
     @Override // mz0
     public final CharSequence E0() {
-        return qf6.M0(2131744792, null);
+        return qf6.M0(2131744791, null);
     }
 
     @Override // as7

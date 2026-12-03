@@ -23,7 +23,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class eac extends FrameLayout implements ptb {
     public final int a;
@@ -105,7 +105,7 @@ public abstract class eac extends FrameLayout implements ptb {
                 actionBarPopupWindow$ActionBarPopupWindowLayout.c = true;
                 int b = actionBarPopupWindow$ActionBarPopupWindowLayout.b(linearLayout);
                 a8 a8Var = new a8(0, bt1Var2.d, bt1Var2.getContext(), true, false);
-                a8Var.j(qf6.M0(2131743592, null), R.drawable.msg_translate, null);
+                a8Var.j(qf6.M0(2131743591, null), R.drawable.msg_translate, null);
                 long j = bt1Var2.b;
                 a8Var.setSubtext(p9c.z0(p9c.E0(zacVar.l(j), null, null)));
                 a8Var.setItemHeight(56);
@@ -225,7 +225,7 @@ public abstract class eac extends FrameLayout implements ptb {
         oa6Var.setDisablePaddingsOffsetY(true);
         i.addView(oa6Var, sye.t(-1, -2, 7, 32, 0, 32, 0));
         b61 i3 = zzb.i(24, stbVar, context, true);
-        i3.setText(q0b.f2(qf6.M0(2131743527, null)));
+        i3.setText(q0b.f2(qf6.M0(2131743526, null)));
         i3.setOnClickListener(new g5(ly0VarArr, (byte) 7));
         i.addView(i3, sye.t(-1, 48, 7, 16, 0, 16, 16));
         g.N = i;
@@ -252,9 +252,9 @@ public abstract class eac extends FrameLayout implements ptb {
         if (A) {
             String E0 = p9c.E0((String) zacVar.e.get(Long.valueOf(j)), null, null);
             if (TextUtils.isEmpty(E0)) {
-                ajVar.setText(TextUtils.concat(spannableString, " ", qf6.M0(2131745047, null)));
+                ajVar.setText(TextUtils.concat(spannableString, " ", qf6.M0(2131745046, null)));
             } else {
-                ajVar.setText(TextUtils.concat(spannableString, " ", qf6.a0(null, null, 2131745046, E0)));
+                ajVar.setText(TextUtils.concat(spannableString, " ", qf6.a0(null, null, 2131745045, E0)));
             }
         } else {
             String l = zacVar.l(j);
@@ -263,7 +263,7 @@ public abstract class eac extends FrameLayout implements ptb {
             }
             boolean[] zArr = this.r;
             String E02 = p9c.E0(l, zArr, null);
-            ajVar.setText(TextUtils.concat(spannableString, " ", zArr[0] ? qf6.a0(null, null, 2131743591, E02) : qf6.a0(null, null, 2131743590, E02)));
+            ajVar.setText(TextUtils.concat(spannableString, " ", zArr[0] ? qf6.a0(null, null, 2131743590, E02) : qf6.a0(null, null, 2131743589, E02)));
         }
         this.n.setImageResource((ygc.h(i).p() || (M0 != null && M0.autotranslation)) ? R.drawable.msg_mini_customize : R.drawable.msg_close);
     }

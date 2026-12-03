@@ -8,7 +8,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class s9a extends ly0 {
     public final iz7 h1;
@@ -100,7 +100,7 @@ public final class s9a extends ly0 {
         vqb vqbVar = new vqb(context);
         this.n1 = vqbVar;
         vqbVar.c.setLayoutParams(sye.d(20, 20.0f, (qf6.a0 ? 5 : 3) | 48, 22.0f, 22.0f, 22.0f, 0.0f));
-        vqbVar.b(qf6.M0(2131745840, null), qf6.M0(2131745841, null), true, false);
+        vqbVar.b(qf6.M0(2131745839, null), qf6.M0(2131745840, null), true, false);
         vqbVar.setOnClickListener(new xs8(this, (byte) 22));
         linearLayout2.addView(vqbVar, sye.t(-1, -2, 55, 0, 16, 0, 16));
         LinearLayout linearLayout3 = new LinearLayout(context);
@@ -168,11 +168,11 @@ public final class s9a extends ly0 {
             i = 0;
             xj xjVar3 = this.u1.a;
             if (xjVar3 == xjVar2) {
-                vnVar.c(qf6.M0(2131745835, null), z3, true);
+                vnVar.c(qf6.M0(2131745834, null), z3, true);
                 editTextBoldCursor.setInputType(2);
                 editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Long.toString(y0().a()).length())});
             } else if (xjVar3 == xjVar) {
-                vnVar.c(qf6.M0(2131745834, null), z3, true);
+                vnVar.c(qf6.M0(2131745833, null), z3, true);
                 editTextBoldCursor.setInputType(8194);
                 editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Long.toString(y0().a()).length() + 3)});
             }
@@ -194,7 +194,7 @@ public final class s9a extends ly0 {
             if ((i3 & 4) != 0) {
                 Object[] objArr = new Object[1];
                 objArr[i] = y0().g();
-                iz7Var.setText(qf6.a0(null, null, 2131745837, objArr));
+                iz7Var.setText(qf6.a0(null, null, 2131745836, objArr));
             } else {
                 int i4 = i3 & 2;
                 wj wjVar5 = this.u1;
@@ -202,9 +202,9 @@ public final class s9a extends ly0 {
                     wj wjVar6 = wjVar5.a == xjVar ? this.s1 : this.q1;
                     Object[] objArr2 = new Object[1];
                     objArr2[i] = wjVar6.g();
-                    iz7Var.setText(qf6.a0(null, null, 2131745836, objArr2));
+                    iz7Var.setText(qf6.a0(null, null, 2131745835, objArr2));
                 } else {
-                    iz7Var.setText(qf6.M0(wjVar5.a == xjVar2 ? 2131745839 : 2131745838, null));
+                    iz7Var.setText(qf6.M0(wjVar5.a == xjVar2 ? 2131745838 : 2131745837, null));
                 }
             }
         }
@@ -228,7 +228,7 @@ public final class s9a extends ly0 {
             if (xjVar4 == xjVar2) {
                 this.j1.setText(pl.U2(qf6.G((int) wj.j((wjVar7.b * trVar.m.f()) / 1000, wjVar7.a).a(), "ResellGiftInfo", new Object[i])));
             } else if (xjVar4 == xjVar) {
-                this.j1.setText(pl.U2(qf6.a0(null, null, 2131745844, wj.j((wjVar7.b * trVar.n.f()) / 1000, wjVar7.a).b())));
+                this.j1.setText(pl.U2(qf6.a0(null, null, 2131745843, wj.j((wjVar7.b * trVar.n.f()) / 1000, wjVar7.a).b())));
             }
             StringBuilder sb = new StringBuilder(10);
             sb.append('~');

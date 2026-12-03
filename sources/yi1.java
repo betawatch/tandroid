@@ -28,7 +28,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class yi1 extends e implements as7 {
     public TLRPC.EmojiStatus E;
@@ -178,7 +178,7 @@ public class yi1 extends e implements as7 {
         TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(j3));
         if (M0 == null) {
             ve4.d("channel is null in ChannelColorAcitivity");
-            zt2.v(null, 2131743518, c41.b0(this), R.raw.error, 36);
+            zt2.v(null, 2131743517, c41.b0(this), R.raw.error, 36);
             return;
         }
         this.Q.setLoading(true);

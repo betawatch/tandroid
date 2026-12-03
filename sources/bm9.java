@@ -10,7 +10,7 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class bm9 extends psa {
     public boolean q0;
@@ -80,7 +80,7 @@ public final class bm9 extends psa {
         hm9 hm9Var = this.u0;
         if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
             if (hm9Var.s0()) {
-                zt2.v(null, 2131745715, new c41(hm9Var.Y, hm9Var.getResourceProvider()), R.raw.contact_check, 36);
+                zt2.v(null, 2131745714, new c41(hm9Var.Y, hm9Var.getResourceProvider()), R.raw.contact_check, 36);
                 return true;
             }
         } else if (!hm9Var.Q.k3(keyEvent)) {

@@ -7,7 +7,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class b06 extends ly0 {
     public boolean h1;
@@ -64,9 +64,9 @@ public abstract class b06 extends ly0 {
         a06Var.addView(textView2, sye.e(-2, -2, 17));
         a06Var.setBackground(null);
         if (oe2.W(chat)) {
-            a06Var.setText(qf6.M0(2131743111, null));
+            a06Var.setText(qf6.M0(2131743110, null));
         } else {
-            a06Var.setText(qf6.M0(2131743001, null));
+            a06Var.setText(qf6.M0(2131743000, null));
         }
         view.setOnClickListener(new oe5(this, (byte) 13));
         i.addView(a06Var, sye.t(-1, 50, 51, 0, 30, 0, 0));

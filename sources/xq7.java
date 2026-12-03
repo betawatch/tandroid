@@ -48,7 +48,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class xq7 extends e implements fn6, as7, a8d {
     public static final xc4 l0 = new xc4(null, 0, null);
@@ -458,7 +458,7 @@ public final class xq7 extends e implements fn6, as7, a8d {
                     L3.H = new ub4(arrayList6, this.d, lm7Var);
                     arrayList.add(L3);
                 } else if (this.r) {
-                    arrayList.add(cec.e(-2, qf6.M0(2131745764, null)));
+                    arrayList.add(cec.e(-2, qf6.M0(2131745763, null)));
                 }
             }
             arrayList4 = arrayList2;
@@ -739,7 +739,7 @@ public final class xq7 extends e implements fn6, as7, a8d {
                     } else {
                         dy5Var = K;
                     }
-                    dy5Var.b(R.drawable.msg_share, qf6.M0(2131745172, null), new gq7(xq7Var, i, u87Var, arrayList2, (byte) 0), false);
+                    dy5Var.b(R.drawable.msg_share, qf6.M0(2131745171, null), new gq7(xq7Var, i, u87Var, arrayList2, (byte) 0), false);
                     int M = pl.M(16.0f) + pl.M(48.0f) + (z2 ? pl.M(72.0f) : 0);
                     int[] iArr = new int[2];
                     xq7Var.fragmentView.getLocationInWindow(iArr);
@@ -830,7 +830,7 @@ public final class xq7 extends e implements fn6, as7, a8d {
                             } else {
                                 b = 1;
                             }
-                            String M0 = qf6.M0(2131745172, null);
+                            String M0 = qf6.M0(2131745171, null);
                             gq7 gq7Var = new gq7(xq7Var, i, u87Var, arrayList2, (byte) 1);
                             a8 a8Var = new a8(0, xq7Var.resourceProvider, xq7Var.getParentActivity(), !z2, true);
                             a8Var.j(M0, R.drawable.msg_share, null);
@@ -1551,10 +1551,10 @@ public final class xq7 extends e implements fn6, as7, a8d {
         fl3Var.setPadding(pl.M(4.0f), pl.M(4.0f), pl.M(4.0f), pl.M(4.0f));
         fl3Var.setPivotX(0.0f);
         fl3Var.setPivotY(0.0f);
-        String M0 = qf6.M0(2131745549, null);
+        String M0 = qf6.M0(2131745548, null);
         l7 l7Var = fl3Var.r;
         l7Var.setHint(M0);
-        l7Var.setContentDescription(qf6.M0(2131745549, null));
+        l7Var.setContentDescription(qf6.M0(2131745548, null));
         hm0 c = getBaseSimpleGlass().c.c(fl3Var, null, false);
         c.q(h0e.n(this.resourceProvider));
         fl3Var.setupBlurredBackground(c);
@@ -1889,8 +1889,8 @@ public final class xq7 extends e implements fn6, as7, a8d {
                 e07Var.n = new yp7(this);
                 e07Var.r = new ey3(this, (byte) 1);
             }
-            e07Var.p(1);
-            uq7Var.h.o(0, 0, false, false);
+            e07Var.o(1);
+            uq7Var.h.n(0, 0, false, false);
         }
     }
 
@@ -2085,7 +2085,7 @@ public final class xq7 extends e implements fn6, as7, a8d {
 
     public final void o0(String str) {
         if (pl.g(str)) {
-            c41.b0(this).i(qf6.M0(2131743831, null)).j();
+            c41.b0(this).i(qf6.M0(2131743830, null)).j();
         }
     }
 
@@ -2159,7 +2159,7 @@ public final class xq7 extends e implements fn6, as7, a8d {
                 if (str4 != null) {
                     M.b(R.drawable.msg_info, str4, new iq7(this, ad, b3), false);
                 }
-                L.b(R.drawable.msg_channel, qf6.M0(2131744889, null), new a20(L, M, (byte) 6), false);
+                L.b(R.drawable.msg_channel, qf6.M0(2131744888, null), new a20(L, M, (byte) 6), false);
                 L.k();
                 L.b(R.drawable.msg_copy, qf6.M0(2131751724, null), new iq7(this, ad, (byte) 2), false);
                 L.b(R.drawable.msg_info, qf6.M0(2131754939, null), new aq7(this, b2), false);
@@ -2518,13 +2518,13 @@ public final class xq7 extends e implements fn6, as7, a8d {
         o79Var.f(R.raw.utyan_empty, es7.N1, es7.N1, null);
         o79Var.d();
         TextView textView = new TextView(context);
-        textView.setText(qf6.M0(2131745513, null));
+        textView.setText(qf6.M0(2131745512, null));
         textView.setTextSize(20.0f);
         textView.setTypeface(pl.o());
         uub.X(textView, wtb.G6, getResourceProvider());
         textView.setGravity(17);
         TextView textView2 = new TextView(context);
-        textView2.setText(qf6.M0(2131745520, null));
+        textView2.setText(qf6.M0(2131745519, null));
         textView2.setTextSize(14.0f);
         uub.X(textView2, wtb.y6, getResourceProvider());
         textView2.setGravity(17);

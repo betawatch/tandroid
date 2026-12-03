@@ -21,7 +21,7 @@ import org.telegram.ui.p;
 import org.telegram.ui.v;
 import org.telegram.ui.z;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class v58 implements Runnable {
     public final /* synthetic */ byte a;
@@ -75,7 +75,7 @@ public final /* synthetic */ class v58 implements Runnable {
                     if (i9 == 4 || i9 == 3) {
                         xbVar.setText(qf6.a0("CallText", null, 2131752574, Integer.valueOf(i7), Integer.valueOf(i8)));
                     } else if (i9 == 2) {
-                        xbVar.setText(qf6.a0("SmsText", null, 2131745008, Integer.valueOf(i7), Integer.valueOf(i8)));
+                        xbVar.setText(qf6.a0("SmsText", null, 2131745007, Integer.valueOf(i7), Integer.valueOf(i8)));
                     }
                     if (y58Var != null) {
                         y58Var.c = 1.0f - (x58Var.E / x58Var.Q);
@@ -101,7 +101,7 @@ public final /* synthetic */ class v58 implements Runnable {
                         if (i11 == 4) {
                             xbVar.setText(qf6.M0(2131752570, null));
                         } else if (i11 == 2) {
-                            xbVar.setText(qf6.M0(2131745290, null));
+                            xbVar.setText(qf6.M0(2131745289, null));
                         } else if (i11 == 3) {
                             pl.A3(false);
                             es7.e().n(x58Var, es7.j4);

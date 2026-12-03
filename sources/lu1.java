@@ -18,7 +18,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class lu1 extends ob9 {
     public int E;
@@ -951,7 +951,7 @@ public final class lu1 extends ob9 {
                     cr0Var.b(true, j4, str5, tLObject, botInfo, str);
                 } else {
                     cr0Var = cr0Var2;
-                    cr0Var.b(false, 0L, qf6.M0(2131743256, null), null, null, null);
+                    cr0Var.b(false, 0L, qf6.M0(2131743255, null), null, null, null);
                 }
             }
             cw1Var.Mc(cr0Var);
@@ -992,11 +992,11 @@ public final class lu1 extends ob9 {
             fm1Var.setMessageObject(cw1Var.X3);
             int i15 = cw1Var.g4;
             if (i15 == 3) {
-                fm1Var.setCustomText(qf6.M0(2131745607, null));
+                fm1Var.setCustomText(qf6.M0(2131745606, null));
             } else if (i15 == 5) {
                 fm1Var.setCustomText(qf6.M0(2131752644, null));
             } else if (i15 == 9) {
-                fm1Var.setCustomText(qf6.M0(2131742435, null));
+                fm1Var.setCustomText(qf6.M0(2131742434, null));
             }
             fm1Var.setAlpha(1.0f);
             fm1Var.setSpoilersSuppressed(cw1Var.A0.getScrollState() != 0);
@@ -1006,7 +1006,7 @@ public final class lu1 extends ob9 {
             fm1 fm1Var2 = (fm1) view;
             cw1Var.X5();
             fm1Var2.setMessageObject(cw1Var.Y3);
-            fm1Var2.setCustomText(qf6.M0(2131742436, null));
+            fm1Var2.setCustomText(qf6.M0(2131742435, null));
             fm1Var2.setAlpha(1.0f);
             fm1Var2.setSpoilersSuppressed(cw1Var.A0.getScrollState() != 0);
             return;
@@ -1022,7 +1022,7 @@ public final class lu1 extends ob9 {
             if (!(view instanceof fm1)) {
                 if (view instanceof sg2) {
                     sg2 sg2Var = (sg2) view;
-                    sg2Var.setText(qf6.M0(2131743477, null));
+                    sg2Var.setText(qf6.M0(2131743476, null));
                     sg2Var.getTextView().setTranslationX(cw1Var.n7() / 2.0f);
                     if (cw1Var.W7 != 0) {
                         cw1Var.W7 = 0;

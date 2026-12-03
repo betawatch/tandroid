@@ -12,7 +12,7 @@ import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class cb1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -117,7 +117,7 @@ public final /* synthetic */ class cb1 implements Runnable {
                         break;
                     }
                 } else {
-                    c41.b0(xq7Var).i(qf6.M0(2131743304, null)).j();
+                    c41.b0(xq7Var).i(qf6.M0(2131743303, null)).j();
                     break;
                 }
             case 5:

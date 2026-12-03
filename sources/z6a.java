@@ -6,7 +6,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class z6a implements jic {
     public final /* synthetic */ byte a;
@@ -35,7 +35,7 @@ public final /* synthetic */ class z6a implements jic {
                 if (!c7aVar.Q1) {
                     if (TextUtils.isEmpty(c7aVar.h2) && !c7aVar.Y1) {
                         lfcVar.V();
-                        cec c = cec.c(1, R.drawable.msg2_folder, qf6.M0(2131744247, null));
+                        cec c = cec.c(1, R.drawable.msg2_folder, qf6.M0(2131744246, null));
                         c.r = true;
                         arrayList.add(c);
                         lfcVar.U();

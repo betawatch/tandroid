@@ -46,7 +46,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jca implements Runnable {
     public final /* synthetic */ byte a;
@@ -507,7 +507,7 @@ public final /* synthetic */ class jca implements Runnable {
                 uub.X(textView, i3, null);
                 textView.setTextSize(1, 16.0f);
                 textView.setGravity((qf6.a0 ? 5 : 3) | 48);
-                textView.setText(pl.U2(qf6.M0(2131742406, null)));
+                textView.setText(pl.U2(qf6.M0(2131742405, null)));
                 linearLayout.addView(textView, sye.o(-1, -2));
                 LinearLayout linearLayout2 = new LinearLayout(activity);
                 linearLayout2.setOrientation(0);
@@ -869,19 +869,19 @@ public final /* synthetic */ class jca implements Runnable {
                     if (z11 && gr7Var.a().n4.w0.f) {
                         str = null;
                         r15 = 0;
-                        L.b(R.drawable.ic_gram, qf6.M0(2131742632, null), new br7(gr7Var, str6, b2), false);
+                        L.b(R.drawable.ic_gram, qf6.M0(2131742631, null), new br7(gr7Var, str6, b2), false);
                     } else {
                         str = null;
                         r15 = 0;
                     }
-                    L.b(R.drawable.msg_copy, qf6.M0(2131742787, str), new dr7(gr7Var, e4, str6, r15), r15);
+                    L.b(R.drawable.msg_copy, qf6.M0(2131742786, str), new dr7(gr7Var, e4, str6, r15), r15);
                     if (z11) {
-                        L.b(R.drawable.msg_search, qf6.M0(2131742505, str), new br7(gr7Var, str6, b3), r15);
+                        L.b(R.drawable.msg_search, qf6.M0(2131742504, str), new br7(gr7Var, str6, b3), r15);
                         L.k();
                         if (userArr[r15] != null) {
                             L.j(gr7Var.a.getCurrentAccount(), userArr[r15].id, new sp7(gr7Var, userArr, b3));
                         } else {
-                            L.p(13, -1, qf6.M0(2131742833, null));
+                            L.p(13, -1, qf6.M0(2131742832, null));
                         }
                     }
                     gr7Var.h(e4, L, oa6Var, characterStyle, null);

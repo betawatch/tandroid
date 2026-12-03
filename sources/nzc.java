@@ -16,7 +16,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class nzc extends nfc implements as7 {
     public final ArrayList e = new ArrayList();
@@ -88,12 +88,12 @@ public final class nzc extends nfc implements as7 {
         textView.setTextSize(1, 17.0f);
         textView.setTypeface(pl.o());
         textView.setGravity(1);
-        op8.x(textView, wtb.G6, stbVar, null, 2131742497);
+        op8.x(textView, wtb.G6, stbVar, null, 2131742496);
         linearLayout.addView(textView, sye.t(-2, -2, 1, 0, 0, 0, 0));
         TextView textView2 = new TextView(activity);
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(1);
-        op8.x(textView2, wtb.z6, stbVar, null, 2131742652);
+        op8.x(textView2, wtb.z6, stbVar, null, 2131742651);
         textView2.setMaxWidth(pl.M(330.0f));
         textView2.setPadding(pl.M(12.0f), pl.M(4.0f), pl.M(12.0f), 0);
         textView2.setGravity(1);
@@ -127,12 +127,12 @@ public final class nzc extends nfc implements as7 {
                 b61Var.setBackground(background);
                 uub.j(b61Var, background, M, null, stbVar);
             }
-            b61Var.setText(qf6.M0(2131742777, null));
+            b61Var.setText(qf6.M0(2131742776, null));
             ly0Var = i;
             b61Var.setOnClickListener(new kg((Object) activity, (Object) stbVar, (Object) jmcVar, (Object) ly0Var, (byte) 18));
         } else {
             ly0Var = i;
-            b61Var.setText(qf6.M0(2131742763, null));
+            b61Var.setText(qf6.M0(2131742762, null));
             b61Var.setOnClickListener(new zg(ly0Var, (byte) 8));
         }
         ly0Var.show();
@@ -151,23 +151,23 @@ public final class nzc extends nfc implements as7 {
         bf0Var.getImageReceiver().d = pl.u0();
         iw6.d0(pl.u0()).f2(bf0Var, "RestrictedEmoji", "📝", "100_100");
         l2.addView(p3cVar, sye.r(-1, -2, 7));
-        String M0 = qf6.M0(2131742649, null);
+        String M0 = qf6.M0(2131742648, null);
         oa6 oa6Var = p3cVar.c;
         CharSequence m = tx3.m(M0, oa6Var.getPaint().getFontMetricsInt(), false, null, 0);
-        String M02 = qf6.M0(2131742650, null);
+        String M02 = qf6.M0(2131742649, null);
         oa6 oa6Var2 = p3cVar.d;
         p3cVar.a(m, tx3.m(M02, oa6Var2.getPaint().getFontMetricsInt(), false, null, 0));
         uub.X(oa6Var, wtb.G6, stbVar);
         uub.X(oa6Var2, wtb.z6, stbVar);
         es7.i(oa6Var);
         es7.i(oa6Var2);
-        l2.addView(i0(activity, stbVar, R.drawable.wallet_learn_hidden, qf6.M0(2131742648, null)));
-        l2.addView(i0(activity, stbVar, R.drawable.wallet_learn_warn, qf6.M0(2131742653, null)));
-        l2.addView(i0(activity, stbVar, R.drawable.wallet_learn_protected, qf6.M0(2131742647, null)));
+        l2.addView(i0(activity, stbVar, R.drawable.wallet_learn_hidden, qf6.M0(2131742647, null)));
+        l2.addView(i0(activity, stbVar, R.drawable.wallet_learn_warn, qf6.M0(2131742652, null)));
+        l2.addView(i0(activity, stbVar, R.drawable.wallet_learn_protected, qf6.M0(2131742646, null)));
         l.addView(l2, sye.o(-1, -2));
         b61 b61Var = new b61(stbVar, activity, true);
         b61Var.setRoundRadius(24);
-        b61Var.i(qf6.M0(2131742651, null), false, true);
+        b61Var.i(qf6.M0(2131742650, null), false, true);
         l.addView(b61Var, sye.d(-1, 48.0f, 7, 14.0f, 14.0f, 14.0f, 0.0f));
         i.N = l;
         i.F();
@@ -205,11 +205,11 @@ public final class nzc extends nfc implements as7 {
                 if (e75Var != null) {
                 }
             }
-            arrayList.add(cec.v(qf6.M0(2131742649, null)));
-            cec e = cec.e(1, qf6.M0(2131742651, null));
+            arrayList.add(cec.v(qf6.M0(2131742648, null)));
+            cec e = cec.e(1, qf6.M0(2131742650, null));
             e.r = true;
             arrayList.add(e);
-            arrayList.add(cec.D(qf6.M0(2131742646, null)));
+            arrayList.add(cec.D(qf6.M0(2131742645, null)));
             TL_wallet.WalletState walletState2 = D.e;
             if (!(!(walletState2 instanceof TL_wallet.TL_walletState) ? false : ((TL_wallet.TL_walletState) walletState2).backup_enabled)) {
                 if (walletState2 instanceof TL_wallet.TL_walletState) {
@@ -220,7 +220,7 @@ public final class nzc extends nfc implements as7 {
                         }
                     }
                 }
-                cec e2 = cec.e(4, qf6.M0(2131742775, null));
+                cec e2 = cec.e(4, qf6.M0(2131742774, null));
                 e2.s = true;
                 arrayList.add(e2);
                 list = D.K;
@@ -231,7 +231,7 @@ public final class nzc extends nfc implements as7 {
                         } else {
                             if (z) {
                                 arrayList.add(cec.D(null));
-                                arrayList.add(cec.v(qf6.M0(2131742664, null)));
+                                arrayList.add(cec.v(qf6.M0(2131742663, null)));
                                 z = false;
                             }
                             String str = m65Var.a;
@@ -250,25 +250,25 @@ public final class nzc extends nfc implements as7 {
                     if (z) {
                         return;
                     }
-                    arrayList.add(cec.D(qf6.M0(2131742663, null)));
+                    arrayList.add(cec.D(qf6.M0(2131742662, null)));
                     return;
                 }
                 return;
             }
-            arrayList.add(cec.v(qf6.M0(2131742761, null)));
+            arrayList.add(cec.v(qf6.M0(2131742760, null)));
             TL_wallet.WalletState walletState3 = D.e;
             if (!(walletState3 instanceof TL_wallet.TL_walletState) ? false : ((TL_wallet.TL_walletState) walletState3).backup_enabled) {
-                cec e3 = cec.e(3, qf6.M0(2131742770, null));
+                cec e3 = cec.e(3, qf6.M0(2131742769, null));
                 e3.s = true;
                 arrayList.add(e3);
-                arrayList.add(cec.D(qf6.M0(2131742822, null)));
+                arrayList.add(cec.D(qf6.M0(2131742821, null)));
             } else {
-                cec e4 = cec.e(2, qf6.M0(2131742762, null));
+                cec e4 = cec.e(2, qf6.M0(2131742761, null));
                 e4.r = true;
                 arrayList.add(e4);
-                arrayList.add(cec.D(qf6.M0(2131742825, null)));
+                arrayList.add(cec.D(qf6.M0(2131742824, null)));
             }
-            cec e22 = cec.e(4, qf6.M0(2131742775, null));
+            cec e22 = cec.e(4, qf6.M0(2131742774, null));
             e22.s = true;
             arrayList.add(e22);
             list = D.K;
@@ -279,7 +279,7 @@ public final class nzc extends nfc implements as7 {
 
     @Override // nfc
     public final CharSequence a0() {
-        return qf6.M0(2131742714, null);
+        return qf6.M0(2131742713, null);
     }
 
     @Override // nfc
@@ -329,10 +329,10 @@ public final class nzc extends nfc implements as7 {
             return;
         }
         Activity parentActivity = getParentActivity();
-        String M0 = qf6.M0(2131742773, null);
-        String M02 = qf6.M0(2131742774, null);
+        String M0 = qf6.M0(2131742772, null);
+        String M02 = qf6.M0(2131742773, null);
         boolean z = e21.a;
-        qd f0 = rj.f0(parentActivity, M0, M02, null, qf6.M0(2131742776, null), new izc(this, b2), getResourceProvider(), false);
+        qd f0 = rj.f0(parentActivity, M0, M02, null, qf6.M0(2131742775, null), new izc(this, b2), getResourceProvider(), false);
         TextView textView = (TextView) f0.c(-1);
         if (textView != null) {
             uub.X(textView, wtb.q7, f0.j1);
@@ -372,9 +372,9 @@ public final class nzc extends nfc implements as7 {
             boolean z = e21.a;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-        alertDialog$Builder.a.S = qf6.M0(2131742645, null);
-        alertDialog$Builder.j(qf6.M0(2131742786, null), new o98((Object) this, (Object) bool, (Object) D, (byte) 22));
-        alertDialog$Builder.g(qf6.M0(2131742726, null), new k2a(this, bool, (byte) 24));
+        alertDialog$Builder.a.S = qf6.M0(2131742644, null);
+        alertDialog$Builder.j(qf6.M0(2131742785, null), new o98((Object) this, (Object) bool, (Object) D, (byte) 22));
+        alertDialog$Builder.g(qf6.M0(2131742725, null), new k2a(this, bool, (byte) 24));
         alertDialog$Builder.o();
     }
 

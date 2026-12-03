@@ -25,7 +25,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class zv2 extends e implements as7, tr5 {
     public qqb E;
@@ -150,7 +150,7 @@ public final class zv2 extends e implements as7, tr5 {
             braVar.setTitle(qf6.M0(2131751239, null));
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new vv2(this));
-        this.a = this.simpleActionBar.B(1, qf6.M0(this.J ? 2131751710 : 2131745659, null), null, null);
+        this.a = this.simpleActionBar.B(1, qf6.M0(this.J ? 2131751710 : 2131745658, null), null, null);
         FrameLayout frameLayout = new FrameLayout(context);
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.W = frameLayout2;
@@ -338,7 +338,7 @@ public final class zv2 extends e implements as7, tr5 {
             final TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
             qqb qqbVar = new qqb(context, stbVar);
             this.y = qqbVar;
-            qqbVar.o(R.drawable.msg_addphoto, qf6.a0(null, null, 2131744035, X1.first_name), true);
+            qqbVar.o(R.drawable.msg_addphoto, qf6.a0(null, null, 2131744034, X1.first_name), true);
             this.y.setBackground(wtb.K0(stbVar, true));
             qqb qqbVar2 = this.y;
             int i2 = wtb.v6;
@@ -442,7 +442,7 @@ public final class zv2 extends e implements as7, tr5 {
             });
             qqb qqbVar3 = new qqb(context, stbVar);
             this.E = qqbVar3;
-            qqbVar3.o(R.drawable.msg_addphoto, qf6.a0(null, null, 2131743318, X1.first_name), false);
+            qqbVar3.o(R.drawable.msg_addphoto, qf6.a0(null, null, 2131743317, X1.first_name), false);
             this.E.setBackground(wtb.K0(stbVar, true));
             this.E.g(i2, i3);
             final l79 l79Var2 = new l79(R.raw.camera_outline, pl.M(50.0f), pl.M(50.0f), false, null);
@@ -550,14 +550,14 @@ public final class zv2 extends e implements as7, tr5 {
             }
             this.V.g(X1.photo, pc0Var);
             this.F.addView(this.V, sye.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
-            this.F.k(qf6.M0(2131745800, null), false);
+            this.F.k(qf6.M0(2131745799, null), false);
             this.F.getImageView().setVisibility(0);
             this.F.setBackground(wtb.K0(stbVar, true));
             this.F.g(i2, i3);
             this.F.setOnClickListener(new c0(this, context, X1, (byte) 26));
             qqb qqbVar4 = new qqb(context, stbVar);
             this.G = qqbVar4;
-            qqbVar4.o(R.drawable.menu_birthday, qf6.a0(null, null, 2131743317, new Object[0]), false);
+            qqbVar4.o(R.drawable.menu_birthday, qf6.a0(null, null, 2131743316, new Object[0]), false);
             this.G.setBackground(wtb.K0(stbVar, true));
             this.G.g(i2, i3);
             this.G.setNeedDivider(true);
@@ -820,9 +820,9 @@ public final class zv2 extends e implements as7, tr5 {
                 getNotificationCenter().k(2, 2);
                 if (getParentActivity() != null) {
                     if (i == 2) {
-                        c41.b0(this).V(arrayList2, pl.U2(qf6.a0("UserCustomPhotoSeted", null, 2131743382, X1.first_name)), null, null).j();
+                        c41.b0(this).V(arrayList2, pl.U2(qf6.a0("UserCustomPhotoSeted", null, 2131743381, X1.first_name)), null, null).j();
                     } else {
-                        c41.b0(this).V(arrayList2, pl.U2(qf6.a0("UserCustomPhotoSeted", null, 2131743382, X1.first_name)), null, null).j();
+                        c41.b0(this).V(arrayList2, pl.U2(qf6.a0("UserCustomPhotoSeted", null, 2131743381, X1.first_name)), null, null).j();
                     }
                 }
             }

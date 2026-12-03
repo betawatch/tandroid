@@ -11,7 +11,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class yj6 extends vsa {
     public final /* synthetic */ tl6 E;
@@ -65,7 +65,7 @@ public final class yj6 extends vsa {
                 textView2.setTextSize(1, 14.0f);
                 textView2.setGravity(17);
                 textView2.setLineSpacing(pl.M(2.0f), 1.0f);
-                textView2.setText(qf6.M0(2131745791, null));
+                textView2.setText(qf6.M0(2131745790, null));
                 addView(textView2, sye.t(-2, -2, 1, 12, 8, 12, 0));
                 ej6 ej6Var = new ej6((byte) 1, context, this);
                 this.a = ej6Var;
@@ -106,7 +106,7 @@ public final class yj6 extends vsa {
         textView22.setTextSize(1, 14.0f);
         textView22.setGravity(17);
         textView22.setLineSpacing(pl.M(2.0f), 1.0f);
-        textView22.setText(qf6.M0(2131745791, null));
+        textView22.setText(qf6.M0(2131745790, null));
         addView(textView22, sye.t(-2, -2, 1, 12, 8, 12, 0));
         ej6 ej6Var2 = new ej6((byte) 1, context, this);
         this.a = ej6Var2;
@@ -235,7 +235,7 @@ public final class yj6 extends vsa {
             psbVar.c = i;
             valueOf.setSpan(new qsb(psbVar, 0), indexOf, i, 0);
         }
-        this.d.setText(pl.n0(qf6.M0(2131745793, null), valueOf));
+        this.d.setText(pl.n0(qf6.M0(2131745792, null), valueOf));
         this.E.M1(ej6Var);
         ej6Var.requestFocus();
     }

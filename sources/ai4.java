@@ -12,7 +12,7 @@ import org.telegram.ui.Components.Premium.LimitPreviewView;
 import org.telegram.ui.PasscodeActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ai4 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -282,7 +282,7 @@ public final class ai4 extends AnimatorListenerAdapter {
                 break;
             case 22:
                 uj8 uj8Var = (uj8) obj;
-                ((ao2) uj8Var).E.n1.f();
+                ((ao2) uj8Var).E.n1.e();
                 if (z) {
                     uj8Var.x.accept(Integer.valueOf(uj8Var.s));
                 }

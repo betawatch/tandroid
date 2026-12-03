@@ -21,7 +21,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class yz4 extends ly0 {
     public static final int[] C1 = {21600, 43200, 86400, 129600, 172800, 259200};
@@ -128,8 +128,8 @@ public final class yz4 extends ly0 {
             vl5 vl5Var = new vl5(context, stbVar);
             this.l1 = vl5Var;
             ArrayList arrayList = new ArrayList();
-            arrayList.add(qf6.M0(2131744014, null));
             arrayList.add(qf6.M0(2131744013, null));
+            arrayList.add(qf6.M0(2131744012, null));
             vl5Var.b(arrayList, new bg1(this, (byte) 2));
             i3.addView(vl5Var, sye.k(16.0f, 0.0f, 16.0f, 14.0f, -1, -2));
         } else {

@@ -25,7 +25,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class i15 extends mz0 implements as7 {
     public boolean A2;
@@ -271,7 +271,7 @@ public final class i15 extends mz0 implements as7 {
                                         break;
                                     }
                                 }
-                                if (savedStarGift == null || gy7.n(savedStarGift.gift)) {
+                                if (savedStarGift == null || gy7.o(savedStarGift.gift)) {
                                     return;
                                 }
                                 w05 w05Var = new w05(i15Var, i15Var.getContext(), i8, ygc.h(i8).e(), i15Var.H0);
@@ -514,7 +514,7 @@ public final class i15 extends mz0 implements as7 {
                                 break;
                             }
                         }
-                        if (savedStarGift == null || gy7.n(savedStarGift.gift)) {
+                        if (savedStarGift == null || gy7.o(savedStarGift.gift)) {
                             return;
                         }
                         w05 w05Var = new w05(i15Var, i15Var.getContext(), i82, ygc.h(i82).e(), i15Var.H0);
@@ -863,7 +863,7 @@ public final class i15 extends mz0 implements as7 {
                 Object obj2 = arrayList5.get(i3);
                 i3++;
                 TL_stars.StarGift starGift2 = ((TL_stars.SavedStarGift) obj2).gift;
-                if ((starGift2 instanceof TL_stars.TL_starGiftUnique) && !gy7.n(starGift2)) {
+                if ((starGift2 instanceof TL_stars.TL_starGiftUnique) && !gy7.o(starGift2)) {
                     z2 = true;
                     break;
                 }
@@ -957,7 +957,7 @@ public final class i15 extends mz0 implements as7 {
                 i7++;
                 TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj3;
                 TL_stars.StarGift starGift3 = savedStarGift.gift;
-                if ((starGift3 instanceof TL_stars.TL_starGiftUnique) && !gy7.n(starGift3)) {
+                if ((starGift3 instanceof TL_stars.TL_starGiftUnique) && !gy7.o(starGift3)) {
                     arrayList4.add(savedStarGift.gift);
                 }
             }
@@ -1136,7 +1136,7 @@ public final class i15 extends mz0 implements as7 {
                 dismiss();
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    a10.v(qf6.a0(null, null, 2131743381, vh3.s(j)), c41.b0(S), R.raw.error, 36);
+                    a10.v(qf6.a0(null, null, 2131743380, vh3.s(j)), c41.b0(S), R.raw.error, 36);
                     return;
                 }
                 return;
@@ -1190,7 +1190,7 @@ public final class i15 extends mz0 implements as7 {
         }
         e S = LaunchActivity.S();
         if (S != null) {
-            a10.v(qf6.a0(null, null, 2131743381, vh3.s(this.S1)), c41.b0(S), R.raw.error, 36);
+            a10.v(qf6.a0(null, null, 2131743380, vh3.s(this.S1)), c41.b0(S), R.raw.error, 36);
         }
     }
 

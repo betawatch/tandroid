@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class bz3 extends View {
     public final Paint a;
@@ -42,7 +42,7 @@ public final class bz3 extends View {
         boolean z = false;
         setPadding(0, 0, 0, 0);
         if (dz3Var.z0(4)) {
-            yy3 yy3Var = new yy3(this, 4, R.drawable.msg_limit_links, qf6.M0(2131744080, null));
+            yy3 yy3Var = new yy3(this, 4, R.drawable.msg_limit_links, qf6.M0(2131744079, null));
             int i = dz3.y1;
             if (!ygc.h(dz3Var.a).p()) {
                 Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_mini_lock3).mutate();
@@ -55,7 +55,7 @@ public final class bz3 extends View {
             arrayList.add(yy3Var);
         }
         if (dz3Var.z0(0)) {
-            arrayList.add(new yy3(this, 0, R.drawable.map_pin3, qf6.M0(2131744079, null)));
+            arrayList.add(new yy3(this, 0, R.drawable.map_pin3, qf6.M0(2131744078, null)));
         }
         if (dz3Var.z0(5)) {
             j3d j3dVar = k3d.b;
@@ -81,13 +81,13 @@ public final class bz3 extends View {
             arrayList.add(yy3Var2 == null ? new yy3(this, charSequence) : yy3Var2);
         }
         if (dz3Var.z0(6)) {
-            arrayList.add(new yy3(this, 6, R.drawable.filled_widget_captions, qf6.M0(2131744081, null)));
+            arrayList.add(new yy3(this, 6, R.drawable.filled_widget_captions, qf6.M0(2131744080, null)));
         }
         if (dz3Var.z0(1)) {
-            arrayList.add(new yy3(this, 1, R.drawable.filled_widget_music, qf6.M0(2131744082, null)));
+            arrayList.add(new yy3(this, 1, R.drawable.filled_widget_music, qf6.M0(2131744081, null)));
         }
         if (dz3Var.z0(2)) {
-            arrayList.add(new yy3(this, 2, R.drawable.filled_premium_camera, qf6.M0(2131744078, null)));
+            arrayList.add(new yy3(this, 2, R.drawable.filled_premium_camera, qf6.M0(2131744077, null)));
         }
         if (dz3Var.z0(3)) {
             arrayList.add(new az3(this));

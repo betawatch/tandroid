@@ -25,7 +25,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class gj6 extends vsa {
     public Bundle E;
@@ -102,7 +102,7 @@ public final class gj6 extends vsa {
                 TextView textView = new TextView(context);
                 this.b = textView;
                 zt2.s(textView, 1, 18.0f);
-                textView.setText(qf6.M0(tl6Var.G != 3 ? 2131752100 : z ? 2131743258 : 2131752102, null));
+                textView.setText(qf6.M0(tl6Var.G != 3 ? 2131752100 : z ? 2131743257 : 2131752102, null));
                 textView.setGravity(17);
                 textView.setLineSpacing(pl.M(2.0f), 1.0f);
                 addView(textView, sye.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
@@ -128,7 +128,7 @@ public final class gj6 extends vsa {
                 drawable.setBounds(0, pl.M(9.0f), pl.M(18.0f), pl.M(27.0f));
                 spannableStringBuilder.setSpan(new ImageSpan(drawable, 0), 0, 1, 33);
                 spannableStringBuilder.setSpan(new d03(b3), 1, 2, 33);
-                spannableStringBuilder.append((CharSequence) qf6.M0(2131745034, null));
+                spannableStringBuilder.append((CharSequence) qf6.M0(2131745033, null));
                 textView2.setText(spannableStringBuilder);
                 textView2.setOnClickListener(new View.OnClickListener(this) { // from class: dj6
                     public final /* synthetic */ gj6 b;
@@ -264,7 +264,7 @@ public final class gj6 extends vsa {
                 textView3.setLineSpacing(pl.M(2.0f), 1.0f);
                 textView3.setPadding(pl.M(16.0f), pl.M(16.0f), pl.M(16.0f), pl.M(16.0f));
                 textView3.setMaxLines(2);
-                textView3.setText(qf6.M0(2131745833, null));
+                textView3.setText(qf6.M0(2131745832, null));
                 textView3.setOnClickListener(new View.OnClickListener(this) { // from class: dj6
                     public final /* synthetic */ gj6 b;
 
@@ -337,7 +337,7 @@ public final class gj6 extends vsa {
                 fj6Var.addView(frameLayout3);
                 TextView textView4 = new TextView(context);
                 this.s = textView4;
-                textView4.setText(qf6.M0(2131742403, "WrongCode"));
+                textView4.setText(qf6.M0(2131742402, "WrongCode"));
                 textView4.setLineSpacing(pl.M(2.0f), 1.0f);
                 textView4.setTextSize(1, 15.0f);
                 textView4.setGravity(49);
@@ -361,7 +361,7 @@ public final class gj6 extends vsa {
         TextView textView5 = new TextView(context);
         this.b = textView5;
         zt2.s(textView5, 1, 18.0f);
-        textView5.setText(qf6.M0(tl6Var.G != 3 ? 2131752100 : z ? 2131743258 : 2131752102, null));
+        textView5.setText(qf6.M0(tl6Var.G != 3 ? 2131752100 : z ? 2131743257 : 2131752102, null));
         textView5.setGravity(17);
         textView5.setLineSpacing(pl.M(2.0f), 1.0f);
         addView(textView5, sye.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
@@ -387,7 +387,7 @@ public final class gj6 extends vsa {
         drawable2.setBounds(0, pl.M(9.0f), pl.M(18.0f), pl.M(27.0f));
         spannableStringBuilder2.setSpan(new ImageSpan(drawable2, 0), 0, 1, 33);
         spannableStringBuilder2.setSpan(new d03(b32), 1, 2, 33);
-        spannableStringBuilder2.append((CharSequence) qf6.M0(2131745034, null));
+        spannableStringBuilder2.append((CharSequence) qf6.M0(2131745033, null));
         textView22.setText(spannableStringBuilder2);
         textView22.setOnClickListener(new View.OnClickListener(this) { // from class: dj6
             public final /* synthetic */ gj6 b;
@@ -523,7 +523,7 @@ public final class gj6 extends vsa {
         textView32.setLineSpacing(pl.M(2.0f), 1.0f);
         textView32.setPadding(pl.M(16.0f), pl.M(16.0f), pl.M(16.0f), pl.M(16.0f));
         textView32.setMaxLines(2);
-        textView32.setText(qf6.M0(2131745833, null));
+        textView32.setText(qf6.M0(2131745832, null));
         textView32.setOnClickListener(new View.OnClickListener(this) { // from class: dj6
             public final /* synthetic */ gj6 b;
 
@@ -596,7 +596,7 @@ public final class gj6 extends vsa {
         fj6Var2.addView(frameLayout32);
         TextView textView42 = new TextView(context);
         this.s = textView42;
-        textView42.setText(qf6.M0(2131742403, "WrongCode"));
+        textView42.setText(qf6.M0(2131742402, "WrongCode"));
         textView42.setLineSpacing(pl.M(2.0f), 1.0f);
         textView42.setTextSize(1, 15.0f);
         textView42.setGravity(49);
@@ -617,7 +617,7 @@ public final class gj6 extends vsa {
 
     @Override // vsa
     public String getHeaderName() {
-        return qf6.M0(2131743258, null);
+        return qf6.M0(2131743257, null);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -759,7 +759,7 @@ public final class gj6 extends vsa {
                 lvaVar.setText(qf6.a0(null, null, 2131752099, this.L));
                 pl.V3(frameLayout, false, 1.0f, true, false);
             } else if (this.Q) {
-                lvaVar.setText(qf6.a0(null, null, 2131743257, this.L));
+                lvaVar.setText(qf6.a0(null, null, 2131743256, this.L));
                 pl.V3(frameLayout, false, 1.0f, true, false);
             } else {
                 pl.V3(frameLayout, true, 1.0f, true, false);

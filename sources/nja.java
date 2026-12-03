@@ -11,7 +11,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class nja extends FrameLayout {
     public final View a;
@@ -52,7 +52,7 @@ public final class nja extends FrameLayout {
         uraVar.setTextSize(13);
         uraVar.setLeftDrawable(R.drawable.msg_tabs_mic1);
         final byte b2 = 0;
-        uraVar.l(qf6.M0(2131743011, null), false);
+        uraVar.l(qf6.M0(2131743010, null), false);
         uraVar.setGravity(17);
         addView(uraVar, sye.d(-1, -1.0f, 51, 14.0f, 0.0f, 0.0f, 0.0f));
         uraVar.setOnClickListener(new View.OnClickListener(this) { // from class: yja
@@ -81,7 +81,7 @@ public final class nja extends FrameLayout {
         uub.W(uraVar2, i3, zjaVar.H0);
         uraVar2.setTextSize(13);
         uraVar2.setLeftDrawable(R.drawable.msg_tabs_mic2);
-        uraVar2.l(qf6.M0(2131743010, null), false);
+        uraVar2.l(qf6.M0(2131743009, null), false);
         uraVar2.setGravity(17);
         addView(uraVar2, sye.d(-1, -1.0f, 51, 0.0f, 0.0f, 14.0f, 0.0f));
         uraVar2.setOnClickListener(new View.OnClickListener(this) { // from class: yja

@@ -16,7 +16,7 @@ import org.telegram.messenger.voip.VoipAudioManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class q95 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -226,7 +226,7 @@ public final /* synthetic */ class q95 implements View.OnClickListener {
                         int currentAudioRoute = VoIPService.getSharedInstance().getCurrentAudioRoute();
                         if (currentAudioRoute == 2) {
                             a8Var3.setIcon(R.drawable.msg_voice_bluetooth);
-                            a8Var3.setSubtext(VoIPService.getSharedInstance().currentBluetoothDeviceName != null ? VoIPService.getSharedInstance().currentBluetoothDeviceName : qf6.M0(2131743139, null));
+                            a8Var3.setSubtext(VoIPService.getSharedInstance().currentBluetoothDeviceName != null ? VoIPService.getSharedInstance().currentBluetoothDeviceName : qf6.M0(2131743138, null));
                         } else {
                             int i7 = R.drawable.msg_voice_phone;
                             if (currentAudioRoute == 0) {
@@ -234,14 +234,14 @@ public final /* synthetic */ class q95 implements View.OnClickListener {
                                     i7 = R.drawable.msg_voice_headphones;
                                 }
                                 a8Var3.setIcon(i7);
-                                a8Var3.setSubtext(qf6.M0(VoIPService.getSharedInstance().isHeadsetPlugged() ? 2131743137 : 2131743136, null));
+                                a8Var3.setSubtext(qf6.M0(VoIPService.getSharedInstance().isHeadsetPlugged() ? 2131743136 : 2131743135, null));
                             } else if (currentAudioRoute == 1) {
                                 if (VoipAudioManager.get().isSpeakerphoneOn()) {
                                     a8Var3.setIcon(R.drawable.msg_voice_speaker);
-                                    a8Var3.setSubtext(qf6.M0(2131743135, null));
+                                    a8Var3.setSubtext(qf6.M0(2131743134, null));
                                 } else {
                                     a8Var3.setIcon(R.drawable.msg_voice_phone);
-                                    a8Var3.setSubtext(qf6.M0(2131743136, null));
+                                    a8Var3.setSubtext(qf6.M0(2131743135, null));
                                 }
                             }
                         }

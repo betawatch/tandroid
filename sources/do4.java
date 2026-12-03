@@ -35,7 +35,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class do4 implements e4a, lq4, r9, ub6, uda, c64, ay4, so6, b1a, okb, lb1, fd1, pja, o7, je8, tlc, f2d, klc {
     public final /* synthetic */ byte a;
@@ -505,7 +505,7 @@ public final class do4 implements e4a, lq4, r9, ub6, uda, c64, ay4, so6, b1a, ok
     @Override // o7
     public final void Z() {
         ke8 ke8Var = (ke8) this.b;
-        ke8Var.R.setText(qf6.M0(ke8Var.Z ? 2131745059 : 2131745058, null));
+        ke8Var.R.setText(qf6.M0(ke8Var.Z ? 2131745058 : 2131745057, null));
         ke8Var.R.setIcon(ke8Var.Z ? R.drawable.msg_media : R.drawable.msg_list);
     }
 

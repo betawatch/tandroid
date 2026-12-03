@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ky7 implements qic {
     public final /* synthetic */ byte a;
@@ -56,7 +56,7 @@ public final /* synthetic */ class ky7 implements qic {
                     sendstargiftonchainoffer.amount = j2;
                     sendstargiftonchainoffer.duration = i;
                     sendstargiftonchainoffer.random_id = longValue;
-                    gy7.i(tL_starGiftUnique);
+                    gy7.j(tL_starGiftUnique);
                     lm7Var.a(Boolean.TRUE);
                     ConnectionsManager.getInstance(i2).sendRequestTyped(sendstargiftonchainoffer, new qc((byte) 0), new jic() { // from class: px7
                         /* JADX WARN: Multi-variable type inference failed */
@@ -80,42 +80,42 @@ public final /* synthetic */ class ky7 implements qic {
                                     pj7 a0 = pj7.a0(i3);
                                     a0.a.b(new hd7(a0, str, (byte) 25));
                                 }
-                                gy7.u(context2, i3, stbVar2, c41Var2, tL_error, null);
+                                gy7.v(context2, i3, stbVar2, c41Var2, tL_error, null);
                                 return;
                             }
                             l65 p = tx7.p(context2, stbVar2, c41Var2, i3, tL_payments_starGiftOnchainOfferTx);
                             if (p == null) {
                                 return;
                             }
-                            String i4 = gy7.i(tL_starGiftUnique2);
+                            String j3 = gy7.j(tL_starGiftUnique2);
                             kx7 kx7Var2 = new kx7(context2, i3, tL_starGiftUnique2, stbVar2);
-                            long j3 = j;
-                            String r = j3 != 0 ? vh3.r(i3, j3) : null;
-                            kx7Var2.b1(pl.U2(!TextUtils.isEmpty(r) ? qf6.a0(null, null, 2131749560, r, i4) : qf6.a0(null, null, 2131749561, i4)), qf6.M0(2131749559, null));
-                            int g = gy7.g(tL_starGiftUnique2);
-                            long j4 = j2;
-                            long p2 = gy7.p(g, j4);
-                            long j5 = p.b;
-                            long j6 = ((j5 + 99999) / 100000) * 100000;
-                            long max = Math.max(0L, j6 - j4);
+                            long j4 = j;
+                            String r = j4 != 0 ? vh3.r(i3, j4) : null;
+                            kx7Var2.b1(pl.U2(!TextUtils.isEmpty(r) ? qf6.a0(null, null, 2131749560, r, j3) : qf6.a0(null, null, 2131749561, j3)), qf6.M0(2131749559, null));
+                            int h = gy7.h(tL_starGiftUnique2);
+                            long j5 = j2;
+                            long q = gy7.q(h, j5);
+                            long j6 = p.b;
+                            long j7 = ((j6 + 99999) / 100000) * 100000;
+                            long max = Math.max(0L, j7 - j5);
                             ?? r13 = 0;
                             String M0 = qf6.M0(2131749526, null);
-                            SpannableStringBuilder j7 = gy7.j(j4 - p2);
+                            SpannableStringBuilder k = gy7.k(j5 - q);
                             epb epbVar = kx7Var2.U1;
-                            epbVar.g(M0, j7, null, null);
-                            if (p2 > 0) {
+                            epbVar.g(M0, k, null, null);
+                            if (q > 0) {
                                 r13 = 0;
-                                epbVar.g(qf6.M0(2131749528, null), TextUtils.concat(gy7.j(p2), " ", y51.b(gy7.h(g), null, stbVar2, null)), null, null);
+                                epbVar.g(qf6.M0(2131749528, null), TextUtils.concat(gy7.k(q), " ", y51.b(gy7.i(h), null, stbVar2, null)), null, null);
                             }
-                            if (j5 > j4) {
-                                epbVar.g(qf6.M0(2131749493, r13), gy7.j(max), r13, r13);
+                            if (j6 > j5) {
+                                epbVar.g(qf6.M0(2131749493, r13), gy7.k(max), r13, r13);
                             }
-                            epbVar.g(qf6.M0(2131749527, r13), gy7.j(j6), r13, r13);
-                            epbVar.g(qf6.M0(2131749485, r13), i4, r13, r13);
-                            int i5 = tL_payments_starGiftOnchainOfferTx.expires_at;
-                            if (i5 > 0) {
+                            epbVar.g(qf6.M0(2131749527, r13), gy7.k(j7), r13, r13);
+                            epbVar.g(qf6.M0(2131749485, r13), j3, r13, r13);
+                            int i4 = tL_payments_starGiftOnchainOfferTx.expires_at;
+                            if (i4 > 0) {
                                 kx7Var = kx7Var2;
-                                epbVar.g(qf6.M0(2131749529, r13), qf6.x(i5, true), r13, r13);
+                                epbVar.g(qf6.M0(2131749529, r13), qf6.x(i4, true), r13, r13);
                             } else {
                                 kx7Var = kx7Var2;
                             }
@@ -125,12 +125,12 @@ public final /* synthetic */ class ky7 implements qic {
                                 walletonchaingiftactionoffercreate.flags |= 1;
                                 walletonchaingiftactionoffercreate.counterparty_address = tL_starGiftUnique2.owner_address;
                             }
-                            walletonchaingiftactionoffercreate.price = j4;
-                            walletonchaingiftactionoffercreate.amount = j5;
-                            walletonchaingiftactionoffercreate.service_fee = p2;
-                            if (i5 > 0) {
+                            walletonchaingiftactionoffercreate.price = j5;
+                            walletonchaingiftactionoffercreate.amount = j6;
+                            walletonchaingiftactionoffercreate.service_fee = q;
+                            if (i4 > 0) {
                                 walletonchaingiftactionoffercreate.flags |= 2;
-                                walletonchaingiftactionoffercreate.expires_at = i5;
+                                walletonchaingiftactionoffercreate.expires_at = i4;
                             }
                             p.h = walletonchaingiftactionoffercreate;
                             p.i = tL_starGiftUnique2;
@@ -138,7 +138,7 @@ public final /* synthetic */ class ky7 implements qic {
                             kx7Var3.a1(pl.U2(qf6.M0(2131749532, null)));
                             kx7Var3.l2 = 2131749567;
                             kx7Var3.Z0(p);
-                            kx7Var3.o2 = new fa5(jy7Var2, p, i5, (byte) 19);
+                            kx7Var3.o2 = new fa5(jy7Var2, p, i4, (byte) 19);
                             kx7Var3.X0(new pf7(jy7Var, (byte) 18), new lm7(tL_starGiftUnique2, (byte) 6), new lx7(context2, i3, stbVar2, kx7Var3, (byte) 1));
                             kx7Var3.show();
                         }

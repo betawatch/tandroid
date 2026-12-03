@@ -10,7 +10,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class x4b extends bec {
     public static final /* synthetic */ int b = 0;
@@ -81,24 +81,24 @@ public final class x4b extends bec {
         textView.setTextSize(1, y4bVar.r ? 13.0f : 14.0f);
         if (starsSubscription.canceled || starsSubscription.bot_canceled) {
             long j2 = starsSubscription.until_date;
-            textView.setText(qf6.a0(null, null, j2 >= j ? 2131744625 : 2131744631, qf6.u(j2, false)));
+            textView.setText(qf6.a0(null, null, j2 >= j ? 2131744624 : 2131744630, qf6.u(j2, false)));
             textView3.setVisibility(8);
             uub.X(textView4, wtb.nk, stbVar);
-            textView4.setText(qf6.M0(starsSubscription.bot_canceled ? z3 ? 2131744616 : 2131744615 : 2131744614, null));
+            textView4.setText(qf6.M0(starsSubscription.bot_canceled ? z3 ? 2131744615 : 2131744614 : 2131744613, null));
         } else {
             long j3 = starsSubscription.until_date;
             if (j3 < j) {
-                textView.setText(qf6.a0(null, null, 2131744631, qf6.u(j3, false)));
+                textView.setText(qf6.a0(null, null, 2131744630, qf6.u(j3, false)));
                 textView3.setVisibility(8);
-                op8.x(textView4, wtb.nk, stbVar, null, 2131744613);
+                op8.x(textView4, wtb.nk, stbVar, null, 2131744612);
             } else {
-                textView.setText(qf6.a0(null, null, 2131744618, qf6.u(j3, false)));
+                textView.setText(qf6.a0(null, null, 2131744617, qf6.u(j3, false)));
                 textView3.setVisibility(0);
                 textView3.setText(f5b.b1(false, "⭐️ " + Long.toString(starsSubscription.pricing.amount), 0.8f, null));
                 uub.X(textView4, wtb.z6, stbVar);
                 int i2 = starsSubscription.pricing.period;
                 if (i2 == 2592000) {
-                    textView4.setText(qf6.M0(2131744697, null));
+                    textView4.setText(qf6.M0(2131744696, null));
                 } else if (i2 == 60) {
                     textView4.setText("per minute");
                 } else if (i2 == 300) {

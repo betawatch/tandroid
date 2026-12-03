@@ -40,7 +40,7 @@ import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.FiltersSetupActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class y96 implements Runnable {
     public final /* synthetic */ byte a;
@@ -296,7 +296,7 @@ public final /* synthetic */ class y96 implements Runnable {
                 ba8 ba8Var = (ba8) this.b;
                 pl.g(((jd6) this.c).w);
                 if (pl.E3()) {
-                    Toast.makeText(ba8Var.getContext(), qf6.M0(2131743831, null), 0).show();
+                    Toast.makeText(ba8Var.getContext(), qf6.M0(2131743830, null), 0).show();
                     return;
                 }
                 return;
@@ -501,10 +501,10 @@ public final /* synthetic */ class y96 implements Runnable {
                 tl6Var2.y1(false, true);
                 if (tL_error2 != null) {
                     if (tL_error2.text.equals("2FA_RECENT_CONFIRM")) {
-                        tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131745827, "ResetAccountCancelledAlert"));
+                        tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131745826, "ResetAccountCancelledAlert"));
                         return;
                     } else {
-                        tl6Var2.z1(qf6.M0(2131745783, null), tL_error2.text);
+                        tl6Var2.z1(qf6.M0(2131745782, null), tL_error2.text);
                         return;
                     }
                 }

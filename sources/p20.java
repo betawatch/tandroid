@@ -14,7 +14,7 @@ import org.telegram.ui.NotificationsCustomSettingsActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class p20 extends n7 {
     public final /* synthetic */ byte a;
@@ -91,7 +91,7 @@ public final class p20 extends n7 {
                 s2d s2dVar = wallpapersListActivity.I;
                 s2dVar.n = null;
                 s2dVar.E(null, true);
-                wallpapersListActivity.K.setSearchFieldHint(qf6.M0(2131745529, null));
+                wallpapersListActivity.K.setSearchFieldHint(qf6.M0(2131745528, null));
                 break;
         }
     }
@@ -199,7 +199,7 @@ public final class p20 extends n7 {
                 contactsActivity.b.f();
                 contactsActivity.d.setFastScrollVisible(true);
                 contactsActivity.d.setVerticalScrollBarEnabled(false);
-                contactsActivity.f0();
+                contactsActivity.e0();
                 break;
             case 8:
                 i03 i03Var = (i03) obj;
@@ -214,7 +214,7 @@ public final class p20 extends n7 {
             case 9:
                 ai3 ai3Var = (ai3) obj;
                 ai3Var.a.getActionBar().r(false);
-                ai3Var.b.getActionBar().r(false);
+                ai3Var.b.getSimpleActionBar().w(false);
                 break;
             case 10:
                 sl3 sl3Var = (sl3) obj;
@@ -409,15 +409,18 @@ public final class p20 extends n7 {
             case 7:
                 ContactsActivity contactsActivity = (ContactsActivity) obj;
                 contactsActivity.E = true;
-                contactsActivity.f0();
+                contactsActivity.e0();
                 break;
             case 8:
                 ((i03) obj).f = true;
                 break;
             case 9:
                 ai3 ai3Var = (ai3) obj;
-                ai3Var.a.getActionBar().I();
-                ai3Var.b.getActionBar().I();
+                ai3Var.a.getActionBar().I("");
+                bra simpleActionBar = ai3Var.b.getSimpleActionBar();
+                if (simpleActionBar.U(true, false)) {
+                    simpleActionBar.setSearchFieldText("");
+                }
                 ai3Var.c.getSearchField().requestFocus();
                 break;
             case 10:
@@ -514,8 +517,8 @@ public final class p20 extends n7 {
                 break;
             case 18:
                 se8 se8Var = (se8) obj;
-                se8Var.a.getActionBar().I();
-                se8Var.b.getActionBar().I();
+                se8Var.a.getActionBar().I("");
+                se8Var.b.getActionBar().I("");
                 se8Var.c.getSearchField().requestFocus();
                 break;
             case 20:
@@ -763,7 +766,7 @@ public final class p20 extends n7 {
             case 9:
                 ai3 ai3Var = (ai3) obj;
                 ai3Var.a.getActionBar().setSearchFieldText(editTextBoldCursor.getText().toString());
-                ai3Var.b.getActionBar().setSearchFieldText(editTextBoldCursor.getText().toString());
+                ai3Var.b.getSimpleActionBar().setSearchFieldText(editTextBoldCursor.getText().toString());
                 break;
             case 10:
                 sl3 sl3Var = (sl3) obj;
@@ -816,7 +819,7 @@ public final class p20 extends n7 {
                     ew5Var.r.e(true, true);
                     ew5Var.r.setStickerType(1);
                     ew5Var.r.d.setText(qf6.M0(2131747885, null));
-                    ew5Var.r.e.setText(qf6.M0(2131745520, null));
+                    ew5Var.r.e.setText(qf6.M0(2131745519, null));
                     break;
                 } else {
                     ew5Var.c0();

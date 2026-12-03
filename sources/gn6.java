@@ -26,7 +26,7 @@ import org.telegram.ui.ContactsActivity;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class gn6 extends joc implements as7, ta4 {
     public static final int[] c0 = {1, 0, 2, 3, 4, 5};
@@ -160,7 +160,7 @@ public final class gn6 extends joc implements as7, ta4 {
         final byte b3 = 2;
         this.O[2] = f35.c(context, this.resourceProvider, e35.f, 2131748449);
         final byte b4 = 3;
-        this.O[3] = f35.c(context, this.resourceProvider, e35.s, 2131745208);
+        this.O[3] = f35.c(context, this.resourceProvider, e35.s, 2131745207);
         this.O[4] = f35.c(context, this.resourceProvider, e35.n, 2131748451);
         f35[] f35VarArr2 = this.O;
         stb stbVar = this.resourceProvider;
@@ -199,7 +199,7 @@ public final class gn6 extends joc implements as7, ta4 {
                         if (gn6Var.getParentActivity() != null && gn6Var.getParentActivity() != null) {
                             dy5 K = dy5.K(gn6Var, view);
                             K.b(R.drawable.msg_contact_add, qf6.M0(2131748026, null), new bn6(gn6Var, (byte) 4), false);
-                            K.b(R.drawable.msg_calls, qf6.M0(2131743075, null), new bn6(gn6Var, (byte) 5), false);
+                            K.b(R.drawable.msg_calls, qf6.M0(2131743074, null), new bn6(gn6Var, (byte) 5), false);
                             K.u = true;
                             K.v = true;
                             K.d0(0.0f, -pl.M(4.0f));
@@ -252,7 +252,7 @@ public final class gn6 extends joc implements as7, ta4 {
                         if (gn6Var.getParentActivity() != null && gn6Var.getParentActivity() != null) {
                             dy5 K = dy5.K(gn6Var, view);
                             K.b(R.drawable.msg_contact_add, qf6.M0(2131748026, null), new bn6(gn6Var, (byte) 4), false);
-                            K.b(R.drawable.msg_calls, qf6.M0(2131743075, null), new bn6(gn6Var, (byte) 5), false);
+                            K.b(R.drawable.msg_calls, qf6.M0(2131743074, null), new bn6(gn6Var, (byte) 5), false);
                             K.u = true;
                             K.v = true;
                             K.d0(0.0f, -pl.M(4.0f));
@@ -305,7 +305,7 @@ public final class gn6 extends joc implements as7, ta4 {
                         if (gn6Var.getParentActivity() != null && gn6Var.getParentActivity() != null) {
                             dy5 K = dy5.K(gn6Var, view);
                             K.b(R.drawable.msg_contact_add, qf6.M0(2131748026, null), new bn6(gn6Var, (byte) 4), false);
-                            K.b(R.drawable.msg_calls, qf6.M0(2131743075, null), new bn6(gn6Var, (byte) 5), false);
+                            K.b(R.drawable.msg_calls, qf6.M0(2131743074, null), new bn6(gn6Var, (byte) 5), false);
                             K.u = true;
                             K.v = true;
                             K.d0(0.0f, -pl.M(4.0f));
@@ -358,7 +358,7 @@ public final class gn6 extends joc implements as7, ta4 {
                         if (gn6Var.getParentActivity() != null && gn6Var.getParentActivity() != null) {
                             dy5 K = dy5.K(gn6Var, view);
                             K.b(R.drawable.msg_contact_add, qf6.M0(2131748026, null), new bn6(gn6Var, (byte) 4), false);
-                            K.b(R.drawable.msg_calls, qf6.M0(2131743075, null), new bn6(gn6Var, (byte) 5), false);
+                            K.b(R.drawable.msg_calls, qf6.M0(2131743074, null), new bn6(gn6Var, (byte) 5), false);
                             K.u = true;
                             K.v = true;
                             K.d0(0.0f, -pl.M(4.0f));

@@ -20,7 +20,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public abstract class k9a extends FrameLayout implements ptb, as7 {
     public static final /* synthetic */ int c0 = 0;
@@ -113,7 +113,7 @@ public abstract class k9a extends FrameLayout implements ptb, as7 {
         frameLayout.addView(textView);
         x8a x8aVar = new x8a(this, getContext(), x73Var);
         this.M = x8aVar;
-        x8aVar.setHint(qf6.M0(2131745549, null));
+        x8aVar.setHint(qf6.M0(2131745548, null));
         frameLayout.addView(x8aVar, sye.d(-1, -1.0f, 51, 0.0f, 36.0f, 0.0f, 0.0f));
         addView(frameLayout);
     }
@@ -467,7 +467,7 @@ public abstract class k9a extends FrameLayout implements ptb, as7 {
                                 this.S = false;
                                 this.T = false;
                                 this.U = false;
-                                textView.setText(qf6.M0(this.F.f ? 2131746101 : 2131743173, null));
+                                textView.setText(qf6.M0(this.F.f ? 2131746101 : 2131743172, null));
                                 x8aVar.setVisibility(8);
                                 c9aVar.setVisibility(8);
                                 this.e = (byte) 46;
@@ -475,7 +475,7 @@ public abstract class k9a extends FrameLayout implements ptb, as7 {
                                 c9aVar.setVisibility(0);
                                 j9a j9aVar7 = this.F;
                                 if (j9aVar7.k) {
-                                    textView.setText(qf6.M0(j9aVar7.f ? 2131746101 : 2131743173, null));
+                                    textView.setText(qf6.M0(j9aVar7.f ? 2131746101 : 2131743172, null));
                                     this.S = false;
                                     this.T = false;
                                     this.U = false;
@@ -486,7 +486,7 @@ public abstract class k9a extends FrameLayout implements ptb, as7 {
                                             this.S = false;
                                             this.T = false;
                                             this.U = false;
-                                            textView.setText(qf6.M0(j9aVar5.f ? 2131746101 : 2131743173, null));
+                                            textView.setText(qf6.M0(j9aVar5.f ? 2131746101 : 2131743172, null));
                                         }
                                     }
                                     j9aVar5 = this.F;
@@ -496,7 +496,7 @@ public abstract class k9a extends FrameLayout implements ptb, as7 {
                                     boolean z2 = e21.a;
                                     this.T = i5 >= 5;
                                     this.U = (storyItem.dialogId < j || storyViews4.views_count < 20 || storyItem.contacts || storyItem.close_friends || storyItem.selected_contacts) ? false : true;
-                                    textView.setText(qf6.M0(j9aVar5.f ? 2131746101 : 2131743173, null));
+                                    textView.setText(qf6.M0(j9aVar5.f ? 2131746101 : 2131743172, null));
                                 }
                                 x8aVar.setVisibility(this.S ? 0 : 8);
                                 this.e = this.S ? (byte) 96 : (byte) 46;
@@ -506,7 +506,7 @@ public abstract class k9a extends FrameLayout implements ptb, as7 {
                     this.S = false;
                     this.T = false;
                     this.U = false;
-                    textView.setText(qf6.M0(this.F.f ? 2131746101 : 2131743173, null));
+                    textView.setText(qf6.M0(this.F.f ? 2131746101 : 2131743172, null));
                     x8aVar.setVisibility(8);
                     c9aVar.setVisibility(8);
                     this.e = (byte) 46;
@@ -547,13 +547,13 @@ public abstract class k9a extends FrameLayout implements ptb, as7 {
             this.S = false;
             this.T = false;
             this.U = false;
-            textView.setText(qf6.M0(this.F.f ? 2131746101 : 2131743173, null));
+            textView.setText(qf6.M0(this.F.f ? 2131746101 : 2131743172, null));
             x8aVar.setVisibility(8);
             c9aVar.setVisibility(8);
             this.e = (byte) 46;
         } else {
             this.e = (byte) 46;
-            textView.setText(qf6.M0(2131743439, null));
+            textView.setText(qf6.M0(2131743438, null));
             x8aVar.setVisibility(8);
             c9aVar.setVisibility(8);
         }

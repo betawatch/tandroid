@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public enum on3 {
-    d(2131745468, 2131745467, "All"),
+    d(2131745467, 2131745466, "All"),
     /* JADX INFO: Fake field, exist only in values array */
-    EF30(2131745459, 2131745458, "Private"),
+    EF30(2131745458, 2131745457, "Private"),
     /* JADX INFO: Fake field, exist only in values array */
-    EF45(2131745461, 2131745460, "Groups"),
+    EF45(2131745460, 2131745459, "Groups"),
     /* JADX INFO: Fake field, exist only in values array */
-    EF60(2131745466, 2131745465, "Channels");
+    EF60(2131745465, 2131745464, "Channels");
 
     public final byte a;
     public final int b;

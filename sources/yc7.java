@@ -46,7 +46,7 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yc7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -419,7 +419,7 @@ public final /* synthetic */ class yc7 implements Runnable {
                     i = i2;
                     if (oe2.x(chat, channelParticipant, 6) || oe2.x(chat, channelParticipant, 7)) {
                         str = null;
-                        a10.s(null, 2131745775, arrayList8, R.drawable.msg_block2, arrayList9);
+                        a10.s(null, 2131745774, arrayList8, R.drawable.msg_block2, arrayList9);
                         arrayList10.add(Integer.valueOf(i));
                     } else {
                         str = null;
@@ -627,7 +627,7 @@ public final /* synthetic */ class yc7 implements Runnable {
                 iArr2[0] = 0;
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(" ");
                 spannableStringBuilder.setSpan(new ze6(pl.M(80.0f), textView), 0, spannableStringBuilder.length(), 33);
-                textView.setText(qf6.V(null, null, 2131742754, spannableStringBuilder));
+                textView.setText(qf6.V(null, null, 2131742753, spannableStringBuilder));
                 ep1Var.run();
                 WalletEngine2 walletEngine2 = cVar4.b;
                 if (walletEngine2 != null) {
@@ -635,7 +635,7 @@ public final /* synthetic */ class yc7 implements Runnable {
                     return;
                 }
                 iArr2[0] = 3;
-                textView.setText(qf6.M0(2131742542, null));
+                textView.setText(qf6.M0(2131742541, null));
                 ep1Var.run();
                 return;
             case 17:

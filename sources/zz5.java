@@ -20,7 +20,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class zz5 extends ly0 {
     public static long A1;
@@ -171,18 +171,18 @@ public final class zz5 extends ly0 {
         textView.setEllipsize(TextUtils.TruncateAt.END);
         if (i == 0) {
             if (oe2.W(M0)) {
-                textView.setText(qf6.M0(2131744544, null));
+                textView.setText(qf6.M0(2131744543, null));
             } else {
-                textView.setText(qf6.M0(2131744541, null));
+                textView.setText(qf6.M0(2131744540, null));
             }
             viewGroup.addView(textView, sye.t(-2, -2, 49, 23, 16, 23, 0));
         } else {
             if (i == 2) {
-                textView.setText(qf6.M0(2131743022, null));
+                textView.setText(qf6.M0(2131743021, null));
             } else if (oe2.W(M0)) {
-                textView.setText(qf6.M0(2131743112, null));
+                textView.setText(qf6.M0(2131743111, null));
             } else {
-                textView.setText(qf6.M0(2131743004, null));
+                textView.setText(qf6.M0(2131743003, null));
             }
             viewGroup.addView(textView, sye.d(-2, -2.0f, 51, 23.0f, 8.0f, 23.0f, 0.0f));
         }
@@ -211,13 +211,13 @@ public final class zz5 extends ly0 {
         if (i == 0) {
             StringBuilder sb = new StringBuilder();
             if (!oe2.T(M0) || M0.megagroup) {
-                sb.append(qf6.M0(2131742969, null));
+                sb.append(qf6.M0(2131742968, null));
             } else {
-                sb.append(qf6.M0(2131743094, null));
+                sb.append(qf6.M0(2131743093, null));
             }
             if (zz5Var.o1.size() > 1) {
                 sb.append("\n\n");
-                sb.append(qf6.M0(2131743079, null));
+                sb.append(qf6.M0(2131743078, null));
             } else {
                 zz5Var.l1.setVisibility(8);
             }
@@ -227,9 +227,9 @@ public final class zz5 extends ly0 {
         } else {
             TextView textView3 = zz5Var.n1;
             if (z) {
-                textView3.setText(qf6.M0(2131742967, null));
+                textView3.setText(qf6.M0(2131742966, null));
             } else {
-                textView3.setText(qf6.M0(2131742968, null));
+                textView3.setText(qf6.M0(2131742967, null));
             }
             zz5Var.n1.setGravity((qf6.a0 ? 5 : 3) | 48);
             viewGroup.addView(zz5Var.n1, sye.d(-2, -2.0f, 51, 23.0f, 0.0f, 23.0f, 5.0f));
@@ -244,9 +244,9 @@ public final class zz5 extends ly0 {
             viewGroup.addView(fc2Var, sye.t(-1, 50, 51, 0, 0, 0, 0));
             fc2 fc2Var2 = new fc2(zz5Var, context, true);
             if (oe2.W(M0)) {
-                fc2Var2.a(qf6.M0(2131743098, null), false);
+                fc2Var2.a(qf6.M0(2131743097, null), false);
             } else {
-                fc2Var2.a(qf6.M0(2131742977, null), false);
+                fc2Var2.a(qf6.M0(2131742976, null), false);
             }
             ((View) fc2Var2.d).setOnClickListener(new oe5(zz5Var, (byte) 12));
             viewGroup.addView(fc2Var2, sye.t(-1, 50, 51, 0, 0, 0, 0));
@@ -308,10 +308,10 @@ public final class zz5 extends ly0 {
         fc2 fc2Var = this.k1;
         if (this.r1 == 0) {
             if (oe2.W(chat)) {
-                fc2Var.a(qf6.a0("VoipChannelStartVoiceChat", null, 2131743091, new Object[0]), z);
+                fc2Var.a(qf6.a0("VoipChannelStartVoiceChat", null, 2131743090, new Object[0]), z);
                 return;
             } else {
-                fc2Var.a(qf6.a0("VoipGroupStartVoiceChat", null, 2131742960, new Object[0]), z);
+                fc2Var.a(qf6.a0("VoipGroupStartVoiceChat", null, 2131742959, new Object[0]), z);
                 return;
             }
         }
@@ -319,10 +319,10 @@ public final class zz5 extends ly0 {
         boolean D = vh3.D(C1);
         int i = this.a;
         if (D) {
-            fc2Var.a(qf6.a0("VoipGroupContinueAs", null, 2131743027, mhc.k(ah7.s1(i).X1(Long.valueOf(C1)), true)), z);
+            fc2Var.a(qf6.a0("VoipGroupContinueAs", null, 2131743026, mhc.k(ah7.s1(i).X1(Long.valueOf(C1)), true)), z);
         } else {
             TLRPC.Chat M0 = ah7.s1(i).M0(Long.valueOf(-C1));
-            fc2Var.a(qf6.a0("VoipGroupContinueAs", null, 2131743027, M0 != null ? M0.title : ""), z);
+            fc2Var.a(qf6.a0("VoipGroupContinueAs", null, 2131743026, M0 != null ? M0.title : ""), z);
         }
     }
 

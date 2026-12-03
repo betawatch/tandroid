@@ -21,7 +21,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jv0 implements qic {
     public final /* synthetic */ byte a;
@@ -259,7 +259,7 @@ public final /* synthetic */ class jv0 implements qic {
                         break;
                     }
                 } else {
-                    u31 Q3 = new c41(xa8Var.z0.W0, x73Var).Q(R.raw.story_bomb2, 36, qf6.M0(2131744244, null));
+                    u31 Q3 = new c41(xa8Var.z0.W0, x73Var).Q(R.raw.story_bomb2, 36, qf6.M0(2131744243, null));
                     Q3.a = 3;
                     Q3.k(true);
                     break;
@@ -274,7 +274,7 @@ public final /* synthetic */ class jv0 implements qic {
                 xbb xbbVar = ob8Var2.M1;
                 if (contains) {
                     xbbVar.b(rbbVar.a, ob8Var2.v1, storyItem2);
-                    a0 = qf6.a0(null, null, 2131744372, rbbVar.b);
+                    a0 = qf6.a0(null, null, 2131744371, rbbVar.b);
                 } else {
                     long j2 = ob8Var2.v1;
                     int i3 = rbbVar.a;
@@ -282,7 +282,7 @@ public final /* synthetic */ class jv0 implements qic {
                     ArrayList arrayList4 = new ArrayList(1);
                     arrayList4.add(storyItem2);
                     xbbVar.e0(i3, j2, arrayList4);
-                    a0 = qf6.a0(null, null, 2131744132, rbbVar.b);
+                    a0 = qf6.a0(null, null, 2131744131, rbbVar.b);
                 }
                 a10.v(a0, new c41(ob8Var2.W0, x73Var2), R.raw.contact_check, 36);
                 ib8 ib8Var = ob8Var2.n1;

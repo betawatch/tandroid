@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class p7b extends e implements as7 {
     public boolean A0;
@@ -334,7 +334,7 @@ public final class p7b extends e implements as7 {
         boolean z2 = N0 != null && (N0.can_view_revenue || N0.can_view_stars_revenue);
         ArrayList arrayList = new ArrayList(3);
         if (z) {
-            arrayList.add(f35.c(context, p7bVar.resourceProvider, e35.K, 2131744533));
+            arrayList.add(f35.c(context, p7bVar.resourceProvider, e35.K, 2131744532));
         }
         arrayList.add(f35.c(context, p7bVar.resourceProvider, e35.Q, 2131753148));
         if (z2) {
@@ -776,7 +776,7 @@ public final class p7b extends e implements as7 {
         int i = 10;
         if (tLObject instanceof TL_stats.TL_broadcastStats) {
             TL_stats.TL_broadcastStats tL_broadcastStats = (TL_stats.TL_broadcastStats) tLObject;
-            final b7b[] b7bVarArr = {g0(tL_broadcastStats.iv_interactions_graph, qf6.M0(2131749019, "IVInteractionsChartTitle"), 1, false), g0(tL_broadcastStats.followers_graph, qf6.M0(2131750562, "FollowersChartTitle"), 0, false), g0(tL_broadcastStats.top_hours_graph, qf6.M0(2131743671, "TopHoursChartTitle"), 0, false), g0(tL_broadcastStats.interactions_graph, qf6.M0(2131743166, "ViewsAndSharesChartTitle"), 1, false), g0(tL_broadcastStats.growth_graph, qf6.M0(2131749121, "GrowthChartTitle"), 0, false), g0(tL_broadcastStats.views_by_source_graph, qf6.M0(2131743165, "ViewsBySourceChartTitle"), 2, false), g0(tL_broadcastStats.new_followers_by_source_graph, qf6.M0(2131748017, "NewFollowersBySourceChartTitle"), 2, false), g0(tL_broadcastStats.languages_graph, qf6.M0(2131748784, "LanguagesChartTitle"), 4, true), g0(tL_broadcastStats.mute_graph, qf6.M0(2131747634, "NotificationsChartTitle"), 0, false), g0(tL_broadcastStats.reactions_by_emotion_graph, qf6.M0(2131746099, "ReactionsByEmotionChartTitle"), 2, false), g0(tL_broadcastStats.story_interactions_graph, qf6.M0(2131744297, "StoryInteractionsChartTitle"), 1, false), g0(tL_broadcastStats.story_reactions_by_emotion_graph, qf6.M0(2131744142, "StoryReactionsByEmotionChartTitle"), 2, false)};
+            final b7b[] b7bVarArr = {g0(tL_broadcastStats.iv_interactions_graph, qf6.M0(2131749019, "IVInteractionsChartTitle"), 1, false), g0(tL_broadcastStats.followers_graph, qf6.M0(2131750562, "FollowersChartTitle"), 0, false), g0(tL_broadcastStats.top_hours_graph, qf6.M0(2131743670, "TopHoursChartTitle"), 0, false), g0(tL_broadcastStats.interactions_graph, qf6.M0(2131743165, "ViewsAndSharesChartTitle"), 1, false), g0(tL_broadcastStats.growth_graph, qf6.M0(2131749121, "GrowthChartTitle"), 0, false), g0(tL_broadcastStats.views_by_source_graph, qf6.M0(2131743164, "ViewsBySourceChartTitle"), 2, false), g0(tL_broadcastStats.new_followers_by_source_graph, qf6.M0(2131748017, "NewFollowersBySourceChartTitle"), 2, false), g0(tL_broadcastStats.languages_graph, qf6.M0(2131748784, "LanguagesChartTitle"), 4, true), g0(tL_broadcastStats.mute_graph, qf6.M0(2131747634, "NotificationsChartTitle"), 0, false), g0(tL_broadcastStats.reactions_by_emotion_graph, qf6.M0(2131746099, "ReactionsByEmotionChartTitle"), 2, false), g0(tL_broadcastStats.story_interactions_graph, qf6.M0(2131744296, "StoryInteractionsChartTitle"), 1, false), g0(tL_broadcastStats.story_reactions_by_emotion_graph, qf6.M0(2131744141, "StoryReactionsByEmotionChartTitle"), 2, false)};
             b7b b7bVar = b7bVarArr[2];
             if (b7bVar != null) {
                 b7bVar.n = true;
@@ -796,13 +796,13 @@ public final class p7b extends e implements as7 {
             k7bVar.w = ((Boolean) a2.d).booleanValue();
             k7bVar.x = ((Boolean) a2.e).booleanValue();
             d5d a3 = k7b.a(tL_broadcastStats.views_per_story);
-            k7bVar.y = qf6.M0(2131743163, "ViewsPerStory");
+            k7bVar.y = qf6.M0(2131743162, "ViewsPerStory");
             k7bVar.z = (String) a3.b;
             k7bVar.A = (String) a3.c;
             k7bVar.B = ((Boolean) a3.d).booleanValue();
             k7bVar.C = ((Boolean) a3.e).booleanValue();
             d5d a4 = k7b.a(tL_broadcastStats.shares_per_story);
-            k7bVar.D = qf6.M0(2131745110, "SharesPerStory");
+            k7bVar.D = qf6.M0(2131745109, "SharesPerStory");
             k7bVar.E = (String) a4.b;
             k7bVar.F = (String) a4.c;
             k7bVar.G = ((Boolean) a4.d).booleanValue();
@@ -832,7 +832,7 @@ public final class p7b extends e implements as7 {
             double d4 = tL_statsAbsValueAndPrev2.previous;
             int i4 = (int) (d3 - d4);
             float abs2 = d4 == 0.0d ? 0.0f : Math.abs((i4 / ((float) d4)) * 100.0f);
-            k7bVar.i = qf6.M0(2131745111, "SharesPerPost");
+            k7bVar.i = qf6.M0(2131745110, "SharesPerPost");
             k7bVar.j = pl.p0((int) tL_broadcastStats.shares_per_post.current, 0);
             if (i4 == 0 || abs2 == 0.0f) {
                 k7bVar.k = "";
@@ -851,7 +851,7 @@ public final class p7b extends e implements as7 {
             double d6 = tL_statsAbsValueAndPrev3.previous;
             int i6 = (int) (d5 - d6);
             float abs3 = d6 == 0.0d ? 0.0f : Math.abs((i6 / ((float) d6)) * 100.0f);
-            k7bVar.e = qf6.M0(2131743164, "ViewsPerPost");
+            k7bVar.e = qf6.M0(2131743163, "ViewsPerPost");
             k7bVar.f = pl.p0((int) tL_broadcastStats.views_per_post.current, 0);
             if (i6 == 0 || abs3 == 0.0f) {
                 k7bVar.g = "";
@@ -985,8 +985,8 @@ public final class p7b extends e implements as7 {
             b7b g04 = g0(tL_megagroupStats.languages_graph, qf6.M0(2131748361, "MembersLanguageChartTitle"), 4, true);
             b7b g05 = g0(tL_megagroupStats.messages_graph, qf6.M0(2131748205, "MessagesChartTitle"), 2, r10);
             b7b g06 = g0(tL_megagroupStats.actions_graph, qf6.M0(2131754482, "ActionsChartTitle"), 1, r10);
-            b7b g07 = g0(tL_megagroupStats.top_hours_graph, qf6.M0(2131743671, str), r10, r10);
-            b7b g08 = g0(tL_megagroupStats.weekdays_graph, qf6.M0(2131743672, "TopDaysOfWeekChartTitle"), 4, r10);
+            b7b g07 = g0(tL_megagroupStats.top_hours_graph, qf6.M0(2131743670, str), r10, r10);
+            b7b g08 = g0(tL_megagroupStats.weekdays_graph, qf6.M0(2131743671, "TopDaysOfWeekChartTitle"), 4, r10);
             final b7b[] b7bVarArr2 = new b7b[8];
             b7bVarArr2[r10] = g0;
             b7bVarArr2[1] = g02;
@@ -1029,7 +1029,7 @@ public final class p7b extends e implements as7 {
             double d10 = tL_statsAbsValueAndPrev5.previous;
             int i17 = (int) (d9 - d10);
             float abs5 = d10 == 0.0d ? 0.0f : Math.abs((i17 / ((float) d10)) * 100.0f);
-            l7bVar.i = qf6.M0(2131743168, "ViewingMembers");
+            l7bVar.i = qf6.M0(2131743167, "ViewingMembers");
             l7bVar.j = pl.p0((int) tL_megagroupStats.viewers.current, 0);
             if (i17 == 0 || abs5 == 0.0f) {
                 l7bVar.k = "";

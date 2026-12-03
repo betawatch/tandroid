@@ -23,7 +23,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.webrtc.DataChannel;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class f92 implements wk9, jj7, nd, bdc, l8, as8, ks2, OnFailureListener, y5a, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable, bc9, bc6, ac6, ia4, cc9 {
     public final /* synthetic */ byte a;
@@ -210,7 +210,7 @@ public final /* synthetic */ class f92 implements wk9, jj7, nd, bdc, l8, as8, ks
                 zv2Var.finishFragment();
                 break;
             case 11:
-                ((ContactsActivity) obj2).k0((String) obj);
+                ((ContactsActivity) obj2).j0((String) obj);
                 break;
             case 12:
                 ContactsActivity contactsActivity = (ContactsActivity) obj2;

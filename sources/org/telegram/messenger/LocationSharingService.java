@@ -14,7 +14,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public class LocationSharingService extends Service implements as7 {
     public static final /* synthetic */ int d = 0;
@@ -75,7 +75,7 @@ public class LocationSharingService extends Service implements as7 {
                     rs7Var.i(ms7Var);
                     rs7Var.g = activity;
                     rs7Var.f(16, true);
-                    rs7Var.a(0, PendingIntent.getBroadcast(context, 2, intent2, 167772160), qf6.M0(2131744479, null));
+                    rs7Var.a(0, PendingIntent.getBroadcast(context, 2, intent2, 167772160), qf6.M0(2131744478, null));
                     if (!z2) {
                         rs7Var.B = j;
                     }
@@ -176,7 +176,7 @@ public class LocationSharingService extends Service implements as7 {
                 rs7Var3.y = fu7.k0;
                 rs7Var3.e(qf6.M0(R.string.AppName, null));
                 Intent intent3 = new Intent(a.b, (Class<?>) StopLiveLocationReceiver.class);
-                this.a.a(0, PendingIntent.getBroadcast(a.b, 2, intent3, 167772160), qf6.M0(2131744479, null));
+                this.a.a(0, PendingIntent.getBroadcast(a.b, 2, intent3, 167772160), qf6.M0(2131744478, null));
             }
             c(false);
             Notification b = this.a.b();

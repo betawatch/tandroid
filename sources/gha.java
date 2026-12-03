@@ -45,7 +45,7 @@ import org.telegram.ui.ThemeActivity;
 import org.telegram.ui.UserInfoActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class gha extends e implements as7, tr5, fn6, ta4 {
     public b66 E;
@@ -177,7 +177,7 @@ public final class gha extends e implements as7, tr5, fn6, ta4 {
                 if (ygaVar.s.isEmpty()) {
                     return;
                 }
-                arrayList.add(cec.s(qf6.M0(2131745195, null)));
+                arrayList.add(cec.s(qf6.M0(2131745194, null)));
                 ArrayList arrayList5 = ygaVar.s;
                 int size2 = arrayList5.size();
                 while (i < size2) {
@@ -195,7 +195,7 @@ public final class gha extends e implements as7, tr5, fn6, ta4 {
                 return;
             }
             if (!arrayList3.isEmpty()) {
-                arrayList.add(cec.s(qf6.M0(2131745182, null)));
+                arrayList.add(cec.s(qf6.M0(2131745181, null)));
                 int size3 = arrayList3.size();
                 int i8 = 0;
                 while (i8 < size3) {
@@ -223,7 +223,7 @@ public final class gha extends e implements as7, tr5, fn6, ta4 {
             if (arrayList2.isEmpty()) {
                 return;
             }
-            arrayList.add(cec.s(qf6.M0(2131745195, null)));
+            arrayList.add(cec.s(qf6.M0(2131745194, null)));
             int size4 = arrayList2.size();
             while (b2 < size4) {
                 ng7 ng7Var2 = (ng7) arrayList2.get(b2);
@@ -260,11 +260,11 @@ public final class gha extends e implements as7, tr5, fn6, ta4 {
             arrayList.add(eha.i(qf6.a0(null, null, 2131752113, zzb.k(new StringBuilder("+"), getUserConfig().f().phone, fc8.g())), pl.P2(qf6.M0(2131752112, null), -1, 0, new vga(this, b3), null), qf6.M0(2131752110, null), new wga(this, b3), q0b.f2(qf6.M0(2131752108, null)), new wga(this, (byte) 2)));
             arrayList.add(cec.D(null));
         } else if (set.contains("VALIDATE_PASSWORD")) {
-            arrayList.add(eha.i(qf6.M0(2131742345, null), qf6.M0(2131742344, null), qf6.M0(2131742343, null), new wga(this, (byte) 3), qf6.M0(2131742342, null), new wga(this, b)));
+            arrayList.add(eha.i(qf6.M0(2131742344, null), qf6.M0(2131742343, null), qf6.M0(2131742342, null), new wga(this, (byte) 3), qf6.M0(2131742341, null), new wga(this, b)));
             arrayList.add(cec.D(null));
         }
         if (this.c0.size() > 0) {
-            arrayList.add(cec.v(qf6.M0(2131745205, null)));
+            arrayList.add(cec.v(qf6.M0(2131745204, null)));
             for (int i13 = 0; i13 < this.c0.size(); i13++) {
                 int intValue = ((Integer) this.c0.get(i13)).intValue();
                 int i14 = aha.b;
@@ -279,7 +279,7 @@ public final class gha extends e implements as7, tr5, fn6, ta4 {
         if (z && getMessagesController().n4.w0.f) {
             c D = c.D(this.currentAccount);
             int i15 = wtb.I.o() ? R.drawable.settings_wallet_dark : R.drawable.settings_wallet;
-            String M0 = qf6.M0(2131742829, null);
+            String M0 = qf6.M0(2131742828, null);
             int i16 = qqb.W;
             CharSequence charSequence3 = M0;
             if (ConnectionsManager.getInstance(ygc.t0).getCurrentTime() - 1790679020 <= 2419200) {
@@ -288,20 +288,20 @@ public final class gha extends e implements as7, tr5, fn6, ta4 {
             arrayList.add(cha.i(25, 0, 0, i15, charSequence3, null, D.A() > 0 ? c.s(D.A(), false) : null));
             arrayList.add(cec.D(null));
         }
-        arrayList.add(cha.i(1, -14899731, -15431455, R.drawable.settings_account, qf6.M0(2131745207, null), qf6.M0(2131745206, null), null));
-        arrayList.add(cha.i(2, -1007845, -1996271, R.drawable.settings_chat, qf6.M0(2131745203, null), qf6.M0(2131745202, null), null));
-        arrayList.add(cha.i(3, -11154873, -14175180, R.drawable.settings_privacy, qf6.M0(2131745184, null), qf6.M0(2131745183, null), null));
-        arrayList.add(cha.i(5, -765355, -2148011, R.drawable.settings_sounds, qf6.M0(2131745188, null), qf6.M0(2131745187, null), null));
-        arrayList.add(cha.i(6, -11565578, -13276952, R.drawable.settings_data, qf6.M0(2131745201, null), qf6.M0(2131745200, null), null));
-        arrayList.add(cha.i(7, -14899731, -15497247, R.drawable.settings_folders, qf6.M0(2131745194, null), qf6.M0(2131745193, null), null));
-        arrayList.add(cha.i(8, -13451058, -14836538, R.drawable.settings_devices, qf6.M0(2131745198, null), qf6.M0(2131745197, null), null));
-        arrayList.add(cha.i(9, -881871, -1940716, R.drawable.settings_power, qf6.M0(2131745186, null), qf6.M0(2131745185, null), null));
-        arrayList.add(cha.i(10, -3903756, -6335009, R.drawable.settings_language, qf6.M0(2131745191, null), qf6.j0(), null));
+        arrayList.add(cha.i(1, -14899731, -15431455, R.drawable.settings_account, qf6.M0(2131745206, null), qf6.M0(2131745205, null), null));
+        arrayList.add(cha.i(2, -1007845, -1996271, R.drawable.settings_chat, qf6.M0(2131745202, null), qf6.M0(2131745201, null), null));
+        arrayList.add(cha.i(3, -11154873, -14175180, R.drawable.settings_privacy, qf6.M0(2131745183, null), qf6.M0(2131745182, null), null));
+        arrayList.add(cha.i(5, -765355, -2148011, R.drawable.settings_sounds, qf6.M0(2131745187, null), qf6.M0(2131745186, null), null));
+        arrayList.add(cha.i(6, -11565578, -13276952, R.drawable.settings_data, qf6.M0(2131745200, null), qf6.M0(2131745199, null), null));
+        arrayList.add(cha.i(7, -14899731, -15497247, R.drawable.settings_folders, qf6.M0(2131745193, null), qf6.M0(2131745192, null), null));
+        arrayList.add(cha.i(8, -13451058, -14836538, R.drawable.settings_devices, qf6.M0(2131745197, null), qf6.M0(2131745196, null), null));
+        arrayList.add(cha.i(9, -881871, -1940716, R.drawable.settings_power, qf6.M0(2131745185, null), qf6.M0(2131745184, null), null));
+        arrayList.add(cha.i(10, -3903756, -6335009, R.drawable.settings_language, qf6.M0(2131745190, null), qf6.j0(), null));
         arrayList.add(cec.D(null));
         if (!z && getMessagesController().n4.w0.f) {
             c D2 = c.D(this.currentAccount);
             int i17 = wtb.I.o() ? R.drawable.settings_wallet_dark : R.drawable.settings_wallet;
-            String M02 = qf6.M0(2131742829, null);
+            String M02 = qf6.M0(2131742828, null);
             int i18 = qqb.W;
             CharSequence charSequence4 = M02;
             if (ConnectionsManager.getInstance(ygc.t0).getCurrentTime() - 1790679020 <= 2419200) {
@@ -311,11 +311,11 @@ public final class gha extends e implements as7, tr5, fn6, ta4 {
             arrayList.add(cec.D(null));
         }
         if (!getMessagesController().N3()) {
-            arrayList.add(cha.i(11, -4826625, -10388225, R.drawable.settings_premium, qf6.M0(2131743868, null), null, null));
+            arrayList.add(cha.i(11, -4826625, -10388225, R.drawable.settings_premium, qf6.M0(2131743867, null), null, null));
         }
         if (getMessagesController().j5()) {
             c3b v = c3b.v(this.currentAccount, false);
-            arrayList.add(cha.i(12, -1071598, -1608430, R.drawable.settings_stars, qf6.M0(2131743852, null), null, (!v.e || v.m().amount <= 0) ? "" : f5b.H0(v.m(), 0.85f, ' ')));
+            arrayList.add(cha.i(12, -1071598, -1608430, R.drawable.settings_stars, qf6.M0(2131743851, null), null, (!v.e || v.m().amount <= 0) ? "" : f5b.H0(v.m(), 0.85f, ' ')));
         }
         c3b v2 = c3b.v(this.currentAccount, true);
         TL_stars.StarsAmount m = v2.m();
@@ -323,31 +323,31 @@ public final class gha extends e implements as7, tr5, fn6, ta4 {
             arrayList.add(cha.i(13, -14965523, -15431455, R.drawable.filled_gram_earnings, qf6.M0(2131749278, null), null, f5b.H0(m, 0.85f, ' ')));
         }
         if (!getMessagesController().N3()) {
-            arrayList.add(cha.i(15, -765355, -2148011, R.drawable.settings_business, qf6.M0(2131743889, null), null, null));
+            arrayList.add(cha.i(15, -765355, -2148011, R.drawable.settings_business, qf6.M0(2131743888, null), null, null));
         }
         if (!getMessagesController().O3()) {
-            arrayList.add(cha.i(16, -816335, -1940716, R.drawable.settings_gift, qf6.M0(2131745352, null), null, null));
+            arrayList.add(cha.i(16, -816335, -1940716, R.drawable.settings_gift, qf6.M0(2131745351, null), null, null));
         }
         if (((cec) a10.g(1, arrayList)).a != 7) {
             arrayList.add(cec.D(null));
         }
-        arrayList.add(cec.v(qf6.M0(2131745192, null)));
+        arrayList.add(cec.v(qf6.M0(2131745191, null)));
         arrayList.add(cha.i(17, -1007845, -1996271, R.drawable.settings_ask, qf6.M0(2131753971, null), null, null));
-        arrayList.add(cha.i(18, -14965523, -15431455, R.drawable.settings_faq, qf6.M0(2131743879, null), null, null));
-        arrayList.add(cha.i(23, -3903756, -6335009, R.drawable.settings_features, qf6.M0(2131743876, null), null, null));
+        arrayList.add(cha.i(18, -14965523, -15431455, R.drawable.settings_faq, qf6.M0(2131743878, null), null, null));
+        arrayList.add(cha.i(23, -3903756, -6335009, R.drawable.settings_features, qf6.M0(2131743875, null), null, null));
         arrayList.add(cha.i(19, -11154873, -14175180, R.drawable.settings_policy, qf6.M0(2131746499, null), null, null));
         gn0 gn0Var = kod.a;
         gn0Var.a();
         if (gn0Var.d) {
             arrayList.add(cec.D(null));
-            arrayList.add(cec.v(qf6.M0(2131745196, null)));
-            arrayList.add(cha.i(24, -765355, -2148011, 0, qf6.M0(2131745697, null), null, null));
+            arrayList.add(cec.v(qf6.M0(2131745195, null)));
+            arrayList.add(cha.i(24, -765355, -2148011, 0, qf6.M0(2131745696, null), null, null));
             arrayList.add(cha.i(26, -11154873, -14175180, 0, qf6.M0(2131753904, null), null, null));
             arrayList.add(cha.i(27, -12743701, -13996071, 0, qf6.M0(2131749076, null), null, null));
         }
         if (e21.a) {
             arrayList.add(cec.D(null));
-            arrayList.add(cec.v(qf6.M0(2131745199, null)));
+            arrayList.add(cec.v(qf6.M0(2131745198, null)));
             arrayList.add(cha.i(20, -11154873, -14175180, 0, qf6.M0(2131751570, null), null, null));
             arrayList.add(cha.i(21, -11154873, -14175180, 0, qf6.M0(2131751571, null), null, null));
             arrayList.add(cha.i(22, -765355, -2148011, 0, qf6.M0(2131751607, null), null, null));
@@ -365,7 +365,7 @@ public final class gha extends e implements as7, tr5, fn6, ta4 {
         this.b = new x91((byte) 8, context, this);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
         this.g0 = true;
-        this.simpleActionBar.setTitle(qf6.M0(2131745208, null));
+        this.simpleActionBar.setTitle(qf6.M0(2131745207, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new bt8(this, (byte) 14));
         this.simpleActionBar.setBackground(null);
         hra C = this.simpleActionBar.C();
@@ -374,7 +374,7 @@ public final class gha extends e implements as7, tr5, fn6, ta4 {
         byte b = 22;
         a.E0 = new p20(this, b);
         this.d = a;
-        a.setSearchFieldHint(qf6.M0(2131745549, null));
+        a.setSearchFieldHint(qf6.M0(2131745548, null));
         ira a2 = C.a(1, R.drawable.ic_ab_other);
         this.e = a2;
         a2.setContentDescription(qf6.M0(2131754834, null));
@@ -777,7 +777,7 @@ public final class gha extends e implements as7, tr5, fn6, ta4 {
                 showDialog(rj.R(this, this.resourceProvider));
                 break;
             case 18:
-                l11.u(getParentActivity(), qf6.M0(2131743877, null));
+                l11.u(getParentActivity(), qf6.M0(2131743876, null));
                 break;
             case 19:
                 l11.u(getParentActivity(), qf6.M0(2131746497, null));
@@ -793,7 +793,7 @@ public final class gha extends e implements as7, tr5, fn6, ta4 {
                 break;
             case 23:
                 if (!ah7.s1(this.currentAccount).x2()) {
-                    l11.u(getParentActivity(), qf6.M0(2131743875, null));
+                    l11.u(getParentActivity(), qf6.M0(2131743874, null));
                     break;
                 } else {
                     i5.b(this.currentAccount);
@@ -910,7 +910,7 @@ public final class gha extends e implements as7, tr5, fn6, ta4 {
                 str = "universal " + Build.CPU_ABI + " " + Build.CPU_ABI2;
             }
             Locale locale = Locale.US;
-            str2 = qf6.a0(null, null, 2131743847, "v" + packageInfo.versionName + " (" + i2 + ")\n" + str);
+            str2 = qf6.a0(null, null, 2131743846, "v" + packageInfo.versionName + " (" + i2 + ")\n" + str);
         } catch (Exception e) {
             ve4.g(e, true);
         }

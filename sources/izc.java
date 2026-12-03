@@ -2,7 +2,7 @@
 
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class izc implements qic {
     public final /* synthetic */ byte a;
@@ -24,7 +24,7 @@ public final /* synthetic */ class izc implements qic {
             case 1:
                 String str = (String) obj;
                 if (str == null) {
-                    u31 I = c41.b0(nzcVar).I(R.raw.contact_check, qf6.M0(2131742823, null), qf6.M0(2131742821, null));
+                    u31 I = c41.b0(nzcVar).I(R.raw.contact_check, qf6.M0(2131742822, null), qf6.M0(2131742820, null));
                     I.j = 5000;
                     I.j();
                     nzcVar.a.g3.O(true);

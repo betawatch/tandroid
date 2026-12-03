@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dw2 implements cc9, lw7, nd {
     public final /* synthetic */ ContactsActivity a;
@@ -35,7 +35,7 @@ public final /* synthetic */ class dw2 implements cc9, lw7, nd {
         }
         boolean z = contactsActivity.J;
         if (!z && !contactsActivity.K && (view instanceof vgc)) {
-            contactsActivity.n0((vgc) view);
+            contactsActivity.m0((vgc) view);
             return true;
         }
         if (z || contactsActivity.K || !(view instanceof m09)) {
@@ -43,7 +43,7 @@ public final /* synthetic */ class dw2 implements cc9, lw7, nd {
         }
         m09 m09Var = (m09) view;
         if (m09Var.getUser() != null && m09Var.getUser().contact) {
-            contactsActivity.n0(m09Var);
+            contactsActivity.m0(m09Var);
         }
         return true;
     }
@@ -84,7 +84,7 @@ public final /* synthetic */ class dw2 implements cc9, lw7, nd {
             m31Var.setButton(s31Var);
             u31.g(contactsActivity, m31Var, 5000).j();
         }
-        contactsActivity.i0();
+        contactsActivity.h0();
     }
 
     @Override // lw7
@@ -94,8 +94,8 @@ public final /* synthetic */ class dw2 implements cc9, lw7, nd {
         ContactsActivity contactsActivity = this.a;
         contactsActivity.l0 = i;
         dh0.i(contactsActivity.d, I0.b, i, a.getCurrentActionBarHeight(), contactsActivity.i0);
-        contactsActivity.e0();
         contactsActivity.d0();
+        contactsActivity.c0();
         return d9d.b;
     }
 }

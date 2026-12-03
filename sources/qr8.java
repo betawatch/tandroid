@@ -12,7 +12,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class qr8 extends FrameLayout {
     public final int a;
@@ -39,7 +39,7 @@ public final class qr8 extends FrameLayout {
         String r = mhc.r(f);
         dg0 dg0Var = lb8Var.b;
         dg0Var.l(tx3.m(r, dg0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
-        lb8Var.b(qf6.M0(2131745710, null), false);
+        lb8Var.b(qf6.M0(2131745709, null), false);
         b91Var.addView(lb8Var, sye.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(activity);
         imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_close_white).mutate());

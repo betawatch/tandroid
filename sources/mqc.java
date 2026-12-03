@@ -7,7 +7,7 @@ import android.widget.LinearLayout;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.messenger.voip.VoIPServiceState;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class mqc extends LinearLayout {
     public final /* synthetic */ qqc a;
@@ -29,9 +29,9 @@ public final class mqc extends LinearLayout {
         StringBuilder sb = new StringBuilder(text);
         sb.append(", ");
         if (sharedState.getPrivateCall() == null || !sharedState.getPrivateCall().video) {
-            sb.append(qf6.M0(2131742936, null));
+            sb.append(qf6.M0(2131742935, null));
         } else {
-            sb.append(qf6.M0(2131742933, null));
+            sb.append(qf6.M0(2131742932, null));
         }
         long callDuration = sharedState.getCallDuration();
         if (callDuration > 0) {

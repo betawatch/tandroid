@@ -19,7 +19,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class eq6 extends e implements noa, xn4, as7 {
     public boolean E;
@@ -298,7 +298,7 @@ public final class eq6 extends e implements noa, xn4, as7 {
                                 byte b4 = 28;
                                 eq6Var2.R = new ie7(eq6Var2, arrayList, z9, b4);
                                 aa5 aa5Var = new aa5(eq6Var2, zArr2, arrayList, zArr, (byte) 22);
-                                (z9 ? c41.b0(eq6Var2).L(R.raw.contact_check, qf6.G(i2, "StorySavedTitle", new Object[0]), qf6.M0(2131744122, null), qf6.M0(2131743526, null), aa5Var).j() : c41.b0(eq6Var2).J(R.raw.chats_archived, qf6.G(i2, "StoryArchived", new Object[0]), qf6.M0(2131743526, null), 5000, false, aa5Var).j()).w = new y96(eq6Var2, zArr2, b4);
+                                (z9 ? c41.b0(eq6Var2).L(R.raw.contact_check, qf6.G(i2, "StorySavedTitle", new Object[0]), qf6.M0(2131744121, null), qf6.M0(2131743525, null), aa5Var).j() : c41.b0(eq6Var2).J(R.raw.chats_archived, qf6.G(i2, "StoryArchived", new Object[0]), qf6.M0(2131743525, null), 5000, false, aa5Var).j()).w = new y96(eq6Var2, zArr2, b4);
                                 break;
                             }
                             break;
@@ -441,7 +441,7 @@ public final class eq6 extends e implements noa, xn4, as7 {
                                 byte b4 = 28;
                                 eq6Var2.R = new ie7(eq6Var2, arrayList, z9, b4);
                                 aa5 aa5Var = new aa5(eq6Var2, zArr2, arrayList, zArr, (byte) 22);
-                                (z9 ? c41.b0(eq6Var2).L(R.raw.contact_check, qf6.G(i2, "StorySavedTitle", new Object[0]), qf6.M0(2131744122, null), qf6.M0(2131743526, null), aa5Var).j() : c41.b0(eq6Var2).J(R.raw.chats_archived, qf6.G(i2, "StoryArchived", new Object[0]), qf6.M0(2131743526, null), 5000, false, aa5Var).j()).w = new y96(eq6Var2, zArr2, b4);
+                                (z9 ? c41.b0(eq6Var2).L(R.raw.contact_check, qf6.G(i2, "StorySavedTitle", new Object[0]), qf6.M0(2131744121, null), qf6.M0(2131743525, null), aa5Var).j() : c41.b0(eq6Var2).J(R.raw.chats_archived, qf6.G(i2, "StoryArchived", new Object[0]), qf6.M0(2131743525, null), 5000, false, aa5Var).j()).w = new y96(eq6Var2, zArr2, b4);
                                 break;
                             }
                             break;
@@ -592,7 +592,7 @@ public final class eq6 extends e implements noa, xn4, as7 {
                                 byte b4 = 28;
                                 eq6Var2.R = new ie7(eq6Var2, arrayList, z9, b4);
                                 aa5 aa5Var = new aa5(eq6Var2, zArr2, arrayList, zArr, (byte) 22);
-                                (z9 ? c41.b0(eq6Var2).L(R.raw.contact_check, qf6.G(i2, "StorySavedTitle", new Object[0]), qf6.M0(2131744122, null), qf6.M0(2131743526, null), aa5Var).j() : c41.b0(eq6Var2).J(R.raw.chats_archived, qf6.G(i2, "StoryArchived", new Object[0]), qf6.M0(2131743526, null), 5000, false, aa5Var).j()).w = new y96(eq6Var2, zArr2, b4);
+                                (z9 ? c41.b0(eq6Var2).L(R.raw.contact_check, qf6.G(i2, "StorySavedTitle", new Object[0]), qf6.M0(2131744121, null), qf6.M0(2131743525, null), aa5Var).j() : c41.b0(eq6Var2).J(R.raw.chats_archived, qf6.G(i2, "StoryArchived", new Object[0]), qf6.M0(2131743525, null), 5000, false, aa5Var).j()).w = new y96(eq6Var2, zArr2, b4);
                                 break;
                             }
                             break;
@@ -737,7 +737,7 @@ public final class eq6 extends e implements noa, xn4, as7 {
                                 byte b4 = 28;
                                 eq6Var2.R = new ie7(eq6Var2, arrayList, z9, b4);
                                 aa5 aa5Var = new aa5(eq6Var2, zArr2, arrayList, zArr, (byte) 22);
-                                (z9 ? c41.b0(eq6Var2).L(R.raw.contact_check, qf6.G(i2, "StorySavedTitle", new Object[0]), qf6.M0(2131744122, null), qf6.M0(2131743526, null), aa5Var).j() : c41.b0(eq6Var2).J(R.raw.chats_archived, qf6.G(i2, "StoryArchived", new Object[0]), qf6.M0(2131743526, null), 5000, false, aa5Var).j()).w = new y96(eq6Var2, zArr2, b4);
+                                (z9 ? c41.b0(eq6Var2).L(R.raw.contact_check, qf6.G(i2, "StorySavedTitle", new Object[0]), qf6.M0(2131744121, null), qf6.M0(2131743525, null), aa5Var).j() : c41.b0(eq6Var2).J(R.raw.chats_archived, qf6.G(i2, "StoryArchived", new Object[0]), qf6.M0(2131743525, null), 5000, false, aa5Var).j()).w = new y96(eq6Var2, zArr2, b4);
                                 break;
                             }
                             break;
@@ -769,7 +769,7 @@ public final class eq6 extends e implements noa, xn4, as7 {
             frameLayout.setPadding(pl.M(16.0f), pl.M(8.0f), pl.M(16.0f), pl.M(8.0f));
             b61 b61Var = new b61(getResourceProvider(), context, true);
             this.O = b61Var;
-            b61Var.i(qf6.M0(2131745622, null), false, true);
+            b61Var.i(qf6.M0(2131745621, null), false, true);
             this.O.setShowZero(true);
             this.O.c(0, false);
             this.O.setEnabled(false);
@@ -908,7 +908,7 @@ public final class eq6 extends e implements noa, xn4, as7 {
                                 byte b42 = 28;
                                 eq6Var2.R = new ie7(eq6Var2, arrayList, z9, b42);
                                 aa5 aa5Var = new aa5(eq6Var2, zArr2, arrayList, zArr, (byte) 22);
-                                (z9 ? c41.b0(eq6Var2).L(R.raw.contact_check, qf6.G(i22, "StorySavedTitle", new Object[0]), qf6.M0(2131744122, null), qf6.M0(2131743526, null), aa5Var).j() : c41.b0(eq6Var2).J(R.raw.chats_archived, qf6.G(i22, "StoryArchived", new Object[0]), qf6.M0(2131743526, null), 5000, false, aa5Var).j()).w = new y96(eq6Var2, zArr2, b42);
+                                (z9 ? c41.b0(eq6Var2).L(R.raw.contact_check, qf6.G(i22, "StorySavedTitle", new Object[0]), qf6.M0(2131744121, null), qf6.M0(2131743525, null), aa5Var).j() : c41.b0(eq6Var2).J(R.raw.chats_archived, qf6.G(i22, "StoryArchived", new Object[0]), qf6.M0(2131743525, null), 5000, false, aa5Var).j()).w = new y96(eq6Var2, zArr2, b42);
                                 break;
                             }
                             break;
@@ -1021,7 +1021,7 @@ public final class eq6 extends e implements noa, xn4, as7 {
                         SparseArray sparseArray = this.w;
                         b61Var.i(qf6.G(sparseArray == null ? 0 : sparseArray.size(), "ArchiveStories", new Object[0]), z2, true);
                     } else {
-                        b61Var.i(qf6.M0(2131745622, null), z2, true);
+                        b61Var.i(qf6.M0(2131745621, null), z2, true);
                     }
                     this.V = closestTab;
                 }
@@ -1114,7 +1114,7 @@ public final class eq6 extends e implements noa, xn4, as7 {
                 } else if (vh3.D(j)) {
                     TLRPC.User X12 = getMessagesController().X1(Long.valueOf(j));
                     if (X12 != null) {
-                        str = X12.self ? qf6.M0(2131745614, null) : jx2.m(0, X12.first_name, X12.last_name);
+                        str = X12.self ? qf6.M0(2131745613, null) : jx2.m(0, X12.first_name, X12.last_name);
                     }
                     str = null;
                 } else {
@@ -1125,7 +1125,7 @@ public final class eq6 extends e implements noa, xn4, as7 {
                     str = null;
                 }
                 if (TextUtils.isEmpty(str)) {
-                    str = qf6.M0(2131745128, null);
+                    str = qf6.M0(2131745127, null);
                 }
             }
         }

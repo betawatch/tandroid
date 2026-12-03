@@ -32,7 +32,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class bb8 implements Runnable {
     public final /* synthetic */ byte a;
@@ -300,7 +300,7 @@ public final /* synthetic */ class bb8 implements Runnable {
                     c41.e0(tL_error2);
                     break;
                 } else if (!(tLObject3 instanceof TLRPC.TL_boolTrue)) {
-                    zzb.x(null, 2131743518, c41.b0(premiumPreviewFragment), null);
+                    zzb.x(null, 2131743517, c41.b0(premiumPreviewFragment), null);
                     break;
                 }
                 break;
@@ -580,7 +580,7 @@ public final /* synthetic */ class bb8 implements Runnable {
                         String str10 = str9;
                         if (starGift2 instanceof TL_stars.TL_starGiftUnique) {
                             TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift2;
-                            if (q0b.y1(i8, tL_starGiftUnique) || ((pi9Var.x || pi9Var.y) && gy7.n(tL_starGiftUnique))) {
+                            if (q0b.y1(i8, tL_starGiftUnique) || ((pi9Var.x || pi9Var.y) && gy7.o(tL_starGiftUnique))) {
                                 pi9Var.v++;
                             } else {
                                 arrayList7.add(tL_starGiftUnique);

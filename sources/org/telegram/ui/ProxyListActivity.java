@@ -17,7 +17,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class ProxyListActivity extends org.telegram.ui.ActionBar.e implements as7 {
     public int E;
@@ -91,7 +91,7 @@ public class ProxyListActivity extends org.telegram.ui.ActionBar.e implements as
         this.b.setOnItemClickListener(new vj4(this, (byte) 27));
         this.b.setOnItemLongClickListener(new n29(this));
         hra z = this.simpleActionBar.z();
-        z.b(1, R.drawable.msg_share, null, null, pl.M(54.0f), null).setContentDescription(qf6.M0(2131744487, null));
+        z.b(1, R.drawable.msg_share, null, null, pl.M(54.0f), null).setContentDescription(qf6.M0(2131744486, null));
         z.b(0, R.drawable.msg_delete, null, null, pl.M(54.0f), null).setContentDescription(qf6.M0(2131751555, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new o38(this, context, (byte) 1));
         return this.fragmentView;

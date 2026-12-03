@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class a73 extends y6a {
     public final /* synthetic */ s99 f2;
@@ -36,7 +36,7 @@ public final class a73 extends y6a {
                 fuVar.performHapticFeedback(3);
             } catch (Exception unused) {
             }
-            new c41(fuVar, null).r(document, pl.U2(qf6.M0(2131743500, null)), qf6.M0(2131746749, null), new ce2(this, (byte) 25)).j();
+            new c41(fuVar, null).r(document, pl.U2(qf6.M0(2131743499, null)), qf6.M0(2131746749, null), new ce2(this, (byte) 25)).j();
             return;
         }
         if (l == null && document == null) {

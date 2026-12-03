@@ -22,7 +22,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vz implements Runnable {
     public final /* synthetic */ byte a;
@@ -560,7 +560,7 @@ public final /* synthetic */ class vz implements Runnable {
                 String str2 = (String) this.f;
                 int i11 = this.c;
                 oxaVar.run();
-                gy7.v(tL_starGiftUnique, j10 != 0 ? qf6.a0(null, null, 2131749610, str2, vh3.r(i11, j10)) : qf6.a0(null, null, 2131749611, str2));
+                gy7.w(tL_starGiftUnique, j10 != 0 ? qf6.a0(null, null, 2131749610, str2, vh3.r(i11, j10)) : qf6.a0(null, null, 2131749611, str2));
                 return;
             case 10:
                 bxa bxaVar = (bxa) this.d;
@@ -569,7 +569,7 @@ public final /* synthetic */ class vz implements Runnable {
                 int i12 = this.c;
                 long j11 = this.b;
                 bxaVar.run();
-                gy7.v(tL_starGiftUnique2, qf6.a0(null, null, 2131749605, str3));
+                gy7.w(tL_starGiftUnique2, qf6.a0(null, null, 2131749605, str3));
                 String str4 = tL_starGiftUnique2.slug;
                 if (TextUtils.isEmpty(str4)) {
                     return;

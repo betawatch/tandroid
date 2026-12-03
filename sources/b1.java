@@ -26,7 +26,7 @@ import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class b1 extends mz0 implements as7 {
     public boolean A2;
@@ -1112,7 +1112,7 @@ public final class b1 extends mz0 implements as7 {
         b61 b61Var = this.y2;
         b61Var.setVisibility(i);
         String str2 = null;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131745353, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131745352, null));
         no2 no2Var = new no2(this.d2 ? R.drawable.filled_profile_edit_24 : R.drawable.send_plane_24, 0);
         no2Var.s = pl.M(1.0f);
         spannableStringBuilder.setSpan(no2Var, 0, spannableStringBuilder.length(), 33);

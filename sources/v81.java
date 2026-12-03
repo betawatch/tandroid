@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class v81 extends FrameLayout implements ptb, fp7 {
     public static final /* synthetic */ int H = 0;
@@ -54,7 +54,7 @@ public abstract class v81 extends FrameLayout implements ptb, fp7 {
         }
         t81VarArr[0] = new t81(qf6.M0(2131750753, null), 0, new l81(this));
         t81VarArr[1] = new t81(qf6.M0(2131748394, null), 1, new q81(this));
-        t81VarArr[2] = new t81(qf6.M0(2131745127, null), 2, new n81(this));
+        t81VarArr[2] = new t81(qf6.M0(2131745126, null), 2, new n81(this));
         t81VarArr[3] = new t81(qf6.M0(2131748062, null), 3, new s81(this));
         int i = 0;
         while (true) {

@@ -29,7 +29,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class y71 extends e implements as7 {
     public static volatile boolean i0 = false;
@@ -341,7 +341,7 @@ public final class y71 extends e implements as7 {
                 if (z2) {
                     arrayList2.size();
                     arrayList2.add(new u71(13, (String) null));
-                    String M0 = qf6.M0(2131744455, null);
+                    String M0 = qf6.M0(2131744454, null);
                     u71 u71Var = new u71(1);
                     u71Var.e = M0;
                     arrayList2.add(u71Var);
@@ -483,7 +483,7 @@ public final class y71 extends e implements as7 {
         this.simpleActionBar.setTitlesAlpha(0.0f);
         byte b = 0;
         this.simpleActionBar.setBackButtonDrawable(new ee0(false));
-        this.simpleActionBar.setTitle(qf6.M0(2131744457, null));
+        this.simpleActionBar.setTitle(qf6.M0(2131744456, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 14));
         this.simpleActionBar.z().b(1, 0, qf6.M0(2131752622, null), null, 0, null).getTextView().setTextColor(wtb.w0(null, wtb.Fi, false));
         byte b2 = 2;

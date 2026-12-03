@@ -39,7 +39,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class g30 extends ly0 implements as7, ls3 {
     public static g30 O2;
@@ -264,12 +264,12 @@ public final class g30 extends ly0 implements as7, ls3 {
         v7Var.setRoundRadiusDp(6.0f);
         v7Var.setDrawShadow(true);
         v7Var.setOnValueChange(new u10(this, b2));
-        a8VarArr[0] = r7Var.e(0, R.drawable.msg_speed_slow, qf6.M0(2131744907, null));
-        a8VarArr[1] = r7Var.e(1, R.drawable.msg_speed_normal, qf6.M0(2131744908, null));
-        a8VarArr[2] = r7Var.e(2, R.drawable.msg_speed_medium, qf6.M0(2131744909, null));
-        a8VarArr[3] = r7Var.e(3, R.drawable.msg_speed_fast, qf6.M0(2131744911, null));
-        a8VarArr[4] = r7Var.e(4, R.drawable.msg_speed_veryfast, qf6.M0(2131744905, null));
-        a8VarArr[5] = r7Var.e(5, R.drawable.msg_speed_superfast, qf6.M0(2131744906, null));
+        a8VarArr[0] = r7Var.e(0, R.drawable.msg_speed_slow, qf6.M0(2131744906, null));
+        a8VarArr[1] = r7Var.e(1, R.drawable.msg_speed_normal, qf6.M0(2131744907, null));
+        a8VarArr[2] = r7Var.e(2, R.drawable.msg_speed_medium, qf6.M0(2131744908, null));
+        a8VarArr[3] = r7Var.e(3, R.drawable.msg_speed_fast, qf6.M0(2131744910, null));
+        a8VarArr[4] = r7Var.e(4, R.drawable.msg_speed_veryfast, qf6.M0(2131744904, null));
+        a8VarArr[5] = r7Var.e(5, R.drawable.msg_speed_superfast, qf6.M0(2131744905, null));
         if (pl.p >= 3.0f) {
             r7Var.setPadding(0, 1, 0, 0);
         }
@@ -326,13 +326,13 @@ public final class g30 extends ly0 implements as7, ls3 {
                                 J.k();
                             }
                             J.l(R.drawable.msg_forward, qf6.M0(2131750539, null), new b20(g30Var, J, b4), !g30Var.o2);
-                            J.l(R.drawable.msg_shareout, qf6.M0(2131745172, null), new b20(g30Var, J, c == true ? 1 : 0), !g30Var.o2);
-                            J.l(R.drawable.msg_message, qf6.M0(2131745055, null), new b20(g30Var, J, (byte) 2), u87Var2.f1() > 0);
+                            J.l(R.drawable.msg_shareout, qf6.M0(2131745171, null), new b20(g30Var, J, c == true ? 1 : 0), !g30Var.o2);
+                            J.l(R.drawable.msg_message, qf6.M0(2131745054, null), new b20(g30Var, J, (byte) 2), u87Var2.f1() > 0);
                             if (g30Var.G1) {
                                 a8 a8Var = new a8(0, J.d, J.e, false, false);
                                 J.c(a8Var);
                                 g30Var.E1 = a8Var;
-                                a8Var.j(qf6.M0(2131743228, null), R.drawable.menu_video_chromecast, null);
+                                a8Var.j(qf6.M0(2131743227, null), R.drawable.menu_video_chromecast, null);
                                 g30Var.E1.setOnClickListener(new t(g30Var, J, (byte) 20));
                                 pl.D2(n20Var);
                                 g30Var.E1.addView(n20Var, 0, sye.c(-1.0f, -1));
@@ -350,9 +350,9 @@ public final class g30 extends ly0 implements as7, ls3 {
         this.R1 = r7Var2.e(3, R.drawable.player_new_repeatone, qf6.M0(2131745985, null));
         this.S1 = r7Var2.e(4, R.drawable.player_new_repeatall, qf6.M0(2131745988, null));
         r7Var2.a(-1).getLayoutParams().height = pl.M(4.0f);
-        this.T1 = r7Var2.e(2, R.drawable.player_new_shuffle, qf6.M0(2131745035, null));
+        this.T1 = r7Var2.e(2, R.drawable.player_new_shuffle, qf6.M0(2131745034, null));
         r7Var2.a(-1).getLayoutParams().height = pl.M(4.0f);
-        this.U1 = r7Var2.e(1, R.drawable.player_new_order, qf6.M0(2131745739, null));
+        this.U1 = r7Var2.e(1, R.drawable.player_new_order, qf6.M0(2131745738, null));
         r7Var2.setShowedFromBottom(true);
         r7Var2.setDelegate(new t10(this, b));
         int i6 = wtb.Nj;
@@ -448,13 +448,13 @@ public final class g30 extends ly0 implements as7, ls3 {
                                 J.k();
                             }
                             J.l(R.drawable.msg_forward, qf6.M0(2131750539, null), new b20(g30Var, J, b4), !g30Var.o2);
-                            J.l(R.drawable.msg_shareout, qf6.M0(2131745172, null), new b20(g30Var, J, c == true ? 1 : 0), !g30Var.o2);
-                            J.l(R.drawable.msg_message, qf6.M0(2131745055, null), new b20(g30Var, J, (byte) 2), u87Var2.f1() > 0);
+                            J.l(R.drawable.msg_shareout, qf6.M0(2131745171, null), new b20(g30Var, J, c == true ? 1 : 0), !g30Var.o2);
+                            J.l(R.drawable.msg_message, qf6.M0(2131745054, null), new b20(g30Var, J, (byte) 2), u87Var2.f1() > 0);
                             if (g30Var.G1) {
                                 a8 a8Var = new a8(0, J.d, J.e, false, false);
                                 J.c(a8Var);
                                 g30Var.E1 = a8Var;
-                                a8Var.j(qf6.M0(2131743228, null), R.drawable.menu_video_chromecast, null);
+                                a8Var.j(qf6.M0(2131743227, null), R.drawable.menu_video_chromecast, null);
                                 g30Var.E1.setOnClickListener(new t(g30Var, J, (byte) 20));
                                 pl.D2(n20Var);
                                 g30Var.E1.addView(n20Var, 0, sye.c(-1.0f, -1));
@@ -635,9 +635,9 @@ public final class g30 extends ly0 implements as7, ls3 {
         a.N();
         a.I = new p20(this, (byte) 0);
         this.a2 = a;
-        a.setContentDescription(qf6.M0(2131745549, null));
+        a.setContentDescription(qf6.M0(2131745548, null));
         EditTextBoldCursor searchField = a.getSearchField();
-        searchField.setHint(qf6.M0(2131745549, null));
+        searchField.setHint(qf6.M0(2131745548, null));
         int i9 = wtb.Fj;
         uub.X(searchField, i9, stbVar);
         uub.D(searchField, wtb.Jj, stbVar);
@@ -689,7 +689,7 @@ public final class g30 extends ly0 implements as7, ls3 {
                 if (Q1 == 2666000) {
                     v20Var4.setTitle(qf6.M0(2131754237, null));
                 } else {
-                    v20Var4.setTitle(qf6.M0(2131745614, null));
+                    v20Var4.setTitle(qf6.M0(2131745613, null));
                 }
             } else {
                 boolean D = vh3.D(B0);
@@ -1060,7 +1060,7 @@ public final class g30 extends ly0 implements as7, ls3 {
             } else {
                 intent.putExtra("android.intent.extra.STREAM", Uri.fromFile(file));
             }
-            this.v2.startActivityForResult(Intent.createChooser(intent, qf6.M0(2131745172, null)), 500);
+            this.v2.startActivityForResult(Intent.createChooser(intent, qf6.M0(2131745171, null)), 500);
         } catch (Exception e) {
             ve4.g(e, true);
         }
@@ -1125,7 +1125,7 @@ public final class g30 extends ly0 implements as7, ls3 {
         byte b2 = 3;
         if (D0()) {
             J.l(R.drawable.msg_forward, qf6.M0(2131750539, null), new c20(this, J, u87Var, b2), !this.o2);
-            J.l(R.drawable.msg_shareout, qf6.M0(2131745172, null), new c20(this, J, u87Var, (byte) 4), !this.o2);
+            J.l(R.drawable.msg_shareout, qf6.M0(2131745171, null), new c20(this, J, u87Var, (byte) 4), !this.o2);
             J.b(R.drawable.msg_delete, qf6.M0(2131751555, null), new c20(this, u87Var, J, r1), true);
         } else {
             J.l(R.drawable.msg_stories_save, qf6.M0(2131753901, null), new a20(J, y0(J, u87Var), b), !this.o2);
@@ -1134,8 +1134,8 @@ public final class g30 extends ly0 implements as7, ls3 {
             }
             J.k();
             J.l(R.drawable.msg_forward, qf6.M0(2131750539, null), new c20(this, J, u87Var, (byte) 6), !this.o2);
-            J.l(R.drawable.msg_share, qf6.M0(2131745172, null), new c20(this, J, u87Var, (byte) 7), !this.o2);
-            J.l(R.drawable.msg_view_file, qf6.M0(2131745055, null), new x10(this, u87Var, b), u87Var.f1() > 0);
+            J.l(R.drawable.msg_share, qf6.M0(2131745171, null), new c20(this, J, u87Var, (byte) 7), !this.o2);
+            J.l(R.drawable.msg_view_file, qf6.M0(2131745054, null), new x10(this, u87Var, b), u87Var.f1() > 0);
         }
         J.Y(qf6.a0 ? (byte) 3 : (byte) 5);
         J.c0();
@@ -1496,9 +1496,9 @@ public final class g30 extends ly0 implements as7, ls3 {
         if (i != 0) {
             r7Var.setContentDescription(qf6.M0(2131754782, null));
         } else if (mka.I0) {
-            r7Var.setContentDescription(qf6.M0(2131745035, null));
+            r7Var.setContentDescription(qf6.M0(2131745034, null));
         } else {
-            r7Var.setContentDescription(qf6.M0(2131745739, null));
+            r7Var.setContentDescription(qf6.M0(2131745738, null));
         }
     }
 

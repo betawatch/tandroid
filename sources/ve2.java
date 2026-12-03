@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ve2 extends e implements as7 {
     public s79 E;
@@ -119,7 +119,7 @@ public final class ve2 extends e implements as7 {
         s79Var.c(qf6.M0(2131754276, null), false, true);
         s79 s79Var2 = new s79(context, null);
         this.y = s79Var2;
-        s79Var2.c(qf6.M0(2131745005, null), false, true);
+        s79Var2.c(qf6.M0(2131745004, null), false, true);
         s79 s79Var3 = new s79(context, null);
         this.E = s79Var3;
         s79Var3.c(qf6.M0(2131747893, null), false, false);

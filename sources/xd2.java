@@ -3,7 +3,7 @@
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xd2 implements qic {
     public final /* synthetic */ byte a = 0;
@@ -60,7 +60,7 @@ public final /* synthetic */ class xd2 implements qic {
                 String str = (String) obj3;
                 pxa pxaVar = (pxa) obj2;
                 if (!((Boolean) obj).booleanValue()) {
-                    gy7.v(tL_starGiftUnique, qf6.a0(null, null, 2131749573, str));
+                    gy7.w(tL_starGiftUnique, qf6.a0(null, null, 2131749573, str));
                     break;
                 } else {
                     pxaVar.run();
@@ -84,11 +84,11 @@ public final /* synthetic */ class xd2 implements qic {
                             D.A = i2 + 1;
                             pl.f3(l55Var, jArr[i2]);
                         }
-                        gy7.v(tL_starGiftUnique, qf6.a0(null, null, 2131749617, str));
+                        gy7.w(tL_starGiftUnique, qf6.a0(null, null, 2131749617, str));
                         break;
                     } else {
                         c3b.v(i, false).M(j3);
-                        gy7.v(tL_starGiftUnique, qf6.a0(null, null, 2131749616, str, vh3.r(i, j3)));
+                        gy7.w(tL_starGiftUnique, qf6.a0(null, null, 2131749616, str, vh3.r(i, j3)));
                         break;
                     }
                 }

@@ -10,7 +10,7 @@ import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r implements ric {
     public final /* synthetic */ byte a;
@@ -191,7 +191,7 @@ public final /* synthetic */ class r implements ric {
                         cy0Var.performHapticFeedback(3);
                     } catch (Exception unused) {
                     }
-                    new c41(cy0Var, qo5Var).Q(R.raw.star_premium_2, 36, pl.P2(qf6.M0(2131744273, null), -1, 2, new f18(c28Var, c2 == true ? 1 : 0), null)).k(true);
+                    new c41(cy0Var, qo5Var).Q(R.raw.star_premium_2, 36, pl.P2(qf6.M0(2131744272, null), -1, 2, new f18(c28Var, c2 == true ? 1 : 0), null)).k(true);
                     return Boolean.FALSE;
                 }
                 int i = 0;
@@ -201,7 +201,7 @@ public final /* synthetic */ class r implements ric {
                     }
                 }
                 if (i >= 3) {
-                    new c41(cy0Var, qo5Var).I(R.raw.linkbroken, qf6.M0(2131744276, null), qf6.G(3, "StoryLinkLimitMessage", new Object[0])).k(true);
+                    new c41(cy0Var, qo5Var).I(R.raw.linkbroken, qf6.M0(2131744275, null), qf6.G(3, "StoryLinkLimitMessage", new Object[0])).k(true);
                     return Boolean.FALSE;
                 }
                 zArr[0] = false;

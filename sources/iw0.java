@@ -23,7 +23,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class iw0 extends WebChromeClient {
     public qd a;
@@ -146,7 +146,7 @@ public final class iw0 extends WebChromeClient {
         boolean z = this.c;
         String r = z ? mhc.r(lw0Var.R.V) : pl.K0(lw0Var.getUrl(), false);
         pw0 pw0Var2 = lw0Var.R;
-        qd W = rj.W(pw0Var2.a0, pw0Var2.e, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, R.raw.permission_request_location, qf6.a0(null, null, z ? 2131752876 : 2131742448, r), qf6.a0(null, null, z ? 2131752875 : 2131742447, r), new cw0(this, callback, str, b));
+        qd W = rj.W(pw0Var2.a0, pw0Var2.e, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, R.raw.permission_request_location, qf6.a0(null, null, z ? 2131752876 : 2131742447, r), qf6.a0(null, null, z ? 2131752875 : 2131742446, r), new cw0(this, callback, str, b));
         this.a = W;
         W.show();
     }
@@ -156,7 +156,7 @@ public final class iw0 extends WebChromeClient {
         boolean[] zArr = {false};
         pw0 pw0Var = this.e.R;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pw0Var == null ? null : pw0Var.e, this.b);
-        String k = this.c ? vh3.k(ygc.t0, this.d) : qf6.a0(null, null, 2131742444, str);
+        String k = this.c ? vh3.k(ygc.t0, this.d) : qf6.a0(null, null, 2131742443, str);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = k;
         qdVar.U = str2;
@@ -173,7 +173,7 @@ public final class iw0 extends WebChromeClient {
         boolean[] zArr = {false};
         pw0 pw0Var = this.e.R;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pw0Var == null ? null : pw0Var.e, this.b);
-        String k = this.c ? vh3.k(ygc.t0, this.d) : qf6.a0(null, null, 2131742444, str);
+        String k = this.c ? vh3.k(ygc.t0, this.d) : qf6.a0(null, null, 2131742443, str);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = k;
         qdVar.U = str2;
@@ -192,7 +192,7 @@ public final class iw0 extends WebChromeClient {
         boolean[] zArr = {false};
         Context context = this.b;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
-        String k = this.c ? vh3.k(ygc.t0, this.d) : qf6.a0(null, null, 2131742444, str);
+        String k = this.c ? vh3.k(ygc.t0, this.d) : qf6.a0(null, null, 2131742443, str);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = k;
         qdVar.U = str2;
@@ -247,7 +247,7 @@ public final class iw0 extends WebChromeClient {
                 if ("android.webkit.resource.AUDIO_CAPTURE".equals(resources[0]) || "android.webkit.resource.VIDEO_CAPTURE".equals(resources[0])) {
                     if ("android.webkit.resource.AUDIO_CAPTURE".equals(resources[1]) || "android.webkit.resource.VIDEO_CAPTURE".equals(resources[1])) {
                         pw0 pw0Var = lw0Var.R;
-                        qd W = rj.W(pw0Var.a0, pw0Var.e, new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"}, R.raw.permission_request_camera, qf6.a0(null, null, z ? 2131752881 : 2131742452, r), qf6.a0(null, null, z ? 2131752880 : 2131742451, r), new bw0(this, permissionRequest, resources, b));
+                        qd W = rj.W(pw0Var.a0, pw0Var.e, new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"}, R.raw.permission_request_camera, qf6.a0(null, null, z ? 2131752881 : 2131742451, r), qf6.a0(null, null, z ? 2131752880 : 2131742450, r), new bw0(this, permissionRequest, resources, b));
                         this.a = W;
                         W.show();
                         return;
@@ -271,14 +271,14 @@ public final class iw0 extends WebChromeClient {
         str.getClass();
         if (str.equals("android.webkit.resource.VIDEO_CAPTURE")) {
             pw0 pw0Var3 = lw0Var.R;
-            qd W2 = rj.W(pw0Var3.a0, pw0Var3.e, new String[]{"android.permission.CAMERA"}, R.raw.permission_request_camera, qf6.a0(null, null, z ? 2131752879 : 2131742450, r), qf6.a0(null, null, z ? 2131752878 : 2131742449, r), new aw0(this, permissionRequest, str, b2));
+            qd W2 = rj.W(pw0Var3.a0, pw0Var3.e, new String[]{"android.permission.CAMERA"}, R.raw.permission_request_camera, qf6.a0(null, null, z ? 2131752879 : 2131742449, r), qf6.a0(null, null, z ? 2131752878 : 2131742448, r), new aw0(this, permissionRequest, str, b2));
             this.a = W2;
             W2.show();
             return;
         }
         if (str.equals("android.webkit.resource.AUDIO_CAPTURE")) {
             pw0 pw0Var4 = lw0Var.R;
-            qd W3 = rj.W(pw0Var4.a0, pw0Var4.e, new String[]{"android.permission.RECORD_AUDIO"}, R.raw.permission_request_microphone, qf6.a0(null, null, z ? 2131752874 : 2131742446, r), qf6.a0(null, null, z ? 2131752873 : 2131742445, r), new aw0(this, permissionRequest, str, b));
+            qd W3 = rj.W(pw0Var4.a0, pw0Var4.e, new String[]{"android.permission.RECORD_AUDIO"}, R.raw.permission_request_microphone, qf6.a0(null, null, z ? 2131752874 : 2131742445, r), qf6.a0(null, null, z ? 2131752873 : 2131742444, r), new aw0(this, permissionRequest, str, b));
             this.a = W3;
             W3.show();
         }

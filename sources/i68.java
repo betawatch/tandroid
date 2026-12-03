@@ -16,7 +16,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public abstract class i68 {
     public static void a(final int i, final ric ricVar, final mv0 mv0Var, final TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, final h68 h68Var, final lic licVar, final boolean z, final boolean z2, final g54 g54Var) {
@@ -154,7 +154,7 @@ public abstract class i68 {
                                     uub.X(textView, i5, null);
                                     textView.setTextSize(1, 16.0f);
                                     textView.setGravity((qf6.a0 ? 5 : 3) | 48);
-                                    textView.setText(pl.U2(qf6.M0(2131742406, null)));
+                                    textView.setText(pl.U2(qf6.M0(2131742405, null)));
                                     linearLayout.addView(textView, sye.o(-1, -2));
                                     LinearLayout linearLayout2 = new LinearLayout(activity3);
                                     linearLayout2.setOrientation(0);

@@ -3,7 +3,7 @@
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vo0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final /* synthetic */ class vo0 implements Runnable {
         long j = this.c;
         switch (b) {
             case 0:
-                c41.b0(cw1Var).I(R.raw.stars_topup, qf6.M0(2131744733, null), pl.U2(qf6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
+                c41.b0(cw1Var).I(R.raw.stars_topup, qf6.M0(2131744732, null), pl.U2(qf6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
                 break;
             case 1:
                 cw1Var.getMessagesController().e3(0, j, true);

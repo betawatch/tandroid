@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yd2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -397,7 +397,7 @@ public final /* synthetic */ class yd2 implements Runnable {
                 String str5 = (String) obj;
                 String str6 = tL_starGiftUnique.slug;
                 int i9 = this.b;
-                gy7.o(i9, str6, true);
+                gy7.p(i9, str6, true);
                 String str7 = tL_starGiftUnique.slug;
                 long j8 = j2 != 0 ? j2 : j;
                 es7 f = es7.f(i9);
@@ -406,7 +406,7 @@ public final /* synthetic */ class yd2 implements Runnable {
                 f.a(cy7Var, 1);
                 pl.f3(yx7Var, 600000L);
                 oxaVar.run();
-                gy7.v(tL_starGiftUnique, qf6.a0(null, null, 2131749373, str5));
+                gy7.w(tL_starGiftUnique, qf6.a0(null, null, 2131749373, str5));
                 return;
             default:
                 Context context2 = (Context) obj3;

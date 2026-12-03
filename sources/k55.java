@@ -13,7 +13,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class k55 {
     public static final boolean[] a = new boolean[4];
@@ -119,7 +119,7 @@ public abstract class k55 {
             return true;
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) qf6.M0(2131742406, null));
+        spannableStringBuilder.append((CharSequence) qf6.M0(2131742405, null));
         spannableStringBuilder.append((CharSequence) "\n\n• ").append((CharSequence) pl.U2(qf6.M0(2131751257, null)));
         spannableStringBuilder.append((CharSequence) "\n• ").append((CharSequence) pl.U2(qf6.M0(2131751256, null)));
         spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) qf6.M0(2131751255, null));

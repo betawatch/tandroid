@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class s34 extends lc9 {
     public boolean E;
@@ -214,10 +214,10 @@ public final class s34 extends lc9 {
                 i3 = 2;
             }
             if (i == arrayList2.size() + i3) {
-                o9bVar.a(0, qf6.M0(2131744516, null));
+                o9bVar.a(0, qf6.M0(2131744515, null));
                 return;
             } else {
-                o9bVar.a(0, qf6.M0(2131744515, null));
+                o9bVar.a(0, qf6.M0(2131744514, null));
                 return;
             }
         }

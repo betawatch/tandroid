@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ll3 extends psa {
     public final Paint q0;
@@ -69,7 +69,7 @@ public final class ll3 extends psa {
         stb stbVar3;
         if (Build.VERSION.SDK_INT >= 29 && mka.f()) {
             sl3 sl3Var = this.y0;
-            if (sl3Var.r4 != null) {
+            if (sl3Var.s4 != null) {
                 i = ((e) sl3Var).currentAccount;
                 stbVar = ((e) sl3Var).resourceProvider;
                 if (h0e.d(i, stbVar)) {
@@ -79,7 +79,7 @@ public final class ll3 extends psa {
                     }
                     canvas.save();
                     canvas.translate(0.0f, -f);
-                    sl3Var.r4.e(rect.left, rect.top + f, rect.right, rect.bottom + f, canvas);
+                    sl3Var.s4.e(rect.left, rect.top + f, rect.right, rect.bottom + f, canvas);
                     canvas.restore();
                     int alpha = paint.getAlpha();
                     paint.setAlpha(i2);
@@ -994,7 +994,7 @@ public final class ll3 extends psa {
                                         animatorSet2.playTogether(ObjectAnimator.ofFloat(sl3Var.f0[0], (Property<rl3, Float>) property, r9.getMeasuredWidth()), ObjectAnimator.ofFloat(sl3Var.f0[1], (Property<rl3, Float>) property, 0.0f));
                                     }
                                 }
-                                sl3Var.i3.setInterpolator(sl3.G4);
+                                sl3Var.i3.setInterpolator(sl3.H4);
                                 int measuredWidth2 = getMeasuredWidth();
                                 float f4 = measuredWidth2 / 2;
                                 float J = (pl.J(Math.min(1.0f, (measuredWidth * 1.0f) / measuredWidth2)) * f4) + f4;

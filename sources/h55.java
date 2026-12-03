@@ -13,7 +13,7 @@ import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.PrivacySettingsActivity;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class h55 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -196,11 +196,11 @@ public final /* synthetic */ class h55 implements RequestDelegate {
                                                         b2 = b11;
                                                         if (str != null) {
                                                             strArr = new String[2];
-                                                            strArr[b2] = qf6.M0(2131745181, null);
+                                                            strArr[b2] = qf6.M0(2131745180, null);
                                                             strArr[1] = str;
                                                         } else {
                                                             strArr = new String[1];
-                                                            strArr[b2] = qf6.M0(2131745181, null);
+                                                            strArr[b2] = qf6.M0(2131745180, null);
                                                         }
                                                         arrayList3.add(new ng7(charSequence, strArr, C));
                                                         i++;

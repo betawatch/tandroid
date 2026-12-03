@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class q22 extends lc9 {
     public int E;
@@ -352,7 +352,7 @@ public final class q22 extends lc9 {
         Context context = this.c;
         if (i != i7) {
             if (i == this.r) {
-                n22Var.a(17, qf6.M0(2131742829, null), e35.P);
+                n22Var.a(17, qf6.M0(2131742828, null), e35.P);
                 n22Var.setTag(17);
             } else if (i == this.n) {
                 n22Var.a(4, qf6.M0(2131752197, null), e35.y);
@@ -374,7 +374,7 @@ public final class q22 extends lc9 {
                         n22Var.a(11, qf6.M0(2131753927, null), e35.M);
                         n22Var.setTag(11);
                     } else if (i == this.x) {
-                        n22Var.a(12, qf6.M0(2131743746, null), e35.w);
+                        n22Var.a(12, qf6.M0(2131743745, null), e35.w);
                         n22Var.setTag(12);
                     } else if (i == this.G) {
                         n22Var.a(13, qf6.M0(2131752166, null), e35.G);

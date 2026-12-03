@@ -27,7 +27,7 @@ import org.telegram.ui.Components.Switch;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class sh2 extends e implements as7 {
     public int A0;
@@ -951,16 +951,16 @@ public final class sh2 extends e implements as7 {
             if (i2 == 3) {
                 iraVar.setSearchFieldHint(qf6.M0(2131752265, "ChannelSearchException"));
             } else {
-                iraVar.setSearchFieldHint(qf6.M0(2131745549, "Search"));
+                iraVar.setSearchFieldHint(qf6.M0(2131745548, "Search"));
             }
             if (!oe2.T(this.n) && !this.n.creator) {
                 this.f.setVisibility(8);
             }
             if (i2 == 3) {
-                this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+                this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
             }
         } else if (i2 == 1 && oe2.V(this.n) && oe2.N(this.n)) {
-            this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+            this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         }
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
@@ -984,7 +984,7 @@ public final class sh2 extends e implements as7 {
         t8b t8bVar = new t8b(context, frameLayout2, 1, null);
         this.b = t8bVar;
         t8bVar.d.setText(qf6.M0(2131747885, null));
-        this.b.e.setText(qf6.M0(2131745520, null));
+        this.b.e.setText(qf6.M0(2131745519, null));
         this.b.setVisibility(8);
         this.b.setAnimateLayoutChange(true);
         this.b.e(true, false);
@@ -1112,7 +1112,7 @@ public final class sh2 extends e implements as7 {
             }
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = qf6.M0(2131743365, "UserRestrictionsApplyChanges");
+                String M0 = qf6.M0(2131743364, "UserRestrictionsApplyChanges");
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
                 if (this.s) {
@@ -1375,7 +1375,7 @@ public final class sh2 extends e implements as7 {
                                 str4 = null;
                             } else {
                                 str4 = null;
-                                i4 = 2131745260;
+                                i4 = 2131745259;
                             }
                             K2.l(R.drawable.msg_admins, qf6.M0(i4, str4), new ce2(teVar, (byte) 3), z13);
                             K2.l(R.drawable.msg_permissions, qf6.M0(2131752513, "ChangePermissions"), new ep1(this, tLObject, X1, teVar, (byte) 10), z14);
@@ -1797,7 +1797,7 @@ public final class sh2 extends e implements as7 {
                                                                     i5 = 0;
                                                                 }
                                                                 checkBox.setIcon(i5);
-                                                                zt2.v("UnknownError", 2131743518, c41.b0(sh2Var4), R.raw.error, 36);
+                                                                zt2.v("UnknownError", 2131743517, c41.b0(sh2Var4), R.raw.error, 36);
                                                                 break;
                                                             }
                                                             break;
@@ -1810,7 +1810,7 @@ public final class sh2 extends e implements as7 {
                                                                     i5 = 0;
                                                                 }
                                                                 checkBox2.setIcon(i5);
-                                                                zt2.v("UnknownError", 2131743518, c41.b0(sh2Var4), R.raw.error, 36);
+                                                                zt2.v("UnknownError", 2131743517, c41.b0(sh2Var4), R.raw.error, 36);
                                                                 break;
                                                             }
                                                             break;
@@ -1850,7 +1850,7 @@ public final class sh2 extends e implements as7 {
                                                                     i5 = 0;
                                                                 }
                                                                 checkBox.setIcon(i5);
-                                                                zt2.v("UnknownError", 2131743518, c41.b0(sh2Var4), R.raw.error, 36);
+                                                                zt2.v("UnknownError", 2131743517, c41.b0(sh2Var4), R.raw.error, 36);
                                                                 break;
                                                             }
                                                             break;
@@ -1863,7 +1863,7 @@ public final class sh2 extends e implements as7 {
                                                                     i5 = 0;
                                                                 }
                                                                 checkBox2.setIcon(i5);
-                                                                zt2.v("UnknownError", 2131743518, c41.b0(sh2Var4), R.raw.error, 36);
+                                                                zt2.v("UnknownError", 2131743517, c41.b0(sh2Var4), R.raw.error, 36);
                                                                 break;
                                                             }
                                                             break;
@@ -1945,7 +1945,7 @@ public final class sh2 extends e implements as7 {
                                                                     i5 = 0;
                                                                 }
                                                                 checkBox2.setIcon(i5);
-                                                                zt2.v("UnknownError", 2131743518, c41.b0(sh2Var4), R.raw.error, 36);
+                                                                zt2.v("UnknownError", 2131743517, c41.b0(sh2Var4), R.raw.error, 36);
                                                                 break;
                                                             }
                                                             break;
@@ -1958,7 +1958,7 @@ public final class sh2 extends e implements as7 {
                                                                     i5 = 0;
                                                                 }
                                                                 checkBox22.setIcon(i5);
-                                                                zt2.v("UnknownError", 2131743518, c41.b0(sh2Var4), R.raw.error, 36);
+                                                                zt2.v("UnknownError", 2131743517, c41.b0(sh2Var4), R.raw.error, 36);
                                                                 break;
                                                             }
                                                             break;
@@ -1998,7 +1998,7 @@ public final class sh2 extends e implements as7 {
                                                                     i5 = 0;
                                                                 }
                                                                 checkBox2.setIcon(i5);
-                                                                zt2.v("UnknownError", 2131743518, c41.b0(sh2Var4), R.raw.error, 36);
+                                                                zt2.v("UnknownError", 2131743517, c41.b0(sh2Var4), R.raw.error, 36);
                                                                 break;
                                                             }
                                                             break;
@@ -2011,7 +2011,7 @@ public final class sh2 extends e implements as7 {
                                                                     i5 = 0;
                                                                 }
                                                                 checkBox22.setIcon(i5);
-                                                                zt2.v("UnknownError", 2131743518, c41.b0(sh2Var4), R.raw.error, 36);
+                                                                zt2.v("UnknownError", 2131743517, c41.b0(sh2Var4), R.raw.error, 36);
                                                                 break;
                                                             }
                                                             break;

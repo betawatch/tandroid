@@ -5,7 +5,7 @@ import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public class VideoEncodingService extends Service implements as7 {
     public static VideoEncodingService e;
@@ -36,11 +36,11 @@ public class VideoEncodingService extends Service implements as7 {
                 rs7Var.k(qf6.M0(2131751725, null));
                 this.a.d(qf6.M0(2131751725, null));
             } else if (z) {
-                rs7Var.k(qf6.M0(2131745292, null));
-                this.a.d(qf6.M0(2131745292, null));
+                rs7Var.k(qf6.M0(2131745291, null));
+                this.a.d(qf6.M0(2131745291, null));
             } else {
-                rs7Var.k(qf6.M0(2131745289, null));
-                this.a.d(qf6.M0(2131745289, null));
+                rs7Var.k(qf6.M0(2131745288, null));
+                this.a.d(qf6.M0(2131745288, null));
             }
             rs7 rs7Var2 = this.a;
             rs7Var2.n = (byte) 100;

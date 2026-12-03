@@ -21,7 +21,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class vj6 extends vsa {
     public boolean E;
@@ -116,7 +116,7 @@ public final class vj6 extends vsa {
                 textView.setTypeface(pl.o());
                 textView.setLineSpacing(pl.M(2.0f), 1.0f);
                 textView.setGravity(49);
-                textView.setText(qf6.M0(z2 ? 2131745663 : 2131745671, null));
+                textView.setText(qf6.M0(z2 ? 2131745662 : 2131745670, null));
                 addView(textView, sye.t(-2, -2, 1, 8, !z ? 25 : 0, 8, 0));
                 TextView textView2 = new TextView(context);
                 this.r = textView2;
@@ -126,7 +126,7 @@ public final class vj6 extends vsa {
                 addView(textView2, sye.t(-2, -2, 1, 8, 5, 8, 16));
                 iz7 iz7Var = new iz7(context, null);
                 this.b = iz7Var;
-                iz7Var.setText(qf6.M0(z2 ? 2131745670 : 2131745678, null));
+                iz7Var.setText(qf6.M0(z2 ? 2131745669 : 2131745677, null));
                 l7 l7Var = new l7((byte) 4, context, this);
                 this.c = l7Var;
                 l7Var.setSingleLine();
@@ -137,7 +137,7 @@ public final class vj6 extends vsa {
                 l7Var.setTextSize(1, 18.0f);
                 l7Var.setMaxLines(1);
                 l7Var.setBackground(null);
-                l7Var.setHint(qf6.M0(z2 ? 2131745666 : 2131745674, null));
+                l7Var.setHint(qf6.M0(z2 ? 2131745665 : 2131745673, null));
                 l7Var.addTextChangedListener(new oi(this));
                 l7Var.setEllipsizeByGradient(true);
                 l7Var.setInputType(1);
@@ -259,7 +259,7 @@ public final class vj6 extends vsa {
                                             if (i6 == 4 || i6 == 11) {
                                                 uk6Var.setText(qf6.M0(2131752570, null));
                                             } else {
-                                                uk6Var.setText(qf6.M0(2131745290, null));
+                                                uk6Var.setText(qf6.M0(2131745289, null));
                                             }
                                             final Bundle bundle3 = new Bundle();
                                             bundle3.putString("phone", vj6Var.K);
@@ -404,7 +404,7 @@ public final class vj6 extends vsa {
                                             if (i6 == 4 || i6 == 11) {
                                                 uk6Var.setText(qf6.M0(2131752570, null));
                                             } else {
-                                                uk6Var.setText(qf6.M0(2131745290, null));
+                                                uk6Var.setText(qf6.M0(2131745289, null));
                                             }
                                             final Bundle bundle3 = new Bundle();
                                             bundle3.putString("phone", vj6Var.K);
@@ -445,7 +445,7 @@ public final class vj6 extends vsa {
                 this.e = textView4;
                 textView4.setPivotX(0.0f);
                 textView4.setPivotY(0.0f);
-                textView4.setText(qf6.M0(z2 ? 2131745667 : 2131745675, null));
+                textView4.setText(qf6.M0(z2 ? 2131745666 : 2131745674, null));
                 uub.X(textView4, wtb.p7, tl6Var.getResourceProvider());
                 textView4.setTextSize(1, 13.0f);
                 frameLayout.addView(textView4, sye.d(-1, -2.0f, es7.D1, 16.0f, 8.0f, 16.0f, 8.0f));
@@ -457,7 +457,7 @@ public final class vj6 extends vsa {
                 this.f = textView5;
                 textView5.setPivotX(0.0f);
                 textView5.setPivotY(0.0f);
-                textView5.setText(qf6.M0(z2 ? 2131745665 : 2131745673, null));
+                textView5.setText(qf6.M0(z2 ? 2131745664 : 2131745672, null));
                 uub.X(textView5, wtb.y6, tl6Var.getResourceProvider());
                 textView5.setTextSize(1, 13.0f);
                 frameLayout.addView(textView5, sye.d(-1, -2.0f, es7.D1, 16.0f, 8.0f, 16.0f, 8.0f));
@@ -561,7 +561,7 @@ public final class vj6 extends vsa {
                                             if (i6 == 4 || i6 == 11) {
                                                 uk6Var2.setText(qf6.M0(2131752570, null));
                                             } else {
-                                                uk6Var2.setText(qf6.M0(2131745290, null));
+                                                uk6Var2.setText(qf6.M0(2131745289, null));
                                             }
                                             final Bundle bundle3 = new Bundle();
                                             bundle3.putString("phone", vj6Var.K);
@@ -611,7 +611,7 @@ public final class vj6 extends vsa {
         textView6.setTypeface(pl.o());
         textView6.setLineSpacing(pl.M(2.0f), 1.0f);
         textView6.setGravity(49);
-        textView6.setText(qf6.M0(z2 ? 2131745663 : 2131745671, null));
+        textView6.setText(qf6.M0(z2 ? 2131745662 : 2131745670, null));
         addView(textView6, sye.t(-2, -2, 1, 8, !z ? 25 : 0, 8, 0));
         TextView textView22 = new TextView(context);
         this.r = textView22;
@@ -621,7 +621,7 @@ public final class vj6 extends vsa {
         addView(textView22, sye.t(-2, -2, 1, 8, 5, 8, 16));
         iz7 iz7Var2 = new iz7(context, null);
         this.b = iz7Var2;
-        iz7Var2.setText(qf6.M0(z2 ? 2131745670 : 2131745678, null));
+        iz7Var2.setText(qf6.M0(z2 ? 2131745669 : 2131745677, null));
         l7 l7Var2 = new l7((byte) 4, context, this);
         this.c = l7Var2;
         l7Var2.setSingleLine();
@@ -632,7 +632,7 @@ public final class vj6 extends vsa {
         l7Var2.setTextSize(1, 18.0f);
         l7Var2.setMaxLines(1);
         l7Var2.setBackground(null);
-        l7Var2.setHint(qf6.M0(z2 ? 2131745666 : 2131745674, null));
+        l7Var2.setHint(qf6.M0(z2 ? 2131745665 : 2131745673, null));
         l7Var2.addTextChangedListener(new oi(this));
         l7Var2.setEllipsizeByGradient(true);
         l7Var2.setInputType(1);
@@ -754,7 +754,7 @@ public final class vj6 extends vsa {
                                     if (i6 == 4 || i6 == 11) {
                                         uk6Var2.setText(qf6.M0(2131752570, null));
                                     } else {
-                                        uk6Var2.setText(qf6.M0(2131745290, null));
+                                        uk6Var2.setText(qf6.M0(2131745289, null));
                                     }
                                     final Bundle bundle3 = new Bundle();
                                     bundle3.putString("phone", vj6Var.K);
@@ -899,7 +899,7 @@ public final class vj6 extends vsa {
                                     if (i6 == 4 || i6 == 11) {
                                         uk6Var2.setText(qf6.M0(2131752570, null));
                                     } else {
-                                        uk6Var2.setText(qf6.M0(2131745290, null));
+                                        uk6Var2.setText(qf6.M0(2131745289, null));
                                     }
                                     final Bundle bundle3 = new Bundle();
                                     bundle3.putString("phone", vj6Var.K);
@@ -940,7 +940,7 @@ public final class vj6 extends vsa {
         this.e = textView42;
         textView42.setPivotX(0.0f);
         textView42.setPivotY(0.0f);
-        textView42.setText(qf6.M0(z2 ? 2131745667 : 2131745675, null));
+        textView42.setText(qf6.M0(z2 ? 2131745666 : 2131745674, null));
         uub.X(textView42, wtb.p7, tl6Var.getResourceProvider());
         textView42.setTextSize(1, 13.0f);
         frameLayout3.addView(textView42, sye.d(-1, -2.0f, es7.D1, 16.0f, 8.0f, 16.0f, 8.0f));
@@ -952,7 +952,7 @@ public final class vj6 extends vsa {
         this.f = textView52;
         textView52.setPivotX(0.0f);
         textView52.setPivotY(0.0f);
-        textView52.setText(qf6.M0(z2 ? 2131745665 : 2131745673, null));
+        textView52.setText(qf6.M0(z2 ? 2131745664 : 2131745672, null));
         uub.X(textView52, wtb.y6, tl6Var.getResourceProvider());
         textView52.setTextSize(1, 13.0f);
         frameLayout3.addView(textView52, sye.d(-1, -2.0f, es7.D1, 16.0f, 8.0f, 16.0f, 8.0f));
@@ -1056,7 +1056,7 @@ public final class vj6 extends vsa {
                                     if (i6 == 4 || i6 == 11) {
                                         uk6Var22.setText(qf6.M0(2131752570, null));
                                     } else {
-                                        uk6Var22.setText(qf6.M0(2131745290, null));
+                                        uk6Var22.setText(qf6.M0(2131745289, null));
                                     }
                                     final Bundle bundle3 = new Bundle();
                                     bundle3.putString("phone", vj6Var.K);
@@ -1200,7 +1200,7 @@ public final class vj6 extends vsa {
             }
             uub.X(uk6Var, wtb.I6, null);
             int i = this.F;
-            uk6Var.setText(pl.G2(qf6.M0(i == 17 ? 2131745762 : i == 16 ? 2131745760 : i == 3 ? 2131745759 : 2131745761, null), true, pl.M(1.0f), pl.M(1.0f)));
+            uk6Var.setText(pl.G2(qf6.M0(i == 17 ? 2131745761 : i == 16 ? 2131745759 : i == 3 ? 2131745758 : 2131745760, null), true, pl.M(1.0f), pl.M(1.0f)));
             return;
         }
         l7 l7Var = this.c;
@@ -1243,9 +1243,9 @@ public final class vj6 extends vsa {
         String str2 = this.L;
         TextView textView = this.r;
         if (str2 == null) {
-            ep9.q(null, null, !z2 ? 2131745664 : 2131745672, new Object[]{str}, textView);
+            ep9.q(null, null, !z2 ? 2131745663 : 2131745671, new Object[]{str}, textView);
         } else {
-            ep9.q(null, null, !z2 ? 2131745668 : 2131745676, new Object[]{str, str2}, textView);
+            ep9.q(null, null, !z2 ? 2131745667 : 2131745675, new Object[]{str, str2}, textView);
         }
         tl6Var.M1(l7Var);
         l7Var.requestFocus();
@@ -1376,11 +1376,11 @@ public final class vj6 extends vsa {
         boolean z2 = this.a != 16;
         TextView textView = this.e;
         if (z) {
-            textView.setText(qf6.M0(!z2 ? 2131745669 : 2131745677, null));
+            textView.setText(qf6.M0(!z2 ? 2131745668 : 2131745676, null));
         } else if (TextUtils.isEmpty(l7Var.getText())) {
             textView.setText("");
         } else {
-            textView.setText(qf6.M0(!z2 ? 2131745667 : 2131745675, null));
+            textView.setText(qf6.M0(!z2 ? 2131745666 : 2131745674, null));
         }
         if (!this.y && !this.E) {
             pl.C3(this.a0, l7Var, null);

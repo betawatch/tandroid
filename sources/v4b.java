@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class v4b extends mz0 implements as7 {
     public final long O1;
@@ -98,9 +98,9 @@ public final class v4b extends mz0 implements as7 {
         uub.X(oa6Var, wtb.B6, stbVar);
         uub.G(oa6Var, wtb.Xc, stbVar);
         if (j3) {
-            oa6Var.setText(pl.P2(qf6.M0(2131744608, null), -1, 0, new doa((Object) this, (byte) 18), null));
+            oa6Var.setText(pl.P2(qf6.M0(2131744607, null), -1, 0, new doa((Object) this, (byte) 18), null));
         } else {
-            oa6Var.setText(pl.U2(qf6.M0(2131744690, null)));
+            oa6Var.setText(pl.U2(qf6.M0(2131744689, null)));
         }
         oa6Var.setGravity(17);
         oa6Var.setMaxWidth(gk5.a(oa6Var.getText(), oa6Var.getPaint()));

@@ -16,7 +16,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class yhc extends ly0 {
     public int A1;
@@ -101,7 +101,7 @@ public abstract class yhc extends ly0 {
         String M0 = qf6.M0(2131747885, null);
         lva lvaVar = t8bVar.d;
         lvaVar.setText(M0);
-        String M02 = qf6.M0(2131745520, null);
+        String M02 = qf6.M0(2131745519, null);
         oa6 oa6Var = t8bVar.e;
         oa6Var.setText(M02);
         t8bVar.setVisibility(8);

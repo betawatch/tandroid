@@ -8,7 +8,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class v6 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -146,7 +146,7 @@ public final /* synthetic */ class v6 implements View.OnClickListener {
                     edit2.putBoolean("storyQualityFull", z4).apply();
                     s1.getNotificationCenter().k(es7.n3, new Object[0]);
                 }
-                new c41(ob8Var.W0, ob8Var.v0).I(R.raw.chats_infotip, qf6.M0(!z ? 2131744145 : 2131744148, null), qf6.M0(!z ? 2131744146 : 2131744149, null)).j();
+                new c41(ob8Var.W0, ob8Var.v0).I(R.raw.chats_infotip, qf6.M0(!z ? 2131744144 : 2131744147, null), qf6.M0(!z ? 2131744145 : 2131744148, null)).j();
                 ib8 ib8Var = ob8Var.n1;
                 if (ib8Var != null) {
                     ib8Var.a();

@@ -11,7 +11,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ez8 implements oic, pic {
     public final /* synthetic */ lz8 a;
@@ -227,7 +227,7 @@ public final /* synthetic */ class ez8 implements oic, pic {
                         }
                         L.l(R.drawable.msg_link2, qf6.M0(2131751719, str), new ns8(lz8Var2, str2, (byte) 23), str2 != null ? z2 ? 1 : 0 : false);
                         boolean z7 = str2 != null ? z2 ? 1 : 0 : false;
-                        String M02 = qf6.M0(2131745172, str);
+                        String M02 = qf6.M0(2131745171, str);
                         final byte b4 = z2 ? (byte) 1 : (byte) 0;
                         L.l(R.drawable.msg_share, M02, new Runnable() { // from class: cz8
                             @Override // java.lang.Runnable

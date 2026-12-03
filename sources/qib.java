@@ -39,7 +39,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.xml.sax.Attributes;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final class qib implements w3a, dq3, okb, ta4, cf9, qkd, OnCompleteListener, mud, hgd, Continuation {
     public final /* synthetic */ byte a;
@@ -89,8 +89,8 @@ public final class qib implements w3a, dq3, okb, ta4, cf9, qkd, OnCompleteListen
         azd azdVar = (azd) obj;
         TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
         azdVar.getClass();
-        zb6 k = eyVar.k();
-        xb6 xb6Var = k.b;
+        zb6 j = eyVar.j();
+        xb6 xb6Var = j.b;
         xb6Var.getClass();
         eye eyeVar = azdVar.B;
         bb4[] bb4VarArr = eyeVar == null ? null : eyeVar.b;
@@ -120,7 +120,7 @@ public final class qib implements w3a, dq3, okb, ta4, cf9, qkd, OnCompleteListen
                                 nxdVar = new nxd(eyVar);
                                 azdVar.G.put(xb6Var, nxdVar);
                             } else {
-                                nxdVar2.U(k);
+                                nxdVar2.U(j);
                                 nxdVar = nxdVar2;
                                 nxdVar2 = null;
                             }
@@ -156,14 +156,14 @@ public final class qib implements w3a, dq3, okb, ta4, cf9, qkd, OnCompleteListen
                                 hef hefVar2 = (hef) azdVar.k();
                                 int i2 = locationRequest.a;
                                 lraVar2 = lraVar;
-                                long j = locationRequest.b;
-                                long j2 = locationRequest.c;
-                                long j3 = locationRequest.d;
-                                long j4 = locationRequest.e;
+                                long j2 = locationRequest.b;
+                                long j3 = locationRequest.c;
+                                long j4 = locationRequest.d;
+                                long j5 = locationRequest.e;
                                 int i3 = locationRequest.f;
                                 float f = locationRequest.h;
                                 boolean z2 = locationRequest.n;
-                                long j5 = locationRequest.r;
+                                long j6 = locationRequest.r;
                                 int i4 = locationRequest.s;
                                 int i5 = locationRequest.w;
                                 String str2 = locationRequest.x;
@@ -171,12 +171,12 @@ public final class qib implements w3a, dq3, okb, ta4, cf9, qkd, OnCompleteListen
                                 WorkSource workSource = locationRequest.E;
                                 kyd kydVar = locationRequest.F;
                                 String str3 = Build.VERSION.SDK_INT < 30 ? null : str2;
-                                if (j2 == -1) {
-                                    j2 = j;
+                                if (j3 == -1) {
+                                    j3 = j2;
                                 } else if (i2 != 105) {
-                                    j2 = Math.min(j2, j);
+                                    j3 = Math.min(j3, j2);
                                 }
-                                szd szdVar = new szd(new LocationRequest(i2, j, j2, Math.max(j3, j), Long.MAX_VALUE, j4, i3, f, z2, j5 == -1 ? j : j5, i4, i5, str3, z3, new WorkSource(workSource), kydVar), null, false, false, null, false, false, null, Long.MAX_VALUE);
+                                szd szdVar = new szd(new LocationRequest(i2, j2, j3, Math.max(j4, j2), Long.MAX_VALUE, j5, i3, f, z2, j6 == -1 ? j2 : j6, i4, i5, str3, z3, new WorkSource(workSource), kydVar), null, false, false, null, false, false, null, Long.MAX_VALUE);
                                 fwd fwdVar = new fwd(taskCompletionSource, nxdVar);
                                 int i6 = nxd.c;
                                 IInterface queryLocalInterface = nxdVar.queryLocalInterface("com.google.android.gms.location.ILocationCallback");

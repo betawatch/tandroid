@@ -16,7 +16,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PasskeysActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class oo1 implements jic {
     public final /* synthetic */ byte a;
@@ -136,7 +136,7 @@ public final /* synthetic */ class oo1 implements jic {
                     break;
                 } else if (tL_error3 != null) {
                     if ("SUMMARY_FLOOD_PREMIUM".equalsIgnoreCase(tL_error3.text) && (S = LaunchActivity.S()) != null) {
-                        u31 K = c41.b0(S).K(R.raw.star_premium_2, qf6.M0(2131743968, null), qf6.M0(2131743967, null), new ox8(S, b2));
+                        u31 K = c41.b0(S).K(R.raw.star_premium_2, qf6.M0(2131743967, null), qf6.M0(2131743966, null), new ox8(S, b2));
                         K.j = 5000;
                         K.k(true);
                     }

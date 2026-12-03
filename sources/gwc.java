@@ -3,7 +3,7 @@
 import android.content.Context;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class gwc extends TextView {
     public final hqc a;
@@ -20,7 +20,7 @@ public final class gwc extends TextView {
         hqc hqcVar = this.a;
         removeCallbacks(hqcVar);
         int k = this.b.k();
-        setText(k > 0 ? qf6.a0(null, null, 2131742575, a75.a(k)) : qf6.M0(2131742574, null));
+        setText(k > 0 ? qf6.a0(null, null, 2131742574, a75.a(k)) : qf6.M0(2131742573, null));
         if (k <= 0 || !isAttachedToWindow()) {
             return;
         }

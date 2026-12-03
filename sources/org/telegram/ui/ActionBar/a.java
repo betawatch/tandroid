@@ -40,7 +40,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class a extends FrameLayout implements ta4, ptb, n67 {
     public boolean A0;
@@ -406,7 +406,7 @@ public class a extends FrameLayout implements ta4, ptb, n67 {
         }
     }
 
-    public final void I() {
+    public void I(String str) {
         r6 r6Var = this.F;
         if (r6Var != null) {
             boolean z = this.o0;
@@ -725,7 +725,7 @@ public class a extends FrameLayout implements ta4, ptb, n67 {
         this.g0 = str;
         cm cmVar = null;
         if (this.A1 != null) {
-            this.A1.a(i == 2131751762 ? pl.G2(qf6.M0(2131743750, null), true, pl.M(2.6666667f), pl.M(2.0f)) : null, true);
+            this.A1.a(i == 2131751762 ? pl.G2(qf6.M0(2131743749, null), true, pl.M(2.6666667f), pl.M(2.0f)) : null, true);
         }
         if (str != null) {
             charSequence = qf6.M0(i, str);

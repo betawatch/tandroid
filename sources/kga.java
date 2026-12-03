@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class kga extends lc9 {
     public final Context c;
@@ -187,10 +187,10 @@ public final class kga extends lc9 {
             qqbVar.g(i5, i5);
             qqbVar.setTag(Integer.valueOf(i5));
             if (this.d.w) {
-                qqbVar.o(R.drawable.msg_block2, qf6.M0(2131743844, null), false);
+                qqbVar.o(R.drawable.msg_block2, qf6.M0(2131743843, null), false);
                 return;
             } else {
-                qqbVar.o(R.drawable.msg_block2, qf6.M0(2131743845, null), false);
+                qqbVar.o(R.drawable.msg_block2, qf6.M0(2131743844, null), false);
                 return;
             }
         }
@@ -209,13 +209,13 @@ public final class kga extends lc9 {
             }
             if (i == sessionsActivity.O) {
                 if (sessionsActivity.w) {
-                    grbVar.setText(qf6.M0(2131743840, null));
+                    grbVar.setText(qf6.M0(2131743839, null));
                     return;
                 } else if (sessionsActivity.d.isEmpty()) {
                     grbVar.setText("");
                     return;
                 } else {
-                    grbVar.setText(qf6.M0(2131745267, null));
+                    grbVar.setText(qf6.M0(2131745266, null));
                     return;
                 }
             }
@@ -252,7 +252,7 @@ public final class kga extends lc9 {
                 return;
             } else {
                 if (i == sessionsActivity2.T) {
-                    hj5Var.setText(qf6.M0(2131743843, null));
+                    hj5Var.setText(qf6.M0(2131743842, null));
                     return;
                 }
                 return;

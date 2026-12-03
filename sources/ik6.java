@@ -19,7 +19,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ik6 extends vsa {
     public GoogleSignInAccount E;
@@ -79,7 +79,7 @@ public final class ik6 extends vsa {
                 addView(oa6Var, sye.t(-2, -2, 1, 32, 8, 32, 0));
                 iz7 iz7Var = new iz7(context, null);
                 this.a = iz7Var;
-                iz7Var.setText(qf6.M0(tl6Var.G != 3 ? 2131742349 : 2131742365, null));
+                iz7Var.setText(qf6.M0(tl6Var.G != 3 ? 2131742348 : 2131742364, null));
                 EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
                 this.b = editTextBoldCursor;
                 editTextBoldCursor.setCursorSize(pl.M(20.0f));
@@ -107,7 +107,7 @@ public final class ik6 extends vsa {
                 drawable.setBounds(0, pl.M(9.0f), pl.M(18.0f), pl.M(27.0f));
                 spannableStringBuilder.setSpan(new ImageSpan(drawable, 0), 0, 1, 33);
                 spannableStringBuilder.setSpan(new d03((byte) 3), 1, 2, 33);
-                spannableStringBuilder.append((CharSequence) qf6.M0(2131745034, null));
+                spannableStringBuilder.append((CharSequence) qf6.M0(2131745033, null));
                 textView2.setText(spannableStringBuilder);
                 ul6 ul6Var = new ul6(context);
                 this.f = ul6Var;
@@ -140,7 +140,7 @@ public final class ik6 extends vsa {
         addView(oa6Var2, sye.t(-2, -2, 1, 32, 8, 32, 0));
         iz7 iz7Var2 = new iz7(context, null);
         this.a = iz7Var2;
-        iz7Var2.setText(qf6.M0(tl6Var.G != 3 ? 2131742349 : 2131742365, null));
+        iz7Var2.setText(qf6.M0(tl6Var.G != 3 ? 2131742348 : 2131742364, null));
         EditTextBoldCursor editTextBoldCursor2 = new EditTextBoldCursor(context);
         this.b = editTextBoldCursor2;
         editTextBoldCursor2.setCursorSize(pl.M(20.0f));
@@ -168,7 +168,7 @@ public final class ik6 extends vsa {
         drawable2.setBounds(0, pl.M(9.0f), pl.M(18.0f), pl.M(27.0f));
         spannableStringBuilder2.setSpan(new ImageSpan(drawable2, 0), 0, 1, 33);
         spannableStringBuilder2.setSpan(new d03((byte) 3), 1, 2, 33);
-        spannableStringBuilder2.append((CharSequence) qf6.M0(2131745034, null));
+        spannableStringBuilder2.append((CharSequence) qf6.M0(2131745033, null));
         textView22.setText(spannableStringBuilder2);
         ul6 ul6Var2 = new ul6(context);
         this.f = ul6Var2;

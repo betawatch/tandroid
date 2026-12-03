@@ -23,7 +23,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class nfb extends FrameLayout implements View.OnClickListener, as7 {
     public final i95 E;
@@ -323,7 +323,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
             Context context = getContext();
             int i5 = sfb.T1;
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, sfbVar.H0, context);
-            alertDialog$Builder.a.U = qf6.M0(2131744176, null);
+            alertDialog$Builder.a.U = qf6.M0(2131744175, null);
             op8.y(null, 2131752562, alertDialog$Builder, null);
             return;
         }
@@ -346,13 +346,13 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
             b61Var2.setEnabled(true);
             b61Var2.c(0, z);
             if (sfbVar.B1) {
-                b61Var2.i(qf6.M0(2131744192, null), z, true);
+                b61Var2.i(qf6.M0(2131744191, null), z, true);
             } else if (sfbVar.P1) {
-                b61Var2.i(qf6.M0(2131744192, null), z, true);
+                b61Var2.i(qf6.M0(2131744191, null), z, true);
             } else {
                 int i3 = sfbVar.y1;
                 if (i3 == 1) {
-                    b61Var2.i(qf6.M0(sfbVar.A1 ? 2131744257 : 2131744196, null), z, true);
+                    b61Var2.i(qf6.M0(sfbVar.A1 ? 2131744256 : 2131744195, null), z, true);
                 } else {
                     b61Var2.i(qf6.H(',', "StoryPrivacyButtonPostMultiple", i3), z, true);
                 }
@@ -364,7 +364,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
         if (i == 1) {
             b61Var2.setShowZero(false);
             b61Var2.setEnabled(true);
-            b61Var2.i(qf6.M0(2131744191, null), z, true);
+            b61Var2.i(qf6.M0(2131744190, null), z, true);
             b61Var2.c(arrayList.size(), z);
             b61Var.setVisibility(8);
             return;
@@ -373,7 +373,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
         if (i == 3) {
             int size = sfb.H0(arrayList, this.d).size();
             sfbVar.p1 = size;
-            b61Var2.i(qf6.M0(2131744192, null), z, true);
+            b61Var2.i(qf6.M0(2131744191, null), z, true);
             b61Var2.setShowZero(false);
             lfbVar.a(size <= 0, z);
             b61Var2.c(size, z);
@@ -385,10 +385,10 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
             b61Var2.setShowZero(false);
             b61Var2.setEnabled(true);
             if (arrayList.isEmpty()) {
-                b61Var2.i(qf6.M0(2131744192, null), z, true);
+                b61Var2.i(qf6.M0(2131744191, null), z, true);
                 b61Var2.c(0, z);
             } else {
-                b61Var2.i(qf6.M0(2131744197, null), z, true);
+                b61Var2.i(qf6.M0(2131744196, null), z, true);
                 b61Var2.c(arrayList.size(), z);
             }
             b61Var.setVisibility(8);
@@ -405,7 +405,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
             if (i == 4) {
                 int size2 = sfb.H0(sfbVar.j1, sfbVar.k1).size();
                 sfbVar.l1 = size2;
-                b61Var2.i(qf6.M0(2131744192, null), z, true);
+                b61Var2.i(qf6.M0(2131744191, null), z, true);
                 b61Var2.setShowZero(false);
                 lfbVar.a(false, z);
                 b61Var2.c(size2, z);
@@ -417,7 +417,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
         }
         b61Var2.setShowZero(false);
         b61Var2.setEnabled(true);
-        b61Var2.i(qf6.M0(2131744191, null), z, true);
+        b61Var2.i(qf6.M0(2131744190, null), z, true);
         int i4 = sfb.T1;
         xbb O1 = ah7.s1(sfbVar.a).O1();
         if (!O1.O) {
@@ -587,7 +587,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
         if (i3 != 0) {
             z38 z38Var = this.F;
             if (i3 == 1) {
-                z38Var.e(qf6.M0(2131744211, null));
+                z38Var.e(qf6.M0(2131744210, null));
                 z38Var.d(true);
                 ((ee0) z38Var.e).c(false, 0.0f);
                 arrayList4.add(cfb.d());
@@ -596,11 +596,11 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                 arrayList4.add(cfb.e());
                 arrayList4.add(cfb.f());
                 M2 = pl.M(56.0f) + 0.0f + pl.M(150.0f) + pl.M(32.0f);
-                i95Var.setText(qf6.M0(2131744212, null));
+                i95Var.setText(qf6.M0(2131744211, null));
                 i(z);
                 this.G = true;
             } else if (i3 == 2) {
-                z38Var.e(qf6.M0(2131744206, null));
+                z38Var.e(qf6.M0(2131744205, null));
                 z38Var.d(true);
                 ((ee0) z38Var.e).c(false, 0.0f);
                 arrayList4.add(cfb.d());
@@ -609,11 +609,11 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                 arrayList4.add(cfb.e());
                 arrayList4.add(cfb.f());
                 M2 = pl.M(56.0f) + 0.0f + pl.M(150.0f) + pl.M(32.0f);
-                i95Var.setText(qf6.M0(2131744207, null));
+                i95Var.setText(qf6.M0(2131744206, null));
                 i(z);
                 this.G = true;
             } else if (i3 == 3) {
-                z38Var.e(qf6.M0(2131744204, null));
+                z38Var.e(qf6.M0(2131744203, null));
                 z38Var.d(true);
                 ((ee0) z38Var.e).c(false, 0.0f);
                 arrayList4.add(cfb.d());
@@ -622,11 +622,11 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                 arrayList4.add(cfb.e());
                 arrayList4.add(cfb.f());
                 M2 = pl.M(56.0f) + 0.0f + pl.M(150.0f) + pl.M(32.0f);
-                i95Var.setText(qf6.M0(2131744205, null));
+                i95Var.setText(qf6.M0(2131744204, null));
                 i(z);
                 this.G = true;
             } else if (i3 == 5) {
-                z38Var.e(qf6.M0(2131744215, null));
+                z38Var.e(qf6.M0(2131744214, null));
                 z38Var.d(sfbVar.E1);
                 ((ee0) z38Var.e).c(false, 0.0f);
                 arrayList4.add(cfb.d());
@@ -635,11 +635,11 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                 arrayList4.add(cfb.e());
                 arrayList4.add(cfb.f());
                 M2 = pl.M(56.0f) + 0.0f + pl.M(150.0f) + pl.M(32.0f);
-                i95Var.setText(qf6.M0(2131744216, null));
+                i95Var.setText(qf6.M0(2131744215, null));
                 i(z);
                 this.G = true;
             } else if (i3 == 6) {
-                z38Var.e(qf6.M0(2131744213, null));
+                z38Var.e(qf6.M0(2131744212, null));
                 z38Var.d(true);
                 ((ee0) z38Var.e).c(false, 0.0f);
                 arrayList4.add(cfb.d());
@@ -648,11 +648,11 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                 arrayList4.add(cfb.e());
                 arrayList4.add(cfb.f());
                 M2 = pl.M(56.0f) + 0.0f + pl.M(150.0f) + pl.M(32.0f);
-                i95Var.setText(qf6.M0(2131744214, null));
+                i95Var.setText(qf6.M0(2131744213, null));
                 i(z);
                 this.G = true;
             } else if (i3 == 4) {
-                z38Var.e(qf6.M0(2131744208, null));
+                z38Var.e(qf6.M0(2131744207, null));
                 z38Var.d(true);
                 ((ee0) z38Var.e).c(false, 0.0f);
                 arrayList4.add(cfb.d());
@@ -661,7 +661,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                 arrayList4.add(cfb.e());
                 arrayList4.add(cfb.f());
                 M = pl.M(56.0f) + 0.0f + pl.M(150.0f) + pl.M(32.0f);
-                i95Var.setText(qf6.M0(2131744209, null));
+                i95Var.setText(qf6.M0(2131744208, null));
                 i(z);
                 this.G = true;
                 boolean isEmpty = TextUtils.isEmpty(this.J);
@@ -891,12 +891,12 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
             arrayList4.add(cfbVar5);
             cfbVar4.o = pl.M(72.0f) + cfbVar4.o;
         } else if (sfbVar.v1 && (sfbVar.P1 || arrayList13 == null || arrayList13.size() <= 1)) {
-            String M04 = sfbVar.P1 ? qf6.M0(2131744210, null) : qf6.M0(sfbVar.A1 ? 2131744258 : 2131744199, null);
+            String M04 = sfbVar.P1 ? qf6.M0(2131744209, null) : qf6.M0(sfbVar.A1 ? 2131744257 : 2131744198, null);
             if (sfbVar.A1) {
-                G = qf6.M0(2131744259, null);
+                G = qf6.M0(2131744258, null);
             } else {
                 int i24 = sfbVar.G1;
-                G = i24 != Integer.MAX_VALUE ? qf6.G(i24 / 3600, "StoryPrivacyAlertSubtitle", new Object[0]) : qf6.M0(2131744202, null);
+                G = i24 != Integer.MAX_VALUE ? qf6.G(i24 / 3600, "StoryPrivacyAlertSubtitle", new Object[0]) : qf6.M0(2131744201, null);
             }
             cfb cfbVar6 = new cfb(4, false);
             cfbVar6.e = M04;
@@ -904,7 +904,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
             arrayList4.add(cfbVar6);
             cfbVar4.o = pl.M(72.0f) + cfbVar4.o;
         } else {
-            String M05 = qf6.M0(sfbVar.A1 ? 2131744256 : 2131744156, null);
+            String M05 = qf6.M0(sfbVar.A1 ? 2131744255 : 2131744155, null);
             cfb cfbVar7 = new cfb(8, false);
             cfbVar7.e = M05;
             arrayList4.add(cfbVar7);
@@ -947,7 +947,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                 arrayList4.add(g);
                 cfbVar4.o = pl.M(12.0f) + cfbVar4.o;
                 if (z4) {
-                    String M08 = qf6.M0(sfbVar.A1 ? 2131744255 : 2131744151, null);
+                    String M08 = qf6.M0(sfbVar.A1 ? 2131744254 : 2131744150, null);
                     cfb cfbVar10 = new cfb(8, false);
                     cfbVar10.e = M08;
                     arrayList4.add(cfbVar10);
@@ -1012,7 +1012,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                     }
                     int i27 = ah7.s1(sfbVar.a).O1().N;
                     boolean z12 = sfbVar.A1;
-                    arrayList4.add(cfb.g(pl.P2(i27 <= 0 ? qf6.M0(z12 ? 2131744266 : 2131744357, null) : qf6.G(i27, z12 ? "StoryLiveBlockList" : "StoryBlockList", new Object[0]), wtb.Xc, 0, new dfb(this, (byte) 3), sfbVar.H0)));
+                    arrayList4.add(cfb.g(pl.P2(i27 <= 0 ? qf6.M0(z12 ? 2131744265 : 2131744356, null) : qf6.G(i27, z12 ? "StoryLiveBlockList" : "StoryBlockList", new Object[0]), wtb.Xc, 0, new dfb(this, (byte) 3), sfbVar.H0)));
                     cfbVar4.o = pl.M(80.0f) + cfbVar4.o;
                 }
                 if (!sfbVar.P1) {
@@ -1032,7 +1032,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                         }
                     }
                     if (sfbVar.A1) {
-                        String M09 = qf6.M0(2131744268, null);
+                        String M09 = qf6.M0(2131744267, null);
                         boolean z13 = sfbVar.r1;
                         cfb cfbVar11 = new cfb(7, false);
                         cfbVar11.c = (byte) 2;
@@ -1042,7 +1042,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                         cfbVar4.o = pl.M(50.0f) + cfbVar4.o;
                     }
                     if (!sfbVar.B1) {
-                        String M010 = qf6.M0(2131744370, null);
+                        String M010 = qf6.M0(2131744369, null);
                         boolean z14 = sfbVar.s1;
                         cfb cfbVar12 = new cfb(7, false);
                         cfbVar12.c = (byte) 0;
@@ -1052,7 +1052,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                         cfbVar4.o = pl.M(50.0f) + cfbVar4.o;
                     }
                     if (!sfbVar.A1 && !sfbVar.B1) {
-                        String M011 = qf6.M0(z4 ? 2131744296 : z5 ? 2131744295 : 2131744290, null);
+                        String M011 = qf6.M0(z4 ? 2131744295 : z5 ? 2131744294 : 2131744289, null);
                         boolean z15 = sfbVar.t1;
                         cfb cfbVar13 = new cfb(7, false);
                         cfbVar13.c = (byte) 1;
@@ -1069,7 +1069,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                     cfbVar4.o = pl.M(12.0f) + cfbVar4.o;
                 } else if (!sfbVar.P1 && sfbVar.u1 && sfbVar.S1 != null) {
                     if (z6) {
-                        G3 = qf6.M0(z4 ? 2131744261 : z5 ? 2131744263 : 2131744262, null);
+                        G3 = qf6.M0(z4 ? 2131744260 : z5 ? 2131744262 : 2131744261, null);
                     } else {
                         String str2 = z4 ? "StoryKeepInfo" : z5 ? "StoryKeepChannelInfo" : "StoryKeepGroupInfo";
                         int i28 = sfbVar.G1;
@@ -1089,7 +1089,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                     ah7.s1(sfbVar.a).O1().A(m, true);
                     StringBuilder sb = new StringBuilder();
                     if (hashSet.isEmpty()) {
-                        sb.append(qf6.M0(2131744427, null));
+                        sb.append(qf6.M0(2131744426, null));
                         z7 = z5;
                     } else {
                         z7 = z5;
@@ -1110,7 +1110,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                             sb.append(qf6.G(hashSet.size(), "StoriesAlbumCount", new Object[0]));
                         }
                     }
-                    arrayList4.add(cfb.b(qf6.M0(2131744449, null), sb, 1));
+                    arrayList4.add(cfb.b(qf6.M0(2131744448, null), sb, 1));
                     cfbVar4.o = pl.M(50.0f) + cfbVar4.o;
                 }
                 if (!sfbVar.P1 && ((!sfbVar.u1 || sfbVar.S1 == null) && !(z8 = sfbVar.A1) && !sfbVar.B1)) {
@@ -1123,13 +1123,13 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                         int i29 = sfbVar.G1;
                         G2 = qf6.G((i29 == Integer.MAX_VALUE ? 86400 : i29) / 3600, str, new Object[0]);
                     } else {
-                        G2 = qf6.M0(z4 ? 2131744261 : z7 ? 2131744263 : 2131744262, null);
+                        G2 = qf6.M0(z4 ? 2131744260 : z7 ? 2131744262 : 2131744261, null);
                     }
                     arrayList4.add(cfb.g(G2));
                     cfbVar4.o = pl.M(f2) + cfbVar4.o;
                 }
                 if (sfbVar.t1 && sfbVar.u1 && sfbVar.S1 != null) {
-                    String M012 = qf6.M0(2131744314, null);
+                    String M012 = qf6.M0(2131744313, null);
                     BitmapDrawable bitmapDrawable = sfbVar.R1;
                     cfb cfbVar14 = new cfb(9, false);
                     cfbVar14.e = M012;
@@ -1137,7 +1137,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                     cfbVar14.q = (byte) 0;
                     arrayList4.add(cfbVar14);
                     cfbVar4.o = pl.M(50.0f) + cfbVar4.o;
-                    arrayList4.add(cfb.g(qf6.M0(2131744313, null)));
+                    arrayList4.add(cfb.g(qf6.M0(2131744312, null)));
                     cfbVar4.o = pl.M(72.0f) + cfbVar4.o;
                 }
                 if (sfbVar.B1) {
@@ -1189,7 +1189,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                 cfbVar4.o = pl.M(f2) + cfbVar4.o;
             }
             if (sfbVar.t1) {
-                String M0122 = qf6.M0(2131744314, null);
+                String M0122 = qf6.M0(2131744313, null);
                 BitmapDrawable bitmapDrawable2 = sfbVar.R1;
                 cfb cfbVar142 = new cfb(9, false);
                 cfbVar142.e = M0122;
@@ -1197,7 +1197,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
                 cfbVar142.q = (byte) 0;
                 arrayList4.add(cfbVar142);
                 cfbVar4.o = pl.M(50.0f) + cfbVar4.o;
-                arrayList4.add(cfb.g(qf6.M0(2131744313, null)));
+                arrayList4.add(cfb.g(qf6.M0(2131744312, null)));
                 cfbVar4.o = pl.M(72.0f) + cfbVar4.o;
             }
             if (sfbVar.B1) {
@@ -1259,7 +1259,7 @@ public final class nfb extends FrameLayout implements View.OnClickListener, as7 
         }
         byte b = 0;
         if (sfb.H0(this.c, this.d).size() > 0) {
-            i95Var.a(qf6.M0(2131743269, null), new ffb(this, b));
+            i95Var.a(qf6.M0(2131743268, null), new ffb(this, b));
             return;
         }
         if (z) {

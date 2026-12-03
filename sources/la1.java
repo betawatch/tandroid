@@ -7,7 +7,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class la1 {
     public static boolean a;
@@ -24,19 +24,19 @@ public abstract class la1 {
             me2 me2Var2 = sharedInstance.groupCall;
             TLRPC.GroupCallParticipant groupCallParticipant = me2Var2 != null ? (TLRPC.GroupCallParticipant) me2Var2.d.f(sharedInstance.getSelfId()) : null;
             boolean z2 = (groupCallParticipant == null || groupCallParticipant.raise_hand_rating == 0) ? false : true;
-            arrayList2.add(new ka1(new nj8(1, R.drawable.msg_voice_muted, qf6.M0(z2 ? 2131743030 : 2131742926, null), !z2), 100, 0));
+            arrayList2.add(new ka1(new nj8(1, R.drawable.msg_voice_muted, qf6.M0(z2 ? 2131743029 : 2131742925, null), !z2), 100, 0));
         } else if (sharedInstance.isMicMute()) {
-            arrayList2.add(new ka1(new nj8(1, R.drawable.msg_voice_muted, qf6.M0(2131742866, null), true), 100, 0));
+            arrayList2.add(new ka1(new nj8(1, R.drawable.msg_voice_muted, qf6.M0(2131742865, null), true), 100, 0));
         } else {
-            arrayList2.add(new ka1(new nj8(1, R.drawable.msg_voice_unmuted, qf6.M0(2131742929, null), true), 100, 0));
+            arrayList2.add(new ka1(new nj8(1, R.drawable.msg_voice_unmuted, qf6.M0(2131742928, null), true), 100, 0));
         }
         int videoState = sharedInstance.getVideoState(false);
         if (videoState == 2) {
-            arrayList2.add(new ka1(new nj8(2, R.drawable.pip_camera_on, qf6.M0(2131742873, null), true), 90, 1));
+            arrayList2.add(new ka1(new nj8(2, R.drawable.pip_camera_on, qf6.M0(2131742872, null), true), 90, 1));
         } else if (a || videoState == 1) {
-            arrayList2.add(new ka1(new nj8(2, R.drawable.pip_camera_off, qf6.M0(2131742874, null), a.b.checkSelfPermission("android.permission.CAMERA") == 0 && (!z || ((me2Var = sharedInstance.groupCall) != null && me2Var.c()))), 60, 1));
+            arrayList2.add(new ka1(new nj8(2, R.drawable.pip_camera_off, qf6.M0(2131742873, null), a.b.checkSelfPermission("android.permission.CAMERA") == 0 && (!z || ((me2Var = sharedInstance.groupCall) != null && me2Var.c()))), 60, 1));
         }
-        arrayList2.add(new ka1(new nj8(3, R.drawable.msg_endcall, qf6.M0(z ? 2131743000 : 2131743048, null), true), 80, 2));
+        arrayList2.add(new ka1(new nj8(3, R.drawable.msg_endcall, qf6.M0(z ? 2131742999 : 2131743047, null), true), 80, 2));
         Collections.sort(arrayList2, new ta((byte) 15));
         while (arrayList2.size() > i) {
             en4.v(1, arrayList2);

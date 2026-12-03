@@ -37,7 +37,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionBar.e implements as7 {
     public final int[] E;
@@ -78,7 +78,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
         super(null);
         this.h = true;
         this.y = new HashMap();
-        this.E = new int[]{2131743252, 2131745079, 2131743251, 2131748466, 2131747535};
+        this.E = new int[]{2131743251, 2131745078, 2131743250, 2131748466, 2131747535};
         this.F = new int[]{2131747895, 2131747532, 2131747533, 2131754251};
         this.G = new int[]{2131747597, 2131747593, 2131747593, 2131747595, 2131747596, 2131747595};
         this.newRow = -1;
@@ -183,7 +183,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
             ira a = this.simpleActionBar.C().a(0, R.drawable.outline_header_search);
             a.N();
             a.E0 = new p20(this, (byte) 17);
-            a.setSearchFieldHint(qf6.M0(2131745549, "Search"));
+            a.setSearchFieldHint(qf6.M0(2131745548, "Search"));
         }
         this.d = new qu7(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
@@ -881,7 +881,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
                             qdVar4.S = M04;
                             alertDialog$Builder4.n(i12);
                             alertDialog$Builder4.g(qf6.M0(2131752562, null), null);
-                            alertDialog$Builder4.j(qf6.M0(2131745659, null), new bu((Object) this, (Object) notificationsSettings3, (Object) zArr, str3, (byte) 16));
+                            alertDialog$Builder4.j(qf6.M0(2131745658, null), new bu((Object) this, (Object) notificationsSettings3, (Object) zArr, str3, (byte) 16));
                             showDialog(qdVar4);
                             return;
                         }
@@ -1408,7 +1408,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
             if (uri == null || (ringtone = RingtoneManager.getRingtone(getParentActivity(), uri)) == null) {
                 str = null;
             } else {
-                str = uri.equals(Settings.System.DEFAULT_NOTIFICATION_URI) ? qf6.M0(2131744993, "SoundDefault") : ringtone.getTitle(getParentActivity());
+                str = uri.equals(Settings.System.DEFAULT_NOTIFICATION_URI) ? qf6.M0(2131744992, "SoundDefault") : ringtone.getTitle(getParentActivity());
                 ringtone.stop();
             }
             SharedPreferences.Editor edit = getNotificationsSettings().edit();
@@ -1582,7 +1582,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
                     this.importantRow = arrayList4.size();
                     arrayList4.add(ou7.b(es7.m1, qf6.M0(2131747555, null), this.r && ((bool = this.n) == null || !bool.booleanValue())));
                 }
-                arrayList4.add(ou7.d(-1, qf6.M0(2131744359, null)));
+                arrayList4.add(ou7.d(-1, qf6.M0(2131744358, null)));
             } else if (i == 4 || i == 5) {
                 this.messagesRow = arrayList4.size();
                 String M02 = qf6.M0(2131747554, null);
@@ -1613,7 +1613,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
                 arrayList4.add(ou7.b(100, qf6.M0(i2, null), getNotificationsController().v(i)));
                 arrayList4.add(ou7.d(-1, null));
             }
-            String M06 = qf6.M0(2131745696, null);
+            String M06 = qf6.M0(2131745695, null);
             ou7 ou7Var4 = new ou7(0, true);
             ou7Var4.e = M06;
             arrayList4.add(ou7Var4);
@@ -1630,9 +1630,9 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
                 arrayList4.add(ou7.b(0, qf6.M0(2131748280, null), z4));
             }
             this.soundRow = arrayList4.size();
-            String M07 = qf6.M0(2131744996, "Sound");
+            String M07 = qf6.M0(2131744995, "Sound");
             SharedPreferences notificationsSettings2 = getNotificationsSettings();
-            String M08 = qf6.M0(2131744993, "SoundDefault");
+            String M08 = qf6.M0(2131744992, "SoundDefault");
             arrayList = arrayList3;
             if (i == 0) {
                 string = notificationsSettings2.getString("GroupSound", M08);
@@ -1657,7 +1657,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
             } else if (string.equals("NoSound")) {
                 string = qf6.M0(2131747869, "NoSound");
             } else if (string.equals("Default")) {
-                string = qf6.M0(2131744993, "SoundDefault");
+                string = qf6.M0(2131744992, "SoundDefault");
             }
             arrayList4.add(ou7.c(3, M07, string));
             if (this.H) {
@@ -1670,7 +1670,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
                 arrayList4.add(ou7Var5);
                 int i3 = i != 0 ? i != 1 ? i != 2 ? i != 3 ? (i == 4 || i == 5) ? notificationsSettings.getInt("vibrate_react", 0) : 0 : notificationsSettings.getInt("vibrate_stories", 0) : notificationsSettings.getInt("vibrate_channel", 0) : notificationsSettings.getInt("vibrate_messages", 0) : notificationsSettings.getInt("vibrate_group", 0);
                 this.vibrateRow = arrayList4.size();
-                String M010 = qf6.M0(2131743253, "Vibrate");
+                String M010 = qf6.M0(2131743252, "Vibrate");
                 int[] iArr = this.E;
                 arrayList4.add(ou7.c(1, M010, qf6.M0(iArr[Utilities.j(i3, iArr.length - 1, 0)], null)));
                 if (i == 1 || i == 0) {

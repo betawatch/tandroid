@@ -63,7 +63,7 @@ import org.telegram.ui.ExternalActionActivity;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class tl6 extends e implements as7 {
     public static final short A0;
@@ -161,10 +161,10 @@ public final class tl6 extends e implements as7 {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getParentActivity());
         qd qdVar = alertDialog$Builder.a;
         if (z) {
-            qdVar.S = qf6.M0(2131745783, null);
+            qdVar.S = qf6.M0(2131745782, null);
             qdVar.U = qf6.M0(2131753710, "BannedPhoneNumber");
         } else if (oo3Var == null || (list = (List) oo3Var.d) == null || list.isEmpty() || ((e03) oo3Var.b) == null) {
-            qdVar.S = qf6.M0(2131745783, null);
+            qdVar.S = qf6.M0(2131745782, null);
             qdVar.U = qf6.M0(2131748925, null);
         } else {
             Iterator it = ((List) oo3Var.d).iterator();
@@ -176,10 +176,10 @@ public final class tl6 extends e implements as7 {
                 }
             }
             if (fc8.i(str, false).length() - ((e03) oo3Var.b).c.length() < i) {
-                qdVar.S = qf6.M0(2131742399, null);
-                qdVar.U = pl.U2(qf6.a0("ShortNumberInfo", null, 2131745069, ((e03) oo3Var.b).a, (String) oo3Var.c));
+                qdVar.S = qf6.M0(2131742398, null);
+                qdVar.U = pl.U2(qf6.a0("ShortNumberInfo", null, 2131745068, ((e03) oo3Var.b).a, (String) oo3Var.c));
             } else {
-                qdVar.S = qf6.M0(2131745783, null);
+                qdVar.S = qf6.M0(2131745782, null);
                 qdVar.U = qf6.M0(2131748925, null);
             }
         }
@@ -443,12 +443,12 @@ public final class tl6 extends e implements as7 {
                 return;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = qf6.M0(2131744473, "StopLoadingTitle");
+            String M0 = qf6.M0(2131744472, "StopLoadingTitle");
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.M0(2131744474, "StopLoading");
-            alertDialog$Builder.j(qf6.M0(2131742849, "WaitMore"), null);
-            alertDialog$Builder.g(qf6.M0(2131744482, "Stop"), new ni6(this, (byte) 0));
+            qdVar.U = qf6.M0(2131744473, "StopLoading");
+            alertDialog$Builder.j(qf6.M0(2131742848, "WaitMore"), null);
+            alertDialog$Builder.g(qf6.M0(2131744481, "Stop"), new ni6(this, (byte) 0));
             showDialog(qdVar);
         }
     }
@@ -732,11 +732,11 @@ public final class tl6 extends e implements as7 {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = qf6.M0(2131745809, "ResetMyAccountWarningText");
+        String M0 = qf6.M0(2131745808, "ResetMyAccountWarningText");
         qd qdVar = alertDialog$Builder.a;
         qdVar.U = M0;
-        qdVar.S = qf6.M0(2131745811, "ResetMyAccountWarning");
-        alertDialog$Builder.j(qf6.M0(2131745810, "ResetMyAccountWarningReset"), new bu((Object) this, (Object) str, (Object) str2, (Object) str3, (byte) 14));
+        qdVar.S = qf6.M0(2131745810, "ResetMyAccountWarning");
+        alertDialog$Builder.j(qf6.M0(2131745809, "ResetMyAccountWarningReset"), new bu((Object) this, (Object) str, (Object) str2, (Object) str3, (byte) 14));
         alertDialog$Builder.g(qf6.M0(2131752562, "Cancel"), null);
         showDialog(qdVar);
     }
@@ -1068,7 +1068,7 @@ public final class tl6 extends e implements as7 {
                         this.g0.setTextSize(1, 15.0f);
                         this.g0.setLineSpacing(pl.M(2.0f), 1.0f);
                         this.g0.setPadding(pl.M(16.0f), 0, pl.M(16.0f), 0);
-                        this.g0.setText(qf6.M0(2131742359, null));
+                        this.g0.setText(qf6.M0(2131742358, null));
                         uub.X(this.g0, wtb.q6, null);
                         this.T.addView(this.g0, sye.d(-2, 30.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
                         this.g0.setOnClickListener(new View.OnClickListener(this) { // from class: ti6
@@ -1273,7 +1273,7 @@ public final class tl6 extends e implements as7 {
                     this.g0.setTextSize(1, 15.0f);
                     this.g0.setLineSpacing(pl.M(2.0f), 1.0f);
                     this.g0.setPadding(pl.M(16.0f), 0, pl.M(16.0f), 0);
-                    this.g0.setText(qf6.M0(2131742359, null));
+                    this.g0.setText(qf6.M0(2131742358, null));
                     uub.X(this.g0, wtb.q6, null);
                     this.T.addView(this.g0, sye.d(-2, 30.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
                     this.g0.setOnClickListener(new View.OnClickListener(this) { // from class: ti6
@@ -2366,11 +2366,11 @@ public final class tl6 extends e implements as7 {
             return;
         }
         if (tL_error.text.equals("2FA_RECENT_CONFIRM")) {
-            z1(qf6.M0(2131745783, null), qf6.M0(2131745827, "ResetAccountCancelledAlert"));
+            z1(qf6.M0(2131745782, null), qf6.M0(2131745826, "ResetAccountCancelledAlert"));
             return;
         }
         if (!tL_error.text.startsWith("2FA_CONFIRM_WAIT_")) {
-            z1(qf6.M0(2131745783, null), tL_error.text);
+            z1(qf6.M0(2131745782, null), tL_error.text);
             return;
         }
         Bundle bundle2 = new Bundle();

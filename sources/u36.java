@@ -5,7 +5,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class u36 implements qic {
     public final /* synthetic */ byte a;
@@ -48,14 +48,14 @@ public final /* synthetic */ class u36 implements qic {
                     } else {
                         c41 Y = c41.Y();
                         if (Y != null) {
-                            zt2.v(null, 2131744244, Y, R.raw.story_bomb1, 36);
+                            zt2.v(null, 2131744243, Y, R.raw.story_bomb1, 36);
                             break;
                         }
                     }
                 } else {
                     c41 Y2 = c41.Y();
                     if (Y2 != null) {
-                        zt2.v(null, 2131744244, Y2, R.raw.story_bomb2, 36);
+                        zt2.v(null, 2131744243, Y2, R.raw.story_bomb2, 36);
                         break;
                     }
                 }
@@ -80,14 +80,14 @@ public final /* synthetic */ class u36 implements qic {
                     } else {
                         c41 Y3 = c41.Y();
                         if (Y3 != null) {
-                            zt2.v(null, 2131744244, Y3, R.raw.story_bomb1, 36);
+                            zt2.v(null, 2131744243, Y3, R.raw.story_bomb1, 36);
                             break;
                         }
                     }
                 } else {
                     c41 Y4 = c41.Y();
                     if (Y4 != null) {
-                        zt2.v(null, 2131744244, Y4, R.raw.story_bomb2, 36);
+                        zt2.v(null, 2131744243, Y4, R.raw.story_bomb2, 36);
                         break;
                     }
                 }

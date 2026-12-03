@@ -16,7 +16,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class m00 extends mz0 implements xy4 {
     public final long O1;
@@ -293,7 +293,7 @@ public final class m00 extends mz0 implements xy4 {
             uub.s(imageView4, i9, stbVar3, mode);
             linearLayout.addView(eq8Var3, sye.k(6.0f, 0.0f, 6.0f, 14.0f, -1, -2));
         }
-        b61Var.i(q0b.f2(qf6.M0(2131743527, null)), false, true);
+        b61Var.i(q0b.f2(qf6.M0(2131743526, null)), false, true);
         b61Var.setOnClickListener(new k1(this, (byte) 12));
     }
 

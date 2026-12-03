@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class t88 extends lc9 {
     public final /* synthetic */ Context c;
@@ -101,7 +101,7 @@ public final class t88 extends lc9 {
                 if (i != a98Var.S) {
                     if (i != a98Var.a0) {
                         if (i == a98Var.h0) {
-                            grbVar.setText(qf6.M0(2131743379, null));
+                            grbVar.setText(qf6.M0(2131743378, null));
                             break;
                         }
                     } else {
@@ -111,9 +111,9 @@ public final class t88 extends lc9 {
                     }
                 } else {
                     if (z) {
-                        M0 = qf6.M0(h98Var.a ? 2131752400 : 2131743391, null);
+                        M0 = qf6.M0(h98Var.a ? 2131752400 : 2131743390, null);
                     } else {
-                        M0 = qf6.M0(h98Var.a ? 2131752284 : 2131743373, null);
+                        M0 = qf6.M0(h98Var.a ? 2131752284 : 2131743372, null);
                     }
                     grbVar.setText(pl.F2(pl.P2(M0, -1, 0, new r88(this, z ? 1 : 0), null), true));
                     break;
@@ -128,14 +128,14 @@ public final class t88 extends lc9 {
                 uub.h(wtb.d6, h98Var.getResourceProvider(), qqbVar);
                 qqbVar.updateColors();
                 if (i == a98Var.W) {
-                    qqbVar.k(qf6.M0(h98Var.a ? 2131752286 : 2131743376, null), false);
+                    qqbVar.k(qf6.M0(h98Var.a ? 2131752286 : 2131743375, null), false);
                     break;
                 }
                 break;
             case 7:
                 hj5 hj5Var = (hj5) view;
                 if (i == a98Var.b0) {
-                    hj5Var.c(qf6.M0(2131743380, null), false);
+                    hj5Var.c(qf6.M0(2131743379, null), false);
                 }
                 uub.h(wtb.d6, h98Var.getResourceProvider(), hj5Var);
                 break;

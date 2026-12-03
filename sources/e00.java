@@ -20,7 +20,7 @@ import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class e00 extends mz0 implements xy4 {
     public static final x51[] g2 = new x51[1];
@@ -329,7 +329,7 @@ public final class e00 extends mz0 implements xy4 {
         a.setContentDescription(qf6.M0(2131754834, "AccDescrMoreOptions"));
         a.e(4, R.drawable.msg_info, qf6.M0(2131748074, null));
         a.e(3, R.drawable.menu_feature_links, qf6.M0(2131751719, null));
-        a.e(2, R.drawable.msg_share, qf6.M0(2131745171, null));
+        a.e(2, R.drawable.msg_share, qf6.M0(2131745170, null));
     }
 
     public static void U0(Context context, stb stbVar, int i, long j, long j2, o05 o05Var) {
@@ -412,7 +412,7 @@ public final class e00 extends mz0 implements xy4 {
         linearLayout.addView(eq8Var3, sye.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
         b61 b61Var = new b61(stbVar, context, true);
         b61Var.setOnClickListener(new wz(yx0Var, (byte) 0));
-        b61Var.i(q0b.f2(qf6.M0(2131743527, null)), false, true);
+        b61Var.i(q0b.f2(qf6.M0(2131743526, null)), false, true);
         linearLayout.addView(b61Var, sye.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
         g.N = linearLayout;
         g.show();

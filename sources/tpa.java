@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class tpa extends ly0 implements as7 {
     public final s1a h1;
@@ -99,14 +99,14 @@ public final class tpa extends ly0 implements as7 {
         uub.X(m, i3, null);
         m.setGravity(17);
         m.setCompoundDrawablePadding(pl.M(8.0f));
-        m.setText(qf6.M0(2131745353, null).toUpperCase());
+        m.setText(qf6.M0(2131745352, null).toUpperCase());
         m.setTypeface(pl.o());
         i4.addView(m, sye.r(-2, -2, 16));
         uub.h(i, stbVar, b6Var);
         this.b.addView(b6Var, sye.e(-1, 48, 83));
         textView.setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
         uub.X(textView, wtb.q7, stbVar);
-        textView.setText(qf6.M0(2131744481, null));
+        textView.setText(qf6.M0(2131744480, null));
         textView.setOnClickListener(new View.OnClickListener(this) { // from class: rpa
             public final /* synthetic */ tpa b;
 

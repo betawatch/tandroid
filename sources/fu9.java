@@ -11,7 +11,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class fu9 implements Runnable {
     public final /* synthetic */ byte a = 2;
@@ -182,7 +182,7 @@ public final /* synthetic */ class fu9 implements Runnable {
                 c3b.v(i4, false).P();
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    c41.b0(S).V(Collections.singletonList(tLObject), qf6.M0(2131744638, null), pl.U2((!z4 || TextUtils.isEmpty(starsSubscription.title)) ? (!z5 || TextUtils.isEmpty(starsSubscription.title)) ? qf6.a0(null, null, 2131744637, qf6.u(starsSubscription.until_date, false)) : qf6.a0(null, null, 2131744640, qf6.u(starsSubscription.until_date, false), starsSubscription.title) : qf6.a0(null, null, 2131744641, qf6.u(starsSubscription.until_date, false), starsSubscription.title)), null).k(false);
+                    c41.b0(S).V(Collections.singletonList(tLObject), qf6.M0(2131744637, null), pl.U2((!z4 || TextUtils.isEmpty(starsSubscription.title)) ? (!z5 || TextUtils.isEmpty(starsSubscription.title)) ? qf6.a0(null, null, 2131744636, qf6.u(starsSubscription.until_date, false)) : qf6.a0(null, null, 2131744639, qf6.u(starsSubscription.until_date, false), starsSubscription.title) : qf6.a0(null, null, 2131744640, qf6.u(starsSubscription.until_date, false), starsSubscription.title)), null).k(false);
                     return;
                 }
                 return;

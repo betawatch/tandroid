@@ -59,7 +59,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.Components.p;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class mwb extends e implements ls3, as7 {
     public FrameLayout A0;
@@ -1037,11 +1037,11 @@ public class mwb extends e implements ls3, as7 {
                 return false;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = qf6.M0(2131745657, null);
+            String M0 = qf6.M0(2131745656, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.M0(2131745658, null);
-            alertDialog$Builder.j(qf6.M0(2131745659, null), new cvb(this, (byte) 3));
+            qdVar.U = qf6.M0(2131745657, null);
+            alertDialog$Builder.j(qf6.M0(2131745658, null), new cvb(this, (byte) 3));
             alertDialog$Builder.g(qf6.M0(2131747294, null), new cvb(this, (byte) 4));
             showDialog(qdVar);
             return false;
@@ -1661,10 +1661,10 @@ public class mwb extends e implements ls3, as7 {
             if (this.O1 && mka.Q < 3) {
                 pl.f3(new avb(this, b), 2000L);
             }
-            this.actionBar.w().a(0, R.drawable.outline_header_search).M().K(new yvb()).setSearchFieldHint(qf6.L0(2131745549));
+            this.actionBar.w().a(0, R.drawable.outline_header_search).M().K(new yvb()).setSearchFieldHint(qf6.L0(2131745548));
             this.actionBar.setBackButtonDrawable(new g67());
             this.actionBar.setAddToContainer(false);
-            this.actionBar.setTitle(qf6.L0(2131743809));
+            this.actionBar.setTitle(qf6.L0(2131743808));
             beb bebVar = new beb(b, context, this);
             this.o0 = bebVar;
             uub.h(wtb.d6, getResourceProvider(), bebVar);
@@ -1724,7 +1724,7 @@ public class mwb extends e implements ls3, as7 {
                 long j = this.L1;
                 a aVar = this.u0;
                 if (j != 0) {
-                    aVar.setTitle(qf6.L0(2131742494));
+                    aVar.setTitle(qf6.L0(2131742493));
                 } else {
                     aVar.setTitle(qf6.L0(2131753726));
                 }
@@ -1763,7 +1763,7 @@ public class mwb extends e implements ls3, as7 {
                 }
             } else if (b2 == 1) {
                 r6 w2 = this.u0.w();
-                this.f = w2.e(4, qf6.L0(2131745659));
+                this.f = w2.e(4, qf6.L0(2131745658));
                 y62 y62Var = new y62(this, context, w2);
                 this.e = y62Var;
                 y62Var.setSubMenuOpenSide(1);
@@ -3020,10 +3020,10 @@ public class mwb extends e implements ls3, as7 {
         if (this.O1) {
             pl.f3(new avb(this, b), 2000L);
         }
-        this.actionBar.w().a(0, R.drawable.outline_header_search).M().K(new yvb()).setSearchFieldHint(qf6.L0(2131745549));
+        this.actionBar.w().a(0, R.drawable.outline_header_search).M().K(new yvb()).setSearchFieldHint(qf6.L0(2131745548));
         this.actionBar.setBackButtonDrawable(new g67());
         this.actionBar.setAddToContainer(false);
-        this.actionBar.setTitle(qf6.L0(2131743809));
+        this.actionBar.setTitle(qf6.L0(2131743808));
         beb bebVar2 = new beb(b, context, this);
         this.o0 = bebVar2;
         uub.h(wtb.d6, getResourceProvider(), bebVar2);
@@ -3197,7 +3197,7 @@ public class mwb extends e implements ls3, as7 {
             qdVar.S = M0;
             if (!wtb.a1() || (wtb.a1() && wtb.I.j0.d != 0)) {
                 qdVar.U = qf6.M0(2131752522, null);
-                alertDialog$Builder.j(qf6.M0(2131745830, null), new cvb(this, (byte) 5));
+                alertDialog$Builder.j(qf6.M0(2131745829, null), new cvb(this, (byte) 5));
                 alertDialog$Builder.g(qf6.M0(2131751728, null), new cvb(this, (byte) 6));
             } else {
                 qdVar.U = qf6.M0(2131752502, null);

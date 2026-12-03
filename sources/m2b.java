@@ -23,7 +23,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class m2b implements Runnable {
     public final /* synthetic */ byte a;
@@ -218,7 +218,7 @@ public final /* synthetic */ class m2b implements Runnable {
                             a10.u(null, 2131747545, alertDialog$Builder, null);
                             break;
                         } else {
-                            zt2.v(null, 2131743518, c41.b0(S), R.raw.error, 36);
+                            zt2.v(null, 2131743517, c41.b0(S), R.raw.error, 36);
                             break;
                         }
                     }

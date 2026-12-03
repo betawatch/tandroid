@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Timer;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class bw5 extends lc9 {
     public final Context c;
@@ -115,7 +115,7 @@ public final class bw5 extends lc9 {
             qqb qqbVar = new qqb(context);
             int i2 = wtb.G6;
             qqbVar.g(i2, i2);
-            qqbVar.u(qf6.M0(2131745140, null), "", false, R.drawable.msg_shareout, false);
+            qqbVar.u(qf6.M0(2131745139, null), "", false, R.drawable.msg_shareout, false);
             view = qqbVar;
         } else {
             view = i == 2 ? new fia(context, (ep9) null) : new jx5(context, true);

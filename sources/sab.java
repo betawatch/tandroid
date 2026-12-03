@@ -9,7 +9,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class sab {
     public static void a(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, stb stbVar) {
@@ -27,10 +27,10 @@ public abstract class sab {
     public static void b(TLRPC.StickerSet stickerSet, stb stbVar, Context context, Runnable runnable) {
         if (stickerSet != null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
-            String M0 = qf6.M0(2131744500, null);
+            String M0 = qf6.M0(2131744499, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.M0(2131744501, null);
+            qdVar.U = qf6.M0(2131744500, null);
             alertDialog$Builder.j(qf6.M0(2131751555, null), new k2a(runnable, stickerSet, (byte) 6));
             alertDialog$Builder.g(qf6.M0(2131752562, null), null);
             qdVar.show();
@@ -47,7 +47,7 @@ public abstract class sab {
         String M0 = qf6.M0(z ? 2131751179 : 2131748005, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
-        qdVar.U = qf6.M0(2131744505, null);
+        qdVar.U = qf6.M0(2131744504, null);
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setPadding(pl.M(24.0f), 0, pl.M(20.0f), 0);
         qab qabVar = new qab(context);

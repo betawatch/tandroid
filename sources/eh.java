@@ -31,7 +31,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class eh implements bv7, jr5, k01, gj7, pj, bc9, mp3, ac6, sg6, nd, xb9, lv2, pic {
     public final /* synthetic */ byte a;
@@ -274,7 +274,7 @@ public final /* synthetic */ class eh implements bv7, jr5, k01, gj7, pj, bc9, mp
                     if (locale == null) {
                         locale = Locale.getDefault();
                     }
-                    D0.r = qf6.k(D0.O0(2131742308, "formatterMonthOnly", null), "MMMM", locale);
+                    D0.r = qf6.k(D0.O0(2131742307, "formatterMonthOnly", null), "MMMM", locale);
                 }
             }
         }
@@ -304,7 +304,7 @@ public final /* synthetic */ class eh implements bv7, jr5, k01, gj7, pj, bc9, mp
         Object obj = this.c;
         switch (b) {
             case 6:
-                ((ContactsActivity) obj).l0(view, i2, i);
+                ((ContactsActivity) obj).k0(view, i2, i);
                 break;
             default:
                 rm7 rm7Var = (rm7) obj;

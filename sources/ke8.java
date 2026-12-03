@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ke8 extends e implements as7 {
     public int E;
@@ -208,15 +208,15 @@ public final class ke8 extends e implements as7 {
         if (cs6Var != null) {
             this.actionBar.setTitle(cs6Var.c);
         } else if (!z) {
-            this.actionBar.setTitle(qf6.M0(2131745474, null));
+            this.actionBar.setTitle(qf6.M0(2131745473, null));
         } else if (z) {
-            this.actionBar.setTitle(qf6.M0(2131745477, null));
+            this.actionBar.setTitle(qf6.M0(2131745476, null));
         }
         this.actionBar.setActionBarMenuOnItemClick(new zv5(this, (byte) 20));
         if (this.m0) {
             r7 a = this.actionBar.w().a(0, R.drawable.ic_ab_other);
             a.setSubMenuDelegate(new do4((Object) this, (byte) 25));
-            this.R = a.e(1, R.drawable.msg_list, qf6.M0(2131745058, null));
+            this.R = a.e(1, R.drawable.msg_list, qf6.M0(2131745057, null));
             a.e(2, R.drawable.msg_openin, qf6.M0(2131747510, null));
         }
         if (cs6Var == null) {
@@ -229,9 +229,9 @@ public final class ke8 extends e implements as7 {
             uub.v(searchField, i2, null);
             uub.D(searchField, wtb.Me, null);
             if (!z) {
-                this.Q.setSearchFieldHint(qf6.M0(2131745474, null));
+                this.Q.setSearchFieldHint(qf6.M0(2131745473, null));
             } else if (z) {
-                this.Q.setSearchFieldHint(qf6.M0(2131745477, null));
+                this.Q.setSearchFieldHint(qf6.M0(2131745476, null));
             }
         }
         fe8 fe8Var = new fe8(this, context);

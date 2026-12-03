@@ -22,7 +22,7 @@ import org.telegram.ui.PopupNotificationActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class w0 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -236,7 +236,7 @@ public final /* synthetic */ class w0 implements View.OnClickListener {
                     if (!arrayList2.isEmpty()) {
                         ub7 ub7Var = new ub7((Object) profileActivity, a, x1, (Object) arrayList2, (byte) 16);
                         profileActivity.getMessagesController().O1().e0(x1, a, arrayList2);
-                        c41.b0(profileActivity).K(R.raw.chats_archived, pl.U2(qf6.G(arrayList2.size(), "StoryRemovedFromAlbumTitle", v)), qf6.M0(2131743524, null), ub7Var).j();
+                        c41.b0(profileActivity).K(R.raw.chats_archived, pl.U2(qf6.G(arrayList2.size(), "StoryRemovedFromAlbumTitle", v)), qf6.M0(2131743523, null), ub7Var).j();
                         break;
                     }
                 } else {
@@ -279,7 +279,7 @@ public final /* synthetic */ class w0 implements View.OnClickListener {
                         boolean z4 = z3;
                         profileActivity.D5 = new i71((Object) profileActivity, e, (Object) arrayList3, z3, (byte) 9);
                         ce7 ce7Var = new ce7((Object) profileActivity, (Object) zArr3, (Object) arrayList3, (Object) zArr2, e, (byte) 13);
-                        (z4 ? c41.b0(profileActivity).L(R.raw.contact_check, qf6.G(i, "StorySavedTitle", new Object[0]), qf6.M0(2131744122, null), qf6.M0(2131743524, null), ce7Var).j() : c41.b0(profileActivity).J(R.raw.chats_archived, qf6.G(i, "StoryArchived", new Object[0]), qf6.M0(2131743524, null), 5000, false, ce7Var).j()).w = new ns8(profileActivity, zArr3, b3);
+                        (z4 ? c41.b0(profileActivity).L(R.raw.contact_check, qf6.G(i, "StorySavedTitle", new Object[0]), qf6.M0(2131744121, null), qf6.M0(2131743523, null), ce7Var).j() : c41.b0(profileActivity).J(R.raw.chats_archived, qf6.G(i, "StoryArchived", new Object[0]), qf6.M0(2131743523, null), 5000, false, ce7Var).j()).w = new ns8(profileActivity, zArr3, b3);
                         break;
                     }
                 }
@@ -302,7 +302,7 @@ public final /* synthetic */ class w0 implements View.OnClickListener {
                         a59Var.c.G0();
                         e07 e07Var = a59Var.f;
                         e07Var.b = K0 < i8 ? (byte) 0 : (byte) 1;
-                        e07Var.o(i8, 0, false, false);
+                        e07Var.n(i8, 0, false, false);
                         break;
                     }
                 }

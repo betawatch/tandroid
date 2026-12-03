@@ -13,7 +13,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final class hd1 {
     public final Object a;
@@ -139,7 +139,7 @@ public final class hd1 {
             o31Var.a.setAutoRepeat(true);
             ((o31) this.g).a.f(R.raw.download_progress, 32, 32, null);
             ((o31) this.g).a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            ((o31) this.g).b.setText(qf6.a0(null, null, 2131744349, (String) this.a));
+            ((o31) this.g).b.setText(qf6.a0(null, null, 2131744348, (String) this.a));
             o31 o31Var2 = (o31) this.g;
             s31 s31Var = new s31(stbVar, context, true);
             s31Var.b = new ts0(this, (byte) 23);
@@ -148,7 +148,7 @@ public final class hd1 {
             this.h = eVar != null ? u31.g(eVar, (o31) this.g, -1) : u31.f((FrameLayout) this.c, (o31) this.g, -1);
         }
         if (j2 > 0) {
-            ((o31) this.g).c.c(qf6.a0(null, null, 2131744348, pl.j0(Math.min(j, j2), false, false), pl.j0(j2, false, false)), !z2, true);
+            ((o31) this.g).c.c(qf6.a0(null, null, 2131744347, pl.j0(Math.min(j, j2), false, false), pl.j0(j2, false, false)), !z2, true);
         }
         if (z2) {
             ((u31) this.h).k(true);

@@ -26,7 +26,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public abstract class dt4 {
     public final xs4 A;
@@ -1349,7 +1349,7 @@ public abstract class dt4 {
                     }
                     qt4Var.a.Q(as4Var2, bundle4, false);
                     Bundle bundle5 = new Bundle();
-                    as4Var2.h0.i(bundle5);
+                    as4Var2.h0.h(bundle5);
                     if (!bundle5.isEmpty()) {
                         bundle3.putBundle("registryState", bundle5);
                     }

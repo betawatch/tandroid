@@ -17,7 +17,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class xa8 extends bdb {
     public final /* synthetic */ hib x0;
@@ -75,7 +75,7 @@ public final class xa8 extends bdb {
             }
             if (characterStyle instanceof fec) {
                 ((fec) characterStyle).a();
-                new c41(ob8Var.W0, this.y0).i(qf6.M0(2131743831, null)).j();
+                new c41(ob8Var.W0, this.y0).i(qf6.M0(2131743830, null)).j();
                 return;
             } else {
                 if (characterStyle instanceof ClickableSpan) {
@@ -175,7 +175,7 @@ public final class xa8 extends bdb {
             I.i = (byte) 3;
             I.d0(-pl.M(8.0f), 0.0f);
             final byte b2 = 0;
-            I.l(R.drawable.msg_saved, qf6.M0(2131744363, null), new Runnable(this) { // from class: ua8
+            I.l(R.drawable.msg_saved, qf6.M0(2131744362, null), new Runnable(this) { // from class: ua8
                 public final /* synthetic */ xa8 b;
 
                 {
@@ -196,7 +196,7 @@ public final class xa8 extends bdb {
                             long e = ygc.h(ob8Var2.w2).e();
                             nb8 nb8Var = ob8Var2.I1;
                             B.q0(bda.f(tL_document, null, null, e, null, null, null, null, null, null, false, 0, 0, 0, nb8Var != null ? nb8Var.a : null, null, false));
-                            new c41(ob8Var2.W0, x73Var2).Q(R.raw.saved_messages, 36, pl.P2(qf6.M0(2131744362, null), -1, 2, new sc((byte) 15), null)).k(true);
+                            new c41(ob8Var2.W0, x73Var2).Q(R.raw.saved_messages, 36, pl.P2(qf6.M0(2131744361, null), -1, 2, new sc((byte) 15), null)).k(true);
                             break;
                         default:
                             ob8 ob8Var3 = xa8Var.z0;
@@ -212,12 +212,12 @@ public final class xa8 extends bdb {
                                 vg7Var.e();
                             }
                             ConnectionsManager.getInstance(ob8Var3.w2).sendRequest(tL_account_saveMusic, null);
-                            new c41(ob8Var3.W0, x73Var2).Q(R.raw.ic_save_to_music, 36, qf6.M0(2131744364, null)).k(true);
+                            new c41(ob8Var3.W0, x73Var2).Q(R.raw.ic_save_to_music, 36, qf6.M0(2131744363, null)).k(true);
                             break;
                     }
                 }
             }, document instanceof TLRPC.TL_document);
-            I.b(R.drawable.msg_tone_add, qf6.M0(2131744365, null), new Runnable(this) { // from class: ua8
+            I.b(R.drawable.msg_tone_add, qf6.M0(2131744364, null), new Runnable(this) { // from class: ua8
                 public final /* synthetic */ xa8 b;
 
                 {
@@ -238,7 +238,7 @@ public final class xa8 extends bdb {
                             long e = ygc.h(ob8Var2.w2).e();
                             nb8 nb8Var = ob8Var2.I1;
                             B.q0(bda.f(tL_document, null, null, e, null, null, null, null, null, null, false, 0, 0, 0, nb8Var != null ? nb8Var.a : null, null, false));
-                            new c41(ob8Var2.W0, x73Var2).Q(R.raw.saved_messages, 36, pl.P2(qf6.M0(2131744362, null), -1, 2, new sc((byte) 15), null)).k(true);
+                            new c41(ob8Var2.W0, x73Var2).Q(R.raw.saved_messages, 36, pl.P2(qf6.M0(2131744361, null), -1, 2, new sc((byte) 15), null)).k(true);
                             break;
                         default:
                             ob8 ob8Var3 = xa8Var.z0;
@@ -254,7 +254,7 @@ public final class xa8 extends bdb {
                                 vg7Var.e();
                             }
                             ConnectionsManager.getInstance(ob8Var3.w2).sendRequest(tL_account_saveMusic, null);
-                            new c41(ob8Var3.W0, x73Var2).Q(R.raw.ic_save_to_music, 36, qf6.M0(2131744364, null)).k(true);
+                            new c41(ob8Var3.W0, x73Var2).Q(R.raw.ic_save_to_music, 36, qf6.M0(2131744363, null)).k(true);
                             break;
                     }
                 }
@@ -276,7 +276,7 @@ public final class xa8 extends bdb {
             return;
         }
         if (wcbVar.b == null || wcbVar.c == null) {
-            u31 Q = new c41(ob8Var.W0, x73Var).Q(R.raw.error, 36, qf6.M0(2131744302, null));
+            u31 Q = new c41(ob8Var.W0, x73Var).Q(R.raw.error, 36, qf6.M0(2131744301, null));
             Q.a = 3;
             Q.k(true);
         } else {

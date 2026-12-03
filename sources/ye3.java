@@ -10,7 +10,7 @@ import android.view.Window;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final class ye3 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -46,8 +46,8 @@ public final class ye3 implements View.OnClickListener {
     public final void onClick(View view) {
         switch (this.a) {
             case 0:
-                if (!sl3.E4) {
-                    sl3.E4 = true;
+                if (!sl3.F4) {
+                    sl3.F4 = true;
                     SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
                     String str = "Blue";
                     String string = sharedPreferences.getString("lastDayTheme", "Blue");

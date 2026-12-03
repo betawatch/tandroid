@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class w3c extends e {
     public cw1 E;
@@ -288,7 +288,7 @@ public final class w3c extends e {
             if (!z && longValue != 0 && !getUserConfig().p()) {
                 TLRPC.Document e = em.e(this.currentAccount, l.longValue());
                 if (e != null) {
-                    c41.b0(this).r(e, pl.U2(qf6.M0(2131743503, null)), qf6.M0(2131746749, null), new r3c(this, b)).j();
+                    c41.b0(this).r(e, pl.U2(qf6.M0(2131743502, null)), qf6.M0(2131746749, null), new r3c(this, b)).j();
                     return;
                 }
                 return;

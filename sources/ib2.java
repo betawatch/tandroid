@@ -4,7 +4,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ib2 extends lc9 {
     public final /* synthetic */ jb2 c;
@@ -40,12 +40,12 @@ public final class ib2 extends lc9 {
         if (i2 == 0) {
             hj5 hj5Var = (hj5) view;
             uub.h(wtb.d6, jb2Var.o2, hj5Var);
-            hj5Var.setText(qf6.M0(2131743283, null));
+            hj5Var.setText(qf6.M0(2131743282, null));
             return;
         }
         if (i2 != 1) {
             if (i2 == 2) {
-                ((grb) view).setText(qf6.M0(2131743282, null));
+                ((grb) view).setText(qf6.M0(2131743281, null));
                 return;
             }
             return;

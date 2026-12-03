@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class g9b extends q31 {
     /* JADX WARN: Removed duplicated region for block: B:110:? A[RETURN, SYNTHETIC] */
@@ -82,8 +82,8 @@ public final class g9b extends q31 {
                             boolean z3 = stickerSet2.emojis;
                             TextView textView = this.b;
                             if (!z3) {
-                                textView.setText(qf6.M0(2131744494, null));
-                                this.c.setText(qf6.a0("StickersRemovedInfo", null, 2131744493, stickerSet2.title));
+                                textView.setText(qf6.M0(2131744493, null));
+                                this.c.setText(qf6.a0("StickersRemovedInfo", null, 2131744492, stickerSet2.title));
                                 return;
                             }
                             textView.setText(qf6.M0(2131751128, null));
@@ -111,8 +111,8 @@ public final class g9b extends q31 {
                                 this.c.setText(qf6.a0("EmojiArchivedInfo", null, 2131751143, stickerSet2.title));
                                 return;
                             } else {
-                                textView3.setText(qf6.M0(2131744509, null));
-                                this.c.setText(qf6.a0("StickersArchivedInfo", null, 2131744508, stickerSet2.title));
+                                textView3.setText(qf6.M0(2131744508, null));
+                                this.c.setText(qf6.a0("StickersArchivedInfo", null, 2131744507, stickerSet2.title));
                                 return;
                             }
                         }

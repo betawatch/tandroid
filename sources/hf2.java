@@ -29,7 +29,7 @@ import org.telegram.ui.Components.Switch;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class hf2 extends e implements as7 {
     public int A0;
@@ -557,10 +557,10 @@ public class hf2 extends e implements as7 {
                 byte b = 0;
                 if (z) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    String M0 = qf6.M0(2131743365, null);
+                    String M0 = qf6.M0(2131743364, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.S = M0;
-                    qdVar.U = pl.U2(qf6.a0("UserRestrictionsApplyChangesText", null, 2131743364, ah7.s1(this.currentAccount).M0(Long.valueOf(this.s)).title));
+                    qdVar.U = pl.U2(qf6.a0("UserRestrictionsApplyChangesText", null, 2131743363, ah7.s1(this.currentAccount).M0(Long.valueOf(this.s)).title));
                     alertDialog$Builder.j(qf6.M0(2131754201, null), new ye2(this, b));
                     alertDialog$Builder.g(qf6.M0(2131747294, null), new ye2(this, (byte) 4));
                     showDialog(qdVar);
@@ -583,11 +583,11 @@ public class hf2 extends e implements as7 {
         } else if (i2 == 2) {
             braVar.setTitle(qf6.M0(2131754456, null));
         } else {
-            braVar.setTitle(qf6.M0(2131743366, null));
+            braVar.setTitle(qf6.M0(2131743365, null));
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 27));
         if (this.J || (!this.F && this.x.creator && mhc.D(this.w))) {
-            this.h = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+            this.h = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         }
         y81 y81Var = new y81(this, context, (byte) 1);
         this.fragmentView = y81Var;
@@ -756,7 +756,7 @@ public class hf2 extends e implements as7 {
                                         hf2Var2.a.g(hf2Var2.N0);
                                     }
                                 }, 0, 0, true);
-                                timePickerDialog.setButton(-1, qf6.M0(2131745263, null), timePickerDialog);
+                                timePickerDialog.setButton(-1, qf6.M0(2131745262, null), timePickerDialog);
                                 timePickerDialog.setButton(-2, qf6.M0(2131752562, null), new cf2());
                                 hf2Var.showDialog(timePickerDialog);
                             } catch (Exception e) {
@@ -778,7 +778,7 @@ public class hf2 extends e implements as7 {
                     calendar2.set(13, calendar2.getMaximum(13));
                     calendar2.set(14, calendar2.getMaximum(14));
                     datePicker.setMaxDate(calendar2.getTimeInMillis());
-                    datePickerDialog.setButton(-1, qf6.M0(2131745263, null), datePickerDialog);
+                    datePickerDialog.setButton(-1, qf6.M0(2131745262, null), datePickerDialog);
                     datePickerDialog.setButton(-2, qf6.M0(2131752562, null), new cf2());
                     datePickerDialog.setOnShowListener(new qg(datePicker, b));
                     showDialog(datePickerDialog);
@@ -952,7 +952,7 @@ public class hf2 extends e implements as7 {
                     LinearLayout i9 = ep9.i(context, 1);
                     hj5 hj5Var = new hj5(context, wtb.n5, 23, 15, false, null);
                     hj5Var.setHeight(47);
-                    hj5Var.setText(qf6.M0(2131743353, null));
+                    hj5Var.setText(qf6.M0(2131743352, null));
                     i9.addView(hj5Var);
                     LinearLayout linearLayout = new LinearLayout(context);
                     linearLayout.setOrientation(1);
@@ -966,7 +966,7 @@ public class hf2 extends e implements as7 {
                         fy0Var.setPadding(pl.M(7.0f), 0, pl.M(7.0f), 0);
                         fy0VarArr[i11].setTag(Integer.valueOf(i11));
                         fy0VarArr[i11].setBackgroundDrawable(wtb.L0(false));
-                        fy0VarArr[i11].a(i11 != 0 ? i11 != 1 ? i11 != 2 ? i11 != 3 ? qf6.M0(2131743354, null) : qf6.G(1, "Months", new Object[0]) : qf6.G(1, "Weeks", new Object[0]) : qf6.G(1, "Days", new Object[0]) : qf6.M0(2131743323, null), 0, null, false);
+                        fy0VarArr[i11].a(i11 != 0 ? i11 != 1 ? i11 != 2 ? i11 != 3 ? qf6.M0(2131743353, null) : qf6.G(1, "Months", new Object[0]) : qf6.G(1, "Weeks", new Object[0]) : qf6.G(1, "Days", new Object[0]) : qf6.M0(2131743322, null), 0, null, false);
                         linearLayout.addView(fy0VarArr[i11], sye.o(-1, i10));
                         fy0VarArr[i11].setOnClickListener(new sc1((Object) this, (Object) rfdVar, (byte) 19));
                         i11++;
@@ -1022,10 +1022,10 @@ public class hf2 extends e implements as7 {
                 if (ji2Var.r.b != null) {
                     if (i2 != 2) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                        String M0 = qf6.M0(2131743358, null);
+                        String M0 = qf6.M0(2131743357, null);
                         qd qdVar = alertDialog$Builder.a;
                         qdVar.S = M0;
-                        qdVar.U = qf6.M0(2131743357, null);
+                        qdVar.U = qf6.M0(2131743356, null);
                         alertDialog$Builder.j(qf6.M0(2131747545, null), null);
                         qdVar.show();
                         return;
@@ -1094,10 +1094,10 @@ public class hf2 extends e implements as7 {
                 if (r1.G != null) {
                     if (i2 != 2) {
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                        String M02 = qf6.M0(2131743358, null);
+                        String M02 = qf6.M0(2131743357, null);
                         qd qdVar2 = alertDialog$Builder2.a;
                         qdVar2.S = M02;
-                        qdVar2.U = qf6.M0(2131743357, null);
+                        qdVar2.U = qf6.M0(2131743356, null);
                         alertDialog$Builder2.j(qf6.M0(2131747545, null), null);
                         qdVar2.show();
                         return;
@@ -1110,10 +1110,10 @@ public class hf2 extends e implements as7 {
                             return;
                         }
                         AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(getParentActivity());
-                        String M03 = qf6.M0(2131743358, null);
+                        String M03 = qf6.M0(2131743357, null);
                         qd qdVar3 = alertDialog$Builder3.a;
                         qdVar3.S = M03;
-                        qdVar3.U = qf6.M0(2131743356, null);
+                        qdVar3.U = qf6.M0(2131743355, null);
                         alertDialog$Builder3.j(qf6.M0(2131747545, null), null);
                         qdVar3.show();
                         return;

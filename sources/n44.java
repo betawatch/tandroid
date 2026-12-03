@@ -16,7 +16,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class n44 extends lc9 {
     public boolean E;
@@ -191,7 +191,7 @@ public final class n44 extends lc9 {
             } else {
                 int i17 = this.y;
                 this.y = i17 + 1;
-                sparseArray2.put(i17, qf6.M0(2131744515, null));
+                sparseArray2.put(i17, qf6.M0(2131744514, null));
                 int i18 = i + 1;
                 int size3 = this.J.size();
                 int i19 = 0;
@@ -253,7 +253,7 @@ public final class n44 extends lc9 {
             if (z2) {
                 int i29 = this.y;
                 this.y = i29 + 1;
-                sparseArray2.put(i29, qf6.M0(2131744516, null));
+                sparseArray2.put(i29, qf6.M0(2131744515, null));
                 int i30 = i + 1;
                 String str5 = (String) this.I.get(this.L);
                 if (str5 != null) {

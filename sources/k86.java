@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class k86 extends mz0 implements as7 {
     public static final /* synthetic */ int N2 = 0;
@@ -387,7 +387,7 @@ public class k86 extends mz0 implements as7 {
             return qf6.M0(2131752595, null);
         }
         if (i == 35) {
-            return qf6.M0(2131743513, null);
+            return qf6.M0(2131743512, null);
         }
         switch (i) {
             case 18:
@@ -401,7 +401,7 @@ public class k86 extends mz0 implements as7 {
             case 27:
             case 28:
             case 29:
-                return qf6.M0(2131743513, null);
+                return qf6.M0(2131743512, null);
             case 19:
             case es7.S /* 30 */:
                 return qf6.M0(d1() ? 2131753610 : 2131753648, null);
@@ -634,7 +634,7 @@ public class k86 extends mz0 implements as7 {
                 return qf6.M0(d1() ? 2131753610 : 2131753648, null);
             }
             if (this.T1.d) {
-                return qf6.M0(d1() ? 2131742381 : 2131742383, null);
+                return qf6.M0(d1() ? 2131742380 : 2131742382, null);
             }
             return qf6.M0(d1() ? 2131753512 : 2131753513, null);
         }
@@ -643,7 +643,7 @@ public class k86 extends mz0 implements as7 {
         }
         TLRPC.Chat M0 = ah7.s1(this.a).M0(Long.valueOf(-this.R1));
         if (this.T1.d) {
-            return qf6.a0("YouBoostedChannel2", null, 2131742382, M0.title);
+            return qf6.a0("YouBoostedChannel2", null, 2131742381, M0.title);
         }
         return qf6.M0(d1() ? 2131753610 : 2131753648, null);
     }
@@ -975,17 +975,17 @@ public class k86 extends mz0 implements as7 {
             boolean z = this.m2;
             int i = this.a;
             if (z) {
-                qdVar.U = pl.U2(qf6.a0("RevokeLinkAlertChannel", null, 2131745733, ah7.s1(i).P2 + "/" + oe2.K(chat, false), chat.title));
+                qdVar.U = pl.U2(qf6.a0("RevokeLinkAlertChannel", null, 2131745732, ah7.s1(i).P2 + "/" + oe2.K(chat, false), chat.title));
             } else {
-                qdVar.U = pl.U2(qf6.a0("RevokeLinkAlert", null, 2131745734, ah7.s1(i).P2 + "/" + oe2.K(chat, false), chat.title));
+                qdVar.U = pl.U2(qf6.a0("RevokeLinkAlert", null, 2131745733, ah7.s1(i).P2 + "/" + oe2.K(chat, false), chat.title));
             }
         } else if (this.m2) {
-            qdVar.U = pl.U2(qf6.a0("RevokeLinksAlertChannel", null, 2131745730, new Object[0]));
+            qdVar.U = pl.U2(qf6.a0("RevokeLinksAlertChannel", null, 2131745729, new Object[0]));
         } else {
-            qdVar.U = pl.U2(qf6.a0("RevokeLinksAlert", null, 2131745731, new Object[0]));
+            qdVar.U = pl.U2(qf6.a0("RevokeLinksAlert", null, 2131745730, new Object[0]));
         }
         alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-        alertDialog$Builder.j(qf6.M0(2131745736, null), new y54(this, arrayList, (byte) 17));
+        alertDialog$Builder.j(qf6.M0(2131745735, null), new y54(this, arrayList, (byte) 17));
         qdVar.show();
         TextView textView = (TextView) qdVar.c(-1);
         if (textView != null) {
@@ -1291,7 +1291,7 @@ public class k86 extends mz0 implements as7 {
                 int size = hashSet.size();
                 y76 y76Var3 = this.v2;
                 if (size > 0) {
-                    y76Var3.c(qf6.M0(2131745332, null), true, true);
+                    y76Var3.c(qf6.M0(2131745331, null), true, true);
                 } else {
                     y76Var3.c(qf6.M0(2131754550, null), true, true);
                 }

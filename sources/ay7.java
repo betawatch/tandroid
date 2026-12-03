@@ -4,7 +4,7 @@ import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ay7 implements qic {
     public final /* synthetic */ int a;
@@ -58,7 +58,7 @@ public final /* synthetic */ class ay7 implements qic {
         final oxa oxaVar = this.m;
         final pxa pxaVar = this.n;
         final long j3 = this.o;
-        gy7.r(i, tL_starGiftUnique, this.c, tL_textWithEntities, z, j, null, new jic() { // from class: dy7
+        gy7.s(i, tL_starGiftUnique, this.c, tL_textWithEntities, z, j, null, new jic() { // from class: dy7
             @Override // jic
             public final void a(Object obj2, Object obj3) {
                 l65 l65Var = (l65) obj2;
@@ -74,13 +74,13 @@ public final /* synthetic */ class ay7 implements qic {
                 int i2 = i;
                 stb stbVar2 = stbVar;
                 if (l65Var == null && (tL_error == null || !"STARGIFT_ONCHAIN_PRICE_CHANGED".equals(tL_error.text))) {
-                    gy7.w(context2, i2, stbVar2, kx7Var2.j(), tL_error, j3);
+                    gy7.x(context2, i2, stbVar2, kx7Var2.j(), tL_error, j3);
                     return;
                 }
                 kx7Var2.dismiss();
                 String M0 = qf6.M0(2131749379, null);
                 TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
-                gy7.v(tL_starGiftUnique2, M0);
+                gy7.w(tL_starGiftUnique2, M0);
                 gy7.e(context2, i2, tL_starGiftUnique2, j2, tL_textWithEntities, z, stbVar2, nxaVar, c41Var, oxaVar, pxaVar);
             }
         });

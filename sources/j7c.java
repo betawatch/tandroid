@@ -23,7 +23,7 @@ import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class j7c extends FrameLayout implements as7, ta4, ptb {
     public final i7c E;
@@ -1926,7 +1926,7 @@ public final class j7c extends FrameLayout implements as7, ta4, ptb {
             xd2 xd2Var = new xd2(L, currentAccount, j5, j4, cw1Var, resourceProvider);
             dy5 M = L.M();
             M.b(R.drawable.msg_arrow_back, qf6.M0(2131753741, null), new jo1(L, (byte) 0), false);
-            M.b(R.drawable.msg_tone_on, qf6.M0(2131744988, null), new ge7(L, currentAccount, j5, j4, M, cw1Var, resourceProvider), false);
+            M.b(R.drawable.msg_tone_on, qf6.M0(2131744987, null), new ge7(L, currentAccount, j5, j4, M, cw1Var, resourceProvider), false);
             a8 B2 = M.B();
             M.b(R.drawable.msg_mute_period, qf6.M0(2131748051, null), new ft6((Object) L, (Object) resourceProvider, currentAccount, (Object) xd2Var, (byte) 16), false);
             M.b(R.drawable.msg_customize, qf6.M0(2131747631, null), new ry4((Object) L, j5, j4, (Object) cw1Var, (Object) resourceProvider, (byte) 3), false);
@@ -1936,7 +1936,7 @@ public final class j7c extends FrameLayout implements as7, ta4, ptb {
             long j7 = j7cVar.f;
             ah7 ah7Var2 = ah7Var;
             if (ah7Var2.p2(j7, j6, null)) {
-                M0 = qf6.M0(2131743488, null);
+                M0 = qf6.M0(2131743487, null);
                 i4 = R.drawable.msg_unmute;
             } else {
                 M0 = qf6.M0(2131748057, null);
@@ -1952,7 +1952,7 @@ public final class j7c extends FrameLayout implements as7, ta4, ptb {
                 b = 1;
             } else {
                 if (tL_forumTopic.closed) {
-                    M02 = qf6.M0(2131745796, null);
+                    M02 = qf6.M0(2131745795, null);
                     i5 = R.drawable.msg_topic_restart;
                 } else {
                     M02 = qf6.M0(2131751996, null);

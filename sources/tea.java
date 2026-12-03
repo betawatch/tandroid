@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class tea extends FrameLayout {
     public boolean a;
@@ -199,9 +199,9 @@ public final class tea extends FrameLayout {
             bf0Var.setRoundRadius(pl.M(21.0f));
             bf0Var.g(X1, pc0Var);
             textView4.setText(mhc.r(X1));
-            textView3.setText(qf6.M0(2131745273, null));
+            textView3.setText(qf6.M0(2131745272, null));
             if (TLObject.hasFlag(tL_connectedBot.flags, 2)) {
-                textView2.setText(qf6.a0(null, null, 2131745271, qf6.x(tL_connectedBot.date, false)));
+                textView2.setText(qf6.a0(null, null, 2131745270, qf6.x(tL_connectedBot.date, false)));
                 return;
             }
             return;

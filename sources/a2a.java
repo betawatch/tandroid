@@ -27,7 +27,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class a2a extends FrameLayout implements as7 {
     public static qd I;
@@ -104,7 +104,7 @@ public abstract class a2a extends FrameLayout implements as7 {
         } else {
             spannableString = tx3.m(d.f, textPaint.getFontMetricsInt(), false, null, 0);
         }
-        SpannableStringBuilder append = new SpannableStringBuilder(spannableString).append((CharSequence) "  ").append((CharSequence) qf6.M0(TextUtils.isEmpty(J1) ? 2131745594 : 2131745582, null));
+        SpannableStringBuilder append = new SpannableStringBuilder(spannableString).append((CharSequence) "  ").append((CharSequence) qf6.M0(TextUtils.isEmpty(J1) ? 2131745593 : 2131745581, null));
         qd qdVar = vdVar.a;
         qdVar.S = append;
         final u1a u1aVar = new u1a(context, stbVar);
@@ -118,7 +118,7 @@ public abstract class a2a extends FrameLayout implements as7 {
         int i2 = wtb.j5;
         uub.X(u1aVar, i2, stbVar);
         uub.l(u1aVar, 34, wtb.Oi, stbVar);
-        u1aVar.setHintText(qf6.M0(2131745595, null));
+        u1aVar.setHintText(qf6.M0(2131745594, null));
         u1aVar.setSingleLine(true);
         u1aVar.setFocusable(true);
         u1aVar.setInputType(TLObject.FLAG_14);
@@ -131,12 +131,12 @@ public abstract class a2a extends FrameLayout implements as7 {
         TextView textView = new TextView(context);
         uub.X(textView, i2, stbVar);
         textView.setTextSize(1, 16.0f);
-        textView.setText(qf6.M0(2131745593, null));
+        textView.setText(qf6.M0(2131745592, null));
         i3.addView(textView, sye.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
         i3.addView(u1aVar, sye.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         vdVar.n(i3);
         qdVar.a = pl.M(292.0f);
-        vdVar.j(qf6.M0(2131745659, null), new kf((Object) u1aVar, i, (Object) reaction, (byte) 15));
+        vdVar.j(qf6.M0(2131745658, null), new kf((Object) u1aVar, i, (Object) reaction, (byte) 15));
         vdVar.g(qf6.M0(2131752562, null), new dx9((byte) 16));
         if (z) {
             I = qdVar;

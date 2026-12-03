@@ -38,7 +38,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class t85 {
     public final int a;
@@ -65,7 +65,7 @@ public final class t85 {
 
     public static String C(String str) {
         if (TextUtils.isEmpty(str)) {
-            return qf6.M0(2131742528, null);
+            return qf6.M0(2131742527, null);
         }
         if (str.length() <= 10) {
             return str;
@@ -135,12 +135,12 @@ public final class t85 {
                 if (z) {
                     TL_wallet.tonConnectManifest tonconnectmanifest2 = tonconnectsession.manifest;
                     if (tonconnectmanifest2 != null) {
-                        textView2.setText(qf6.V(null, null, 2131742795, tonconnectmanifest2.name));
+                        textView2.setText(qf6.V(null, null, 2131742794, tonconnectmanifest2.name));
                     } else {
-                        textView2.setText(qf6.M0(2131742794, null));
+                        textView2.setText(qf6.M0(2131742793, null));
                     }
                 } else {
-                    textView2.setText(qf6.V(null, null, 2131742795, mhc.r(tL_urlAuthResultRequest.bot)));
+                    textView2.setText(qf6.V(null, null, 2131742794, mhc.r(tL_urlAuthResultRequest.bot)));
                 }
                 uub.X(textView2, i5, stbVar);
                 i3.addView(textView2, sye.t(-2, -2, 49, 36, 16, 36, 0));
@@ -154,7 +154,7 @@ public final class t85 {
                 if (!z) {
                     D.g.getClass();
                     if (!w(o85Var)) {
-                        M0 = qf6.M0(2131742798, null);
+                        M0 = qf6.M0(2131742797, null);
                         textView3.setText(M0);
                         uub.X(textView3, i5, stbVar);
                         i3.addView(textView3, sye.t(-2, -2, 49, 36, 16, 36, 28));
@@ -181,7 +181,7 @@ public final class t85 {
                         frameLayout2.addView(lxcVar);
                         TextView textView4 = new TextView(context);
                         textView4.setTextSize(1, 14.0f);
-                        ep9.p(textView4, 17, null, 2131742797);
+                        ep9.p(textView4, 17, null, 2131742796);
                         uub.X(textView4, wtb.z6, stbVar);
                         i3.addView(textView4, sye.t(-2, -2, 49, 36, 16, 36, 28));
                         LinearLayout linearLayout = new LinearLayout(context);
@@ -191,10 +191,10 @@ public final class t85 {
                         final b61 b61Var = new b61(stbVar, context, true);
                         b61Var.setRoundRadius(24);
                         b61Var.e();
-                        b61Var.setText(qf6.M0(2131742814, null));
+                        b61Var.setText(qf6.M0(2131742813, null));
                         linearLayout.addView(b61Var, sye.m(1.0f, 0, 44, 0, 6, 0));
                         final b61 i7 = zzb.i(24, stbVar, context, true);
-                        i7.setText(qf6.M0(2131742799, null));
+                        i7.setText(qf6.M0(2131742798, null));
                         linearLayout.addView(i7, sye.m(1.0f, 0, 44, 6, 0, 0));
                         final mp7 mp7Var = new mp7(context, i3, stbVar);
                         mp7Var.x0 = new m85(i7);
@@ -285,7 +285,7 @@ public final class t85 {
                         return mp7Var;
                     }
                 }
-                M0 = qf6.M0(2131742796, null);
+                M0 = qf6.M0(2131742795, null);
                 textView3.setText(M0);
                 uub.X(textView3, i5, stbVar);
                 i3.addView(textView3, sye.t(-2, -2, 49, 36, 16, 36, 28));
@@ -306,7 +306,7 @@ public final class t85 {
                 frameLayout22.addView(lxcVar);
                 TextView textView42 = new TextView(context);
                 textView42.setTextSize(1, 14.0f);
-                ep9.p(textView42, 17, null, 2131742797);
+                ep9.p(textView42, 17, null, 2131742796);
                 uub.X(textView42, wtb.z6, stbVar);
                 i3.addView(textView42, sye.t(-2, -2, 49, 36, 16, 36, 28));
                 LinearLayout linearLayout2 = new LinearLayout(context);
@@ -316,10 +316,10 @@ public final class t85 {
                 final b61 b61Var2 = new b61(stbVar, context, true);
                 b61Var2.setRoundRadius(24);
                 b61Var2.e();
-                b61Var2.setText(qf6.M0(2131742814, null));
+                b61Var2.setText(qf6.M0(2131742813, null));
                 linearLayout2.addView(b61Var2, sye.m(1.0f, 0, 44, 0, 6, 0));
                 final b61 i72 = zzb.i(24, stbVar, context, true);
-                i72.setText(qf6.M0(2131742799, null));
+                i72.setText(qf6.M0(2131742798, null));
                 linearLayout2.addView(i72, sye.m(1.0f, 0, 44, 6, 0, 0));
                 final mp7 mp7Var2 = new mp7(context, i3, stbVar);
                 mp7Var2.x0 = new m85(i72);
@@ -431,7 +431,7 @@ public final class t85 {
         textView32.setGravity(17);
         if (!z) {
         }
-        M0 = qf6.M0(2131742796, null);
+        M0 = qf6.M0(2131742795, null);
         textView32.setText(M0);
         uub.X(textView32, i5, stbVar);
         i3.addView(textView32, sye.t(-2, -2, 49, 36, 16, 36, 28));
@@ -451,7 +451,7 @@ public final class t85 {
         frameLayout222.addView(lxcVar);
         TextView textView422 = new TextView(context);
         textView422.setTextSize(1, 14.0f);
-        ep9.p(textView422, 17, null, 2131742797);
+        ep9.p(textView422, 17, null, 2131742796);
         uub.X(textView422, wtb.z6, stbVar);
         i3.addView(textView422, sye.t(-2, -2, 49, 36, 16, 36, 28));
         LinearLayout linearLayout22 = new LinearLayout(context);
@@ -461,10 +461,10 @@ public final class t85 {
         final b61 b61Var22 = new b61(stbVar, context, true);
         b61Var22.setRoundRadius(24);
         b61Var22.e();
-        b61Var22.setText(qf6.M0(2131742814, null));
+        b61Var22.setText(qf6.M0(2131742813, null));
         linearLayout22.addView(b61Var22, sye.m(1.0f, 0, 44, 0, 6, 0));
         final b61 i722 = zzb.i(24, stbVar, context, true);
-        i722.setText(qf6.M0(2131742799, null));
+        i722.setText(qf6.M0(2131742798, null));
         linearLayout22.addView(i722, sye.m(1.0f, 0, 44, 6, 0, 0));
         final mp7 mp7Var22 = new mp7(context, i3, stbVar);
         mp7Var22.x0 = new m85(i722);

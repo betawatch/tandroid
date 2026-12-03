@@ -15,7 +15,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public abstract class zp9 extends np9 implements ls3 {
     public static Paint r0;
@@ -80,7 +80,7 @@ public abstract class zp9 extends np9 implements ls3 {
     @Override // np9
     public final CharSequence F(int i) {
         String M0 = qf6.M0(r0() ? 2131753918 : 2131753933, null);
-        return (!s0() || this.q0.b()) ? M0 : TextUtils.concat(M0, ", ", qf6.M0(2131744903, null));
+        return (!s0() || this.q0.b()) ? M0 : TextUtils.concat(M0, ", ", qf6.M0(2131744902, null));
     }
 
     @Override // np9

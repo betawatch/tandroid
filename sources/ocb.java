@@ -25,7 +25,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public abstract class ocb {
     public static z45 b;
@@ -50,7 +50,7 @@ public abstract class ocb {
     private static final Path t = new Path();
 
     public static void a(ura uraVar) {
-        String M0 = qf6.M0(2131743439, null);
+        String M0 = qf6.M0(2131743438, null);
         if (M0.indexOf("…") <= 0) {
             uraVar.l(M0, false);
             return;
@@ -143,7 +143,7 @@ public abstract class ocb {
 
     public static SpannableStringBuilder f() {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "d ").append((CharSequence) qf6.M0(2131744376, null));
+        spannableStringBuilder.append((CharSequence) "d ").append((CharSequence) qf6.M0(2131744375, null));
         spannableStringBuilder.setSpan(new no2(R.drawable.msg_mini_replystory2, 0), 0, 1, 0);
         return spannableStringBuilder;
     }
@@ -1219,7 +1219,7 @@ public abstract class ocb {
     }
 
     public static CharSequence u(TextView textView, boolean z) {
-        String M0 = z ? qf6.M0(2131744310, null) : qf6.M0(2131743439, null);
+        String M0 = z ? qf6.M0(2131744309, null) : qf6.M0(2131743438, null);
         if (M0.indexOf("…") <= 0) {
             return M0;
         }

@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class eb7 extends ly0 {
     public final gf0 h1;
@@ -235,9 +235,9 @@ public final class eb7 extends ly0 {
             iz7 iz7Var = this.k1;
             int i3 = this.t1;
             if ((i3 & 4) != 0) {
-                iz7Var.setText(qf6.a0(null, null, 2131744055, this.q1.g()));
+                iz7Var.setText(qf6.a0(null, null, 2131744054, this.q1.g()));
             } else if ((i3 & 2) != 0) {
-                iz7Var.setText(qf6.a0(null, null, 2131744054, this.p1.g()));
+                iz7Var.setText(qf6.a0(null, null, 2131744053, this.p1.g()));
             } else {
                 iz7Var.setText(qf6.M0(2131746791, null));
             }

@@ -15,7 +15,7 @@ import java.util.List;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class rm7 extends mz0 {
     public static rm7 l2;
@@ -81,7 +81,7 @@ public final class rm7 extends mz0 {
         int i2 = wtb.h5;
         uub.h(i2, this.H0, om7Var);
         om7Var.setOnSearchTextChange(new lm7(this, (byte) 0));
-        om7Var.b.s(qf6.M0(2131745549, null), false);
+        om7Var.b.s(qf6.M0(2131745548, null), false);
         tb tbVar = new tb((byte) 21, getContext(), this);
         this.Q1 = tbVar;
         ViewGroup viewGroup = this.b;
@@ -275,7 +275,7 @@ public final class rm7 extends mz0 {
                 j = e;
                 if (!arrayList5.isEmpty()) {
                     i += pl.M(f);
-                    arrayList2.add(x7a.b(qf6.M0(2131745535, null)));
+                    arrayList2.add(x7a.b(qf6.M0(2131745534, null)));
                     arrayList2.addAll(arrayList5);
                 }
             }
@@ -348,7 +348,7 @@ public final class rm7 extends mz0 {
                 mm7 mm7Var = new mm7(this, (byte) 1);
                 i95 i95Var = y7aVar2.w;
                 if (i95Var != null) {
-                    i95Var.a(qf6.M0(2131743269, null), mm7Var);
+                    i95Var.a(qf6.M0(2131743268, null), mm7Var);
                 }
             } else {
                 i95 i95Var2 = y7aVar2.w;

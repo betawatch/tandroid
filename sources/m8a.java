@@ -22,7 +22,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class m8a extends ScrollView implements ptb {
     public final um E;
@@ -98,8 +98,8 @@ public abstract class m8a extends ScrollView implements ptb {
         l7Var.setImeOptions(268435462);
         l7Var.setGravity((qf6.a0 ? 5 : 3) | 16);
         l8aVar.addView(l7Var);
-        l7Var.setHintText(qf6.M0(2131745549, null));
-        this.c = (int) l7Var.getPaint().measureText(qf6.M0(2131745549, null));
+        l7Var.setHintText(qf6.M0(2131745548, null));
+        this.c = (int) l7Var.getPaint().measureText(qf6.M0(2131745548, null));
         l7Var.addTextChangedListener(new ql6(this, (byte) 12));
     }
 

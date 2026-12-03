@@ -8,7 +8,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class wf1 extends FrameLayout {
     public static final /* synthetic */ int f = 0;
@@ -49,7 +49,7 @@ public final class wf1 extends FrameLayout {
         addView(oa6Var, sye.e(-1, -2, 48));
         addView(vf1Var, sye.e(-1, -2, 48));
         if (xf1Var.y == 0) {
-            oa6Var.setText(pl.U2(qf6.M0(2131743299, null)));
+            oa6Var.setText(pl.U2(qf6.M0(2131743298, null)));
             return;
         }
         String M0 = qf6.M0(2131752911, null);

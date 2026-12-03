@@ -11,7 +11,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes3.dex */
 public final class xdb extends FrameLayout implements ptb {
     public final Paint a;
@@ -33,7 +33,7 @@ public final class xdb extends FrameLayout implements ptb {
         setWillNotDraw(false);
         TextView textView = new TextView(context);
         this.c = textView;
-        zt2.q(14.0f, 1, 2131744306, textView, null);
+        zt2.q(14.0f, 1, 2131744305, textView, null);
         textView.setTextColor(-1);
         addView(textView, sye.d(-2, -2.0f, 19, 44.0f, 0.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(context);
@@ -49,7 +49,7 @@ public final class xdb extends FrameLayout implements ptb {
         int M = pl.M(16.0f);
         textView3.setBackground(wtb.i0(M, M, M, M, 536870911, 956301311, 956301311));
         textView3.setTypeface(pl.o());
-        en4.u(14.0f, 2131743582, 1, textView3, null);
+        en4.u(14.0f, 2131743581, 1, textView3, null);
         textView3.setTextColor(-1);
         textView3.setGravity(17);
         addView(textView3, sye.d(-2, 32.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));

@@ -15,7 +15,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ppb extends LinearLayout {
     public float E;
@@ -113,7 +113,7 @@ public final class ppb extends LinearLayout {
         int i9 = wtb.G6;
         TextView b = t6f.b(context, 20.0f, i9, true, null);
         b.setGravity(17);
-        b.setText(qf6.M0(z5 ? 2131743914 : z ? 2131743922 : 2131743916, null));
+        b.setText(qf6.M0(z5 ? 2131743913 : z ? 2131743921 : 2131743915, null));
         i7.addView(b, sye.d(-1, -2.0f, 49, 32.0f, 15.0f, 32.0f, 0.0f));
         TextView b2 = t6f.b(context, 14.0f, i9, false, null);
         b2.setGravity(17);
@@ -137,7 +137,7 @@ public final class ppb extends LinearLayout {
             if (!z) {
                 ly0Var = g;
                 spannableStringBuilder.setSpan(new br4(wtb.ee, null), 0, spannableStringBuilder.length(), 33);
-                b2.setText(pl.I2(pl.U2(qf6.a0(null, null, !z5 ? 2131743915 : z ? 2131743923 : 2131743917, mhc.k(user, true), M0.title)), spannableStringBuilder, "un1"));
+                b2.setText(pl.I2(pl.U2(qf6.a0(null, null, !z5 ? 2131743914 : z ? 2131743922 : 2131743916, mhc.k(user, true), M0.title)), spannableStringBuilder, "un1"));
                 i7.addView(b2, sye.d(-1, -2.0f, 49, 32.0f, 10.0f, 32.0f, 25.0f));
                 LinearLayout linearLayout = new LinearLayout(context);
                 linearLayout.setOrientation(0);
@@ -184,13 +184,13 @@ public final class ppb extends LinearLayout {
                 i7.addView(i10, sye.t(-1, 48, 7, 16, 16, 16, 16));
                 final boolean[] zArr = new boolean[1];
                 if (z4) {
-                    i10.setText(q0b.f2(qf6.M0(2131743527, null)));
+                    i10.setText(q0b.f2(qf6.M0(2131743526, null)));
                     ly0 ly0Var3 = ly0Var;
                     i10.setOnClickListener(new aob(ly0Var3, zArr, (byte) 2));
                     ly0Var2 = ly0Var3;
                 } else {
                     final ly0 ly0Var4 = ly0Var;
-                    i10.setText(qf6.M0(mhc.D(user) ? TextUtils.isEmpty(str) ? 2131743921 : 2131743919 : TextUtils.isEmpty(str) ? 2131743920 : 2131743918, null));
+                    i10.setText(qf6.M0(mhc.D(user) ? TextUtils.isEmpty(str) ? 2131743920 : 2131743918 : TextUtils.isEmpty(str) ? 2131743919 : 2131743917, null));
                     ly0Var2 = ly0Var4;
                     i10.setOnClickListener(new View.OnClickListener() { // from class: gpb
                         @Override // android.view.View.OnClickListener
@@ -221,7 +221,7 @@ public final class ppb extends LinearLayout {
         Paint paint = new Paint(1);
         paint.setColor(wtb.p1(0.1f, i2));
         spannableStringBuilder.setSpan(new lpb(i2, paint, str2), 0, spannableStringBuilder.length(), 33);
-        b2.setText(pl.I2(pl.U2(qf6.a0(null, null, !z5 ? 2131743915 : z ? 2131743923 : 2131743917, mhc.k(user, true), M0.title)), spannableStringBuilder, "un1"));
+        b2.setText(pl.I2(pl.U2(qf6.a0(null, null, !z5 ? 2131743914 : z ? 2131743922 : 2131743916, mhc.k(user, true), M0.title)), spannableStringBuilder, "un1"));
         i7.addView(b2, sye.d(-1, -2.0f, 49, 32.0f, 10.0f, 32.0f, 25.0f));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);

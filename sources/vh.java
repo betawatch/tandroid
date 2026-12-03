@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vh implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -203,7 +203,7 @@ public final /* synthetic */ class vh implements View.OnClickListener {
                 uub.x(actionBarPopupWindow$ActionBarPopupWindowLayout, mutate, wtb.G8, cw1Var2.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
                 actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(mutate);
                 a8 a8Var = new a8(cw1Var2.getParentActivity(), true, true);
-                a8Var.j(qf6.M0(2131743595, null), R.drawable.msg_translate, null);
+                a8Var.j(qf6.M0(2131743594, null), R.drawable.msg_translate, null);
                 a8Var.setOnClickListener(new vh(cw1Var2, str, str2, charSequence, r11, (byte) 5));
                 actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
                 m8 m8Var2 = new m8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
@@ -398,7 +398,7 @@ public final /* synthetic */ class vh implements View.OnClickListener {
                     int i4 = -ob8Var2.l1;
                     ob8Var2.l1 = i4;
                     pl.C3(i4, view, null);
-                    zzb.x(null, 2131744311, new c41(ob8Var2.W0, x73Var2), null);
+                    zzb.x(null, 2131744310, new c41(ob8Var2.W0, x73Var2), null);
                     break;
                 } else {
                     Activity X = pl.X(context2);
@@ -498,7 +498,7 @@ public final /* synthetic */ class vh implements View.OnClickListener {
                 } else {
                     U2.replace(0, 1, (CharSequence) U2.toString().substring(0, 1).toUpperCase());
                 }
-                c41.b0(bt1Var.c).K(R.raw.msg_translate, U2, qf6.M0(2131745208, null), new byb(bt1Var, (byte) 9)).j();
+                c41.b0(bt1Var.c).K(R.raw.msg_translate, U2, qf6.M0(2131745207, null), new byb(bt1Var, (byte) 9)).j();
                 m8Var4.d(true);
                 break;
         }

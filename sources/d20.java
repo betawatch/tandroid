@@ -11,7 +11,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class d20 implements RequestDelegate {
     public final /* synthetic */ byte a = 0;
@@ -95,10 +95,10 @@ public final /* synthetic */ class d20 implements RequestDelegate {
                                                             g30 g30Var3 = g30Var2;
                                                             switch (b6) {
                                                                 case 0:
-                                                                    new c41((FrameLayout) g30Var3.b, g30Var3.H0).t(qf6.a0(null, null, 2131743517, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new c41((FrameLayout) g30Var3.b, g30Var3.H0).t(qf6.a0(null, null, 2131743516, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     break;
                                                                 default:
-                                                                    new c41((FrameLayout) g30Var3.b, g30Var3.H0).t(qf6.a0(null, null, 2131743517, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new c41((FrameLayout) g30Var3.b, g30Var3.H0).t(qf6.a0(null, null, 2131743516, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     break;
                                                             }
                                                         }
@@ -136,10 +136,10 @@ public final /* synthetic */ class d20 implements RequestDelegate {
                                                             g30 g30Var3 = g30Var2;
                                                             switch (b6) {
                                                                 case 0:
-                                                                    new c41((FrameLayout) g30Var3.b, g30Var3.H0).t(qf6.a0(null, null, 2131743517, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new c41((FrameLayout) g30Var3.b, g30Var3.H0).t(qf6.a0(null, null, 2131743516, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     break;
                                                                 default:
-                                                                    new c41((FrameLayout) g30Var3.b, g30Var3.H0).t(qf6.a0(null, null, 2131743517, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new c41((FrameLayout) g30Var3.b, g30Var3.H0).t(qf6.a0(null, null, 2131743516, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     break;
                                                             }
                                                         }
@@ -198,10 +198,10 @@ public final /* synthetic */ class d20 implements RequestDelegate {
                                                             g30 g30Var3 = g30Var2;
                                                             switch (b6) {
                                                                 case 0:
-                                                                    new c41((FrameLayout) g30Var3.b, g30Var3.H0).t(qf6.a0(null, null, 2131743517, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new c41((FrameLayout) g30Var3.b, g30Var3.H0).t(qf6.a0(null, null, 2131743516, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     break;
                                                                 default:
-                                                                    new c41((FrameLayout) g30Var3.b, g30Var3.H0).t(qf6.a0(null, null, 2131743517, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new c41((FrameLayout) g30Var3.b, g30Var3.H0).t(qf6.a0(null, null, 2131743516, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     break;
                                                             }
                                                         }
@@ -239,10 +239,10 @@ public final /* synthetic */ class d20 implements RequestDelegate {
                                                             g30 g30Var3 = g30Var2;
                                                             switch (b6) {
                                                                 case 0:
-                                                                    new c41((FrameLayout) g30Var3.b, g30Var3.H0).t(qf6.a0(null, null, 2131743517, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new c41((FrameLayout) g30Var3.b, g30Var3.H0).t(qf6.a0(null, null, 2131743516, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     break;
                                                                 default:
-                                                                    new c41((FrameLayout) g30Var3.b, g30Var3.H0).t(qf6.a0(null, null, 2131743517, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new c41((FrameLayout) g30Var3.b, g30Var3.H0).t(qf6.a0(null, null, 2131743516, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     break;
                                                             }
                                                         }

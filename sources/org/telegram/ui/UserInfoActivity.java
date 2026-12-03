@@ -17,7 +17,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public class UserInfoActivity extends nfc implements as7 {
     public String F;
@@ -101,11 +101,11 @@ public class UserInfoActivity extends nfc implements as7 {
         arrayList.add(cec.v(qf6.M0(2131751290, null)));
         if (f != null) {
             this.numberRow = arrayList.size();
-            arrayList.add(cha.i(7, -11154873, -14175180, R.drawable.settings_calls, zzb.k(new StringBuilder("+"), f.phone, fc8.g()), qf6.M0(2131743897, null), null));
+            arrayList.add(cha.i(7, -11154873, -14175180, R.drawable.settings_calls, zzb.k(new StringBuilder("+"), f.phone, fc8.g()), qf6.M0(2131743896, null), null));
         }
         this.usernameRow = arrayList.size();
         if (mhc.p(f) != null) {
-            arrayList.add(cha.i(8, -1007845, -1996271, R.drawable.filled_chatlist_mention, "@" + mhc.p(f), qf6.M0(2131743313, null), null));
+            arrayList.add(cha.i(8, -1007845, -1996271, R.drawable.filled_chatlist_mention, "@" + mhc.p(f), qf6.M0(2131743312, null), null));
         } else {
             arrayList.add(cha.i(8, -1007845, -1996271, R.drawable.filled_chatlist_mention, qf6.M0(2131754356, null), null, null));
         }
@@ -192,7 +192,7 @@ public class UserInfoActivity extends nfc implements as7 {
         }
         if (!arrayList2.isEmpty()) {
             if (!z) {
-                arrayList.add(cec.v(qf6.M0(2131745205, null)));
+                arrayList.add(cec.v(qf6.M0(2131745204, null)));
             }
             for (int i5 = 0; i5 < arrayList2.size(); i5++) {
                 int intValue = ((Integer) arrayList2.get(i5)).intValue();
@@ -355,7 +355,7 @@ public class UserInfoActivity extends nfc implements as7 {
             this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_close);
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new bt8(this, (byte) 25));
-        this.x = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+        this.x = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         f0(false);
         i0();
         return this.fragmentView;
@@ -433,7 +433,7 @@ public class UserInfoActivity extends nfc implements as7 {
         if (tL_error == null) {
             if (tLObject2 instanceof TLRPC.TL_boolFalse) {
                 this.x.b(false);
-                zzb.x(null, 2131743518, c41.b0(this), null);
+                zzb.x(null, 2131743517, c41.b0(this), null);
                 return;
             }
             this.Q = true;

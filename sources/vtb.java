@@ -19,7 +19,7 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class vtb implements as7 {
     public int E;
@@ -516,19 +516,19 @@ public final class vtb implements as7 {
 
     public final String l() {
         if ("Blue".equals(this.a)) {
-            return qf6.M0(2131743823, null);
+            return qf6.M0(2131743822, null);
         }
         if ("Dark Blue".equals(this.a)) {
-            return qf6.M0(2131743820, null);
-        }
-        if ("Arctic Blue".equals(this.a)) {
-            return qf6.M0(2131743824, null);
-        }
-        if ("Day".equals(this.a)) {
             return qf6.M0(2131743819, null);
         }
+        if ("Arctic Blue".equals(this.a)) {
+            return qf6.M0(2131743823, null);
+        }
+        if ("Day".equals(this.a)) {
+            return qf6.M0(2131743818, null);
+        }
         if ("Night".equals(this.a)) {
-            return qf6.M0(2131743812, null);
+            return qf6.M0(2131743811, null);
         }
         TLRPC.TL_theme tL_theme = this.G;
         return tL_theme != null ? tL_theme.title : this.a;

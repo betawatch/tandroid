@@ -39,7 +39,7 @@ import org.telegram.ui.PopupNotificationActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fa5 implements Runnable {
     public final /* synthetic */ byte a;
@@ -753,7 +753,7 @@ public final /* synthetic */ class fa5 implements Runnable {
                 l65 l65Var = (l65) this.d;
                 int i24 = this.b;
                 jy7Var.run();
-                pl.e3(new mn0(pl.U2(qf6.a0(null, null, 2131749520, gy7.l(l65Var.b), qf6.x(i24, true))), c == true ? 1 : 0));
+                pl.e3(new mn0(pl.U2(qf6.a0(null, null, 2131749520, gy7.m(l65Var.b), qf6.x(i24, true))), c == true ? 1 : 0));
                 return;
             case 20:
                 OpusDred.lambda$download$7((TLObject) this.c, (TLRPC.TL_error) this.d, this.b);
@@ -878,7 +878,7 @@ public final /* synthetic */ class fa5 implements Runnable {
                     c41.b0(profileActivity).i(qf6.M0(2131753706, null)).j();
                     return;
                 } else {
-                    c41.b0(profileActivity).i(qf6.M0(2131743831, null)).j();
+                    c41.b0(profileActivity).i(qf6.M0(2131743830, null)).j();
                     return;
                 }
             case 28:

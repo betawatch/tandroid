@@ -16,7 +16,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public abstract class rn3 extends lc9 {
     public boolean A0;
@@ -1362,7 +1362,7 @@ public abstract class rn3 extends lc9 {
                                         tL_sponsoredPeer = null;
                                         charSequence4 = null;
                                         z6 = true;
-                                        charSequence5 = qf6.M0(2131745614, null);
+                                        charSequence5 = qf6.M0(2131745613, null);
                                     } else {
                                         tL_sponsoredPeer = null;
                                         charSequence4 = charSequence3;
@@ -1786,7 +1786,7 @@ public abstract class rn3 extends lc9 {
                         if (i4 >= L) {
                             if (i4 != L || !O()) {
                                 if (i4 == J() + (arrayList7.isEmpty() ? 0 : arrayList7.size() + 1) + (arrayList15.isEmpty() ? 0 : arrayList15.size() + 1) && !this.s.isEmpty()) {
-                                    i95Var2.setText(qf6.M0(2131745536, null));
+                                    i95Var2.setText(qf6.M0(2131745535, null));
                                     break;
                                 } else {
                                     i4 -= J();
@@ -1958,7 +1958,7 @@ public abstract class rn3 extends lc9 {
                     } else {
                         if (i4 == 0) {
                             str3 = null;
-                            str6 = qf6.M0(2131743635, null);
+                            str6 = qf6.M0(2131743634, null);
                         } else {
                             str3 = null;
                             str6 = null;
@@ -1998,7 +1998,7 @@ public abstract class rn3 extends lc9 {
                                                     rn3 rn3Var = this.b;
                                                     boolean z12 = rn3Var.I0;
                                                     rn3Var.I0 = !z12;
-                                                    i95Var.setRightText(qf6.M0(!z12 ? 2131745052 : 2131745053, null));
+                                                    i95Var.setRightText(qf6.M0(!z12 ? 2131745051 : 2131745052, null));
                                                     rn3Var.f();
                                                     break;
                                                 default:
@@ -2019,7 +2019,7 @@ public abstract class rn3 extends lc9 {
                                             }
                                         }
                                     };
-                                    str4 = qf6.M0(2131745469, null);
+                                    str4 = qf6.M0(2131745468, null);
                                     spannableStringBuilder = H4;
                                     runnable = runnable3;
                                 } else {
@@ -2036,7 +2036,7 @@ public abstract class rn3 extends lc9 {
                                     }
                                     Object[] objArr = new Object[1];
                                     objArr[c] = str5;
-                                    str4 = qf6.a0(null, null, 2131745457, objArr);
+                                    str4 = qf6.a0(null, null, 2131745456, objArr);
                                 }
                             } else {
                                 r72 = null;
@@ -2077,7 +2077,7 @@ public abstract class rn3 extends lc9 {
                                                 rn3 rn3Var = this.b;
                                                 boolean z12 = rn3Var.I0;
                                                 rn3Var.I0 = !z12;
-                                                i95Var2.setRightText(qf6.M0(!z12 ? 2131745052 : 2131745053, null));
+                                                i95Var2.setRightText(qf6.M0(!z12 ? 2131745051 : 2131745052, null));
                                                 rn3Var.f();
                                                 break;
                                             default:
@@ -2113,7 +2113,7 @@ public abstract class rn3 extends lc9 {
                         }
                         if (r0 == 0) {
                             if (spannableStringBuilder == null) {
-                                i95Var.b(str4, qf6.M0(z10 ? 2131745052 : 2131745053, r72), new cn3(r0, (byte) 0));
+                                i95Var.b(str4, qf6.M0(z10 ? 2131745051 : 2131745052, r72), new cn3(r0, (byte) 0));
                                 i95Var.setRightTextMargin(16);
                                 break;
                             } else {
@@ -2250,19 +2250,19 @@ public abstract class rn3 extends lc9 {
                 int i3 = wtb.G6;
                 uub.X(textView, i3, null);
                 textView.setTypeface(pl.o());
-                textView.setText(qf6.M0(2131745462, null));
+                textView.setText(qf6.M0(2131745461, null));
                 textView.setGravity(17);
                 kubVar.addView(textView, sye.t(-1, -2, 1, 0, 8, 0, 9));
                 TextView textView2 = new TextView(activity);
                 kubVar.b = textView2;
                 textView2.setTextSize(1, 14.0f);
                 uub.X(textView2, i3, null);
-                textView2.setText(qf6.a0(null, null, 2131745463, ""));
+                textView2.setText(qf6.a0(null, null, 2131745462, ""));
                 textView2.setGravity(17);
                 kubVar.addView(textView2, sye.t(-1, -2, 1, 0, 0, 0, 14));
                 TextView textView3 = new TextView(activity);
                 textView3.setPadding(pl.M(12.0f), pl.M(4.0f), pl.M(12.0f), pl.M(4.0f));
-                zt2.q(14.0f, 1, 2131745464, textView3, null);
+                zt2.q(14.0f, 1, 2131745463, textView3, null);
                 int i4 = wtb.Fi;
                 uub.X(textView3, i4, null);
                 int p1 = wtb.p1(0.15f, wtb.w0(null, i4, false));
@@ -2273,7 +2273,7 @@ public abstract class rn3 extends lc9 {
                 textView3.setOnClickListener(new lj3(cf3Var, b));
                 kubVar.addView(textView3, sye.t(-2, -2, 1, 0, 0, 0, 38));
                 this.F0 = kubVar;
-                textView2.setText(qf6.a0(null, null, 2131745463, this.a0));
+                textView2.setText(qf6.a0(null, null, 2131745462, this.a0));
                 view = kubVar;
                 break;
         }

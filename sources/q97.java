@@ -23,7 +23,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class q97 extends FrameLayout {
     public static final /* synthetic */ int e0 = 0;
@@ -587,7 +587,7 @@ public final class q97 extends FrameLayout {
                     ?? r112 = obj;
                     j97 j97Var = new j97(context, 1, true, false, w97Var.G, (byte) 0);
                     this.w = j97Var;
-                    j97Var.j(qf6.M0(z4 ? i6 : 2131745366, r112), R.drawable.menu_select_quote, r112);
+                    j97Var.j(qf6.M0(z4 ? i6 : 2131745365, r112), R.drawable.menu_select_quote, r112);
                     j97 j97Var2 = new j97(context, 1, true, false, w97Var.G, (byte) 1);
                     context3 = context;
                     this.x = j97Var2;
@@ -2468,11 +2468,11 @@ public final class q97 extends FrameLayout {
                 }
             }
             z = true;
-            v97 v97Var6 = new v97(context, R.raw.name_hide, qf6.M0(y87Var.j ? 2131745045 : 2131745044, null), R.raw.name_show, qf6.M0(y87Var.j ? 2131749055 : 2131749054, null), w97Var.G);
+            v97 v97Var6 = new v97(context, R.raw.name_hide, qf6.M0(y87Var.j ? 2131745044 : 2131745043, null), R.raw.name_show, qf6.M0(y87Var.j ? 2131749055 : 2131749054, null), w97Var.G);
             this.s.a(v97Var6, sye.o(-1, 48));
             if (y87Var.g) {
                 v97Var = v97Var6;
-                v97 v97Var7 = new v97(context, R.raw.caption_hide, qf6.M0(2131745057, null), R.raw.caption_show, qf6.M0(2131749067, null), w97Var.G);
+                v97 v97Var7 = new v97(context, R.raw.caption_hide, qf6.M0(2131745056, null), R.raw.caption_show, qf6.M0(2131749067, null), w97Var.G);
                 v97Var7.a(y87Var.l, false);
                 this.s.a(v97Var7, sye.o(-1, 48));
                 v97Var2 = v97Var7;

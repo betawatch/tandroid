@@ -23,7 +23,7 @@ import org.telegram.ui.Components.CheckBox;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class af8 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -369,7 +369,7 @@ public final /* synthetic */ class af8 implements View.OnClickListener {
                             f9bVar2.getClass();
                             f9bVar2.setOnClickListener(new w29(f9bVar2, p62Var, (byte) 25));
                             TextView textView = f9bVar2.N;
-                            textView.setText(qf6.M0(2131745388, null));
+                            textView.setText(qf6.M0(2131745387, null));
                             textView.animate().cancel();
                             textView.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(240L).setInterpolator(k63.h).start();
                             ValueAnimator valueAnimator = f9bVar2.O;

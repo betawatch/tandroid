@@ -55,7 +55,7 @@ import org.webrtc.MediaStreamTrack;
 import org.webrtc.RendererCommon;
 import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class qqc implements VoIPService.StateListener, as7 {
     public static qqc m1;
@@ -334,7 +334,7 @@ public final class qqc implements VoIPService.StateListener, as7 {
         kubVar.setOrientation(0);
         qqcVar3.O.setPadding(0, 0, 0, pl.M(30.0f));
         qqcVar3.O.setClipToPadding(false);
-        qqcVar3.O.setContentDescription(qf6.M0(2131742938, null));
+        qqcVar3.O.setContentDescription(qf6.M0(2131742937, null));
         qqcVar3.O.setOnClickListener(new bqc(qqcVar3, (byte) 3));
         qqcVar3.Q = new t8(activity, mpcVar);
         FrameLayout frameLayout = new FrameLayout(activity);
@@ -347,7 +347,7 @@ public final class qqc implements VoIPService.StateListener, as7 {
         f7Var.setOrientation(1);
         TextView textView = new TextView(activity);
         qqcVar3.T = textView;
-        textView.setText(qf6.M0(2131743127, null));
+        textView.setText(qf6.M0(2131743126, null));
         qqcVar3.T.setTextSize(1, 15.0f);
         qqcVar3.T.setTypeface(pl.o());
         qqcVar3.T.setTextColor(-1);
@@ -411,7 +411,7 @@ public final class qqc implements VoIPService.StateListener, as7 {
         lt8Var.setTextColor(-1);
         lt8Var.setGravity(1);
         lt8Var.setPadding(pl.M(12.0f), pl.M(2.0f), pl.M(12.0f), pl.M(2.0f));
-        lt8Var.setText(qf6.M0(2131742853, null));
+        lt8Var.setText(qf6.M0(2131742852, null));
         frameLayout2.addView(lt8Var, sye.d(-2, -2.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
         frameLayout2.setVisibility(8);
         hscVar.addView(frameLayout2, sye.d(-1, -2.0f, 0, 0.0f, 44.0f, 0.0f, 0.0f));
@@ -421,7 +421,7 @@ public final class qqc implements VoIPService.StateListener, as7 {
         textView3.setTextColor(-1);
         textView3.setGravity(1);
         hscVar.addView(textView3, sye.d(-1, -2.0f, 0, 0.0f, 22.0f, 0.0f, 0.0f));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131742889, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131742888, null));
         SpannableString spannableString = new SpannableString(".");
         spannableString.setSpan(new upc(new View[]{textView3}), 0, 1, 33);
         spannableStringBuilder.append((CharSequence) spannableString);
@@ -533,7 +533,7 @@ public final class qqc implements VoIPService.StateListener, as7 {
         d5f.a(qqcVar3.I);
         c51 c51Var = new c51((Context) activity, (byte) 5);
         qqcVar3.L = c51Var;
-        c51Var.setContentDescription(qf6.M0(2131742875, null));
+        c51Var.setContentDescription(qf6.M0(2131742874, null));
         qqcVar3.L.setBackground(wtb.f0(mo2.o(-1, 76), 1, -1));
         qqcVar3.L.setPadding(pl.M(12.0f), pl.M(12.0f), pl.M(12.0f), pl.M(12.0f));
         lqcVar.addView(qqcVar3.L, sye.d(56, 56.0f, 53, 0.0f, 56.0f, 0.0f, 0.0f));
@@ -576,7 +576,7 @@ public final class qqc implements VoIPService.StateListener, as7 {
         atcVar.n(10.0f, 6.0f, 10.0f, 6.0f);
         atcVar.r(8.0f);
         qqcVar3.N0 = atcVar;
-        atcVar.u(qf6.M0(2131743891, null));
+        atcVar.u(qf6.M0(2131743890, null));
         lqcVar.addView(qqcVar3.N0, sye.d(-2, -2.0f, 80, 19.0f, 0.0f, 19.0f, 0.0f));
         atc atcVar2 = new atc(activity, 1, mpcVar, false);
         atcVar2.q(true);
@@ -588,7 +588,7 @@ public final class qqc implements VoIPService.StateListener, as7 {
         atcVar2.n(10.0f, 6.0f, 10.0f, 6.0f);
         atcVar2.r(8.0f);
         qqcVar3.O0 = atcVar2;
-        atcVar2.u(qf6.M0(2131742938, null));
+        atcVar2.u(qf6.M0(2131742937, null));
         lqcVar.addView(qqcVar3.O0, sye.d(-2, -2.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
         qqcVar3.y();
         VoIPService sharedInstance = VoIPService.getSharedInstance();
@@ -991,7 +991,7 @@ public final class qqc implements VoIPService.StateListener, as7 {
             o4Var2.c0 = null;
             o4Var2.V.stop();
         }
-        this.n.c(R.drawable.calls_decline, -1, -1041108, 1.0f, true, qf6.M0(2131743047, null), false, false);
+        this.n.c(R.drawable.calls_decline, -1, -1041108, 1.0f, true, qf6.M0(2131743046, null), false, false);
         this.e.d(5, false, false);
         this.h.d(1, false, false);
         this.f.d(3, true, false);
@@ -1224,7 +1224,7 @@ public final class qqc implements VoIPService.StateListener, as7 {
         }
         v73 v73Var = new v73(0, null, this.b);
         boolean[] zArr = new boolean[3];
-        v73Var.S = qf6.M0(2131743044, null);
+        v73Var.S = qf6.M0(2131743043, null);
         v73Var.U = charSequence;
         v73Var.m0 = qf6.M0(2131747545, null);
         v73Var.n0 = null;
@@ -1483,7 +1483,7 @@ public final class qqc implements VoIPService.StateListener, as7 {
                 }
                 m(this.f, sharedInstance, false);
                 k(this.h, sharedInstance, z);
-                this.n.c(R.drawable.calls_decline, -1, -1041108, 1.0f, true, qf6.M0(2131743047, null), false, z);
+                this.n.c(R.drawable.calls_decline, -1, -1041108, 1.0f, true, qf6.M0(2131743046, null), false, z);
                 this.n.setOnClickListener(new bqc(this, null == true ? 1 : 0));
             }
             if (this.e.getVisibility() == 0) {
@@ -1808,30 +1808,30 @@ public final class qqc implements VoIPService.StateListener, as7 {
         TLRPC.User user = this.d;
         int i6 = 2;
         if (i5 == 1 || i5 == 2) {
-            this.G.b(qf6.M0(2131743055, null), true, z14);
+            this.G.b(qf6.M0(2131743054, null), true, z14);
         } else {
             if (i5 != 3) {
                 if (i5 == 4) {
-                    this.G.b(qf6.M0(2131743044, null), false, z14);
+                    this.G.b(qf6.M0(2131743043, null), false, z14);
                     VoIPService sharedInstance2 = VoIPService.getSharedInstance();
                     String lastError = sharedInstance2 != null ? sharedInstance2.getLastError() : Instance.ERROR_UNKNOWN;
                     if (TextUtils.equals(lastError, Instance.ERROR_UNKNOWN)) {
                         pl.f3(new aqc(this, (byte) 2), 1000L);
                     } else if (TextUtils.equals(lastError, Instance.ERROR_INCOMPATIBLE)) {
-                        p(pl.U2(qf6.a0("VoipPeerIncompatible", null, 2131742899, jx2.m(0, user.first_name, user.last_name))));
+                        p(pl.U2(qf6.a0("VoipPeerIncompatible", null, 2131742898, jx2.m(0, user.first_name, user.last_name))));
                     } else if (TextUtils.equals(lastError, Instance.ERROR_PEER_OUTDATED)) {
                         if (this.U0) {
-                            String a0 = qf6.a0("VoipPeerVideoOutdated", null, 2131742897, mhc.k(user, true));
+                            String a0 = qf6.a0("VoipPeerVideoOutdated", null, 2131742896, mhc.k(user, true));
                             boolean[] zArr = new boolean[1];
                             v73 v73Var = new v73(0, null, this.b);
                             boolean[] zArr2 = new boolean[3];
-                            v73Var.S = qf6.M0(2131743044, null);
+                            v73Var.S = qf6.M0(2131743043, null);
                             v73Var.U = pl.U2(a0);
                             String M0 = qf6.M0(2131752562, null);
                             zpc zpcVar = new zpc(this, (byte) 1);
                             v73Var.o0 = M0;
                             v73Var.p0 = zpcVar;
-                            String M02 = qf6.M0(2131742896, null);
+                            String M02 = qf6.M0(2131742895, null);
                             k2a k2aVar = new k2a(this, zArr, (byte) 22);
                             v73Var.m0 = M02;
                             v73Var.n0 = k2aVar;
@@ -1844,7 +1844,7 @@ public final class qqc implements VoIPService.StateListener, as7 {
                             v73Var.setCanceledOnTouchOutside(true);
                             v73Var.setOnDismissListener(new pf(this, zArr, (byte) 17));
                         } else {
-                            p(pl.U2(qf6.a0("VoipPeerOutdated", null, 2131742898, mhc.k(user, true))));
+                            p(pl.U2(qf6.a0("VoipPeerOutdated", null, 2131742897, mhc.k(user, true))));
                         }
                     } else if (TextUtils.equals(lastError, Instance.ERROR_PRIVACY)) {
                         p(pl.U2(qf6.a0(null, null, 2131752579, jx2.m(0, user.first_name, user.last_name))));
@@ -1854,7 +1854,7 @@ public final class qqc implements VoIPService.StateListener, as7 {
                     } else if (TextUtils.equals(lastError, Instance.ERROR_LOCALIZED)) {
                         this.u0.b();
                     } else if (TextUtils.equals(lastError, Instance.ERROR_CONNECTION_SERVICE)) {
-                        p(qf6.M0(2131743046, null));
+                        p(qf6.M0(2131743045, null));
                     } else {
                         pl.f3(new aqc(this, (byte) 1), 1000L);
                     }
@@ -2039,42 +2039,42 @@ public final class qqc implements VoIPService.StateListener, as7 {
                             break;
                         case 12:
                             if (this.q0 != 12) {
-                                this.G.b(qf6.M0(2131743045, null), true, z14);
+                                this.G.b(qf6.M0(2131743044, null), true, z14);
                                 break;
                             }
                             break;
                         case 13:
-                            this.G.b(qf6.M0(2131742854, null), true, z14);
+                            this.G.b(qf6.M0(2131742853, null), true, z14);
                             break;
                         case 14:
-                            this.G.b(qf6.M0(2131742882, null), true, z14);
+                            this.G.b(qf6.M0(2131742881, null), true, z14);
                             break;
                         case 15:
                             this.f0.setRetryMod(false);
                             if (sharedState != null) {
                                 if (sharedState.isConference()) {
-                                    this.G.b(qf6.M0(2131742934, null), false, z14);
+                                    this.G.b(qf6.M0(2131742933, null), false, z14);
                                     this.f0.setTranslationY(0.0f);
                                 } else if (sharedState.isCallingVideo()) {
-                                    this.G.b(qf6.M0(2131742933, null), false, z14);
+                                    this.G.b(qf6.M0(2131742932, null), false, z14);
                                     this.f0.setTranslationY(-pl.M(60.0f));
                                 }
                                 z = false;
                                 z2 = false;
                                 break;
                             }
-                            this.G.b(qf6.M0(2131742936, null), false, z14);
+                            this.G.b(qf6.M0(2131742935, null), false, z14);
                             this.f0.setTranslationY(0.0f);
                             z = false;
                             z2 = false;
                         case 16:
                             if (this.q0 != 16) {
-                                this.G.b(qf6.M0(2131742881, null), true, z14);
+                                this.G.b(qf6.M0(2131742880, null), true, z14);
                                 break;
                             }
                             break;
                         case 17:
-                            this.G.b(qf6.M0(2131743128, null), false, z14);
+                            this.G.b(qf6.M0(2131743127, null), false, z14);
                             this.f0.setRetryMod(true);
                             this.n0 = false;
                             this.m0 = false;
@@ -2280,14 +2280,14 @@ public final class qqc implements VoIPService.StateListener, as7 {
                                         if (isMicMute) {
                                             drcVar2.c("self-muted");
                                         } else {
-                                            drcVar2.a(R.drawable.calls_mute_mini, qf6.M0(2131742922, null), "self-muted");
+                                            drcVar2.a(R.drawable.calls_mute_mini, qf6.M0(2131742921, null), "self-muted");
                                         }
                                         if ((!this.n0 || this.m0) && (((i3 = this.p0) == 3 || i3 == 5) && sharedInstance.getCallDuration() > 500)) {
                                             remoteAudioState = sharedInstance.getRemoteAudioState();
                                             drc drcVar3 = this.M0;
                                             if (remoteAudioState != 0) {
                                                 i4 = 1;
-                                                drcVar3.a(R.drawable.calls_mute_mini, qf6.a0("VoipUserMicrophoneIsOff", null, 2131742863, drcVar3.b(mhc.k(user, true))), "muted");
+                                                drcVar3.a(R.drawable.calls_mute_mini, qf6.a0("VoipUserMicrophoneIsOff", null, 2131742862, drcVar3.b(mhc.k(user, true))), "muted");
                                             } else {
                                                 i4 = 1;
                                                 drcVar3.c("muted");
@@ -2297,7 +2297,7 @@ public final class qqc implements VoIPService.StateListener, as7 {
                                             if (remoteVideoState != 0) {
                                                 Object[] objArr = new Object[i4];
                                                 objArr[0] = drcVar4.b(mhc.k(user, i4));
-                                                drcVar4.a(R.drawable.calls_camera_mini, qf6.a0("VoipUserCameraIsOff", null, 2131742864, objArr), MediaStreamTrack.VIDEO_TRACK_KIND);
+                                                drcVar4.a(R.drawable.calls_camera_mini, qf6.a0("VoipUserCameraIsOff", null, 2131742863, objArr), MediaStreamTrack.VIDEO_TRACK_KIND);
                                             } else {
                                                 drcVar4.c(MediaStreamTrack.VIDEO_TRACK_KIND);
                                             }
@@ -2305,7 +2305,7 @@ public final class qqc implements VoIPService.StateListener, as7 {
                                             int remoteAudioState2 = sharedInstance.getRemoteAudioState();
                                             drc drcVar5 = this.M0;
                                             if (remoteAudioState2 == 0) {
-                                                drcVar5.a(R.drawable.calls_mute_mini, qf6.a0("VoipUserMicrophoneIsOff", null, 2131742863, drcVar5.b(mhc.k(user, true))), "muted");
+                                                drcVar5.a(R.drawable.calls_mute_mini, qf6.a0("VoipUserMicrophoneIsOff", null, 2131742862, drcVar5.b(mhc.k(user, true))), "muted");
                                             } else {
                                                 drcVar5.c("muted");
                                             }
@@ -2596,7 +2596,7 @@ public final class qqc implements VoIPService.StateListener, as7 {
             if (this.p0 == 5) {
                 z = this.s0;
                 if (!z && this.q0 != 5) {
-                    this.G.b(qf6.M0(2131743055, null), true, z14);
+                    this.G.b(qf6.M0(2131743054, null), true, z14);
                 }
                 z13 = false;
                 z2 = false;

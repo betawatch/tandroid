@@ -14,7 +14,7 @@ import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class re5 extends LinearLayout implements VoIPService.StateListener, as7 {
     public boolean E;
@@ -56,21 +56,21 @@ public final class re5 extends LinearLayout implements VoIPService.StateListener
         nscVar2.b(z3, z);
         if (isBluetoothOn) {
             z2 = z;
-            nscVar2.c(R.drawable.calls_bluetooth, -1, 0, 0.1f, true, qf6.M0(2131743139, null), false, z2);
+            nscVar2.c(R.drawable.calls_bluetooth, -1, 0, 0.1f, true, qf6.M0(2131743138, null), false, z2);
         } else {
             z2 = z;
             if (z3) {
-                nscVar2.c(R.drawable.calls_speaker, -1, 0, 0.3f, true, qf6.M0(2131742875, null), false, z2);
+                nscVar2.c(R.drawable.calls_speaker, -1, 0, 0.3f, true, qf6.M0(2131742874, null), false, z2);
             } else if (sharedInstance.isHeadsetPlugged()) {
-                nscVar2.c(R.drawable.calls_headphones, -1, 0, 0.1f, true, qf6.M0(2131743137, null), false, z2);
+                nscVar2.c(R.drawable.calls_headphones, -1, 0, 0.1f, true, qf6.M0(2131743136, null), false, z2);
             } else {
-                nscVar2.c(R.drawable.calls_speaker, -1, 0, 0.1f, true, qf6.M0(2131742875, null), false, z2);
+                nscVar2.c(R.drawable.calls_speaker, -1, 0, 0.1f, true, qf6.M0(2131742874, null), false, z2);
             }
         }
         if (sharedInstance.mutedByAdmin()) {
-            nscVar.c(R.drawable.calls_unmute, -1, mo2.o(-1, 76), 0.1f, true, qf6.M0(2131742927, null), true, z2);
+            nscVar.c(R.drawable.calls_unmute, -1, mo2.o(-1, 76), 0.1f, true, qf6.M0(2131742926, null), true, z2);
         } else {
-            nscVar.c(R.drawable.calls_unmute, -1, mo2.o(-1, (int) ((sharedInstance.isMicMute() ? 0.3f : 0.15f) * 255.0f)), 0.1f, true, qf6.M0(sharedInstance.isMicMute() ? 2131742866 : 2131742929, null), sharedInstance.isMicMute(), z2);
+            nscVar.c(R.drawable.calls_unmute, -1, mo2.o(-1, (int) ((sharedInstance.isMicMute() ? 0.3f : 0.15f) * 255.0f)), 0.1f, true, qf6.M0(sharedInstance.isMicMute() ? 2131742865 : 2131742928, null), sharedInstance.isMicMute(), z2);
         }
         invalidate();
     }
@@ -83,7 +83,7 @@ public final class re5 extends LinearLayout implements VoIPService.StateListener
         }
         int callState = sharedInstance.getCallState();
         if (!sharedInstance.isSwitchingStream() && (callState == 1 || callState == 2 || callState == 6 || callState == 5)) {
-            textView.setText(qf6.M0(2131743028, "VoipGroupConnecting"));
+            textView.setText(qf6.M0(2131743027, "VoipGroupConnecting"));
         } else {
             TLRPC.GroupCall groupCall = sharedInstance.groupCall.b;
             textView.setText(qf6.G(groupCall.participants_count, groupCall.rtmp_stream ? "ViewersWatching" : "Participants", new Object[0]));

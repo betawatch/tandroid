@@ -16,7 +16,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ll6 implements lic {
     public final /* synthetic */ byte a;
@@ -95,7 +95,7 @@ public final /* synthetic */ class ll6 implements lic {
                         break;
                     }
                 } else if (oa6Var != null && "CANCELLED".equals(str2)) {
-                    oa6Var.setText(pl.F2(pl.P2(qf6.M0(2131744547, null), -1, 0, new hl6(sl6Var, b2), null), true));
+                    oa6Var.setText(pl.F2(pl.P2(qf6.M0(2131744546, null), -1, 0, new hl6(sl6Var, b2), null), true));
                     break;
                 }
                 break;
@@ -190,7 +190,7 @@ public final /* synthetic */ class ll6 implements lic {
                                 if (i6 == 1) {
                                     String str3 = str;
                                     pl.g(str3);
-                                    String M03 = z2 ? qf6.M0(2131747009, "PhoneCopied") : str3.startsWith("#") ? qf6.M0(2131749108, "HashtagCopied") : str3.startsWith("@") ? qf6.M0(2131743304, "UsernameCopied") : qf6.M0(2131748664, "LinkCopied");
+                                    String M03 = z2 ? qf6.M0(2131747009, "PhoneCopied") : str3.startsWith("#") ? qf6.M0(2131749108, "HashtagCopied") : str3.startsWith("@") ? qf6.M0(2131743303, "UsernameCopied") : qf6.M0(2131748664, "LinkCopied");
                                     if (pl.E3()) {
                                         new c41(photoViewer2.f0, photoViewer2.w2).Q(R.raw.voip_invite, 36, M03).j();
                                     }
@@ -239,7 +239,7 @@ public final /* synthetic */ class ll6 implements lic {
                             if (i6 == 1) {
                                 String str3 = str;
                                 pl.g(str3);
-                                String M032 = z2 ? qf6.M0(2131747009, "PhoneCopied") : str3.startsWith("#") ? qf6.M0(2131749108, "HashtagCopied") : str3.startsWith("@") ? qf6.M0(2131743304, "UsernameCopied") : qf6.M0(2131748664, "LinkCopied");
+                                String M032 = z2 ? qf6.M0(2131747009, "PhoneCopied") : str3.startsWith("#") ? qf6.M0(2131749108, "HashtagCopied") : str3.startsWith("@") ? qf6.M0(2131743303, "UsernameCopied") : qf6.M0(2131748664, "LinkCopied");
                                 if (pl.E3()) {
                                     new c41(photoViewer2.f0, photoViewer2.w2).Q(R.raw.voip_invite, 36, M032).j();
                                 }

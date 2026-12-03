@@ -23,7 +23,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class ol3 extends qm0 implements dcb {
     public static final /* synthetic */ int C3 = 0;
@@ -198,7 +198,7 @@ public final class ol3 extends qm0 implements dcb {
     @Override // android.view.ViewGroup
     public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         super.addView(view, i, layoutParams);
-        view.setTranslationY(sl3.H4);
+        view.setTranslationY(sl3.I4);
         view.setTranslationX(0.0f);
         view.setAlpha(1.0f);
     }
@@ -574,13 +574,13 @@ public final class ol3 extends qm0 implements dcb {
     }
 
     public float getViewOffset() {
-        return sl3.H4;
+        return sl3.I4;
     }
 
     @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onDraw(Canvas canvas) {
         rl3 rl3Var = this.n3;
-        if (rl3Var.n != null && sl3.H4 != 0.0f) {
+        if (rl3Var.n != null && sl3.I4 != 0.0f) {
             int paddingTop = getPaddingTop();
             if (paddingTop != 0) {
                 canvas.save();
@@ -874,7 +874,7 @@ public final class ol3 extends qm0 implements dcb {
 
     public void setViewsOffset(float f) {
         View m;
-        sl3.H4 = f;
+        sl3.I4 = f;
         int childCount = getChildCount();
         for (int i = 0; i < childCount; i++) {
             getChildAt(i).setTranslationY(f);

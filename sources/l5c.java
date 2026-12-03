@@ -6,7 +6,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class l5c extends lc9 {
     public final /* synthetic */ n5c c;
@@ -51,10 +51,10 @@ public final class l5c extends lc9 {
         if (d(i) == 1) {
             i95 i95Var = (i95) view;
             if (i == n5cVar.h0) {
-                i95Var.setText(qf6.M0(2131743635, null));
+                i95Var.setText(qf6.M0(2131743634, null));
             }
             if (i == n5cVar.k0) {
-                i95Var.setText(qf6.M0(2131745469, null));
+                i95Var.setText(qf6.M0(2131745468, null));
             }
         }
         if (d(i) == 2) {

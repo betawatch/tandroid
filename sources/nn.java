@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nn implements sn, aj0, nd, gj7, lv2, tr5, r39, cc9 {
     public final /* synthetic */ byte a;
@@ -119,7 +119,7 @@ public final /* synthetic */ class nn implements sn, aj0, nd, gj7, lv2, tr5, r39
                 x1a x1aVar = (x1a) arrayList.get(i);
                 dy5 K = dy5.K(eVar, view);
                 K.i = (byte) 3;
-                K.b(R.drawable.menu_tag_rename, qf6.M0(TextUtils.isEmpty(x1aVar.c) ? 2131745594 : 2131745582, null), new w76((Object) a2aVar, i2, (Object) x1aVar, (Object) stbVar, (byte) 25), false);
+                K.b(R.drawable.menu_tag_rename, qf6.M0(TextUtils.isEmpty(x1aVar.c) ? 2131745593 : 2131745581, null), new w76((Object) a2aVar, i2, (Object) x1aVar, (Object) stbVar, (byte) 25), false);
                 K.c0();
                 return true;
             }

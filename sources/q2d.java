@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class q2d extends lc9 {
     public final Context c;
@@ -75,15 +75,15 @@ public final class q2d extends lc9 {
             qqb qqbVar = (qqb) view;
             i2 = wallpapersListActivity.uploadImageRow;
             if (i == i2) {
-                qqbVar.o(R.drawable.msg_photos, qf6.M0(2131745369, null), true);
+                qqbVar.o(R.drawable.msg_photos, qf6.M0(2131745368, null), true);
                 return;
             }
             if (i == wallpapersListActivity.b) {
-                qqbVar.o(R.drawable.msg_palette, qf6.M0(2131745251, null), false);
+                qqbVar.o(R.drawable.msg_palette, qf6.M0(2131745250, null), false);
                 return;
             }
             if (i == wallpapersListActivity.e) {
-                qqbVar.k(qf6.M0(2131745820, null), false);
+                qqbVar.k(qf6.M0(2131745819, null), false);
                 return;
             } else {
                 if (i == wallpapersListActivity.h) {
@@ -98,7 +98,7 @@ public final class q2d extends lc9 {
             if (i3 == 3) {
                 grb grbVar = (grb) view;
                 if (i == wallpapersListActivity.f) {
-                    grbVar.setText(qf6.M0(2131745817, null));
+                    grbVar.setText(qf6.M0(2131745816, null));
                     return;
                 } else {
                     if (i == wallpapersListActivity.n) {

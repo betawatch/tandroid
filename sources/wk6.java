@@ -41,7 +41,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class wk6 extends vsa implements as7 {
     public final FrameLayout E;
@@ -199,7 +199,7 @@ public final class wk6 extends vsa implements as7 {
                 this.a = l79Var2;
                 o79Var.setAnimation(l79Var2);
                 frameLayout3.addView(o79Var, sye.c(64.0f, 64));
-                textView2.setText(M0 == null ? qf6.M0(2131742369, null) : M0);
+                textView2.setText(M0 == null ? qf6.M0(2131742368, null) : M0);
                 linearLayout.addView(textView2, sye.t(-2, -2, 1, 0, 16, 0, 0));
                 linearLayout.addView(textView, sye.t(-2, -2, 1, 0, 8, 0, 0));
                 viewGroup = frameLayout2;
@@ -258,7 +258,7 @@ public final class wk6 extends vsa implements as7 {
                                         if (i6 == 4 || i6 == 11) {
                                             uk6Var.setText(qf6.M0(2131752570, null));
                                         } else {
-                                            uk6Var.setText(qf6.M0(2131745290, null));
+                                            uk6Var.setText(qf6.M0(2131745289, null));
                                         }
                                         Bundle bundle = new Bundle();
                                         bundle.putString("phone", wk6Var.b);
@@ -335,7 +335,7 @@ public final class wk6 extends vsa implements as7 {
                                         if (i6 == 4 || i6 == 11) {
                                             uk6Var2.setText(qf6.M0(2131752570, null));
                                         } else {
-                                            uk6Var2.setText(qf6.M0(2131745290, null));
+                                            uk6Var2.setText(qf6.M0(2131745289, null));
                                         }
                                         Bundle bundle = new Bundle();
                                         bundle.putString("phone", wk6Var.b);
@@ -444,7 +444,7 @@ public final class wk6 extends vsa implements as7 {
                                             if (i62 == 4 || i62 == 11) {
                                                 uk6Var22.setText(qf6.M0(2131752570, null));
                                             } else {
-                                                uk6Var22.setText(qf6.M0(2131745290, null));
+                                                uk6Var22.setText(qf6.M0(2131745289, null));
                                             }
                                             Bundle bundle = new Bundle();
                                             bundle.putString("phone", wk6Var.b);
@@ -487,7 +487,7 @@ public final class wk6 extends vsa implements as7 {
                 }
                 TextView textView7 = new TextView(context);
                 this.F = textView7;
-                textView7.setText(qf6.M0(2131742403, null));
+                textView7.setText(qf6.M0(2131742402, null));
                 textView7.setLineSpacing(pl.M(2.0f), 1.0f);
                 textView7.setTextSize(1, 15.0f);
                 textView7.setGravity(49);
@@ -532,7 +532,7 @@ public final class wk6 extends vsa implements as7 {
             }
             frameLayout6.addView(o79Var3, sye.d(i3, i3, 51, 0.0f, 0.0f, 0.0f, (i != 1 || pl.O1()) ? 0.0f : -pl.M(16.0f)));
             if (M0 == null) {
-                M0 = qf6.M0(i == 1 ? 2131745285 : 2131745279, null);
+                M0 = qf6.M0(i == 1 ? 2131745284 : 2131745278, null);
             }
             textView2.setText(M0);
             addView(textView2, sye.t(-2, -2, 49, 0, 18, 0, 0));
@@ -591,7 +591,7 @@ public final class wk6 extends vsa implements as7 {
                                 if (i62 == 4 || i62 == 11) {
                                     uk6Var22.setText(qf6.M0(2131752570, null));
                                 } else {
-                                    uk6Var22.setText(qf6.M0(2131745290, null));
+                                    uk6Var22.setText(qf6.M0(2131745289, null));
                                 }
                                 Bundle bundle = new Bundle();
                                 bundle.putString("phone", wk6Var.b);
@@ -668,7 +668,7 @@ public final class wk6 extends vsa implements as7 {
                                 if (i62 == 4 || i62 == 11) {
                                     uk6Var22.setText(qf6.M0(2131752570, null));
                                 } else {
-                                    uk6Var22.setText(qf6.M0(2131745290, null));
+                                    uk6Var22.setText(qf6.M0(2131745289, null));
                                 }
                                 Bundle bundle = new Bundle();
                                 bundle.putString("phone", wk6Var.b);
@@ -703,7 +703,7 @@ public final class wk6 extends vsa implements as7 {
         }
         TextView textView72 = new TextView(context);
         this.F = textView72;
-        textView72.setText(qf6.M0(2131742403, null));
+        textView72.setText(qf6.M0(2131742402, null));
         textView72.setLineSpacing(pl.M(2.0f), 1.0f);
         textView72.setTextSize(1, 15.0f);
         textView72.setGravity(49);
@@ -860,7 +860,7 @@ public final class wk6 extends vsa implements as7 {
     @Override // vsa
     public String getHeaderName() {
         byte b = this.i0;
-        return (b == 3 || b == 11) ? this.b : qf6.M0(2131742369, "YourCode");
+        return (b == 3 || b == 11) ? this.b : qf6.M0(2131742368, "YourCode");
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -1064,7 +1064,7 @@ public final class wk6 extends vsa implements as7 {
                 uk6Var.setVisibility(0);
                 uub.X(this.y, wtb.I6, null);
                 int i3 = this.j0;
-                this.y.setText(pl.G2(qf6.M0(i3 == 17 ? 2131745762 : i3 == 16 ? 2131745760 : 2131745761, null), true, pl.M(1.0f), pl.M(1.0f)));
+                this.y.setText(pl.G2(qf6.M0(i3 == 17 ? 2131745761 : i3 == 16 ? 2131745759 : 2131745760, null), true, pl.M(1.0f), pl.M(1.0f)));
                 return;
             }
             return;
@@ -1135,7 +1135,7 @@ public final class wk6 extends vsa implements as7 {
         } else {
             byte b7 = this.i0;
             if (b7 != 1) {
-                U2 = b7 == 2 ? pl.U2(qf6.a0("SentSmsCode", null, 2131745280, qf6.a(f))) : b7 == 3 ? pl.U2(qf6.a0("SentCallCode", null, 2131745283, qf6.a(f))) : b7 == 4 ? pl.U2(qf6.a0("SentCallOnly", null, 2131745282, qf6.a(f))) : b7 == 15 ? pl.U2(qf6.a0("SentFragmentCode", null, 2131745281, qf6.a(f))) : "";
+                U2 = b7 == 2 ? pl.U2(qf6.a0("SentSmsCode", null, 2131745279, qf6.a(f))) : b7 == 3 ? pl.U2(qf6.a0("SentCallCode", null, 2131745282, qf6.a(f))) : b7 == 4 ? pl.U2(qf6.a0("SentCallOnly", null, 2131745281, qf6.a(f))) : b7 == 15 ? pl.U2(qf6.a0("SentFragmentCode", null, 2131745280, qf6.a(f))) : "";
                 this.n.setText(U2);
                 b = this.i0;
                 if (b != 15) {
@@ -1177,9 +1177,9 @@ public final class wk6 extends vsa implements as7 {
                 } else if (b2 == 3) {
                     int i6 = this.j0;
                     if (i6 == 4 || i6 == 2) {
-                        i = 2131745010;
+                        i = 2131745009;
                     } else {
-                        i = 2131745010;
+                        i = 2131745009;
                         if (i6 != 17 && i6 != 16 && i6 != 11) {
                             this.w.setVisibility(8);
                             if (z) {
@@ -1241,7 +1241,7 @@ public final class wk6 extends vsa implements as7 {
                         int i9 = this.j0;
                         if (i9 == 2 || i9 == 17 || i9 == 16 || i9 == 4 || i9 == 3) {
                             if (i9 == 2 || i9 == 17 || i9 == 16) {
-                                this.w.setText(qf6.a0("SmsAvailableIn", null, 2131745010, 1, 0));
+                                this.w.setText(qf6.a0("SmsAvailableIn", null, 2131745009, 1, 0));
                             } else {
                                 this.w.setText(qf6.a0("CallAvailableIn", null, 2131752603, 2, 0));
                             }
@@ -1277,7 +1277,7 @@ public final class wk6 extends vsa implements as7 {
                         int i10 = this.j0;
                         int i11 = (i10 == 2 || i10 == 17 || i10 == 11) ? 16 : 16;
                         if (i10 == 2 || i10 == 17 || i10 == i11) {
-                            this.w.setText(qf6.a0("SmsAvailableIn", null, 2131745010, 1, 0));
+                            this.w.setText(qf6.a0("SmsAvailableIn", null, 2131745009, 1, 0));
                         } else {
                             this.w.setText(qf6.a0("CallAvailableIn", null, 2131752603, 2, 0));
                         }
@@ -1299,7 +1299,7 @@ public final class wk6 extends vsa implements as7 {
                             if (i13 == 4 || i13 == 11) {
                                 this.w.setText(qf6.a0("CallAvailableIn", null, 2131752603, 1, 0));
                             } else if (i13 == 2 || i13 == 17 || i13 == 16) {
-                                this.w.setText(qf6.a0("SmsAvailableIn", null, 2131745010, 1, 0));
+                                this.w.setText(qf6.a0("SmsAvailableIn", null, 2131745009, 1, 0));
                             }
                             r();
                         }
@@ -1330,7 +1330,7 @@ public final class wk6 extends vsa implements as7 {
                 }
                 return;
             }
-            U22 = pl.U2(qf6.a0("SentAppCodeWithPhone", null, 2131745284, qf6.a(f)));
+            U22 = pl.U2(qf6.a0("SentAppCodeWithPhone", null, 2131745283, qf6.a(f)));
         }
         U2 = U22;
         this.n.setText(U2);

@@ -20,7 +20,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final class w71 extends la {
     public final /* synthetic */ byte d;
@@ -119,10 +119,10 @@ public final class w71 extends la {
                     osb osbVar2 = zabVar.E;
                     zabVar.e = z;
                     TextView textView4 = zabVar.r;
-                    textView4.setText(qf6.a0("TotalDeviceFreeSize", null, 2131743612, pl.j0(j3, false, false)));
+                    textView4.setText(qf6.a0("TotalDeviceFreeSize", null, 2131743611, pl.j0(j3, false, false)));
                     TextView textView5 = zabVar.s;
                     long j5 = j4 - j3;
-                    textView5.setText(qf6.a0("TotalDeviceSize", null, 2131743611, pl.j0(j5, false, false)));
+                    textView5.setText(qf6.a0("TotalDeviceSize", null, 2131743610, pl.j0(j5, false, false)));
                     if (z) {
                         textView3.setVisibility(0);
                         textView2.setVisibility(8);
@@ -148,7 +148,7 @@ public final class w71 extends la {
                             textView2.setVisibility(0);
                             textView.setVisibility(8);
                             osbVar2.c(qf6.M0(2131752004, null), pl.j0(j2, false, false), false, true);
-                            textView2.setText(qf6.a0("TelegramCacheSize", null, 2131743883, pl.j0(j2 + j, false, false)));
+                            textView2.setText(qf6.a0("TelegramCacheSize", null, 2131743882, pl.j0(j2 + j, false, false)));
                         } else {
                             i2 = 0;
                             textView2.setVisibility(8);

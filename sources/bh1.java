@@ -14,7 +14,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-832090d34393f6056ddeaefea1773c1ea5139d267963948ca7a040b2b2d2c056 */
+/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bh1 implements View.OnClickListener {
     public final /* synthetic */ byte a = 1;
@@ -130,7 +130,7 @@ public final /* synthetic */ class bh1 implements View.OnClickListener {
                                 if (TextUtils.isEmpty(tL_messages_editChatParticipantRank2.rank) || S == null) {
                                     return;
                                 }
-                                u31 I = c41.b0(S).I(R.raw.contact_check, qf6.M0(z2 ? 2131743925 : 2131743924, null), tL_messages_editChatParticipantRank2.rank);
+                                u31 I = c41.b0(S).I(R.raw.contact_check, qf6.M0(z2 ? 2131743924 : 2131743923, null), tL_messages_editChatParticipantRank2.rank);
                                 y21 y21Var = I.e;
                                 if (y21Var.getLayoutParams() instanceof FrameLayout.LayoutParams) {
                                     ((FrameLayout.LayoutParams) y21Var.getLayoutParams()).width = -2;
