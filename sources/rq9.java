@@ -31,7 +31,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes.dex */
 public final class rq9 {
     public int A;
@@ -2316,11 +2316,11 @@ public final class rq9 {
                     n(richText.text, spannableStringBuilder, i10, new oq9(this, i10, false));
                 } else if (richText instanceof TL_iv.textPhone) {
                     TL_iv.textPhone textphone = (TL_iv.textPhone) richText;
-                    String h = fc8.h(textphone.phone, false);
+                    String i11 = fc8.i(textphone.phone, false);
                     if (textphone.phone.startsWith("+")) {
-                        h = z00.i("+", h);
+                        i11 = z00.i("+", i11);
                     }
-                    n(richText.text, spannableStringBuilder, i, new iec(z00.i("tel:", h), y(1024)));
+                    n(richText.text, spannableStringBuilder, i, new iec(z00.i("tel:", i11), y(1024)));
                 } else if (richText instanceof TL_iv.textAnchor) {
                     TL_iv.textAnchor textanchor = (TL_iv.textAnchor) richText;
                     String str = textanchor.name;
@@ -2370,8 +2370,8 @@ public final class rq9 {
                     spannableStringBuilder.append(charSequence);
                     int length5 = spannableStringBuilder.length();
                     boolean a2 = b0e.a(i, 13);
-                    int i11 = i & 15;
-                    if (i11 < 1 || i11 > 6) {
+                    int i12 = i & 15;
+                    if (i12 < 1 || i12 > 6) {
                         size = new om(textcustomemoji.document_id, a2 ? 1.0f : 1.2f, (Paint.FontMetricsInt) null).setSize(ol.M(this.M + 4 + (a2 ? -2 : 4)));
                     } else {
                         TextPaint textPaint = new TextPaint(this.w);
@@ -2404,11 +2404,11 @@ public final class rq9 {
                     n(richText.text, spannableStringBuilder, i, new iec("mailto:".concat(w(richText)), y(1024)));
                 } else if (richText instanceof TL_iv.textAutoPhone) {
                     String w = w(richText);
-                    String h2 = fc8.h(w, false);
+                    String i13 = fc8.i(w, false);
                     if (w.startsWith("+")) {
-                        h2 = z00.i("+", h2);
+                        i13 = z00.i("+", i13);
                     }
-                    n(richText.text, spannableStringBuilder, i, new iec(z00.i("tel:", h2), y(1024)));
+                    n(richText.text, spannableStringBuilder, i, new iec(z00.i("tel:", i13), y(1024)));
                 } else if (richText instanceof TL_iv.textTonAddress) {
                     n(richText.text, spannableStringBuilder, i, new gec("tonaddress:".concat(w(richText)), (psb) null));
                 } else if (richText instanceof TL_iv.textBankCard) {
@@ -2425,12 +2425,12 @@ public final class rq9 {
                     tL_messageEntityFormattedDate.long_date = textdate.long_date;
                     tL_messageEntityFormattedDate.day_of_week = textdate.day_of_week;
                     tL_messageEntityFormattedDate.date = textdate.date;
-                    int i12 = i | 512;
+                    int i14 = i | 512;
                     TL_iv.RichText richText4 = richText.text;
-                    oq9 oq9Var = new oq9(this, i12, false);
+                    oq9 oq9Var = new oq9(this, i14, false);
                     gr4 gr4Var = new gr4(w(richText), null, tL_messageEntityFormattedDate);
                     int length6 = spannableStringBuilder.length();
-                    m(richText4, spannableStringBuilder, i12);
+                    m(richText4, spannableStringBuilder, i14);
                     if (spannableStringBuilder.length() > length6) {
                         T(oq9Var, spannableStringBuilder, length6, spannableStringBuilder.length());
                         T(gr4Var, spannableStringBuilder, length6, spannableStringBuilder.length());

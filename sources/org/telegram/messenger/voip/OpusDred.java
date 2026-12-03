@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes.dex */
 public final class OpusDred {
     private static final long DOWNLOAD_TIMEOUT_MS = 120000;
@@ -34,7 +34,7 @@ public final class OpusDred {
     private static boolean waitedInVain;
     private static final ArrayList<Runnable> waiters = new ArrayList<>();
 
-    /* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+    /* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
     public static final class GroupSettings {
         public static final GroupSettings NONE = new GroupSettings(null, 0, false);
         public final int fixedPacketLossPercent;

@@ -59,7 +59,7 @@ import org.telegram.ui.Wallet.c;
 import org.telegram.utils.twidget.x;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes.dex */
 public class t87 {
     public static Pattern m3;
@@ -3518,11 +3518,11 @@ public class t87 {
                                 } else if (messageEntity3 instanceof TLRPC.TL_messageEntityBankCard) {
                                     spannable2.setSpan(new gec(z00.i("card:", str), psbVar8), psbVar8.b, psbVar8.c, 33);
                                 } else if (messageEntity3 instanceof TLRPC.TL_messageEntityPhone) {
-                                    String h = fc8.h(str, false);
+                                    String i24 = fc8.i(str, false);
                                     if (str.startsWith("+")) {
-                                        h = z00.i("+", h);
+                                        i24 = z00.i("+", i24);
                                     }
-                                    spannable2.setSpan(new gec(z00.i("tel:", h), psbVar8), psbVar8.b, psbVar8.c, 33);
+                                    spannable2.setSpan(new gec(z00.i("tel:", i24), psbVar8), psbVar8.b, psbVar8.c, 33);
                                 } else {
                                     if (messageEntity3 instanceof TLRPC.TL_messageEntityTextUrl) {
                                         if (i20 < 250) {
@@ -3612,27 +3612,27 @@ public class t87 {
             }
             CharSequence charSequence3 = a;
             Spannable spannable4 = spannable2;
-            int i24 = 0;
+            int i25 = 0;
             int size3 = arrayList3.size();
-            for (int i25 = 0; i25 < size3; i25++) {
-                TLRPC.MessageEntity messageEntity4 = (TLRPC.MessageEntity) arrayList3.get(i25);
+            for (int i26 = 0; i26 < size3; i26++) {
+                TLRPC.MessageEntity messageEntity4 = (TLRPC.MessageEntity) arrayList3.get(i26);
                 if (messageEntity4.length > 0 && (i2 = messageEntity4.offset) >= 0 && i2 < charSequence3.length()) {
                     if (messageEntity4.offset + messageEntity4.length > charSequence3.length()) {
                         messageEntity4.length = charSequence3.length() - messageEntity4.offset;
                     }
                     if (messageEntity4 instanceof TLRPC.TL_messageEntityBlockquote) {
-                        int i26 = messageEntity4.offset;
-                        b79.d(spannable4, i26, messageEntity4.length + i26, messageEntity4.collapsed);
+                        int i27 = messageEntity4.offset;
+                        b79.d(spannable4, i27, messageEntity4.length + i27, messageEntity4.collapsed);
                     } else if (messageEntity4 instanceof TLRPC.TL_messageEntityPre) {
-                        if (i24 < 50) {
-                            i24++;
-                            int i27 = messageEntity4.offset;
-                            int i28 = messageEntity4.length + i27;
-                            spannable4.setSpan(new zl2(messageEntity4.language, spannable4.subSequence(i27, i28).toString(), true), i27, i28, 33);
+                        if (i25 < 50) {
+                            i25++;
+                            int i28 = messageEntity4.offset;
+                            int i29 = messageEntity4.length + i28;
+                            spannable4.setSpan(new zl2(messageEntity4.language, spannable4.subSequence(i28, i29).toString(), true), i28, i29, 33);
                         }
                     } else if (messageEntity4 instanceof TLRPC.TL_messageEntityDiffReplace) {
-                        int i29 = messageEntity4.offset;
-                        spannable4.setSpan(new pva(), i29, messageEntity4.length + i29, 33);
+                        int i30 = messageEntity4.offset;
+                        spannable4.setSpan(new pva(), i30, messageEntity4.length + i30, 33);
                     }
                 }
             }
@@ -4189,21 +4189,21 @@ public class t87 {
                 f0(richText.text, i, spannableStringBuilder, i2);
                 if (spannableStringBuilder.length() > length) {
                     TL_iv.textPhone textphone = (TL_iv.textPhone) richText;
-                    String h = fc8.h(textphone.phone, false);
+                    String i3 = fc8.i(textphone.phone, false);
                     if (textphone.phone.startsWith("+")) {
-                        h = z00.i("+", h);
+                        i3 = z00.i("+", i3);
                     }
                     psb psbVar3 = new psb();
                     psbVar3.a = i2;
-                    spannableStringBuilder.setSpan(new gec(z00.i("tel:", h), psbVar3), length, spannableStringBuilder.length(), 33);
+                    spannableStringBuilder.setSpan(new gec(z00.i("tel:", i3), psbVar3), length, spannableStringBuilder.length(), 33);
                 }
             } else if (richText instanceof TL_iv.textConcat) {
                 ArrayList<TL_iv.RichText> arrayList = ((TL_iv.textConcat) richText).texts;
                 int size = arrayList.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    TL_iv.RichText richText2 = arrayList.get(i3);
-                    i3++;
+                int i4 = 0;
+                while (i4 < size) {
+                    TL_iv.RichText richText2 = arrayList.get(i4);
+                    i4++;
                     f0(richText2, i, spannableStringBuilder, i2);
                     if (spannableStringBuilder.length() >= i) {
                         spannableStringBuilder.delete(i, spannableStringBuilder.length());

@@ -37,7 +37,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class gx8 extends lc9 {
     public final Context c;
@@ -364,10 +364,10 @@ public final class gx8 extends lc9 {
                         TLRPC.User X13 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
                         if (X13 != null) {
                             if (!TextUtils.isEmpty(profileActivity.i5)) {
-                                L02 = utb.k(new StringBuilder("+"), profileActivity.i5, fc8.f());
+                                L02 = utb.k(new StringBuilder("+"), profileActivity.i5, fc8.g());
                                 str8 = profileActivity.i5;
                             } else if (!TextUtils.isEmpty(X13.phone)) {
-                                String k = utb.k(new StringBuilder("+"), X13.phone, fc8.f());
+                                String k = utb.k(new StringBuilder("+"), X13.phone, fc8.g());
                                 str8 = X13.phone;
                                 L02 = k;
                             }
@@ -516,7 +516,7 @@ public final class gx8 extends lc9 {
                     } else if (i == profileActivity.U2) {
                         i3 = ((e) profileActivity).currentAccount;
                         TLRPC.User f = ygc.h(i3).f();
-                        arbVar.c((f == null || (str2 = f.phone) == null || str2.length() == 0) ? pf6.L0(2131747546) : utb.k(new StringBuilder("+"), f.phone, fc8.f()), pf6.L0(2131743899), true);
+                        arbVar.c((f == null || (str2 = f.phone) == null || str2.length() == 0) ? pf6.L0(2131747546) : utb.k(new StringBuilder("+"), f.phone, fc8.g()), pf6.L0(2131743899), true);
                         arbVar.setContentDescriptionValueFirst(false);
                     } else if (i == profileActivity.W2) {
                         i2 = ((e) profileActivity).currentAccount;

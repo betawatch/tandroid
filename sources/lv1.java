@@ -79,7 +79,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SecretMediaViewer;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class lv1 implements fd2 {
     public final /* synthetic */ bw1 a;
@@ -4544,7 +4544,7 @@ public final class lv1 implements fd2 {
         TLRPC.Message message;
         TLRPC.MessageMedia messageMedia2;
         TLRPC.User user;
-        String e;
+        String f;
         int i4;
         TLRPC.User user2;
         int i5;
@@ -4701,10 +4701,10 @@ public final class lv1 implements fd2 {
                     bufferedWriter.write(str3);
                     bufferedWriter.close();
                 }
-                bw1Var3.showDialog(new rc8(bw1Var3, null, user2, null, file, fc8.h(str2, false), str4, str5, bw1Var3.Da));
+                bw1Var3.showDialog(new rc8(bw1Var3, null, user2, null, file, fc8.i(str2, false), str4, str5, bw1Var3.Da));
                 return;
-            } catch (Exception e2) {
-                ve4.g(e2, true);
+            } catch (Exception e) {
+                ve4.g(e, true);
                 return;
             }
         }
@@ -4722,16 +4722,16 @@ public final class lv1 implements fd2 {
             }
             if (user != null) {
                 if (!TextUtils.isEmpty(messageObject.Z1)) {
-                    e = messageObject.Z1.toString();
+                    f = messageObject.Z1.toString();
                 } else if (TextUtils.isEmpty(user.phone)) {
                     String str6 = t87.n1(messageObject.k).phone_number;
-                    e = !TextUtils.isEmpty(str6) ? fc8.f().e(str6) : pf6.M0(2131747546, null);
+                    f = !TextUtils.isEmpty(str6) ? fc8.g().f(str6) : pf6.M0(2131747546, null);
                 } else {
-                    e = utb.k(new StringBuilder("+"), user.phone, fc8.f());
+                    f = utb.k(new StringBuilder("+"), user.phone, fc8.g());
                 }
                 Bundle bundle2 = new Bundle();
                 bundle2.putLong("user_id", user.id);
-                bundle2.putString("phone", e);
+                bundle2.putString("phone", f);
                 bundle2.putBoolean("addContact", true);
                 this.a.presentFragment(new yv2(bundle2));
                 return;

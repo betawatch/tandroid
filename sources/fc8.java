@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Locale;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes.dex */
 public final class fc8 {
     public static volatile fc8 j;
@@ -72,25 +72,25 @@ public final class fc8 {
                 this.c = new HashMap(es7.d4);
                 this.d = new HashMap(10);
                 this.i = new HashMap(es7.d4);
-                int k = k(0);
+                int l = l(0);
                 int i = 4;
-                int i2 = (k * 12) + 4;
-                for (int i3 = 0; i3 < k; i3++) {
-                    String l = l(i);
-                    String l2 = l(i + 4);
-                    int k2 = k(i + 8) + i2;
+                int i2 = (l * 12) + 4;
+                for (int i3 = 0; i3 < l; i3++) {
+                    String m = m(i);
+                    String m2 = m(i + 4);
+                    int l2 = l(i + 8) + i2;
                     i += 12;
-                    if (l2.equals((String) this.g)) {
-                        this.h = l;
+                    if (m2.equals((String) this.g)) {
+                        this.h = m;
                     }
-                    ((HashMap) this.i).put(l2, l);
-                    this.b.put(l, Integer.valueOf(k2));
-                    ArrayList arrayList = (ArrayList) this.c.get(l);
+                    ((HashMap) this.i).put(m2, m);
+                    this.b.put(m, Integer.valueOf(l2));
+                    ArrayList arrayList = (ArrayList) this.c.get(m);
                     if (arrayList == null) {
                         arrayList = new ArrayList();
-                        this.c.put(l, arrayList);
+                        this.c.put(m, arrayList);
                     }
-                    arrayList.add(l2);
+                    arrayList.add(m2);
                 }
                 String str = (String) this.h;
                 if (str != null) {
@@ -145,7 +145,7 @@ public final class fc8 {
         }
     }
 
-    public static fc8 f() {
+    public static fc8 g() {
         fc8 fc8Var;
         fc8 fc8Var2 = j;
         if (fc8Var2 != null) {
@@ -161,7 +161,7 @@ public final class fc8 {
         return fc8Var;
     }
 
-    public static String h(String str, boolean z) {
+    public static String i(String str, boolean z) {
         if (str == null) {
             return null;
         }
@@ -175,7 +175,7 @@ public final class fc8 {
         return sb.toString();
     }
 
-    public static void i(String str, String str2, HashMap hashMap) {
+    public static void j(String str, String str2, HashMap hashMap) {
         if (!hashMap.containsKey(str) || str2.equals(hashMap.get(str))) {
             hashMap.put(str, str2);
             return;
@@ -194,64 +194,66 @@ public final class fc8 {
         byte[] bArr = (byte[]) fc8Var.e;
         int intValue = num.intValue();
         wa1 wa1Var2 = new wa1();
-        wa1Var2.a = "";
-        wa1Var2.b = new ArrayList();
+        wa1Var2.a = new ArrayList();
+        wa1Var2.b = "";
         wa1Var2.c = new ArrayList();
         wa1Var2.d = new ArrayList();
-        wa1Var2.a = str;
+        wa1Var2.e = new ArrayList();
+        wa1Var2.b = str;
+        wa1Var2.a = (ArrayList) fc8Var.c.get(str);
         hashMap.put(str, wa1Var2);
-        short j2 = fc8Var.j(intValue);
-        short j3 = fc8Var.j(intValue + 4);
-        short j4 = fc8Var.j(intValue + 8);
+        short k = fc8Var.k(intValue);
+        short k2 = fc8Var.k(intValue + 4);
+        short k3 = fc8Var.k(intValue + 8);
         int i = intValue + 12;
         ArrayList arrayList = new ArrayList(5);
         while (true) {
-            String l = fc8Var.l(i);
-            if (l.length() == 0) {
+            String m = fc8Var.m(i);
+            if (m.length() == 0) {
                 break;
             }
-            arrayList.add(l);
-            i += l.length() + 1;
+            arrayList.add(m);
+            i += m.length() + 1;
         }
-        wa1Var2.b = arrayList;
+        wa1Var2.c = arrayList;
         int i2 = i + 1;
         ArrayList arrayList2 = new ArrayList(5);
         while (true) {
-            String l2 = fc8Var.l(i2);
-            if (l2.length() == 0) {
+            String m2 = fc8Var.m(i2);
+            if (m2.length() == 0) {
                 break;
             }
-            arrayList2.add(l2);
-            i2 += l2.length() + 1;
+            arrayList2.add(m2);
+            i2 += m2.length() + 1;
         }
-        wa1Var2.c = arrayList2;
-        ArrayList arrayList3 = new ArrayList(j4);
-        int i3 = intValue + j2;
+        wa1Var2.d = arrayList2;
+        ArrayList arrayList3 = new ArrayList(k3);
+        int i3 = intValue + k;
         int i4 = i3;
         int i5 = 0;
-        while (i5 < j4) {
+        while (i5 < k3) {
             hx9 hx9Var = new hx9();
             hx9Var.b = new ArrayList();
-            hx9Var.a = fc8Var.j(i4);
-            short j5 = fc8Var.j(i4 + 2);
+            hx9Var.a = fc8Var.k(i4);
+            short k4 = fc8Var.k(i4 + 2);
             i4 += 4;
-            ArrayList arrayList4 = new ArrayList(j5);
+            ArrayList arrayList4 = new ArrayList(k4);
             int i6 = 0;
-            while (i6 < j5) {
+            while (i6 < k4) {
                 gc8 gc8Var = new gc8();
-                gc8Var.a = fc8Var.k(i4);
-                gc8Var.b = fc8Var.k(i4 + 4);
+                gc8Var.a = fc8Var.l(i4);
+                gc8Var.b = fc8Var.l(i4 + 4);
                 byte b = bArr[i4 + 8];
                 gc8Var.c = bArr[i4 + 9];
                 byte b2 = bArr[i4 + 10];
                 byte b3 = bArr[i4 + 11];
                 gc8Var.d = bArr[i4 + 12];
                 byte b4 = bArr[i4 + 13];
-                short j6 = fc8Var.j(i4 + 14);
+                short k5 = fc8Var.k(i4 + 14);
                 i4 += 16;
-                String l3 = fc8Var.l(i3 + j3 + j6);
-                gc8Var.e = l3;
-                int indexOf = l3.indexOf("[[");
+                String m3 = fc8Var.m(i3 + k2 + k5);
+                gc8Var.e = m3;
+                int indexOf = m3.indexOf("[[");
                 if (indexOf != -1) {
                     gc8Var.e = gc8Var.e.substring(0, indexOf).concat(gc8Var.e.substring(gc8Var.e.indexOf("]]") + 2));
                 }
@@ -264,7 +266,7 @@ public final class fc8 {
             i5++;
             fc8Var = this;
         }
-        wa1Var2.d = arrayList3;
+        wa1Var2.e = arrayList3;
         return wa1Var2;
     }
 
@@ -290,7 +292,7 @@ public final class fc8 {
             } else {
                 Uri uri2 = cl5Var.a;
                 fc8Var = this;
-                fc8Var.g(uri2, str, i, arrayList, kl5Var, hashMap2, hashMap3);
+                fc8Var.h(uri2, str, i, arrayList, kl5Var, hashMap2, hashMap3);
             }
             i++;
             this = fc8Var;
@@ -359,19 +361,19 @@ public final class fc8 {
                 }
                 dl5 dl5Var = (dl5) el5Var.e.get(i);
                 fc8 fc8Var = this;
-                String g = fc8Var.g(dl5Var.a, dl5Var.g, i, arrayList, new kl5(dl5Var.b, dl5Var.h, null), hashMap, hashMap2);
+                String h = fc8Var.h(dl5Var.a, dl5Var.g, i, arrayList, new kl5(dl5Var.b, dl5Var.h, null), hashMap, hashMap2);
                 if (z) {
                     String str = dl5Var.c;
                     if (str != null) {
-                        i(str, g, fc8Var.b);
+                        j(str, h, fc8Var.b);
                     }
                     String str2 = dl5Var.d;
                     if (str2 != null) {
-                        i(str2, g, fc8Var.c);
+                        j(str2, h, fc8Var.c);
                     }
                     String str3 = dl5Var.e;
                     if (str3 != null) {
-                        i(str3, g, fc8Var.d);
+                        j(str3, h, fc8Var.d);
                     }
                 }
                 i++;
@@ -393,7 +395,20 @@ public final class fc8 {
         }
     }
 
-    public final String e(String str) {
+    public final wa1 e(String str) {
+        wa1 wa1Var = null;
+        int i = 0;
+        while (i < 3 && i < str.length()) {
+            i++;
+            wa1Var = a(str.substring(0, i));
+            if (wa1Var != null) {
+                break;
+            }
+        }
+        return wa1Var;
+    }
+
+    public final String f(String str) {
         String str2;
         if (this.a) {
             try {
@@ -404,33 +419,25 @@ public final class fc8 {
                     }
                 }
                 String sb2 = sb.toString();
-                wa1 wa1Var = null;
                 if (sb2.startsWith("+")) {
                     String substring = sb2.substring(1);
-                    int i = 0;
-                    while (i < 3 && i < substring.length()) {
-                        i++;
-                        wa1Var = a(substring.substring(0, i));
-                        if (wa1Var != null) {
-                            break;
-                        }
-                    }
-                    if (wa1Var != null) {
-                        return "+" + wa1Var.a(substring);
+                    wa1 e = e(substring);
+                    if (e != null) {
+                        return "+" + e.a(substring);
                     }
                 } else {
                     wa1 a = a((String) this.h);
                     if (a != null) {
-                        ArrayList arrayList = a.c;
+                        ArrayList arrayList = a.d;
                         int size = arrayList.size();
-                        int i2 = 0;
+                        int i = 0;
                         while (true) {
-                            if (i2 >= size) {
+                            if (i >= size) {
                                 str2 = null;
                                 break;
                             }
-                            Object obj = arrayList.get(i2);
-                            i2++;
+                            Object obj = arrayList.get(i);
+                            i++;
                             str2 = (String) obj;
                             if (sb2.startsWith(str2)) {
                                 break;
@@ -440,16 +447,9 @@ public final class fc8 {
                             return a.a(sb2);
                         }
                         String substring2 = sb2.substring(str2.length());
-                        int i3 = 0;
-                        while (i3 < 3 && i3 < substring2.length()) {
-                            i3++;
-                            wa1Var = a(substring2.substring(0, i3));
-                            if (wa1Var != null) {
-                                break;
-                            }
-                        }
-                        if (wa1Var != null) {
-                            substring2 = wa1Var.a(substring2);
+                        wa1 e2 = e(substring2);
+                        if (e2 != null) {
+                            substring2 = e2.a(substring2);
                         }
                         if (substring2.length() == 0) {
                             return str2;
@@ -457,15 +457,15 @@ public final class fc8 {
                         return str2 + " " + substring2;
                     }
                 }
-            } catch (Exception e) {
-                ve4.g(e, true);
+            } catch (Exception e3) {
+                ve4.g(e3, true);
                 return str;
             }
         }
         return str;
     }
 
-    public final String g(Uri uri, String str, int i, ArrayList arrayList, kl5 kl5Var, HashMap hashMap, HashMap hashMap2) {
+    public final String h(Uri uri, String str, int i, ArrayList arrayList, kl5 kl5Var, HashMap hashMap, HashMap hashMap2) {
         int i2;
         String str2;
         Integer num = (Integer) hashMap.get(kl5Var);
@@ -527,7 +527,7 @@ public final class fc8 {
         throw g38.b("Different playlist URLs are found for pathway ID " + str + " within the HlsRedundantGroup", null);
     }
 
-    public final short j(int i) {
+    public final short k(int i) {
         if (i + 2 > ((byte[]) this.e).length) {
             return (short) 0;
         }
@@ -535,7 +535,7 @@ public final class fc8 {
         return ((ByteBuffer) this.f).getShort();
     }
 
-    public final int k(int i) {
+    public final int l(int i) {
         if (i + 4 > ((byte[]) this.e).length) {
             return 0;
         }
@@ -562,7 +562,7 @@ public final class fc8 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final String l(int i) {
+    public final String m(int i) {
         int i2 = i;
         while (true) {
             try {

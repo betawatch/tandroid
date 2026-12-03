@@ -17,7 +17,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.c;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes3.dex */
 public final class wtc implements cq3 {
     public static boolean p0;
@@ -621,7 +621,7 @@ public final class wtc implements cq3 {
         dq3 dq3Var = new dq3(this.a, chatActivityEnterView.R, chatActivityEnterView.F3, false, qibVar);
         qibVar.b = dq3Var;
         this.f = dq3Var;
-        dq3Var.A = this.d;
+        dq3Var.B = this.d;
         dq3Var.n();
     }
 
@@ -1140,7 +1140,7 @@ public final class wtc implements cq3 {
                 i5++;
             }
         }
-        qo3 qo3Var = dq3Var.n;
+        qo3 qo3Var = dq3Var.o;
         int i6 = qo3Var != null ? qo3Var.o : -1;
         if (i6 < 0) {
             so3 so3Var = this.d;
@@ -1201,7 +1201,7 @@ public final class wtc implements cq3 {
                     j = j3;
                 }
                 long j6 = j;
-                qo3 qo3Var2 = dq3Var.n;
+                qo3 qo3Var2 = dq3Var.o;
                 iArr = qo3Var2 == null ? qo3Var2.g : null;
                 if (iArr != null || iArr.length < 4 || str == null) {
                     return;
@@ -1271,7 +1271,7 @@ public final class wtc implements cq3 {
         while (i2 < length) {
         }
         long j62 = j;
-        qo3 qo3Var22 = dq3Var.n;
+        qo3 qo3Var22 = dq3Var.o;
         if (qo3Var22 == null) {
         }
         if (iArr != null) {

@@ -63,7 +63,7 @@ import org.telegram.ui.ExternalActionActivity;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class sl6 extends e implements as7 {
     public static final short A0;
@@ -175,7 +175,7 @@ public final class sl6 extends e implements as7 {
                     i = length;
                 }
             }
-            if (fc8.h(str, false).length() - ((d03) no3Var.b).c.length() < i) {
+            if (fc8.i(str, false).length() - ((d03) no3Var.b).c.length() < i) {
                 pdVar.S = pf6.M0(2131742401, null);
                 pdVar.U = ol.T2(pf6.a0("ShortNumberInfo", null, 2131745071, ((d03) no3Var.b).a, (String) no3Var.c));
             } else {

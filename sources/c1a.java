@@ -11,7 +11,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public class c1a {
     public b1a a;
@@ -250,15 +250,15 @@ public class c1a {
                 if (!z5 && z6 && str.startsWith("+") && str.length() > 3) {
                     arrayList5.clear();
                     am6Var3.b();
-                    String h = fc8.h(str, false);
+                    String i7 = fc8.i(str, false);
                     ArrayList arrayList7 = ix2.r(i3).f0;
                     size = arrayList7.size();
                     z11 = false;
                     for (i5 = 0; i5 < size; i5++) {
                         TLRPC.User X1 = zg7.s1(i3).X1(Long.valueOf(((TLRPC.TL_contact) arrayList7.get(i5)).user_id));
-                        if (X1 != null && (str2 = X1.phone) != null && str2.startsWith(h)) {
+                        if (X1 != null && (str2 = X1.phone) != null && str2.startsWith(i7)) {
                             if (!z11) {
-                                z11 = X1.phone.length() == h.length() ? z7 : false;
+                                z11 = X1.phone.length() == i7.length() ? z7 : false;
                             }
                             arrayList5.add(X1);
                             am6Var3.k(X1.id, X1);
@@ -266,7 +266,7 @@ public class c1a {
                     }
                     if (!z11) {
                         arrayList5.add("section");
-                        arrayList5.add(h);
+                        arrayList5.add(i7);
                     }
                     z10 = false;
                 }
@@ -279,25 +279,25 @@ public class c1a {
                     final AtomicInteger atomicInteger2 = new AtomicInteger();
                     final AtomicInteger atomicInteger3 = atomicInteger;
                     final ArrayList arrayList9 = arrayList8;
-                    final int i7 = i4;
+                    final int i8 = i4;
                     final ArrayList arrayList10 = arrayList6;
                     atomicInteger2.set(ConnectionsManager.getInstance(i3).sendRequest(tLObject, new RequestDelegate() { // from class: x0a
                         @Override // org.telegram.tgnet.RequestDelegate
                         public final void run(final TLObject tLObject2, final TLRPC.TL_error tL_error) {
                             final c1a c1aVar = c1a.this;
                             final ArrayList arrayList11 = arrayList9;
-                            final int i8 = i7;
+                            final int i9 = i8;
                             final AtomicInteger atomicInteger4 = atomicInteger2;
                             final AtomicInteger atomicInteger5 = atomicInteger3;
                             final ArrayList arrayList12 = arrayList10;
-                            final int i9 = i2;
+                            final int i10 = i2;
                             final Runnable runnable2 = runnable;
                             ol.d3(new Runnable() { // from class: y0a
                                 @Override // java.lang.Runnable
                                 public final void run() {
                                     Pair pair = new Pair(tLObject2, tL_error);
                                     ArrayList arrayList13 = arrayList11;
-                                    arrayList13.set(i8, pair);
+                                    arrayList13.set(i9, pair);
                                     Integer valueOf = Integer.valueOf(atomicInteger4.get());
                                     c1a c1aVar2 = c1a.this;
                                     ArrayList arrayList14 = c1aVar2.b;
@@ -306,9 +306,9 @@ public class c1a {
                                         int incrementAndGet = atomicInteger5.incrementAndGet();
                                         ArrayList arrayList15 = arrayList12;
                                         if (incrementAndGet == arrayList15.size()) {
-                                            for (int i10 = 0; i10 < arrayList15.size(); i10++) {
-                                                RequestDelegate requestDelegate = (RequestDelegate) ((Pair) arrayList15.get(i10)).second;
-                                                Pair pair2 = (Pair) arrayList13.get(i10);
+                                            for (int i11 = 0; i11 < arrayList15.size(); i11++) {
+                                                RequestDelegate requestDelegate = (RequestDelegate) ((Pair) arrayList15.get(i11)).second;
+                                                Pair pair2 = (Pair) arrayList13.get(i11);
                                                 if (pair2 != null) {
                                                     requestDelegate.run((TLObject) pair2.first, (TLRPC.TL_error) pair2.second);
                                                 }
@@ -326,8 +326,8 @@ public class c1a {
                                                 am6 a1 = b1aVar.a1();
                                                 if (a1 != null) {
                                                     int m = a1.m();
-                                                    for (int i11 = 0; i11 < m; i11++) {
-                                                        TLRPC.User user = (TLRPC.User) am6Var4.f(a1.j(i11));
+                                                    for (int i12 = 0; i12 < m; i12++) {
+                                                        TLRPC.User user = (TLRPC.User) am6Var4.f(a1.j(i12));
                                                         if (user != null) {
                                                             arrayList18.remove(user);
                                                             arrayList17.remove(user);
@@ -338,8 +338,8 @@ public class c1a {
                                                 am6 D0 = c1aVar2.a.D0();
                                                 if (D0 != null) {
                                                     int m2 = D0.m();
-                                                    for (int i12 = 0; i12 < m2; i12++) {
-                                                        TLRPC.User user2 = (TLRPC.User) am6Var4.f(D0.j(i12));
+                                                    for (int i13 = 0; i13 < m2; i13++) {
+                                                        TLRPC.User user2 = (TLRPC.User) am6Var4.f(D0.j(i13));
                                                         if (user2 != null) {
                                                             arrayList18.remove(user2);
                                                             arrayList17.remove(user2);
@@ -348,7 +348,7 @@ public class c1a {
                                                     }
                                                 }
                                             }
-                                            c1aVar2.a.o(i9);
+                                            c1aVar2.a.o(i10);
                                             Runnable runnable3 = runnable2;
                                             if (runnable3 != null) {
                                                 runnable3.run();
@@ -360,7 +360,7 @@ public class c1a {
                         }
                     }));
                     arrayList.add(Integer.valueOf(atomicInteger2.get()));
-                    i4 = i7 + 1;
+                    i4 = i8 + 1;
                     arrayList6 = arrayList10;
                     atomicInteger = atomicInteger3;
                     arrayList8 = arrayList9;
@@ -394,7 +394,7 @@ public class c1a {
                     am6 am6Var6;
                     c1a c1aVar = c1a.this;
                     boolean z18 = c1aVar.o;
-                    int i8 = c1aVar.m;
+                    int i9 = c1aVar.m;
                     ArrayList arrayList12 = c1aVar.d;
                     ArrayList arrayList13 = c1aVar.e;
                     am6 am6Var7 = c1aVar.f;
@@ -403,44 +403,44 @@ public class c1a {
                         arrayList13.clear();
                         am6Var7.b();
                         arrayList12.clear();
-                        zg7.s1(i8).b4(tL_contacts_found2.chats, false);
-                        zg7.s1(i8).i4(tL_contacts_found2.users, false);
-                        pj7.a0(i8).n1(tL_contacts_found2.users, tL_contacts_found2.chats, true, true);
+                        zg7.s1(i9).b4(tL_contacts_found2.chats, false);
+                        zg7.s1(i9).i4(tL_contacts_found2.users, false);
+                        pj7.a0(i9).n1(tL_contacts_found2.users, tL_contacts_found2.chats, true, true);
                         am6 am6Var8 = new am6();
                         am6 am6Var9 = new am6();
-                        for (int i9 = 0; i9 < tL_contacts_found2.chats.size(); i9++) {
-                            TLRPC.Chat chat3 = tL_contacts_found2.chats.get(i9);
+                        for (int i10 = 0; i10 < tL_contacts_found2.chats.size(); i10++) {
+                            TLRPC.Chat chat3 = tL_contacts_found2.chats.get(i10);
                             am6Var8.k(chat3.id, chat3);
                         }
-                        for (int i10 = 0; i10 < tL_contacts_found2.users.size(); i10++) {
-                            TLRPC.User user3 = tL_contacts_found2.users.get(i10);
+                        for (int i11 = 0; i11 < tL_contacts_found2.users.size(); i11++) {
+                            TLRPC.User user3 = tL_contacts_found2.users.get(i11);
                             am6Var9.k(user3.id, user3);
                         }
-                        int i11 = 0;
+                        int i12 = 0;
                         while (true) {
                             z13 = z2;
                             z14 = z5;
                             z15 = z3;
                             z16 = z12;
-                            if (i11 >= 2) {
+                            if (i12 >= 2) {
                                 break;
                             }
-                            if (i11 != 0) {
+                            if (i12 != 0) {
                                 arrayList11 = tL_contacts_found2.results;
                             } else if (z18) {
                                 arrayList11 = tL_contacts_found2.my_results;
                             } else {
                                 z17 = z18;
-                                i11++;
+                                i12++;
                                 am6Var8 = am6Var8;
                                 z18 = z17;
                             }
                             z17 = z18;
-                            int i12 = 0;
-                            while (i12 < arrayList11.size()) {
-                                TLRPC.Peer peer = arrayList11.get(i12);
+                            int i13 = 0;
+                            while (i13 < arrayList11.size()) {
+                                TLRPC.Peer peer = arrayList11.get(i13);
                                 boolean z19 = z16;
-                                int i13 = i12;
+                                int i14 = i13;
                                 long j3 = peer.user_id;
                                 if (j3 != 0) {
                                     user2 = (TLRPC.User) am6Var9.f(j3);
@@ -465,28 +465,28 @@ public class c1a {
                                         arrayList13.add(chat2);
                                         am6Var7.k(-chat2.id, chat2);
                                     }
-                                } else if (user2 != null && !z14 && ((z15 || !user2.bot) && ((z19 || !user2.self) && ((c1aVar.p || i11 != 1 || user2.contact) && c1aVar.d(user2))))) {
+                                } else if (user2 != null && !z14 && ((z15 || !user2.bot) && ((z19 || !user2.self) && ((c1aVar.p || i12 != 1 || user2.contact) && c1aVar.d(user2))))) {
                                     arrayList13.add(user2);
                                     am6Var6 = am6Var8;
                                     am6Var7.k(user2.id, user2);
                                     am6Var8 = am6Var6;
-                                    i12 = i13 + 1;
+                                    i13 = i14 + 1;
                                     z16 = z19;
                                 }
                                 am6Var6 = am6Var8;
                                 am6Var8 = am6Var6;
-                                i12 = i13 + 1;
+                                i13 = i14 + 1;
                                 z16 = z19;
                             }
-                            i11++;
+                            i12++;
                             am6Var8 = am6Var8;
                             z18 = z17;
                         }
                         am6 am6Var10 = am6Var8;
                         if (!z18) {
-                            int i14 = 0;
-                            while (i14 < tL_contacts_found2.my_results.size()) {
-                                TLRPC.Peer peer2 = tL_contacts_found2.my_results.get(i14);
+                            int i15 = 0;
+                            while (i15 < tL_contacts_found2.my_results.size()) {
+                                TLRPC.Peer peer2 = tL_contacts_found2.my_results.get(i15);
                                 long j6 = peer2.user_id;
                                 if (j6 != 0) {
                                     am6Var4 = am6Var10;
@@ -528,7 +528,7 @@ public class c1a {
                                         am6Var7.k(-chat.id, chat);
                                     }
                                 }
-                                i14++;
+                                i15++;
                                 tL_contacts_found2 = tL_contacts_found;
                                 am6Var9 = am6Var5;
                                 am6Var10 = am6Var4;
@@ -543,7 +543,7 @@ public class c1a {
         if (!z5) {
             arrayList5.clear();
             am6Var3.b();
-            String h2 = fc8.h(str, false);
+            String i72 = fc8.i(str, false);
             ArrayList arrayList72 = ix2.r(i3).f0;
             size = arrayList72.size();
             z11 = false;

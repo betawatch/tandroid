@@ -7,7 +7,7 @@ import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes.dex */
 public final /* synthetic */ class pi7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -134,7 +134,7 @@ public final /* synthetic */ class pi7 implements Runnable {
                                 continue;
                             } else {
                                 if (stringValue2.length() == 8 && stringValue.length() != 8) {
-                                    stringValue2 = fc8.h(stringValue, false);
+                                    stringValue2 = fc8.i(stringValue, false);
                                 }
                                 fx2Var.g.add(stringValue2);
                                 fx2Var.h.add(Integer.valueOf(queryFinalized2.intValue(5)));
@@ -253,7 +253,7 @@ public final /* synthetic */ class pi7 implements Runnable {
                             continue;
                         } else {
                             if (stringValue5.length() == 8 && stringValue4.length() != 8) {
-                                stringValue5 = fc8.h(stringValue4, false);
+                                stringValue5 = fc8.i(stringValue4, false);
                             }
                             fx2Var2.g.add(stringValue5);
                             fx2Var2.h.add(Integer.valueOf(sQLiteCursor.intValue(6)));

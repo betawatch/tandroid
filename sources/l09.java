@@ -25,7 +25,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class l09 extends gg0 implements as7, ptb {
     public final t51 A0;
@@ -841,7 +841,7 @@ public final class l09 extends gg0 implements as7, ptb {
         CharSequence K2 = ol.K2(charSequence4);
         if (TextUtils.isEmpty(K2)) {
             TLRPC.User user4 = this.E;
-            K2 = (user4 == null || TextUtils.isEmpty(user4.phone)) ? pf6.M0(2131749074, null) : utb.k(new StringBuilder("+"), this.E.phone, fc8.f());
+            K2 = (user4 == null || TextUtils.isEmpty(user4.phone)) ? pf6.M0(2131749074, null) : utb.k(new StringBuilder("+"), this.E.phone, fc8.g());
         }
         if (this.G0) {
             if (this.H0 == null) {

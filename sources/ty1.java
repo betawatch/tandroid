@@ -23,7 +23,7 @@ import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ty1 implements qic {
     public final /* synthetic */ byte a;
@@ -38,7 +38,7 @@ public final /* synthetic */ class ty1 implements qic {
 
     /* JADX WARN: Code restructure failed: missing block: B:175:0x03a6, code lost:
     
-        if ((r1.intValue() - r2.D) >= 100) goto L162;
+        if ((r1.intValue() - r2.E) >= 100) goto L162;
      */
     /* JADX WARN: Finally extract failed */
     @Override // qic
@@ -199,20 +199,20 @@ public final /* synthetic */ class ty1 implements qic {
                 byte[] bArr = (byte[]) obj2;
                 Integer num = (Integer) obj;
                 dq3 dq3Var = bq3Var.b;
-                if (dq3Var.h || dq3Var.g) {
-                    dq3Var.u = false;
+                if (dq3Var.i || dq3Var.h) {
+                    dq3Var.v = false;
                     return;
                 }
                 long elapsedRealtime = SystemClock.elapsedRealtime();
-                if (num.intValue() > 0 && (dq3Var.E == 0 || num.intValue() - dq3Var.C >= 100)) {
-                    dq3Var.E = elapsedRealtime;
+                if (num.intValue() > 0 && (dq3Var.F == 0 || num.intValue() - dq3Var.D >= 100)) {
+                    dq3Var.F = elapsedRealtime;
                 }
-                int i4 = dq3Var.y;
-                int[] iArr = dq3.L;
-                final boolean z2 = i4 >= 0 && i4 < 4 && num.intValue() >= iArr[dq3Var.y];
-                final boolean z3 = num.intValue() >= iArr[0] && num.intValue() - dq3Var.C < 100 && num.intValue() - dq3Var.D >= 100;
-                if (!dq3Var.t && num.intValue() > 0 && num.intValue() < iArr[0]) {
-                    long j2 = dq3Var.E;
+                int i4 = dq3Var.z;
+                int[] iArr = dq3.M;
+                final boolean z2 = i4 >= 0 && i4 < 4 && num.intValue() >= iArr[dq3Var.z];
+                final boolean z3 = num.intValue() >= iArr[0] && num.intValue() - dq3Var.D < 100 && num.intValue() - dq3Var.E >= 100;
+                if (!dq3Var.u && num.intValue() > 0 && num.intValue() < iArr[0]) {
+                    long j2 = dq3Var.F;
                     if (j2 > 0) {
                         if (elapsedRealtime - j2 >= 2000) {
                             break;
@@ -220,25 +220,24 @@ public final /* synthetic */ class ty1 implements qic {
                     }
                 }
                 z = false;
-                dq3Var.C = num.intValue();
+                dq3Var.D = num.intValue();
                 if (z2 || z3 || z) {
                     DictationLid.i(0, new lp3() { // from class: aq3
                         @Override // lp3
                         public final void a(float[] fArr, long j3, int i5) {
-                            no3 e0;
                             bq3 bq3Var2 = bq3.this;
                             boolean z4 = z;
                             boolean z5 = z3;
                             boolean z6 = z2;
                             dq3 dq3Var2 = bq3Var2.b;
                             byte b4 = 0;
-                            dq3Var2.u = false;
+                            dq3Var2.v = false;
                             if (fArr != null) {
-                                dq3Var2.D = i5;
-                                dq3Var2.F = fArr;
+                                dq3Var2.E = i5;
+                                dq3Var2.G = fArr;
                                 int i6 = 0;
                                 while (true) {
-                                    int[] iArr2 = dq3.L;
+                                    int[] iArr2 = dq3.M;
                                     if (i6 >= 4) {
                                         i6 = 4;
                                         break;
@@ -248,27 +247,27 @@ public final /* synthetic */ class ty1 implements qic {
                                         i6++;
                                     }
                                 }
-                                dq3Var2.y = i6;
+                                dq3Var2.z = i6;
                                 dn9.s(z4 ? "after a short pause" : (!z5 || z6) ? "at a step" : "after a pause", new StringBuilder("Dictation: tinyasr: tinylid "));
                                 dq3 dq3Var3 = bq3Var2.b;
-                                if (dq3Var3.h || dq3Var3.g) {
+                                if (dq3Var3.i || dq3Var3.h) {
                                     return;
                                 }
                                 if (DictationAsr.H()) {
-                                    dq3Var3.c.d(DictationLid.d, fArr, i5);
+                                    dq3Var3.d.d(DictationLid.d, fArr, i5);
                                 }
                                 float h = DictationLid.h(i5);
                                 if (z4) {
                                     h = Math.min(0.6f, h);
                                 }
                                 mp3 l4 = DictationLid.l(h, fArr);
-                                ve4.b("Dictation: tinyasr: tinylid " + i5 + " ms speech in " + j3 + " ms: " + l4 + " (route " + dq3Var3.l + ")");
+                                ve4.b("Dictation: tinyasr: tinylid " + i5 + " ms speech in " + j3 + " ms: " + l4 + " (route " + dq3Var3.m + ")");
                                 if (l4 == null || !l4.c) {
-                                    if (!z4 || dq3Var3.t) {
+                                    if (!z4 || dq3Var3.u) {
                                         return;
                                     }
                                     if (l4 == null || !"other".equals(l4.a) || l4.b < 0.6f) {
-                                        no3 d0 = l4 != null ? DictationAsr.d0(DictationLid.d, fArr, dq3Var3.l, false) : null;
+                                        no3 d0 = l4 != null ? DictationAsr.d0(DictationLid.d, fArr, dq3Var3.m, false) : null;
                                         if (d0 != null && !DictationAsr.B() && ((String) d0.c).indexOf(44) >= 0) {
                                             d0 = new no3((lo3) d0.b, d0.t(), (ArrayList) d0.d, b4);
                                         }
@@ -285,23 +284,29 @@ public final /* synthetic */ class ty1 implements qic {
                                     }
                                     return;
                                 }
-                                if ((dq3Var3.t || z4 || i5 >= 1000) && (e0 = DictationAsr.e0(l4.a, dq3Var3.l)) != null) {
-                                    if (dq3Var3.t) {
-                                        lo3 lo3Var = (lo3) e0.b;
-                                        no3 no3Var = dq3Var3.l;
-                                        if (lo3Var == ((lo3) no3Var.b) && ((String) e0.c).equals((String) no3Var.c)) {
-                                            dq3Var3.v = true;
+                                boolean z7 = dq3Var3.u;
+                                if (z7 || z4 || i5 >= 1000) {
+                                    String str2 = l4.a;
+                                    no3 no3Var = dq3Var3.m;
+                                    no3 e0 = z7 ? DictationAsr.e0(str2, no3Var) : DictationAsr.f0(str2, no3Var, false);
+                                    if (e0 != null) {
+                                        if (dq3Var3.u) {
+                                            lo3 lo3Var = (lo3) e0.b;
+                                            no3 no3Var2 = dq3Var3.m;
+                                            if (lo3Var == ((lo3) no3Var2.b) && ((String) e0.c).equals((String) no3Var2.c)) {
+                                                dq3Var3.w = true;
+                                                DictationLid.j(l4.a);
+                                                dq3Var3.m(l4.a);
+                                                return;
+                                            }
+                                        }
+                                        if (!dq3Var3.w || l4.b >= 0.8f) {
+                                            dq3Var3.w = true;
                                             DictationLid.j(l4.a);
                                             dq3Var3.m(l4.a);
-                                            return;
+                                            ve4.b("Dictation: tinyasr: switching to " + e0);
+                                            dq3Var3.j(e0);
                                         }
-                                    }
-                                    if (!dq3Var3.v || l4.b >= 0.8f) {
-                                        dq3Var3.v = true;
-                                        DictationLid.j(l4.a);
-                                        dq3Var3.m(l4.a);
-                                        ve4.b("Dictation: tinyasr: switching to " + e0);
-                                        dq3Var3.j(e0);
                                     }
                                 }
                             }
@@ -309,7 +314,7 @@ public final /* synthetic */ class ty1 implements qic {
                     }, dq3Var.a(), bArr);
                     return;
                 } else {
-                    dq3Var.u = false;
+                    dq3Var.v = false;
                     return;
                 }
             case 15:

@@ -19,7 +19,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.UsersSelectActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class pl6 implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -89,18 +89,18 @@ public final class pl6 implements TextWatcher {
                 ?? r5 = rl6Var.b;
                 if (!rl6Var.L) {
                     rl6Var.L = true;
-                    String h = fc8.h(ol6Var.getText().toString(), false);
-                    ol6Var.setText(h);
-                    if (h.length() == 0) {
+                    String i2 = fc8.i(ol6Var.getText().toString(), false);
+                    ol6Var.setText(i2);
+                    if (i2.length() == 0) {
                         rl6Var.setCountryButtonText(null);
                         r5.setHintText(null);
                         rl6Var.F = (byte) 1;
                         z2 = false;
                     } else {
-                        if (h.length() > 4) {
+                        if (i2.length() > 4) {
                             while (true) {
                                 if (i >= r14) {
-                                    String substring = h.substring(0, i);
+                                    String substring = i2.substring(0, i);
                                     List list = (List) hashMap.get(substring);
                                     if (list != null) {
                                         if (list.size() > r14) {
@@ -108,10 +108,10 @@ public final class pl6 implements TextWatcher {
                                             d03Var2 = (d03) cq1.m(r14, list);
                                             if (string != null) {
                                                 int size = arrayList.size();
-                                                int i2 = 0;
-                                                while (i2 < size) {
-                                                    Object obj2 = arrayList.get(i2);
-                                                    i2++;
+                                                int i3 = 0;
+                                                while (i3 < size) {
+                                                    Object obj2 = arrayList.get(i3);
+                                                    i3++;
                                                     r13 = (d03) obj2;
                                                     if (Objects.equals(r13.d, string)) {
                                                     }
@@ -121,10 +121,10 @@ public final class pl6 implements TextWatcher {
                                             d03Var2 = (d03) list.get(0);
                                         }
                                         if (d03Var2 == null) {
-                                            String str5 = h.substring(i) + r5.getText().toString();
+                                            String str5 = i2.substring(i) + r5.getText().toString();
                                             ol6Var.setText(substring);
                                             str2 = str5;
-                                            h = substring;
+                                            i2 = substring;
                                             z = true;
                                         } else {
                                             i--;
@@ -141,52 +141,52 @@ public final class pl6 implements TextWatcher {
                                 }
                             }
                             if (!z) {
-                                str2 = h.substring(1) + r5.getText().toString();
-                                h = h.substring(0, 1);
-                                ol6Var.setText(h);
+                                str2 = i2.substring(1) + r5.getText().toString();
+                                i2 = i2.substring(0, 1);
+                                ol6Var.setText(i2);
                             }
                         } else {
                             z = false;
                             str2 = null;
                         }
                         int size2 = arrayList.size();
-                        int i3 = 0;
                         int i4 = 0;
+                        int i5 = 0;
                         d03 d03Var5 = null;
-                        while (i4 < size2) {
-                            Object obj3 = arrayList.get(i4);
-                            i4++;
+                        while (i5 < size2) {
+                            Object obj3 = arrayList.get(i5);
+                            i5++;
                             d03 d03Var6 = (d03) obj3;
-                            if (d03Var6.c.startsWith(h)) {
-                                int i5 = i3 + 1;
-                                if (d03Var6.c.equals(h)) {
+                            if (d03Var6.c.startsWith(i2)) {
+                                int i6 = i4 + 1;
+                                if (d03Var6.c.equals(i2)) {
                                     if (d03Var5 == null || !d03Var5.c.equals(d03Var6.c)) {
-                                        i3 = i5;
+                                        i4 = i6;
                                     }
                                     d03Var5 = d03Var6;
                                 } else {
-                                    i3 = i5;
+                                    i4 = i6;
                                 }
                             }
                         }
-                        if (i3 == 1 && d03Var5 != null && str2 == null) {
-                            str2 = h.substring(d03Var5.c.length()) + r5.getText().toString();
-                            h = d03Var5.c;
-                            ol6Var.setText(h);
+                        if (i4 == 1 && d03Var5 != null && str2 == null) {
+                            str2 = i2.substring(d03Var5.c.length()) + r5.getText().toString();
+                            i2 = d03Var5.c;
+                            ol6Var.setText(i2);
                         }
-                        List list2 = (List) hashMap.get(h);
+                        List list2 = (List) hashMap.get(i2);
                         if (list2 == null) {
                             b = 0;
                             d03Var = null;
                         } else if (list2.size() > 1) {
-                            String string2 = zg7.e1().getString("phone_code_last_matched_" + h, null);
+                            String string2 = zg7.e1().getString("phone_code_last_matched_" + i2, null);
                             d03 d03Var7 = (d03) cq1.m(1, list2);
                             if (string2 != null) {
                                 int size3 = arrayList.size();
-                                int i6 = 0;
-                                while (i6 < size3) {
-                                    Object obj4 = arrayList.get(i6);
-                                    i6++;
+                                int i7 = 0;
+                                while (i7 < size3) {
+                                    Object obj4 = arrayList.get(i7);
+                                    i7++;
                                     d03 d03Var8 = (d03) obj4;
                                     if (Objects.equals(d03Var8.d, string2)) {
                                         d03Var = d03Var8;
@@ -203,7 +203,7 @@ public final class pl6 implements TextWatcher {
                         if (d03Var != null) {
                             rl6Var.K = true;
                             rl6Var.G = d03Var;
-                            rl6Var.u(h, d03Var);
+                            rl6Var.u(i2, d03Var);
                             rl6Var.F = b;
                         } else {
                             rl6Var.setCountryButtonText(null);
@@ -237,16 +237,16 @@ public final class pl6 implements TextWatcher {
                 ArrayList arrayList2 = up7Var.q1;
                 if (!up7Var.t1) {
                     up7Var.t1 = true;
-                    String h2 = fc8.h(up7Var.D1.getText().toString(), false);
-                    up7Var.D1.setText(h2);
-                    if (h2.length() == 0) {
+                    String i8 = fc8.i(up7Var.D1.getText().toString(), false);
+                    up7Var.D1.setText(i8);
+                    if (i8.length() == 0) {
                         up7Var.A0(null);
                         up7Var.F1.setHintText((String) null);
                     } else {
-                        if (h2.length() > 4) {
+                        if (i8.length() > 4) {
                             while (true) {
                                 if (i >= 1) {
-                                    String substring2 = h2.substring(0, i);
+                                    String substring2 = i8.substring(0, i);
                                     List list3 = (List) hashMap2.get(substring2);
                                     if (list3 == null) {
                                         d03Var4 = null;
@@ -255,11 +255,11 @@ public final class pl6 implements TextWatcher {
                                         d03Var4 = (d03) cq1.m(1, list3);
                                         if (string3 != null) {
                                             int size4 = arrayList2.size();
-                                            int i7 = 0;
+                                            int i9 = 0;
                                             while (true) {
-                                                if (i7 < size4) {
-                                                    Object obj5 = arrayList2.get(i7);
-                                                    i7++;
+                                                if (i9 < size4) {
+                                                    Object obj5 = arrayList2.get(i9);
+                                                    i9++;
                                                     d03 d03Var9 = (d03) obj5;
                                                     if (Objects.equals(d03Var9.d, string3)) {
                                                         d03Var4 = d03Var9;
@@ -271,10 +271,10 @@ public final class pl6 implements TextWatcher {
                                         d03Var4 = (d03) list3.get(0);
                                     }
                                     if (d03Var4 != null) {
-                                        String str6 = h2.substring(i) + up7Var.F1.getText().toString();
+                                        String str6 = i8.substring(i) + up7Var.F1.getText().toString();
                                         up7Var.D1.setText(substring2);
                                         str3 = str6;
-                                        h2 = substring2;
+                                        i8 = substring2;
                                         r6 = true;
                                     } else {
                                         i--;
@@ -285,10 +285,10 @@ public final class pl6 implements TextWatcher {
                                 }
                             }
                             if (r6 == false) {
-                                str3 = h2.substring(1) + up7Var.F1.getText().toString();
+                                str3 = i8.substring(1) + up7Var.F1.getText().toString();
                                 tp7 tp7Var = up7Var.D1;
-                                h2 = h2.substring(0, 1);
-                                tp7Var.setText(h2);
+                                i8 = i8.substring(0, 1);
+                                tp7Var.setText(i8);
                             }
                         } else {
                             str3 = null;
@@ -296,39 +296,39 @@ public final class pl6 implements TextWatcher {
                         }
                         int size5 = arrayList2.size();
                         d03 d03Var10 = null;
-                        int i8 = 0;
-                        int i9 = 0;
-                        while (i9 < size5) {
-                            Object obj6 = arrayList2.get(i9);
-                            i9++;
+                        int i10 = 0;
+                        int i11 = 0;
+                        while (i11 < size5) {
+                            Object obj6 = arrayList2.get(i11);
+                            i11++;
                             d03 d03Var11 = (d03) obj6;
-                            if (d03Var11.c.startsWith(h2)) {
-                                i8++;
-                                if (d03Var11.c.equals(h2)) {
+                            if (d03Var11.c.startsWith(i8)) {
+                                i10++;
+                                if (d03Var11.c.equals(i8)) {
                                     d03Var10 = d03Var11;
                                 }
                             }
                         }
-                        if (i8 == 1 && d03Var10 != null && str3 == null) {
-                            str3 = h2.substring(d03Var10.c.length()) + up7Var.F1.getText().toString();
+                        if (i10 == 1 && d03Var10 != null && str3 == null) {
+                            str3 = i8.substring(d03Var10.c.length()) + up7Var.F1.getText().toString();
                             tp7 tp7Var2 = up7Var.D1;
                             String str7 = d03Var10.c;
                             tp7Var2.setText(str7);
-                            h2 = str7;
+                            i8 = str7;
                         }
-                        List list4 = (List) hashMap2.get(h2);
+                        List list4 = (List) hashMap2.get(i8);
                         if (list4 == null) {
                             d03Var3 = null;
                         } else if (list4.size() > 1) {
-                            String string4 = zg7.e1().getString("phone_code_last_matched_" + h2, null);
+                            String string4 = zg7.e1().getString("phone_code_last_matched_" + i8, null);
                             d03Var3 = (d03) cq1.m(1, list4);
                             if (string4 != null) {
                                 int size6 = arrayList2.size();
-                                int i10 = 0;
+                                int i12 = 0;
                                 while (true) {
-                                    if (i10 < size6) {
-                                        Object obj7 = arrayList2.get(i10);
-                                        i10++;
+                                    if (i12 < size6) {
+                                        Object obj7 = arrayList2.get(i12);
+                                        i12++;
                                         d03 d03Var12 = (d03) obj7;
                                         if (Objects.equals(d03Var12.d, string4)) {
                                             d03Var3 = d03Var12;
@@ -341,7 +341,7 @@ public final class pl6 implements TextWatcher {
                         }
                         if (d03Var3 != null) {
                             up7Var.v1 = true;
-                            up7Var.B0(h2, d03Var3);
+                            up7Var.B0(i8, d03Var3);
                         } else {
                             up7Var.A0(null);
                             up7Var.F1.setHintText((String) null);
@@ -378,13 +378,13 @@ public final class pl6 implements TextWatcher {
                     break;
                 } else {
                     r15 = (str.isEmpty() || ".".equals(str)) ? (byte) 1 : (byte) 0;
-                    vj i11 = r15 == 0 ? vj.i(str, wj.b) : null;
+                    vj i13 = r15 == 0 ? vj.i(str, wj.b) : null;
                     if (r15 == 0) {
-                        if (i11 == null) {
+                        if (i13 == null) {
                             editable.delete(str.length() - 1, str.length());
                             break;
                         } else {
-                            j = i11.b;
+                            j = i13.b;
                         }
                     }
                     ny7Var.y0(j);
@@ -409,10 +409,10 @@ public final class pl6 implements TextWatcher {
                 dm8 dm8Var = (dm8) this.b;
                 int length = dm8Var.a.getText().length();
                 cn0 cn0Var = dm8Var.I;
-                int i12 = dm8Var.y;
-                cn0Var.a(length > (i12 * 7) / 10, true);
-                dm8Var.J.a(length > i12, true);
-                dm8Var.f.l(Integer.toString(i12 - length), false);
+                int i14 = dm8Var.y;
+                cn0Var.a(length > (i14 * 7) / 10, true);
+                dm8Var.J.a(length > i14, true);
+                dm8Var.f.l(Integer.toString(i14 - length), false);
                 break;
             case 8:
                 n1a n1aVar = (n1a) this.b;
@@ -688,10 +688,10 @@ public final class pl6 implements TextWatcher {
                     }
                 }
                 s0dVar.E = str4;
-                final int i13 = s0dVar.K + 1;
-                s0dVar.K = i13;
+                final int i15 = s0dVar.K + 1;
+                s0dVar.K = i15;
                 s0dVar.M = !TextUtils.isEmpty(trim3) && s0dVar.y == null;
-                s0dVar.x.g(null, true, false, false, false, 0L, false, 0, i13);
+                s0dVar.x.g(null, true, false, false, false, 0L, false, 0, i15);
                 a61 a61Var = s0dVar.a0;
                 if (a61Var != null) {
                     a61Var.setEnabled(s0dVar.y != null);
@@ -705,13 +705,13 @@ public final class pl6 implements TextWatcher {
                             s0d s0dVar2 = s0dVar;
                             switch (b4) {
                                 case 0:
-                                    s0dVar2.g0(i13, trim3);
+                                    s0dVar2.g0(i15, trim3);
                                     break;
                                 default:
                                     s0dVar2.L = null;
                                     c1a c1aVar = s0dVar2.x;
-                                    int i14 = i13;
-                                    c1aVar.h(trim3, true, false, false, false, false, 0L, false, 0, i14, 0L, new axc(s0dVar2, i14, (byte) 3));
+                                    int i16 = i15;
+                                    c1aVar.h(trim3, true, false, false, false, false, 0L, false, 0, i16, 0L, new axc(s0dVar2, i16, (byte) 3));
                                     break;
                             }
                         }
@@ -730,13 +730,13 @@ public final class pl6 implements TextWatcher {
                                 s0d s0dVar2 = s0dVar;
                                 switch (b4) {
                                     case 0:
-                                        s0dVar2.g0(i13, str17);
+                                        s0dVar2.g0(i15, str17);
                                         break;
                                     default:
                                         s0dVar2.L = null;
                                         c1a c1aVar = s0dVar2.x;
-                                        int i14 = i13;
-                                        c1aVar.h(str17, true, false, false, false, false, 0L, false, 0, i14, 0L, new axc(s0dVar2, i14, (byte) 3));
+                                        int i16 = i15;
+                                        c1aVar.h(str17, true, false, false, false, false, 0L, false, 0, i16, 0L, new axc(s0dVar2, i16, (byte) 3));
                                         break;
                                 }
                             }

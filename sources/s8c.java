@@ -31,7 +31,7 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public abstract class s8c {
     public static HashMap P;
@@ -253,7 +253,7 @@ public abstract class s8c {
         int i = t87Var.K1;
         long B0 = t87.B0(t87Var.k);
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        no3 c0 = DictationAsr.c0(ip3.d(B0));
+        no3 c0 = DictationAsr.c0(ip3.e(B0));
         if (d21.a) {
             ve4.b("local transcription of msg_id=" + t87Var.e1() + " with " + c0);
         }
@@ -350,7 +350,7 @@ public abstract class s8c {
             return;
         }
         if (F(t87Var)) {
-            no3 c0 = DictationAsr.c0(ip3.d(t87.B0(t87Var.k)));
+            no3 c0 = DictationAsr.c0(ip3.e(t87.B0(t87Var.k)));
             if (c0 == null) {
                 str = null;
             } else {
@@ -592,7 +592,7 @@ public abstract class s8c {
         if (d21.a) {
             ve4.b("server transcription of msg_id=" + t87Var.e1() + " pending while on-device now: transcribing on the device");
         }
-        no3 c0 = DictationAsr.c0(ip3.d(t87.B0(t87Var.k)));
+        no3 c0 = DictationAsr.c0(ip3.e(t87.B0(t87Var.k)));
         int i2 = es7.A1;
         if (c0 == null || DictationAsr.U((lo3) c0.b)) {
             es7.f(i).k(i2, t87Var, null, null, Boolean.FALSE, null);

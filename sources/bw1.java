@@ -141,7 +141,7 @@ import org.telegram.ui.o;
 import org.telegram.ui.p;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public class bw1 extends e implements as7, ll3, rg6, s42, l02, wn4, tu5, ta4 {
     public static int Ed = 22;
@@ -12422,7 +12422,7 @@ public class bw1 extends e implements as7, ll3, rg6, s42, l02, wn4, tu5, ta4 {
         } else if (user.bot) {
             pdVar.U = pf6.M0(2131754054, null);
         } else {
-            String k = utb.k(new StringBuilder("+"), getUserConfig().f().phone, fc8.f());
+            String k = utb.k(new StringBuilder("+"), getUserConfig().f().phone, fc8.g());
             TLRPC.User user2 = this.f;
             pdVar.U = ol.T2(pf6.a0("AreYouSureShareMyContactInfoUser", null, 2131754052, k, ix2.m(0, user2.first_name, user2.last_name)));
         }
@@ -28166,11 +28166,11 @@ public class bw1 extends e implements as7, ll3, rg6, s42, l02, wn4, tu5, ta4 {
 
     public final void n6(ld2 ld2Var, CharacterStyle characterStyle, String str) {
         dr1 Z9 = Z9(ld2Var, characterStyle);
-        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) getContactsController().l0.get(fc8.h(str, false));
+        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) getContactsController().l0.get(fc8.i(str, false));
         fv0 fv0Var = new fv0(this, ld2Var, str, tL_contact, characterStyle, (byte) 3);
         if (tL_contact == null) {
             TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
-            tL_contacts_resolvePhone.phone = fc8.h(str, false);
+            tL_contacts_resolvePhone.phone = fc8.i(str, false);
             Z9.b = new vm1(this, getConnectionsManager().sendRequest(tL_contacts_resolvePhone, new co0((Object) this, (Object) Z9, (Object) fv0Var, (byte) 15)), (byte) 2);
             Z9.d();
             return;
@@ -41670,7 +41670,7 @@ public class bw1 extends e implements as7, ll3, rg6, s42, l02, wn4, tu5, ta4 {
                                             isEmpty = TextUtils.isEmpty(this.f.phone);
                                             rr1 rr1Var8 = this.p1;
                                             if (isEmpty) {
-                                                String k = utb.k(new StringBuilder("+"), this.f.phone, fc8.f());
+                                                String k = utb.k(new StringBuilder("+"), this.f.phone, fc8.g());
                                                 TLRPC.User user6 = this.f;
                                                 rr1Var8.h(k, user6.scam, user6.fake, h82, user6.verified, z3, emojiStatus2, z);
                                             } else {

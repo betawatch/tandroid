@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class m58 implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -36,27 +36,27 @@ public final class m58 implements TextWatcher {
                 HashMap hashMap = b68Var.X0;
                 if (!b68Var.a1) {
                     b68Var.a1 = true;
-                    String h = fc8.h(b68Var.Z[1].getText().toString(), false);
-                    b68Var.Z[1].setText(h);
+                    String i = fc8.i(b68Var.Z[1].getText().toString(), false);
+                    b68Var.Z[1].setText(i);
                     ak5 ak5Var = (ak5) b68Var.Z[2];
-                    if (h.length() == 0) {
+                    if (i.length() == 0) {
                         ak5Var.setHintText((String) null);
                         ak5Var.setHint(pf6.M0(2131747086, null));
                         b68Var.Z[0].setText(pf6.M0(2131752091, null));
                     } else {
-                        int i = 4;
-                        if (h.length() > 4) {
+                        int i2 = 4;
+                        if (i.length() > 4) {
                             while (true) {
-                                if (i >= 1) {
-                                    String substring = h.substring(0, i);
+                                if (i2 >= 1) {
+                                    String substring = i.substring(0, i2);
                                     if (((String) hashMap.get(substring)) != null) {
-                                        String str2 = h.substring(i) + b68Var.Z[2].getText().toString();
+                                        String str2 = i.substring(i2) + b68Var.Z[2].getText().toString();
                                         b68Var.Z[1].setText(substring);
                                         str = str2;
-                                        h = substring;
+                                        i = substring;
                                         z = true;
                                     } else {
-                                        i--;
+                                        i2--;
                                     }
                                 } else {
                                     z = false;
@@ -64,23 +64,23 @@ public final class m58 implements TextWatcher {
                                 }
                             }
                             if (!z) {
-                                str = h.substring(1) + b68Var.Z[2].getText().toString();
+                                str = i.substring(1) + b68Var.Z[2].getText().toString();
                                 EditTextBoldCursor editTextBoldCursor = b68Var.Z[1];
-                                h = h.substring(0, 1);
-                                editTextBoldCursor.setText(h);
+                                i = i.substring(0, 1);
+                                editTextBoldCursor.setText(i);
                             }
                         } else {
                             z = false;
                             str = null;
                         }
-                        String str3 = (String) hashMap.get(h);
+                        String str3 = (String) hashMap.get(i);
                         if (str3 == null || (indexOf = arrayList.indexOf(str3)) == -1) {
                             ak5Var.setHintText((String) null);
                             ak5Var.setHint(pf6.M0(2131747086, null));
                             b68Var.Z[0].setText(pf6.M0(2131742403, null));
                         } else {
                             b68Var.Z[0].setText((CharSequence) arrayList.get(indexOf));
-                            String str4 = (String) b68Var.Y0.get(h);
+                            String str4 = (String) b68Var.Y0.get(i);
                             if (str4 != null) {
                                 ak5Var.setHintText(str4.replace('X', (char) 8211));
                                 ak5Var.setHint((CharSequence) null);

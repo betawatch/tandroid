@@ -40,7 +40,7 @@ import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.FiltersSetupActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class x96 implements Runnable {
     public final /* synthetic */ byte a;
@@ -522,7 +522,7 @@ public final /* synthetic */ class x96 implements Runnable {
                 vk6 vk6Var = (vk6) this.b;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder((Activity) this.c);
                 alertDialog$Builder.a.S = pf6.M0(2131752552, null);
-                alertDialog$Builder.a.U = pf6.a0("CancelLinkSuccess", null, 2131752553, utb.k(new StringBuilder("+"), vk6Var.b, fc8.f()));
+                alertDialog$Builder.a.U = pf6.a0("CancelLinkSuccess", null, 2131752553, utb.k(new StringBuilder("+"), vk6Var.b, fc8.g()));
                 alertDialog$Builder.j(pf6.M0(2131751998, null), null);
                 alertDialog$Builder.a.setOnDismissListener(new qk6(vk6Var, b6));
                 alertDialog$Builder.o();

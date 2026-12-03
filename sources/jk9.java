@@ -31,8 +31,8 @@ import org.webrtc.RtpReceiver;
 import org.webrtc.RtpSender;
 import org.webrtc.RtpTransceiver;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class jk9 implements xv3, wk9, oic, ll3, md, b4a, ir9, zg0, km0, ir5, NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeDisposer, cc9, dg9, bc9, ecb, fi2, nj7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;

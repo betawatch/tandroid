@@ -83,7 +83,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes.dex */
 public final class no3 implements d29, ILocationServiceProvider, cu5, ov4, og7, w3a, klc, vc8, ug9 {
     public final /* synthetic */ byte a;
@@ -283,14 +283,14 @@ public final class no3 implements d29, ILocationServiceProvider, cu5, ov4, og7, 
                 if (str6.contains("#") || str6.contains("*")) {
                     sb2.append(str6);
                 } else {
-                    sb2.append(fc8.f().e(str6));
+                    sb2.append(fc8.g().f(str6));
                 }
             }
             for (int i4 = i2; i4 < ((ArrayList) no3Var.d).size(); i4++) {
                 if (sb2.length() > 0) {
                     sb2.append('\n');
                 }
-                sb2.append(fc8.f().e((String) ((ArrayList) no3Var.d).get(i4)));
+                sb2.append(fc8.g().f((String) ((ArrayList) no3Var.d).get(i4)));
             }
             if (!TextUtils.isEmpty((String) no3Var.c)) {
                 if (sb2.length() > 0) {

@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class ct8 extends lc9 {
     public final Context c;
@@ -73,7 +73,7 @@ public final class ct8 extends lc9 {
                     M0 = pf6.M0(2131753141, null).substring(0, 1).toUpperCase() + pf6.M0(2131753141, null).substring(1);
                 } else {
                     String str = X1.phone;
-                    M0 = (str == null || str.length() == 0) ? pf6.M0(2131747546, null) : utb.k(new StringBuilder("+"), X1.phone, fc8.f());
+                    M0 = (str == null || str.length() == 0) ? pf6.M0(2131747546, null) : utb.k(new StringBuilder("+"), X1.phone, fc8.g());
                 }
                 ln6Var.c(X1, null, M0, i != dt8Var.s - 1);
                 return;

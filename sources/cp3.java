@@ -33,7 +33,7 @@ import org.telegram.ui.Components.a;
 import org.telegram.ui.Components.d;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class cp3 implements cq3 {
     public static final j63 J0 = new j63(0.3d, 0.0d, 0.2d, 1.0d);
@@ -542,7 +542,7 @@ public final class cp3 implements cq3 {
         ChatActivityEnterView chatActivityEnterView2 = dVar.a;
         dq3 dq3Var = new dq3(this.h, chatActivityEnterView2.R, chatActivityEnterView2.F3, z4, this);
         this.G = dq3Var;
-        dq3Var.z = true;
+        dq3Var.A = true;
         ve4.b("Dictation: start simulated=" + z4);
         dq3 dq3Var2 = this.G;
         dq3Var2.i();

@@ -109,7 +109,7 @@ import org.telegram.ui.SecretMediaViewer;
 import org.telegram.ui.o;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public class LaunchActivity extends rh0 implements no5, as7, ll3 {
     public static final String C1 = UUID.randomUUID().toString();
@@ -3181,10 +3181,10 @@ public class LaunchActivity extends rh0 implements no5, as7, ll3 {
         String str4 = null;
         boolean z = false;
         if (str2 != null) {
-            String h = fc8.h(str2, false);
-            TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) r.l0.get(h);
+            String i = fc8.i(str2, false);
+            TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) r.l0.get(i);
             if (tL_contact == null) {
-                tL_contact = (TLRPC.TL_contact) r.m0.get(h.substring(Math.max(0, h.length() - 7)));
+                tL_contact = (TLRPC.TL_contact) r.m0.get(i.substring(Math.max(0, i.length() - 7)));
             }
             if (tL_contact != null) {
                 TLRPC.User X12 = s1.X1(Long.valueOf(tL_contact.user_id));
@@ -3200,9 +3200,9 @@ public class LaunchActivity extends rh0 implements no5, as7, ll3 {
                             }
                             String[] strArr = {lowerCase, S0};
                             int size = arrayList.size();
-                            int i = 0;
-                            while (i < size) {
-                                TLRPC.TL_contact tL_contact2 = (TLRPC.TL_contact) arrayList.get(i);
+                            int i2 = 0;
+                            while (i2 < size) {
+                                TLRPC.TL_contact tL_contact2 = (TLRPC.TL_contact) arrayList.get(i2);
                                 if (tL_contact2 != null && (X1 = s1.X1(Long.valueOf(tL_contact2.user_id))) != null && !X1.self) {
                                     char c = 3;
                                     String[] strArr2 = new String[3];
@@ -3217,37 +3217,37 @@ public class LaunchActivity extends rh0 implements no5, as7, ll3 {
                                     } else if (X1.self) {
                                         strArr2[2] = pf6.M0(2131745616, str4).toLowerCase();
                                     }
-                                    int i2 = z ? 1 : 0;
-                                    int i3 = i2;
+                                    int i3 = z ? 1 : 0;
+                                    int i4 = i3;
                                     boolean z2 = z;
                                     while (true) {
-                                        if (i2 < 2) {
-                                            String str5 = strArr[i2];
+                                        if (i3 < 2) {
+                                            String str5 = strArr[i3];
                                             if (str5 != null) {
                                                 for (?? r6 = z2; r6 < c; r6++) {
                                                     String str6 = strArr2[r6];
                                                     if (str6 != null && (str6.startsWith(str5) || str6.contains(" ".concat(str5)))) {
-                                                        i3 = 1;
+                                                        i4 = 1;
                                                         break;
                                                     }
                                                     c = 3;
                                                 }
                                                 String p = mhc.p(X1);
-                                                if (i3 == 0 && p != null && p.startsWith(str5)) {
-                                                    i3 = 1;
+                                                if (i4 == 0 && p != null && p.startsWith(str5)) {
+                                                    i4 = 1;
                                                 }
-                                                if (i3 != 0) {
+                                                if (i4 != 0) {
                                                     arrayList2.add(tL_contact2);
                                                     break;
                                                 }
                                             }
-                                            i2++;
+                                            i3++;
                                             z2 = false;
                                             c = 3;
                                         }
                                     }
                                 }
-                                i++;
+                                i2++;
                                 str4 = null;
                                 z = false;
                                 r7 = 1;
@@ -14168,7 +14168,7 @@ public class LaunchActivity extends rh0 implements no5, as7, ll3 {
                                                                                     }
                                                                                     String str145 = str8;
                                                                                     if (str145 != null) {
-                                                                                        up7Var.C0(fc8.h(str145, i76), false);
+                                                                                        up7Var.C0(fc8.i(str145, i76), false);
                                                                                     }
                                                                                     up7Var.show();
                                                                                     i26 = i76;
@@ -14192,7 +14192,7 @@ public class LaunchActivity extends rh0 implements no5, as7, ll3 {
                                                                                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(lastFragment.getParentActivity());
                                                                                             alertDialog$Builder.k(pf6.L0(2131748023));
                                                                                             Object[] objArr = new Object[i76];
-                                                                                            objArr[0] = fc8.f().e(z0);
+                                                                                            objArr[0] = fc8.g().f(z0);
                                                                                             alertDialog$Builder.f(ol.T2(pf6.Y(2131748024, "NewContactAlertMessage", objArr)));
                                                                                             alertDialog$Builder.j(pf6.L0(2131748025), new au(launchActivity3, lastFragment, z0, str146));
                                                                                             alertDialog$Builder.g(pf6.L0(2131752562), null);

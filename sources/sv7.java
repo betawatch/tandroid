@@ -25,7 +25,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public abstract class sv7 {
     public static ky0 a;
@@ -409,7 +409,7 @@ public abstract class sv7 {
                     pdVar.S = M0;
                     String r = (!z8 || z9) ? str6 : mhc.r(tL_urlAuthResultRequest3.bot);
                     final byte b10 = 1;
-                    pdVar.U = ol.T2(pf6.a0(null, null, 2131753102, r, fc8.f().e("+" + f2.phone).replaceAll(" ", " ")));
+                    pdVar.U = ol.T2(pf6.a0(null, null, 2131753102, r, fc8.g().f("+" + f2.phone).replaceAll(" ", " ")));
                     String M02 = pf6.M0(2131753103, null);
                     final boolean[] zArr4 = zArr3;
                     alertDialog$Builder.g(M02, new md() { // from class: kv7

@@ -14,7 +14,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wl3 implements qic {
     public final /* synthetic */ byte a;
@@ -235,7 +235,7 @@ public final /* synthetic */ class wl3 implements qic {
                             epbVar.g(pf6.M0(2131750477, null), pf6.a0(null, null, 2131750476, Integer.valueOf(a.a + 1)), null, null);
                         }
                         if (a.c != null) {
-                            epbVar.g(pf6.M0(2131750478, null), a.c.startsWith("+") ? fc8.f().e(a.c) : a.c, null, null);
+                            epbVar.g(pf6.M0(2131750478, null), a.c.startsWith("+") ? fc8.g().f(a.c) : a.c, null, null);
                         }
                         FrameLayout frameLayout = new FrameLayout(context);
                         frameLayout.addView(epbVar, tye.d(-1, -2.0f, 55, 24.0f, 4.0f, 24.0f, 4.0f));

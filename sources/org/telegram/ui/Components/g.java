@@ -10,7 +10,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class g implements Runnable {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -19,15 +19,15 @@ public final class g implements Runnable {
         this.a = chatActivityEnterView;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:88:0x013d, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:88:0x013f, code lost:
     
         if (r10 != false) goto L75;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:89:0x0146, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:89:0x0148, code lost:
     
         org.telegram.ui.Dictation.DictationAsr.u(r2, false);
      */
-    /* JADX WARN: Code restructure failed: missing block: B:91:0x0144, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:91:0x0146, code lost:
     
         if (qp3.b() != false) goto L75;
      */
@@ -131,7 +131,7 @@ public final class g implements Runnable {
             return;
         }
         chatActivityEnterView.O3.z0(1);
-        if (DictationAsr.J() && (c0 = DictationAsr.c0(ip3.c(chatActivityEnterView.getContext(), chatActivityEnterView.F3))) != null) {
+        if (DictationAsr.J() && (c0 = DictationAsr.c0(ip3.d(chatActivityEnterView.getContext(), chatActivityEnterView.R, chatActivityEnterView.F3))) != null) {
             lo3 lo3Var = (lo3) c0.b;
             if (DictationAsr.z(lo3Var) || !DictationAsr.y()) {
                 long currentTimeMillis = System.currentTimeMillis();

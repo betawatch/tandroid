@@ -30,7 +30,7 @@ import org.telegram.ui.StickersActivity;
 import org.telegram.ui.ThemeActivity;
 import org.telegram.ui.f0;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes.dex */
 public final /* synthetic */ class xoa implements ir5, d2d, kic, hz4, xz2, ta4, oic, a88, kg0, OnSuccessListener, md, bib, jva, CameraController.VideoTakeCallback, lw7, kv2, Vector.TLDeserializer, lqa {
     public final /* synthetic */ byte a;

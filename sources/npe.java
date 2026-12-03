@@ -6,17 +6,17 @@ import java.util.ArrayList;
 import java.util.Locale;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public abstract class npe {
     public static boolean a(Context context) {
         if (context != null && DictationAsr.I()) {
             ArrayList arrayList = new ArrayList();
-            ArrayList e = ip3.e(context);
-            int size = e.size();
+            ArrayList f = ip3.f(context);
+            int size = f.size();
             int i = 0;
             while (i < size) {
-                Object obj = e.get(i);
+                Object obj = f.get(i);
                 i++;
                 String language = Locale.forLanguageTag((String) obj).getLanguage();
                 if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {

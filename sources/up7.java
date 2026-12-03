@@ -41,7 +41,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class up7 extends ky0 implements AdapterView.OnItemSelectedListener {
     public String A1;
@@ -1242,10 +1242,10 @@ public final class up7 extends ky0 implements AdapterView.OnItemSelectedListener
         D0(true);
         u65 u65Var = new u65(this, str, (byte) 11);
         byte b = 0;
-        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) ix2.r(this.a).l0.get(fc8.h(str, false));
+        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) ix2.r(this.a).l0.get(fc8.i(str, false));
         if (tL_contact == null) {
             TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
-            tL_contacts_resolvePhone.phone = fc8.h(str, false);
+            tL_contacts_resolvePhone.phone = fc8.i(str, false);
             this.R1 = ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolvePhone, new rp7(this, u65Var, b));
         } else {
             TLRPC.User X1 = zg7.s1(this.a).X1(Long.valueOf(tL_contact.user_id));

@@ -90,7 +90,7 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public class ChatActivityEnterView extends FrameLayout implements as7, osa, kab, ukb, ta4, ptb {
     public static long X7;
@@ -541,7 +541,7 @@ public class ChatActivityEnterView extends FrameLayout implements as7, osa, kab,
     public kc z6;
     public int z7;
 
-    /* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+    /* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
     public class RecordCircle extends View {
         public int E;
         public final float F;
@@ -1916,7 +1916,7 @@ public class ChatActivityEnterView extends FrameLayout implements as7, osa, kab,
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+    /* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
     public class SlideTextView extends View {
         public StaticLayout E;
         public StaticLayout F;

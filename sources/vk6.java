@@ -41,7 +41,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class vk6 extends vsa implements as7 {
     public final FrameLayout E;
@@ -1121,9 +1121,9 @@ public final class vk6 extends vsa implements as7 {
         if (this.b == null) {
             return;
         }
-        String e = fc8.f().e(this.b);
+        String f = fc8.g().f(this.b);
         if (this.v0.G == 1) {
-            T22 = new SpannableStringBuilder(ol.T2(pf6.a0("CancelAccountResetInfo2", null, 2131752560, fc8.f().e("+" + e))));
+            T22 = new SpannableStringBuilder(ol.T2(pf6.a0("CancelAccountResetInfo2", null, 2131752560, fc8.g().f("+" + f))));
             int indexOf = TextUtils.indexOf((CharSequence) T22, '*');
             int lastIndexOf = TextUtils.lastIndexOf(T22, '*');
             if (indexOf != -1 && lastIndexOf != -1 && indexOf != lastIndexOf) {
@@ -1135,7 +1135,7 @@ public final class vk6 extends vsa implements as7 {
         } else {
             byte b7 = this.i0;
             if (b7 != 1) {
-                T2 = b7 == 2 ? ol.T2(pf6.a0("SentSmsCode", null, 2131745282, pf6.a(e))) : b7 == 3 ? ol.T2(pf6.a0("SentCallCode", null, 2131745285, pf6.a(e))) : b7 == 4 ? ol.T2(pf6.a0("SentCallOnly", null, 2131745284, pf6.a(e))) : b7 == 15 ? ol.T2(pf6.a0("SentFragmentCode", null, 2131745283, pf6.a(e))) : "";
+                T2 = b7 == 2 ? ol.T2(pf6.a0("SentSmsCode", null, 2131745282, pf6.a(f))) : b7 == 3 ? ol.T2(pf6.a0("SentCallCode", null, 2131745285, pf6.a(f))) : b7 == 4 ? ol.T2(pf6.a0("SentCallOnly", null, 2131745284, pf6.a(f))) : b7 == 15 ? ol.T2(pf6.a0("SentFragmentCode", null, 2131745283, pf6.a(f))) : "";
                 this.n.setText(T2);
                 b = this.i0;
                 if (b != 15) {
@@ -1202,8 +1202,8 @@ public final class vk6 extends vsa implements as7 {
                                         }
                                     }
                                     query.close();
-                                } catch (Exception e2) {
-                                    ve4.g(e2, true);
+                                } catch (Exception e) {
+                                    ve4.g(e, true);
                                 }
                             }
                             str2 = null;
@@ -1318,19 +1318,19 @@ public final class vk6 extends vsa implements as7 {
                     for (int i14 = 0; i14 < this.p0; i14++) {
                         str5 = jg4.o(str5, "0");
                     }
-                    String e3 = fc8.f().e("+" + str5);
+                    String f2 = fc8.g().f("+" + str5);
                     for (int i15 = 0; i15 < this.p0; i15++) {
-                        int lastIndexOf2 = e3.lastIndexOf("0");
+                        int lastIndexOf2 = f2.lastIndexOf("0");
                         if (lastIndexOf2 >= 0) {
-                            e3 = e3.substring(0, lastIndexOf2);
+                            f2 = f2.substring(0, lastIndexOf2);
                         }
                     }
-                    this.J.setText(e3.replaceAll("\\)", "").replaceAll("\\(", ""));
+                    this.J.setText(f2.replaceAll("\\)", "").replaceAll("\\(", ""));
                     return;
                 }
                 return;
             }
-            T22 = ol.T2(pf6.a0("SentAppCodeWithPhone", null, 2131745286, pf6.a(e)));
+            T22 = ol.T2(pf6.a0("SentAppCodeWithPhone", null, 2131745286, pf6.a(f)));
         }
         T2 = T22;
         this.n.setText(T2);

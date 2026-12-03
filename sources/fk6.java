@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class fk6 extends vsa {
     public Boolean E;
@@ -137,7 +137,7 @@ public final class fk6 extends vsa {
         this.w = bundle.getString("code");
         this.x = bundle.getInt("startTime");
         this.y = bundle.getInt("waitTime");
-        dn9.r("ResetAccountInfo", null, 2131745828, new Object[]{pf6.a(fc8.f().e("+" + this.r))}, this.c);
+        dn9.r("ResetAccountInfo", null, 2131745828, new Object[]{pf6.a(fc8.g().f("+" + this.r))}, this.c);
         n();
         fw3 fw3Var = new fw3(this, (byte) 25);
         this.h = fw3Var;

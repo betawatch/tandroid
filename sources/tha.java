@@ -6,7 +6,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public abstract class tha extends LinearLayout {
     public TextView a;
@@ -46,7 +46,7 @@ public abstract class tha extends LinearLayout {
             }
             return;
         }
-        textView2.setText(pf6.a0(null, null, 2131752113, utb.k(new StringBuilder("+"), zg7.s1(i2).X1(Long.valueOf(ygc.h(i2).n)).phone, fc8.f())));
+        textView2.setText(pf6.a0(null, null, 2131752113, utb.k(new StringBuilder("+"), zg7.s1(i2).X1(Long.valueOf(ygc.h(i2).n)).phone, fc8.g())));
         String M0 = pf6.M0(2131752112, null);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
         int indexOf = M0.indexOf("**");

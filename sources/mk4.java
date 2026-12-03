@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class mk4 extends mc9 implements ptb {
     public static final kk4[] k3 = {new kk4(R.drawable.search_media_filled, 2131745122, new TLRPC.TL_inputMessagesFilterPhotoVideo(), 0), new kk4(R.drawable.search_links_filled, 2131745125, new TLRPC.TL_inputMessagesFilterUrl(), 2), new kk4(R.drawable.search_files_filled, 2131745129, new TLRPC.TL_inputMessagesFilterDocument(), 1), new kk4(R.drawable.search_music_filled, 2131745120, new TLRPC.TL_inputMessagesFilterMusic(), 3), new kk4(R.drawable.search_voice_filled, 2131745117, new TLRPC.TL_inputMessagesFilterRoundVoice(), 5)};

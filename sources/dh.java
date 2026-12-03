@@ -31,7 +31,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dh implements bv7, ir5, j01, gj7, oj, bc9, lp3, zb6, rg6, md, xb9, kv2, pic {
     public final /* synthetic */ byte a;
@@ -81,17 +81,17 @@ public final /* synthetic */ class dh implements bv7, ir5, j01, gj7, oj, bc9, lp
         byte b = this.a;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x00f6, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x0101, code lost:
     
-        if (r12 >= 1000) goto L56;
+        if (r12 >= 1000) goto L59;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0111, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x011c, code lost:
     
-        if (((java.lang.String) r0.c).equals((java.lang.String) r10.c) != false) goto L57;
+        if (((java.lang.String) r0.c).equals((java.lang.String) r10.c) != false) goto L60;
      */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x00cf  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00f0  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x00d1  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00da  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00fb  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x00dc  */
     @Override // lp3
     /*
         Code decompiled incorrectly, please refer to instructions dump.
@@ -102,23 +102,24 @@ public final /* synthetic */ class dh implements bv7, ir5, j01, gj7, oj, bc9, lp
             case 7:
                 dq3 dq3Var = (dq3) this.c;
                 int i2 = this.b;
-                if (!dq3Var.h && i2 == dq3Var.r) {
+                if (!dq3Var.i && i2 == dq3Var.s) {
                     if (fArr != null && DictationAsr.H()) {
-                        dq3Var.c.d(DictationLid.d, fArr, i);
+                        dq3Var.d.d(DictationLid.d, fArr, i);
                     }
                     mp3 l = DictationLid.l(Math.min(0.6f, DictationLid.h(i)), fArr);
                     byte b = 0;
                     if (l != null) {
-                        boolean z = l.c;
-                        String str = l.a;
-                        if (z) {
-                            no3Var = DictationAsr.e0(str, dq3Var.l);
+                        if (l.c) {
+                            boolean z = dq3Var.u;
+                            String str = l.a;
+                            no3 no3Var2 = dq3Var.m;
+                            no3Var = z ? DictationAsr.e0(str, no3Var2) : DictationAsr.f0(str, no3Var2, false);
                             if (no3Var != null) {
                                 DictationLid.j(l.a);
                                 dq3Var.m(l.a);
                             }
-                        } else if (!"other".equals(str) || l.b < 0.6f) {
-                            no3Var = DictationAsr.d0(DictationLid.d, fArr, dq3Var.l, false);
+                        } else if (!"other".equals(l.a) || l.b < 0.6f) {
+                            no3Var = DictationAsr.d0(DictationLid.d, fArr, dq3Var.m, false);
                             if (no3Var != null && !DictationAsr.B() && ((String) no3Var.c).indexOf(44) >= 0) {
                                 no3Var = new no3((lo3) no3Var.b, no3Var.t(), (ArrayList) no3Var.d, b);
                             }
@@ -139,19 +140,19 @@ public final /* synthetic */ class dh implements bv7, ir5, j01, gj7, oj, bc9, lp
                             b = 1;
                         }
                         if (no3Var != null) {
-                            if (!dq3Var.t) {
+                            if (!dq3Var.u) {
                                 break;
                             } else {
                                 lo3 lo3Var = (lo3) no3Var.b;
-                                no3 no3Var2 = dq3Var.l;
-                                if (lo3Var == ((lo3) no3Var2.b)) {
+                                no3 no3Var3 = dq3Var.m;
+                                if (lo3Var == ((lo3) no3Var3.b)) {
                                     break;
                                 }
                                 dq3Var.j(no3Var);
                                 break;
                             }
                         }
-                        if (!dq3Var.t || b != 0) {
+                        if (!dq3Var.u || b != 0) {
                             dq3Var.e();
                             break;
                         } else {
@@ -181,7 +182,7 @@ public final /* synthetic */ class dh implements bv7, ir5, j01, gj7, oj, bc9, lp
                     }
                     if (no3Var != null) {
                     }
-                    if (!dq3Var.t) {
+                    if (!dq3Var.u) {
                     }
                     dq3Var.e();
                 }

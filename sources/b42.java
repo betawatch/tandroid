@@ -2,7 +2,7 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class b42 implements h42 {
     public final /* synthetic */ byte a;
@@ -20,10 +20,10 @@ public final /* synthetic */ class b42 implements h42 {
         switch (b) {
             case 0:
                 ArrayList arrayList = fx2Var.e;
-                return !arrayList.isEmpty() ? fc8.f().e((String) arrayList.get(0)) : "";
+                return !arrayList.isEmpty() ? fc8.g().f((String) arrayList.get(0)) : "";
             default:
                 ArrayList arrayList2 = fx2Var.e;
-                return !arrayList2.isEmpty() ? fc8.f().e((String) arrayList2.get(0)) : "";
+                return !arrayList2.isEmpty() ? fc8.g().f((String) arrayList2.get(0)) : "";
         }
     }
 }

@@ -3,7 +3,7 @@
 import android.os.SystemClock;
 import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class bq3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -19,14 +19,14 @@ public final class bq3 implements Runnable {
         switch (this.a) {
             case 0:
                 dq3 dq3Var = this.b;
-                if (!dq3Var.h && !dq3Var.g) {
-                    dq3Var.e.postDelayed(this, 700L);
-                    if (!dq3Var.u && DictationLid.c != 0) {
-                        int c = dq3Var.k.c();
-                        if (c - dq3Var.x >= 16000) {
-                            dq3Var.x = c;
-                            dq3Var.u = true;
-                            byte[] b = dq3Var.k.b(0, c);
+                if (!dq3Var.i && !dq3Var.h) {
+                    dq3Var.f.postDelayed(this, 700L);
+                    if (!dq3Var.v && DictationLid.c != 0) {
+                        int c = dq3Var.l.c();
+                        if (c - dq3Var.y >= 16000) {
+                            dq3Var.y = c;
+                            dq3Var.v = true;
+                            byte[] b = dq3Var.l.b(0, c);
                             DictationLid.a.execute(new ui3(b, new ty1(this, b, (byte) 14), (byte) 19));
                             break;
                         }
@@ -35,15 +35,15 @@ public final class bq3 implements Runnable {
                 break;
             default:
                 dq3 dq3Var2 = this.b;
-                if (!dq3Var2.h) {
+                if (!dq3Var2.i) {
                     long elapsedRealtime = SystemClock.elapsedRealtime();
-                    double d = elapsedRealtime - dq3Var2.J;
+                    double d = elapsedRealtime - dq3Var2.K;
                     float sin = (((float) Math.sin(d / 90.0d)) * 0.03f) + 0.04f;
-                    if (elapsedRealtime < dq3Var2.H) {
+                    if (elapsedRealtime < dq3Var2.I) {
                         sin = (((float) Math.random()) * 0.12f) + (((float) Math.sin(d / 61.0d)) * 0.28f * ((float) Math.sin((d / 173.0d) + 1.3d))) + 0.45f;
                     }
-                    dq3Var2.c.e(Math.max(0.0f, Math.min(1.0f, sin)));
-                    dq3Var2.e.postDelayed(this, 50L);
+                    dq3Var2.d.e(Math.max(0.0f, Math.min(1.0f, sin)));
+                    dq3Var2.f.postDelayed(this, 50L);
                     break;
                 }
                 break;

@@ -138,7 +138,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public abstract class ol {
     public static final byte C;
@@ -4978,15 +4978,15 @@ public abstract class ol {
     public static boolean x(String str, String str2) {
         if (!TextUtils.isEmpty(str) && !str.equals("*")) {
             String[] split = str.split("\\*");
-            String h2 = fc8.h(str2, false);
-            int i2 = 0;
+            String i2 = fc8.i(str2, false);
+            int i3 = 0;
             for (String str3 : split) {
                 if (!TextUtils.isEmpty(str3)) {
-                    int indexOf = h2.indexOf(str3, i2);
+                    int indexOf = i2.indexOf(str3, i3);
                     if (indexOf == -1) {
                         return false;
                     }
-                    i2 = indexOf + str3.length();
+                    i3 = indexOf + str3.length();
                 }
             }
         }

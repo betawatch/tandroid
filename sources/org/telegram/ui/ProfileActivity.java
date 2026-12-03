@@ -80,7 +80,7 @@ import org.telegram.ui.Components.Premium.LimitPreviewView;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public class ProfileActivity extends org.telegram.ui.ActionBar.e implements as7, ll3, noa, sr5, ina, en6 {
     public static final RectF Z6 = new RectF();
@@ -10356,7 +10356,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements as7,
         this.e5 = this.arguments.getInt("report_reaction_message_id", 0);
         this.f5 = this.arguments.getLong("report_reaction_from_dialog_id", 0L);
         this.h5 = this.arguments.getBoolean("show_add_to_contacts", true);
-        this.i5 = fc8.h(this.arguments.getString("vcard_phone"), false);
+        this.i5 = fc8.i(this.arguments.getString("vcard_phone"), false);
         this.j5 = this.arguments.getString("vcard_first_name");
         this.k5 = this.arguments.getString("vcard_last_name");
         this.l1 = this.arguments.getBoolean("reportSpam", false);

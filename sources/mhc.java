@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public abstract class mhc {
     public static boolean A(long j) {
@@ -263,7 +263,7 @@ public abstract class mhc {
         if (D2.length() != 0 || TextUtils.isEmpty(user.phone)) {
             return D2;
         }
-        return utb.k(new StringBuilder("+"), user.phone, fc8.f());
+        return utb.k(new StringBuilder("+"), user.phone, fc8.g());
     }
 
     public static boolean s(TLRPC.UserFull userFull) {

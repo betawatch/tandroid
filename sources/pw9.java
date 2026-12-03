@@ -36,7 +36,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ThemeActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pw9 implements qic {
     public final /* synthetic */ byte a;
@@ -262,7 +262,7 @@ public final /* synthetic */ class pw9 implements qic {
                         textView3.setEllipsize(truncateAt);
                         if (f2 != null) {
                             if (!TextUtils.isEmpty(f2.phone)) {
-                                textView3.setText(fc8.f().e("+" + f2.phone));
+                                textView3.setText(fc8.g().f("+" + f2.phone));
                             } else if (mhc.p(f2) != null) {
                                 textView3.setText("@" + mhc.p(f2));
                             }

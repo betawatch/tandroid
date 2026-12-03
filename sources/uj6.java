@@ -21,7 +21,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class uj6 extends vsa {
     public boolean E;
@@ -1239,7 +1239,7 @@ public final class uj6 extends vsa {
         sl6Var.r0 = false;
         tk6Var.invalidate();
         boolean z2 = this.a != 16;
-        String str = "+" + fc8.f().e(fc8.h(this.K, false));
+        String str = "+" + fc8.g().f(fc8.i(this.K, false));
         String str2 = this.L;
         TextView textView = this.r;
         if (str2 == null) {

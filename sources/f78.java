@@ -7,7 +7,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class f78 implements TextWatcher {
     public boolean a;
@@ -107,8 +107,8 @@ public final class f78 implements TextWatcher {
             str = str3;
             str2 = "";
         }
-        long longValue2 = Utilities.A(fc8.h(str, false)).longValue() * i;
-        long longValue3 = Utilities.A(fc8.h(str2, false)).longValue();
+        long longValue2 = Utilities.A(fc8.i(str, false)).longValue() * i;
+        long longValue3 = Utilities.A(fc8.i(str2, false)).longValue();
         String valueOf = String.valueOf(longValue3);
         String valueOf2 = String.valueOf(i - 1);
         if (a > 0 && valueOf.length() > valueOf2.length()) {
@@ -177,7 +177,7 @@ public final class f78 implements TextWatcher {
         char charAt = n.charAt(i);
         int a = a(n);
         String substring = a >= 0 ? n.substring(a + 1) : "";
-        long longValue = Utilities.A(fc8.h(substring, false)).longValue();
+        long longValue = Utilities.A(fc8.i(substring, false)).longValue();
         if ((charAt >= '0' && charAt <= '9') || (substring.length() != 0 && longValue == 0)) {
             if (a <= 0 || i <= a || longValue != 0) {
                 return;

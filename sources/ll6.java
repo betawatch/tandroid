@@ -15,7 +15,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ll6 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -86,11 +86,11 @@ public final /* synthetic */ class ll6 implements RequestDelegate {
                                     sl6 sl6Var = rl6Var2.h0;
                                     if (sl6Var.G == 2) {
                                         i = ((e) sl6Var).currentAccount;
-                                        String h = fc8.h(ygc.h(i).d(), false);
-                                        if (!TextUtils.isEmpty(h)) {
-                                            if (h.length() > 4) {
-                                                for (int i4 = 4; i4 >= 1; i4--) {
-                                                    String substring = h.substring(0, i4);
+                                        String i4 = fc8.i(ygc.h(i).d(), false);
+                                        if (!TextUtils.isEmpty(i4)) {
+                                            if (i4.length() > 4) {
+                                                for (int i5 = 4; i5 >= 1; i5--) {
+                                                    String substring = i4.substring(0, i5);
                                                     List list2 = (List) hashMap2.get(substring);
                                                     if (list2 == null) {
                                                         d03Var = null;
@@ -100,11 +100,11 @@ public final /* synthetic */ class ll6 implements RequestDelegate {
                                                         if (string != null) {
                                                             d03Var = (d03) m;
                                                             int size = arrayList.size();
-                                                            int i5 = 0;
+                                                            int i6 = 0;
                                                             while (true) {
-                                                                if (i5 < size) {
-                                                                    Object obj = arrayList.get(i5);
-                                                                    i5++;
+                                                                if (i6 < size) {
+                                                                    Object obj = arrayList.get(i6);
+                                                                    i6++;
                                                                     d03 d03Var3 = (d03) obj;
                                                                     if (Objects.equals(d03Var3.d, string)) {
                                                                         d03Var = d03Var3;
@@ -122,7 +122,7 @@ public final /* synthetic */ class ll6 implements RequestDelegate {
                                                         break;
                                                     }
                                                 }
-                                                ol6Var.setText(h.substring(0, 1));
+                                                ol6Var.setText(i4.substring(0, 1));
                                                 break;
                                             }
                                         }
@@ -209,11 +209,11 @@ public final /* synthetic */ class ll6 implements RequestDelegate {
                                     sl6 sl6Var = rl6Var2.h0;
                                     if (sl6Var.G == 2) {
                                         i = ((e) sl6Var).currentAccount;
-                                        String h = fc8.h(ygc.h(i).d(), false);
-                                        if (!TextUtils.isEmpty(h)) {
-                                            if (h.length() > 4) {
-                                                for (int i4 = 4; i4 >= 1; i4--) {
-                                                    String substring = h.substring(0, i4);
+                                        String i4 = fc8.i(ygc.h(i).d(), false);
+                                        if (!TextUtils.isEmpty(i4)) {
+                                            if (i4.length() > 4) {
+                                                for (int i5 = 4; i5 >= 1; i5--) {
+                                                    String substring = i4.substring(0, i5);
                                                     List list2 = (List) hashMap2.get(substring);
                                                     if (list2 == null) {
                                                         d03Var = null;
@@ -223,11 +223,11 @@ public final /* synthetic */ class ll6 implements RequestDelegate {
                                                         if (string != null) {
                                                             d03Var = (d03) m;
                                                             int size = arrayList.size();
-                                                            int i5 = 0;
+                                                            int i6 = 0;
                                                             while (true) {
-                                                                if (i5 < size) {
-                                                                    Object obj = arrayList.get(i5);
-                                                                    i5++;
+                                                                if (i6 < size) {
+                                                                    Object obj = arrayList.get(i6);
+                                                                    i6++;
                                                                     d03 d03Var3 = (d03) obj;
                                                                     if (Objects.equals(d03Var3.d, string)) {
                                                                         d03Var = d03Var3;
@@ -245,7 +245,7 @@ public final /* synthetic */ class ll6 implements RequestDelegate {
                                                         break;
                                                     }
                                                 }
-                                                ol6Var.setText(h.substring(0, 1));
+                                                ol6Var.setText(i4.substring(0, 1));
                                                 break;
                                             }
                                         }

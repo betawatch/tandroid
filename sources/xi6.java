@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xi6 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -65,7 +65,7 @@ public final /* synthetic */ class xi6 implements RequestDelegate {
                                                 String M0 = pf6.M0(2131748472, null);
                                                 pd pdVar = alertDialog$Builder.a;
                                                 pdVar.S = M0;
-                                                pdVar.U = ol.T2(pf6.a0(null, null, 2131748473, pf6.a(fc8.f().e("+" + fj6Var2.M))));
+                                                pdVar.U = ol.T2(pf6.a0(null, null, 2131748473, pf6.a(fc8.g().f("+" + fj6Var2.M))));
                                                 z00.u(null, 2131747545, alertDialog$Builder, null);
                                                 break;
                                             }
@@ -145,7 +145,7 @@ public final /* synthetic */ class xi6 implements RequestDelegate {
                                                 String M0 = pf6.M0(2131748472, null);
                                                 pd pdVar = alertDialog$Builder.a;
                                                 pdVar.S = M0;
-                                                pdVar.U = ol.T2(pf6.a0(null, null, 2131748473, pf6.a(fc8.f().e("+" + fj6Var22.M))));
+                                                pdVar.U = ol.T2(pf6.a0(null, null, 2131748473, pf6.a(fc8.g().f("+" + fj6Var22.M))));
                                                 z00.u(null, 2131747545, alertDialog$Builder, null);
                                                 break;
                                             }

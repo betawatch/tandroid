@@ -60,7 +60,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class p extends org.telegram.ui.ActionBar.e implements as7 {
     public static final List h1 = Arrays.asList("http", "https");
@@ -677,7 +677,7 @@ public final class p extends org.telegram.ui.ActionBar.e implements as7 {
         }
         brbVarArr[3].setVisibility(tL_paymentRequestedInfo.name != null ? 0 : 8);
         if (tL_paymentRequestedInfo.phone != null) {
-            brbVarArr[4].b(R.drawable.msg_calls, fc8.f().e(tL_paymentRequestedInfo.phone), pf6.M0(2131747124, null), (tL_paymentRequestedInfo.email == null && this.H0 == null) ? false : true);
+            brbVarArr[4].b(R.drawable.msg_calls, fc8.g().f(tL_paymentRequestedInfo.phone), pf6.M0(2131747124, null), (tL_paymentRequestedInfo.email == null && this.H0 == null) ? false : true);
         }
         brbVarArr[4].setVisibility(tL_paymentRequestedInfo.phone != null ? 0 : 8);
         String str8 = tL_paymentRequestedInfo.email;
@@ -1114,7 +1114,7 @@ public final class p extends org.telegram.ui.ActionBar.e implements as7 {
                 if (!z2) {
                     return;
                 } else {
-                    str = fc8.h(telephonyManager.getLine1Number(), false);
+                    str = fc8.i(telephonyManager.getLine1Number(), false);
                 }
             }
             if (TextUtils.isEmpty(str)) {

@@ -10,7 +10,7 @@ import java.util.Timer;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public abstract class v0a extends lc9 {
     public boolean E;
@@ -152,7 +152,7 @@ public abstract class v0a extends lc9 {
             if (i2 != 2) {
                 if (i2 == 3) {
                     fx2 fx2Var = (fx2) E(i);
-                    ((l09) view).y(fx2Var, null, ix2.m(0, fx2Var.i, fx2Var.j), utb.k(new StringBuilder("+"), (String) fx2Var.g.get(0), fc8.f()), false, false);
+                    ((l09) view).y(fx2Var, null, ix2.m(0, fx2Var.i, fx2Var.j), utb.k(new StringBuilder("+"), (String) fx2Var.g.get(0), fc8.g()), false, false);
                     return;
                 }
                 return;
@@ -160,7 +160,7 @@ public abstract class v0a extends lc9 {
             String str2 = (String) E(i);
             qqb qqbVar = (qqb) view;
             qqbVar.g(-1, xtb.o6);
-            qqbVar.k(pf6.a0(null, null, 2131754445, fc8.f().e("+" + str2)), false);
+            qqbVar.k(pf6.a0(null, null, 2131754445, fc8.g().f("+" + str2)), false);
             return;
         }
         TLObject tLObject = (TLObject) E(i);

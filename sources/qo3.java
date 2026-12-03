@@ -7,7 +7,7 @@ import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class qo3 {
     public final so3 a;
@@ -147,11 +147,11 @@ public final class qo3 {
                 dq3 dq3Var = (dq3) jfVar.c;
                 int i5 = jfVar.b;
                 no3 no3Var = (no3) jfVar.d;
-                if (!dq3Var.h && i5 == dq3Var.r) {
+                if (!dq3Var.i && i5 == dq3Var.s) {
                     String p2 = DictationAsr.p(str3, str4, z2);
-                    dq3Var.q = p2;
+                    dq3Var.r = p2;
                     if (!p2.trim().isEmpty()) {
-                        qo3 qo3Var2 = dq3Var.n;
+                        qo3 qo3Var2 = dq3Var.o;
                         String str5 = qo3Var2 != null ? qo3Var2.p : null;
                         if (str5 == null) {
                             str5 = no3Var.t();
@@ -159,8 +159,8 @@ public final class qo3 {
                         dq3Var.m(str5);
                     }
                     int length = i4 <= 0 ? str3.length() : DictationAsr.p(str3, str4.substring(0, i4), z2).length();
-                    if (!dq3Var.g) {
-                        dq3Var.c.h(length, dq3Var.q);
+                    if (!dq3Var.h) {
+                        dq3Var.d.h(length, dq3Var.r);
                     }
                 }
                 if (runnable2 != null) {

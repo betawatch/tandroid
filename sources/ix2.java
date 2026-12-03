@@ -30,7 +30,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes.dex */
 public final class ix2 extends og0 {
     public static Locale o0;
@@ -1243,11 +1243,11 @@ public final class ix2 extends og0 {
                                     }
                                     boolean z2 = string2.indexOf(".sim") != 0 ? r3 : false;
                                     if (!TextUtils.isEmpty(string)) {
-                                        String h = fc8.h(string, r3);
-                                        if (!TextUtils.isEmpty(h)) {
-                                            if (h.startsWith(str3)) {
+                                        String i5 = fc8.i(string, r3);
+                                        if (!TextUtils.isEmpty(i5)) {
+                                            if (i5.startsWith(str3)) {
                                                 try {
-                                                    substring = h.substring(r3);
+                                                    substring = i5.substring(r3);
                                                 } catch (Throwable th) {
                                                     th = th;
                                                     cursor = query;
@@ -1266,7 +1266,7 @@ public final class ix2 extends og0 {
                                                     }
                                                 }
                                             } else {
-                                                substring = h;
+                                                substring = i5;
                                             }
                                             contentResolver2 = contentResolver3;
                                             str2 = str3;
@@ -1294,7 +1294,7 @@ public final class ix2 extends og0 {
                                                 if (!arrayList3.contains(sb3)) {
                                                     arrayList3.add(sb3);
                                                 }
-                                                int i5 = query.getInt(2);
+                                                int i6 = query.getInt(2);
                                                 fx2 fx2Var2 = (fx2) hashMap3.get(string3);
                                                 if (fx2Var2 == null) {
                                                     fx2Var2 = new fx2();
@@ -1329,24 +1329,24 @@ public final class ix2 extends og0 {
                                                     arrayList2 = arrayList3;
                                                 }
                                                 fx2Var2.g.add(substring);
-                                                fx2Var2.e.add(h);
+                                                fx2Var2.e.add(i5);
                                                 fx2Var2.h.add(0);
-                                                if (i5 == 0) {
+                                                if (i6 == 0) {
                                                     String string5 = query.getString(3);
                                                     ArrayList arrayList4 = fx2Var2.f;
                                                     if (string5 == null) {
                                                         string5 = pf6.M0(2131747005, null);
                                                     }
                                                     arrayList4.add(string5);
-                                                } else if (i5 == 1) {
+                                                } else if (i6 == 1) {
                                                     fx2Var2.f.add(pf6.M0(2131747007, null));
-                                                } else if (i5 == 2) {
+                                                } else if (i6 == 2) {
                                                     fx2Var2.f.add(pf6.M0(2131747005, null));
                                                 } else {
                                                     ArrayList arrayList5 = fx2Var2.f;
-                                                    if (i5 == 3) {
+                                                    if (i6 == 3) {
                                                         arrayList5.add(pf6.M0(2131746995, null));
-                                                    } else if (i5 == 12) {
+                                                    } else if (i6 == 12) {
                                                         arrayList5.add(pf6.M0(2131747006, null));
                                                     } else {
                                                         arrayList5.add(pf6.M0(2131746996, null));
@@ -1419,8 +1419,8 @@ public final class ix2 extends og0 {
                 }
                 try {
                     String join = TextUtils.join(",", arrayList);
-                    int i6 = i3;
-                    int i7 = i2;
+                    int i7 = i3;
+                    int i8 = i2;
                     ContentResolver contentResolver4 = contentResolver;
                     String str5 = str;
                     Cursor query2 = contentResolver4.query(ContactsContract.Data.CONTENT_URI, r0, "lookup IN (" + join + ") AND mimetype = 'vnd.android.cursor.item/name'", null, null);
@@ -1429,8 +1429,8 @@ public final class ix2 extends og0 {
                             try {
                                 String string6 = query2.getString(0);
                                 String string7 = query2.getString(1);
-                                String string8 = query2.getString(i7);
-                                String string9 = query2.getString(i6);
+                                String string8 = query2.getString(i8);
+                                String string9 = query2.getString(i7);
                                 fx2 fx2Var3 = hashMap2 != null ? (fx2) hashMap2.get(string6) : null;
                                 if (fx2Var3 != null && !fx2Var3.k) {
                                     if (fx2Var3.d) {
@@ -1511,7 +1511,7 @@ public final class ix2 extends og0 {
                                 hx2 hx2Var = new hx2();
                                 hx2Var.a = query3.getString(0);
                                 hx2Var.b = query3.getString(1);
-                                hx2Var.c = query3.getString(i7);
+                                hx2Var.c = query3.getString(i8);
                                 if (hashMap2 == null || hashMap2.get(hx2Var.b) == null) {
                                     if (!TextUtils.isEmpty(hx2Var.c)) {
                                         hashMap5.put(hx2Var.a, hx2Var);
@@ -1527,23 +1527,23 @@ public final class ix2 extends og0 {
                             cursor2 = cursor;
                         } else {
                             Pattern compile = Pattern.compile(".*(\\+[0-9 \\-]+).*");
-                            int i8 = i4;
+                            int i9 = i4;
                             Cursor query4 = contentResolver4.query(ContactsContract.Data.CONTENT_URI, new String[]{"contact_id", "data1", "data2", "data3", "data4"}, "contact_id IN (" + TextUtils.join(", ", arrayList6) + ")", null, null);
                             if (query4 != null) {
                                 HashMap hashMap6 = hashMap2;
-                                int i9 = i8;
+                                int i10 = i9;
                                 while (query4.moveToNext()) {
                                     try {
                                         hx2 hx2Var2 = (hx2) hashMap5.get(query4.getString(0));
                                         if (hx2Var2 != null) {
-                                            int i10 = 4;
+                                            int i11 = 4;
                                             String[] strArr = {query4.getString(1), query4.getString(2), query4.getString(3), query4.getString(4)};
-                                            int i11 = 0;
+                                            int i12 = 0;
                                             while (true) {
-                                                if (i11 >= i10) {
+                                                if (i12 >= i11) {
                                                     break;
                                                 }
-                                                String str6 = strArr[i11];
+                                                String str6 = strArr[i12];
                                                 if (str6 != null) {
                                                     Matcher matcher = compile.matcher(str6);
                                                     if (matcher.matches()) {
@@ -1557,8 +1557,8 @@ public final class ix2 extends og0 {
                                                         fx2 fx2Var4 = new fx2();
                                                         fx2Var4.i = hx2Var2.c;
                                                         fx2Var4.j = "";
-                                                        int i12 = i9 + 1;
-                                                        fx2Var4.a = i9;
+                                                        int i13 = i10 + 1;
+                                                        fx2Var4.a = i10;
                                                         fx2Var4.b = hx2Var2.b;
                                                         fx2Var4.e.add(hx2Var2.d);
                                                         fx2Var4.g.add(str7);
@@ -1568,11 +1568,11 @@ public final class ix2 extends og0 {
                                                             hashMap6 = new HashMap();
                                                         }
                                                         hashMap6.put(hx2Var2.b, fx2Var4);
-                                                        i9 = i12;
+                                                        i10 = i13;
                                                     }
                                                 }
-                                                i11++;
-                                                i10 = 4;
+                                                i12++;
+                                                i11 = 4;
                                             }
                                         }
                                     } catch (Throwable th5) {

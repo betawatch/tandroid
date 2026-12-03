@@ -17,13 +17,13 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_fragment;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public abstract class tt4 {
     public static void a(Activity activity, int i, String str, TLObject tLObject, TL_fragment.TL_collectibleInfo tL_collectibleInfo, stb stbVar) {
         int i2;
         int i3;
-        String e;
+        String f;
         String str2;
         String str3;
         ky0 ky0Var = new ky0(1, stbVar, (Context) activity, false);
@@ -59,25 +59,25 @@ public abstract class tt4 {
         }
         frameLayout.addView(o79Var, tye.r(-1, -1, 17));
         String r = tLObject instanceof TLRPC.User ? mhc.r((TLRPC.User) tLObject) : tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : "";
-        String e2 = aj0.h().e(tL_collectibleInfo.amount, tL_collectibleInfo.currency);
+        String e = aj0.h().e(tL_collectibleInfo.amount, tL_collectibleInfo.currency);
         String str4 = r;
-        String e3 = aj0.h().e(tL_collectibleInfo.crypto_amount, tL_collectibleInfo.crypto_currency);
+        String e2 = aj0.h().e(tL_collectibleInfo.crypto_amount, tL_collectibleInfo.crypto_currency);
         if (i == 0) {
             String a0 = pf6.a0(null, null, 2131750465, z00.i("@", str));
-            str2 = pf6.a0(null, null, 2131750467, pf6.Q(tL_collectibleInfo.purchase_date), e3, TextUtils.isEmpty(e2) ? "" : jg4.y("(", e2, ")"));
-            e = ny6.o(zg7.s1(ygc.t0).N2, "/", str, new StringBuilder());
+            str2 = pf6.a0(null, null, 2131750467, pf6.Q(tL_collectibleInfo.purchase_date), e2, TextUtils.isEmpty(e) ? "" : jg4.y("(", e, ")"));
+            f = ny6.o(zg7.s1(ygc.t0).N2, "/", str, new StringBuilder());
             str3 = a0;
         } else {
             if (i != 1) {
                 return;
             }
-            String a02 = pf6.a0(null, null, 2131750469, fc8.f().e("+" + str));
-            String a03 = pf6.a0(null, null, 2131750470, pf6.Q(tL_collectibleInfo.purchase_date), e3, TextUtils.isEmpty(e2) ? "" : jg4.y("(", e2, ")"));
-            e = fc8.f().e("+" + str);
+            String a02 = pf6.a0(null, null, 2131750469, fc8.g().f("+" + str));
+            String a03 = pf6.a0(null, null, 2131750470, pf6.Q(tL_collectibleInfo.purchase_date), e2, TextUtils.isEmpty(e) ? "" : jg4.y("(", e, ")"));
+            f = fc8.g().f("+" + str);
             str2 = a03;
             str3 = a02;
         }
-        sg sgVar = e != null ? new sg(e, i, ky0Var, stbVar) : null;
+        sg sgVar = f != null ? new sg(f, i, ky0Var, stbVar) : null;
         SpannableStringBuilder O2 = ol.O2(str3, -1, 0, sgVar, null);
         SpannableString spannableString = new SpannableString("TON");
         mo2 mo2Var = new mo2(R.drawable.mini_gram_16, 0);

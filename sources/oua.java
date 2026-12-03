@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class oua extends nfc {
     public lua e;
@@ -294,7 +294,7 @@ public final class oua extends nfc {
             if (i2 >= strArr.length) {
                 i2 = -1;
                 break;
-            } else if (ip3.f(strArr[i2], this.r)) {
+            } else if (ip3.g(strArr[i2], this.r)) {
                 break;
             } else {
                 i2++;

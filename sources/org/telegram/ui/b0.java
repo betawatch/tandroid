@@ -7,7 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class b0 extends lc9 {
     public final /* synthetic */ PremiumPreviewFragment c;
@@ -145,11 +145,11 @@ public final class b0 extends lc9 {
                     } else if (messageEntity2 instanceof TLRPC.TL_messageEntityBankCard) {
                         spannableString.setSpan(new gec(z00.i("card:", str), psbVar), psbVar.b, psbVar.c, 33);
                     } else if (messageEntity2 instanceof TLRPC.TL_messageEntityPhone) {
-                        String h = fc8.h(str, false);
+                        String i4 = fc8.i(str, false);
                         if (str.startsWith("+")) {
-                            h = z00.i("+", h);
+                            i4 = z00.i("+", i4);
                         }
-                        spannableString.setSpan(new eec(z00.i("tel:", h), psbVar), psbVar.b, psbVar.c, 33);
+                        spannableString.setSpan(new eec(z00.i("tel:", i4), psbVar), psbVar.b, psbVar.c, 33);
                     } else if (messageEntity2 instanceof TLRPC.TL_messageEntityTextUrl) {
                         iec iecVar = new iec(psbVar.d.url, psbVar);
                         iecVar.b = true;

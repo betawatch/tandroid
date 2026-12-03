@@ -67,7 +67,7 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public final class b68 extends e implements as7 {
     public fia A0;
@@ -1396,7 +1396,7 @@ public final class b68 extends e implements as7 {
         if (str == null) {
             TLRPC.SecureValueType secureValueType2 = tL_secureRequiredType.type;
             if (secureValueType2 instanceof TLRPC.TL_secureValueTypePhone) {
-                sb3 = fc8.f().e("+".concat(str));
+                sb3 = fc8.g().f("+".concat(str));
                 a68Var = a68Var4;
             } else {
                 a68Var = a68Var4;
@@ -3633,7 +3633,7 @@ public final class b68 extends e implements as7 {
         rub M2 = vub.M(xtb.i6);
         osbVar.setBackground(L0);
         vub.j(osbVar, L0, M, M2, null);
-        osbVar.b(pf6.a0("PassportPhoneUseSame", null, 2131747198, fc8.f().e("+" + str3)), false);
+        osbVar.b(pf6.a0("PassportPhoneUseSame", null, 2131747198, fc8.g().f("+" + str3)), false);
         this.d0.addView(osbVar, tye.o(-1, -2));
         osbVar.setOnClickListener(new s48(this, (byte) 16));
         grb grbVar = new grb(context);

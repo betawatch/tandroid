@@ -17,7 +17,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-a1fbd2bd6d1f506293aad2a8b3024b9d8b92e90e827b38a0958e3a1a37fff2c9 */
+/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes2.dex */
 public class UserInfoActivity extends nfc implements as7 {
     public String F;
@@ -101,7 +101,7 @@ public class UserInfoActivity extends nfc implements as7 {
         cq1.o(2131751290, null, arrayList);
         if (f != null) {
             this.numberRow = arrayList.size();
-            arrayList.add(cha.i(7, -11154873, -14175180, R.drawable.settings_calls, utb.k(new StringBuilder("+"), f.phone, fc8.f()), pf6.M0(2131743899, null), null));
+            arrayList.add(cha.i(7, -11154873, -14175180, R.drawable.settings_calls, utb.k(new StringBuilder("+"), f.phone, fc8.g()), pf6.M0(2131743899, null), null));
         }
         this.usernameRow = arrayList.size();
         if (mhc.p(f) != null) {
